@@ -44,3 +44,5 @@ Nothing else at the repo root is touched (the web app owns `package.json`, `src/
 ## Testing
 
 vitest with the mock provider: duplicates, Unicode normalization (NFC vs NFD, SI/SÍ), missing/repeated group members, order-independent comparison, alternative complete solutions, partial matches, hard rejects, retry limits, invalid LLM output, provider failures, id continuation past 900–999, shuffle constraints.
+8. **A solver partition counts as an alternative only when the solver commits to it**: `complete: true` and every non-intended group at confidence ≥ 0.5 (`MIN_ALTERNATIVE_GROUP_CONFIDENCE`). Otherwise a complete-but-wrong answer is a partial or unsolved board, which feeds difficulty scoring instead of triggering a hard reject.
+9. **Accent-only pairs (SI/SÍ) are rejected by default** (`validation.accentVariants: "reject"`) because the app's own validator compares words ignoring accents; the duplicate check itself stays accent-preserving, and `"warn"` restores the brief's lenient behaviour.

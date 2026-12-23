@@ -21,11 +21,15 @@ A Spanish-language version of the NYT word game Connections, built so two player
 | `pnpm build`                  | Static build to `dist/client`                                                                                                           |
 | `pnpm preview`                | Serve the production build locally at the `/conexiones/` base path                                                                      |
 | `pnpm smoke`                  | Playwright smoke test against the production build (needs `pnpm build` and `pnpm exec playwright install chromium-headless-shell` once) |
+| `pnpm -C tools/puzzle-pipeline generate` | AI puzzle generation (architect, deterministic validation, blind solver, editorial scoring) into `puzzles/` and `generation/`. Flags: `--count`, `--max-attempts`, `--dry-run`, `--mock`. Needs `ANTHROPIC_API_KEY`. |
+| `pnpm -C tools/puzzle-pipeline publish-puzzles` | Commits new `puzzles/` and `generation/` files with the puzzle numbers in the title and pushes the current branch                                 |
 
 ## Layout
 
 ```
 puzzles/NNN.json      one puzzle per file, zero-padded 3-digit name (001.json, 002.json, ...)
+generation/           NNN.meta.json: editorial metadata of generated puzzle NNN (attempts, prompts, solver findings, scores, cost); runs/: one log per generate run
+tools/puzzle-pipeline/ AI generation pipeline, its own pnpm package: prompts/<role>.vN.md, config.json, src/, test/, PLAN.md, README.md
 src/
   router.tsx          getRouter(); the basepath comes from Vite's `base`
   routes/             file routes: __root.tsx, index.tsx (daily), rompecabezas.$id.tsx, archivo.tsx
@@ -53,6 +57,11 @@ Each rule names what enforces it, as pstack's `correct` skill asks. "Judgment" m
 | `mechanic`, `misdirections` and `validation` are editorial metadata, never rendered before the game ends.                                                                                                                                                                                                                                                      | Judgment.                                                                       |
 | Run `pnpm check` before every commit.                                                                                                                                                                                                                                                                                                                          | Stop hook in `.claude/settings.json`, CI on pull requests, the deploy workflow. |
 | Commit titles `type(scope): subject`; PR bodies use the headings in "Commits and pull requests".                                                                                                                                                                                                                                                               | Judgment.                                                                       |
+| Generated puzzles are published only when the pipeline accepts them: structural validation, blind solver reconciliation, editorial score at or above `scoring.acceptance.minTotal` and no hard reject (confirmed alternative complete solution, invalid category or expression, inconsistent transformation). A rejected candidate is never written to `puzzles/`. | `pnpm -C tools/puzzle-pipeline test` (mocked provider); `pnpm generate` exits non-zero when a puzzle fails. |
+| Editorial metadata of generated puzzles (attempts, prompt and model versions, solver findings, scores, usage, cost) lives in `generation/`, never in the puzzle file, which keeps only the documented keys. | `writePuzzleFile` in `tools/puzzle-pipeline/src/persistence/puzzles.ts`, unit-tested. |
+| The blind solver receives only the 16 words, uppercase as players see them: no categories, difficulties, misdirections or architect conversation. | `test/pipeline.test.ts` in the pipeline package. |
+| Prompts are versioned files `tools/puzzle-pipeline/prompts/<role>.vN.md`; a prompt change is a new version selected in `config.json`, and each meta file records the version and SHA-256 it ran with. | Judgment. |
+| `ANTHROPIC_API_KEY` comes from the shell or a gitignored `.env`; it is never committed. | `.gitignore`. |
 
 ### Puzzle format
 
@@ -95,7 +104,7 @@ One file per puzzle at `puzzles/NNN.json`; the file name is the puzzle number `i
 
 Player-facing fields: `words` (the grid, in that order), `groups[].category` (the solved bar's title), `groups[].difficulty` and `groups[].explanation` (shown on the end screen).
 
-To add a puzzle: create `puzzles/NNN.json` with the next free number as both file name and `id`, run `pnpm validate:puzzles`, and play it once with `pnpm dev` at `/conexiones/rompecabezas/NNN`. Tests use fixtures under `src/`, not this folder.
+To add a puzzle: run `pnpm -C tools/puzzle-pipeline generate` (see `tools/puzzle-pipeline/README.md`) or create `puzzles/NNN.json` by hand with the next free number as both file name and `id`; then run `pnpm validate:puzzles`, and play it once with `pnpm dev` at `/conexiones/rompecabezas/NNN`. Tests use fixtures under `src/`, not this folder.
 
 ## Glossary
 
@@ -123,6 +132,9 @@ Code and files are English; players read Spanish. Call each thing by one name ev
 | Placeholder puzzle | `isPlaceholderId`, `playablePuzzles`                           | —                                                        | Ids 900 to 999, development only.                             |
 | Archive            | route `/archivo`                                               | `Archivo`, `Aleatorio`                                   | Lists every playable puzzle with its status.                  |
 | Stats              | `Stats`: `played`, `won`, `currentStreak`, `maxStreak`         | `Jugados`, `Ganados`, `Racha`, `Mejor racha`             | Streaks follow daily puzzles only.                            |
+| Candidate          | `ArchitectOutput`, `candidate`                                 | —                                                        | A puzzle proposed by the architect, before validation and scoring.   |
+| Generation attempt | `AttemptRecord`, `maxAttempts`, `--max-attempts`               | ronda de generación (in `editorialNotes`)                | One architect → validation → solver → score cycle; not a player's guess. |
+| Blind solver, judge | roles `solver` and `judge`; `reconcile`, `scoreCandidate`     | —                                                        | Second and optional third LLM pass; the solver never sees the solution. |
 
 ## pstack
 

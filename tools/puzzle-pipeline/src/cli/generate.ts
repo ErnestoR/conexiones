@@ -205,7 +205,11 @@ async function main(): Promise<number> {
 		console.log(`Run log: ${batch.runLogPath}`);
 	}
 	if (dryRun) {
-		console.log("Dry run: nothing was written. Accepted candidates:");
+		console.log(
+			batch.totals.accepted > 0
+				? "Dry run: nothing was written. Accepted candidates:"
+				: "Dry run: nothing was written.",
+		);
 		for (const result of batch.results) {
 			if (result.ok) {
 				console.log(JSON.stringify(result.puzzle, null, 2));
