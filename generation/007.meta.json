@@ -1,0 +1,556 @@
+{
+	"id": 7,
+	"createdAt": "2026-12-23T19:25:21.160Z",
+	"runId": "2026-12-23T19-23-34Z-bukc",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 90,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 12475,
+			"cacheReadInputTokens": 3112,
+			"cacheCreationInputTokens": 12178
+		},
+		"costUsd": 0.347571,
+		"latencyMs": 106991
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-23T19:23:34.165Z",
+			"finishedAt": "2026-12-23T19:25:21.159Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 9596,
+					"cacheReadInputTokens": 1058,
+					"cacheCreationInputTokens": 4290
+				},
+				"costUsd": 0.22646,
+				"latencyMs": 79863,
+				"requestId": "3f025fff-e495-4d40-834b-4178340fe18a",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"Hilo",
+					"Mar",
+					"Dedal",
+					"Cierre",
+					"Ajo",
+					"Paso",
+					"Peso",
+					"Aguja",
+					"Lengua",
+					"Sierra",
+					"Botón",
+					"Piso",
+					"Alfiler",
+					"Juicio",
+					"Peine",
+					"Punto"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "En el costurero",
+						"mechanic": "Categoría semántica",
+						"words": [
+							"Aguja",
+							"Dedal",
+							"Botón",
+							"Alfiler"
+						],
+						"explanation": "Son objetos que se guardan en un costurero. Hilo y Cierre también cabrían ahí, pero hacen falta en otros grupos."
+					},
+					{
+						"difficulty": "green",
+						"category": "Tienen dientes, pero no muerden",
+						"mechanic": "Atributo compartido",
+						"words": [
+							"Ajo",
+							"Peine",
+							"Sierra",
+							"Cierre"
+						],
+						"explanation": "Una cabeza de ajo se separa en dientes, y también tienen dientes el peine, la sierra y el cierre de una prenda."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Perder el ___",
+						"mechanic": "Completar una expresión de uso común",
+						"words": [
+							"Hilo",
+							"Juicio",
+							"Piso",
+							"Paso"
+						],
+						"explanation": "Perder el hilo (de la conversación), perder el juicio (volverse loco), perder el piso (dejar de ser realista o humilde) y perder el paso (dejar de ir al ritmo)."
+					},
+					{
+						"difficulty": "purple",
+						"category": "___ muerto/a",
+						"mechanic": "Completar una expresión con una palabra faltante",
+						"words": [
+							"Mar",
+							"Peso",
+							"Punto",
+							"Lengua"
+						],
+						"explanation": "Mar Muerto, peso muerto (carga inerte o ejercicio de gimnasio), punto muerto (situación sin avance o posición neutral de la palanca) y lengua muerta (como el latín)."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Cosas de costura",
+						"words": [
+							"Hilo",
+							"Aguja",
+							"Dedal",
+							"Cierre"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro son de costura, pero sin Hilo queda incompleto «Perder el ___» y sin Cierre faltan cosas con dientes."
+					},
+					{
+						"apparentCategory": "Perder ___",
+						"words": [
+							"Peso",
+							"Hilo",
+							"Juicio",
+							"Paso"
+						],
+						"type": "false-group",
+						"explanation": "«Perder peso» es una frase común, pero va sin «el». Además, si Peso se usa aquí, Piso queda suelto y «___ muerto/a» se queda con tres palabras."
+					},
+					{
+						"apparentCategory": "Cambia solo la vocal: P_SO",
+						"words": [
+							"Paso",
+							"Peso",
+							"Piso"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres difieren en una sola vocal e invitan a buscar «Poso» o «Puso», que no están en el tablero."
+					},
+					{
+						"apparentCategory": "Sirven para cerrar o sujetar la ropa",
+						"words": [
+							"Botón",
+							"Cierre",
+							"Alfiler"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres cierran o sujetan una prenda, pero falta una cuarta, como «Broche». Cierre pertenece al grupo de los dientes."
+					},
+					{
+						"apparentCategory": "En el dentista",
+						"words": [
+							"Hilo",
+							"Juicio",
+							"Lengua"
+						],
+						"type": "red-herring",
+						"explanation": "El hilo dental, la muela del juicio y la lengua remiten a la boca, sobre todo después de pensar en dientes, pero ninguna de las tres tiene dientes."
+					},
+					{
+						"apparentCategory": "Costura o Perder el ___",
+						"words": [
+							"Hilo"
+						],
+						"type": "ambiguous",
+						"explanation": "Es el compañero natural de la aguja, pero aquí es el hilo de la conversación."
+					},
+					{
+						"apparentCategory": "Costura o cosas con dientes",
+						"words": [
+							"Cierre"
+						],
+						"type": "ambiguous",
+						"explanation": "Se cose en la ropa y podría estar en el costurero, pero aquí cuentan sus dientes."
+					},
+					{
+						"apparentCategory": "Costura o ___ muerto/a",
+						"words": [
+							"Punto"
+						],
+						"type": "ambiguous",
+						"explanation": "Sugiere una puntada o un tejido de punto, pero aquí forma «punto muerto»."
+					},
+					{
+						"apparentCategory": "Perder ___ o ___ muerto/a",
+						"words": [
+							"Peso"
+						],
+						"type": "ambiguous",
+						"explanation": "Encaja en «perder peso» y en «peso muerto»; solo la segunda opción permite completar el tablero."
+					},
+					{
+						"apparentCategory": "Parte de la boca",
+						"words": [
+							"Lengua"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece una parte del cuerpo, pero debe leerse como «idioma» para formar «lengua muerta»."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "La costura es la trampa central: Hilo, Cierre y Punto compiten con los cuatro objetos del grupo amarillo, y cada uno hace falta en un grupo distinto. Mar, Peso, Punto y Lengua son las únicas entradas que forman una expresión establecida con «muerto/a». Ajo, Peine, Sierra y Cierre son las únicas con dientes. Eso deja Hilo, Juicio, Piso y Paso para «Perder el ___», entendido como expresión hecha y no como extraviar un objeto (perder el dedal). Peso no entra ahí porque se dice «perder peso», sin artículo. Cierre, en el sentido de cremallera, es de uso amplio en México y buena parte de Latinoamérica. No se identificó otra partición completa defendible."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": [],
+				"warnings": []
+			},
+			"boardSeed": "conexiones:7:1",
+			"board": [
+				"Aguja",
+				"Sierra",
+				"Paso",
+				"Peso",
+				"Piso",
+				"Lengua",
+				"Cierre",
+				"Botón",
+				"Mar",
+				"Ajo",
+				"Peine",
+				"Alfiler",
+				"Juicio",
+				"Hilo",
+				"Punto",
+				"Dedal"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1742,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 724
+				},
+				"costUsd": 0.041051,
+				"latencyMs": 15917,
+				"requestId": "5df1831c-e6e5-4d2c-aebd-814dce169c41",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"AGUJA",
+							"BOTÓN",
+							"ALFILER",
+							"DEDAL"
+						],
+						"category": "Artículos de costura",
+						"explanation": "Objetos que se encuentran en un costurero.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"SIERRA",
+							"CIERRE",
+							"AJO",
+							"PEINE"
+						],
+						"category": "Tienen dientes",
+						"explanation": "Todos tienen partes llamadas dientes: los de la sierra, los del cierre, los del ajo y los del peine.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"PASO",
+							"PISO",
+							"JUICIO",
+							"HILO"
+						],
+						"category": "Perder el ___",
+						"explanation": "Expresiones hechas: perder el paso, perder el piso, perder el juicio y perder el hilo.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"PESO",
+							"LENGUA",
+							"MAR",
+							"PUNTO"
+						],
+						"category": "___ muerto/a",
+						"explanation": "Peso muerto, lengua muerta, Mar Muerto y punto muerto.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.96,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"AGUJA",
+							"HILO",
+							"DEDAL",
+							"ALFILER",
+							"BOTÓN",
+							"CIERRE",
+							"PUNTO"
+						],
+						"apparentCategory": "Costura",
+						"whyRejected": "Hay siete candidatos. CIERRE se necesita en los dientes, HILO en «perder el ___» y PUNTO en «___ muerto»."
+					},
+					{
+						"words": [
+							"PASO",
+							"PESO",
+							"PISO"
+						],
+						"apparentCategory": "Palabras que solo cambian una vocal (P_SO)",
+						"whyRejected": "Solo hay tres; faltaría POSO o PUSO en el tablero."
+					},
+					{
+						"words": [
+							"PASO",
+							"PESO",
+							"PISO",
+							"JUICIO"
+						],
+						"apparentCategory": "Perder el ___",
+						"whyRejected": "«Perder peso» suele ir sin artículo, y PESO es indispensable para completar «___ muerto» con LENGUA, MAR y PUNTO."
+					},
+					{
+						"words": [
+							"SIERRA",
+							"MAR"
+						],
+						"apparentCategory": "Accidentes geográficos",
+						"whyRejected": "No hay cuatro entradas que completen la categoría."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"PISO"
+						],
+						"reason": "«Perder el piso» (envanecerse o perder el sentido de la realidad) es muy natural en México, pero menos conocida en otros países de Latinoamérica."
+					}
+				],
+				"invalidCategories": [],
+				"notes": "Partición única: LENGUA y MAR solo encajan en «muerto/a» y requieren PESO y PUNTO; eso obliga a que HILO complete «perder el ___» y CIERRE los dientes. La categoría «muerto/a» exige concordancia de género por LENGUA, y MAR funciona como nombre propio (Mar Muerto); ambos detalles son aceptables."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "En el costurero",
+						"solverCategory": "Artículos de costura",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Tienen dientes, pero no muerden",
+						"solverCategory": "Tienen dientes",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Perder el ___",
+						"solverCategory": "Perder el ___",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "___ muerto/a",
+						"solverCategory": "___ muerto/a",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "blue",
+						"words": [
+							"PISO"
+						],
+						"reason": "«Perder el piso» (envanecerse o perder el sentido de la realidad) es muy natural en México, pero menos conocida en otros países de Latinoamérica."
+					}
+				],
+				"solverConfidence": 0.96,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1137,
+					"cacheReadInputTokens": 0,
+					"cacheCreationInputTokens": 7164
+				},
+				"costUsd": 0.08006,
+				"latencyMs": 11211,
+				"requestId": "1e7cdd60-6126-4dca-a562-8d71c979592f",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 91,
+					"solutionUniqueness": 96,
+					"misdirectionQuality": 87,
+					"categoryOriginality": 78,
+					"difficultyProgression": 86,
+					"vocabularyAccessibility": 95
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups; the puzzle is publishable as it stands.\n\nUniqueness: the partition is forced. «Mar» and «Lengua» only fit «___ muerto/a», which needs «Peso» and «Punto». «Ajo», «Peine» and «Sierra» need «Cierre», and «Perder el ___» needs «Hilo». Swapping «Hilo» or «Cierre» into the sewing group would push out a word such as «Dedal» or «Botón» that has no idiomatic home elsewhere.\n\nMisdirection: the sewing field («Hilo», «Cierre», «Punto») and the «Paso/Peso/Piso» trio spread interference across all the groups. «Perder peso» against «peso muerto» is a fair trap, because the article in «Perder el ___» settles it.\n\nBlue: the solver's flag on «Piso» is a minor register note, not an invalid expression. «Perder el piso» is fully natural in Mexico and transparent elsewhere, and «Hilo», «Juicio» and «Paso» carry the pattern on their own. The tier brief does reserve regionalisms for purple, so if you want a more pan-regional entry, «Control» or «Conocimiento» would work, at the cost of the P_SO decoy. The current choice is preferable.\n\nOptional polish: \n- Blue and purple are both fill-in expressions, and the «dientes» and «costurero» sets are familiar, so originality is solid rather than outstanding. \n- In the green explanation, note that «Ajo» qualifies through the head of garlic, which is made up of «dientes»."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 91,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 87,
+					"categoryOriginality": 78,
+					"difficultyProgression": 86,
+					"vocabularyAccessibility": 95
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 90,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 12475,
+				"cacheReadInputTokens": 3112,
+				"cacheCreationInputTokens": 12178
+			},
+			"costUsd": 0.347571,
+			"latencyMs": 106991
+		}
+	]
+}
