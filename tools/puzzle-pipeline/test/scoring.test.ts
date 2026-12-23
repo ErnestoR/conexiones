@@ -1,0 +1,226 @@
+import { describe, expect, it } from "vitest";
+import type { ScoringConfig } from "../src/config.js";
+import { reconcile } from "../src/evaluation/reconcile.js";
+import {
+	scoreCandidate,
+	scoreMisdirectionQuality,
+} from "../src/evaluation/scoring.js";
+import {
+	SAMPLE_JUDGE_OUTPUT_APPROVE,
+	SAMPLE_SOLVER_OUTPUT_EXACT,
+} from "../src/provider/fixtures.js";
+import type { JudgeOutput } from "../src/schema/judge.js";
+import { shuffleBoard } from "../src/shuffle.js";
+import {
+	cloneCandidate,
+	groupWords,
+	pick,
+	solverGroup,
+	solverReport,
+} from "./helpers.js";
+
+const candidate = cloneCandidate();
+const board = shuffleBoard(candidate.groups, "scoring-test");
+const yellow = groupWords(candidate, "yellow");
+const green = groupWords(candidate, "green");
+const blue = groupWords(candidate, "blue");
+const purple = groupWords(candidate, "purple");
+
+const baseConfig: ScoringConfig = {
+	weights: {
+		linguisticValidity: 25,
+		solutionUniqueness: 20,
+		misdirectionQuality: 20,
+		categoryOriginality: 15,
+		difficultyProgression: 10,
+		vocabularyAccessibility: 10,
+	},
+	acceptance: {
+		minTotal: 70,
+		minPerDimension: { linguisticValidity: 60, solutionUniqueness: 50 },
+	},
+	hardReject: {
+		alternativeCompleteSolution: true,
+		invalidCategory: true,
+		inconsistentTransformation: true,
+		trustSolverFlagsWithoutJudge: true,
+	},
+};
+
+const alternativeSolver = solverReport([
+	solverGroup([pick(yellow, 0), pick(yellow, 1), pick(blue, 0), pick(blue, 3)]),
+	solverGroup([pick(yellow, 2), pick(yellow, 3), pick(blue, 1), pick(blue, 2)]),
+	solverGroup(green),
+	solverGroup(purple),
+]);
+
+function score(options: {
+	solver?: typeof SAMPLE_SOLVER_OUTPUT_EXACT;
+	judge?: JudgeOutput | null;
+	config?: ScoringConfig;
+	existingCategories?: string[];
+}) {
+	const solver = options.solver ?? SAMPLE_SOLVER_OUTPUT_EXACT;
+	return scoreCandidate({
+		candidate,
+		reconciliation: reconcile(candidate.groups, board, solver),
+		solver,
+		judge: options.judge ?? null,
+		existingCategories: options.existingCategories ?? [],
+		config: options.config ?? baseConfig,
+	});
+}
+
+describe("scoreCandidate", () => {
+	it("accepts an exact solve with clean language", () => {
+		const result = score({});
+		expect(result.hardRejects).toEqual([]);
+		expect(result.dimensions.solutionUniqueness).toBe(100);
+		expect(result.total).toBeGreaterThanOrEqual(70);
+		expect(result.accepted).toBe(true);
+	});
+
+	it("hard-rejects an alternative complete solution confirmed by the judge", () => {
+		const judge: JudgeOutput = {
+			...SAMPLE_JUDGE_OUTPUT_APPROVE,
+			alternativeSolutionConfirmed: true,
+		};
+		const result = score({ solver: alternativeSolver, judge });
+		expect(result.hardRejects.map((reject) => reject.code)).toEqual([
+			"alternative-complete-solution",
+		]);
+		expect(result.dimensions.solutionUniqueness).toBe(0);
+		expect(result.accepted).toBe(false);
+	});
+
+	it("does not hard-reject an alternative the judge rejects, but caps uniqueness", () => {
+		const result = score({
+			solver: alternativeSolver,
+			judge: SAMPLE_JUDGE_OUTPUT_APPROVE,
+		});
+		expect(result.hardRejects).toEqual([]);
+		expect(result.dimensions.solutionUniqueness).toBeLessThanOrEqual(70);
+	});
+
+	it("trusts the solver's alternative when no judge ran and the config says so", () => {
+		expect(
+			score({ solver: alternativeSolver }).hardRejects.map(
+				(reject) => reject.code,
+			),
+		).toContain("alternative-complete-solution");
+		const lenient: ScoringConfig = {
+			...baseConfig,
+			hardReject: {
+				...baseConfig.hardReject,
+				trustSolverFlagsWithoutJudge: false,
+			},
+		};
+		expect(
+			score({ solver: alternativeSolver, config: lenient }).hardRejects,
+		).toEqual([]);
+	});
+
+	it("hard-rejects invalid categories and inconsistent transformations confirmed by the judge", () => {
+		const judge: JudgeOutput = {
+			...SAMPLE_JUDGE_OUTPUT_APPROVE,
+			invalidCategories: [
+				{ difficulty: "purple", reason: "expresión inventada" },
+			],
+			inconsistentTransformations: [
+				{ difficulty: "blue", reason: "una palabra no sigue la regla" },
+			],
+		};
+		const result = score({ judge });
+		expect(result.hardRejects.map((reject) => reject.code).sort()).toEqual([
+			"inconsistent-transformation",
+			"invalid-category",
+		]);
+		expect(result.accepted).toBe(false);
+	});
+
+	it("hard-rejects solver-flagged invalid expressions without a judge", () => {
+		const solver = solverReport(
+			[
+				solverGroup(yellow),
+				solverGroup(green),
+				solverGroup(blue),
+				solverGroup(purple),
+			],
+			{
+				unnaturalExpressions: [{ words: ["MOLDE"], reason: "no se dice" }],
+			},
+		);
+		const result = score({ solver });
+		expect(result.hardRejects.map((reject) => reject.code)).toEqual([
+			"invalid-expression",
+		]);
+	});
+
+	it("rejects below the configurable total and per-dimension thresholds", () => {
+		const strict: ScoringConfig = {
+			...baseConfig,
+			acceptance: {
+				minTotal: 99,
+				minPerDimension: { categoryOriginality: 100 },
+			},
+		};
+		const result = score({
+			config: strict,
+			judge: SAMPLE_JUDGE_OUTPUT_APPROVE,
+		});
+		expect(result.accepted).toBe(false);
+		expect(
+			result.belowThreshold.some((entry) => entry.startsWith("total")),
+		).toBe(true);
+		expect(
+			result.belowThreshold.some((entry) =>
+				entry.startsWith("categoryOriginality"),
+			),
+		).toBe(true);
+	});
+
+	it("weights are configurable and change the total", () => {
+		const partialSolver = solverReport([
+			solverGroup(yellow),
+			solverGroup(green),
+			solverGroup([...blue.slice(0, 2), ...purple.slice(0, 2)], {
+				confidence: 0.3,
+			}),
+			solverGroup([...blue.slice(2), ...purple.slice(2)], { confidence: 0.3 }),
+		]);
+		const uniquenessHeavy: ScoringConfig = {
+			...baseConfig,
+			weights: {
+				...baseConfig.weights,
+				solutionUniqueness: 90,
+				linguisticValidity: 1,
+			},
+		};
+		const normal = score({ solver: partialSolver });
+		const heavy = score({ solver: partialSolver, config: uniquenessHeavy });
+		expect(heavy.total).not.toBe(normal.total);
+		expect(heavy.total).toBeLessThan(normal.total);
+	});
+
+	it("lets the judge override heuristic dimensions except uniqueness", () => {
+		const result = score({ judge: SAMPLE_JUDGE_OUTPUT_APPROVE });
+		expect(result.sources.misdirectionQuality).toBe("judge");
+		expect(result.dimensions.misdirectionQuality).toBe(78);
+		expect(result.sources.solutionUniqueness).toBe("heuristic");
+		expect(result.dimensions.solutionUniqueness).toBe(100);
+	});
+
+	it("penalizes categories already published and reused brief examples", () => {
+		const fresh = score({}).dimensions.categoryOriginality;
+		const reused = score({
+			existingCategories: ["tienen teclas", "Romper el ___"],
+		}).dimensions.categoryOriginality;
+		expect(reused).toBe(fresh - 50);
+	});
+
+	it("scores misdirection coverage from the declared decoys", () => {
+		expect(scoreMisdirectionQuality(candidate)).toBe(100);
+		const bare = { ...candidate, misdirections: [] };
+		expect(scoreMisdirectionQuality(bare)).toBe(0);
+	});
+});
