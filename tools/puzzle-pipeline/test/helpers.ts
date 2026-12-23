@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { mkdtemp } from "node:fs/promises";
+import { mkdir, mkdtemp, readdir, readFile, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import {
@@ -12,7 +12,7 @@ import type { PipelineDeps } from "../src/pipeline/generatePuzzle.js";
 import { loadPrompts } from "../src/prompts.js";
 import { SAMPLE_ARCHITECT_OUTPUT } from "../src/provider/fixtures.js";
 import type { StructuredCompletionProvider } from "../src/provider/types.js";
-import type { ArchitectOutput, Group } from "../src/schema/puzzle.js";
+import type { ArchitectOutput, Group, Puzzle } from "../src/schema/puzzle.js";
 import type { SolverGroup, SolverOutput } from "../src/schema/solver.js";
 import { loadPictogramCoverage } from "../src/validation/pictograms.js";
 
@@ -31,6 +31,59 @@ export async function createTempDirs(): Promise<TempDirs> {
 	};
 }
 
+/** Writes a schema-valid puzzle file the way a published one looks on disk. */
+export async function seedPuzzle(
+	puzzlesDir: string,
+	id: number,
+	notes = "seed",
+): Promise<void> {
+	await mkdir(puzzlesDir, { recursive: true });
+	const puzzle: Puzzle = {
+		id,
+		...SAMPLE_ARCHITECT_OUTPUT,
+		difficulty: "hard",
+		tiles: "text",
+		labels: undefined,
+		validation: {
+			...SAMPLE_ARCHITECT_OUTPUT.validation,
+			editorialNotes: notes,
+		},
+	};
+	await writeFile(
+		path.join(puzzlesDir, `${String(id).padStart(3, "0")}.json`),
+		JSON.stringify(puzzle),
+	);
+}
+
+export async function seedMeta(
+	generationDir: string,
+	id: number,
+	text = `{"seed":${id}}`,
+): Promise<void> {
+	await mkdir(generationDir, { recursive: true });
+	await writeFile(
+		path.join(generationDir, `${String(id).padStart(3, "0")}.meta.json`),
+		text,
+	);
+}
+
+/** Every file under `dir` by relative path, for "nothing else changed" assertions. */
+export async function snapshot(dir: string): Promise<Record<string, string>> {
+	const entries = await readdir(dir, { recursive: true, withFileTypes: true });
+	const files = entries
+		.filter((entry) => entry.isFile())
+		.map((entry) => path.join(entry.parentPath, entry.name))
+		.sort();
+	return Object.fromEntries(
+		await Promise.all(
+			files.map(async (file) => [
+				path.relative(dir, file),
+				await readFile(file, "utf8"),
+			]),
+		),
+	);
+}
+
 /** The real config.json with paths redirected to temp dirs and optional JSON overrides. */
 export function testConfig(
 	dirs: TempDirs,
@@ -43,6 +96,7 @@ export function testConfig(
 		...(raw.paths as Record<string, string>),
 		puzzles: dirs.puzzlesDir,
 		generation: dirs.generationDir,
+		staging: path.join(dirs.root, "staging"),
 	};
 	patch(raw);
 	return resolveConfig(raw, {

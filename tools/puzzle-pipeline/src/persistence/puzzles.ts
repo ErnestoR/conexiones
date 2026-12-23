@@ -1,4 +1,11 @@
-import { mkdir, readdir, readFile, rename, writeFile } from "node:fs/promises";
+import {
+	link,
+	mkdir,
+	readdir,
+	readFile,
+	rm,
+	writeFile,
+} from "node:fs/promises";
 import path from "node:path";
 import type { ArchitectContext } from "../generation/architect.js";
 import { type Puzzle, PuzzleSchema } from "../schema/puzzle.js";
@@ -18,36 +25,66 @@ export function formatPuzzleId(id: number): string {
 	return String(id).padStart(3, "0");
 }
 
+/** `006-010` when the ids are consecutive, otherwise `006, 007, 009`. */
+export function formatIdList(ids: readonly number[]): string {
+	const sorted = [...new Set(ids)].sort((a, b) => a - b);
+	const first = sorted[0];
+	const last = sorted.at(-1);
+	if (first === undefined || last === undefined) {
+		return "none";
+	}
+	return sorted.length > 1 && last - first === sorted.length - 1
+		? `${formatPuzzleId(first)}-${formatPuzzleId(last)}`
+		: sorted.map(formatPuzzleId).join(", ");
+}
+
 export function puzzleFileName(id: number): string {
 	return `${formatPuzzleId(id)}.json`;
 }
 
-/** Published ids, read from file names, excluding the reserved range. */
-export async function listPuzzleIds(puzzlesDir: string): Promise<number[]> {
+export interface NumberedFile {
+	id: number;
+	path: string;
+}
+
+/** Files of `dir` whose name matches `pattern` (first group: the id), by id, excluding the reserved range. */
+export async function listNumberedFiles(
+	dir: string,
+	pattern: RegExp,
+): Promise<NumberedFile[]> {
 	let entries: string[];
 	try {
-		entries = await readdir(puzzlesDir);
+		entries = await readdir(dir);
 	} catch (error) {
 		if ((error as NodeJS.ErrnoException).code === "ENOENT") {
 			return [];
 		}
 		throw error;
 	}
-	const ids: number[] = [];
+	const files: NumberedFile[] = [];
 	for (const entry of entries) {
-		const match = PUZZLE_FILE.exec(entry);
+		const match = pattern.exec(entry);
 		if (!match || match[1] === undefined) {
 			continue;
 		}
 		const id = Number.parseInt(match[1], 10);
 		if (!Number.isNaN(id) && !isPlaceholderId(id)) {
-			ids.push(id);
+			files.push({ id, path: path.join(dir, entry) });
 		}
 	}
-	return ids.sort((a, b) => a - b);
+	return files.sort((a, b) => a.id - b.id);
 }
 
-/** Next id continues from the highest published id, skipping the reserved range. */
+export function listPuzzleFiles(puzzlesDir: string): Promise<NumberedFile[]> {
+	return listNumberedFiles(puzzlesDir, PUZZLE_FILE);
+}
+
+/** Published ids, read from file names, excluding the reserved range. */
+export async function listPuzzleIds(puzzlesDir: string): Promise<number[]> {
+	return (await listPuzzleFiles(puzzlesDir)).map((file) => file.id);
+}
+
+/** Next id continues from the highest id in use, skipping the reserved range. Gaps are never filled. */
 export function nextPuzzleId(ids: readonly number[]): number {
 	const max = ids.reduce(
 		(best, id) => (isPlaceholderId(id) ? best : Math.max(best, id)),
@@ -126,14 +163,27 @@ export function toArchitectContext(state: ContextState): ArchitectContext {
 }
 
 /** Tab-indented with a final newline: the shape the repo's Biome formatter accepts, so `pnpm check` passes on generated files. */
-export async function writeJsonFile(
+export function toJsonText(data: unknown): string {
+	return `${JSON.stringify(data, null, "\t")}\n`;
+}
+
+/**
+ * Creates a file in one step and fails with `EEXIST` when the name is taken:
+ * the pipeline has no write that can replace an existing file (`link` refuses
+ * where `rename` would overwrite).
+ */
+export async function createJsonFile(
 	filePath: string,
 	data: unknown,
 ): Promise<void> {
 	await mkdir(path.dirname(filePath), { recursive: true });
 	const temporary = `${filePath}.${process.pid}.tmp`;
-	await writeFile(temporary, `${JSON.stringify(data, null, "\t")}\n`, "utf8");
-	await rename(temporary, filePath);
+	await writeFile(temporary, toJsonText(data), "utf8");
+	try {
+		await link(temporary, filePath);
+	} finally {
+		await rm(temporary, { force: true });
+	}
 }
 
 /**
@@ -156,6 +206,6 @@ export async function writePuzzleFile(
 		misdirections: puzzle.misdirections,
 		validation: puzzle.validation,
 	};
-	await writeJsonFile(filePath, ordered);
+	await createJsonFile(filePath, ordered);
 	return filePath;
 }
