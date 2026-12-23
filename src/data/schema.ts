@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { pictogramIssue, stripVariationSelectors } from "./pictograms.ts";
 
 /** Group difficulties in display order, easiest first. */
 export const DIFFICULTIES = ["yellow", "green", "blue", "purple"] as const;
@@ -42,6 +43,13 @@ export const TIER_SLUGS: Record<DifficultyTier, TierSlug> = {
 	hard: "dificil",
 };
 
+/** What the 16 tiles show: each entry as a word, or each entry as one emoji glyph drawn in the pictogram font. */
+export const TILE_KINDS = ["text", "pictogram"] as const;
+export type TileKind = (typeof TILE_KINDS)[number];
+
+/** Pictogram puzzles are always published at this tier. */
+export const PICTOGRAM_TIER = "medium" satisfies DifficultyTier;
+
 const text = z.string().min(1);
 const difficultySchema = z.enum(DIFFICULTIES);
 
@@ -60,11 +68,11 @@ export const misdirectionSchema = z.object({
 	explanation: text,
 });
 
-export const puzzleSchema = z.object({
+const puzzleBase = z.object({
 	id: z.number().int().positive(),
 	language: text,
 	difficulty: z.enum(DIFFICULTY_TIERS),
-	/** The 16 words in the order the grid shows them. A permutation of the group words. */
+	/** The 16 entries in the order the grid shows them. A permutation of the group words. */
 	words: z.array(text).length(16),
 	groups: z.tuple([groupSchema, groupSchema, groupSchema, groupSchema]),
 	misdirections: z.array(misdirectionSchema),
@@ -76,12 +84,44 @@ export const puzzleSchema = z.object({
 	}),
 });
 
+/** A file without `tiles` is a text puzzle. */
+function defaultTiles(raw: unknown): unknown {
+	return raw !== null && typeof raw === "object" && !("tiles" in raw)
+		? { tiles: "text", ...raw }
+		: raw;
+}
+
+export const puzzleSchema = z.preprocess(
+	defaultTiles,
+	z.discriminatedUnion("tiles", [
+		puzzleBase.extend({
+			tiles: z.literal("text"),
+			labels: z
+				.undefined({ error: "`labels` belongs to pictogram puzzles only" })
+				.optional(),
+		}),
+		puzzleBase.extend({
+			tiles: z.literal("pictogram"),
+			/** The Spanish name of every glyph, keyed by the glyph: the tile's accessible name and the end screen's caption. */
+			labels: z.record(z.string(), text),
+		}),
+	]),
+);
+
 export type Group = z.infer<typeof groupSchema>;
 export type Puzzle = z.infer<typeof puzzleSchema>;
+export type PictogramPuzzle = Extract<Puzzle, { tiles: "pictogram" }>;
 
-/** Lowercase, accent-stripped form used to detect near-duplicate words. */
+/** The glyph names of a pictogram puzzle; null for a text puzzle, whose tiles show the words themselves. */
+export function pictogramLabels(
+	puzzle: Puzzle,
+): Readonly<Record<string, string>> | null {
+	return puzzle.tiles === "pictogram" ? puzzle.labels : null;
+}
+
+/** Lowercase, accent-stripped form used to detect near-duplicate words; presentation selectors never tell two glyphs apart. */
 export function normalizeWord(word: string): string {
-	return word
+	return stripVariationSelectors(word)
 		.normalize("NFD")
 		.replace(/[\u0300-\u036f]/g, "")
 		.toLowerCase()
@@ -122,10 +162,51 @@ export function filenameForId(id: number): string {
 	return `${String(id).padStart(3, "0")}.json`;
 }
 
+/** The rules that depend on what the tiles show (see "Puzzle format" in CLAUDE.md). */
+function tileIssues(puzzle: Puzzle): string[] {
+	const issues: string[] = [];
+	const groupWords = puzzle.groups.flatMap((g) => g.words);
+	if (puzzle.tiles === "text") {
+		for (const word of groupWords) {
+			if (/\p{Extended_Pictographic}/u.test(word))
+				issues.push(
+					`"${word}" is a pictogram; a text puzzle never mixes words and pictograms`,
+				);
+		}
+		return issues;
+	}
+	if (puzzle.difficulty !== PICTOGRAM_TIER)
+		issues.push(
+			`pictogram puzzles are always ${PICTOGRAM_TIER}; got ${puzzle.difficulty}`,
+		);
+	for (const glyph of groupWords) {
+		const issue = pictogramIssue(glyph);
+		if (issue) issues.push(issue);
+		if (puzzle.labels[glyph] === undefined)
+			issues.push(`"${glyph}" has no label`);
+	}
+	for (const [glyph, label] of Object.entries(puzzle.labels)) {
+		if (!groupWords.includes(glyph))
+			issues.push(
+				`label "${label}" names "${glyph}", which is not in the puzzle`,
+			);
+	}
+	const seen = new Map<string, string>();
+	for (const [glyph, label] of Object.entries(puzzle.labels)) {
+		const key = normalizeWord(label);
+		const previous = seen.get(key);
+		if (previous !== undefined)
+			issues.push(`label "${label}" (${glyph}) duplicates "${previous}"`);
+		seen.set(key, label);
+	}
+	return issues;
+}
+
 /**
  * Checks one puzzle file against the data rules in CLAUDE.md: schema shape,
  * id matching the file name, 16 unique words that the grid permutes exactly,
- * the four difficulties in order, NFC text without stray whitespace.
+ * the four difficulties in order, NFC text without stray whitespace, and the
+ * pictogram rules when the tiles are pictograms.
  */
 export function validatePuzzleFile(
 	file: string,
@@ -164,6 +245,7 @@ export function validatePuzzleFile(
 	const strings = [
 		...puzzle.words,
 		...puzzle.groups.flatMap((g) => [g.category, g.explanation, ...g.words]),
+		...(puzzle.tiles === "pictogram" ? Object.values(puzzle.labels) : []),
 	];
 	for (const value of strings) {
 		if (value !== value.normalize("NFC"))
@@ -193,6 +275,8 @@ export function validatePuzzleFile(
 				fail(`misdirection word "${word}" is not in the puzzle`);
 		}
 	}
+
+	for (const message of tileIssues(puzzle)) fail(message);
 
 	return issues;
 }

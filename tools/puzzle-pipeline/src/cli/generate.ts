@@ -22,7 +22,12 @@ import {
 	resolveProviderName,
 } from "../provider/select.js";
 import type { StructuredCompletionProvider } from "../provider/types.js";
-import { DifficultyTierSchema } from "../schema/puzzle.js";
+import {
+	DifficultyTierSchema,
+	TILE_KINDS,
+	TileKindSchema,
+} from "../schema/puzzle.js";
+import { loadPictogramCoverage } from "../validation/pictograms.js";
 
 const USAGE = `Usage: pnpm generate [options]
 
@@ -33,6 +38,7 @@ Options:
   --count <n>            Puzzles to generate (default: config.batchSize)
   --max-attempts <n>     Architect attempts per puzzle (default: config.maxAttempts)
   --difficulty <tier>    easy | medium | hard for the whole batch (default: config.output.difficulty)
+  --tiles <kind>         text | pictogram: every tile one emoji glyph with a Spanish label; always medium (default: config.output.tiles)
   --model <id>           Model for every role
   --architect-model <id> Model for the architect only
   --solver-model <id>    Model for the blind solver only
@@ -88,6 +94,7 @@ async function main(): Promise<number> {
 			count: { type: "string" },
 			"max-attempts": { type: "string" },
 			difficulty: { type: "string" },
+			tiles: { type: "string" },
 			model: { type: "string" },
 			"architect-model": { type: "string" },
 			"solver-model": { type: "string" },
@@ -126,6 +133,15 @@ async function main(): Promise<number> {
 			);
 		}
 		overrides.difficulty = tier.data;
+	}
+	if (values.tiles !== undefined) {
+		const tiles = TileKindSchema.safeParse(values.tiles);
+		if (!tiles.success) {
+			throw new ConfigError(
+				`--tiles must be one of ${TILE_KINDS.join(", ")}, got "${values.tiles}".`,
+			);
+		}
+		overrides.tiles = tiles.data;
 	}
 	if (values.model) {
 		overrides.model = values.model;
@@ -166,12 +182,21 @@ async function main(): Promise<number> {
 	console.log(
 		`Difficulty tier: ${config.output.difficulty} (prompt ${prompts.difficulty.name}.${prompts.difficulty.version})`,
 	);
+	const pictogramCoverage =
+		config.output.tiles === "pictogram"
+			? loadPictogramCoverage(config.pictogramCoveragePath)
+			: null;
+	if (prompts.tiles && pictogramCoverage) {
+		console.log(
+			`Tiles: pictogram (prompt ${prompts.tiles.name}.${prompts.tiles.version}; ${pictogramCoverage.codePoints.size} glyphs in ${pictogramCoverage.font})`,
+		);
+	}
 	const mock = values.mock;
 	const dryRun = values["dry-run"] || mock;
 
 	let provider: StructuredCompletionProvider;
 	if (mock) {
-		provider = createFixtureProvider();
+		provider = createFixtureProvider(config.output.tiles);
 		console.log(
 			"Mock mode: scripted fixture responses, no API calls, nothing is written.",
 		);
@@ -194,6 +219,7 @@ async function main(): Promise<number> {
 		config,
 		prompts,
 		logger: consoleLogger,
+		pictogramCoverage,
 	};
 	const startedAt = performance.now();
 	const batch = await runBatch(deps, { count: config.batchSize, dryRun, mock });

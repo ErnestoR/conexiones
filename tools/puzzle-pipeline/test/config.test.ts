@@ -150,3 +150,69 @@ describe("resolveConfig", () => {
 		).toThrow(/maxAttempts/);
 	});
 });
+
+describe("tiles", () => {
+	const resolve = (
+		overrides: Parameters<typeof resolveConfig>[1]["overrides"],
+		patch: (raw: Record<string, unknown>) => void = () => {},
+	) => {
+		const raw = rawConfig();
+		patch(raw);
+		return resolveConfig(raw, {
+			packageDir: PACKAGE_DIR,
+			configPath: "config.json",
+			...(overrides ? { overrides } : {}),
+		});
+	};
+
+	it("default to text and leave the tier alone", () => {
+		const config = resolve(undefined);
+		expect(config.output.tiles).toBe("text");
+		expect(config.output.difficulty).toBe("hard");
+		expect(config.tiles.pictogram.promptVersion).toBe("v1");
+		expect(config.pictogramCoveragePath).toBe(
+			path.resolve(PACKAGE_DIR, "../../src/data/pictogram-coverage.json"),
+		);
+	});
+
+	it("make a pictogram run medium, whether the tier is omitted, medium, or configured as hard", () => {
+		expect(resolve({ tiles: "pictogram" }).output).toMatchObject({
+			tiles: "pictogram",
+			difficulty: "medium",
+		});
+		expect(
+			resolve({ tiles: "pictogram", difficulty: "medium" }).output.difficulty,
+		).toBe("medium");
+		expect(
+			resolve(undefined, (raw) => {
+				(raw.output as { tiles: string }).tiles = "pictogram";
+			}).output.difficulty,
+		).toBe("medium");
+		// The medium tier's scoring and addendum apply.
+		expect(resolve({ tiles: "pictogram" }).scoring).toEqual(
+			resolve({ difficulty: "medium" }).scoring,
+		);
+	});
+
+	it("reject --tiles pictogram with any other tier", () => {
+		expect(() => resolve({ tiles: "pictogram", difficulty: "hard" })).toThrow(
+			/always medium.*--difficulty hard/,
+		);
+		expect(() => resolve({ tiles: "pictogram", difficulty: "easy" })).toThrow(
+			ConfigError,
+		);
+	});
+
+	it("reject an unknown tile kind or a config without the pictogram addendum", () => {
+		expect(() =>
+			resolve(undefined, (raw) => {
+				(raw.output as { tiles: string }).tiles = "photos";
+			}),
+		).toThrow(/output.tiles/);
+		expect(() =>
+			resolve(undefined, (raw) => {
+				delete raw.tiles;
+			}),
+		).toThrow(/tiles/);
+	});
+});

@@ -1,4 +1,9 @@
+import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { PACKAGE_DIR } from "../src/config.js";
+import { SAMPLE_PICTOGRAM_ARCHITECT_OUTPUT } from "../src/provider/fixtures.js";
+import type { ArchitectOutput } from "../src/schema/puzzle.js";
+import { loadPictogramCoverage } from "../src/validation/pictograms.js";
 import { validateStructure } from "../src/validation/structural.js";
 import { cloneCandidate, groupAt } from "./helpers.js";
 
@@ -111,5 +116,102 @@ describe("validateStructure", () => {
 		expect(warned.result.warnings.map((warning) => warning.code)).toContain(
 			"accent-variant",
 		);
+	});
+});
+
+describe("validateStructure with pictogram tiles", () => {
+	const coverage = loadPictogramCoverage(
+		path.resolve(PACKAGE_DIR, "../../src/data/pictogram-coverage.json"),
+	);
+	const options = { tiles: "pictogram" as const, pictogramCoverage: coverage };
+	const clonePictogram = (): ArchitectOutput =>
+		structuredClone(SAMPLE_PICTOGRAM_ARCHITECT_OUTPUT);
+	/** The fixture with one glyph swapped everywhere it appears. */
+	function swapGlyph(from: string, to: string): ArchitectOutput {
+		const candidate = clonePictogram();
+		const swap = (word: string) => (word === from ? to : word);
+		candidate.words = candidate.words.map(swap);
+		for (const group of candidate.groups) group.words = group.words.map(swap);
+		for (const misdirection of candidate.misdirections)
+			misdirection.words = misdirection.words.map(swap);
+		candidate.labels = candidate.labels?.map((label) => ({
+			...label,
+			glyph: swap(label.glyph),
+		}));
+		return candidate;
+	}
+	const codesOf = (candidate: ArchitectOutput) =>
+		validateStructure(candidate, options).issues.map((issue) => issue.code);
+
+	it("accepts the pictogram fixture", () => {
+		const result = validateStructure(clonePictogram(), options);
+		expect(result.ok).toBe(true);
+		expect(result.issues).toEqual([]);
+	});
+
+	it("rejects a sequence, a word and a glyph outside the font", () => {
+		expect(codesOf(swapGlyph("🍎", "🐦‍🔥"))).toEqual(["pictogram-invalid"]);
+		expect(codesOf(swapGlyph("🍎", "Manzana"))).toEqual(["pictogram-invalid"]);
+		const outside = validateStructure(
+			swapGlyph("🍎", String.fromCodePoint(0x1f7f1)),
+			options,
+		);
+		expect(outside.issues.map((issue) => issue.code)).toEqual([
+			"pictogram-invalid",
+		]);
+		expect(outside.issues[0]?.message).toContain("is not in");
+	});
+
+	it("treats a glyph with and without its presentation selector as one entry", () => {
+		const candidate = swapGlyph("🍎", "☎️");
+		candidate.words = candidate.words.map((word) =>
+			word === "☎️" ? "☎" : word,
+		);
+		expect(validateStructure(candidate, options).ok).toBe(true);
+	});
+
+	it("requires one non-empty, unique label per glyph and no stray labels", () => {
+		const missing = clonePictogram();
+		missing.labels = missing.labels?.filter((label) => label.glyph !== "🍌");
+		expect(codesOf(missing)).toEqual(["label-missing"]);
+
+		const stray = clonePictogram();
+		stray.labels?.push({ glyph: "🦒", label: "jirafa" });
+		expect(codesOf(stray)).toEqual(["label-unknown-glyph"]);
+
+		const twice = clonePictogram();
+		twice.labels?.push({ glyph: "🍌", label: "banana" });
+		expect(codesOf(twice)).toEqual(["label-repeated"]);
+
+		const sameName = clonePictogram();
+		const grapes = sameName.labels?.find((label) => label.glyph === "🍇");
+		if (grapes) grapes.label = "Manzana";
+		expect(codesOf(sameName)).toEqual(["label-repeated"]);
+
+		const empty = clonePictogram();
+		const pear = empty.labels?.find((label) => label.glyph === "🍓");
+		if (pear) pear.label = " ";
+		expect(codesOf(empty)).toEqual(["label-empty"]);
+
+		const none = clonePictogram();
+		none.labels = undefined;
+		expect(new Set(codesOf(none))).toEqual(new Set(["label-missing"]));
+		expect(codesOf(none)).toHaveLength(16);
+	});
+
+	it("rejects a pictogram on a text board", () => {
+		const candidate = cloneCandidate();
+		// Tambor is referenced by no misdirection, so only the tile rule trips.
+		candidate.words = candidate.words.map((word) =>
+			word === "Tambor" ? "🎸" : word,
+		);
+		groupAt(candidate, 0).words[2] = "🎸";
+		expect(
+			validateStructure(candidate, { tiles: "text" }).issues.map(
+				(issue) => issue.code,
+			),
+		).toEqual(["pictogram-in-text"]);
+		// Without `tiles`, a text run: the same rule applies.
+		expect(validateStructure(candidate).ok).toBe(false);
 	});
 });

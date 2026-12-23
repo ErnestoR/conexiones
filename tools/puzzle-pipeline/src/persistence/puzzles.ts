@@ -136,18 +136,23 @@ export async function writeJsonFile(
 	await rename(temporary, filePath);
 }
 
-/** Writes `puzzles/NNN.json` with keys in the order the app documents. */
+/**
+ * Writes `puzzles/NNN.json` with keys in the order the app documents. A text
+ * puzzle carries neither `tiles` nor `labels`, so existing files keep their shape.
+ */
 export async function writePuzzleFile(
 	puzzlesDir: string,
 	puzzle: Puzzle,
 ): Promise<string> {
 	const filePath = path.join(puzzlesDir, puzzleFileName(puzzle.id));
-	const ordered: Puzzle = {
+	const ordered: Record<string, unknown> = {
 		id: puzzle.id,
 		language: puzzle.language,
 		difficulty: puzzle.difficulty,
+		...(puzzle.tiles === "pictogram" ? { tiles: puzzle.tiles } : {}),
 		words: puzzle.words,
 		groups: puzzle.groups,
+		...(puzzle.tiles === "pictogram" ? { labels: puzzle.labels ?? {} } : {}),
 		misdirections: puzzle.misdirections,
 		validation: puzzle.validation,
 	};

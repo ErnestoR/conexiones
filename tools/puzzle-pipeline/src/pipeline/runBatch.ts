@@ -61,7 +61,7 @@ export async function runBatch(
 	const startingId = nextPuzzleId(await listPuzzleIds(config.puzzlesDir));
 	const state = createContextState(existing.puzzles);
 	logger.info(
-		`Run ${runId}: ${options.count} ${config.output.difficulty} puzzle(s) starting at id ${startingId}, ${existing.puzzles.length} published puzzle(s) in context${
+		`Run ${runId}: ${options.count} ${config.output.difficulty}${config.output.tiles === "pictogram" ? " pictogram" : ""} puzzle(s) starting at id ${startingId}, ${existing.puzzles.length} published puzzle(s) in context${
 			options.dryRun ? " (dry run, nothing will be written)" : ""
 		}`,
 	);

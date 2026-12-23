@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { puzzles } from "~/data/puzzles";
-import type { Group, Puzzle } from "~/data/schema";
+import { type Group, type Puzzle, pictogramLabels } from "~/data/schema";
 import { dailyPuzzleIndex, dayNumber } from "~/game/daily";
 import {
 	board,
@@ -78,6 +78,7 @@ export function Game({ puzzle, heading }: GameProps) {
 	const [showEnd, setShowEnd] = useState(false);
 	const [stats, setStats] = useState<Stats | null>(null);
 	const reduced = useReducedMotion();
+	const labels = pictogramLabels(puzzle);
 	const recorded = useRef(false);
 	const dailyDay = useRef<number | null>(null);
 	const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
@@ -282,17 +283,22 @@ export function Game({ puzzle, heading }: GameProps) {
 	return (
 		<div className="flex flex-col gap-4">
 			<div className="text-center">
-				<div className="flex items-center justify-center gap-2">
+				<div className="flex flex-wrap items-center justify-center gap-x-2">
 					<h1 className="text-lg font-bold">{heading}</h1>
-					<DifficultyIndicator showLabel tier={puzzle.difficulty} />
+					<DifficultyIndicator
+						showLabel
+						tier={puzzle.difficulty}
+						tiles={puzzle.tiles}
+					/>
 				</div>
 				<p className="text-sm text-stone-600 dark:text-stone-400">
-					Forma cuatro grupos de cuatro palabras.
+					Forma cuatro grupos de cuatro {labels ? "pictogramas" : "palabras"}.
 				</p>
 			</div>
 			<Board
 				bouncing={bouncing}
 				disabled={!playing || busy}
+				labels={labels}
 				merging={merging}
 				onToggle={(word) => setState((s) => toggleWord(s, word))}
 				selected={selected}
@@ -328,6 +334,7 @@ export function Game({ puzzle, heading }: GameProps) {
 			{showEnd ? (
 				<EndScreen
 					groups={puzzle.groups}
+					labels={labels}
 					mistakes={mistakesMade(state)}
 					onClose={() => setShowEnd(false)}
 					onShare={onShare}

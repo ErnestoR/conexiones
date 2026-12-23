@@ -14,6 +14,7 @@ import { SAMPLE_ARCHITECT_OUTPUT } from "../src/provider/fixtures.js";
 import type { StructuredCompletionProvider } from "../src/provider/types.js";
 import type { ArchitectOutput, Group } from "../src/schema/puzzle.js";
 import type { SolverGroup, SolverOutput } from "../src/schema/solver.js";
+import { loadPictogramCoverage } from "../src/validation/pictograms.js";
 
 export interface TempDirs {
 	root: string;
@@ -38,7 +39,11 @@ export function testConfig(
 	const raw = JSON.parse(
 		readFileSync(path.join(PACKAGE_DIR, "config.json"), "utf8"),
 	) as Record<string, unknown>;
-	raw.paths = { puzzles: dirs.puzzlesDir, generation: dirs.generationDir };
+	raw.paths = {
+		...(raw.paths as Record<string, string>),
+		puzzles: dirs.puzzlesDir,
+		generation: dirs.generationDir,
+	};
 	patch(raw);
 	return resolveConfig(raw, {
 		packageDir: PACKAGE_DIR,
@@ -55,6 +60,10 @@ export function testDeps(
 		config,
 		prompts: loadPrompts(config),
 		logger: silentLogger,
+		pictogramCoverage:
+			config.output.tiles === "pictogram"
+				? loadPictogramCoverage(config.pictogramCoveragePath)
+				: null,
 	};
 }
 

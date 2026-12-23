@@ -2,10 +2,10 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { ResolvedConfig } from "./config.js";
-import type { DifficultyTier } from "./schema/puzzle.js";
+import type { DifficultyTier, TileKind } from "./schema/puzzle.js";
 
 export interface LoadedPrompt {
-	/** `architect`, `solver`, `judge`, or `difficulty.<tier>` for a tier addendum. */
+	/** `architect`, `solver`, `judge`, `difficulty.<tier>` for a tier addendum, or `tiles.<kind>` for a tiles addendum. */
 	name: string;
 	version: string;
 	text: string;
@@ -19,6 +19,8 @@ export interface PromptSet {
 	judge: LoadedPrompt;
 	/** The addendum for the tier being generated, appended to the architect's system prompt and quoted to the judge. */
 	difficulty: LoadedPrompt;
+	/** The addendum for pictogram tiles, appended after the tier's and quoted to the judge; null on a text run. */
+	tiles: LoadedPrompt | null;
 }
 
 /** Prompts live in `prompts/<name>.<version>.md` and are versioned independently. */
@@ -46,6 +48,14 @@ export function loadDifficultyPrompt(
 	return loadPrompt(packageDir, `difficulty.${tier}`, version);
 }
 
+export function loadTilesPrompt(
+	packageDir: string,
+	tiles: Exclude<TileKind, "text">,
+	version: string,
+): LoadedPrompt {
+	return loadPrompt(packageDir, `tiles.${tiles}`, version);
+}
+
 export function loadPrompts(config: ResolvedConfig): PromptSet {
 	const tier = config.output.difficulty;
 	return {
@@ -69,5 +79,13 @@ export function loadPrompts(config: ResolvedConfig): PromptSet {
 			tier,
 			config.tiers[tier].promptVersion,
 		),
+		tiles:
+			config.output.tiles === "pictogram"
+				? loadTilesPrompt(
+						config.packageDir,
+						"pictogram",
+						config.tiles.pictogram.promptVersion,
+					)
+				: null,
 	};
 }

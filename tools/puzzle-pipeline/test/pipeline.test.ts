@@ -4,10 +4,13 @@ import { describe, expect, it } from "vitest";
 import { PACKAGE_DIR } from "../src/config.js";
 import { generatePuzzle } from "../src/pipeline/generatePuzzle.js";
 import { runBatch } from "../src/pipeline/runBatch.js";
-import { loadDifficultyPrompt } from "../src/prompts.js";
+import { loadDifficultyPrompt, loadTilesPrompt } from "../src/prompts.js";
 import {
+	createFixtureProvider,
 	SAMPLE_ARCHITECT_OUTPUT,
 	SAMPLE_JUDGE_OUTPUT_APPROVE,
+	SAMPLE_PICTOGRAM_ARCHITECT_OUTPUT,
+	SAMPLE_PICTOGRAM_SOLVER_OUTPUT_EXACT,
 	SAMPLE_SOLVER_OUTPUT_EXACT,
 } from "../src/provider/fixtures.js";
 import { createMockProvider, type MockResponse } from "../src/provider/mock.js";
@@ -53,6 +56,8 @@ async function seedPuzzle(
 		id,
 		...SAMPLE_ARCHITECT_OUTPUT,
 		difficulty: "hard",
+		tiles: "text",
+		labels: undefined,
 		validation: {
 			...SAMPLE_ARCHITECT_OUTPUT.validation,
 			editorialNotes: notes,
@@ -510,5 +515,159 @@ describe("runBatch", () => {
 		]);
 		expect(batch.totals).toMatchObject({ accepted: 1, failed: 2 });
 		expect((await readdir(dirs.puzzlesDir)).sort()).toEqual(["001.json"]);
+	});
+});
+
+describe("pictogram puzzles", () => {
+	const pictogramConfig = (dirs: Awaited<ReturnType<typeof createTempDirs>>) =>
+		testConfig(dirs, (raw) => {
+			// The config's default tier is hard; `--tiles pictogram` wins.
+			(raw.output as { tiles: string }).tiles = "pictogram";
+		});
+	const pictogram = SAMPLE_PICTOGRAM_ARCHITECT_OUTPUT;
+	const labels = pictogram.labels ?? [];
+
+	it("writes a medium puzzle with its labels, keeps the solver blind to the names and briefs the judge", async () => {
+		const dirs = await createTempDirs();
+		// Purple missed, so the judge runs.
+		const blue = groupWords(pictogram, "blue");
+		const purple = groupWords(pictogram, "purple");
+		const partial = solverReport(
+			[
+				solverGroup(groupWords(pictogram, "yellow"), {
+					estimatedDifficulty: "yellow",
+				}),
+				solverGroup(groupWords(pictogram, "green"), {
+					estimatedDifficulty: "green",
+				}),
+				solverGroup([...blue.slice(0, 2), ...purple.slice(0, 2)], {
+					confidence: 0.3,
+				}),
+				solverGroup([...blue.slice(2), ...purple.slice(2)], {
+					confidence: 0.3,
+				}),
+			],
+			{ complete: false },
+		);
+		const provider = createMockProvider({
+			architect: [{ output: pictogram }],
+			solver: [{ output: partial }],
+			judge: [{ output: SAMPLE_JUDGE_OUTPUT_APPROVE }],
+			repeatLast: true,
+			model: PRICED_MODEL,
+		});
+		const config = pictogramConfig(dirs);
+		expect(config.output.difficulty).toBe("medium");
+		const batch = await runBatch(testDeps(provider, config), {
+			count: 1,
+			dryRun: false,
+			runId: "picto",
+		});
+		expect(batch.totals.accepted).toBe(1);
+
+		const written = JSON.parse(
+			await readFile(path.join(dirs.puzzlesDir, "001.json"), "utf8"),
+		) as Record<string, unknown>;
+		expect(Object.keys(written)).toEqual([
+			"id",
+			"language",
+			"difficulty",
+			"tiles",
+			"words",
+			"groups",
+			"labels",
+			"misdirections",
+			"validation",
+		]);
+		expect(written.difficulty).toBe("medium");
+		expect(written.tiles).toBe("pictogram");
+		expect(written.labels).toEqual(
+			Object.fromEntries(labels.map(({ glyph, label }) => [glyph, label])),
+		);
+		expect(PuzzleSchema.parse(written).tiles).toBe("pictogram");
+
+		const solverCall = provider.callsFor("solver")[0];
+		const shown = solverCall?.messages[0]?.content ?? "";
+		expect(shown).toContain("pictogram");
+		for (const glyph of pictogram.words) expect(shown).toContain(glyph);
+		for (const { label } of labels) expect(shown).not.toContain(label);
+		for (const group of pictogram.groups)
+			expect(shown).not.toContain(group.category);
+		expect(solverCall?.system).not.toContain("# Tiles");
+
+		const architectCall = provider.callsFor("architect")[0];
+		const system = architectCall?.system ?? "";
+		expect(system.indexOf("# Difficulty tier: medium")).toBeGreaterThan(0);
+		expect(system.indexOf("# Tiles: pictogram")).toBeGreaterThan(
+			system.indexOf("# Difficulty tier: medium"),
+		);
+		expect(architectCall?.messages[0]?.content).toContain("`labels`");
+
+		const judgeCall = provider.callsFor("judge")[0];
+		const briefing = judgeCall?.messages[0]?.content ?? "";
+		expect(briefing).toContain("## Tiles");
+		expect(briefing).toContain("# Tiles: pictogram");
+		expect(briefing).toContain('"labels"');
+		expect(briefing).toContain("manzana");
+
+		const meta = JSON.parse(
+			await readFile(path.join(dirs.generationDir, "001.meta.json"), "utf8"),
+		) as { config: { tiles: unknown; difficulty: { tier: string } } };
+		expect(meta.config.tiles).toEqual({
+			kind: "pictogram",
+			promptVersion: "v1",
+			promptSha256: loadTilesPrompt(PACKAGE_DIR, "pictogram", "v1").sha256,
+		});
+		expect(meta.config.difficulty.tier).toBe("medium");
+	});
+
+	it("rejects a glyph the font cannot draw and a missing label before any solver call, then accepts the fix", async () => {
+		const dirs = await createTempDirs();
+		const broken = structuredClone(pictogram);
+		const swap = (word: string) => (word === "🍎" ? "🐦‍🔥" : word);
+		broken.words = broken.words.map(swap);
+		for (const group of broken.groups) group.words = group.words.map(swap);
+		for (const misdirection of broken.misdirections)
+			misdirection.words = misdirection.words.map(swap);
+		broken.labels = (broken.labels ?? [])
+			.map((label) => ({ ...label, glyph: swap(label.glyph) }))
+			.filter((label) => label.glyph !== "🍌");
+		const provider = createMockProvider({
+			architect: [{ output: broken }, { output: pictogram }],
+			solver: [{ output: SAMPLE_PICTOGRAM_SOLVER_OUTPUT_EXACT }],
+			judge: [{ output: SAMPLE_JUDGE_OUTPUT_APPROVE }],
+			repeatLast: true,
+			model: PRICED_MODEL,
+		});
+		const result = await generatePuzzle(
+			testDeps(provider, pictogramConfig(dirs)),
+			{ id: 9, context, runId: "picto-retry" },
+		);
+		expect(result.ok).toBe(true);
+		if (!result.ok) return;
+		expect(result.meta.attempts.map((attempt) => attempt.decision)).toEqual([
+			"rejected-structural",
+			"accepted",
+		]);
+		const feedback = result.meta.attempts[0]?.feedback ?? "";
+		expect(feedback).toContain("[pictogram-invalid]");
+		expect(feedback).toContain("emoji sequence");
+		expect(feedback).toContain("[label-missing]");
+		expect(provider.callsFor("solver")).toHaveLength(1);
+		expect(result.puzzle.labels?.["🍌"]).toBe("plátano");
+	});
+
+	it("keeps the fixture provider usable for --mock pictogram runs", async () => {
+		const dirs = await createTempDirs();
+		const batch = await runBatch(
+			testDeps(createFixtureProvider("pictogram"), pictogramConfig(dirs)),
+			{ count: 1, dryRun: true, mock: true },
+		);
+		expect(batch.totals.accepted).toBe(1);
+		const text = await runBatch(
+			testDeps(createFixtureProvider(), testConfig(dirs)),
+			{ count: 1, dryRun: true, mock: true },
+		);
+		expect(text.totals.accepted).toBe(1);
 	});
 });

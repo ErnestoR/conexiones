@@ -1,8 +1,14 @@
 @import "tailwindcss";
+/* The pictogram tiles' font: a Noto Emoji subset built by scripts/build-pictogram-font.ts. */
+@import "./assets/pictograms/font.css";
 
 @theme {
 	--font-sans:
 		"Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+		sans-serif;
+	/* `font-emoji`: monochrome glyphs in the text color; the system emoji fonts only stand in until the subset has loaded. */
+	--font-emoji:
+		"Noto Emoji", "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji",
 		sans-serif;
 }
 

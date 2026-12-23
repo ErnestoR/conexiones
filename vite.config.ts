@@ -9,6 +9,12 @@ import { defineConfig } from "vite";
 export default defineConfig({
 	base: "/conexiones/",
 	server: { port: 3000 },
+	// Fonts stay files: small woff2 subsets would otherwise be inlined into the
+	// stylesheet, which every page loads, and the puzzle pages preload them by URL.
+	build: {
+		assetsInlineLimit: (filePath) =>
+			filePath.endsWith(".woff2") ? false : undefined,
+	},
 	resolve: { tsconfigPaths: true },
 	plugins: [
 		tailwindcss(),

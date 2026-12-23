@@ -1,5 +1,5 @@
 import type { JudgeOutput } from "../schema/judge.js";
-import type { ArchitectOutput } from "../schema/puzzle.js";
+import type { ArchitectOutput, TileKind } from "../schema/puzzle.js";
 import type { SolverOutput } from "../schema/solver.js";
 import { createMockProvider, type MockProvider } from "./mock.js";
 
@@ -185,11 +185,24 @@ export const SAMPLE_JUDGE_OUTPUT_APPROVE: JudgeOutput = {
 	feedback: "Solid puzzle; the keyboard group carries the misdirection.",
 };
 
-/** Provider used by `pnpm generate --mock`: always returns the fixture, exact solve. */
-export function createFixtureProvider(): MockProvider {
+/** Provider used by `pnpm generate --mock`: always returns the fixture for the run's tiles, exact solve. */
+export function createFixtureProvider(tiles: TileKind = "text"): MockProvider {
+	const pictogram = tiles === "pictogram";
 	return createMockProvider({
-		architect: [{ output: SAMPLE_ARCHITECT_OUTPUT }],
-		solver: [{ output: SAMPLE_SOLVER_OUTPUT_EXACT }],
+		architect: [
+			{
+				output: pictogram
+					? SAMPLE_PICTOGRAM_ARCHITECT_OUTPUT
+					: SAMPLE_ARCHITECT_OUTPUT,
+			},
+		],
+		solver: [
+			{
+				output: pictogram
+					? SAMPLE_PICTOGRAM_SOLVER_OUTPUT_EXACT
+					: SAMPLE_SOLVER_OUTPUT_EXACT,
+			},
+		],
 		judge: [{ output: SAMPLE_JUDGE_OUTPUT_APPROVE }],
 		repeatLast: true,
 		usage: {
@@ -202,3 +215,184 @@ export function createFixtureProvider(): MockProvider {
 		model: "mock-model",
 	});
 }
+
+/**
+ * A structurally valid pictogram candidate: 16 single-code-point emoji that
+ * the app's font draws, each with its Spanish name. Fixture material only.
+ */
+export const SAMPLE_PICTOGRAM_ARCHITECT_OUTPUT: ArchitectOutput = {
+	language: "es-MX",
+	difficulty: "medium",
+	words: [
+		"🎸",
+		"🍎",
+		"🐶",
+		"🚗",
+		"🍌",
+		"🚲",
+		"🐱",
+		"🎹",
+		"🐭",
+		"🥁",
+		"🍇",
+		"🚀",
+		"⛵",
+		"🍓",
+		"🎺",
+		"🐰",
+	],
+	groups: [
+		{
+			difficulty: "yellow",
+			category: "Frutas",
+			mechanic: "visual category",
+			words: ["🍎", "🍌", "🍇", "🍓"],
+			explanation: "Todas son frutas.",
+		},
+		{
+			difficulty: "green",
+			category: "Mascotas",
+			mechanic: "semantic category",
+			words: ["🐶", "🐱", "🐭", "🐰"],
+			explanation: "Animales que viven en casa.",
+		},
+		{
+			difficulty: "blue",
+			category: "Para viajar",
+			mechanic: "shared function",
+			words: ["🚗", "🚲", "🚀", "⛵"],
+			explanation: "Vehículos de tierra, aire y mar.",
+		},
+		{
+			difficulty: "purple",
+			category: "Instrumentos",
+			mechanic: "semantic category",
+			words: ["🎸", "🎹", "🥁", "🎺"],
+			explanation: "Instrumentos musicales.",
+		},
+	],
+	labels: [
+		{ glyph: "🍎", label: "manzana" },
+		{ glyph: "🍌", label: "plátano" },
+		{ glyph: "🍇", label: "uvas" },
+		{ glyph: "🍓", label: "fresa" },
+		{ glyph: "🐶", label: "perro" },
+		{ glyph: "🐱", label: "gato" },
+		{ glyph: "🐭", label: "ratón" },
+		{ glyph: "🐰", label: "conejo" },
+		{ glyph: "🚗", label: "coche" },
+		{ glyph: "🚲", label: "bicicleta" },
+		{ glyph: "🚀", label: "cohete" },
+		{ glyph: "⛵", label: "velero" },
+		{ glyph: "🎸", label: "guitarra" },
+		{ glyph: "🎹", label: "piano" },
+		{ glyph: "🥁", label: "tambor" },
+		{ glyph: "🎺", label: "trompeta" },
+	],
+	misdirections: [
+		{
+			apparentCategory: "Cosas rojas",
+			words: ["🍎", "🍓", "🚗"],
+			type: "near-miss",
+			explanation: "Tres cosas que suelen ser rojas, sin una cuarta.",
+		},
+		{
+			apparentCategory: "Brillan como metal",
+			words: ["🎺", "🚀", "🚗"],
+			type: "near-miss",
+			explanation: "Tres objetos metálicos de grupos distintos.",
+		},
+		{
+			apparentCategory: "Juguetes",
+			words: ["🚗", "🚀", "🐰", "🥁"],
+			type: "false-group",
+			explanation:
+				"Cuatro juguetes clásicos, pero elegirlos rompe tres grupos.",
+		},
+		{
+			apparentCategory: "Cosas rojas",
+			words: ["🍎"],
+			type: "ambiguous",
+			explanation: "Fruta o cosa roja.",
+		},
+		{
+			apparentCategory: "Cosas rojas",
+			words: ["🚗"],
+			type: "ambiguous",
+			explanation: "Vehículo o cosa roja.",
+		},
+		{
+			apparentCategory: "Tienen cuerdas",
+			words: ["🎸"],
+			type: "ambiguous",
+			explanation: "Instrumento o cosa con cuerdas.",
+		},
+		{
+			apparentCategory: "Tienen cuerdas",
+			words: ["⛵"],
+			type: "ambiguous",
+			explanation: "Vehículo o cosa con cuerdas.",
+		},
+		{
+			apparentCategory: "Herramientas",
+			words: ["🐱"],
+			type: "reinterpretation",
+			explanation:
+				"Su nombre, gato, también es la herramienta que levanta un coche.",
+		},
+	],
+	validation: {
+		uniqueWords: 16,
+		alternativeCompleteSolutionsFound: 0,
+		confidence: 0.85,
+		editorialNotes: "Fixture de prueba del pipeline con pictogramas.",
+	},
+};
+
+/** A blind-solver report that finds exactly the intended pictogram solution. */
+export const SAMPLE_PICTOGRAM_SOLVER_OUTPUT_EXACT: SolverOutput = {
+	solution: [
+		{
+			words: ["🍎", "🍌", "🍇", "🍓"],
+			category: "Frutas",
+			explanation: "Cuatro frutas.",
+			confidence: 0.95,
+			estimatedDifficulty: "yellow",
+		},
+		{
+			words: ["🐶", "🐱", "🐭", "🐰"],
+			category: "Mascotas",
+			explanation: "Animales domésticos.",
+			confidence: 0.9,
+			estimatedDifficulty: "green",
+		},
+		{
+			words: ["🚗", "🚲", "🚀", "⛵"],
+			category: "Vehículos",
+			explanation: "Medios de transporte.",
+			confidence: 0.85,
+			estimatedDifficulty: "blue",
+		},
+		{
+			words: ["🎸", "🎹", "🥁", "🎺"],
+			category: "Instrumentos musicales",
+			explanation: "Instrumentos.",
+			confidence: 0.85,
+			estimatedDifficulty: "purple",
+		},
+	],
+	complete: true,
+	overallConfidence: 0.85,
+	alternativeCompleteSolutions: [],
+	redHerrings: [
+		{
+			words: ["🍎", "🍓", "🚗"],
+			apparentCategory: "Cosas rojas",
+			whyRejected: "No hay una cuarta cosa roja.",
+		},
+	],
+	obscureWords: [],
+	unnaturalExpressions: [],
+	invalidCategories: [],
+	notes: "Tablero limpio.",
+};
