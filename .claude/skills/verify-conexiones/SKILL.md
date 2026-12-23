@@ -46,7 +46,7 @@ lsof -i :4173                     # another workspace's preview may hold it: run
 - Tier meter: `getByRole("img", { name: "Dificultad: fácil|media|difícil", exact: true })` next to the puzzle heading, in the dialog, and in each archive row; `data-tier` names the tier, bars carry `data-lit`. On a pictogram puzzle the same `img` is named `Pictogramas` and holds an icon (an inline `svg`) instead of bars, `data-tier` still `medium`.
 - Pictogram puzzles (`tiles: "pictogram"`): tiles are `getByRole("button", { name: labels[glyph], exact: true })` and their text is the glyph; no label text is visible on the board; the solved bar holds the glyphs in an `aria-hidden` span and the names in a `sr-only` one; the header and the dialog print `Pictogramas` beside the icon, and the dialog lists `glyph NAME` pairs; the shared text starts `Conexiones #id · Pictogramas`; the archive row shows the icon alone. The font is proven with `document.fonts.check` and the `FontFace` statuses (see [features/pictograms.md](./features/pictograms.md)).
 - Archive: rows are `getByRole("list", { name: "Rompecabezas" }).getByRole("listitem")`; the filter chips are buttons in `getByRole("group", { name: "Filtrar por dificultad" })` (`Todos`, `Fácil`, `Media`, `Difícil`, the active one has `aria-pressed="true"`) and drive `?dificultad=facil|media|dificil`.
-- Routes: `/conexiones/` (daily, client-only), `/conexiones/rompecabezas/<id>`, `/conexiones/archivo` (optionally `?dificultad=<slug>`). To see an archive state without playing it, seed `conexiones:puzzle:<id>` in localStorage (`savedGame` in `scripts/smoke.ts`) and pick today's puzzle with `page.clock.setFixedTime`. Append `?spa` to any URL on the smoke server to force the `404.html` fallback path.
+- Routes: `/conexiones/` (daily, client-only), `/conexiones/rompecabezas/<id>`, `/conexiones/archivo` (optionally `?dificultad=<slug>`). To see an archive state without playing it, seed `conexiones:puzzle:<id>` in localStorage (`savedGame` in `scripts/smoke.ts`) and pick today's puzzle with `page.clock.setFixedTime` on a day that shows it (`dayShowing` in `scripts/smoke.ts`, from `puzzles/rotation.json`). Append `?spa` to any URL on the smoke server to force the `404.html` fallback path.
 
 The script picks the first playable puzzle from `puzzles/` with the app's rule (`playablePuzzles` in `src/data/schema.ts`: placeholders 900-999 only while no real puzzle exists) and derives every word from its groups, so it keeps working when the real set lands or the placeholders are deleted. It also groups the playable puzzles by tier, so the archive-filter assertions and the per-tier header screenshots follow whatever `puzzles/` contains.
 
@@ -66,6 +66,7 @@ Add a journey by extending `scripts/smoke.ts`; keep each step asserting on what 
 ## Helpers
 
 - `scripts/smoke.ts` (run with `pnpm smoke`): server + journeys + screenshots, plus an optional clip.
-- `scripts/validate-puzzles.ts` (run with `pnpm validate:puzzles`): data rules for `puzzles/*.json`.
+- `scripts/validate-puzzles.ts` (run with `pnpm validate:puzzles`): data rules for `puzzles/*.json` and the daily schedule `puzzles/rotation.json`.
+- `scripts/schedule-puzzles.ts` (run with `pnpm schedule:puzzles`): prints which puzzle each coming day shows; read-only outside the deploy workflow.
 
 See [features/README.md](./features/README.md) for the feature map.

@@ -30,11 +30,11 @@ pnpm generate --count 20 --replace-all     # escape hatch: replace every existin
 pnpm publish-puzzles                       # git add puzzles/ generation/, commit "feat(puzzles): add puzzles NNN-NNN", push current branch
 ```
 
-1. **Generate.** Each puzzle gets up to `--max-attempts` (default 3) architect attempts. A candidate is accepted only if it passes structural validation, the blind solver does not find a defensible alternative complete solution, no category or expression is judged invalid, and the weighted score reaches `scoring.acceptance.minTotal`. Rejected candidates are never written; the CLI exits non-zero if any puzzle failed and prints token usage and estimated cost for the batch.
+1. **Generate.** Each puzzle gets up to `--max-attempts` (default 3) architect attempts. A candidate is accepted only if it passes the deterministic validation (structure and [repeats](#no-repeats)), the blind solver does not find a defensible alternative complete solution, no category or expression is judged invalid, and the weighted score reaches `scoring.acceptance.minTotal`. Rejected candidates are never written; the CLI exits non-zero if any puzzle failed and prints token usage and estimated cost for the batch.
 2. **Review.** Open the new `puzzles/NNN.json` files and play them (`pnpm dev` at the repo root, `/conexiones/rompecabezas/NNN`). `generation/NNN.meta.json` has every attempt: provider, prompts and model versions, the solver's report, reconciliation, judge verdict, scores, feedback sent back, usage, cost and latency. Delete a puzzle file and its meta file if you reject it by hand; never renumber.
-3. **Publish.** `pnpm publish-puzzles` stages only `puzzles/` and `generation/`, commits with the puzzle numbers and pushes the current branch (never force). It lists every file as `added`, `changed` or `deleted` first; `--dry-run` stops there. Merge to `main` to deploy.
+3. **Publish.** `pnpm publish-puzzles` stages only `puzzles/` and `generation/`, commits with the puzzle numbers and pushes the current branch (never force). It lists every file as `added`, `changed` or `deleted` first; `--dry-run` stops there. Merge to `main` to deploy; the deploy gives the new puzzles their days (see [The daily rotation](#the-daily-rotation)).
 
-Other flags: `--difficulty easy|medium|hard` (one tier per batch, default `output.difficulty`); `--tiles text|pictogram` (default `output.tiles`; `pictogram` forces the medium tier and rejects any other `--difficulty`); `--provider anthropic-sdk|claude-code|auto`; `--replace-all` and `--yes` (see [Adding and replacing](#adding-and-replacing)); `--dry-run` runs everything and writes nothing; `--mock` replays fixture responses with no API calls (implies `--dry-run`); `--model`, `--architect-model`, `--solver-model`, `--judge-model`, `--judge-mode always|on-uncertainty|never`; `--config <path>`.
+Other flags: `--difficulty easy|medium|hard` (one tier per batch, default `output.difficulty`); `--tiles text|pictogram` (default `output.tiles`; `pictogram` forces the medium tier and rejects any other `--difficulty`); `--provider anthropic-sdk|claude-code|auto`; `--replace-all` and `--yes` (see [Adding and replacing](#adding-and-replacing)); `--dry-run` runs everything and writes nothing; `--mock` replays fixture responses with no API calls (implies `--dry-run`; fixtures are checked for repeats against each other, not against `puzzles/`); `--model`, `--architect-model`, `--solver-model`, `--judge-model`, `--judge-mode always|on-uncertainty|never`; `--config <path>`.
 
 ## Adding and replacing
 
@@ -44,8 +44,8 @@ Other flags: `--difficulty easy|medium|hard` (one tier per batch, default `outpu
 
 1. It says how many puzzles will go and asks. `--yes` skips the question; without a terminal and without `--yes` it refuses.
 2. It refuses while `puzzles/` or `generation/` has uncommitted changes, because git is what brings the old set back.
-3. It generates into `.staging/<run>/` (gitignored, `paths.staging`). The architect still gets the avoid-lists of the set being replaced, so the new one does not bring the same categories back.
-4. Only when all `--count` puzzles are accepted does it remove the old puzzles and their meta files and move the new ones in. Placeholders 900-999 and old run logs stay. To undo before publishing, from the repo root: `git restore puzzles generation && git clean -f puzzles generation`.
+3. It generates into `.staging/<run>/` (gitignored, `paths.staging`). The set being replaced still counts as earlier puzzles, so the new one does not repeat it.
+4. Only when all `--count` puzzles are accepted does it remove the old puzzles and their meta files, move the new ones in and empty the daily schedule. Placeholders 900-999 and old run logs stay. To undo before publishing, from the repo root: `git restore puzzles generation && git clean -f puzzles generation`.
 
 The batch runs to the end even when a puzzle fails. If any was not accepted, if an error or Ctrl-C cut the run short, or if the published files changed meanwhile, the old set stays as it was, the accepted puzzles stay in `.staging/<run>/`, and the command prints that path and exits non-zero. To go ahead with those anyway, from the repo root:
 
@@ -55,6 +55,45 @@ cp -R tools/puzzle-pipeline/.staging/<run>/{puzzles,generation} .
 ```
 
 Players keep their progress only on puzzles whose 16 words did not change; a replaced puzzle starts fresh under its old number.
+
+**Today's puzzle changes**, because the old one is gone. The daily puzzle starts over: #1 on the day the new set is deployed, #2 the next day, and so on.
+
+## The daily rotation
+
+`puzzles/rotation.json` decides each day's puzzle. An entry says: from this date, start at this puzzle, and these are the puzzles that joined. The app uses the last entry that has started and goes through every puzzle scheduled so far, over and over.
+
+**You never write it.** The deploy workflow does (`pnpm schedule:puzzles --write` at the repo root), because only the deploy knows the day the puzzles go live; a date chosen by `publish-puzzles` could be over by the time a pull request is merged. After the site is deployed, the workflow commits the new entry to `main`, so **run `git pull` on `main` before you generate or publish again.**
+
+- **Today and every past day stay as they were**, in every time zone, however late the deploy is.
+- **New puzzles start on the first date that has not begun anywhere in the world.** In Mexico that is two days after the deploy, or the next day when it runs before 3 a.m. They come in order, and then the whole set goes on from #1.
+- **Nothing cuts in.** If some puzzles have not had their first day yet, the new ones wait for them. Two batches close together play one after the other.
+
+| 20 puzzles (#9 to #28) deployed on | Until they start             | #9 to #28                 | After            |
+| ---------------------------------- | ---------------------------- | ------------------------- | ---------------- |
+| December 26, during the first turn | #4 to #8, December 26 to 30  | December 31 to January 19 | #1 on January 20 |
+| January 10, after the first turn   | #3 and #4, January 10 and 11 | January 12 to 31          | #1 on February 1 |
+
+`pnpm schedule:puzzles` at the repo root prints the calendar, including the days a deploy right now would give to puzzles that have none. `pnpm validate:puzzles` lists those puzzles and fails when the file is missing, names a puzzle that does not exist, or does not add up.
+
+If the workflow's `record` job fails, the site is fine but `main` does not know the new days: re-run that job before you deploy anything else.
+
+## No repeats
+
+The architect receives every category and every word that earlier puzzles use, including the ones accepted earlier in the same batch. The deterministic validation then rejects a candidate that:
+
+- **repeats a category**, compared without case, accents, punctuation or spacing; or
+- **reuses more than `validation.maxReusedWords` words** (2) of all earlier puzzles together, compared without case or accents.
+
+The rejection names what to change and goes back to the architect, before any solver call:
+
+```
+[category-reused] Category "CERVEZAS, mexicanas" (yellow) was already used in puzzle #1 as "Cervezas mexicanas". Build this group on a different idea.
+[words-reused] 3 entries were already used in earlier puzzles, and at most 2 may be: "Corona" (#1), "Indio" (#1), "sierra" (#5, #7). Replace at least 1 of them.
+```
+
+Pictogram puzzles take part like this: categories count across both kinds, because the idea is the same whether words or pictures fill it. Entries count only within a kind, because finding 🦁 is not finding LEÓN. A pictogram repeats by glyph or by name, so 🐁 repeats 🐭 when both are «ratón».
+
+Only new candidates are checked; the committed puzzles stay valid. The blind solver sees none of this.
 
 ## Difficulty tiers
 
@@ -97,6 +136,7 @@ A text run rejects any entry that contains a pictogram (`pictogram-in-text`): pu
 | `scoring.acceptance`                          | `minTotal` and optional `minPerDimension` floors                                                                                                                                            |
 | `scoring.hardReject`                          | Which criteria reject regardless of score; `trustSolverFlagsWithoutJudge` decides what happens when the judge is off                                                                        |
 | `validation.accentVariants`                   | `reject` (default, matches the app validator) or `warn` for SI/SÍ-style pairs                                                                                                               |
+| `validation.maxReusedWords`                   | How many words of earlier puzzles a new one may reuse (2); a repeated category is always rejected                                                                                           |
 | `pricing`                                     | USD per million tokens per model, used for the cost estimate when the provider reports none                                                                                                 |
 | `output.language`, `shuffleSeedSalt`, `paths` | Fixed `language` value, seed for the reproducible board shuffle, output and staging folders                                                                                                 |
 
@@ -108,4 +148,4 @@ pnpm typecheck   # tsc --noEmit
 pnpm lint:fix    # biome check --write
 ```
 
-Layout: `src/schema` (zod schemas and types), `src/validation` (normalization, structural checks), `src/generation` (architect request, feedback), `src/evaluation` (solver request, reconciliation, judge, scoring), `src/provider` (provider interface, Anthropic SDK and Claude Code implementations, provider selection, mock, pricing), `src/persistence`, `src/pipeline`, `src/cli`.
+Layout: `src/schema` (zod schemas and types), `src/validation` (normalization, structural checks, repeats), `src/generation` (architect request, feedback), `src/evaluation` (solver request, reconciliation, judge, scoring), `src/provider` (provider interface, Anthropic SDK and Claude Code implementations, provider selection, mock, pricing), `src/persistence`, `src/pipeline`, `src/cli`.
