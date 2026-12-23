@@ -13,7 +13,7 @@ Conexiones is a static site. There is no backend: the production build in `dist/
 ```sh
 pnpm install
 pnpm exec playwright install chromium-headless-shell   # once per machine
-pnpm build                                              # writes dist/client, ends with "[prerender] Prerendered N pages"
+pnpm build                                              # builds the pictogram font subset, then writes dist/client, ends with "[prerender] Prerendered N pages"
 ```
 
 Ready means `dist/client/index.html`, `dist/client/404.html`, `dist/client/archivo/index.html` and one `dist/client/rompecabezas/<id>/index.html` per playable puzzle exist (placeholders 900-999 get no page once a real puzzle exists).
@@ -27,6 +27,7 @@ Run these before trusting any result:
 ```sh
 pnpm check                        # typecheck, lint, unit tests, puzzle validation
 ls dist/client/rompecabezas       # one folder per puzzle id
+ls src/assets/pictograms          # font.css and noto-emoji-*.woff2, rebuilt by `pnpm build` from the pictogram puzzles
 lsof -i :4173                     # another workspace's preview may hold it: run with PORT=<free port>, kill only a process you started
 ```
 
@@ -43,6 +44,7 @@ lsof -i :4173                     # another workspace's preview may hold it: run
 - Win: `[data-confetti]` mounts before the dialog; a loss never mounts it.
 - End screen: `getByRole("dialog")`; the result grid is `getByRole("list", { name: "Intentos" })` with one `Intento n: ...` listitem per guess, the list below shows each group's explanation. The emoji grid exists only in the shared text (clipboard in headless Chromium; grant `clipboard-read` and `clipboard-write` on the context), whose second line is `Dificultad: <tier>`.
 - Tier meter: `getByRole("img", { name: "Dificultad: fácil|media|difícil", exact: true })` next to the puzzle heading, in the dialog, and in each archive row; `data-tier` names the tier, bars carry `data-lit`.
+- Pictogram puzzles (`tiles: "pictogram"`): tiles are `getByRole("button", { name: labels[glyph], exact: true })` and their text is the glyph; no label text is visible on the board; the solved bar holds the glyphs in an `aria-hidden` span and the names in a `sr-only` one; the dialog reads `· Pictogramas` and lists `glyph NAME` pairs; the shared text starts `Conexiones #id · Pictogramas`; the archive row shows a `Pictogramas` badge. The font is proven with `document.fonts.check` and the `FontFace` statuses (see [features/pictograms.md](./features/pictograms.md)).
 - Archive: rows are `getByRole("list", { name: "Rompecabezas" }).getByRole("listitem")`; the filter chips are buttons in `getByRole("group", { name: "Filtrar por dificultad" })` (`Todos`, `Fácil`, `Media`, `Difícil`, the active one has `aria-pressed="true"`) and drive `?dificultad=facil|media|dificil`.
 - Routes: `/conexiones/` (daily, client-only), `/conexiones/rompecabezas/<id>`, `/conexiones/archivo` (optionally `?dificultad=<slug>`). Append `?spa` to any URL on the smoke server to force the `404.html` fallback path.
 
@@ -53,7 +55,7 @@ Add a journey by extending `scripts/smoke.ts`; keep each step asserting on what 
 ## Evidence
 
 - `pnpm smoke` prints one `✔` line per journey and `✔ smoke passed`. A failure throws with the failing assertion and the page error.
-- Screenshots land in `EVIDENCE_DIR` (default `.context/tmp`): `solve-flight.png` (tiles halfway to the first row), `wrong-shake.png` (kept selection, shake, dot popping out), `smoke.png` (mid-game), `win-confetti.png`, `end-screen.png`, `archive-filter.png` (a tier chip active), and `header-<tier>.png` plus `header-<tier>-dark.png` for each tier that has a puzzle. With `VIDEO_DIR` set, a WebM clip of a solve and a shuffle is written to that directory under a Playwright-generated name; the script prints the path. For a report, copy what you need to `.context/` and embed it.
+- Screenshots land in `EVIDENCE_DIR` (default `.context/tmp`): `solve-flight.png` (tiles halfway to the first row), `wrong-shake.png` (kept selection, shake, dot popping out), `smoke.png` (mid-game), `win-confetti.png`, `end-screen.png`, `archive-filter.png` (a tier chip active), and `header-<tier>.png` plus `header-<tier>-dark.png` for each tier that has a puzzle, and `pictogram-board.png`, `pictogram-solved.png`, `pictogram-end.png` with `-dark` twins when a pictogram puzzle exists. With `VIDEO_DIR` set, a WebM clip of a solve and a shuffle is written to that directory under a Playwright-generated name; the script prints the path. For a report, copy what you need to `.context/` and embed it.
 - Persistence is proven by reloading and re-asserting, not by reading localStorage directly. The result grid is proven from the dialog's row labels and the shared text from the clipboard after `Compartir`.
 - Standards: exercise the real player path (click tiles, press Enviar); capture the action and the resulting state; never pass by weakening an assertion.
 

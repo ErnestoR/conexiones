@@ -11,6 +11,7 @@ import { BOUNCE_TOTAL_MS, MOTION } from "../src/components/motion.ts";
 import {
 	DIFFICULTY_TIERS,
 	type DifficultyTier,
+	type PictogramPuzzle,
 	type Puzzle,
 	playablePuzzles,
 	puzzleSchema,
@@ -193,6 +194,9 @@ const byTier: Record<DifficultyTier, Puzzle[]> = {
 for (const p of playable) byTier[p.difficulty].push(p);
 const populatedTiers = DIFFICULTY_TIERS.filter((t) => byTier[t].length > 0);
 const emptyTiers = DIFFICULTY_TIERS.filter((t) => byTier[t].length === 0);
+/** The first pictogram special, if any: every tile a glyph named by its label. */
+const pictogram =
+	playable.find((p): p is PictogramPuzzle => p.tiles === "pictogram") ?? null;
 /** The chip for a tier reads `Fácil`, `Media`, `Difícil`. */
 const chipFor = (tier: DifficultyTier) =>
 	new RegExp(`^${TIER_NAMES[tier]}$`, "i");
@@ -227,6 +231,7 @@ const browser = await chromium.launch();
 try {
 	await mainJourneys(browser);
 	await tierHeaderShots(browser);
+	await pictogramJourneys(browser);
 	await reducedMotionJourney(browser);
 	if (VIDEO_DIR) await recordClip(browser);
 	console.log("✔ smoke passed");
@@ -760,6 +765,183 @@ async function tierHeaderShotsIn(page: Page, suffix: string) {
 		});
 		console.log(`✔ ${tier} header captured from #${sample.id} (${path})`);
 	}
+}
+
+/** The pictogram special, played to the end in light and dark mode, plus its archive badge. */
+async function pictogramJourneys(browser: Browser) {
+	if (!pictogram) {
+		console.log(
+			"· puzzles/ has no pictogram puzzle; pictogram journeys not exercised",
+		);
+		return;
+	}
+	for (const colorScheme of ["light", "dark"] as const) {
+		const context = await browser.newContext({
+			viewport: PHONE,
+			deviceScaleFactor: 2,
+			colorScheme,
+			permissions: ["clipboard-read", "clipboard-write"],
+		});
+		const page = await context.newPage();
+		page.on("pageerror", (error) => {
+			throw error;
+		});
+		await pictogramJourney(
+			page,
+			pictogram,
+			colorScheme === "dark" ? "-dark" : "",
+		);
+		await context.close();
+	}
+}
+
+async function pictogramJourney(
+	page: Page,
+	special: PictogramPuzzle,
+	suffix: string,
+) {
+	const { labels } = special;
+	const nameOf = (glyph: string) => labels[glyph] ?? glyph;
+	const board = page.getByLabel("Tablero");
+	const tiles = board.getByRole("button");
+	const tile = (glyph: string) =>
+		board.getByRole("button", { name: nameOf(glyph), exact: true });
+	const enviar = page.getByRole("button", { name: "Enviar" });
+	const [yellow, green, blue, purple] = special.groups;
+
+	await page.goto(`${ORIGIN}${BASE}/rompecabezas/${special.id}`);
+	await page
+		.getByRole("heading", { name: `Rompecabezas #${special.id}`, exact: true })
+		.waitFor();
+	await page
+		.getByText("Forma cuatro grupos de cuatro pictogramas.", { exact: true })
+		.waitFor();
+	await expectMeter(page, "medium");
+	expect(
+		(await tiles.count()) === 16,
+		"a pictogram board should show 16 tiles",
+	);
+	// Every tile is named by its label for assistive tech and shows only its glyph, large, in the pictogram font.
+	await page.evaluate(() => document.fonts.ready);
+	for (const glyph of special.words) {
+		expect(
+			(await tile(glyph).textContent()) === glyph,
+			`the tile named ${nameOf(glyph)} should show only ${glyph}`,
+		);
+	}
+	for (const label of Object.values(labels)) {
+		expect(
+			(await board.getByText(label, { exact: true }).count()) === 0,
+			`"${label}" must not be visible while playing`,
+		);
+	}
+	const glyph = await tiles
+		.first()
+		.locator("span")
+		.evaluate((el) => {
+			const style = getComputedStyle(el);
+			const faces = [...document.fonts]
+				.filter((face) => face.family.replace(/"/g, "") === "Noto Emoji")
+				.map((face) => face.status);
+			return {
+				family: style.fontFamily,
+				size: Number.parseFloat(style.fontSize),
+				drawn: document.fonts.check(
+					`${style.fontSize} "Noto Emoji"`,
+					el.textContent ?? "",
+				),
+				faces,
+			};
+		});
+	expect(
+		glyph.family.startsWith('"Noto Emoji"'),
+		`glyphs should ask for the pictogram font first, got ${glyph.family}`,
+	);
+	expect(
+		glyph.drawn &&
+			glyph.faces.length > 0 &&
+			glyph.faces.every((status) => status === "loaded"),
+		`the pictogram font should be loaded, got ${JSON.stringify(glyph.faces)}`,
+	);
+	expect(glyph.size >= 28, `glyphs should be large, got ${glyph.size}px`);
+	const boardShot = await snap(page, `pictogram-board${suffix}.png`, "board");
+
+	// Solve the yellow group by tapping tiles by name; the bar shows the glyphs and reads the names.
+	for (const entry of yellow.words) await tile(entry).click();
+	await enviar.click();
+	await page.getByText(yellow.category, { exact: true }).first().waitFor();
+	await until(
+		page,
+		() => document.getAnimations().length === 0,
+		"the solved bar to settle",
+	);
+	const bar = board.locator("> div").first();
+	const shownGlyphs = await bar.locator('[aria-hidden="true"]').innerText();
+	const barText = (await bar.textContent()) ?? "";
+	for (const entry of yellow.words) {
+		expect(
+			shownGlyphs.includes(entry) && barText.includes(nameOf(entry)),
+			`the solved bar should show ${entry} and read "${nameOf(entry)}"`,
+		);
+	}
+	expect(
+		(await tiles.count()) === 12,
+		"the board should shrink to 12 glyphs after a solve",
+	);
+	const solvedShot = await snap(page, `pictogram-solved${suffix}.png`, "board");
+
+	// Finish: the end screen pairs every glyph with its name, the share text says Pictogramas.
+	for (const group of [green, blue, purple]) {
+		for (const entry of group.words) await tile(entry).click();
+		await enviar.click();
+		await page.getByText(group.category, { exact: true }).first().waitFor();
+	}
+	const dialog = page.getByRole("dialog");
+	await dialog.getByRole("heading", { name: "¡Perfecto!" }).waitFor();
+	await dialog.getByText("· Pictogramas").waitFor();
+	await expectMeter(dialog, "medium");
+	const explained = (
+		await dialog
+			.getByRole("list", { name: "Explicación de los grupos" })
+			.innerText()
+	).toLocaleLowerCase("es");
+	for (const entry of special.words) {
+		expect(
+			explained.includes(entry) &&
+				explained.includes(nameOf(entry).toLocaleLowerCase("es")),
+			`the end screen should pair ${entry} with "${nameOf(entry)}"`,
+		);
+	}
+	const endShot = await snap(page, `pictogram-end${suffix}.png`, "screen");
+	await dialog.getByRole("button", { name: "Compartir" }).click();
+	await page.getByText("Resultado copiado", { exact: true }).waitFor();
+	const shared = await page.evaluate(() => navigator.clipboard.readText());
+	expect(
+		shared.startsWith(
+			`Conexiones #${special.id} · Pictogramas\nDificultad: media\n🟨🟨🟨🟨\n`,
+		),
+		`shared text should start with the pictogram header, got ${JSON.stringify(shared)}`,
+	);
+	console.log(
+		`✔ pictogram puzzle #${special.id} plays end to end${suffix ? " in dark mode" : ""} (${boardShot}, ${solvedShot}, ${endShot})`,
+	);
+
+	if (suffix) return;
+	// The archive marks pictogram puzzles, and only them, with a badge.
+	await page.goto(`${ORIGIN}${BASE}/archivo`);
+	const rows = page.getByRole("list", { name: "Rompecabezas" });
+	await rows
+		.getByRole("link", {
+			name: new RegExp(`^Rompecabezas #${special.id}(?!\\d)`),
+		})
+		.getByText("Pictogramas", { exact: true })
+		.waitFor();
+	expect(
+		(await rows.getByText("Pictogramas", { exact: true }).count()) ===
+			playable.filter((p) => p.tiles === "pictogram").length,
+		"only pictogram puzzles should carry the badge",
+	);
+	console.log("✔ archive marks the pictogram puzzle with a badge");
 }
 
 /** With prefers-reduced-motion the same solve happens with no movement at all. */
