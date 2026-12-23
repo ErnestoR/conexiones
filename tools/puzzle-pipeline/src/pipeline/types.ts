@@ -77,6 +77,8 @@ export interface GenerationSummary {
 }
 
 export interface GenerationConfigSnapshot {
+	/** Resolved provider that answered the calls: `anthropic-sdk` or `claude-code`. */
+	provider: string;
 	models: Record<ProviderRole, string>;
 	promptVersions: Record<ProviderRole, string>;
 	effort: Record<ProviderRole, Effort>;

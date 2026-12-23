@@ -121,10 +121,12 @@ async function callProvider<T>(
 			...base,
 			servedModel: completion.model,
 			usage: completion.usage,
-			costUsd: estimateCostUsd(
-				completion.usage,
-				pricing[completion.model] ?? pricing[request.model],
-			),
+			costUsd:
+				completion.costUsd ??
+				estimateCostUsd(
+					completion.usage,
+					pricing[completion.model] ?? pricing[request.model],
+				),
 			latencyMs: completion.latencyMs,
 			requestId: completion.requestId,
 			stopReason: completion.stopReason,
@@ -137,11 +139,13 @@ async function callProvider<T>(
 			error instanceof ProviderOutputError ? error.usage : EMPTY_USAGE;
 		const latencyMs =
 			error instanceof ProviderOutputError ? error.latencyMs : 0;
+		const reportedCost =
+			error instanceof ProviderOutputError ? error.costUsd : null;
 		const meta: CallMeta = {
 			...base,
 			servedModel: null,
 			usage,
-			costUsd: estimateCostUsd(usage, pricing[request.model]),
+			costUsd: reportedCost ?? estimateCostUsd(usage, pricing[request.model]),
 			latencyMs,
 			requestId: null,
 			stopReason: null,
@@ -167,6 +171,7 @@ export function snapshotConfig(
 	config: ResolvedConfig,
 ): GenerationConfigSnapshot {
 	return {
+		provider: config.provider,
 		models: {
 			architect: config.roles.architect.model,
 			solver: config.roles.solver.model,

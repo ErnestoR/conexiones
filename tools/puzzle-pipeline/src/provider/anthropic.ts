@@ -187,6 +187,7 @@ export function createAnthropicProvider(
 		return {
 			output: parsed as T,
 			usage,
+			costUsd: null,
 			latencyMs,
 			model: response.model,
 			stopReason: response.stop_reason,
