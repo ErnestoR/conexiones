@@ -1,4 +1,5 @@
-import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
+import { writeFileSync } from "node:fs";
+import { mkdir, readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { PACKAGE_DIR } from "../src/config.js";
@@ -15,7 +16,7 @@ import {
 } from "../src/provider/fixtures.js";
 import { createMockProvider, type MockResponse } from "../src/provider/mock.js";
 import { ProviderRequestError } from "../src/provider/types.js";
-import { type Puzzle, PuzzleSchema } from "../src/schema/puzzle.js";
+import { PuzzleSchema } from "../src/schema/puzzle.js";
 import { normalizeEntry } from "../src/validation/normalize.js";
 import {
 	cloneCandidate,
@@ -23,6 +24,9 @@ import {
 	groupAt,
 	groupWords,
 	pick,
+	seedMeta,
+	seedPuzzle,
+	snapshot,
 	solverGroup,
 	solverReport,
 	testConfig,
@@ -44,29 +48,6 @@ function mock(options: {
 		repeatLast: true,
 		model: PRICED_MODEL,
 	});
-}
-
-async function seedPuzzle(
-	puzzlesDir: string,
-	id: number,
-	notes = "seed",
-): Promise<void> {
-	await mkdir(puzzlesDir, { recursive: true });
-	const puzzle: Puzzle = {
-		id,
-		...SAMPLE_ARCHITECT_OUTPUT,
-		difficulty: "hard",
-		tiles: "text",
-		labels: undefined,
-		validation: {
-			...SAMPLE_ARCHITECT_OUTPUT.validation,
-			editorialNotes: notes,
-		},
-	};
-	await writeFile(
-		path.join(puzzlesDir, `${String(id).padStart(3, "0")}.json`),
-		JSON.stringify(puzzle),
-	);
 }
 
 const context = { existingCategories: [], overusedWords: [] };
@@ -469,6 +450,73 @@ describe("runBatch", () => {
 			provider.callsFor("architect")[0]?.messages[0]?.content ?? "";
 		expect(firstTask).toContain("Tienen teclas");
 		expect(firstTask).toContain("Guitarra");
+	});
+
+	it("adds after the highest number in use and leaves every existing file alone", async () => {
+		const dirs = await createTempDirs();
+		// Gaps at 3-4, a meta file whose puzzle was deleted by hand, a placeholder.
+		for (const id of [1, 2, 5, 901]) await seedPuzzle(dirs.puzzlesDir, id);
+		for (const id of [1, 2, 5, 7]) await seedMeta(dirs.generationDir, id);
+		const before = await snapshot(dirs.root);
+		const batch = await runBatch(testDeps(mock({}), testConfig(dirs)), {
+			count: 2,
+			dryRun: false,
+			runId: "add",
+		});
+		expect(batch.lines.map((line) => line.id)).toEqual([8, 9]);
+		const after = await snapshot(dirs.root);
+		expect(after).toMatchObject(before);
+		expect(Object.keys(after).filter((file) => !(file in before))).toEqual([
+			"generation/008.meta.json",
+			"generation/009.meta.json",
+			"generation/runs/add.json",
+			"puzzles/008.json",
+			"puzzles/009.json",
+		]);
+	});
+
+	it("moves to the next free number when a puzzle or meta file appears during the run", async () => {
+		const dirs = await createTempDirs();
+		await seedPuzzle(dirs.puzzlesDir, 1);
+		await mkdir(dirs.generationDir, { recursive: true });
+		const taken: [string, string][] = [
+			[path.join(dirs.puzzlesDir, "002.json"), "a puzzle from another run"],
+			[path.join(dirs.generationDir, "004.meta.json"), "a stray meta file"],
+		];
+		const provider = mock({
+			architect: taken.map(([file, text]) => () => {
+				writeFileSync(file, text);
+				return { output: SAMPLE_ARCHITECT_OUTPUT };
+			}),
+		});
+		const batch = await runBatch(testDeps(provider, testConfig(dirs)), {
+			count: 2,
+			dryRun: false,
+			runId: "race",
+		});
+		expect(batch.lines.map((line) => line.id)).toEqual([3, 5]);
+		for (const [file, text] of taken) {
+			expect(await readFile(file, "utf8")).toBe(text);
+		}
+		expect((await readdir(dirs.puzzlesDir)).sort()).toEqual([
+			"001.json",
+			"002.json",
+			"003.json",
+			"005.json",
+		]);
+		for (const id of [3, 5]) {
+			const name = `00${id}`;
+			const puzzle = await readFile(
+				path.join(dirs.puzzlesDir, `${name}.json`),
+				"utf8",
+			);
+			const meta = await readFile(
+				path.join(dirs.generationDir, `${name}.meta.json`),
+				"utf8",
+			);
+			expect(JSON.parse(puzzle)).toMatchObject({ id });
+			expect(JSON.parse(meta)).toMatchObject({ id });
+		}
 	});
 
 	it("writes nothing in a dry run", async () => {

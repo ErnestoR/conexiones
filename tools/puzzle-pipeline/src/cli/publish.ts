@@ -1,70 +1,99 @@
 import { execFileSync } from "node:child_process";
 import { parseArgs } from "node:util";
+import { formatIdList } from "../persistence/puzzles.js";
 
 const USAGE = `Usage: pnpm publish-puzzles [options]
 
-Stages new or changed files under puzzles/ and generation/, commits them with a
-message that lists the puzzle numbers, and pushes the current branch to the
-remote (never with --force).
+Stages new, changed and deleted files under puzzles/ and generation/, commits
+them with a message that lists the puzzle numbers, and pushes the current branch
+to the remote (never with --force). A deletion is what \`pnpm generate
+--replace-all\` leaves behind when the new set is smaller than the old one.
 
 Options:
   --remote <name>  Remote to push to (default: origin)
-  --dry-run        Print the git commands without running them
+  --dry-run        Print the files and the git commands without running them
   -h, --help       Show this help`;
 
 const PUZZLE_PATH = /^puzzles\/(\d{3,})\.json$/;
 const GENERATION_PATH = /^generation\/.+\.json$/;
 
+export type ChangeKind = "added" | "changed" | "deleted";
+
+export interface PublishChange {
+	path: string;
+	kind: ChangeKind;
+}
+
 export interface PublishPlan {
-	paths: string[];
-	puzzleIds: number[];
+	changes: PublishChange[];
+	/** The paths `git add` still has to stage; it rejects a deletion that is staged already. */
+	toStage: string[];
 	message: string;
 }
 
-function formatId(id: number): string {
-	return String(id).padStart(3, "0");
+const VERBS: [kind: ChangeKind, verb: string][] = [
+	["added", "add"],
+	["changed", "update"],
+	["deleted", "remove"],
+];
+
+/** `feat(puzzles): add puzzles 006-010`, `... update puzzles 001-005, remove puzzles 006-008`, or a metadata-only chore. */
+export function buildCommitMessage(
+	puzzleIds: Partial<Record<ChangeKind, readonly number[]>>,
+): string {
+	const parts = VERBS.flatMap(([kind, verb]) => {
+		const ids = puzzleIds[kind] ?? [];
+		return ids.length === 0
+			? []
+			: [`${verb} puzzle${ids.length === 1 ? "" : "s"} ${formatIdList(ids)}`];
+	});
+	return parts.length === 0
+		? "chore(generation): update puzzle generation metadata"
+		: `feat(puzzles): ${parts.join(", ")}`;
 }
 
-/** `feat(puzzles): add puzzles 006-010`, `... add puzzles 006, 007, 009`, or a metadata-only chore. */
-export function buildCommitMessage(puzzleIds: readonly number[]): string {
-	const ids = [...new Set(puzzleIds)].sort((a, b) => a - b);
-	if (ids.length === 0) {
-		return "chore(generation): update puzzle generation metadata";
+function changeKind(status: string): ChangeKind {
+	if (status.includes("D")) {
+		return "deleted";
 	}
-	if (ids.length === 1) {
-		return `feat(puzzles): add puzzle ${formatId(ids[0] ?? 0)}`;
-	}
-	const first = ids[0] ?? 0;
-	const last = ids[ids.length - 1] ?? 0;
-	const contiguous = last - first === ids.length - 1;
-	const list = contiguous
-		? `${formatId(first)}-${formatId(last)}`
-		: ids.map(formatId).join(", ");
-	return `feat(puzzles): add puzzles ${list}`;
+	return status === "??" || status.startsWith("A") ? "added" : "changed";
 }
 
-/** Parses `git status --porcelain=v1` output into the publishable paths. */
+/** Parses `git status --porcelain=v1 --no-renames` output into the publishable changes. */
 export function planPublish(porcelain: string): PublishPlan {
-	const paths: string[] = [];
-	const puzzleIds: number[] = [];
-	for (const rawLine of porcelain.split("\n")) {
-		if (rawLine.trim().length === 0) {
+	const kinds = new Map<string, ChangeKind>();
+	const toStage: string[] = [];
+	for (const line of porcelain.split("\n")) {
+		const status = line.slice(0, 2);
+		const filePath = line.slice(3);
+		if (!PUZZLE_PATH.test(filePath) && !GENERATION_PATH.test(filePath)) {
 			continue;
 		}
-		let filePath = rawLine.slice(3);
-		const renameIndex = filePath.indexOf(" -> ");
-		if (renameIndex >= 0) {
-			filePath = filePath.slice(renameIndex + 4);
-		}
-		const puzzleMatch = PUZZLE_PATH.exec(filePath);
-		if (puzzleMatch?.[1] !== undefined) {
-			paths.push(filePath);
-			puzzleIds.push(Number.parseInt(puzzleMatch[1], 10));
-		} else if (GENERATION_PATH.test(filePath)) {
-			paths.push(filePath);
+		// `git rm` followed by a new file with the same name is two lines: D, then ??.
+		kinds.set(
+			filePath,
+			kinds.get(filePath) === "deleted" ? "changed" : changeKind(status),
+		);
+		if (status[1] !== " ") {
+			toStage.push(filePath);
 		}
 	}
-	return { paths, puzzleIds, message: buildCommitMessage(puzzleIds) };
+	const puzzleIds: Record<ChangeKind, number[]> = {
+		added: [],
+		changed: [],
+		deleted: [],
+	};
+	for (const [filePath, kind] of kinds) {
+		const id = PUZZLE_PATH.exec(filePath)?.[1];
+		if (id !== undefined) {
+			puzzleIds[kind].push(Number.parseInt(id, 10));
+		}
+	}
+	return {
+		changes: [...kinds].map(([path, kind]) => ({ path, kind })),
+		toStage,
+		message: buildCommitMessage(puzzleIds),
+	};
 }
 
 function git(args: readonly string[], cwd: string): string {
@@ -99,6 +128,7 @@ function main(): number {
 			"status",
 			"--porcelain=v1",
 			"--untracked-files=all",
+			"--no-renames",
 			"--",
 			"puzzles",
 			"generation",
@@ -106,22 +136,22 @@ function main(): number {
 		repoRoot,
 	);
 	const plan = planPublish(porcelain);
-	if (plan.paths.length === 0) {
+	if (plan.changes.length === 0) {
 		console.log(
-			"Nothing to publish: puzzles/ and generation/ have no new or changed files.",
+			"Nothing to publish: puzzles/ and generation/ have no new, changed or deleted files.",
 		);
 		return 0;
 	}
 
 	const commands: string[][] = [
-		["add", "--", ...plan.paths],
+		...(plan.toStage.length > 0 ? [["add", "--", ...plan.toStage]] : []),
 		["commit", "-m", plan.message],
 		["push", "-u", values.remote, branch],
 	];
 	console.log(`Branch: ${branch}`);
-	console.log(`Files (${plan.paths.length}):`);
-	for (const filePath of plan.paths) {
-		console.log(`  ${filePath}`);
+	console.log(`Files (${plan.changes.length}):`);
+	for (const change of plan.changes) {
+		console.log(`  ${change.kind.padEnd(7)}  ${change.path}`);
 	}
 	for (const command of commands) {
 		const shown = `git ${command.map((part) => (part.includes(" ") ? JSON.stringify(part) : part)).join(" ")}`;

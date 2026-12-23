@@ -1,6 +1,13 @@
 import path from "node:path";
 import type { PuzzleGenerationMeta, RunLog } from "../pipeline/types.js";
-import { formatPuzzleId, writeJsonFile } from "./puzzles.js";
+import {
+	createJsonFile,
+	formatPuzzleId,
+	listNumberedFiles,
+	type NumberedFile,
+} from "./puzzles.js";
+
+const META_FILE = /^(\d{3,})\.meta\.json$/;
 
 export function createRunId(now: Date): string {
 	const stamp = now
@@ -15,6 +22,10 @@ export function puzzleMetaPath(generationDir: string, id: number): string {
 	return path.join(generationDir, `${formatPuzzleId(id)}.meta.json`);
 }
 
+export function listMetaFiles(generationDir: string): Promise<NumberedFile[]> {
+	return listNumberedFiles(generationDir, META_FILE);
+}
+
 export function runLogPath(generationDir: string, runId: string): string {
 	return path.join(generationDir, "runs", `${runId}.json`);
 }
@@ -24,7 +35,7 @@ export async function writePuzzleMeta(
 	meta: PuzzleGenerationMeta,
 ): Promise<string> {
 	const filePath = puzzleMetaPath(generationDir, meta.id);
-	await writeJsonFile(filePath, meta);
+	await createJsonFile(filePath, meta);
 	return filePath;
 }
 
@@ -33,6 +44,6 @@ export async function writeRunLog(
 	run: RunLog,
 ): Promise<string> {
 	const filePath = runLogPath(generationDir, run.runId);
-	await writeJsonFile(filePath, run);
+	await createJsonFile(filePath, run);
 	return filePath;
 }

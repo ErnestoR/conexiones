@@ -1,18 +1,16 @@
+import { createRunId, writeRunLog } from "../persistence/metadata.js";
 import {
-	createRunId,
-	writePuzzleMeta,
-	writeRunLog,
-} from "../persistence/metadata.js";
+	nextFreeId,
+	type OutputDirs,
+	saveAcceptedPuzzle,
+} from "../persistence/output.js";
 import {
 	addPuzzleToContext,
 	createContextState,
-	isPlaceholderId,
-	listPuzzleIds,
+	formatPuzzleId,
 	nextPuzzleId,
-	PLACEHOLDER_ID_MAX,
 	readExistingPuzzles,
 	toArchitectContext,
-	writePuzzleFile,
 } from "../persistence/puzzles.js";
 import { addCost } from "../provider/pricing.js";
 import { addUsage, EMPTY_USAGE } from "../provider/types.js";
@@ -29,6 +27,8 @@ export interface BatchOptions {
 	dryRun: boolean;
 	mock?: boolean;
 	runId?: string;
+	/** Where files go and ids continue from: the published folders unless `--replace-all` stages the batch. */
+	output?: OutputDirs;
 }
 
 export interface BatchResult {
@@ -37,13 +37,16 @@ export interface BatchResult {
 	results: PuzzleGenerationResult[];
 	lines: RunResultLine[];
 	totals: RunLog["totals"];
+	/** Null in a dry run, like `runLogPath`. */
+	runLog: RunLog | null;
 	runLogPath: string | null;
 }
 
 /**
- * Generates up to `count` puzzles with consecutive ids, continuing from the
- * highest published id. A failed puzzle does not consume an id. Accepted
- * puzzles immediately widen the avoid-lists for the rest of the batch.
+ * Generates up to `count` puzzles, continuing from the highest id in the
+ * output folders and never touching a file that is already there. A failed
+ * puzzle does not consume an id. The avoid-lists start from the published
+ * set, and each accepted puzzle widens them for the rest of the batch.
  */
 export async function runBatch(
 	deps: PipelineDeps,
@@ -58,7 +61,8 @@ export async function runBatch(
 	for (const warning of existing.warnings) {
 		logger.warn(warning);
 	}
-	const startingId = nextPuzzleId(await listPuzzleIds(config.puzzlesDir));
+	const output = options.output ?? config;
+	const startingId = await nextFreeId(output);
 	const state = createContextState(existing.puzzles);
 	logger.info(
 		`Run ${runId}: ${options.count} ${config.output.difficulty}${config.output.tiles === "pictogram" ? " pictogram" : ""} puzzle(s) starting at id ${startingId}, ${existing.puzzles.length} published puzzle(s) in context${
@@ -94,31 +98,33 @@ export async function runBatch(
 		};
 
 		if (result.ok) {
-			let puzzlePath: string | null = null;
-			let metaPath: string | null = null;
-			if (!options.dryRun) {
-				puzzlePath = await writePuzzleFile(config.puzzlesDir, result.puzzle);
-				metaPath = await writePuzzleMeta(config.generationDir, result.meta);
+			const saved = options.dryRun
+				? null
+				: await saveAcceptedPuzzle(output, result);
+			const id = saved?.puzzle.id ?? result.id;
+			if (saved) {
+				if (id !== result.id) {
+					logger.warn(
+						`[${formatPuzzleId(result.id)}] was taken during the run; saved as ${formatPuzzleId(id)}`,
+					);
+				}
 				logger.info(
-					`[${String(result.id).padStart(3, "0")}] wrote ${puzzlePath} and ${metaPath}`,
+					`[${formatPuzzleId(id)}] wrote ${saved.puzzlePath} and ${saved.metaPath}`,
 				);
 			}
 			addPuzzleToContext(state, result.puzzle);
 			lines.push({
-				id: result.id,
+				id,
 				ok: true,
 				attempts: summary.attemptsUsed,
 				score: summary.finalScore,
 				status: summary.reconciliationStatus,
 				costUsd: summary.costUsd,
-				puzzlePath,
-				metaPath,
+				puzzlePath: saved?.puzzlePath ?? null,
+				metaPath: saved?.metaPath ?? null,
 				rejectionReasons: [],
 			});
-			nextId += 1;
-			if (isPlaceholderId(nextId)) {
-				nextId = PLACEHOLDER_ID_MAX + 1;
-			}
+			nextId = nextPuzzleId([id]);
 			continue;
 		}
 
@@ -141,9 +147,10 @@ export async function runBatch(
 		}
 	}
 
+	let runLog: RunLog | null = null;
 	let runLogPath: string | null = null;
 	if (!options.dryRun) {
-		const runLog: RunLog = {
+		runLog = {
 			runId,
 			pipelineVersion: PIPELINE_VERSION,
 			startedAt: startedAt.toISOString(),
@@ -161,8 +168,8 @@ export async function runBatch(
 			),
 			totals,
 		};
-		runLogPath = await writeRunLog(config.generationDir, runLog);
+		runLogPath = await writeRunLog(output.generationDir, runLog);
 	}
 
-	return { runId, startingId, results, lines, totals, runLogPath };
+	return { runId, startingId, results, lines, totals, runLog, runLogPath };
 }

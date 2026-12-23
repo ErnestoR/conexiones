@@ -13,6 +13,7 @@ import {
 	type DifficultyTier,
 	type PictogramPuzzle,
 	type Puzzle,
+	pictogramLabels,
 	playablePuzzles,
 	puzzleSchema,
 	TIER_NAMES,
@@ -269,6 +270,7 @@ try {
 	await tierHeaderShots(browser);
 	await pictogramJourneys(browser);
 	await archiveLayoutJourney(browser);
+	await replacedPuzzleJourney(browser);
 	await reducedMotionJourney(browser);
 	if (VIDEO_DIR) await recordClip(browser);
 	console.log("✔ smoke passed");
@@ -1141,6 +1143,66 @@ async function archiveLayoutJourney(browser: Browser) {
 	console.log(
 		`✔ no archive row overflows from 320px up (${states.length} states x ${samples.length} kinds of puzzle, with and without Hoy, three-digit numbers)`,
 	);
+}
+
+/** After `generate --replace-all` a number can hold a new puzzle: the old one's save must not count as played. */
+async function replacedPuzzleJourney(browser: Browser) {
+	const [saved] = savedGame(other, "won");
+	if (other === puzzle || !saved) {
+		console.log("· one playable puzzle; replaced-puzzle journey not exercised");
+		return;
+	}
+	const context = await browser.newContext({
+		viewport: PHONE,
+		reducedMotion: "reduce",
+	});
+	const page = await context.newPage();
+	page.on("pageerror", (error) => {
+		throw error;
+	});
+	// Another puzzle's finished game under this puzzle's number, seeded once.
+	await page.addInitScript(
+		([key, value]) => {
+			if (!localStorage.getItem(key)) localStorage.setItem(key, value);
+		},
+		[`conexiones:puzzle:${puzzle.id}`, saved[1]] as const,
+	);
+	await page.goto(`${ORIGIN}${BASE}/archivo`);
+	await page
+		.getByRole("link", {
+			name: new RegExp(`^Rompecabezas #${puzzle.id}(?!\\d)`),
+		})
+		.getByText(ARCHIVE_STATES.none)
+		.waitFor();
+	await page.goto(`${ORIGIN}${BASE}/rompecabezas/${puzzle.id}`);
+	const board = page.getByLabel("Tablero");
+	await untilCount(
+		board.getByRole("button"),
+		16,
+		"the replaced puzzle's board",
+	);
+	for (const group of puzzle.groups) {
+		for (const word of group.words)
+			await board
+				.getByRole("button", {
+					name: pictogramLabels(puzzle)?.[word] ?? word,
+					exact: true,
+				})
+				.click();
+		await page.getByRole("button", { name: "Enviar" }).click();
+	}
+	const played = page
+		.getByRole("dialog")
+		.locator("div", { has: page.getByText("Jugados", { exact: true }) })
+		.last()
+		.locator("dd");
+	await played.waitFor();
+	expect(
+		(await played.textContent()) === "1",
+		`winning a replaced puzzle should count, got Jugados ${await played.textContent()}`,
+	);
+	console.log("✔ a replaced puzzle starts fresh and counts in the stats");
+	await context.close();
 }
 
 /** With prefers-reduced-motion the same solve happens with no movement at all. */
