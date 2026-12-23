@@ -18,7 +18,7 @@ pnpm build                                              # writes dist/client, en
 
 Ready means `dist/client/index.html`, `dist/client/404.html`, `dist/client/archivo/index.html` and one `dist/client/rompecabezas/<id>/index.html` per file in `puzzles/` exist.
 
-`pnpm smoke` starts its own static server on port 4173 (override with `PORT=...`) that mimics GitHub Pages, runs the journeys below, and stops the server. Nothing stays running. For manual poking, `pnpm preview` serves the build at http://localhost:4173/conexiones/.
+`pnpm smoke` starts its own static server on port 4173 (override with `PORT=...`) that mimics GitHub Pages, runs the journeys below, and stops the server. Nothing stays running. For manual poking, `pnpm preview` serves the build at http://localhost:4173/conexiones/. Set `VIDEO_DIR=<dir>` to also record a short WebM clip of a solve and a shuffle.
 
 ## Doctor
 
@@ -27,19 +27,21 @@ Run these before trusting any result:
 ```sh
 pnpm check                        # typecheck, lint, unit tests, puzzle validation
 ls dist/client/rompecabezas       # one folder per puzzle id
-lsof -i :4173                     # must be empty before `pnpm smoke`; kill only a process you started
+lsof -i :4173                     # another workspace's preview may hold it: run with PORT=<free port>, kill only a process you started
 ```
 
 ## Drive
 
 `scripts/smoke.ts` is the harness: a Playwright script with a Pages-like server. Handles that are stable:
 
-- Board: `getByLabel("Tablero")`, tiles are `getByRole("button", { name: "<Word>", exact: true })` inside it. Names are the stored word (`Bolígrafo`), not the uppercase rendering.
+- Board: `getByLabel("Tablero")`, tiles are `getByRole("button", { name: "<Word>", exact: true })` inside it. Names are the stored word (`Bolígrafo`), not the uppercase rendering. The selection is `getByRole("button", { pressed: true })`; a wrong guess keeps it, so clear it (`Deseleccionar todo`) before the next guess.
 - Controls: `getByRole("button", { name: "Enviar" | "Mezclar" | "Deseleccionar todo" })`.
 - Mistakes: `getByLabel("<n> de 4")` on the dots.
 - Toasts: `getByText("¡Casi!")`, `getByText("Ya lo intentaste")`, `getByText("Resultado copiado")`.
-- Solved bars show the group category (`getByText("Para escribir")`).
-- End screen: `getByRole("dialog")`, its `pre` holds the emoji grid, the list below shows each group's explanation.
+- Solved bars show the group category (`getByText("Para escribir")`); the newest bar is `board.locator("> div").first()` only for the first solve, bars stack in solve order above the tiles.
+- Motion: moves are Web Animations with `id === "flip"`; `page.clock` (installed before navigating) pauses the game's timers while `document.getAnimations()` is paused at a chosen time for a screenshot. Durations come from `src/components/motion.ts`. A context with `reducedMotion: "reduce"` must create no `flip` animation and no `CSSAnimation`.
+- Win: `[data-confetti]` mounts before the dialog; a loss never mounts it.
+- End screen: `getByRole("dialog")`; the result grid is `getByRole("list", { name: "Intentos" })` with one `Intento n: ...` listitem per guess, the list below shows each group's explanation. The emoji grid exists only in the shared text (clipboard in headless Chromium; grant `clipboard-read` and `clipboard-write` on the context).
 - Routes: `/conexiones/` (daily, client-only), `/conexiones/rompecabezas/<id>`, `/conexiones/archivo`. Append `?spa` to any URL on the smoke server to force the `404.html` fallback path.
 
 The script picks the first playable puzzle from `puzzles/` with the app's rule (`playablePuzzles` in `src/data/schema.ts`: placeholders 900-999 only while no real puzzle exists) and derives every word from its groups, so it keeps working when the real set lands or the placeholders are deleted.
@@ -49,8 +51,8 @@ Add a journey by extending `scripts/smoke.ts`; keep each step asserting on what 
 ## Evidence
 
 - `pnpm smoke` prints one `✔` line per journey and `✔ smoke passed`. A failure throws with the failing assertion and the page error.
-- The mid-game screenshot lands at `.context/tmp/smoke.png` (override with `SCREENSHOT=path`). For a report, copy it to `.context/` and embed it.
-- Persistence is proven by reloading and re-asserting, not by reading localStorage directly. Share text is proven from the end screen's emoji grid.
+- Screenshots land in `EVIDENCE_DIR` (default `.context/tmp`): `solve-flight.png` (tiles halfway to the first row), `wrong-shake.png` (kept selection, shake, dot popping out), `smoke.png` (mid-game), `win-confetti.png`, `end-screen.png`. With `VIDEO_DIR` set, a WebM clip of a solve and a shuffle is written there too. For a report, copy what you need to `.context/` and embed it.
+- Persistence is proven by reloading and re-asserting, not by reading localStorage directly. The result grid is proven from the dialog's row labels and the shared text from the clipboard after `Compartir`.
 - Standards: exercise the real player path (click tiles, press Enviar); capture the action and the resulting state; never pass by weakening an assertion.
 
 ## Cleanup
