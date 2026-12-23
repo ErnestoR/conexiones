@@ -4,6 +4,8 @@ import { useReducedMotion } from "./useReducedMotion";
 
 interface TileProps {
 	word: string;
+	/** Spanish name of the glyph on a pictogram tile, its accessible name; null on a text tile, which is named by its word. */
+	label: string | null;
 	selected: boolean;
 	shaking: boolean;
 	/** Delay of this tile's bounce after `Enviar`, or null when it is not bouncing. */
@@ -20,14 +22,35 @@ function sizeClass(word: string): string {
 }
 
 /** Look of a tile; shared with the ghosts that fade into a solved bar. */
-export function tileClasses(word: string, selected: boolean): string {
+export function tileClasses(
+	word: string,
+	selected: boolean,
+	pictogram: boolean,
+): string {
 	return [
-		"flex h-16 select-none items-center justify-center rounded-lg px-1 font-bold uppercase leading-tight sm:h-20 sm:text-base",
-		sizeClass(word),
+		"flex h-16 select-none items-center justify-center rounded-lg px-1 font-bold leading-tight sm:h-20",
+		pictogram ? "" : `uppercase sm:text-base ${sizeClass(word)}`,
 		selected
 			? "bg-stone-700 text-stone-50 dark:bg-stone-200 dark:text-stone-900"
 			: "bg-stone-200 text-stone-900 dark:bg-stone-700 dark:text-stone-50",
 	].join(" ");
+}
+
+/** What a tile shows: its word, or its glyph drawn large in the pictogram font, in the tile's text color. */
+export function TileFace({
+	word,
+	pictogram,
+}: {
+	word: string;
+	pictogram: boolean;
+}) {
+	return pictogram ? (
+		<span className="font-emoji font-synthesis-none text-[2.25rem] leading-none sm:text-[2.75rem]">
+			{word}
+		</span>
+	) : (
+		<span className="text-center break-words">{word}</span>
+	);
 }
 
 const SELECT_POP: Keyframe[] = [
@@ -51,6 +74,7 @@ const BOUNCE: Keyframe[] = [
 
 export function Tile({
 	word,
+	label,
 	selected,
 	shaking,
 	bounceDelay,
@@ -60,6 +84,7 @@ export function Tile({
 	const ref = useRef<HTMLButtonElement>(null);
 	const reduced = useReducedMotion();
 	const wasSelected = useRef(selected);
+	const pictogram = label !== null;
 
 	// A small pop when the tile becomes selected, not when it mounts selected.
 	useEffect(() => {
@@ -88,8 +113,9 @@ export function Tile({
 
 	return (
 		<button
+			aria-label={label ?? undefined}
 			aria-pressed={selected}
-			className={`${tileClasses(word, selected)} transition-transform duration-150 active:scale-95 motion-reduce:transition-none motion-reduce:active:scale-100 ${
+			className={`${tileClasses(word, selected, pictogram)} transition-transform duration-150 active:scale-95 motion-reduce:transition-none motion-reduce:active:scale-100 ${
 				selected ? "" : "hover:bg-stone-300 dark:hover:bg-stone-600"
 			}`}
 			data-word={word}
@@ -98,7 +124,7 @@ export function Tile({
 			ref={ref}
 			type="button"
 		>
-			<span className="text-center break-words">{word}</span>
+			<TileFace pictogram={pictogram} word={word} />
 		</button>
 	);
 }

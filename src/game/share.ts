@@ -15,12 +15,16 @@ export function emojiGrid(rows: readonly (readonly Difficulty[])[]): string {
 		.join("\n");
 }
 
-/** `Conexiones #id`, the tier, one emoji row per guess, the site URL. */
+/** `Conexiones #id`, with `· Pictogramas` on a pictogram puzzle, the tier, one emoji row per guess, the site URL. */
 export function shareText(
-	puzzle: Pick<Puzzle, "id" | "difficulty">,
+	puzzle: Pick<Puzzle, "id" | "difficulty" | "tiles">,
 	rows: readonly (readonly Difficulty[])[],
 ): string {
-	return `Conexiones #${puzzle.id}\nDificultad: ${TIER_NAMES[puzzle.difficulty]}\n${emojiGrid(rows)}\n${SITE_URL}`;
+	const header =
+		puzzle.tiles === "pictogram"
+			? `Conexiones #${puzzle.id} · Pictogramas`
+			: `Conexiones #${puzzle.id}`;
+	return `${header}\nDificultad: ${TIER_NAMES[puzzle.difficulty]}\n${emojiGrid(rows)}\n${SITE_URL}`;
 }
 
 export type ShareResult = "shared" | "copied" | "failed";

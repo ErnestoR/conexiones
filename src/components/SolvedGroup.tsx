@@ -3,11 +3,17 @@ import { DIFFICULTY_CLASSES } from "./levels";
 
 interface SolvedGroupProps {
 	group: Group;
+	/** Glyph names of a pictogram puzzle: the bar shows the four glyphs and reads their names; null on a text puzzle. */
+	labels: Readonly<Record<string, string>> | null;
 	/** Grow in: set while the group's tiles are fading into this bar. */
 	entering?: boolean;
 }
 
-export function SolvedGroup({ group, entering = false }: SolvedGroupProps) {
+export function SolvedGroup({
+	group,
+	labels,
+	entering = false,
+}: SolvedGroupProps) {
 	return (
 		<div
 			className={`flex h-16 flex-col items-center justify-center rounded-lg px-3 text-center sm:h-20 ${DIFFICULTY_CLASSES[group.difficulty]} ${
@@ -17,7 +23,23 @@ export function SolvedGroup({ group, entering = false }: SolvedGroupProps) {
 			<p className="text-sm font-bold uppercase sm:text-base">
 				{group.category}
 			</p>
-			<p className="text-xs uppercase sm:text-sm">{group.words.join(", ")}</p>
+			{labels ? (
+				<p className="mt-0.5">
+					<span
+						aria-hidden="true"
+						className="font-emoji font-synthesis-none flex justify-center gap-3 text-2xl leading-none sm:text-3xl"
+					>
+						{group.words.map((word) => (
+							<span key={word}>{word}</span>
+						))}
+					</span>
+					<span className="sr-only">
+						{group.words.map((word) => labels[word] ?? word).join(", ")}
+					</span>
+				</p>
+			) : (
+				<p className="text-xs uppercase sm:text-sm">{group.words.join(", ")}</p>
+			)}
 		</div>
 	);
 }

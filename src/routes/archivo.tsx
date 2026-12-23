@@ -144,9 +144,16 @@ function Archive() {
 									params={{ id: String(puzzle.id) }}
 									to="/rompecabezas/$id"
 								>
-									<span className="flex items-center gap-2 font-semibold">
-										Rompecabezas #{puzzle.id}
+									<span className="flex flex-wrap items-center gap-2 font-semibold">
+										<span className="whitespace-nowrap">
+											Rompecabezas #{puzzle.id}
+										</span>
 										<DifficultyIndicator tier={puzzle.difficulty} />
+										{puzzle.tiles === "pictogram" ? (
+											<span className="rounded-full bg-stone-200 px-2 py-0.5 text-xs font-bold text-stone-700 dark:bg-stone-700 dark:text-stone-200">
+												Pictogramas
+											</span>
+										) : null}
 										{puzzle.id === todayId ? (
 											<span className="rounded-full bg-amber-300 px-2 py-0.5 text-xs font-bold text-stone-900">
 												Hoy

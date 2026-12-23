@@ -10,6 +10,7 @@ Juega en <https://ernestor.github.io/conexiones/>.
 - Tienes cuatro errores. Si tres de cuatro palabras son correctas verás **¡Casi!**.
 - Los colores indican la dificultad: amarillo (fácil), verde, azul y morado (difícil).
 - En **Archivo** están todos los rompecabezas anteriores y un botón **Aleatorio**.
+- Algunos rompecabezas son especiales de **pictogramas**: las 16 fichas son dibujos en lugar de palabras. Los grupos se arman por lo que muestran o por sus nombres en español, que aparecen al terminar.
 
 ## Desarrollo
 
@@ -29,3 +30,7 @@ Los rompecabezas viven en `puzzles/NNN.json`, un archivo por rompecabezas. El fo
 ## Despliegue
 
 Cada push a `main` construye el sitio y lo publica en GitHub Pages con el flujo de trabajo en `.github/workflows/deploy.yml`.
+
+## Licencias
+
+Los pictogramas se dibujan con la fuente [Noto Emoji](https://fonts.google.com/noto/specimen/Noto+Emoji) de Google, bajo la [SIL Open Font License 1.1](./licenses/noto-emoji-OFL-1.1.txt); el sitio sirve solo el subconjunto de glifos que usan los rompecabezas publicados.

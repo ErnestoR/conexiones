@@ -9,18 +9,27 @@ describe("shareText", () => {
 			["purple", "purple", "purple", "purple"],
 		] as const;
 		expect(emojiGrid(rows)).toBe("🟨🟨🟨🟪\n🟩🟩🟩🟩\n🟪🟪🟪🟪");
-		expect(shareText({ id: 12, difficulty: "hard" }, rows)).toBe(
+		expect(shareText({ id: 12, difficulty: "hard", tiles: "text" }, rows)).toBe(
 			`Conexiones #12\nDificultad: difícil\n🟨🟨🟨🟪\n🟩🟩🟩🟩\n🟪🟪🟪🟪\n${SITE_URL}`,
 		);
 	});
 
 	it("names the puzzle's tier in Spanish", () => {
 		const rows = [["green", "green", "green", "green"]] as const;
-		expect(shareText({ id: 3, difficulty: "easy" }, rows)).toContain(
-			"\nDificultad: fácil\n",
-		);
-		expect(shareText({ id: 3, difficulty: "medium" }, rows)).toContain(
-			"\nDificultad: media\n",
+		expect(
+			shareText({ id: 3, difficulty: "easy", tiles: "text" }, rows),
+		).toContain("\nDificultad: fácil\n");
+		expect(
+			shareText({ id: 3, difficulty: "medium", tiles: "text" }, rows),
+		).toContain("\nDificultad: media\n");
+	});
+
+	it("marks a pictogram puzzle in the header line and keeps the grid", () => {
+		const rows = [["blue", "blue", "blue", "blue"]] as const;
+		expect(
+			shareText({ id: 8, difficulty: "medium", tiles: "pictogram" }, rows),
+		).toBe(
+			`Conexiones #8 · Pictogramas\nDificultad: media\n🟦🟦🟦🟦\n${SITE_URL}`,
 		);
 	});
 });

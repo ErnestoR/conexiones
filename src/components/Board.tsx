@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef } from "react";
 import type { Group } from "~/data/schema";
 import { EASE_OUT, FLIP_ID, MOTION } from "./motion";
 import { SolvedGroup } from "./SolvedGroup";
-import { Tile, tileClasses } from "./Tile";
+import { Tile, TileFace, tileClasses } from "./Tile";
 import { useReducedMotion } from "./useReducedMotion";
 
 interface BoardProps {
@@ -12,6 +12,8 @@ interface BoardProps {
 	merging: { group: Group; words: readonly string[] } | null;
 	/** Tiles in display order. */
 	words: readonly string[];
+	/** Glyph names of a pictogram puzzle, which turn every tile into a glyph; null on a text puzzle. */
+	labels: Readonly<Record<string, string>> | null;
 	selected: readonly string[];
 	shaking: readonly string[];
 	/** Tiles bouncing after `Enviar`, in selection order; the index sets the delay. */
@@ -29,6 +31,7 @@ export function Board({
 	solved,
 	merging,
 	words,
+	labels,
 	selected,
 	shaking,
 	bouncing,
@@ -38,6 +41,7 @@ export function Board({
 	const section = useRef<HTMLElement>(null);
 	const positions = useRef(new Map<string, Point>());
 	const reduced = useReducedMotion();
+	const pictogram = labels !== null;
 
 	// FLIP: after every commit, compare each tile's layout slot with the one it
 	// had and play the difference as a transform, so reorders (Mezclar, a group
@@ -82,22 +86,22 @@ export function Board({
 		>
 			{solved.map((group) => (
 				<div className="col-span-4" key={group.category}>
-					<SolvedGroup group={group} />
+					<SolvedGroup group={group} labels={labels} />
 				</div>
 			))}
 			{merging ? (
 				<div className="relative col-span-4" key={merging.group.category}>
-					<SolvedGroup entering group={merging.group} />
+					<SolvedGroup entering group={merging.group} labels={labels} />
 					<div
 						aria-hidden="true"
 						className="pointer-events-none absolute inset-0 grid grid-cols-4 gap-2"
 					>
 						{merging.words.map((word) => (
 							<div
-								className={`${tileClasses(word, true)} animate-merge motion-reduce:hidden`}
+								className={`${tileClasses(word, true, pictogram)} animate-merge motion-reduce:hidden`}
 								key={word}
 							>
-								<span className="text-center break-words">{word}</span>
+								<TileFace pictogram={pictogram} word={word} />
 							</div>
 						))}
 					</div>
@@ -112,6 +116,7 @@ export function Board({
 						}
 						disabled={disabled}
 						key={word}
+						label={labels ? (labels[word] ?? word) : null}
 						onToggle={onToggle}
 						selected={selected.includes(word)}
 						shaking={shaking.includes(word)}

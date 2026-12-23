@@ -1,10 +1,11 @@
-import type { Puzzle } from "~/data/schema";
+import type { PictogramPuzzle, Puzzle } from "~/data/schema";
 
 /** A small, obviously-structured puzzle for tests, in the puzzles/NNN.json shape. */
 export const testPuzzle: Puzzle = {
 	id: 1,
 	language: "es-MX",
 	difficulty: "easy",
+	tiles: "text",
 	words: [
 		"Rojo",
 		"Oro",
@@ -60,6 +61,94 @@ export const testPuzzle: Puzzle = {
 			type: "near-miss",
 			explanation:
 				"Tres palabras evocan el rojo pero pertenecen a grupos distintos.",
+		},
+	],
+	validation: {
+		uniqueWords: 16,
+		alternativeCompleteSolutionsFound: 0,
+		confidence: 1,
+		editorialNotes: "fixture de pruebas",
+	},
+};
+
+/** A pictogram puzzle for tests: every tile is one emoji glyph with its Spanish name in `labels`. */
+export const pictogramPuzzle: PictogramPuzzle = {
+	id: 2,
+	language: "es-MX",
+	difficulty: "medium",
+	tiles: "pictogram",
+	words: [
+		"🎸",
+		"🍎",
+		"🐶",
+		"🚗",
+		"🍌",
+		"🚲",
+		"🐱",
+		"🎹",
+		"🐭",
+		"🥁",
+		"🍇",
+		"🚀",
+		"⛵",
+		"🍓",
+		"🎺",
+		"🐰",
+	],
+	groups: [
+		{
+			difficulty: "yellow",
+			category: "Frutas",
+			mechanic: "categoría directa",
+			words: ["🍎", "🍌", "🍇", "🍓"],
+			explanation: "Todas son frutas.",
+		},
+		{
+			difficulty: "green",
+			category: "Mascotas",
+			mechanic: "categoría directa",
+			words: ["🐶", "🐱", "🐭", "🐰"],
+			explanation: "Animales que viven en casa.",
+		},
+		{
+			difficulty: "blue",
+			category: "Para viajar",
+			mechanic: "categoría directa",
+			words: ["🚗", "🚲", "🚀", "⛵"],
+			explanation: "Vehículos de tierra, aire y mar.",
+		},
+		{
+			difficulty: "purple",
+			category: "Instrumentos",
+			mechanic: "categoría directa",
+			words: ["🎸", "🎹", "🥁", "🎺"],
+			explanation: "Instrumentos musicales.",
+		},
+	],
+	labels: {
+		"🍎": "manzana",
+		"🍌": "plátano",
+		"🍇": "uvas",
+		"🍓": "fresa",
+		"🐶": "perro",
+		"🐱": "gato",
+		"🐭": "ratón",
+		"🐰": "conejo",
+		"🚗": "coche",
+		"🚲": "bicicleta",
+		"🚀": "cohete",
+		"⛵": "velero",
+		"🎸": "guitarra",
+		"🎹": "piano",
+		"🥁": "tambor",
+		"🎺": "trompeta",
+	},
+	misdirections: [
+		{
+			apparentCategory: "Cosas rojas",
+			words: ["🍎", "🍓", "🚗"],
+			type: "near-miss",
+			explanation: "Tres cosas que suelen ser rojas, pero no hay una cuarta.",
 		},
 	],
 	validation: {

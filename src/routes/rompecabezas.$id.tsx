@@ -1,6 +1,7 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { Game } from "~/components/Game";
 import { puzzles } from "~/data/puzzles";
+import { pictogramFontUrls } from "~/pictogramFont";
 
 export const Route = createFileRoute("/rompecabezas/$id")({
 	loader: ({ params }) => {
@@ -17,6 +18,17 @@ export const Route = createFileRoute("/rompecabezas/$id")({
 					: "Conexiones",
 			},
 		],
+		// The glyph font starts downloading with the page, not after the stylesheet asks for it.
+		links:
+			loaderData?.puzzle.tiles === "pictogram"
+				? pictogramFontUrls.map((href) => ({
+						rel: "preload",
+						as: "font",
+						type: "font/woff2",
+						href,
+						crossOrigin: "anonymous" as const,
+					}))
+				: [],
 	}),
 	notFoundComponent: () => (
 		<main className="mx-auto max-w-lg p-6 text-center">

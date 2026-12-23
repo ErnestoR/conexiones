@@ -12,10 +12,12 @@ import { DIFFICULTY_CLASSES } from "./levels";
 interface EndScreenProps {
 	won: boolean;
 	mistakes: number;
-	puzzle: Pick<Puzzle, "id" | "difficulty">;
+	puzzle: Pick<Puzzle, "id" | "difficulty" | "tiles">;
 	rows: readonly (readonly Difficulty[])[];
 	/** All four groups, easiest first, with their explanations. */
 	groups: readonly Group[];
+	/** Glyph names of a pictogram puzzle, listed next to each glyph so players learn them; null on a text puzzle. */
+	labels: Readonly<Record<string, string>> | null;
 	stats: Stats | null;
 	onShare: () => void;
 	onClose: () => void;
@@ -69,6 +71,7 @@ export function EndScreen({
 	puzzle,
 	rows,
 	groups,
+	labels,
 	stats,
 	onShare,
 	onClose,
@@ -86,6 +89,7 @@ export function EndScreen({
 				</h2>
 				<p className="mt-1 flex items-center justify-center gap-2 text-stone-600 dark:text-stone-400">
 					Conexiones #{puzzle.id}
+					{puzzle.tiles === "pictogram" ? " · Pictogramas" : ""}
 					<DifficultyIndicator showLabel tier={puzzle.difficulty} />
 				</p>
 				<ResultGrid rows={rows} />
@@ -136,7 +140,23 @@ export function EndScreen({
 							key={group.category}
 						>
 							<p className="text-sm font-bold uppercase">{group.category}</p>
-							<p className="text-xs uppercase">{group.words.join(", ")}</p>
+							{labels ? (
+								<ul className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-xs">
+									{group.words.map((word) => (
+										<li className="flex items-center gap-1" key={word}>
+											<span
+												aria-hidden="true"
+												className="font-emoji font-synthesis-none text-xl leading-none"
+											>
+												{word}
+											</span>
+											<span className="uppercase">{labels[word] ?? word}</span>
+										</li>
+									))}
+								</ul>
+							) : (
+								<p className="text-xs uppercase">{group.words.join(", ")}</p>
+							)}
 							<p className="mt-1 text-sm">{group.explanation}</p>
 						</li>
 					))}

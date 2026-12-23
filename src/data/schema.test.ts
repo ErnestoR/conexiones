@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { testPuzzle } from "~/game/fixtures";
+import { pictogramPuzzle, testPuzzle } from "~/game/fixtures";
 import {
 	filenameForId,
 	idFromFilename,
 	normalizeWord,
+	type PictogramPuzzle,
+	puzzleSchema,
 	validatePuzzleFile,
 	validatePuzzleFiles,
 } from "./schema";
@@ -169,5 +171,127 @@ describe("playablePuzzles", () => {
 			{ id: 1 },
 			{ id: 2 },
 		]);
+	});
+});
+
+describe("pictogram puzzles", () => {
+	type Words = PictogramPuzzle["groups"][number]["words"];
+	/** The fixture with one glyph swapped everywhere it appears. */
+	function replaceGlyph(from: string, to: string): PictogramPuzzle {
+		const swap = (word: string) => (word === from ? to : word);
+		return {
+			...pictogramPuzzle,
+			words: pictogramPuzzle.words.map(swap),
+			groups: pictogramPuzzle.groups.map((g) => ({
+				...g,
+				words: g.words.map(swap) as unknown as Words,
+			})) as unknown as PictogramPuzzle["groups"],
+			labels: Object.fromEntries(
+				Object.entries(pictogramPuzzle.labels).map(([glyph, label]) => [
+					swap(glyph),
+					label,
+				]),
+			),
+			misdirections: pictogramPuzzle.misdirections.map((m) => ({
+				...m,
+				words: m.words.map(swap),
+			})),
+		};
+	}
+
+	it("accepts the pictogram fixture and reads a file without `tiles` as a text puzzle", () => {
+		expect(validatePuzzleFile("002.json", pictogramPuzzle)).toEqual([]);
+		const { tiles, ...legacy } = testPuzzle;
+		expect(tiles).toBe("text");
+		expect(validatePuzzleFile("001.json", legacy)).toEqual([]);
+		expect(puzzleSchema.parse(legacy).tiles).toBe("text");
+	});
+
+	it("are always medium", () => {
+		expect(
+			messages("002.json", { ...pictogramPuzzle, difficulty: "hard" }),
+		).toEqual(["pictogram puzzles are always medium; got hard"]);
+	});
+
+	it("require every entry to be one glyph the font draws", () => {
+		expect(messages("002.json", replaceGlyph("🍎", "🍎🍌"))).toEqual([
+			expect.stringContaining("2 characters"),
+		]);
+		expect(messages("002.json", replaceGlyph("🍎", "Pera"))).toEqual([
+			expect.stringContaining("4 characters"),
+		]);
+		expect(messages("002.json", replaceGlyph("🍎", "🐦‍🔥"))).toEqual([
+			expect.stringContaining("emoji sequence"),
+		]);
+		expect(
+			messages("002.json", replaceGlyph("🍎", String.fromCodePoint(0x1f7f1))),
+		).toEqual([expect.stringContaining("is not in")]);
+	});
+
+	it("treat two glyphs that differ only by a presentation selector as duplicates", () => {
+		const puzzle = replaceGlyph("🍌", "☎");
+		expect(messages("002.json", replaceGlyph("🍎", "☎️"))).toEqual([]);
+		expect(
+			messages("002.json", {
+				...replaceGlyph("🍎", "☎️"),
+				words: puzzle.words.map((w) =>
+					w === "🍌" ? "☎" : w === "🍎" ? "☎️" : w,
+				),
+				groups: replaceGlyph("🍎", "☎️").groups.map((g) => ({
+					...g,
+					words: g.words.map((w) => (w === "🍌" ? "☎" : w)) as unknown as Words,
+				})) as unknown as PictogramPuzzle["groups"],
+				labels: { ...replaceGlyph("🍎", "☎️").labels, "☎": "teléfono" },
+			}),
+		).toContainEqual(expect.stringContaining('"☎" duplicates "☎️"'));
+	});
+
+	it("require a non-empty, unique label for every glyph and nothing else", () => {
+		const { "🍎": _apple, ...missing } = pictogramPuzzle.labels;
+		expect(
+			messages("002.json", { ...pictogramPuzzle, labels: missing }),
+		).toEqual(['"🍎" has no label']);
+		expect(
+			messages("002.json", {
+				...pictogramPuzzle,
+				labels: { ...pictogramPuzzle.labels, "🦒": "jirafa" },
+			}),
+		).toEqual(['label "jirafa" names "🦒", which is not in the puzzle']);
+		expect(
+			messages("002.json", {
+				...pictogramPuzzle,
+				labels: { ...pictogramPuzzle.labels, "🍌": "Manzana" },
+			}),
+		).toEqual(['label "Manzana" (🍌) duplicates "manzana"']);
+		expect(
+			messages("002.json", {
+				...pictogramPuzzle,
+				labels: { ...pictogramPuzzle.labels, "🍌": "" },
+			}),
+		).toEqual([expect.stringContaining("labels.🍌")]);
+		expect(
+			messages("002.json", {
+				...pictogramPuzzle,
+				labels: { ...pictogramPuzzle.labels, "🍌": " plátano" },
+			}),
+		).toEqual([expect.stringContaining("surrounding whitespace")]);
+	});
+
+	it("never mix words and pictograms", () => {
+		expect(
+			messages("001.json", { ...testPuzzle, labels: { Pera: "pera" } }),
+		).toEqual([expect.stringContaining("pictogram puzzles only")]);
+		expect(
+			messages("001.json", {
+				...testPuzzle,
+				words: testPuzzle.words.map((w) => (w === "Pera" ? "🍐" : w)),
+				groups: testPuzzle.groups.map((g) => ({
+					...g,
+					words: g.words.map((w) =>
+						w === "Pera" ? "🍐" : w,
+					) as unknown as Words,
+				})) as unknown as PictogramPuzzle["groups"],
+			}),
+		).toEqual([expect.stringContaining("never mixes words and pictograms")]);
 	});
 });
