@@ -1,0 +1,552 @@
+{
+	"id": 5,
+	"createdAt": "2026-12-23T04:51:58.847Z",
+	"runId": "2026-12-23T04-42-54Z-3n5p",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v1"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 90.9,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 14221,
+			"cacheReadInputTokens": 7262,
+			"cacheCreationInputTokens": 6720
+		},
+		"costUsd": 0.339656,
+		"latencyMs": 128848
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-23T04:49:49.997Z",
+			"finishedAt": "2026-12-23T04:51:58.846Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 10967,
+					"cacheReadInputTokens": 3356,
+					"cacheCreationInputTokens": 1290
+				},
+				"costUsd": 0.230339,
+				"latencyMs": 98243,
+				"requestId": "8cfb243d-bb50-4a42-b1db-1e99a37d8c6f",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Gato",
+					"Pinza",
+					"Guerra",
+					"Martillo",
+					"Oveja",
+					"Resorte",
+					"Llave",
+					"Calabazas",
+					"Sierra",
+					"Alas",
+					"Dado",
+					"Burro",
+					"Foca",
+					"Basta",
+					"Cuerda",
+					"Taladro"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Herramientas",
+						"mechanic": "Conexión semántica directa, con más candidatas aparentes que lugares",
+						"words": [
+							"Martillo",
+							"Sierra",
+							"Llave",
+							"Taladro"
+						],
+						"explanation": "Las cuatro son herramientas de taller. Pinza, Gato y Dado también podrían estar en la caja, pero cada una hace falta en otro grupo."
+					},
+					{
+						"difficulty": "green",
+						"category": "Juegos de la infancia mexicana",
+						"mechanic": "Conexión cultural mediante significados secundarios",
+						"words": [
+							"Gato",
+							"Burro",
+							"Resorte",
+							"Basta"
+						],
+						"explanation": "El gato se juega con cruces y círculos; el burro, saltando sobre un compañero agachado; el resorte, brincando un elástico; y el basta, escribiendo palabras con una misma letra."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Dar ___",
+						"mechanic": "Palabras que completan una expresión idiomática",
+						"words": [
+							"Cuerda",
+							"Alas",
+							"Guerra",
+							"Calabazas"
+						],
+						"explanation": "Dar cuerda (animar a alguien a seguir), dar alas (alentar), dar guerra (causar molestias) y dar calabazas (rechazar a un pretendiente)."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Cambia una letra y obtén una parte del cuerpo",
+						"mechanic": "Sustitución de exactamente una letra",
+						"words": [
+							"Oveja",
+							"Foca",
+							"Pinza",
+							"Dado"
+						],
+						"explanation": "Oveja → oreja, foca → boca, pinza → panza y dado → dedo."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Animales",
+						"words": [
+							"Oveja",
+							"Foca",
+							"Gato",
+							"Burro"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro son animales, pero elegirlos deja sin completar los juegos infantiles y las palabras que esconden una parte del cuerpo."
+					},
+					{
+						"apparentCategory": "Lo que hay en la caja del mecánico",
+						"words": [
+							"Gato",
+							"Dado",
+							"Pinza",
+							"Llave"
+						],
+						"type": "false-group",
+						"explanation": "El gato levanta el coche y el dado aprieta tuercas, así que el grupo es defendible. Sin embargo, quita dos piezas al grupo morado y una al verde, que no tienen reemplazo."
+					},
+					{
+						"apparentCategory": "Juegos de saltar",
+						"words": [
+							"Cuerda",
+							"Resorte",
+							"Burro"
+						],
+						"type": "near-miss",
+						"explanation": "Se salta la cuerda, el resorte y el burro, pero no hay un cuarto juego de saltar. Además, Cuerda es indispensable para «Dar ___»."
+					},
+					{
+						"apparentCategory": "Pez ___",
+						"words": [
+							"Martillo",
+							"Sierra",
+							"Gato"
+						],
+						"type": "near-miss",
+						"explanation": "Existen el pez martillo, el pez sierra y el pez gato. La presencia de Foca refuerza la pista marina, pero «pez foca» no existe."
+					},
+					{
+						"apparentCategory": "Animal, herramienta o juego",
+						"words": [
+							"Gato"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser un animal, el aparato para levantar un coche o el juego de cruces y círculos. Solo el último sentido resuelve el tablero."
+					},
+					{
+						"apparentCategory": "Herramienta o palabra transformable",
+						"words": [
+							"Pinza"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece una herramienta más, pero hace falta para formar «panza»."
+					},
+					{
+						"apparentCategory": "Juego, herramienta o palabra transformable",
+						"words": [
+							"Dado"
+						],
+						"type": "ambiguous",
+						"explanation": "Sugiere juegos de mesa y también es una pieza para apretar tuercas, pero su lugar depende de que se convierte en «dedo»."
+					},
+					{
+						"apparentCategory": "Juego infantil o expresión con «dar»",
+						"words": [
+							"Cuerda"
+						],
+						"type": "ambiguous",
+						"explanation": "Encaja con los juegos de patio, pero sin ella «Dar ___» se queda con solo tres palabras."
+					},
+					{
+						"apparentCategory": "Animal o juego",
+						"words": [
+							"Burro"
+						],
+						"type": "ambiguous",
+						"explanation": "Refuerza la falsa categoría de animales, aunque aquí es el juego de saltar."
+					},
+					{
+						"apparentCategory": "Orden o exclamación",
+						"words": [
+							"Basta"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece una forma del verbo «bastar» o un grito para detener algo, pero debe leerse como el nombre de un juego."
+					},
+					{
+						"apparentCategory": "Animales",
+						"words": [
+							"Oveja",
+							"Foca"
+						],
+						"type": "reinterpretation",
+						"explanation": "Su significado como animales no importa: hay que fijarse en su ortografía y cambiar una letra para obtener «oreja» y «boca»."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "El grupo morado queda fijo: solo Oveja, Foca, Pinza y Dado se convierten en una parte del cuerpo al cambiar una letra. El azul también: solo Cuerda, Alas, Guerra y Calabazas completan de forma natural «Dar ___». Entre las ocho palabras restantes, Gato es la principal duda, pero Martillo, Sierra, Llave y Taladro no son juegos infantiles, así que debe ir en el verde. Se descartaron Pato y Lata porque ambas pueden formar «pata», y Bolas porque puede formar «bocas»; habrían abierto soluciones alternativas en el grupo morado. El amarillo es sencillo por su tema, pero tiene siete candidatas aparentes, por lo que conviene resolver antes otros grupos."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": [],
+				"warnings": []
+			},
+			"boardSeed": "conexiones:5:1",
+			"board": [
+				"Guerra",
+				"Dado",
+				"Resorte",
+				"Burro",
+				"Oveja",
+				"Sierra",
+				"Calabazas",
+				"Taladro",
+				"Cuerda",
+				"Llave",
+				"Martillo",
+				"Basta",
+				"Alas",
+				"Gato",
+				"Foca",
+				"Pinza"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2048,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 730
+				},
+				"costUsd": 0.047219,
+				"latencyMs": 18907,
+				"requestId": "344aa346-2800-49b9-8511-0a13c89b10da",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"SIERRA",
+							"TALADRO",
+							"LLAVE",
+							"MARTILLO"
+						],
+						"category": "Herramientas",
+						"explanation": "Herramientas comunes de taller o caja de herramientas.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"RESORTE",
+							"BURRO",
+							"BASTA",
+							"GATO"
+						],
+						"category": "Juegos infantiles",
+						"explanation": "Juegos tradicionales de patio o de papel y lápiz en México: el resorte, el burro (burro castigado), basta y gato.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"GUERRA",
+							"CALABAZAS",
+							"CUERDA",
+							"ALAS"
+						],
+						"category": "Dar ___",
+						"explanation": "Completan expresiones con 'dar': dar guerra (molestar), dar calabazas (rechazar), dar cuerda (animar o hacer hablar), dar alas (alentar).",
+						"confidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"DADO",
+							"OVEJA",
+							"FOCA",
+							"PINZA"
+						],
+						"category": "Partes del cuerpo con una letra cambiada",
+						"explanation": "DADO→DEDO, OVEJA→OREJA, FOCA→BOCA, PINZA→PANZA.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.96,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"BURRO",
+							"OVEJA",
+							"GATO",
+							"FOCA"
+						],
+						"apparentCategory": "Animales",
+						"whyRejected": "Son exactamente cuatro animales, pero al agruparlos DADO y PINZA pierden su grupo de letra cambiada, y RESORTE y BASTA se quedan sin suficientes juegos."
+					},
+					{
+						"words": [
+							"GATO",
+							"PINZA",
+							"DADO",
+							"LLAVE",
+							"MARTILLO",
+							"SIERRA",
+							"TALADRO"
+						],
+						"apparentCategory": "Herramientas",
+						"whyRejected": "Hay siete candidatos. GATO (hidráulico) se necesita en juegos; PINZA y DADO (de matraca) se necesitan para PANZA y DEDO."
+					},
+					{
+						"words": [
+							"CUERDA",
+							"RESORTE",
+							"GATO",
+							"BURRO",
+							"BASTA",
+							"DADO"
+						],
+						"apparentCategory": "Juegos",
+						"whyRejected": "CUERDA (saltar la cuerda) hace falta para completar 'dar ___', que solo tiene otras tres entradas claras; DADO es un objeto de juego, no un juego, y se necesita para DEDO."
+					},
+					{
+						"words": [
+							"GUERRA",
+							"SIERRA"
+						],
+						"apparentCategory": "Palabras que riman o se parecen (-ERRA)",
+						"whyRejected": "Solo hay dos entradas con esa terminación."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"CALABAZAS"
+						],
+						"reason": "'Dar calabazas' se entiende en Latinoamérica, pero es más habitual en España; en México es más común 'batear' o 'mandar a volar'. Es una objeción menor."
+					}
+				],
+				"invalidCategories": [],
+				"notes": "Partición esencialmente única: OVEJA y FOCA fijan el grupo de letra cambiada, y GUERRA, CALABAZAS y ALAS obligan a incluir CUERDA. RESORTE, BASTA y GATO como nombres de juegos son muy mexicanos; en otros países se dice elástico, tutifruti o stop, y tres en raya o tatetí."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Herramientas",
+						"solverCategory": "Herramientas",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Juegos de la infancia mexicana",
+						"solverCategory": "Juegos infantiles",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Dar ___",
+						"solverCategory": "Dar ___",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Cambia una letra y obtén una parte del cuerpo",
+						"solverCategory": "Partes del cuerpo con una letra cambiada",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "blue",
+						"words": [
+							"CALABAZAS"
+						],
+						"reason": "'Dar calabazas' se entiende en Latinoamérica, pero es más habitual en España; en México es más común 'batear' o 'mandar a volar'. Es una objeción menor."
+					}
+				],
+				"solverConfidence": 0.96
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "4cc3efa737544d151ad694078cb4d06856c75f0720449c2bbbd6fd400ad632eb",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1206,
+					"cacheReadInputTokens": 1852,
+					"cacheCreationInputTokens": 4700
+				},
+				"costUsd": 0.062098,
+				"latencyMs": 11698,
+				"requestId": "d4b7aba7-8aec-46c2-b74d-6d268314479a",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 91,
+					"solutionUniqueness": 96,
+					"misdirectionQuality": 90,
+					"categoryOriginality": 80,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 93
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Strong board; keep all four groups. No revision is required.\n\nUniqueness: the purple group is locked, since only OVEJA→oreja, FOCA→boca, PINZA→panza and DADO→dedo work with exactly one substitution. GUERRA, ALAS and CALABAZAS force CUERDA into «Dar ___». GATO must then join RESORTE, BURRO and BASTA, because MARTILLO, SIERRA, LLAVE and TALADRO are not games. The blind solver reached the same partition and found no alternative.\n\nMisdirection: the animal set (OVEJA, FOCA, GATO, BURRO) is an excellent exact false four that breaks two groups. The seven apparent tools and CUERDA as a jumping game add interference across all groups.\n\nMinor reservation: «dar calabazas» is more frequent in Spain, and Mexican speakers more often say «batear» or «mandar a volar». It is still widely understood in Latin America, is a standard idiom, and is not Spain-only, so the reconciliation flag does not invalidate the blue group. If you want a more local register, you could replace CALABAZAS with another natural «dar ___» complement, but recheck it against purple. Avoid LATA, which can become «pata».\n\nRegional note: RESORTE, BASTA and GATO are distinctly Mexican game names. That is fine because the category is explicitly «Juegos de la infancia mexicana»; keep that wording.\n\nOriginality: «Herramientas» is a plain semantic set, but it is suitable for yellow and does useful work as a decoy pool."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 91,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 90,
+					"categoryOriginality": 80,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 93
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 90.9,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 14221,
+				"cacheReadInputTokens": 7262,
+				"cacheCreationInputTokens": 6720
+			},
+			"costUsd": 0.339656,
+			"latencyMs": 128848
+		}
+	]
+}

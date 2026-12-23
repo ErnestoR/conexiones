@@ -1,0 +1,598 @@
+{
+	"id": 2,
+	"createdAt": "2026-12-23T04:46:11.303Z",
+	"runId": "2026-12-23T04-42-54Z-3n5p",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v1"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 91,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 11322,
+			"cacheReadInputTokens": 7262,
+			"cacheCreationInputTokens": 6947
+		},
+		"costUsd": 0.283492,
+		"latencyMs": 97569
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-23T04:44:33.733Z",
+			"finishedAt": "2026-12-23T04:46:11.302Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 7999,
+					"cacheReadInputTokens": 3356,
+					"cacheCreationInputTokens": 1156
+				},
+				"costUsd": 0.169907,
+				"latencyMs": 67322,
+				"requestId": "9f08fee5-2519-48aa-be95-69d44ecab3a1",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Crucero",
+					"Perro",
+					"Manzana",
+					"Puma",
+					"Gallo",
+					"Pera",
+					"Pluma",
+					"Granada",
+					"Tanque",
+					"Mango",
+					"Cabra",
+					"Medio",
+					"Sandía",
+					"Paja",
+					"Cuadra",
+					"Palo"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Frutas",
+						"mechanic": "Conexión semántica directa con un quinto candidato señuelo",
+						"words": [
+							"Manzana",
+							"Granada",
+							"Sandía",
+							"Mango"
+						],
+						"explanation": "Las cuatro son frutas. La pera también lo es, pero hace falta en otro grupo."
+					},
+					{
+						"difficulty": "green",
+						"category": "Categorías de peso en el boxeo",
+						"mechanic": "Significado secundario en un contexto deportivo",
+						"words": [
+							"Pluma",
+							"Paja",
+							"Medio",
+							"Crucero"
+						],
+						"explanation": "Peso pluma, peso paja, peso medio y peso crucero son divisiones del boxeo. El peso gallo también existe, pero «Gallo» hace falta en otro grupo."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Pata de ___",
+						"mechanic": "Palabras que completan una expresión",
+						"words": [
+							"Perro",
+							"Cabra",
+							"Gallo",
+							"Palo"
+						],
+						"explanation": "Pata de perro (persona a la que le encanta andar en la calle o viajar), pata de cabra (barreta), pata de gallo (arruga junto al ojo) y pata de palo (la del pirata)."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Agrega ES al inicio y forma otra palabra",
+						"mechanic": "Transformación estructural: añadir las letras ES al principio",
+						"words": [
+							"Puma",
+							"Pera",
+							"Tanque",
+							"Cuadra"
+						],
+						"explanation": "ES + puma = espuma; ES + pera = espera; ES + tanque = estanque; ES + cuadra = escuadra."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Cosas de guerra",
+						"words": [
+							"Tanque",
+							"Granada",
+							"Crucero"
+						],
+						"type": "near-miss",
+						"explanation": "Un vehículo blindado, un explosivo y un buque militar sugieren un grupo bélico, pero no hay una cuarta palabra y cada una pertenece a un grupo distinto."
+					},
+					{
+						"apparentCategory": "Partes de la ciudad",
+						"words": [
+							"Manzana",
+							"Cuadra",
+							"Crucero"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres se usan para dar direcciones en la calle, pero falta la cuarta y cada una pertenece a un grupo distinto."
+					},
+					{
+						"apparentCategory": "Cartas de la lotería mexicana",
+						"words": [
+							"Gallo",
+							"Pera",
+							"Sandía"
+						],
+						"type": "near-miss",
+						"explanation": "El gallo, la pera y la sandía son cartas de la lotería tradicional, pero ninguna otra palabra del tablero lo es."
+					},
+					{
+						"apparentCategory": "Animales",
+						"words": [
+							"Perro",
+							"Gallo",
+							"Cabra",
+							"Puma"
+						],
+						"type": "false-group",
+						"explanation": "Son exactamente cuatro animales, pero elegirlos deja sin cuarta palabra al grupo de ES y deja a «Palo» sin lugar."
+					},
+					{
+						"apparentCategory": "Frutas",
+						"words": [
+							"Manzana",
+							"Granada",
+							"Sandía",
+							"Pera"
+						],
+						"type": "false-group",
+						"explanation": "Son cuatro frutas legítimas, pero usar «Pera» aquí deja incompleto el grupo de ES, porque «Mango» no puede sustituirla."
+					},
+					{
+						"apparentCategory": "Categorías de peso en el boxeo",
+						"words": [
+							"Gallo",
+							"Pluma",
+							"Paja",
+							"Medio"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro son divisiones reales, pero usar «Gallo» aquí deja incompleto «Pata de ___», porque «Crucero» no completa esa expresión."
+					},
+					{
+						"apparentCategory": "La granja",
+						"words": [
+							"Gallo",
+							"Cabra",
+							"Paja",
+							"Cuadra"
+						],
+						"type": "red-herring",
+						"explanation": "Animales de corral, paja y una cuadra en el sentido de caballeriza forman una escena rural convincente, pero cruzan tres grupos distintos."
+					},
+					{
+						"apparentCategory": "Animales, boxeo, lotería o Pata de ___",
+						"words": [
+							"Gallo"
+						],
+						"type": "ambiguous",
+						"explanation": "Es ave, división de boxeo y carta de lotería, pero solo resuelve el tablero como «pata de gallo»."
+					},
+					{
+						"apparentCategory": "Frutas, lotería o palabras con ES",
+						"words": [
+							"Pera"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece una fruta más, pero es indispensable para formar «espera»."
+					},
+					{
+						"apparentCategory": "Calle, guerra o boxeo",
+						"words": [
+							"Crucero"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser un cruce de calles, un barco o una división de boxeo; esta última es la lectura correcta."
+					},
+					{
+						"apparentCategory": "Frutas o partes de la ciudad",
+						"words": [
+							"Manzana"
+						],
+						"type": "ambiguous",
+						"explanation": "Junto a «Cuadra» parece un bloque de casas, pero aquí es simplemente la fruta."
+					},
+					{
+						"apparentCategory": "Frutas o cosas de guerra",
+						"words": [
+							"Granada"
+						],
+						"type": "ambiguous",
+						"explanation": "Junto a «Tanque» parece un explosivo, pero aquí es la fruta."
+					},
+					{
+						"apparentCategory": "Calle, granja o palabras con ES",
+						"words": [
+							"Cuadra"
+						],
+						"type": "ambiguous",
+						"explanation": "Sugiere una distancia en la calle o una caballeriza, pero su lugar depende de que forma «escuadra»."
+					},
+					{
+						"apparentCategory": "Vehículo militar o depósito",
+						"words": [
+							"Tanque"
+						],
+						"type": "reinterpretation",
+						"explanation": "Hay que dejar de pensar en el objeto y fijarse en la escritura: con ES al inicio se convierte en «estanque»."
+					},
+					{
+						"apparentCategory": "Felino o marca deportiva",
+						"words": [
+							"Puma"
+						],
+						"type": "reinterpretation",
+						"explanation": "No importa el animal ni la marca, sino sus letras: con ES al inicio se convierte en «espuma»."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.94,
+					"editorialNotes": "La solución queda forzada por dos grupos sin candidatos sobrantes. Solo «Puma», «Pera», «Tanque» y «Cuadra» forman otra palabra al agregar ES, y solo «Perro», «Cabra», «Gallo» y «Palo» completan una expresión usual con «Pata de ___». Eso saca a «Pera» de las frutas y a «Gallo» del boxeo, y deja exactamente cuatro palabras en cada uno de esos grupos. Se descartó «Mosca» como división de boxeo porque «pata de mosca» podía abrir una segunda solución. «Pata de perro» es una expresión muy mexicana; las otras tres del grupo son de uso más amplio y ayudan a deducirla."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": [],
+				"warnings": []
+			},
+			"boardSeed": "conexiones:2:1",
+			"board": [
+				"Sandía",
+				"Puma",
+				"Pluma",
+				"Mango",
+				"Gallo",
+				"Crucero",
+				"Perro",
+				"Cuadra",
+				"Tanque",
+				"Cabra",
+				"Manzana",
+				"Medio",
+				"Paja",
+				"Pera",
+				"Granada",
+				"Palo"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2110,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 728
+				},
+				"costUsd": 0.048443,
+				"latencyMs": 19030,
+				"requestId": "9e04c5a3-cc40-4999-8213-507b996d6316",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"SANDÍA",
+							"MANGO",
+							"MANZANA",
+							"GRANADA"
+						],
+						"category": "Frutas",
+						"explanation": "Las cuatro son frutas comunes. PERA también lo es, pero se necesita en el grupo de ES-.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"PLUMA",
+							"CRUCERO",
+							"MEDIO",
+							"PAJA"
+						],
+						"category": "Categorías de peso en el boxeo",
+						"explanation": "Peso pluma, peso crucero, peso medio y peso paja. GALLO también cabe, pero se necesita en 'Pata de ___'.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"GALLO",
+							"PERRO",
+							"CABRA",
+							"PALO"
+						],
+						"category": "Pata de ___",
+						"explanation": "Pata de gallo (arrugas o estampado), pata de perro (persona callejera o viajera, en México), pata de cabra (palanca) y pata de palo (prótesis de pirata).",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"PUMA",
+							"CUADRA",
+							"TANQUE",
+							"PERA"
+						],
+						"category": "Forman otra palabra al anteponer ES-",
+						"explanation": "ESPUMA, ESCUADRA, ESTANQUE y ESPERA.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"PUMA",
+							"GALLO",
+							"PERRO",
+							"CABRA"
+						],
+						"apparentCategory": "Animales",
+						"whyRejected": "Deja a PALO sin grupo; además, PUMA hace falta para ES- (ESPUMA)."
+					},
+					{
+						"words": [
+							"SANDÍA",
+							"MANGO",
+							"MANZANA",
+							"PERA",
+							"GRANADA"
+						],
+						"apparentCategory": "Frutas",
+						"whyRejected": "Son cinco candidatas; solo PERA funciona con ES- (ESPERA)."
+					},
+					{
+						"words": [
+							"PLUMA",
+							"GALLO",
+							"CRUCERO",
+							"MEDIO",
+							"PAJA"
+						],
+						"apparentCategory": "Pesos del boxeo",
+						"whyRejected": "Son cinco candidatas; solo GALLO completa 'Pata de ___'."
+					},
+					{
+						"words": [
+							"TANQUE",
+							"GRANADA",
+							"CRUCERO"
+						],
+						"apparentCategory": "Armamento y vehículos militares",
+						"whyRejected": "Solo hay tres y falta una cuarta entrada clara."
+					},
+					{
+						"words": [
+							"CUADRA",
+							"MANZANA",
+							"CRUCERO"
+						],
+						"apparentCategory": "Elementos de la traza urbana",
+						"whyRejected": "Solo hay tres; ninguna otra entrada encaja."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"PERRO"
+						],
+						"reason": "'Pata de perro' es muy natural en México, pero menos conocida en otras partes de Latinoamérica."
+					}
+				],
+				"invalidCategories": [],
+				"notes": "La partición parece única: TANQUE y CUADRA fijan el grupo ES- con PUMA y PERA; PALO fija 'Pata de ___' y obliga a mover GALLO. PAJA tiene un sentido vulgar en varios países, aunque 'peso paja' es un término estándar."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Frutas",
+						"solverCategory": "Frutas",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Categorías de peso en el boxeo",
+						"solverCategory": "Categorías de peso en el boxeo",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Pata de ___",
+						"solverCategory": "Pata de ___",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Agrega ES al inicio y forma otra palabra",
+						"solverCategory": "Forman otra palabra al anteponer ES-",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "blue",
+						"words": [
+							"PERRO"
+						],
+						"reason": "'Pata de perro' es muy natural en México, pero menos conocida en otras partes de Latinoamérica."
+					}
+				],
+				"solverConfidence": 0.97
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "4cc3efa737544d151ad694078cb4d06856c75f0720449c2bbbd6fd400ad632eb",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1213,
+					"cacheReadInputTokens": 1852,
+					"cacheCreationInputTokens": 5063
+				},
+				"costUsd": 0.065142,
+				"latencyMs": 11217,
+				"requestId": "f778bbc4-4692-489d-a037-f4ae5ff3d072",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 95,
+					"solutionUniqueness": 97,
+					"misdirectionQuality": 88,
+					"categoryOriginality": 77,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 93
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups; no replacement is required.\n\nUniqueness: «Tanque» and «Cuadra» fit no other group, and only «Puma» and «Pera» can join them to form ES- words («espuma», «espera», «estanque», «escuadra»). «Palo» likewise anchors «Pata de ___», which needs «Perro», «Cabra» and «Gallo». That leaves exactly four fruits and four boxing divisions. The blind solver reached the same partition and found no alternative.\n\nLinguistic flag on «Perro»: not a defect. «Pata de perro» is a natural, well-known expression in Mexico, which is within the target register, and the other three expressions are widely understood, so the group is deducible elsewhere.\n\nStrengths: «Pera» and «Gallo» are effective fifth candidates for fruit and boxing. The animal set («Perro», «Gallo», «Cabra», «Puma») is a convincing false group. «Granada»/«Tanque»/«Crucero» and «Manzana»/«Cuadra»/«Crucero» are good cross-group trios.\n\nOptional polish only: «Frutas» is a very familiar yellow category, and three of the four animals sit together in blue, which makes that false group slightly helpful. «Paja» has a vulgar sense in several countries, but «peso paja» is a standard division name; if the editorial line is strict, replace it with another division, checking first that the new word does not also complete «Pata de ___» (avoid «Mosca»)."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 95,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 88,
+					"categoryOriginality": 77,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 93
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 91,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 11322,
+				"cacheReadInputTokens": 7262,
+				"cacheCreationInputTokens": 6947
+			},
+			"costUsd": 0.283492,
+			"latencyMs": 97569
+		}
+	]
+}
