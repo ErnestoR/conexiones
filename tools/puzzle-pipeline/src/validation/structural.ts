@@ -17,6 +17,7 @@ import {
 	type PictogramCoverage,
 	pictogramIssue,
 } from "./pictograms.js";
+import { repeatIssues, type UsedContent } from "./repeats.js";
 
 export type ValidationIssueCode =
 	| "group-count"
@@ -38,7 +39,9 @@ export type ValidationIssueCode =
 	| "label-missing"
 	| "label-empty"
 	| "label-unknown-glyph"
-	| "label-repeated";
+	| "label-repeated"
+	| "category-reused"
+	| "words-reused";
 
 export interface ValidationIssue {
 	code: ValidationIssueCode;
@@ -62,11 +65,14 @@ export interface StructuralValidationOptions {
 	/** What the tiles show (default `text`); pictogram puzzles are also checked against the app's font coverage. */
 	tiles?: TileKind;
 	pictogramCoverage?: PictogramCoverage;
+	/** What the candidate must not repeat (default: nothing), and how many of its entries may. */
+	repeats?: { used: UsedContent; maxReusedWords: number };
 }
 
 /**
- * Deterministic structural validation of an architect candidate. Runs before
- * any second LLM call; a failing result short-circuits the attempt.
+ * Deterministic validation of an architect candidate: its structure, and what
+ * it repeats from earlier puzzles. Runs before any second LLM call; a failing
+ * result short-circuits the attempt.
  */
 export function validateStructure(
 	candidate: ArchitectOutput,
@@ -243,6 +249,10 @@ export function validateStructure(
 	}
 
 	issues.push(...tileIssues(candidate, tiles, options.pictogramCoverage));
+	if (options.repeats) {
+		const { used, maxReusedWords } = options.repeats;
+		issues.push(...repeatIssues(candidate, used, maxReusedWords));
+	}
 
 	return { ok: issues.length === 0, issues, warnings };
 }

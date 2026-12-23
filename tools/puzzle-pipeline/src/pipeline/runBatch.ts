@@ -5,15 +5,13 @@ import {
 	saveAcceptedPuzzle,
 } from "../persistence/output.js";
 import {
-	addPuzzleToContext,
-	createContextState,
 	formatPuzzleId,
 	nextPuzzleId,
 	readExistingPuzzles,
-	toArchitectContext,
 } from "../persistence/puzzles.js";
 import { addCost } from "../provider/pricing.js";
 import { addUsage, EMPTY_USAGE } from "../provider/types.js";
+import { usedContent } from "../validation/repeats.js";
 import {
 	generatePuzzle,
 	PIPELINE_VERSION,
@@ -45,8 +43,8 @@ export interface BatchResult {
 /**
  * Generates up to `count` puzzles, continuing from the highest id in the
  * output folders and never touching a file that is already there. A failed
- * puzzle does not consume an id. The avoid-lists start from the published
- * set, and each accepted puzzle widens them for the rest of the batch.
+ * puzzle does not consume an id. What a puzzle must not repeat starts from the
+ * published set, and each accepted puzzle adds to it for the rest of the batch.
  */
 export async function runBatch(
 	deps: PipelineDeps,
@@ -63,9 +61,10 @@ export async function runBatch(
 	}
 	const output = options.output ?? config;
 	const startingId = await nextFreeId(output);
-	const state = createContextState(existing.puzzles);
+	// Fixture puzzles are only held against each other: they are not new, and one day the real set will share their words.
+	const earlier = options.mock ? [] : [...existing.puzzles];
 	logger.info(
-		`Run ${runId}: ${options.count} ${config.output.difficulty}${config.output.tiles === "pictogram" ? " pictogram" : ""} puzzle(s) starting at id ${startingId}, ${existing.puzzles.length} published puzzle(s) in context${
+		`Run ${runId}: ${options.count} ${config.output.difficulty}${config.output.tiles === "pictogram" ? " pictogram" : ""} puzzle(s) starting at id ${startingId}, ${earlier.length} earlier puzzle(s) not to repeat${
 			options.dryRun ? " (dry run, nothing will be written)" : ""
 		}`,
 	);
@@ -84,7 +83,7 @@ export async function runBatch(
 	for (let index = 0; index < options.count; index += 1) {
 		const result = await generatePuzzle(deps, {
 			id: nextId,
-			context: toArchitectContext(state),
+			used: usedContent(earlier, config.output.tiles),
 			runId,
 		});
 		results.push(result);
@@ -112,7 +111,7 @@ export async function runBatch(
 					`[${formatPuzzleId(id)}] wrote ${saved.puzzlePath} and ${saved.metaPath}`,
 				);
 			}
-			addPuzzleToContext(state, result.puzzle);
+			earlier.push({ ...result.puzzle, id });
 			lines.push({
 				id,
 				ok: true,

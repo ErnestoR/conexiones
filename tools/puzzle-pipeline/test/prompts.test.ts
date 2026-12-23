@@ -15,7 +15,7 @@ import {
 	SAMPLE_PICTOGRAM_ARCHITECT_OUTPUT,
 } from "../src/provider/fixtures.js";
 import { DIFFICULTY_TIERS } from "../src/schema/puzzle.js";
-import { createTempDirs, testConfig } from "./helpers.js";
+import { createTempDirs, NOTHING_USED, testConfig } from "./helpers.js";
 
 describe("tier prompts", () => {
 	it("ship one addendum per tier that names its tier and the difficulty to stamp", () => {
@@ -61,7 +61,8 @@ describe("tier prompts", () => {
 			role: config.roles.architect,
 			prompt: prompts.architect,
 			difficultyPrompt: prompts.difficulty,
-			context: { existingCategories: [], overusedWords: [] },
+			used: NOTHING_USED,
+			maxReusedWords: config.validation.maxReusedWords,
 			priorAttempts: [],
 			output: config.output,
 			misdirection: config.scoring.misdirection,
@@ -124,7 +125,8 @@ describe("tiles addendum", () => {
 			prompt: prompts.architect,
 			difficultyPrompt: prompts.difficulty,
 			tilesPrompt: prompts.tiles,
-			context: { existingCategories: [], overusedWords: [] },
+			used: NOTHING_USED,
+			maxReusedWords: config.validation.maxReusedWords,
 			priorAttempts: [],
 			output: config.output,
 			misdirection: config.scoring.misdirection,

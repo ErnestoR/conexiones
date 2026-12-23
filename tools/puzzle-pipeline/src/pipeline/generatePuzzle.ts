@@ -7,7 +7,6 @@ import {
 import { scoreCandidate } from "../evaluation/scoring.js";
 import { buildSolverRequest } from "../evaluation/solver.js";
 import {
-	type ArchitectContext,
 	buildArchitectRequest,
 	type PriorAttempt,
 } from "../generation/architect.js";
@@ -39,6 +38,7 @@ import {
 import { shuffleBoard } from "../shuffle.js";
 import { canonicalizeCandidate } from "../validation/canonicalize.js";
 import type { PictogramCoverage } from "../validation/pictograms.js";
+import type { UsedContent } from "../validation/repeats.js";
 import { validateStructure } from "../validation/structural.js";
 import type {
 	AttemptRecord,
@@ -291,7 +291,8 @@ function recordCall(record: AttemptRecord, meta: CallMeta): void {
 
 export interface GeneratePuzzleInput {
 	id: number;
-	context: ArchitectContext;
+	/** What earlier puzzles use, for the architect and the repeat check. */
+	used: UsedContent;
 	runId: string;
 }
 
@@ -329,7 +330,8 @@ export async function generatePuzzle(
 				prompt: prompts.architect,
 				difficultyPrompt: prompts.difficulty,
 				tilesPrompt: prompts.tiles,
-				context: input.context,
+				used: input.used,
+				maxReusedWords: config.validation.maxReusedWords,
 				priorAttempts,
 				output: config.output,
 				misdirection: config.scoring.misdirection,
@@ -363,6 +365,10 @@ export async function generatePuzzle(
 		const validation = validateStructure(candidate, {
 			accentVariants: config.validation.accentVariants,
 			tiles: config.output.tiles,
+			repeats: {
+				used: input.used,
+				maxReusedWords: config.validation.maxReusedWords,
+			},
 			...(deps.pictogramCoverage
 				? { pictogramCoverage: deps.pictogramCoverage }
 				: {}),
@@ -376,7 +382,7 @@ export async function generatePuzzle(
 			record.feedback = buildStructuralFeedback(validation);
 			priorAttempts.push({ candidate, feedback: record.feedback });
 			logger.warn(
-				`${label} attempt ${attemptNumber}: rejected by structural validation (${validation.issues.length} issues)`,
+				`${label} attempt ${attemptNumber}: rejected by validation\n  ${record.rejectionReasons.join("\n  ")}`,
 			);
 			finish();
 			continue;
@@ -469,7 +475,6 @@ export async function generatePuzzle(
 			reconciliation,
 			solver: solverCall.output,
 			judge: record.judgeOutput,
-			existingCategories: input.context.existingCategories,
 			config: config.scoring,
 		});
 		record.score = score;

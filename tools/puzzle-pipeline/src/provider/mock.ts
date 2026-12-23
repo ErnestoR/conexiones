@@ -63,7 +63,8 @@ export function createMockProvider(
 	): Promise<StructuredCompletion<T>> {
 		calls.push(request as StructuredRequest<unknown>);
 		const queue = queues[request.role];
-		let index = cursors[request.role];
+		const callIndex = cursors[request.role];
+		let index = callIndex;
 		if (index >= queue.length) {
 			if (options.repeatLast && queue.length > 0) {
 				index = queue.length - 1;
@@ -80,7 +81,7 @@ export function createMockProvider(
 		}
 		const resolved =
 			typeof entry === "function"
-				? entry(request as StructuredRequest<unknown>, index)
+				? entry(request as StructuredRequest<unknown>, callIndex)
 				: entry;
 		if ("throws" in resolved) {
 			throw resolved.throws;

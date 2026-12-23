@@ -29,6 +29,13 @@ export function accentInsensitiveKey(entry: string): string {
 		.normalize("NFC");
 }
 
+/** Category key: letters and digits only, so case, accents, punctuation, blanks (`___`) and spacing never tell two categories apart. */
+export function categoryKey(category: string): string {
+	return accentInsensitiveKey(category)
+		.replace(/[^\p{L}\p{N}]+/gu, " ")
+		.trim();
+}
+
 export function sameEntry(a: string, b: string): boolean {
 	return normalizeEntry(a) === normalizeEntry(b);
 }

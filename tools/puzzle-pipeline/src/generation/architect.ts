@@ -7,12 +7,8 @@ import {
 	type DifficultyTier,
 	type TileKind,
 } from "../schema/puzzle.js";
-
-/** What the architect is told about already-published puzzles. */
-export interface ArchitectContext {
-	existingCategories: string[];
-	overusedWords: string[];
-}
+import { accentInsensitiveKey } from "../validation/normalize.js";
+import type { UsedContent } from "../validation/repeats.js";
 
 /** One earlier attempt in the same conversation: the candidate (if any) and the feedback it earned. */
 export interface PriorAttempt {
@@ -33,7 +29,8 @@ export interface ArchitectRequestInput {
 	difficultyPrompt: LoadedPrompt;
 	/** Tiles addendum, appended after the tier's on a pictogram run; null on a text run. */
 	tilesPrompt?: LoadedPrompt | null;
-	context: ArchitectContext;
+	used: UsedContent;
+	maxReusedWords: number;
 	priorAttempts: readonly PriorAttempt[];
 	output: ArchitectOutputSpec;
 	misdirection: MisdirectionExpectations;
@@ -89,11 +86,29 @@ export function describeMisdirectionMinimums(
 	return parts.join("; ");
 }
 
-export function buildInitialTask(
-	context: ArchitectContext,
-	output: ArchitectOutputSpec,
-	misdirection: MisdirectionExpectations,
-): string {
+/** Every used entry once, in alphabetical order on one line: `aguja, ajo, ...` or `🏰 castillo, 👑 corona, ...`. */
+function formatUsedEntries({ entries }: UsedContent): string {
+	const byKey = new Map(
+		entries.map(({ entry, label }) => [
+			accentInsensitiveKey(entry),
+			label ? `${entry} ${label}` : entry,
+		]),
+	);
+	return (
+		[...byKey.values()].sort((a, b) => a.localeCompare(b, "es")).join(", ") ||
+		"(none yet)"
+	);
+}
+
+export function buildInitialTask({
+	used,
+	maxReusedWords,
+	output,
+	misdirection,
+}: Pick<
+	ArchitectRequestInput,
+	"used" | "maxReusedWords" | "output" | "misdirection"
+>): string {
 	const pictogram = output.tiles === "pictogram";
 	return [
 		pictogram
@@ -118,11 +133,16 @@ export function buildInitialTask(
 		"- Every word listed in `misdirections` must be one of the 16 entries.",
 		"- `validation.uniqueWords` is 16 and `validation.editorialNotes` is written in Spanish.",
 		"",
-		"Categories already used in published puzzles (do not repeat them or close variants):",
-		formatList(context.existingCategories, "none yet"),
+		"Categories already used in earlier puzzles (a puzzle that repeats one is rejected; avoid close variants too):",
+		formatList(
+			used.categories.map(({ category }) => category),
+			"none yet",
+		),
 		"",
-		"Words already used in two or more published puzzles (do not use them):",
-		formatList(context.overusedWords, "none yet"),
+		pictogram
+			? `Pictograms already used in earlier puzzles, with their names (a puzzle that reuses more than ${maxReusedWords} of them, by glyph or by name, is rejected):`
+			: `Words already used in earlier puzzles (a puzzle that reuses more than ${maxReusedWords} of them is rejected):`,
+		formatUsedEntries(used),
 	].join("\n");
 }
 
@@ -137,11 +157,7 @@ export function buildArchitectRequest(
 	const messages: ProviderMessage[] = [
 		{
 			role: "user",
-			content: buildInitialTask(
-				input.context,
-				input.output,
-				input.misdirection,
-			),
+			content: buildInitialTask(input),
 		},
 	];
 	for (const prior of input.priorAttempts) {

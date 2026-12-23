@@ -130,6 +130,8 @@ export const PipelineConfigSchema = z.object({
 	}),
 	validation: z.object({
 		accentVariants: z.enum(["reject", "warn"]),
+		/** Entries a new puzzle may share with all earlier ones; a repeated category is always rejected. */
+		maxReusedWords: z.number().int().nonnegative().default(2),
 	}),
 	roles: z.object({
 		architect: RoleConfigSchema,

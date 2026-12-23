@@ -17,8 +17,8 @@ import {
 import type { RunLog } from "../src/pipeline/types.js";
 import {
 	createFixtureProvider,
+	fixtureVariant,
 	SAMPLE_ARCHITECT_OUTPUT,
-	SAMPLE_SOLVER_OUTPUT_EXACT,
 } from "../src/provider/fixtures.js";
 import { createMockProvider, type MockResponse } from "../src/provider/mock.js";
 import { ProviderRequestError } from "../src/provider/types.js";
@@ -94,12 +94,14 @@ function confirmOptions(
 function architect(...script: MockResponse[]) {
 	return createMockProvider({
 		architect: script,
-		solver: [{ output: SAMPLE_SOLVER_OUTPUT_EXACT }],
+		solver: [(_, call) => ({ output: fixtureVariant(call).solver })],
 		repeatLast: true,
 	});
 }
 
-const accepted: MockResponse = { output: SAMPLE_ARCHITECT_OUTPUT };
+const accepted: MockResponse = (_, call) => ({
+	output: fixtureVariant(call).candidate,
+});
 
 describe("confirmReplacement", () => {
 	it("says how many puzzles go, asks, and takes no for an answer", async () => {

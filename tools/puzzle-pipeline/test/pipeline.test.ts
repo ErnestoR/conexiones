@@ -1,5 +1,5 @@
 import { writeFileSync } from "node:fs";
-import { mkdir, readdir, readFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { PACKAGE_DIR } from "../src/config.js";
@@ -8,11 +8,11 @@ import { runBatch } from "../src/pipeline/runBatch.js";
 import { loadDifficultyPrompt, loadTilesPrompt } from "../src/prompts.js";
 import {
 	createFixtureProvider,
+	fixtureVariant,
 	SAMPLE_ARCHITECT_OUTPUT,
 	SAMPLE_JUDGE_OUTPUT_APPROVE,
 	SAMPLE_PICTOGRAM_ARCHITECT_OUTPUT,
 	SAMPLE_PICTOGRAM_SOLVER_OUTPUT_EXACT,
-	SAMPLE_SOLVER_OUTPUT_EXACT,
 } from "../src/provider/fixtures.js";
 import { createMockProvider, type MockResponse } from "../src/provider/mock.js";
 import { ProviderRequestError } from "../src/provider/types.js";
@@ -23,7 +23,9 @@ import {
 	createTempDirs,
 	groupAt,
 	groupWords,
+	NOTHING_USED,
 	pick,
+	publishedPuzzle,
 	seedMeta,
 	seedPuzzle,
 	snapshot,
@@ -42,15 +44,20 @@ function mock(options: {
 	judge?: MockResponse[];
 }) {
 	return createMockProvider({
-		architect: options.architect ?? [{ output: SAMPLE_ARCHITECT_OUTPUT }],
-		solver: options.solver ?? [{ output: SAMPLE_SOLVER_OUTPUT_EXACT }],
+		// A different puzzle on every call, each solved exactly.
+		architect: options.architect ?? [
+			(_, call) => ({ output: fixtureVariant(call).candidate }),
+		],
+		solver: options.solver ?? [
+			(_, call) => ({ output: fixtureVariant(call).solver }),
+		],
 		judge: options.judge ?? [{ output: SAMPLE_JUDGE_OUTPUT_APPROVE }],
 		repeatLast: true,
 		model: PRICED_MODEL,
 	});
 }
 
-const context = { existingCategories: [], overusedWords: [] };
+const used = NOTHING_USED;
 
 describe("generatePuzzle", () => {
 	it("accepts a clean candidate on the first attempt and never shows the solver the solution", async () => {
@@ -58,7 +65,7 @@ describe("generatePuzzle", () => {
 		const provider = mock({});
 		const result = await generatePuzzle(testDeps(provider, testConfig(dirs)), {
 			id: 7,
-			context,
+			used,
 			runId: "run-1",
 		});
 		expect(result.ok).toBe(true);
@@ -106,7 +113,7 @@ describe("generatePuzzle", () => {
 		});
 		const result = await generatePuzzle(testDeps(provider, config), {
 			id: 7,
-			context,
+			used,
 			runId: "run-tier",
 		});
 		expect(result.ok).toBe(true);
@@ -166,7 +173,7 @@ describe("generatePuzzle", () => {
 		});
 		const result = await generatePuzzle(testDeps(provider, config), {
 			id: 1,
-			context,
+			used,
 			runId: "run",
 		});
 		expect(result.ok).toBe(true);
@@ -199,7 +206,7 @@ describe("generatePuzzle", () => {
 		});
 		const result = await generatePuzzle(testDeps(provider, config), {
 			id: 1,
-			context,
+			used,
 			runId: "run",
 		});
 		expect(result.ok).toBe(false);
@@ -234,7 +241,7 @@ describe("generatePuzzle", () => {
 		});
 		const result = await generatePuzzle(testDeps(provider, testConfig(dirs)), {
 			id: 1,
-			context,
+			used,
 			runId: "run",
 		});
 		expect(result.ok).toBe(true);
@@ -266,7 +273,7 @@ describe("generatePuzzle", () => {
 		});
 		const result = await generatePuzzle(testDeps(provider, testConfig(dirs)), {
 			id: 1,
-			context,
+			used,
 			runId: "run",
 		});
 		expect(result.ok).toBe(true);
@@ -294,7 +301,7 @@ describe("generatePuzzle", () => {
 		});
 		const result = await generatePuzzle(testDeps(provider, testConfig(dirs)), {
 			id: 1,
-			context,
+			used,
 			runId: "run",
 		});
 		expect(result.ok).toBe(false);
@@ -324,14 +331,14 @@ describe("generatePuzzle", () => {
 			solverGroup(upper(groupWords(candidate, "purple"))),
 		]);
 		const provider = mock({
-			solver: [{ output: alternative }, { output: SAMPLE_SOLVER_OUTPUT_EXACT }],
+			solver: [{ output: alternative }, { output: fixtureVariant(1).solver }],
 		});
 		const config = testConfig(dirs, (raw) => {
 			(raw.roles as { judge: { mode: string } }).judge.mode = "never";
 		});
 		const result = await generatePuzzle(testDeps(provider, config), {
 			id: 1,
-			context,
+			used,
 			runId: "run",
 		});
 		expect(result.ok).toBe(true);
@@ -377,7 +384,7 @@ describe("generatePuzzle", () => {
 		const provider = mock({ solver: [{ output: partial }] });
 		const result = await generatePuzzle(testDeps(provider, testConfig(dirs)), {
 			id: 1,
-			context,
+			used,
 			runId: "run",
 		});
 		expect(provider.callsFor("judge")).toHaveLength(1);
@@ -446,10 +453,61 @@ describe("runBatch", () => {
 		};
 		expect(runLog.context.existingPuzzleCount).toBe(2);
 
-		const firstTask =
-			provider.callsFor("architect")[0]?.messages[0]?.content ?? "";
-		expect(firstTask).toContain("Tienen teclas");
-		expect(firstTask).toContain("Guitarra");
+		// The architect knows every category and word in use, the first puzzle of the batch included.
+		const [first, second] = provider
+			.callsFor("architect")
+			.map((call) => call.messages[0]?.content ?? "");
+		for (const id of [1, 2]) {
+			for (const group of publishedPuzzle(id).groups) {
+				expect(first).toContain(`- ${group.category}\n`);
+				for (const word of group.words) expect(first).toContain(word);
+			}
+		}
+		expect(first).not.toContain("Tienen teclas\n");
+		expect(second).toContain("- Tienen teclas\n");
+		expect(second).toContain("Piano, Piano 102, Piano 103");
+	});
+
+	it("rejects a candidate that repeats a published puzzle or one accepted earlier in the batch, and says what", async () => {
+		const dirs = await createTempDirs();
+		await seedPuzzle(dirs.puzzlesDir, 1);
+		const fresh = (n: number) => ({ output: fixtureVariant(n).candidate });
+		const provider = mock({
+			// #1 is published as variant 101; #2 is the fixture itself.
+			architect: [fresh(101), fresh(0), fresh(0), fresh(1)],
+			solver: [
+				{ output: fixtureVariant(0).solver },
+				{ output: fixtureVariant(1).solver },
+			],
+		});
+		const batch = await runBatch(testDeps(provider, testConfig(dirs)), {
+			count: 2,
+			dryRun: false,
+			runId: "repeats",
+		});
+		expect(batch.lines.map((line) => [line.id, line.attempts])).toEqual([
+			[2, 2],
+			[3, 2],
+		]);
+		const feedbackFor = (call: number) =>
+			provider.callsFor("architect")[call]?.messages.at(-1)?.content ?? "";
+		expect(feedbackFor(1)).toContain(
+			'[category-reused] Category "Tienen teclas 102" (blue) was already used in puzzle #1',
+		);
+		expect(feedbackFor(3)).toContain(
+			'[category-reused] Category "Tienen teclas" (blue) was already used in puzzle #2',
+		);
+		expect(feedbackFor(3)).toContain(
+			"[words-reused] 16 entries were already used in earlier puzzles, and at most 2 may be:",
+		);
+		expect(feedbackFor(3)).toContain('"Piano" (#2)');
+
+		// A repeat never costs a solver call, and the solver never hears of it.
+		expect(provider.callsFor("solver")).toHaveLength(2);
+		for (const { system, messages } of provider.callsFor("solver")) {
+			const seen = `${system}\n${messages.map((m) => m.content).join("\n")}`;
+			expect(seen).not.toMatch(/ 102|teclas|reused|already used/i);
+		}
 	});
 
 	it("adds after the highest number in use and leaves every existing file alone", async () => {
@@ -484,9 +542,9 @@ describe("runBatch", () => {
 			[path.join(dirs.generationDir, "004.meta.json"), "a stray meta file"],
 		];
 		const provider = mock({
-			architect: taken.map(([file, text]) => () => {
+			architect: taken.map(([file, text]) => (_, call) => {
 				writeFileSync(file, text);
-				return { output: SAMPLE_ARCHITECT_OUTPUT };
+				return { output: fixtureVariant(call).candidate };
 			}),
 		});
 		const batch = await runBatch(testDeps(provider, testConfig(dirs)), {
@@ -689,7 +747,7 @@ describe("pictogram puzzles", () => {
 		});
 		const result = await generatePuzzle(
 			testDeps(provider, pictogramConfig(dirs)),
-			{ id: 9, context, runId: "picto-retry" },
+			{ id: 9, used, runId: "picto-retry" },
 		);
 		expect(result.ok).toBe(true);
 		if (!result.ok) return;
@@ -705,17 +763,22 @@ describe("pictogram puzzles", () => {
 		expect(result.puzzle.labels?.["🍌"]).toBe("plátano");
 	});
 
-	it("keeps the fixture provider usable for --mock pictogram runs", async () => {
+	it("keeps whole --mock batches acceptable, whatever is published", async () => {
 		const dirs = await createTempDirs();
-		const batch = await runBatch(
-			testDeps(createFixtureProvider("pictogram"), pictogramConfig(dirs)),
-			{ count: 1, dryRun: true, mock: true },
+		await mkdir(dirs.puzzlesDir, { recursive: true });
+		await writeFile(
+			path.join(dirs.puzzlesDir, "001.json"),
+			JSON.stringify({ ...SAMPLE_ARCHITECT_OUTPUT, id: 1 }),
 		);
-		expect(batch.totals.accepted).toBe(1);
-		const text = await runBatch(
-			testDeps(createFixtureProvider(), testConfig(dirs)),
-			{ count: 1, dryRun: true, mock: true },
-		);
-		expect(text.totals.accepted).toBe(1);
+		for (const [tiles, config] of [
+			["pictogram", pictogramConfig(dirs)],
+			["text", testConfig(dirs)],
+		] as const) {
+			const batch = await runBatch(
+				testDeps(createFixtureProvider(tiles), config),
+				{ count: 5, dryRun: true, mock: true },
+			);
+			expect(batch.totals).toMatchObject({ accepted: 5, failed: 0 });
+		}
 	});
 });

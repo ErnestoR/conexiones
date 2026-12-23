@@ -7,9 +7,7 @@ import {
 	writeFile,
 } from "node:fs/promises";
 import path from "node:path";
-import type { ArchitectContext } from "../generation/architect.js";
 import { type Puzzle, PuzzleSchema } from "../schema/puzzle.js";
-import { normalizeEntry } from "../validation/normalize.js";
 
 /** Ids 900-999 are the app's development placeholders: never read as published, never generated. */
 export const PLACEHOLDER_ID_MIN = 900;
@@ -124,42 +122,6 @@ export async function readExistingPuzzles(
 		}
 	}
 	return { puzzles, warnings };
-}
-
-export interface ContextState {
-	categories: string[];
-	wordCounts: Map<string, { count: number; display: string }>;
-}
-
-export function createContextState(puzzles: readonly Puzzle[]): ContextState {
-	const state: ContextState = { categories: [], wordCounts: new Map() };
-	for (const puzzle of puzzles) {
-		addPuzzleToContext(state, puzzle);
-	}
-	return state;
-}
-
-export function addPuzzleToContext(state: ContextState, puzzle: Puzzle): void {
-	for (const group of puzzle.groups) {
-		state.categories.push(group.category);
-		for (const word of group.words) {
-			const key = normalizeEntry(word);
-			const current = state.wordCounts.get(key);
-			if (current) {
-				current.count += 1;
-			} else {
-				state.wordCounts.set(key, { count: 1, display: word });
-			}
-		}
-	}
-}
-
-export function toArchitectContext(state: ContextState): ArchitectContext {
-	const overusedWords = [...state.wordCounts.values()]
-		.filter((entry) => entry.count >= 2)
-		.map((entry) => entry.display)
-		.sort((a, b) => a.localeCompare(b, "es"));
-	return { existingCategories: [...state.categories], overusedWords };
 }
 
 /** Tab-indented with a final newline: the shape the repo's Biome formatter accepts, so `pnpm check` passes on generated files. */
