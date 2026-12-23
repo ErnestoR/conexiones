@@ -218,6 +218,7 @@ export function Game({ puzzle, heading }: GameProps) {
 		later(() => {
 			setState(next);
 			if (outcome.kind === "correct") {
+				if (outcome.status === "won") finish(next);
 				collapseGroup(
 					outcome.group,
 					raiseToTopRow(board(state), guess),
@@ -227,7 +228,6 @@ export function Game({ puzzle, heading }: GameProps) {
 							setBusy(false);
 							return;
 						}
-						finish(next);
 						if (!reduced) setCelebrating(true);
 						later(openEnd, reduced ? 0 : MOTION.endScreenDelay);
 					},
