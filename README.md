@@ -33,4 +33,4 @@ Cada push a `main` construye el sitio y lo publica en GitHub Pages con el flujo 
 
 ## Licencias
 
-Los pictogramas se dibujan con la fuente [Noto Emoji](https://fonts.google.com/noto/specimen/Noto+Emoji) de Google, bajo la [SIL Open Font License 1.1](./licenses/noto-emoji-OFL-1.1.txt); el sitio sirve solo el subconjunto de glifos que usan los rompecabezas publicados.
+Los pictogramas se dibujan con la fuente [Noto Emoji](https://fonts.google.com/noto/specimen/Noto+Emoji) de Google, bajo la [SIL Open Font License 1.1](./licenses/noto-emoji-OFL-1.1.txt); el sitio sirve solo el subconjunto de glifos que usan los rompecabezas publicados. El ícono que distingue a los rompecabezas de pictogramas (😛) es el contorno de esa misma fuente, incluido como SVG en `src/components/PictogramIcon.tsx`.

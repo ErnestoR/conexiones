@@ -148,12 +148,10 @@ function Archive() {
 										<span className="whitespace-nowrap">
 											Rompecabezas #{puzzle.id}
 										</span>
-										<DifficultyIndicator tier={puzzle.difficulty} />
-										{puzzle.tiles === "pictogram" ? (
-											<span className="rounded-full bg-stone-200 px-2 py-0.5 text-xs font-bold text-stone-700 dark:bg-stone-700 dark:text-stone-200">
-												Pictogramas
-											</span>
-										) : null}
+										<DifficultyIndicator
+											tier={puzzle.difficulty}
+											tiles={puzzle.tiles}
+										/>
 										{puzzle.id === todayId ? (
 											<span className="rounded-full bg-amber-300 px-2 py-0.5 text-xs font-bold text-stone-900">
 												Hoy

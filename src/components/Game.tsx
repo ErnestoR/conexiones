@@ -283,9 +283,13 @@ export function Game({ puzzle, heading }: GameProps) {
 	return (
 		<div className="flex flex-col gap-4">
 			<div className="text-center">
-				<div className="flex items-center justify-center gap-2">
+				<div className="flex flex-wrap items-center justify-center gap-x-2">
 					<h1 className="text-lg font-bold">{heading}</h1>
-					<DifficultyIndicator showLabel tier={puzzle.difficulty} />
+					<DifficultyIndicator
+						showLabel
+						tier={puzzle.difficulty}
+						tiles={puzzle.tiles}
+					/>
 				</div>
 				<p className="text-sm text-stone-600 dark:text-stone-400">
 					Forma cuatro grupos de cuatro {labels ? "pictogramas" : "palabras"}.

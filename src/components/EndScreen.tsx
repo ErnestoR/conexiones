@@ -87,10 +87,13 @@ export function EndScreen({
 				<h2 className="text-2xl font-black" id="end-title">
 					{title(won, mistakes)}
 				</h2>
-				<p className="mt-1 flex items-center justify-center gap-2 text-stone-600 dark:text-stone-400">
+				<p className="mt-1 flex flex-wrap items-center justify-center gap-x-2 text-stone-600 dark:text-stone-400">
 					Conexiones #{puzzle.id}
-					{puzzle.tiles === "pictogram" ? " · Pictogramas" : ""}
-					<DifficultyIndicator showLabel tier={puzzle.difficulty} />
+					<DifficultyIndicator
+						showLabel
+						tier={puzzle.difficulty}
+						tiles={puzzle.tiles}
+					/>
 				</p>
 				<ResultGrid rows={rows} />
 

@@ -22,6 +22,12 @@ export const TIER_CLASSES: Record<DifficultyTier, string> = {
 
 export const UNLIT_CLASS = "bg-stone-300 dark:bg-stone-600";
 
+/** Accessible name, tooltip and printed name of the icon a pictogram puzzle shows instead of the meter. */
+export const PICTOGRAM_NAME = "Pictogramas";
+
+/** Icon color: outside the meter's traffic light, a darker or lighter shade than the pastel group bars. */
+export const PICTOGRAM_CLASS = "text-fuchsia-600 dark:text-fuchsia-400";
+
 /** Accessible name and tooltip of the meter. */
 export function tierLabel(tier: DifficultyTier): string {
 	return `Dificultad: ${TIER_NAMES[tier]}`;
