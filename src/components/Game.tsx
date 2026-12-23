@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { puzzles } from "~/data/puzzles";
+import { rotation } from "~/data/puzzles";
 import { type Group, type Puzzle, pictogramLabels } from "~/data/schema";
-import { dailyPuzzleIndex, dayNumber } from "~/game/daily";
+import { dailyPuzzleId, dayNumber } from "~/game/daily";
 import {
 	board,
 	clearSelection,
@@ -104,9 +104,8 @@ export function Game({ puzzle, heading }: GameProps) {
 	// Everything that reads the browser happens after hydration: saved progress,
 	// stats, and whether this is today's puzzle (which depends on the local date).
 	useEffect(() => {
-		const index = puzzles.findIndex((p) => p.id === puzzle.id);
 		dailyDay.current =
-			index === dailyPuzzleIndex(puzzles.length) ? dayNumber() : null;
+			puzzle.id === dailyPuzzleId(rotation) ? dayNumber() : null;
 		const saved = loadGame(puzzle.id);
 		// Another puzzle's save is ignored whole, `recorded` included: this game still has to count.
 		if (saved && savedGameFits(puzzle, saved)) {

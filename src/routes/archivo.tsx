@@ -6,7 +6,7 @@ import {
 } from "@tanstack/react-router";
 import { z } from "zod";
 import { DifficultyIndicator } from "~/components/DifficultyIndicator";
-import { puzzles } from "~/data/puzzles";
+import { puzzles, rotation } from "~/data/puzzles";
 import {
 	DIFFICULTY_TIERS,
 	type DifficultyTier,
@@ -16,7 +16,7 @@ import {
 	type TierSlug,
 } from "~/data/schema";
 import { filterByTier, randomPuzzle, tierFromSlug } from "~/game/archive";
-import { dailyPuzzleIndex } from "~/game/daily";
+import { dailyPuzzleId } from "~/game/daily";
 import { type GameStatus, restoreGame, status } from "~/game/engine";
 import { loadGame } from "~/game/storage";
 
@@ -77,9 +77,7 @@ function Archive() {
 	// the crawler needs every puzzle link in it: all three wait for hydration.
 	const selected = hydrated ? tierFromSlug(dificultad) : null;
 	const shown = filterByTier(puzzles, selected);
-	const todayId = hydrated
-		? puzzles[dailyPuzzleIndex(puzzles.length)]?.id
-		: undefined;
+	const todayId = hydrated ? dailyPuzzleId(rotation) : undefined;
 	const progress = new Map(
 		hydrated ? puzzles.map((p) => [p.id, progressOf(p.id)] as const) : [],
 	);
