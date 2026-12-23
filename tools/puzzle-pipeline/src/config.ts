@@ -7,6 +7,9 @@ import {
 	DIFFICULTY_TIERS,
 	type DifficultyTier,
 	DifficultyTierSchema,
+	PICTOGRAM_TIER,
+	type TileKind,
+	TileKindSchema,
 } from "./schema/puzzle.js";
 
 export const PACKAGE_DIR = path.resolve(
@@ -106,15 +109,22 @@ export const PipelineConfigSchema = z.object({
 	paths: z.object({
 		puzzles: z.string().min(1),
 		generation: z.string().min(1),
+		/** The app's committed list of code points its pictogram font draws. */
+		pictogramCoverage: z.string().min(1),
 	}),
 	output: z.object({
 		language: z.string().min(1),
 		difficulty: DifficultyTierSchema.default("hard"),
+		tiles: TileKindSchema.default("text"),
 	}),
 	tiers: z.object({
 		easy: TierConfigSchema,
 		medium: TierConfigSchema,
 		hard: TierConfigSchema,
+	}),
+	/** Per tile kind other than text: the addendum version appended to the architect's system prompt. */
+	tiles: z.object({
+		pictogram: z.object({ promptVersion: z.string().min(1) }),
 	}),
 	validation: z.object({
 		accentVariants: z.enum(["reject", "warn"]),
@@ -139,6 +149,7 @@ export interface ResolvedConfig extends PipelineConfig {
 	configPath: string;
 	puzzlesDir: string;
 	generationDir: string;
+	pictogramCoveragePath: string;
 }
 
 export interface ConfigOverrides {
@@ -146,6 +157,7 @@ export interface ConfigOverrides {
 	maxAttempts?: number;
 	provider?: ProviderName;
 	difficulty?: DifficultyTier;
+	tiles?: TileKind;
 	model?: string;
 	architectModel?: string;
 	solverModel?: string;
@@ -238,7 +250,20 @@ export function resolveConfig(
 			mode: overrides.judgeMode ?? config.roles.judge.mode,
 		},
 	};
-	const difficulty = overrides.difficulty ?? config.output.difficulty;
+	const tiles = overrides.tiles ?? config.output.tiles;
+	if (
+		tiles === "pictogram" &&
+		overrides.difficulty !== undefined &&
+		overrides.difficulty !== PICTOGRAM_TIER
+	) {
+		throw new ConfigError(
+			`Pictogram puzzles are always ${PICTOGRAM_TIER}: --tiles pictogram cannot be combined with --difficulty ${overrides.difficulty}.`,
+		);
+	}
+	const difficulty =
+		tiles === "pictogram"
+			? PICTOGRAM_TIER
+			: (overrides.difficulty ?? config.output.difficulty);
 	const scoring = applyScoringOverride(
 		config.scoring,
 		config.tiers[difficulty].scoring,
@@ -257,13 +282,17 @@ export function resolveConfig(
 		batchSize: overrides.batchSize ?? config.batchSize,
 		maxAttempts: overrides.maxAttempts ?? config.maxAttempts,
 		provider: overrides.provider ?? config.provider,
-		output: { ...config.output, difficulty },
+		output: { ...config.output, difficulty, tiles },
 		roles,
 		scoring,
 		packageDir: options.packageDir,
 		configPath: options.configPath,
 		puzzlesDir: path.resolve(options.packageDir, config.paths.puzzles),
 		generationDir: path.resolve(options.packageDir, config.paths.generation),
+		pictogramCoveragePath: path.resolve(
+			options.packageDir,
+			config.paths.pictogramCoverage,
+		),
 	};
 }
 

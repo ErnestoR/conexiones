@@ -5,12 +5,18 @@ import {
 	type Difficulty,
 	GROUP_COUNT,
 	GROUP_SIZE,
+	type TileKind,
 } from "../schema/puzzle.js";
 import {
 	accentInsensitiveKey,
 	findDuplicates,
 	normalizeEntry,
 } from "./normalize.js";
+import {
+	containsPictogram,
+	type PictogramCoverage,
+	pictogramIssue,
+} from "./pictograms.js";
 
 export type ValidationIssueCode =
 	| "group-count"
@@ -26,7 +32,13 @@ export type ValidationIssueCode =
 	| "board-missing-word"
 	| "board-extra-word"
 	| "misdirection-unknown-word"
-	| "accent-variant";
+	| "accent-variant"
+	| "pictogram-invalid"
+	| "pictogram-in-text"
+	| "label-missing"
+	| "label-empty"
+	| "label-unknown-glyph"
+	| "label-repeated";
 
 export interface ValidationIssue {
 	code: ValidationIssueCode;
@@ -47,6 +59,9 @@ export interface StructuralValidationOptions {
 	 * ignoring accents; `warn` keeps SI/SÍ-style pairs as a warning only.
 	 */
 	accentVariants?: "reject" | "warn";
+	/** What the tiles show (default `text`); pictogram puzzles are also checked against the app's font coverage. */
+	tiles?: TileKind;
+	pictogramCoverage?: PictogramCoverage;
 }
 
 /**
@@ -58,6 +73,7 @@ export function validateStructure(
 	options: StructuralValidationOptions = {},
 ): ValidationResult {
 	const accentPolicy = options.accentVariants ?? "reject";
+	const tiles = options.tiles ?? "text";
 	const issues: ValidationIssue[] = [];
 	const warnings: ValidationIssue[] = [];
 	const { groups, words: board } = candidate;
@@ -226,7 +242,101 @@ export function validateStructure(
 		}
 	}
 
+	issues.push(...tileIssues(candidate, tiles, options.pictogramCoverage));
+
 	return { ok: issues.length === 0, issues, warnings };
+}
+
+/**
+ * The rules that depend on what the tiles show. A text puzzle never carries a
+ * pictogram; a pictogram puzzle is one glyph per tile, every glyph in the
+ * app's font, and one non-empty, unique Spanish label per glyph.
+ */
+function tileIssues(
+	candidate: ArchitectOutput,
+	tiles: TileKind,
+	coverage: PictogramCoverage | undefined,
+): ValidationIssue[] {
+	const issues: ValidationIssue[] = [];
+	const entries = candidate.groups.flatMap((group) =>
+		group.words.map((word) => ({ word, difficulty: group.difficulty })),
+	);
+	if (tiles === "text") {
+		for (const { word, difficulty } of entries) {
+			if (containsPictogram(word)) {
+				issues.push({
+					code: "pictogram-in-text",
+					difficulty,
+					words: [word],
+					message: `"${word}" is a pictogram; a text puzzle never mixes words and pictograms.`,
+				});
+			}
+		}
+		return issues;
+	}
+	if (coverage) {
+		for (const { word, difficulty } of entries) {
+			const issue = pictogramIssue(word, coverage);
+			if (issue) {
+				issues.push({
+					code: "pictogram-invalid",
+					difficulty,
+					words: [word],
+					message: issue,
+				});
+			}
+		}
+	}
+	const boardKeys = new Set(entries.map(({ word }) => normalizeEntry(word)));
+	const labels = candidate.labels ?? [];
+	const labelled = new Set<string>();
+	for (const { glyph, label } of labels) {
+		const key = normalizeEntry(glyph);
+		if (!boardKeys.has(key)) {
+			issues.push({
+				code: "label-unknown-glyph",
+				words: [glyph],
+				message: `Label "${label}" names "${glyph}", which is not on the board.`,
+			});
+			continue;
+		}
+		if (labelled.has(key)) {
+			issues.push({
+				code: "label-repeated",
+				words: [glyph],
+				message: `"${glyph}" is labelled more than once.`,
+			});
+		}
+		labelled.add(key);
+		if (normalizeEntry(label).length === 0) {
+			issues.push({
+				code: "label-empty",
+				words: [glyph],
+				message: `"${glyph}" has an empty label.`,
+			});
+		}
+	}
+	for (const { word, difficulty } of entries) {
+		if (!labelled.has(normalizeEntry(word))) {
+			issues.push({
+				code: "label-missing",
+				difficulty,
+				words: [word],
+				message: `"${word}" has no label; every glyph needs its Spanish name.`,
+			});
+		}
+	}
+	for (const duplicate of findDuplicates(
+		labels
+			.map((label) => label.label)
+			.filter((label) => normalizeEntry(label).length > 0),
+	)) {
+		issues.push({
+			code: "label-repeated",
+			message: `Two glyphs share the label "${duplicate.entries[0] ?? duplicate.key}"; names must be unique.`,
+		});
+	}
+	return issues;
 }
 
 export function formatIssues(issues: readonly ValidationIssue[]): string {

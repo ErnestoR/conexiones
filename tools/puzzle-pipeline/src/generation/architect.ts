@@ -3,8 +3,9 @@ import type { LoadedPrompt } from "../prompts.js";
 import type { ProviderMessage, StructuredRequest } from "../provider/types.js";
 import {
 	type ArchitectOutput,
-	ArchitectOutputSchema,
+	architectOutputSchema,
 	type DifficultyTier,
+	type TileKind,
 } from "../schema/puzzle.js";
 
 /** What the architect is told about already-published puzzles. */
@@ -22,13 +23,16 @@ export interface PriorAttempt {
 export interface ArchitectOutputSpec {
 	language: string;
 	difficulty: DifficultyTier;
+	tiles: TileKind;
 }
 
 export interface ArchitectRequestInput {
 	role: RoleConfig;
 	prompt: LoadedPrompt;
-	/** Tier addendum, appended to the brief as the second half of the system prompt. */
+	/** Tier addendum, appended to the brief as the second part of the system prompt. */
 	difficultyPrompt: LoadedPrompt;
+	/** Tiles addendum, appended after the tier's on a pictogram run; null on a text run. */
+	tilesPrompt?: LoadedPrompt | null;
 	context: ArchitectContext;
 	priorAttempts: readonly PriorAttempt[];
 	output: ArchitectOutputSpec;
@@ -42,12 +46,16 @@ function formatList(items: readonly string[], emptyText: string): string {
 	return items.map((item) => `- ${item}`).join("\n");
 }
 
-/** The brief followed by the tier addendum; the addendum wins where they differ. */
+/** The brief, the tier addendum, then the tiles addendum when there is one; a later part wins where they differ. */
 export function architectSystemPrompt(
 	prompt: LoadedPrompt,
 	difficultyPrompt: LoadedPrompt,
+	tilesPrompt: LoadedPrompt | null = null,
 ): string {
-	return `${prompt.text}\n\n${difficultyPrompt.text}`;
+	return [prompt, difficultyPrompt, tilesPrompt]
+		.filter((part): part is LoadedPrompt => part !== null)
+		.map((part) => part.text)
+		.join("\n\n");
 }
 
 /** `at least 2 near-miss, 1 false-group, 4 ambiguous and 1 reinterpretation; ...` from the tier's expectations. */
@@ -86,15 +94,25 @@ export function buildInitialTask(
 	output: ArchitectOutputSpec,
 	misdirection: MisdirectionExpectations,
 ): string {
+	const pictogram = output.tiles === "pictogram";
 	return [
-		`Design one new Conexiones puzzle at the ${output.difficulty} tier, following your instructions.`,
+		pictogram
+			? `Design one new Conexiones puzzle at the ${output.difficulty} tier with pictogram tiles, following your instructions.`
+			: `Design one new Conexiones puzzle at the ${output.difficulty} tier, following your instructions.`,
 		"",
 		"Output contract (the response schema enforces the shape; these rules complete it):",
 		`- \`language\` is "${output.language}" and \`difficulty\` is "${output.difficulty}".`,
 		"- `groups`: exactly four, in the order yellow, green, blue, purple, each with exactly four `words` and a distinct `category`.",
 		"- `words`: the same 16 entries, shuffled so members of one group are not adjacent.",
-		'- Store entries in natural casing with correct accents and ñ (for example "Lima", "árbol"); the game displays them in uppercase, so capitalization can never be a clue.',
-		"- Two entries may never differ only by accents: the game compares words ignoring accents.",
+		...(pictogram
+			? [
+					"- Every entry is exactly one emoji glyph: a single Unicode code point (no joiner sequences, flags, keycaps or skin tones) that the Noto Emoji font draws. Write the bare glyph with no variation selector.",
+					'- `labels`: one entry per glyph, each `{ "glyph": "🦒", "label": "jirafa" }` with the natural Spanish name players would say; labels are unique and in lowercase except proper nouns.',
+				]
+			: [
+					'- Store entries in natural casing with correct accents and ñ (for example "Lima", "árbol"); the game displays them in uppercase, so capitalization can never be a clue.',
+					"- Two entries may never differ only by accents: the game compares words ignoring accents.",
+				]),
 		'- `misdirections[].type` must be one of: "near-miss" (three words with an obvious connection whose fourth member is missing or belongs elsewhere), "false-group" (four words with a defensible connection that cannot be selected without breaking the solution), "ambiguous" (one entry per word that plausibly fits several categories), "reinterpretation" (a word that must be re-read through its spelling, pronunciation, grammar or an expression), "red-herring" (any other deliberate decoy).',
 		`- Decoy minimums for this tier: ${describeMisdirectionMinimums(misdirection)}.`,
 		"- Every word listed in `misdirections` must be one of the 16 entries.",
@@ -140,9 +158,13 @@ export function buildArchitectRequest(
 		model: input.role.model,
 		effort: input.role.effort,
 		maxTokens: input.role.maxTokens,
-		system: architectSystemPrompt(input.prompt, input.difficultyPrompt),
+		system: architectSystemPrompt(
+			input.prompt,
+			input.difficultyPrompt,
+			input.tilesPrompt ?? null,
+		),
 		messages,
-		schema: ArchitectOutputSchema,
+		schema: architectOutputSchema(input.output.tiles),
 		schemaName: "conexiones_puzzle",
 	};
 }

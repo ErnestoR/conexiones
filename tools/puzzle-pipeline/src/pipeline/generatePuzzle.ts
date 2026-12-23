@@ -33,10 +33,12 @@ import {
 	BOARD_SIZE,
 	DIFFICULTY_RANK,
 	type Group,
+	type Label,
 	type Puzzle,
 } from "../schema/puzzle.js";
 import { shuffleBoard } from "../shuffle.js";
 import { canonicalizeCandidate } from "../validation/canonicalize.js";
+import type { PictogramCoverage } from "../validation/pictograms.js";
 import { validateStructure } from "../validation/structural.js";
 import type {
 	AttemptRecord,
@@ -56,6 +58,8 @@ export interface PipelineDeps {
 	config: ResolvedConfig;
 	prompts: PromptSet;
 	logger: Logger;
+	/** The app's font coverage, required on a pictogram run (see `loadPictogramCoverage`). */
+	pictogramCoverage?: PictogramCoverage | null;
 	now?: () => Date;
 }
 
@@ -161,6 +165,11 @@ async function callProvider<T>(
 	}
 }
 
+/** The architect's label list as the map the puzzle file keeps, keyed by glyph. */
+function labelMap(labels: readonly Label[]): Record<string, string> {
+	return Object.fromEntries(labels.map(({ glyph, label }) => [glyph, label]));
+}
+
 function sortGroups(groups: readonly Group[]): Group[] {
 	return [...groups].sort(
 		(a, b) => DIFFICULTY_RANK[a.difficulty] - DIFFICULTY_RANK[b.difficulty],
@@ -194,6 +203,11 @@ export function snapshotConfig(
 			tier: config.output.difficulty,
 			promptVersion: prompts.difficulty.version,
 			promptSha256: prompts.difficulty.sha256,
+		},
+		tiles: {
+			kind: config.output.tiles,
+			promptVersion: prompts.tiles?.version ?? null,
+			promptSha256: prompts.tiles?.sha256 ?? null,
 		},
 		scoring: config.scoring,
 		shuffleSeedSalt: config.shuffleSeedSalt,
@@ -314,6 +328,7 @@ export async function generatePuzzle(
 				role: config.roles.architect,
 				prompt: prompts.architect,
 				difficultyPrompt: prompts.difficulty,
+				tilesPrompt: prompts.tiles,
 				context: input.context,
 				priorAttempts,
 				output: config.output,
@@ -342,10 +357,15 @@ export async function generatePuzzle(
 
 		const candidate: ArchitectOutput = canonicalizeCandidate(
 			architectCall.output,
+			config.output.tiles,
 		);
 		record.candidate = candidate;
 		const validation = validateStructure(candidate, {
 			accentVariants: config.validation.accentVariants,
+			tiles: config.output.tiles,
+			...(deps.pictogramCoverage
+				? { pictogramCoverage: deps.pictogramCoverage }
+				: {}),
 		});
 		record.validation = validation;
 		if (!validation.ok) {
@@ -374,6 +394,7 @@ export async function generatePuzzle(
 				role: config.roles.solver,
 				prompt: prompts.solver,
 				board,
+				tiles: config.output.tiles,
 			}),
 			prompts.solver,
 		);
@@ -415,6 +436,7 @@ export async function generatePuzzle(
 					prompt: prompts.judge,
 					tier: config.output.difficulty,
 					difficultyPrompt: prompts.difficulty,
+					tilesPrompt: prompts.tiles,
 					candidate: { ...candidate, groups },
 					board,
 					solver: solverCall.output,
@@ -462,8 +484,12 @@ export async function generatePuzzle(
 				id: input.id,
 				language: config.output.language,
 				difficulty: config.output.difficulty,
+				tiles: config.output.tiles,
 				words: board,
 				groups,
+				...(config.output.tiles === "pictogram"
+					? { labels: labelMap(candidate.labels ?? []) }
+					: {}),
 				misdirections: candidate.misdirections,
 				validation: {
 					uniqueWords: BOARD_SIZE,

@@ -31,6 +31,8 @@ export function buildJudgeRequest(input: {
 	tier: DifficultyTier;
 	/** The tier addendum the architect received, quoted so the judge scores against the same bar. */
 	difficultyPrompt: LoadedPrompt;
+	/** The tiles addendum of a pictogram run, quoted for the same reason; null on a text run. */
+	tilesPrompt?: LoadedPrompt | null;
 	candidate: ArchitectOutput;
 	board: readonly string[];
 	solver: SolverOutput;
@@ -38,6 +40,7 @@ export function buildJudgeRequest(input: {
 }): StructuredRequest<JudgeOutput> {
 	const intended = {
 		groups: input.candidate.groups,
+		...(input.candidate.labels ? { labels: input.candidate.labels } : {}),
 		misdirections: input.candidate.misdirections,
 		designerNotes: input.candidate.validation.editorialNotes,
 	};
@@ -65,6 +68,15 @@ export function buildJudgeRequest(input: {
 		"",
 		input.difficultyPrompt.text,
 		"",
+		...(input.tilesPrompt
+			? [
+					"## Tiles",
+					"The tiles are pictograms. The designer also received this brief, and `labels` below are the Spanish names players see only after the game:",
+					"",
+					input.tilesPrompt.text,
+					"",
+				]
+			: []),
 		"## Board as shown to players",
 		displayBoard(input.board).join(", "),
 		"",

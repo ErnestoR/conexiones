@@ -16,6 +16,14 @@ export const DIFFICULTY_TIERS = ["easy", "medium", "hard"] as const;
 export const DifficultyTierSchema = z.enum(DIFFICULTY_TIERS);
 export type DifficultyTier = z.infer<typeof DifficultyTierSchema>;
 
+/** What the 16 tiles show: each entry as a word, or each entry as one emoji glyph drawn in the app's pictogram font. */
+export const TILE_KINDS = ["text", "pictogram"] as const;
+export const TileKindSchema = z.enum(TILE_KINDS);
+export type TileKind = z.infer<typeof TileKindSchema>;
+
+/** Pictogram puzzles are always commissioned at this tier; `--tiles pictogram` sets it and rejects any other. */
+export const PICTOGRAM_TIER: DifficultyTier = "medium";
+
 export const MISDIRECTION_TYPES = [
 	"near-miss",
 	"false-group",
@@ -51,6 +59,10 @@ export const PuzzleValidationSchema = z.object({
 });
 export type PuzzleValidation = z.infer<typeof PuzzleValidationSchema>;
 
+/** One pictogram's Spanish name, as the architect returns it (a list, which structured output handles better than a map). */
+export const LabelSchema = z.object({ glyph: z.string(), label: z.string() });
+export type Label = z.infer<typeof LabelSchema>;
+
 /**
  * What the architect returns as structured output. Only shapes and enums are
  * enforced here; counts, duplicates and board/group consistency are checked
@@ -64,12 +76,34 @@ export const ArchitectOutputSchema = z.object({
 	misdirections: z.array(MisdirectionSchema),
 	validation: PuzzleValidationSchema,
 });
-export type ArchitectOutput = z.infer<typeof ArchitectOutputSchema>;
+/** The pictogram architect also names every glyph. */
+export const PictogramArchitectOutputSchema = ArchitectOutputSchema.extend({
+	labels: z.array(LabelSchema),
+});
+export type ArchitectOutput = z.infer<typeof ArchitectOutputSchema> & {
+	labels?: Label[] | undefined;
+};
 
-/** The persisted, player-facing puzzle file (`puzzles/NNN.json`); `difficulty` is the tier the pipeline stamped, whatever the architect echoed. */
+/** The response schema for a run's tiles: labels are required of a pictogram architect and never asked of a text one. */
+export function architectOutputSchema(
+	tiles: TileKind,
+): z.ZodType<ArchitectOutput> {
+	return tiles === "pictogram"
+		? PictogramArchitectOutputSchema
+		: ArchitectOutputSchema;
+}
+
+/**
+ * The persisted, player-facing puzzle file (`puzzles/NNN.json`); `difficulty`
+ * is the tier the pipeline stamped, whatever the architect echoed. A file
+ * without `tiles` is a text puzzle; a pictogram puzzle maps every glyph to its
+ * Spanish name in `labels`.
+ */
 export const PuzzleSchema = ArchitectOutputSchema.extend({
 	id: z.number().int().nonnegative(),
 	difficulty: DifficultyTierSchema,
+	tiles: TileKindSchema.default("text"),
+	labels: z.record(z.string(), z.string()).optional(),
 });
 export type Puzzle = z.infer<typeof PuzzleSchema>;
 

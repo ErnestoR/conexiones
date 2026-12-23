@@ -7,6 +7,7 @@ import type {
 	ArchitectOutput,
 	DifficultyTier,
 	Puzzle,
+	TileKind,
 } from "../schema/puzzle.js";
 import type { SolverOutput } from "../schema/solver.js";
 import type { ValidationResult } from "../validation/structural.js";
@@ -93,6 +94,12 @@ export interface GenerationConfigSnapshot {
 		tier: DifficultyTier;
 		promptVersion: string;
 		promptSha256: string;
+	};
+	/** What the tiles show and, on a pictogram run, the addendum appended after the tier's. */
+	tiles: {
+		kind: TileKind;
+		promptVersion: string | null;
+		promptSha256: string | null;
 	};
 	/** The tier's effective scoring (base merged with `tiers.<tier>.scoring`). */
 	scoring: ScoringConfig;

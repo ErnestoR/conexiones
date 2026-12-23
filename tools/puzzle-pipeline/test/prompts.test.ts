@@ -5,7 +5,15 @@ import {
 	buildArchitectRequest,
 	describeMisdirectionMinimums,
 } from "../src/generation/architect.js";
-import { loadDifficultyPrompt, loadPrompts } from "../src/prompts.js";
+import {
+	loadDifficultyPrompt,
+	loadPrompts,
+	loadTilesPrompt,
+} from "../src/prompts.js";
+import {
+	SAMPLE_ARCHITECT_OUTPUT,
+	SAMPLE_PICTOGRAM_ARCHITECT_OUTPUT,
+} from "../src/provider/fixtures.js";
 import { DIFFICULTY_TIERS } from "../src/schema/puzzle.js";
 import { createTempDirs, testConfig } from "./helpers.js";
 
@@ -87,5 +95,53 @@ describe("tier prompts", () => {
 		).toBe(
 			"at least 2 near-miss, 1 false-group, 4 ambiguous, 1 reinterpretation; at least 2 decoys whose words span two or more intended groups",
 		);
+	});
+});
+
+describe("tiles addendum", () => {
+	it("ships tiles.pictogram.v1 with the glyph, font and label rules", () => {
+		const prompt = loadTilesPrompt(PACKAGE_DIR, "pictogram", "v1");
+		expect(prompt.name).toBe("tiles.pictogram");
+		expect(prompt.text.startsWith("# Tiles: pictogram")).toBe(true);
+		expect(prompt.text).toMatch(/single Unicode code point/);
+		expect(prompt.text).toMatch(/Noto Emoji/);
+		expect(prompt.text).toMatch(/`labels`/);
+		expect(prompt.text).toMatch(/through the Spanish names/);
+		expect(prompt.text).toContain('"difficulty": "medium"');
+	});
+
+	it("is loaded only on a pictogram run, appended after the tier addendum, and asks for labels", async () => {
+		const dirs = await createTempDirs();
+		expect(loadPrompts(testConfig(dirs)).tiles).toBeNull();
+		const config = testConfig(dirs, (raw) => {
+			(raw.output as { tiles: string }).tiles = "pictogram";
+		});
+		const prompts = loadPrompts(config);
+		expect(prompts.tiles?.name).toBe("tiles.pictogram");
+		expect(prompts.difficulty.name).toBe("difficulty.medium");
+		const request = buildArchitectRequest({
+			role: config.roles.architect,
+			prompt: prompts.architect,
+			difficultyPrompt: prompts.difficulty,
+			tilesPrompt: prompts.tiles,
+			context: { existingCategories: [], overusedWords: [] },
+			priorAttempts: [],
+			output: config.output,
+			misdirection: config.scoring.misdirection,
+		});
+		expect(request.system).toBe(
+			`${prompts.architect.text}\n\n${prompts.difficulty.text}\n\n${prompts.tiles?.text}`,
+		);
+		const task = request.messages[0]?.content ?? "";
+		expect(task).toContain("at the medium tier with pictogram tiles");
+		expect(task).toContain("`labels`: one entry per glyph");
+		expect(task).not.toContain("natural casing");
+		// The response schema demands labels of a pictogram architect.
+		expect(request.schema.safeParse(SAMPLE_ARCHITECT_OUTPUT).success).toBe(
+			false,
+		);
+		expect(
+			request.schema.safeParse(SAMPLE_PICTOGRAM_ARCHITECT_OUTPUT).success,
+		).toBe(true);
 	});
 });

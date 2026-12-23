@@ -25,6 +25,7 @@ Both implement the same `StructuredCompletionProvider` interface, so the archite
 ```sh
 pnpm generate --count 5                    # hard puzzles (the default tier): puzzles/NNN.json + generation/NNN.meta.json + generation/runs/<run>.json
 pnpm generate --count 3 --difficulty easy  # a batch of one tier; ids keep counting across tiers (900-999 are ignored)
+pnpm generate --count 1 --tiles pictogram  # a pictogram special: every tile one emoji glyph with a Spanish label, always medium
 pnpm publish-puzzles                       # git add puzzles/ generation/, commit "feat(puzzles): add puzzles NNN-NNN", push current branch
 ```
 
@@ -32,7 +33,7 @@ pnpm publish-puzzles                       # git add puzzles/ generation/, commi
 2. **Review.** Open the new `puzzles/NNN.json` files and play them (`pnpm dev` at the repo root, `/conexiones/rompecabezas/NNN`). `generation/NNN.meta.json` has every attempt: provider, prompts and model versions, the solver's report, reconciliation, judge verdict, scores, feedback sent back, usage, cost and latency. Delete a puzzle file and its meta file if you reject it by hand; never renumber.
 3. **Publish.** `pnpm publish-puzzles` stages only `puzzles/` and `generation/`, commits with the puzzle numbers and pushes the current branch (never force). Merge to `main` to deploy.
 
-Other flags: `--difficulty easy|medium|hard` (one tier per batch, default `output.difficulty`); `--provider anthropic-sdk|claude-code|auto`; `--dry-run` runs everything and writes nothing; `--mock` replays fixture responses with no API calls (implies `--dry-run`); `--model`, `--architect-model`, `--solver-model`, `--judge-model`, `--judge-mode always|on-uncertainty|never`; `--config <path>`.
+Other flags: `--difficulty easy|medium|hard` (one tier per batch, default `output.difficulty`); `--tiles text|pictogram` (default `output.tiles`; `pictogram` forces the medium tier and rejects any other `--difficulty`); `--provider anthropic-sdk|claude-code|auto`; `--dry-run` runs everything and writes nothing; `--mock` replays fixture responses with no API calls (implies `--dry-run`); `--model`, `--architect-model`, `--solver-model`, `--judge-model`, `--judge-mode always|on-uncertainty|never`; `--config <path>`.
 
 ## Difficulty tiers
 
@@ -46,6 +47,20 @@ Other flags: `--difficulty easy|medium|hard` (one tier per batch, default `outpu
 
 A group the tier expects the solver to find that the solver misses (`EXPECTED_SOLVED` in `src/evaluation/reconcile.ts`) becomes a warning in the log, the judge request and the architect's retry feedback, and costs 15 points of `difficultyProgression`; it is never a hard reject, so an unsolved purple on a hard puzzle stays acceptable. The judge (`prompts/judge.v2.md`) receives the tier and its addendum and scores misdirection and progression against that bar rather than the hardest one. To change what a tier asks for, add `prompts/difficulty.<tier>.v2.md` and point `tiers.<tier>.promptVersion` at it; to change how it is scored, edit `tiers.<tier>.scoring` (any subset of `weights`, `misdirection`, `acceptance`, `hardReject`).
 
+## Pictogram puzzles
+
+`--tiles pictogram` commissions a picture special: all 16 entries are emoji glyphs that the app draws in its monochrome Noto Emoji subset, and the file carries `tiles: "pictogram"` plus `labels`, the Spanish name of every glyph (shown only on the end screen). The tier is always `medium` (`PICTOGRAM_TIER`); the run fails at startup with any other `--difficulty`. What changes:
+
+| Stage      | Pictogram run                                                                                                                                                                                                                                                                                                                                                          |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Architect  | System prompt = brief + `difficulty.medium.vN.md` + `prompts/tiles.pictogram.vN.md` (`tiles.pictogram.promptVersion`); the task asks for bare single-code-point glyphs and a `labels` list (`{ "glyph": "🦒", "label": "jirafa" }`); the response schema requires `labels`.                                                                                            |
+| Validation | Besides the structural rules: every entry is one grapheme cluster and one code point once presentation selectors are stripped (no joiner sequences, flags, keycaps or skin tones), pictographic, and in the app's font coverage (`paths.pictogramCoverage`, the committed `src/data/pictogram-coverage.json`); every glyph has one non-empty label, labels are unique. |
+| Solver     | Receives the 16 glyphs and one sentence saying they are pictograms known by their Spanish names: no labels, categories or tier.                                                                                                                                                                                                                                        |
+| Judge      | Receives the tiles addendum and the labels with the intended solution.                                                                                                                                                                                                                                                                                                 |
+| Output     | `puzzles/NNN.json` with `tiles` after `difficulty` and `labels` after `groups` (text puzzles keep their shape); `config.tiles` in the meta file records the kind, addendum version and SHA-256. Then run `pnpm build:pictogram-font` at the repo root, or just `pnpm build`, so the font subset includes the new glyphs.                                               |
+
+A text run rejects any entry that contains a pictogram (`pictogram-in-text`): puzzles never mix words and pictures.
+
 ## Configuration (`config.json`)
 
 | Key                                           | Meaning                                                                                                                                                                                     |
@@ -54,6 +69,8 @@ A group the tier expects the solver to find that the solver misses (`EXPECTED_SO
 | `provider`                                    | `auto` (default: SDK when `ANTHROPIC_API_KEY` is set, otherwise Claude Code), `anthropic-sdk` or `claude-code`; `--provider` overrides                                                      |
 | `roles.<architect\|solver\|judge>`            | `model`, `effort`, `maxTokens`, `promptVersion` (file `prompts/<role>.<version>.md`); judge also has `mode`                                                                                 |
 | `output.difficulty`, `tiers.<tier>`           | Default tier for `--difficulty`; per tier, `promptVersion` of the addendum and an optional partial `scoring` merged over the base                                                           |
+| `output.tiles`, `tiles.pictogram`             | Default kind for `--tiles` (`text`); `promptVersion` of the pictogram addendum `prompts/tiles.pictogram.<version>.md`                                                                       |
+| `paths.pictogramCoverage`                     | The app's committed list of code points its pictogram font draws (`src/data/pictogram-coverage.json`), used by the pictogram validation                                                     |
 | `scoring.weights`                             | Percent weights per dimension (linguistic validity, solution uniqueness, misdirection quality, category originality, difficulty progression, vocabulary accessibility)                      |
 | `scoring.misdirection`                        | Decoys of each kind (`nearMiss`, `falseGroup`, `ambiguous`, `reinterpretation`, `crossGroup`) that earn full misdirection marks; zero drops a kind; also the minimums told to the architect |
 | `scoring.acceptance`                          | `minTotal` and optional `minPerDimension` floors                                                                                                                                            |

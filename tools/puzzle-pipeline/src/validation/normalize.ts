@@ -2,11 +2,14 @@
  * Entry normalization used for every duplicate and equality check.
  *
  * Unicode NFC composes decomposed accents ("e" + U+0301 -> "é"), whitespace is
- * trimmed and collapsed, and case is folded with Spanish rules. Accents are
- * never removed here: SI and SÍ, EL and ÉL, PAPA and PAPÁ remain distinct.
+ * trimmed and collapsed, emoji presentation selectors are dropped (☎️ and ☎ are
+ * one glyph), and case is folded with Spanish rules. Accents are never removed
+ * here: SI and SÍ, EL and ÉL, PAPA and PAPÁ remain distinct.
  */
 export function normalizeEntry(entry: string): string {
-	return canonicalText(entry).toLocaleLowerCase("es");
+	return canonicalText(entry)
+		.replace(/[\uFE0E\uFE0F]/gu, "")
+		.toLocaleLowerCase("es");
 }
 
 /** NFC + trimmed + single spaces, case preserved. Used when persisting text. */
