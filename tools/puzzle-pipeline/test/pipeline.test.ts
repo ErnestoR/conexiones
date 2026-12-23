@@ -1,0 +1,421 @@
+import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import { generatePuzzle } from "../src/pipeline/generatePuzzle.js";
+import { runBatch } from "../src/pipeline/runBatch.js";
+import {
+	SAMPLE_ARCHITECT_OUTPUT,
+	SAMPLE_JUDGE_OUTPUT_APPROVE,
+	SAMPLE_SOLVER_OUTPUT_EXACT,
+} from "../src/provider/fixtures.js";
+import { createMockProvider, type MockResponse } from "../src/provider/mock.js";
+import { ProviderRequestError } from "../src/provider/types.js";
+import { type Puzzle, PuzzleSchema } from "../src/schema/puzzle.js";
+import { normalizeEntry } from "../src/validation/normalize.js";
+import {
+	cloneCandidate,
+	createTempDirs,
+	groupAt,
+	groupWords,
+	pick,
+	solverGroup,
+	solverReport,
+	testConfig,
+	testDeps,
+	upper,
+} from "./helpers.js";
+
+const PRICED_MODEL = "claude-opus-5-6";
+
+function mock(options: {
+	architect?: MockResponse[];
+	solver?: MockResponse[];
+	judge?: MockResponse[];
+}) {
+	return createMockProvider({
+		architect: options.architect ?? [{ output: SAMPLE_ARCHITECT_OUTPUT }],
+		solver: options.solver ?? [{ output: SAMPLE_SOLVER_OUTPUT_EXACT }],
+		judge: options.judge ?? [{ output: SAMPLE_JUDGE_OUTPUT_APPROVE }],
+		repeatLast: true,
+		model: PRICED_MODEL,
+	});
+}
+
+async function seedPuzzle(
+	puzzlesDir: string,
+	id: number,
+	notes = "seed",
+): Promise<void> {
+	await mkdir(puzzlesDir, { recursive: true });
+	const puzzle: Puzzle = {
+		id,
+		...SAMPLE_ARCHITECT_OUTPUT,
+		validation: {
+			...SAMPLE_ARCHITECT_OUTPUT.validation,
+			editorialNotes: notes,
+		},
+	};
+	await writeFile(
+		path.join(puzzlesDir, `${String(id).padStart(3, "0")}.json`),
+		JSON.stringify(puzzle),
+	);
+}
+
+const context = { existingCategories: [], overusedWords: [] };
+
+describe("generatePuzzle", () => {
+	it("accepts a clean candidate on the first attempt and never shows the solver the solution", async () => {
+		const dirs = await createTempDirs();
+		const provider = mock({});
+		const result = await generatePuzzle(testDeps(provider, testConfig(dirs)), {
+			id: 7,
+			context,
+			runId: "run-1",
+		});
+		expect(result.ok).toBe(true);
+		if (!result.ok) {
+			return;
+		}
+		expect(result.puzzle.id).toBe(7);
+		expect(result.puzzle.groups.map((group) => group.difficulty)).toEqual([
+			"yellow",
+			"green",
+			"blue",
+			"purple",
+		]);
+		expect(result.puzzle.words.map(normalizeEntry).sort()).toEqual(
+			SAMPLE_ARCHITECT_OUTPUT.groups
+				.flatMap((group) => group.words)
+				.map(normalizeEntry)
+				.sort(),
+		);
+		expect(result.meta.attempts).toHaveLength(1);
+		expect(result.meta.attempts[0]?.decision).toBe("accepted");
+		expect(result.meta.summary.costUsd).toBeGreaterThan(0);
+		expect(result.meta.config.models.architect).toBe(PRICED_MODEL);
+
+		expect(provider.callsFor("judge")).toHaveLength(0);
+		const solverCall = provider.callsFor("solver")[0];
+		expect(solverCall?.messages).toHaveLength(1);
+		const shown = solverCall?.messages[0]?.content ?? "";
+		expect(shown).toContain("GUITARRA");
+		expect(shown).not.toContain("Guitarra");
+		for (const group of SAMPLE_ARCHITECT_OUTPUT.groups) {
+			expect(shown).not.toContain(group.category);
+			expect(shown).not.toContain(group.difficulty);
+		}
+		expect(solverCall?.system).not.toBe(
+			provider.callsFor("architect")[0]?.system,
+		);
+	});
+
+	it("stops at the attempt cap when every candidate fails structural validation", async () => {
+		const dirs = await createTempDirs();
+		const broken = cloneCandidate();
+		const purple = groupAt(broken, 3);
+		purple.words = purple.words.slice(0, 3);
+		const provider = mock({ architect: [{ output: broken }] });
+		const config = testConfig(dirs, (raw) => {
+			raw.maxAttempts = 3;
+		});
+		const result = await generatePuzzle(testDeps(provider, config), {
+			id: 1,
+			context,
+			runId: "run",
+		});
+		expect(result.ok).toBe(false);
+		if (result.ok) {
+			return;
+		}
+		expect(result.failure.reason).toBe("max-attempts-exhausted");
+		expect(result.failure.attempts).toHaveLength(3);
+		expect(
+			result.failure.attempts.every(
+				(attempt) => attempt.decision === "rejected-structural",
+			),
+		).toBe(true);
+		expect(provider.callsFor("architect")).toHaveLength(3);
+		expect(provider.callsFor("solver")).toHaveLength(0);
+		const secondRequest = provider.callsFor("architect")[1];
+		expect(secondRequest?.messages.map((message) => message.role)).toEqual([
+			"user",
+			"assistant",
+			"user",
+		]);
+		expect(secondRequest?.messages[2]?.content).toContain("[group-size]");
+	});
+
+	it("treats an unparseable model reply as a failed attempt and recovers on the next one", async () => {
+		const dirs = await createTempDirs();
+		const provider = mock({
+			architect: [
+				{ output: { nonsense: true } },
+				{ output: SAMPLE_ARCHITECT_OUTPUT },
+			],
+		});
+		const result = await generatePuzzle(testDeps(provider, testConfig(dirs)), {
+			id: 1,
+			context,
+			runId: "run",
+		});
+		expect(result.ok).toBe(true);
+		if (!result.ok) {
+			return;
+		}
+		expect(result.meta.attempts.map((attempt) => attempt.decision)).toEqual([
+			"invalid-output",
+			"accepted",
+		]);
+		expect(result.meta.attempts[0]?.architect?.error?.kind).toBe(
+			"provider-output",
+		);
+		expect(result.meta.summary.acceptedAttempt).toBe(2);
+	});
+
+	it("retries after a retryable provider error", async () => {
+		const dirs = await createTempDirs();
+		const provider = mock({
+			architect: [
+				{
+					throws: new ProviderRequestError("rate limited", {
+						status: 429,
+						retryable: true,
+					}),
+				},
+				{ output: SAMPLE_ARCHITECT_OUTPUT },
+			],
+		});
+		const result = await generatePuzzle(testDeps(provider, testConfig(dirs)), {
+			id: 1,
+			context,
+			runId: "run",
+		});
+		expect(result.ok).toBe(true);
+		if (!result.ok) {
+			return;
+		}
+		expect(result.meta.attempts.map((attempt) => attempt.decision)).toEqual([
+			"provider-error",
+			"accepted",
+		]);
+		expect(result.meta.attempts[0]?.architect?.error?.status).toBe(429);
+	});
+
+	it("gives up immediately on a non-retryable provider error", async () => {
+		const dirs = await createTempDirs();
+		const provider = mock({
+			architect: [
+				{
+					throws: new ProviderRequestError("bad key", {
+						status: 401,
+						retryable: false,
+					}),
+				},
+			],
+		});
+		const result = await generatePuzzle(testDeps(provider, testConfig(dirs)), {
+			id: 1,
+			context,
+			runId: "run",
+		});
+		expect(result.ok).toBe(false);
+		if (result.ok) {
+			return;
+		}
+		expect(result.failure.fatal).toBe(true);
+		expect(result.failure.reason).toBe("fatal-provider-error");
+		expect(result.failure.attempts).toHaveLength(1);
+	});
+
+	it("rejects a solver-confirmed alternative solution, feeds it back, and accepts the revision", async () => {
+		const dirs = await createTempDirs();
+		const candidate = cloneCandidate();
+		const yellow = groupWords(candidate, "yellow");
+		const blue = groupWords(candidate, "blue");
+		const alternative = solverReport([
+			solverGroup(
+				upper([pick(yellow, 0), pick(yellow, 1), pick(blue, 0), pick(blue, 3)]),
+				{ category: "Instrumentos" },
+			),
+			solverGroup(
+				upper([pick(yellow, 2), pick(yellow, 3), pick(blue, 1), pick(blue, 2)]),
+				{ category: "Otros" },
+			),
+			solverGroup(upper(groupWords(candidate, "green"))),
+			solverGroup(upper(groupWords(candidate, "purple"))),
+		]);
+		const provider = mock({
+			solver: [{ output: alternative }, { output: SAMPLE_SOLVER_OUTPUT_EXACT }],
+		});
+		const config = testConfig(dirs, (raw) => {
+			(raw.roles as { judge: { mode: string } }).judge.mode = "never";
+		});
+		const result = await generatePuzzle(testDeps(provider, config), {
+			id: 1,
+			context,
+			runId: "run",
+		});
+		expect(result.ok).toBe(true);
+		if (!result.ok) {
+			return;
+		}
+		expect(result.meta.attempts.map((attempt) => attempt.decision)).toEqual([
+			"rejected-hard",
+			"accepted",
+		]);
+		expect(result.meta.attempts[0]?.reconciliation?.status).toBe(
+			"alternative-complete-solution",
+		);
+		const feedback = result.meta.attempts[0]?.feedback ?? "";
+		expect(feedback).toContain("Alternative complete solutions");
+		const revision = provider.callsFor("architect")[1];
+		expect(revision?.messages[1]?.role).toBe("assistant");
+		expect(JSON.parse(revision?.messages[1]?.content ?? "{}")).toMatchObject({
+			language: "es-MX",
+		});
+		expect(revision?.messages[2]?.content).toBe(feedback);
+	});
+
+	it("invokes the judge on a partial solve and can still accept the puzzle", async () => {
+		const dirs = await createTempDirs();
+		const candidate = cloneCandidate();
+		const blue = groupWords(candidate, "blue");
+		const purple = groupWords(candidate, "purple");
+		const partial = solverReport([
+			solverGroup(upper(groupWords(candidate, "yellow")), {
+				estimatedDifficulty: "yellow",
+			}),
+			solverGroup(upper(groupWords(candidate, "green")), {
+				estimatedDifficulty: "green",
+			}),
+			solverGroup(upper([...blue.slice(0, 2), ...purple.slice(0, 2)]), {
+				confidence: 0.3,
+			}),
+			solverGroup(upper([...blue.slice(2), ...purple.slice(2)]), {
+				confidence: 0.3,
+			}),
+		]);
+		const provider = mock({ solver: [{ output: partial }] });
+		const result = await generatePuzzle(testDeps(provider, testConfig(dirs)), {
+			id: 1,
+			context,
+			runId: "run",
+		});
+		expect(provider.callsFor("judge")).toHaveLength(1);
+		expect(result.ok).toBe(true);
+		if (!result.ok) {
+			return;
+		}
+		expect(result.meta.attempts[0]?.reconciliation?.status).toBe("partial");
+		expect(result.meta.attempts[0]?.judgeOutput).not.toBeNull();
+		expect(result.meta.summary.judgeInvoked).toBe(true);
+		const judgeCall = provider.callsFor("judge")[0];
+		expect(judgeCall?.messages[0]?.content).toContain("Intended solution");
+	});
+});
+
+describe("runBatch", () => {
+	it("writes puzzle, metadata and run log with ids continuing past the published set", async () => {
+		const dirs = await createTempDirs();
+		await seedPuzzle(dirs.puzzlesDir, 1);
+		await seedPuzzle(dirs.puzzlesDir, 2);
+		await seedPuzzle(dirs.puzzlesDir, 901, "placeholder de desarrollo");
+		const provider = mock({});
+		const config = testConfig(dirs);
+		const batch = await runBatch(testDeps(provider, config), {
+			count: 2,
+			dryRun: false,
+			runId: "batch-1",
+		});
+
+		expect(batch.startingId).toBe(3);
+		expect(batch.lines.map((line) => line.id)).toEqual([3, 4]);
+		expect(batch.totals.accepted).toBe(2);
+		expect(batch.totals.costUsd).toBeGreaterThan(0);
+		expect(batch.totals.usage.inputTokens).toBe(provider.calls.length * 1000);
+
+		const files = (await readdir(dirs.puzzlesDir)).sort();
+		expect(files).toEqual([
+			"001.json",
+			"002.json",
+			"003.json",
+			"004.json",
+			"901.json",
+		]);
+		const raw = await readFile(path.join(dirs.puzzlesDir, "003.json"), "utf8");
+		expect(raw.endsWith("\n")).toBe(true);
+		const written = JSON.parse(raw) as Record<string, unknown>;
+		expect(Object.keys(written)).toEqual([
+			"id",
+			"language",
+			"difficulty",
+			"words",
+			"groups",
+			"misdirections",
+			"validation",
+		]);
+		expect(PuzzleSchema.parse(written).id).toBe(3);
+		const metaFiles = (await readdir(dirs.generationDir)).sort();
+		expect(metaFiles).toEqual(["003.meta.json", "004.meta.json", "runs"]);
+		expect(batch.runLogPath).toBe(
+			path.join(dirs.generationDir, "runs", "batch-1.json"),
+		);
+		const runLog = JSON.parse(
+			await readFile(batch.runLogPath ?? "", "utf8"),
+		) as {
+			context: { existingPuzzleCount: number };
+		};
+		expect(runLog.context.existingPuzzleCount).toBe(2);
+
+		const firstTask =
+			provider.callsFor("architect")[0]?.messages[0]?.content ?? "";
+		expect(firstTask).toContain("Tienen teclas");
+		expect(firstTask).toContain("Guitarra");
+	});
+
+	it("writes nothing in a dry run", async () => {
+		const dirs = await createTempDirs();
+		const batch = await runBatch(testDeps(mock({}), testConfig(dirs)), {
+			count: 1,
+			dryRun: true,
+		});
+		expect(batch.totals.accepted).toBe(1);
+		expect(batch.runLogPath).toBeNull();
+		await expect(readdir(dirs.puzzlesDir)).rejects.toThrow();
+		await expect(readdir(dirs.generationDir)).rejects.toThrow();
+	});
+
+	it("does not consume an id for a failed puzzle and stops on fatal errors", async () => {
+		const dirs = await createTempDirs();
+		const broken = cloneCandidate();
+		groupAt(broken, 0).words[0] = "Flauta";
+		const provider = mock({
+			architect: [
+				{ output: broken },
+				{ output: broken },
+				{ output: SAMPLE_ARCHITECT_OUTPUT },
+				{
+					throws: new ProviderRequestError("no credentials", {
+						status: null,
+						retryable: false,
+					}),
+				},
+			],
+		});
+		const config = testConfig(dirs, (raw) => {
+			raw.maxAttempts = 2;
+		});
+		const batch = await runBatch(testDeps(provider, config), {
+			count: 3,
+			dryRun: false,
+			runId: "batch-2",
+		});
+		expect(batch.lines.map((line) => [line.id, line.ok])).toEqual([
+			[1, false],
+			[1, true],
+			[2, false],
+		]);
+		expect(batch.totals).toMatchObject({ accepted: 1, failed: 2 });
+		expect((await readdir(dirs.puzzlesDir)).sort()).toEqual(["001.json"]);
+	});
+});

@@ -1,0 +1,122 @@
+import { readFileSync } from "node:fs";
+import { mkdtemp } from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
+import {
+	PACKAGE_DIR,
+	type ResolvedConfig,
+	resolveConfig,
+} from "../src/config.js";
+import { silentLogger } from "../src/logger.js";
+import type { PipelineDeps } from "../src/pipeline/generatePuzzle.js";
+import { loadPrompts } from "../src/prompts.js";
+import { SAMPLE_ARCHITECT_OUTPUT } from "../src/provider/fixtures.js";
+import type { StructuredCompletionProvider } from "../src/provider/types.js";
+import type { ArchitectOutput, Group } from "../src/schema/puzzle.js";
+import type { SolverGroup, SolverOutput } from "../src/schema/solver.js";
+
+export interface TempDirs {
+	root: string;
+	puzzlesDir: string;
+	generationDir: string;
+}
+
+export async function createTempDirs(): Promise<TempDirs> {
+	const root = await mkdtemp(path.join(os.tmpdir(), "conexiones-pipeline-"));
+	return {
+		root,
+		puzzlesDir: path.join(root, "puzzles"),
+		generationDir: path.join(root, "generation"),
+	};
+}
+
+/** The real config.json with paths redirected to temp dirs and optional JSON overrides. */
+export function testConfig(
+	dirs: TempDirs,
+	patch: (raw: Record<string, unknown>) => void = () => {},
+): ResolvedConfig {
+	const raw = JSON.parse(
+		readFileSync(path.join(PACKAGE_DIR, "config.json"), "utf8"),
+	) as Record<string, unknown>;
+	raw.paths = { puzzles: dirs.puzzlesDir, generation: dirs.generationDir };
+	patch(raw);
+	return resolveConfig(raw, {
+		packageDir: PACKAGE_DIR,
+		configPath: "test-config.json",
+	});
+}
+
+export function testDeps(
+	provider: StructuredCompletionProvider,
+	config: ResolvedConfig,
+): PipelineDeps {
+	return {
+		provider,
+		config,
+		prompts: loadPrompts(config),
+		logger: silentLogger,
+	};
+}
+
+export function cloneCandidate(): ArchitectOutput {
+	return structuredClone(SAMPLE_ARCHITECT_OUTPUT);
+}
+
+export function groupWords(
+	candidate: ArchitectOutput,
+	difficulty: Group["difficulty"],
+): string[] {
+	const group = candidate.groups.find(
+		(entry) => entry.difficulty === difficulty,
+	);
+	if (!group) {
+		throw new Error(`no ${difficulty} group in candidate`);
+	}
+	return [...group.words];
+}
+
+export function solverGroup(
+	words: string[],
+	overrides: Partial<SolverGroup> = {},
+): SolverGroup {
+	return {
+		words,
+		category: overrides.category ?? words.join("/"),
+		explanation: overrides.explanation ?? "",
+		confidence: overrides.confidence ?? 0.8,
+		estimatedDifficulty: overrides.estimatedDifficulty ?? "green",
+	};
+}
+
+export function solverReport(
+	solution: SolverGroup[],
+	overrides: Partial<SolverOutput> = {},
+): SolverOutput {
+	return {
+		solution,
+		complete: overrides.complete ?? true,
+		overallConfidence: overrides.overallConfidence ?? 0.8,
+		alternativeCompleteSolutions: overrides.alternativeCompleteSolutions ?? [],
+		redHerrings: overrides.redHerrings ?? [],
+		obscureWords: overrides.obscureWords ?? [],
+		unnaturalExpressions: overrides.unnaturalExpressions ?? [],
+		invalidCategories: overrides.invalidCategories ?? [],
+		notes: overrides.notes ?? "",
+	};
+}
+
+export function upper(words: readonly string[]): string[] {
+	return words.map((word) => word.toLocaleUpperCase("es-MX"));
+}
+
+export function pick<T>(items: readonly T[], index: number): T {
+	const item = items[index];
+	if (item === undefined) {
+		throw new Error(`no item at index ${index}`);
+	}
+	return item;
+}
+
+export function groupAt(candidate: ArchitectOutput, index: number): Group {
+	return pick(candidate.groups, index);
+}

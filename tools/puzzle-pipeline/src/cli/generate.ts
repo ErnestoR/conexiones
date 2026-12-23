@@ -1,0 +1,241 @@
+import path from "node:path";
+import { parseArgs } from "node:util";
+import {
+	ConfigError,
+	type ConfigOverrides,
+	JudgeModeSchema,
+	loadConfig,
+	PACKAGE_DIR,
+} from "../config.js";
+import { loadDotEnv } from "../env.js";
+import { consoleLogger } from "../logger.js";
+import type { PipelineDeps } from "../pipeline/generatePuzzle.js";
+import { runBatch } from "../pipeline/runBatch.js";
+import { loadPrompts } from "../prompts.js";
+import { createAnthropicProvider } from "../provider/anthropic.js";
+import { createFixtureProvider } from "../provider/fixtures.js";
+import { formatUsd } from "../provider/pricing.js";
+import type { StructuredCompletionProvider } from "../provider/types.js";
+
+const USAGE = `Usage: pnpm generate [options]
+
+Generates publication-quality Conexiones puzzles into puzzles/NNN.json and
+their editorial metadata into generation/NNN.meta.json.
+
+Options:
+  --count <n>            Puzzles to generate (default: config.batchSize)
+  --max-attempts <n>     Architect attempts per puzzle (default: config.maxAttempts)
+  --model <id>           Model for every role
+  --architect-model <id> Model for the architect only
+  --solver-model <id>    Model for the blind solver only
+  --judge-model <id>     Model for the editorial judge only
+  --judge-mode <mode>    always | on-uncertainty | never
+  --dry-run              Run the pipeline but write nothing
+  --mock                 Use scripted fixture responses (no API calls; implies --dry-run)
+  --config <path>        Alternative config.json
+  -h, --help             Show this help
+
+Credentials: ANTHROPIC_API_KEY in the environment or in a gitignored .env
+(tools/puzzle-pipeline/.env or the repo root).`;
+
+function parsePositiveInt(
+	value: string | undefined,
+	flag: string,
+): number | undefined {
+	if (value === undefined) {
+		return undefined;
+	}
+	const parsed = Number.parseInt(value, 10);
+	if (
+		!Number.isInteger(parsed) ||
+		parsed <= 0 ||
+		String(parsed) !== value.trim()
+	) {
+		throw new ConfigError(
+			`${flag} expects a positive integer, got "${value}".`,
+		);
+	}
+	return parsed;
+}
+
+function formatDuration(ms: number): string {
+	const totalSeconds = Math.round(ms / 1000);
+	const minutes = Math.floor(totalSeconds / 60);
+	const seconds = totalSeconds % 60;
+	return minutes > 0
+		? `${minutes}m${String(seconds).padStart(2, "0")}s`
+		: `${seconds}s`;
+}
+
+function formatTokens(value: number): string {
+	return value.toLocaleString("en-US");
+}
+
+async function main(): Promise<number> {
+	const { values } = parseArgs({
+		options: {
+			count: { type: "string" },
+			"max-attempts": { type: "string" },
+			model: { type: "string" },
+			"architect-model": { type: "string" },
+			"solver-model": { type: "string" },
+			"judge-model": { type: "string" },
+			"judge-mode": { type: "string" },
+			"dry-run": { type: "boolean", default: false },
+			mock: { type: "boolean", default: false },
+			config: { type: "string" },
+			help: { type: "boolean", short: "h", default: false },
+		},
+		strict: true,
+	});
+	if (values.help) {
+		console.log(USAGE);
+		return 0;
+	}
+
+	const overrides: ConfigOverrides = {};
+	const count = parsePositiveInt(values.count, "--count");
+	if (count !== undefined) {
+		overrides.batchSize = count;
+	}
+	const maxAttempts = parsePositiveInt(
+		values["max-attempts"],
+		"--max-attempts",
+	);
+	if (maxAttempts !== undefined) {
+		overrides.maxAttempts = maxAttempts;
+	}
+	if (values.model) {
+		overrides.model = values.model;
+	}
+	if (values["architect-model"]) {
+		overrides.architectModel = values["architect-model"];
+	}
+	if (values["solver-model"]) {
+		overrides.solverModel = values["solver-model"];
+	}
+	if (values["judge-model"]) {
+		overrides.judgeModel = values["judge-model"];
+	}
+	if (values["judge-mode"] !== undefined) {
+		const mode = JudgeModeSchema.safeParse(values["judge-mode"]);
+		if (!mode.success) {
+			throw new ConfigError(
+				`--judge-mode must be one of always, on-uncertainty, never.`,
+			);
+		}
+		overrides.judgeMode = mode.data;
+	}
+
+	const config = loadConfig({
+		overrides,
+		...(values.config ? { configPath: values.config } : {}),
+	});
+	const prompts = loadPrompts(config);
+	const mock = values.mock;
+	const dryRun = values["dry-run"] || mock;
+
+	let provider: StructuredCompletionProvider;
+	if (mock) {
+		provider = createFixtureProvider();
+		console.log(
+			"Mock mode: scripted fixture responses, no API calls, nothing is written.",
+		);
+	} else {
+		const loaded = loadDotEnv([
+			path.join(PACKAGE_DIR, ".env"),
+			path.resolve(PACKAGE_DIR, "../..", ".env"),
+		]);
+		for (const file of loaded) {
+			console.log(`Loaded ${file}`);
+		}
+		provider = createAnthropicProvider();
+	}
+
+	const deps: PipelineDeps = {
+		provider,
+		config,
+		prompts,
+		logger: consoleLogger,
+	};
+	const startedAt = performance.now();
+	const batch = await runBatch(deps, { count: config.batchSize, dryRun, mock });
+	const elapsedMs = performance.now() - startedAt;
+
+	console.log("");
+	console.log(
+		"Puzzle  Result    Attempts  Score  Solver                         Cost",
+	);
+	for (const line of batch.lines) {
+		console.log(
+			[
+				String(line.id).padStart(3, "0").padEnd(7),
+				(line.ok ? "accepted" : "FAILED").padEnd(9),
+				String(line.attempts).padEnd(9),
+				(line.score === null ? "-" : line.score.toFixed(1)).padEnd(6),
+				(line.status ?? "-").padEnd(30),
+				formatUsd(line.costUsd),
+			].join(" "),
+		);
+		if (!line.ok) {
+			for (const reason of line.rejectionReasons.slice(-3)) {
+				console.log(`        ${reason}`);
+			}
+		}
+	}
+	const usage = batch.totals.usage;
+	console.log("");
+	console.log(
+		`Totals: ${batch.totals.accepted} accepted, ${batch.totals.failed} failed | tokens in ${formatTokens(
+			usage.inputTokens,
+		)} (cache read ${formatTokens(usage.cacheReadInputTokens)}, cache write ${formatTokens(
+			usage.cacheCreationInputTokens,
+		)}) out ${formatTokens(usage.outputTokens)} | estimated cost ${formatUsd(batch.totals.costUsd)} | ${formatDuration(
+			elapsedMs,
+		)}`,
+	);
+	if (batch.totals.accepted > 0) {
+		const perPuzzle =
+			batch.totals.costUsd === null
+				? null
+				: batch.totals.costUsd / batch.totals.accepted;
+		console.log(`Estimated cost per accepted puzzle: ${formatUsd(perPuzzle)}`);
+	}
+	if (batch.runLogPath) {
+		console.log(`Run log: ${batch.runLogPath}`);
+	}
+	if (dryRun) {
+		console.log(
+			batch.totals.accepted > 0
+				? "Dry run: nothing was written. Accepted candidates:"
+				: "Dry run: nothing was written.",
+		);
+		for (const result of batch.results) {
+			if (result.ok) {
+				console.log(JSON.stringify(result.puzzle, null, 2));
+			}
+		}
+	} else if (batch.totals.accepted > 0) {
+		console.log(
+			"Next: review the files, then `pnpm publish-puzzles` to commit and push them.",
+		);
+	}
+	return batch.totals.failed > 0 ? 1 : 0;
+}
+
+main()
+	.then((code) => {
+		process.exitCode = code;
+	})
+	.catch((error: unknown) => {
+		if (error instanceof ConfigError) {
+			console.error(error.message);
+			console.error("");
+			console.error(USAGE);
+		} else {
+			console.error(
+				error instanceof Error ? (error.stack ?? error.message) : String(error),
+			);
+		}
+		process.exitCode = 2;
+	});
