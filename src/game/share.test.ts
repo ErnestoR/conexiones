@@ -9,8 +9,18 @@ describe("shareText", () => {
 			["purple", "purple", "purple", "purple"],
 		] as const;
 		expect(emojiGrid(rows)).toBe("🟨🟨🟨🟪\n🟩🟩🟩🟩\n🟪🟪🟪🟪");
-		expect(shareText(12, rows)).toBe(
-			`Conexiones #12\n🟨🟨🟨🟪\n🟩🟩🟩🟩\n🟪🟪🟪🟪\n${SITE_URL}`,
+		expect(shareText({ id: 12, difficulty: "hard" }, rows)).toBe(
+			`Conexiones #12\nDificultad: difícil\n🟨🟨🟨🟪\n🟩🟩🟩🟩\n🟪🟪🟪🟪\n${SITE_URL}`,
+		);
+	});
+
+	it("names the puzzle's tier in Spanish", () => {
+		const rows = [["green", "green", "green", "green"]] as const;
+		expect(shareText({ id: 3, difficulty: "easy" }, rows)).toContain(
+			"\nDificultad: fácil\n",
+		);
+		expect(shareText({ id: 3, difficulty: "medium" }, rows)).toContain(
+			"\nDificultad: media\n",
 		);
 	});
 });

@@ -1,0 +1,434 @@
+{
+	"id": 6,
+	"createdAt": "2026-12-23T19:23:33.816Z",
+	"runId": "2026-12-23T19-22-44Z-dbsn",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "3496486883b483e498301706d559c6a33b3530d6c7f498338d02b3ce2ae250fd"
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 10,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 20
+			},
+			"misdirection": {
+				"nearMiss": 1,
+				"falseGroup": 0,
+				"ambiguous": 2,
+				"reinterpretation": 0,
+				"crossGroup": 1
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50,
+					"difficultyProgression": 60,
+					"vocabularyAccessibility": 70
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 4,
+			"outputTokens": 5588,
+			"cacheReadInputTokens": 0,
+			"cacheCreationInputTokens": 8402
+		},
+		"costUsd": 0.178992,
+		"latencyMs": 49531
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-23T19:22:44.282Z",
+			"finishedAt": "2026-12-23T19:23:33.815Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 4219,
+					"cacheReadInputTokens": 0,
+					"cacheCreationInputTokens": 5610
+				},
+				"costUsd": 0.129268,
+				"latencyMs": 36653,
+				"requestId": "de4ed3f7-97a6-45f6-88c5-c8bcfe900161",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Toalla",
+					"Pulsera",
+					"Globo",
+					"Anillo",
+					"Arena",
+					"Jabón",
+					"Padrino",
+					"Llanta",
+					"Velo",
+					"Flotador",
+					"Espejo",
+					"Bolsillo",
+					"Pulmones",
+					"Ramo",
+					"Pared",
+					"Champú"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Cosas del baño",
+						"mechanic": "Categoría semántica: objetos que se encuentran en un mismo lugar",
+						"words": [
+							"Toalla",
+							"Jabón",
+							"Espejo",
+							"Champú"
+						],
+						"explanation": "Son cosas que encuentras en casi cualquier baño."
+					},
+					{
+						"difficulty": "green",
+						"category": "Cosas que se inflan",
+						"mechanic": "Característica física compartida",
+						"words": [
+							"Globo",
+							"Llanta",
+							"Flotador",
+							"Pulmones"
+						],
+						"explanation": "Todos se inflan al llenarse de aire: el globo de la fiesta, la llanta del coche, el flotador de la alberca y los pulmones al respirar."
+					},
+					{
+						"difficulty": "blue",
+						"category": "En una boda",
+						"mechanic": "Contexto compartido: elementos de una misma celebración",
+						"words": [
+							"Anillo",
+							"Velo",
+							"Ramo",
+							"Padrino"
+						],
+						"explanation": "Son parte de una boda tradicional: el anillo, el velo y el ramo de la novia, y el padrino."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Reloj de ___",
+						"mechanic": "Completar una expresión muy común",
+						"words": [
+							"Arena",
+							"Pared",
+							"Pulsera",
+							"Bolsillo"
+						],
+						"explanation": "Son tipos de reloj: reloj de arena, reloj de pared, reloj de pulsera y reloj de bolsillo."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Cosas de la playa",
+						"words": [
+							"Arena",
+							"Toalla",
+							"Flotador"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres hacen pensar en un día de playa, pero no hay una cuarta. Arena va con los relojes, Toalla con el baño y Flotador con las cosas que se inflan."
+					},
+					{
+						"apparentCategory": "En una boda",
+						"words": [
+							"Globo"
+						],
+						"type": "ambiguous",
+						"explanation": "Un globo puede decorar una boda, pero ese grupo ya se completa con Anillo, Velo, Ramo y Padrino. Además, sin Globo solo quedan tres cosas que se inflan."
+					},
+					{
+						"apparentCategory": "En una boda",
+						"words": [
+							"Pulsera"
+						],
+						"type": "ambiguous",
+						"explanation": "Junto a Anillo parece una joya que luciría la novia, pero completa la expresión «reloj de pulsera»."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.94,
+					"editorialNotes": "Vocabulario cotidiano y cuatro categorías fáciles de nombrar. El señuelo de la playa tiene solo tres palabras, repartidas en tres grupos; se descartó «Balón» como cosa que se infla para no ofrecer una cuarta. Se prefirió «Padrino» a «Pastel» para evitar diferencias regionales y cruces con las cosas que se inflan. Anillo y Pulsera sugieren joyería, pero no hay más joyas en el tablero. No se encontró otra partición completa defendible: solo Arena, Pared, Pulsera y Bolsillo completan «Reloj de ___» de forma natural, y solo Globo, Llanta, Flotador y Pulmones se inflan."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": [],
+				"warnings": []
+			},
+			"boardSeed": "conexiones:6:1",
+			"board": [
+				"Jabón",
+				"Llanta",
+				"Bolsillo",
+				"Champú",
+				"Pulsera",
+				"Velo",
+				"Ramo",
+				"Globo",
+				"Espejo",
+				"Anillo",
+				"Pulmones",
+				"Toalla",
+				"Padrino",
+				"Pared",
+				"Flotador",
+				"Arena"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1369,
+					"cacheReadInputTokens": 0,
+					"cacheCreationInputTokens": 2792
+				},
+				"costUsd": 0.049724,
+				"latencyMs": 12878,
+				"requestId": "1b0c12ee-3bfb-4b81-a263-13d3265f1906",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"JABÓN",
+							"CHAMPÚ",
+							"TOALLA",
+							"ESPEJO"
+						],
+						"category": "Cosas que hay en el baño",
+						"explanation": "Objetos y productos habituales en un cuarto de baño.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"VELO",
+							"RAMO",
+							"ANILLO",
+							"PADRINO"
+						],
+						"category": "Elementos de una boda",
+						"explanation": "Todos forman parte de una boda tradicional: el velo y el ramo de la novia, el anillo y el padrino.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"LLANTA",
+							"GLOBO",
+							"PULMONES",
+							"FLOTADOR"
+						],
+						"category": "Cosas que se inflan o se llenan de aire",
+						"explanation": "Todos se llenan de aire; PULMONES es la entrada menos literal.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"BOLSILLO",
+							"PULSERA",
+							"PARED",
+							"ARENA"
+						],
+						"category": "Reloj de ___",
+						"explanation": "Reloj de bolsillo, reloj de pulsera, reloj de pared y reloj de arena.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"PULSERA",
+							"ANILLO",
+							"VELO"
+						],
+						"apparentCategory": "Joyas y accesorios",
+						"whyRejected": "Solo PULSERA y ANILLO son joyas; no hay cuatro, y PULSERA es necesaria para «Reloj de ___»."
+					},
+					{
+						"words": [
+							"TOALLA",
+							"ARENA",
+							"FLOTADOR",
+							"GLOBO"
+						],
+						"apparentCategory": "Cosas de la playa",
+						"whyRejected": "GLOBO no es propio de la playa, y ARENA y TOALLA son necesarias en otros grupos."
+					},
+					{
+						"words": [
+							"ANILLO",
+							"LLANTA",
+							"FLOTADOR",
+							"PULSERA"
+						],
+						"apparentCategory": "Objetos en forma de aro",
+						"whyRejected": "Es un grupo de cuatro válido, pero deja solo GLOBO y PULMONES para el aire y rompe los grupos de boda y de reloj."
+					},
+					{
+						"words": [
+							"ESPEJO",
+							"BOLSILLO",
+							"PARED"
+						],
+						"apparentCategory": "Espejo de bolsillo / de pared",
+						"whyRejected": "ESPEJO puede combinarse con esas palabras, pero no completa «Reloj de ___»."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Tablero limpio y de vocabulario común. LLANTA es natural en México y gran parte de Latinoamérica. El único grupo falso de cuatro realmente sólido es el de objetos en forma de aro, pero no permite completar la partición."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Cosas del baño",
+						"solverCategory": "Cosas que hay en el baño",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "En una boda",
+						"solverCategory": "Elementos de una boda",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "green",
+						"category": "Cosas que se inflan",
+						"solverCategory": "Cosas que se inflan o se llenan de aire",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Reloj de ___",
+						"solverCategory": "Reloj de ___",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 5588,
+				"cacheReadInputTokens": 0,
+				"cacheCreationInputTokens": 8402
+			},
+			"costUsd": 0.178992,
+			"latencyMs": 49531
+		}
+	]
+}

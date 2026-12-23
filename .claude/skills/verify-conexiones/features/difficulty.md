@@ -1,0 +1,27 @@
+# Difficulty tier
+
+Every puzzle carries a tier, `easy`, `medium` or `hard`, stamped by the generator (`puzzles/NNN.json`, field `difficulty`). Players see it as a meter of three small vertical bars next to the puzzle number: one green bar for `fácil`, two yellow bars for `media`, three red bars for `difícil`, unlit bars grey. The meter is named `Dificultad: fácil|media|difícil` for assistive tech and as a hover tooltip; on the puzzle page and the end screen the tier's name is also printed beside it, archive rows show the bars alone. The shared text has a `Dificultad: …` line after `Conexiones #id`.
+
+## Sub-features
+
+- Puzzle page: the meter sits on the heading's line, right of `Rompecabezas #id` (and of `Rompecabezas de hoy · #id`), outside the `h1`, so the heading's accessible name stays the puzzle number.
+- End screen: the meter follows `Conexiones #id` in the dialog.
+- Archive filter: a segmented control `Todos · Fácil · Media · Difícil` above the list, buttons in a fieldset named `Filtrar por dificultad`; the active one has `aria-pressed="true"`. The filter lives in the URL, `/archivo?dificultad=facil|media|dificil`, so a reload or a shared link keeps it; an unknown value means `Todos` (the URL is left as is). `Aleatorio` picks within the filtered list (unplayed first) and is disabled when the list is empty. A tier with no puzzles shows `Todavía no hay rompecabezas de dificultad <tier>.` instead of the list.
+
+## How to get to it (user POV)
+
+Open any puzzle and look next to the title. Open `Archivo`, tap `Fácil`, reload: the chip stays active and the URL shows `?dificultad=facil`.
+
+## Driving it with Playwright
+
+- Meter: `getByRole("img", { name: "Dificultad: fácil", exact: true })`; `data-tier` holds the tier and each bar has `data-lit="true|false"`, so `locator("[data-lit='true']").count()` is the number of lit bars (1, 2, 3). Scope to `getByRole("dialog")` for the end screen's meter and to a row's link for the archive.
+- Filter: `getByRole("group", { name: "Filtrar por dificultad" }).getByRole("button", { name: /^fácil$/i })`, then `page.waitForURL(url => url.searchParams.get("dificultad") === "facil")`; the pressed chip is `getByRole("button", { name: "Todos", pressed: true })`. Rows are `getByRole("list", { name: "Rompecabezas" }).getByRole("listitem")`; poll their count, the list re-renders right after the URL changes. A direct load of `/archivo?dificultad=facil` first shows the prerendered full list with `Todos` pressed, then filters once hydrated (`useHydrated`), so poll the row count after a reload.
+- Share text: the clipboard string's second line is `Dificultad: <tier name>`.
+
+`scripts/smoke.ts` groups the playable puzzles by tier from `puzzles/` and asserts each populated tier's list, meters and chip, the empty-tier copy when some tier has no puzzles, the `?dificultad=brutal` fallback to `Todos`, `Aleatorio` under a filter, and one header screenshot per tier in light and dark mode (`header-<tier>.png`, `header-<tier>-dark.png`).
+
+## Gotchas
+
+- The tier is not the group color: `DIFFICULTY_CLASSES` (amber, lime, sky, fuchsia) paint the solved bars; the meter uses emerald, yellow and red (`src/components/difficulty.ts`).
+- The meter is a `role="img"` with an `aria-label`; its visible tier name is part of that image, so `getByText("fácil")` finds the name inside the meter, not a separate element.
+- Which tiers have puzzles depends on `puzzles/`; the smoke script skips the empty-tier assertion (and says so) when every tier has at least one.

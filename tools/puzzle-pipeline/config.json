@@ -10,6 +10,36 @@
 		"language": "es-MX",
 		"difficulty": "hard"
 	},
+	"tiers": {
+		"easy": {
+			"promptVersion": "v1",
+			"scoring": {
+				"weights": {
+					"misdirectionQuality": 10,
+					"vocabularyAccessibility": 20
+				},
+				"misdirection": {
+					"nearMiss": 1,
+					"falseGroup": 0,
+					"ambiguous": 2,
+					"reinterpretation": 0,
+					"crossGroup": 1
+				},
+				"acceptance": {
+					"minPerDimension": {
+						"vocabularyAccessibility": 70,
+						"difficultyProgression": 60
+					}
+				}
+			}
+		},
+		"medium": {
+			"promptVersion": "v1"
+		},
+		"hard": {
+			"promptVersion": "v1"
+		}
+	},
 	"validation": {
 		"accentVariants": "reject"
 	},
@@ -30,7 +60,7 @@
 			"model": "claude-opus-5-6",
 			"effort": "medium",
 			"maxTokens": 8000,
-			"promptVersion": "v1",
+			"promptVersion": "v2",
 			"mode": "on-uncertainty"
 		}
 	},
@@ -42,6 +72,13 @@
 			"categoryOriginality": 15,
 			"difficultyProgression": 10,
 			"vocabularyAccessibility": 10
+		},
+		"misdirection": {
+			"nearMiss": 2,
+			"falseGroup": 1,
+			"ambiguous": 4,
+			"reinterpretation": 1,
+			"crossGroup": 2
 		},
 		"acceptance": {
 			"minTotal": 70,

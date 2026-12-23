@@ -11,6 +11,11 @@ export const DIFFICULTY_RANK: Record<Difficulty, number> = {
 	purple: 3,
 };
 
+/** Puzzle-level difficulty tier, stamped by the pipeline from `--difficulty`; the app shows it as a one-to-three-bar meter. */
+export const DIFFICULTY_TIERS = ["easy", "medium", "hard"] as const;
+export const DifficultyTierSchema = z.enum(DIFFICULTY_TIERS);
+export type DifficultyTier = z.infer<typeof DifficultyTierSchema>;
+
 export const MISDIRECTION_TYPES = [
 	"near-miss",
 	"false-group",
@@ -61,9 +66,10 @@ export const ArchitectOutputSchema = z.object({
 });
 export type ArchitectOutput = z.infer<typeof ArchitectOutputSchema>;
 
-/** The persisted, player-facing puzzle file (`puzzles/NNN.json`). */
+/** The persisted, player-facing puzzle file (`puzzles/NNN.json`); `difficulty` is the tier the pipeline stamped, whatever the architect echoed. */
 export const PuzzleSchema = ArchitectOutputSchema.extend({
 	id: z.number().int().nonnegative(),
+	difficulty: DifficultyTierSchema,
 });
 export type Puzzle = z.infer<typeof PuzzleSchema>;
 

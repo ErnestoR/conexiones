@@ -1,6 +1,6 @@
 # Deep links on GitHub Pages
 
-Every route is a static file: `/conexiones/archivo/index.html`, `/conexiones/rompecabezas/<id>/index.html`. Unknown paths get `404.html`, which is the SPA shell, and the client router renders the right page (or the not-found message).
+Every route is a static file: `/conexiones/archivo/index.html` (the full, unfiltered list, which is how the crawler finds every puzzle page), `/conexiones/rompecabezas/<id>/index.html`. Unknown paths get `404.html`, which is the SPA shell, and the client router renders the right page (or the not-found message).
 
 ## How to get to it (user POV)
 

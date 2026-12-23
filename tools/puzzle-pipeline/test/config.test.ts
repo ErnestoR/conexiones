@@ -64,6 +64,81 @@ describe("resolveConfig", () => {
 		).toThrow(/provider/);
 	});
 
+	it("defaults to the hard tier with the base scoring", () => {
+		const config = resolveConfig(rawConfig(), {
+			packageDir: PACKAGE_DIR,
+			configPath: "config.json",
+		});
+		expect(config.output.difficulty).toBe("hard");
+		expect(config.tiers.hard.promptVersion).toBe("v1");
+		expect(config.scoring.weights.misdirectionQuality).toBe(20);
+		expect(config.scoring.misdirection).toEqual({
+			nearMiss: 2,
+			falseGroup: 1,
+			ambiguous: 4,
+			reinterpretation: 1,
+			crossGroup: 2,
+		});
+	});
+
+	it("selects the tier from --difficulty and merges that tier's scoring over the base", () => {
+		const easy = resolveConfig(rawConfig(), {
+			packageDir: PACKAGE_DIR,
+			configPath: "config.json",
+			overrides: { difficulty: "easy" },
+		});
+		expect(easy.output.difficulty).toBe("easy");
+		expect(easy.scoring.weights).toEqual({
+			linguisticValidity: 25,
+			solutionUniqueness: 20,
+			misdirectionQuality: 10,
+			categoryOriginality: 15,
+			difficultyProgression: 10,
+			vocabularyAccessibility: 20,
+		});
+		expect(easy.scoring.misdirection).toEqual({
+			nearMiss: 1,
+			falseGroup: 0,
+			ambiguous: 2,
+			reinterpretation: 0,
+			crossGroup: 1,
+		});
+		// Untouched fields keep the base values.
+		expect(easy.scoring.acceptance.minTotal).toBe(70);
+		expect(easy.scoring.acceptance.minPerDimension).toEqual({
+			linguisticValidity: 60,
+			solutionUniqueness: 50,
+			vocabularyAccessibility: 70,
+			difficultyProgression: 60,
+		});
+		expect(easy.scoring.hardReject.alternativeCompleteSolution).toBe(true);
+		const medium = resolveConfig(rawConfig(), {
+			packageDir: PACKAGE_DIR,
+			configPath: "config.json",
+			overrides: { difficulty: "medium" },
+		});
+		expect(medium.output.difficulty).toBe("medium");
+		expect(medium.scoring).toEqual(
+			resolveConfig(rawConfig(), {
+				packageDir: PACKAGE_DIR,
+				configPath: "config.json",
+			}).scoring,
+		);
+	});
+
+	it("rejects an unknown tier in config or override", () => {
+		const raw = rawConfig();
+		(raw.output as { difficulty: string }).difficulty = "brutal";
+		expect(() =>
+			resolveConfig(raw, { packageDir: PACKAGE_DIR, configPath: "x.json" }),
+		).toThrow(/output.difficulty/);
+		const noTier = rawConfig();
+		delete (noTier.tiers as Record<string, unknown>).medium;
+		expect(() =>
+			resolveConfig(noTier, { packageDir: PACKAGE_DIR, configPath: "x.json" }),
+		).toThrow(/tiers.medium/);
+	});
+
 	it("rejects invalid configuration with a readable error", () => {
 		const raw = rawConfig();
 		raw.maxAttempts = 0;

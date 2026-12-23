@@ -23,30 +23,44 @@ Both implement the same `StructuredCompletionProvider` interface, so the archite
 ## Generate → review → publish
 
 ```sh
-pnpm generate --count 5            # writes puzzles/NNN.json + generation/NNN.meta.json + generation/runs/<run>.json
-pnpm generate --count 20           # later batches continue from the highest published id (900-999 are ignored)
-pnpm publish-puzzles               # git add puzzles/ generation/, commit "feat(puzzles): add puzzles NNN-NNN", push current branch
+pnpm generate --count 5                    # hard puzzles (the default tier): puzzles/NNN.json + generation/NNN.meta.json + generation/runs/<run>.json
+pnpm generate --count 3 --difficulty easy  # a batch of one tier; ids keep counting across tiers (900-999 are ignored)
+pnpm publish-puzzles                       # git add puzzles/ generation/, commit "feat(puzzles): add puzzles NNN-NNN", push current branch
 ```
 
 1. **Generate.** Each puzzle gets up to `--max-attempts` (default 3) architect attempts. A candidate is accepted only if it passes structural validation, the blind solver does not find a defensible alternative complete solution, no category or expression is judged invalid, and the weighted score reaches `scoring.acceptance.minTotal`. Rejected candidates are never written; the CLI exits non-zero if any puzzle failed and prints token usage and estimated cost for the batch.
 2. **Review.** Open the new `puzzles/NNN.json` files and play them (`pnpm dev` at the repo root, `/conexiones/rompecabezas/NNN`). `generation/NNN.meta.json` has every attempt: provider, prompts and model versions, the solver's report, reconciliation, judge verdict, scores, feedback sent back, usage, cost and latency. Delete a puzzle file and its meta file if you reject it by hand; never renumber.
 3. **Publish.** `pnpm publish-puzzles` stages only `puzzles/` and `generation/`, commits with the puzzle numbers and pushes the current branch (never force). Merge to `main` to deploy.
 
-Other flags: `--provider anthropic-sdk|claude-code|auto`; `--dry-run` runs everything and writes nothing; `--mock` replays fixture responses with no API calls (implies `--dry-run`); `--model`, `--architect-model`, `--solver-model`, `--judge-model`, `--judge-mode always|on-uncertainty|never`; `--config <path>`.
+Other flags: `--difficulty easy|medium|hard` (one tier per batch, default `output.difficulty`); `--provider anthropic-sdk|claude-code|auto`; `--dry-run` runs everything and writes nothing; `--mock` replays fixture responses with no API calls (implies `--dry-run`); `--model`, `--architect-model`, `--solver-model`, `--judge-model`, `--judge-mode always|on-uncertainty|never`; `--config <path>`.
+
+## Difficulty tiers
+
+`--difficulty` picks the tier for the whole batch and the pipeline stamps it into `puzzles/NNN.json` (`difficulty`) and `generation/NNN.meta.json` (`config.difficulty`: tier, addendum version and SHA-256), whatever the architect echoed. The tier changes three things; the blind solver still receives only the 16 words.
+
+| Tier     | Architect brief (`prompts/architect.v1.md` + `prompts/difficulty.<tier>.v1.md`)                                                                                                                                                                                                         | Scoring (`tiers.<tier>.scoring` over `scoring`)                                                                                                | Solver expected to find |
+| -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- |
+| `easy`   | Four semantic or cultural groups in everyday pan-Latin-American vocabulary; purple at most a mild fill-in (`Reloj de ___`) or a common secondary meaning; no letter play of any kind; exactly one near-miss trio and two or three ambiguous words, no false group, no reinterpretation. | Decoy minimums 1 near-miss, 2 ambiguous, 1 cross-group; misdirection weight 10, accessibility weight 20; accessibility ≥ 70, progression ≥ 60. | all four groups         |
+| `medium` | Yellow and green semantic or cultural; blue and purple from idioms, fill-ins and secondary meanings; at most one structural-wordplay group, in purple; the brief's full misdirection minimum; a regionalism only in purple.                                                             | Base scoring.                                                                                                                                  | yellow, green, blue     |
+| `hard`   | The brief unchanged: full mechanics (letter transformations, hidden words, anagrams, accents), full misdirection.                                                                                                                                                                       | Base scoring.                                                                                                                                  | yellow                  |
+
+A group the tier expects the solver to find that the solver misses (`EXPECTED_SOLVED` in `src/evaluation/reconcile.ts`) becomes a warning in the log, the judge request and the architect's retry feedback, and costs 15 points of `difficultyProgression`; it is never a hard reject, so an unsolved purple on a hard puzzle stays acceptable. The judge (`prompts/judge.v2.md`) receives the tier and its addendum and scores misdirection and progression against that bar rather than the hardest one. To change what a tier asks for, add `prompts/difficulty.<tier>.v2.md` and point `tiers.<tier>.promptVersion` at it; to change how it is scored, edit `tiers.<tier>.scoring` (any subset of `weights`, `misdirection`, `acceptance`, `hardReject`).
 
 ## Configuration (`config.json`)
 
-| Key                                  | Meaning                                                                                                                                                                |
-| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `batchSize`, `maxAttempts`           | Defaults for `--count` and `--max-attempts`                                                                                                                            |
-| `provider`                           | `auto` (default: SDK when `ANTHROPIC_API_KEY` is set, otherwise Claude Code), `anthropic-sdk` or `claude-code`; `--provider` overrides                                 |
-| `roles.<architect\|solver\|judge>`   | `model`, `effort`, `maxTokens`, `promptVersion` (file `prompts/<role>.<version>.md`); judge also has `mode`                                                            |
-| `scoring.weights`                    | Percent weights per dimension (linguistic validity, solution uniqueness, misdirection quality, category originality, difficulty progression, vocabulary accessibility) |
-| `scoring.acceptance`                 | `minTotal` and optional `minPerDimension` floors                                                                                                                       |
-| `scoring.hardReject`                 | Which criteria reject regardless of score; `trustSolverFlagsWithoutJudge` decides what happens when the judge is off                                                   |
-| `validation.accentVariants`          | `reject` (default, matches the app validator) or `warn` for SI/SÍ-style pairs                                                                                          |
-| `pricing`                            | USD per million tokens per model, used for the cost estimate when the provider reports none                                                                            |
-| `output`, `shuffleSeedSalt`, `paths` | Fixed `language`/`difficulty` values, seed for the reproducible board shuffle, output folders                                                                          |
+| Key                                           | Meaning                                                                                                                                                                                     |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `batchSize`, `maxAttempts`                    | Defaults for `--count` and `--max-attempts`                                                                                                                                                 |
+| `provider`                                    | `auto` (default: SDK when `ANTHROPIC_API_KEY` is set, otherwise Claude Code), `anthropic-sdk` or `claude-code`; `--provider` overrides                                                      |
+| `roles.<architect\|solver\|judge>`            | `model`, `effort`, `maxTokens`, `promptVersion` (file `prompts/<role>.<version>.md`); judge also has `mode`                                                                                 |
+| `output.difficulty`, `tiers.<tier>`           | Default tier for `--difficulty`; per tier, `promptVersion` of the addendum and an optional partial `scoring` merged over the base                                                           |
+| `scoring.weights`                             | Percent weights per dimension (linguistic validity, solution uniqueness, misdirection quality, category originality, difficulty progression, vocabulary accessibility)                      |
+| `scoring.misdirection`                        | Decoys of each kind (`nearMiss`, `falseGroup`, `ambiguous`, `reinterpretation`, `crossGroup`) that earn full misdirection marks; zero drops a kind; also the minimums told to the architect |
+| `scoring.acceptance`                          | `minTotal` and optional `minPerDimension` floors                                                                                                                                            |
+| `scoring.hardReject`                          | Which criteria reject regardless of score; `trustSolverFlagsWithoutJudge` decides what happens when the judge is off                                                                        |
+| `validation.accentVariants`                   | `reject` (default, matches the app validator) or `warn` for SI/SÍ-style pairs                                                                                                               |
+| `pricing`                                     | USD per million tokens per model, used for the cost estimate when the provider reports none                                                                                                 |
+| `output.language`, `shuffleSeedSalt`, `paths` | Fixed `language` value, seed for the reproducible board shuffle, output folders                                                                                                             |
 
 ## Development
 

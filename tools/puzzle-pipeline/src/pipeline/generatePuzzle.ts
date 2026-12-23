@@ -169,6 +169,7 @@ function sortGroups(groups: readonly Group[]): Group[] {
 
 export function snapshotConfig(
 	config: ResolvedConfig,
+	prompts: PromptSet,
 ): GenerationConfigSnapshot {
 	return {
 		provider: config.provider,
@@ -189,6 +190,11 @@ export function snapshotConfig(
 		},
 		judgeMode: config.roles.judge.mode,
 		maxAttempts: config.maxAttempts,
+		difficulty: {
+			tier: config.output.difficulty,
+			promptVersion: prompts.difficulty.version,
+			promptSha256: prompts.difficulty.sha256,
+		},
 		scoring: config.scoring,
 		shuffleSeedSalt: config.shuffleSeedSalt,
 	};
@@ -307,9 +313,11 @@ export async function generatePuzzle(
 			buildArchitectRequest({
 				role: config.roles.architect,
 				prompt: prompts.architect,
+				difficultyPrompt: prompts.difficulty,
 				context: input.context,
 				priorAttempts,
 				output: config.output,
+				misdirection: config.scoring.misdirection,
 			}),
 			prompts.architect,
 		);
@@ -391,8 +399,13 @@ export async function generatePuzzle(
 			continue;
 		}
 		record.solverOutput = solverCall.output;
-		const reconciliation = reconcile(groups, board, solverCall.output);
+		const reconciliation = reconcile(groups, board, solverCall.output, {
+			tier: config.output.difficulty,
+		});
 		record.reconciliation = reconciliation;
+		for (const warning of reconciliation.warnings) {
+			logger.warn(`${label} attempt ${attemptNumber}: ${warning}`);
+		}
 
 		if (shouldInvokeJudge(config.roles.judge.mode, reconciliation)) {
 			const judgeCall = await callProvider(
@@ -400,6 +413,8 @@ export async function generatePuzzle(
 				buildJudgeRequest({
 					role: config.roles.judge,
 					prompt: prompts.judge,
+					tier: config.output.difficulty,
+					difficultyPrompt: prompts.difficulty,
 					candidate: { ...candidate, groups },
 					board,
 					solver: solverCall.output,
@@ -462,7 +477,7 @@ export async function generatePuzzle(
 				createdAt: now().toISOString(),
 				runId: input.runId,
 				pipelineVersion: PIPELINE_VERSION,
-				config: snapshotConfig(config),
+				config: snapshotConfig(config, prompts),
 				summary: summarizeAttempts(attempts),
 				attempts,
 			};
@@ -482,6 +497,7 @@ export async function generatePuzzle(
 			judge: record.judgeOutput,
 			score,
 			minTotal: config.scoring.acceptance.minTotal,
+			misdirection: config.scoring.misdirection,
 		});
 		priorAttempts.push({ candidate, feedback: record.feedback });
 		logger.warn(

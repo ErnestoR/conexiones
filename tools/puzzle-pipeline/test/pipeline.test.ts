@@ -1,8 +1,10 @@
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { PACKAGE_DIR } from "../src/config.js";
 import { generatePuzzle } from "../src/pipeline/generatePuzzle.js";
 import { runBatch } from "../src/pipeline/runBatch.js";
+import { loadDifficultyPrompt } from "../src/prompts.js";
 import {
 	SAMPLE_ARCHITECT_OUTPUT,
 	SAMPLE_JUDGE_OUTPUT_APPROVE,
@@ -50,6 +52,7 @@ async function seedPuzzle(
 	const puzzle: Puzzle = {
 		id,
 		...SAMPLE_ARCHITECT_OUTPUT,
+		difficulty: "hard",
 		validation: {
 			...SAMPLE_ARCHITECT_OUTPUT.validation,
 			editorialNotes: notes,
@@ -107,6 +110,96 @@ describe("generatePuzzle", () => {
 		expect(solverCall?.system).not.toBe(
 			provider.callsFor("architect")[0]?.system,
 		);
+	});
+
+	it("stamps the configured tier on the puzzle and records the addendum it ran with", async () => {
+		const dirs = await createTempDirs();
+		const provider = mock({});
+		const config = testConfig(dirs, (raw) => {
+			(raw.output as { difficulty: string }).difficulty = "easy";
+		});
+		const result = await generatePuzzle(testDeps(provider, config), {
+			id: 7,
+			context,
+			runId: "run-tier",
+		});
+		expect(result.ok).toBe(true);
+		if (!result.ok) {
+			return;
+		}
+		// The fixture architect answered "hard"; the pipeline's tier wins.
+		expect(SAMPLE_ARCHITECT_OUTPUT.difficulty).toBe("hard");
+		expect(result.puzzle.difficulty).toBe("easy");
+		const addendum = loadDifficultyPrompt(PACKAGE_DIR, "easy", "v1");
+		expect(result.meta.config.difficulty).toEqual({
+			tier: "easy",
+			promptVersion: "v1",
+			promptSha256: addendum.sha256,
+		});
+		expect(result.meta.config.scoring.misdirection.falseGroup).toBe(0);
+		const architectCall = provider.callsFor("architect")[0];
+		expect(architectCall?.system.endsWith(addendum.text)).toBe(true);
+		expect(architectCall?.system).toContain("# Role");
+		expect(architectCall?.messages[0]?.content).toContain(
+			'`difficulty` is "easy"',
+		);
+		expect(architectCall?.messages[0]?.content).toContain(
+			"false-group and reinterpretation optional",
+		);
+		// The solver stays blind to the tier as well.
+		const solverCall = provider.callsFor("solver")[0];
+		expect(solverCall?.system).not.toContain("tier");
+		expect(solverCall?.messages[0]?.content).not.toMatch(/easy|tier/i);
+	});
+
+	it("warns, judges and still accepts an easy puzzle the solver could not finish", async () => {
+		const dirs = await createTempDirs();
+		const candidate = cloneCandidate();
+		const blue = groupWords(candidate, "blue");
+		const purple = groupWords(candidate, "purple");
+		const partial = solverReport(
+			[
+				solverGroup(upper(groupWords(candidate, "yellow")), {
+					estimatedDifficulty: "yellow",
+				}),
+				solverGroup(upper(groupWords(candidate, "green")), {
+					estimatedDifficulty: "green",
+				}),
+				solverGroup(upper([...blue.slice(0, 2), ...purple.slice(0, 2)]), {
+					confidence: 0.3,
+				}),
+				solverGroup(upper([...blue.slice(2), ...purple.slice(2)]), {
+					confidence: 0.3,
+				}),
+			],
+			{ complete: false },
+		);
+		const provider = mock({ solver: [{ output: partial }] });
+		const config = testConfig(dirs, (raw) => {
+			(raw.output as { difficulty: string }).difficulty = "easy";
+		});
+		const result = await generatePuzzle(testDeps(provider, config), {
+			id: 1,
+			context,
+			runId: "run",
+		});
+		expect(result.ok).toBe(true);
+		if (!result.ok) {
+			return;
+		}
+		const attempt = result.meta.attempts[0];
+		expect(attempt?.reconciliation?.status).toBe("partial");
+		expect(attempt?.reconciliation?.expectedMisses).toEqual(["blue", "purple"]);
+		expect(attempt?.reconciliation?.warnings).toHaveLength(2);
+		expect(attempt?.reconciliation?.warnings[0]).toContain("Tier easy");
+		const judgeCall = provider.callsFor("judge")[0];
+		expect(judgeCall?.messages[0]?.content).toContain(
+			"Commissioned tier: easy",
+		);
+		expect(judgeCall?.messages[0]?.content).toContain(
+			"# Difficulty tier: easy",
+		);
+		expect(judgeCall?.messages[0]?.content).toContain("tierWarnings");
 	});
 
 	it("stops at the attempt cap when every candidate fails structural validation", async () => {

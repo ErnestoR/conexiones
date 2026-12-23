@@ -1,0 +1,97 @@
+{
+	"runId": "2026-12-23T19-22-44Z-dbsn",
+	"pipelineVersion": "1.0.0",
+	"startedAt": "2026-12-23T19:22:44.277Z",
+	"finishedAt": "2026-12-23T19:23:33.819Z",
+	"dryRun": false,
+	"mock": false,
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "3496486883b483e498301706d559c6a33b3530d6c7f498338d02b3ce2ae250fd"
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 10,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 20
+			},
+			"misdirection": {
+				"nearMiss": 1,
+				"falseGroup": 0,
+				"ambiguous": 2,
+				"reinterpretation": 0,
+				"crossGroup": 1
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50,
+					"difficultyProgression": 60,
+					"vocabularyAccessibility": 70
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"batchSize": 1
+	},
+	"context": {
+		"existingPuzzleCount": 5,
+		"startingId": 6
+	},
+	"results": [
+		{
+			"id": 6,
+			"ok": true,
+			"attempts": 1,
+			"score": 100,
+			"status": "exact",
+			"costUsd": 0.178992,
+			"puzzlePath": "/Users/eramirez/conductor/workspaces/conexiones/zagreb/puzzles/006.json",
+			"metaPath": "/Users/eramirez/conductor/workspaces/conexiones/zagreb/generation/006.meta.json",
+			"rejectionReasons": []
+		}
+	],
+	"failures": [],
+	"totals": {
+		"accepted": 1,
+		"failed": 0,
+		"usage": {
+			"inputTokens": 4,
+			"outputTokens": 5588,
+			"cacheReadInputTokens": 0,
+			"cacheCreationInputTokens": 8402
+		},
+		"costUsd": 0.178992,
+		"latencyMs": 49531
+	}
+}

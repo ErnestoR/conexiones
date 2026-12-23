@@ -124,6 +124,17 @@ describe("validatePuzzleFile", () => {
 		]);
 	});
 
+	it("requires a known difficulty tier", () => {
+		for (const difficulty of ["easy", "medium", "hard"] as const)
+			expect(messages("001.json", { ...testPuzzle, difficulty })).toEqual([]);
+		expect(
+			messages("001.json", { ...testPuzzle, difficulty: "brutal" }),
+		).toEqual([expect.stringContaining("difficulty")]);
+		expect(messages("001.json", { ...testPuzzle, difficulty: "Hard" })).toEqual(
+			[expect.stringContaining("difficulty")],
+		);
+	});
+
 	it("reports schema errors for malformed input", () => {
 		expect(messages("001.json", { id: 1 })).not.toEqual([]);
 		expect(messages("001.json", null)).toEqual([

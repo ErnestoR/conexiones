@@ -61,7 +61,7 @@ export async function runBatch(
 	const startingId = nextPuzzleId(await listPuzzleIds(config.puzzlesDir));
 	const state = createContextState(existing.puzzles);
 	logger.info(
-		`Run ${runId}: ${options.count} puzzle(s) starting at id ${startingId}, ${existing.puzzles.length} published puzzle(s) in context${
+		`Run ${runId}: ${options.count} ${config.output.difficulty} puzzle(s) starting at id ${startingId}, ${existing.puzzles.length} published puzzle(s) in context${
 			options.dryRun ? " (dry run, nothing will be written)" : ""
 		}`,
 	);
@@ -150,7 +150,10 @@ export async function runBatch(
 			finishedAt: now().toISOString(),
 			dryRun: options.dryRun,
 			mock: options.mock ?? false,
-			config: { ...snapshotConfig(config), batchSize: options.count },
+			config: {
+				...snapshotConfig(config, deps.prompts),
+				batchSize: options.count,
+			},
 			context: { existingPuzzleCount: existing.puzzles.length, startingId },
 			results: lines,
 			failures: results.flatMap((result) =>

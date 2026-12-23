@@ -41,17 +41,19 @@ lsof -i :4173                     # another workspace's preview may hold it: run
 - Solved bars show the group category (`getByText("Para escribir")`); the newest bar is `board.locator("> div").first()` only for the first solve, bars stack in solve order above the tiles.
 - Motion: moves are Web Animations with `id === "flip"`; `page.clock` (installed before navigating) pauses the game's timers while `document.getAnimations()` is paused at a chosen time for a screenshot. Durations come from `src/components/motion.ts`. A context with `reducedMotion: "reduce"` must create no `flip` animation and no `CSSAnimation`.
 - Win: `[data-confetti]` mounts before the dialog; a loss never mounts it.
-- End screen: `getByRole("dialog")`; the result grid is `getByRole("list", { name: "Intentos" })` with one `Intento n: ...` listitem per guess, the list below shows each group's explanation. The emoji grid exists only in the shared text (clipboard in headless Chromium; grant `clipboard-read` and `clipboard-write` on the context).
-- Routes: `/conexiones/` (daily, client-only), `/conexiones/rompecabezas/<id>`, `/conexiones/archivo`. Append `?spa` to any URL on the smoke server to force the `404.html` fallback path.
+- End screen: `getByRole("dialog")`; the result grid is `getByRole("list", { name: "Intentos" })` with one `Intento n: ...` listitem per guess, the list below shows each group's explanation. The emoji grid exists only in the shared text (clipboard in headless Chromium; grant `clipboard-read` and `clipboard-write` on the context), whose second line is `Dificultad: <tier>`.
+- Tier meter: `getByRole("img", { name: "Dificultad: fácil|media|difícil", exact: true })` next to the puzzle heading, in the dialog, and in each archive row; `data-tier` names the tier, bars carry `data-lit`.
+- Archive: rows are `getByRole("list", { name: "Rompecabezas" }).getByRole("listitem")`; the filter chips are buttons in `getByRole("group", { name: "Filtrar por dificultad" })` (`Todos`, `Fácil`, `Media`, `Difícil`, the active one has `aria-pressed="true"`) and drive `?dificultad=facil|media|dificil`.
+- Routes: `/conexiones/` (daily, client-only), `/conexiones/rompecabezas/<id>`, `/conexiones/archivo` (optionally `?dificultad=<slug>`). Append `?spa` to any URL on the smoke server to force the `404.html` fallback path.
 
-The script picks the first playable puzzle from `puzzles/` with the app's rule (`playablePuzzles` in `src/data/schema.ts`: placeholders 900-999 only while no real puzzle exists) and derives every word from its groups, so it keeps working when the real set lands or the placeholders are deleted.
+The script picks the first playable puzzle from `puzzles/` with the app's rule (`playablePuzzles` in `src/data/schema.ts`: placeholders 900-999 only while no real puzzle exists) and derives every word from its groups, so it keeps working when the real set lands or the placeholders are deleted. It also groups the playable puzzles by tier, so the archive-filter assertions and the per-tier header screenshots follow whatever `puzzles/` contains.
 
 Add a journey by extending `scripts/smoke.ts`; keep each step asserting on what a player sees.
 
 ## Evidence
 
 - `pnpm smoke` prints one `✔` line per journey and `✔ smoke passed`. A failure throws with the failing assertion and the page error.
-- Screenshots land in `EVIDENCE_DIR` (default `.context/tmp`): `solve-flight.png` (tiles halfway to the first row), `wrong-shake.png` (kept selection, shake, dot popping out), `smoke.png` (mid-game), `win-confetti.png`, `end-screen.png`. With `VIDEO_DIR` set, a WebM clip of a solve and a shuffle is written to that directory under a Playwright-generated name; the script prints the path. For a report, copy what you need to `.context/` and embed it.
+- Screenshots land in `EVIDENCE_DIR` (default `.context/tmp`): `solve-flight.png` (tiles halfway to the first row), `wrong-shake.png` (kept selection, shake, dot popping out), `smoke.png` (mid-game), `win-confetti.png`, `end-screen.png`, `archive-filter.png` (a tier chip active), and `header-<tier>.png` plus `header-<tier>-dark.png` for each tier that has a puzzle. With `VIDEO_DIR` set, a WebM clip of a solve and a shuffle is written to that directory under a Playwright-generated name; the script prints the path. For a report, copy what you need to `.context/` and embed it.
 - Persistence is proven by reloading and re-asserting, not by reading localStorage directly. The result grid is proven from the dialog's row labels and the shared text from the clipboard after `Compartir`.
 - Standards: exercise the real player path (click tiles, press Enviar); capture the action and the resulting state; never pass by weakening an assertion.
 
@@ -61,7 +63,7 @@ Add a journey by extending `scripts/smoke.ts`; keep each step asserting on what 
 
 ## Helpers
 
-- `scripts/smoke.ts` (run with `pnpm smoke`): server + journeys + five screenshots, plus an optional clip.
+- `scripts/smoke.ts` (run with `pnpm smoke`): server + journeys + screenshots, plus an optional clip.
 - `scripts/validate-puzzles.ts` (run with `pnpm validate:puzzles`): data rules for `puzzles/*.json`.
 
 See [features/README.md](./features/README.md) for the feature map.

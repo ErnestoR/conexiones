@@ -1,12 +1,12 @@
 # End screen and share
 
-After a win or loss a dialog shows a title, the puzzle number, the result grid (one row of flat colored squares per guess, in the solved bars' colors), stats (played, won, streak, best streak), `Compartir`, and every group with its explanation. On a win, a confetti burst plays over the board first; the dialog opens about 1.1 s later and the confetti keeps falling over it for another second or so. A loss opens the dialog about 0.65 s after the last revealed group, with no confetti. Opening an already finished puzzle shows the dialog at once, without confetti.
+After a win or loss a dialog shows a title, the puzzle number with its tier meter (see [difficulty.md](./difficulty.md)), the result grid (one row of flat colored squares per guess, in the solved bars' colors), stats (played, won, streak, best streak), `Compartir`, and every group with its explanation. On a win, a confetti burst plays over the board first; the dialog opens about 1.1 s later and the confetti keeps falling over it for another second or so. A loss opens the dialog about 0.65 s after the last revealed group, with no confetti. Opening an already finished puzzle shows the dialog at once, without confetti.
 
 ## Sub-features
 
 - Title varies with mistakes: `¡Perfecto!`, `¡Excelente!`, `¡Muy bien!`, `¡Uf, por poco!`, or `La próxima vez será` on a loss.
 - The result grid is an `Intentos` list; each row carries the text `Intento n: amarillo, verde, azul, morado` for screen readers.
-- `Compartir` uses the Web Share API (no toast on success, `No se pudo compartir` when the share sheet is cancelled), falling back to the clipboard with the toast `Resultado copiado`. Only the shared text uses the emoji squares (🟨🟩🟦🟪): `Conexiones #id`, one emoji row per guess, the site URL.
+- `Compartir` uses the Web Share API (no toast on success, `No se pudo compartir` when the share sheet is cancelled), falling back to the clipboard with the toast `Resultado copiado`. Only the shared text uses the emoji squares (🟨🟩🟦🟪): `Conexiones #id`, `Dificultad: <fácil|media|difícil>`, one emoji row per guess, the site URL.
 - `Ver tablero` closes the dialog; `Ver resultado` reopens it. `Archivo` links to the archive. The explanations are the list `Explicación de los grupos`.
 - Stats count every finished puzzle; streaks move only with the daily puzzle.
 - Under `prefers-reduced-motion` there is no confetti; a win opens the dialog as soon as the last bar is in place, a loss still reveals the bars 350 ms apart first.

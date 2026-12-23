@@ -3,6 +3,7 @@ import { parseArgs } from "node:util";
 import {
 	ConfigError,
 	type ConfigOverrides,
+	describeTiers,
 	JudgeModeSchema,
 	loadConfig,
 	PACKAGE_DIR,
@@ -21,6 +22,7 @@ import {
 	resolveProviderName,
 } from "../provider/select.js";
 import type { StructuredCompletionProvider } from "../provider/types.js";
+import { DifficultyTierSchema } from "../schema/puzzle.js";
 
 const USAGE = `Usage: pnpm generate [options]
 
@@ -30,6 +32,7 @@ their editorial metadata into generation/NNN.meta.json.
 Options:
   --count <n>            Puzzles to generate (default: config.batchSize)
   --max-attempts <n>     Architect attempts per puzzle (default: config.maxAttempts)
+  --difficulty <tier>    easy | medium | hard for the whole batch (default: config.output.difficulty)
   --model <id>           Model for every role
   --architect-model <id> Model for the architect only
   --solver-model <id>    Model for the blind solver only
@@ -84,6 +87,7 @@ async function main(): Promise<number> {
 		options: {
 			count: { type: "string" },
 			"max-attempts": { type: "string" },
+			difficulty: { type: "string" },
 			model: { type: "string" },
 			"architect-model": { type: "string" },
 			"solver-model": { type: "string" },
@@ -113,6 +117,15 @@ async function main(): Promise<number> {
 	);
 	if (maxAttempts !== undefined) {
 		overrides.maxAttempts = maxAttempts;
+	}
+	if (values.difficulty !== undefined) {
+		const tier = DifficultyTierSchema.safeParse(values.difficulty);
+		if (!tier.success) {
+			throw new ConfigError(
+				`--difficulty must be one of ${describeTiers()}, got "${values.difficulty}".`,
+			);
+		}
+		overrides.difficulty = tier.data;
 	}
 	if (values.model) {
 		overrides.model = values.model;
@@ -150,6 +163,9 @@ async function main(): Promise<number> {
 		...(values.config ? { configPath: values.config } : {}),
 	});
 	const prompts = loadPrompts(config);
+	console.log(
+		`Difficulty tier: ${config.output.difficulty} (prompt ${prompts.difficulty.name}.${prompts.difficulty.version})`,
+	);
 	const mock = values.mock;
 	const dryRun = values["dry-run"] || mock;
 

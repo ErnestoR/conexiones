@@ -4,7 +4,7 @@ The home page shows today's puzzle, chosen from the puzzle list by the player's 
 
 ## Sub-features
 
-- Heading `Rompecabezas de hoy · #<id>`.
+- Heading `Rompecabezas de hoy · #<id>`, with the tier meter beside it (see [difficulty.md](./difficulty.md)).
 - Skeleton while the client decides which puzzle is today's (the route is prerendered; only the game inside it is client-only).
 - The same save is shared with the puzzle's own page, and only daily results move the streaks.
 - `Hoy` badge on the same puzzle in the archive.
