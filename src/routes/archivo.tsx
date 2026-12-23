@@ -139,8 +139,9 @@ function Archive() {
 						const label = LABELS[progress.get(puzzle.id) ?? "none"];
 						return (
 							<li key={puzzle.id}>
+								{/* The status never breaks: when a row runs out of width it drops, whole, to a second line. */}
 								<Link
-									className="flex items-center justify-between px-4 py-3 hover:bg-stone-100 dark:hover:bg-stone-800"
+									className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 px-3 py-3 hover:bg-stone-100 sm:px-4 dark:hover:bg-stone-800"
 									params={{ id: String(puzzle.id) }}
 									to="/rompecabezas/$id"
 								>
@@ -158,7 +159,7 @@ function Archive() {
 											</span>
 										) : null}
 									</span>
-									<span className="text-sm text-stone-600 dark:text-stone-400">
+									<span className="ml-auto text-sm whitespace-nowrap text-stone-600 dark:text-stone-400">
 										<span aria-hidden="true">{label.icon}</span> {label.text}
 									</span>
 								</Link>
