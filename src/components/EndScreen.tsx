@@ -1,12 +1,18 @@
 import { Link } from "@tanstack/react-router";
-import { DIFFICULTY_NAMES, type Difficulty, type Group } from "~/data/schema";
+import {
+	DIFFICULTY_NAMES,
+	type Difficulty,
+	type Group,
+	type Puzzle,
+} from "~/data/schema";
 import type { Stats } from "~/game/storage";
+import { DifficultyIndicator } from "./DifficultyIndicator";
 import { DIFFICULTY_CLASSES } from "./levels";
 
 interface EndScreenProps {
 	won: boolean;
 	mistakes: number;
-	puzzleId: number;
+	puzzle: Pick<Puzzle, "id" | "difficulty">;
 	rows: readonly (readonly Difficulty[])[];
 	/** All four groups, easiest first, with their explanations. */
 	groups: readonly Group[];
@@ -60,7 +66,7 @@ const outline =
 export function EndScreen({
 	won,
 	mistakes,
-	puzzleId,
+	puzzle,
 	rows,
 	groups,
 	stats,
@@ -78,8 +84,9 @@ export function EndScreen({
 				<h2 className="text-2xl font-black" id="end-title">
 					{title(won, mistakes)}
 				</h2>
-				<p className="mt-1 text-stone-600 dark:text-stone-400">
-					Conexiones #{puzzleId}
+				<p className="mt-1 flex items-center justify-center gap-2 text-stone-600 dark:text-stone-400">
+					Conexiones #{puzzle.id}
+					<DifficultyIndicator showLabel tier={puzzle.difficulty} />
 				</p>
 				<ResultGrid rows={rows} />
 

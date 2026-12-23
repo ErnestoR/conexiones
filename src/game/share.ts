@@ -1,4 +1,9 @@
-import { DIFFICULTY_EMOJI, type Difficulty } from "~/data/schema";
+import {
+	DIFFICULTY_EMOJI,
+	type Difficulty,
+	type Puzzle,
+	TIER_NAMES,
+} from "~/data/schema";
 
 export const SITE_URL = "https://ernestor.github.io/conexiones/";
 
@@ -10,11 +15,12 @@ export function emojiGrid(rows: readonly (readonly Difficulty[])[]): string {
 		.join("\n");
 }
 
+/** `Conexiones #id`, the tier, one emoji row per guess, the site URL. */
 export function shareText(
-	puzzleId: number,
+	puzzle: Pick<Puzzle, "id" | "difficulty">,
 	rows: readonly (readonly Difficulty[])[],
 ): string {
-	return `Conexiones #${puzzleId}\n${emojiGrid(rows)}\n${SITE_URL}`;
+	return `Conexiones #${puzzle.id}\nDificultad: ${TIER_NAMES[puzzle.difficulty]}\n${emojiGrid(rows)}\n${SITE_URL}`;
 }
 
 export type ShareResult = "shared" | "copied" | "failed";

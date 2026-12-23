@@ -32,6 +32,7 @@ import {
 import { Board } from "./Board";
 import { Confetti } from "./Confetti";
 import { Controls } from "./Controls";
+import { DifficultyIndicator } from "./DifficultyIndicator";
 import { EndScreen } from "./EndScreen";
 import { HelpPanel } from "./HelpPanel";
 import { Mistakes } from "./Mistakes";
@@ -249,7 +250,7 @@ export function Game({ puzzle, heading }: GameProps) {
 	};
 
 	const onShare = async () => {
-		const result = await share(shareText(puzzle.id, guessDifficulties(state)));
+		const result = await share(shareText(puzzle, guessDifficulties(state)));
 		if (result === "copied") showToast("Resultado copiado");
 		if (result === "failed") showToast("No se pudo compartir");
 	};
@@ -281,7 +282,10 @@ export function Game({ puzzle, heading }: GameProps) {
 	return (
 		<div className="flex flex-col gap-4">
 			<div className="text-center">
-				<h1 className="text-lg font-bold">{heading}</h1>
+				<div className="flex items-center justify-center gap-2">
+					<h1 className="text-lg font-bold">{heading}</h1>
+					<DifficultyIndicator showLabel tier={puzzle.difficulty} />
+				</div>
 				<p className="text-sm text-stone-600 dark:text-stone-400">
 					Forma cuatro grupos de cuatro palabras.
 				</p>
@@ -327,7 +331,7 @@ export function Game({ puzzle, heading }: GameProps) {
 					mistakes={mistakesMade(state)}
 					onClose={() => setShowEnd(false)}
 					onShare={onShare}
-					puzzleId={puzzle.id}
+					puzzle={puzzle}
 					rows={guessDifficulties(state)}
 					stats={stats}
 					won={gameStatus === "won"}

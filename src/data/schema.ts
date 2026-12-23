@@ -22,6 +22,26 @@ export function difficultyIndex(difficulty: Difficulty): number {
 	return DIFFICULTIES.indexOf(difficulty);
 }
 
+/** Puzzle-level difficulty tier, easiest first. The generator stamps it; the indicator lights one bar per step. */
+export const DIFFICULTY_TIERS = ["easy", "medium", "hard"] as const;
+export type DifficultyTier = (typeof DIFFICULTY_TIERS)[number];
+
+export const TIER_NAMES: Record<DifficultyTier, string> = {
+	easy: "fácil",
+	medium: "media",
+	hard: "difícil",
+};
+
+/** Values of the archive's `dificultad` search param, one per tier, in tier order. */
+export const TIER_SLUG_VALUES = ["facil", "media", "dificil"] as const;
+export type TierSlug = (typeof TIER_SLUG_VALUES)[number];
+
+export const TIER_SLUGS: Record<DifficultyTier, TierSlug> = {
+	easy: "facil",
+	medium: "media",
+	hard: "dificil",
+};
+
 const text = z.string().min(1);
 const difficultySchema = z.enum(DIFFICULTIES);
 
@@ -43,7 +63,7 @@ export const misdirectionSchema = z.object({
 export const puzzleSchema = z.object({
 	id: z.number().int().positive(),
 	language: text,
-	difficulty: text,
+	difficulty: z.enum(DIFFICULTY_TIERS),
 	/** The 16 words in the order the grid shows them. A permutation of the group words. */
 	words: z.array(text).length(16),
 	groups: z.tuple([groupSchema, groupSchema, groupSchema, groupSchema]),

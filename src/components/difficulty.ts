@@ -1,0 +1,28 @@
+import { type DifficultyTier, TIER_NAMES } from "~/data/schema";
+
+/** Bars lit on the three-bar meter, one per tier step. */
+export const TIER_BARS: Record<DifficultyTier, number> = {
+	easy: 1,
+	medium: 2,
+	hard: 3,
+};
+
+/** Heights of the three bars, shortest first; `TIER_BARS` lights them from the left. */
+export const BAR_HEIGHTS = ["h-[6px]", "h-[9px]", "h-[12px]"] as const;
+
+/**
+ * Lit-bar color per tier: a traffic light, in saturated shades that stay
+ * apart from the pastel group bars (`DIFFICULTY_CLASSES` in `levels.ts`).
+ */
+export const TIER_CLASSES: Record<DifficultyTier, string> = {
+	easy: "bg-emerald-600 dark:bg-emerald-400",
+	medium: "bg-yellow-500 dark:bg-yellow-400",
+	hard: "bg-red-600 dark:bg-red-400",
+};
+
+export const UNLIT_CLASS = "bg-stone-300 dark:bg-stone-600";
+
+/** Accessible name and tooltip of the meter. */
+export function tierLabel(tier: DifficultyTier): string {
+	return `Dificultad: ${TIER_NAMES[tier]}`;
+}
