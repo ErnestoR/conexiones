@@ -1,0 +1,112 @@
+import { Link } from "@tanstack/react-router";
+import type { Difficulty, Group } from "~/data/schema";
+import { emojiGrid } from "~/game/share";
+import type { Stats } from "~/game/storage";
+import { DIFFICULTY_CLASSES } from "./levels";
+
+interface EndScreenProps {
+	won: boolean;
+	mistakes: number;
+	puzzleId: number;
+	rows: readonly (readonly Difficulty[])[];
+	/** All four groups, easiest first, with their explanations. */
+	groups: readonly Group[];
+	stats: Stats | null;
+	onShare: () => void;
+	onClose: () => void;
+}
+
+function title(won: boolean, mistakes: number): string {
+	if (!won) return "La próxima vez será";
+	if (mistakes === 0) return "¡Perfecto!";
+	if (mistakes === 1) return "¡Excelente!";
+	if (mistakes === 2) return "¡Muy bien!";
+	return "¡Uf, por poco!";
+}
+
+const outline =
+	"flex-1 rounded-full border border-stone-900 px-4 py-2.5 font-semibold text-sm hover:bg-stone-200 dark:border-stone-100 dark:hover:bg-stone-800";
+
+export function EndScreen({
+	won,
+	mistakes,
+	puzzleId,
+	rows,
+	groups,
+	stats,
+	onShare,
+	onClose,
+}: EndScreenProps) {
+	return (
+		<div className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-4 sm:items-center">
+			<section
+				aria-labelledby="end-title"
+				aria-modal="true"
+				className="animate-pop max-h-[92dvh] w-full max-w-sm overflow-y-auto rounded-2xl bg-stone-50 p-6 text-center shadow-xl dark:bg-stone-900"
+				role="dialog"
+			>
+				<h2 className="text-2xl font-black" id="end-title">
+					{title(won, mistakes)}
+				</h2>
+				<p className="mt-1 text-stone-600 dark:text-stone-400">
+					Conexiones #{puzzleId}
+				</p>
+				<pre className="mt-4 font-sans text-2xl leading-tight">
+					{emojiGrid(rows)}
+				</pre>
+
+				{stats ? (
+					<dl className="mt-5 grid grid-cols-4 gap-2 text-center">
+						{[
+							["Jugados", stats.played],
+							["Ganados", stats.won],
+							["Racha", stats.currentStreak],
+							["Mejor racha", stats.maxStreak],
+						].map(([label, value]) => (
+							<div key={label}>
+								<dt className="text-xs text-stone-600 dark:text-stone-400">
+									{label}
+								</dt>
+								<dd className="text-xl font-bold">{value}</dd>
+							</div>
+						))}
+					</dl>
+				) : null}
+
+				<div className="mt-6 flex flex-col gap-2">
+					<button
+						className="rounded-full bg-stone-900 px-4 py-3 font-semibold text-stone-50 hover:bg-stone-700 dark:bg-stone-100 dark:text-stone-900 dark:hover:bg-stone-300"
+						onClick={onShare}
+						type="button"
+					>
+						Compartir
+					</button>
+					<div className="flex gap-2">
+						<button className={outline} onClick={onClose} type="button">
+							Ver tablero
+						</button>
+						<Link className={outline} to="/archivo">
+							Archivo
+						</Link>
+					</div>
+				</div>
+
+				<ul
+					aria-label="Explicación de los grupos"
+					className="mt-6 space-y-2 text-left"
+				>
+					{groups.map((group) => (
+						<li
+							className={`rounded-lg px-3 py-2 ${DIFFICULTY_CLASSES[group.difficulty]}`}
+							key={group.category}
+						>
+							<p className="text-sm font-bold uppercase">{group.category}</p>
+							<p className="text-xs uppercase">{group.words.join(", ")}</p>
+							<p className="mt-1 text-sm">{group.explanation}</p>
+						</li>
+					))}
+				</ul>
+			</section>
+		</div>
+	);
+}

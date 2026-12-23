@@ -1,0 +1,29 @@
+export function HelpPanel() {
+	return (
+		<details className="rounded-lg border border-stone-200 px-4 py-3 text-sm dark:border-stone-800">
+			<summary className="cursor-pointer font-semibold">
+				¿Cómo se juega?
+			</summary>
+			<ul className="mt-2 list-disc space-y-1 pl-5">
+				<li>
+					Encuentra los grupos de cuatro palabras que tienen algo en común.
+				</li>
+				<li>
+					Toca cuatro palabras y pulsa «Enviar» para comprobar tu respuesta.
+				</li>
+				<li>
+					Tienes cuatro errores permitidos. Si tres de cuatro palabras son
+					correctas, verás «¡Casi!».
+				</li>
+				<li>
+					Cada grupo tiene un color según su dificultad:{" "}
+					<span className="font-semibold">amarillo</span> es el más fácil, luego{" "}
+					<span className="font-semibold">verde</span>,{" "}
+					<span className="font-semibold">azul</span> y{" "}
+					<span className="font-semibold">morado</span>, el más difícil.
+				</li>
+				<li>Cuidado: algunas palabras parecen encajar en más de un grupo.</li>
+			</ul>
+		</details>
+	);
+}

@@ -1,0 +1,200 @@
+import { describe, expect, it } from "vitest";
+import {
+	allWords,
+	board,
+	clearSelection,
+	createGame,
+	type GameState,
+	guessDifficulties,
+	mistakesLeft,
+	restoreGame,
+	seededRng,
+	shuffleBoard,
+	solvedGroups,
+	status,
+	submitGuess,
+	toggleWord,
+	unsolvedGroups,
+} from "./engine";
+import { testPuzzle } from "./fixtures";
+
+const fresh = () => createGame(testPuzzle);
+
+function select(state: GameState, words: string[]): GameState {
+	return words.reduce((s, w) => toggleWord(s, w), clearSelection(state));
+}
+
+function guess(state: GameState, words: string[]) {
+	return submitGuess(select(state, words));
+}
+
+describe("createGame", () => {
+	it("places all 16 words on the board in the order the puzzle gives", () => {
+		const state = fresh();
+		expect(board(state)).toHaveLength(16);
+		expect(board(state)).toEqual(testPuzzle.words);
+		expect([...board(state)].sort()).toEqual([...allWords(testPuzzle)].sort());
+		expect(state.selected).toEqual([]);
+		expect(status(state)).toBe("playing");
+		expect(mistakesLeft(state)).toBe(4);
+	});
+});
+
+describe("selection", () => {
+	it("toggles words and caps the selection at four", () => {
+		let state = toggleWord(fresh(), "Pera");
+		expect(state.selected).toEqual(["Pera"]);
+		state = toggleWord(state, "Pera");
+		expect(state.selected).toEqual([]);
+		state = select(state, ["Pera", "Uva", "Rojo", "Oro"]);
+		expect(toggleWord(state, "Marte").selected).toEqual([
+			"Pera",
+			"Uva",
+			"Rojo",
+			"Oro",
+		]);
+	});
+
+	it("ignores words that are not on the board", () => {
+		const state = toggleWord(fresh(), "Plátano");
+		expect(state.selected).toEqual([]);
+	});
+
+	it("clears the selection", () => {
+		const state = select(fresh(), ["Pera", "Uva"]);
+		expect(clearSelection(state).selected).toEqual([]);
+	});
+
+	it("shuffles the board without changing its words", () => {
+		const state = fresh();
+		const shuffled = shuffleBoard(state, seededRng(7));
+		expect([...board(shuffled)].sort()).toEqual([...board(state)].sort());
+		expect(board(shuffled)).not.toEqual(board(state));
+	});
+});
+
+describe("submitGuess", () => {
+	it("does nothing without four selected words", () => {
+		const state = select(fresh(), ["Pera", "Uva", "Mango"]);
+		const { state: next, outcome } = submitGuess(state);
+		expect(next).toBe(state);
+		expect(outcome.kind).toBe("wrong");
+		expect(next.guesses).toHaveLength(0);
+	});
+
+	it("solves a group and removes its words from the board", () => {
+		const { state, outcome } = guess(fresh(), [
+			"Pera",
+			"Uva",
+			"Mango",
+			"Manzana",
+		]);
+		expect(outcome).toMatchObject({
+			kind: "correct",
+			group: { category: "Frutas" },
+			status: "playing",
+		});
+		expect(solvedGroups(state).map((g) => g.category)).toEqual(["Frutas"]);
+		expect(board(state)).toHaveLength(12);
+		expect(board(state)).not.toContain("Pera");
+		expect(state.selected).toEqual([]);
+		expect(mistakesLeft(state)).toBe(4);
+	});
+
+	it("reports one away when three of four words share a group", () => {
+		const { state, outcome } = guess(fresh(), ["Pera", "Uva", "Mango", "Rojo"]);
+		expect(outcome).toEqual({ kind: "one-away", status: "playing" });
+		expect(mistakesLeft(state)).toBe(3);
+		expect(board(state)).toHaveLength(16);
+	});
+
+	it("reports a plain wrong guess", () => {
+		const { state, outcome } = guess(fresh(), ["Pera", "Uva", "Rojo", "Oro"]);
+		expect(outcome).toEqual({ kind: "wrong", status: "playing" });
+		expect(mistakesLeft(state)).toBe(3);
+	});
+
+	it("rejects a repeated guess without spending a mistake", () => {
+		const first = guess(fresh(), ["Pera", "Uva", "Rojo", "Oro"]).state;
+		const { state, outcome } = guess(first, ["Oro", "Rojo", "Uva", "Pera"]);
+		expect(outcome).toEqual({ kind: "repeat" });
+		expect(state.guesses).toHaveLength(1);
+		expect(mistakesLeft(state)).toBe(3);
+		expect(state.selected).toEqual(["Oro", "Rojo", "Uva", "Pera"]);
+	});
+
+	it("wins after all four groups are solved", () => {
+		let state = fresh();
+		for (const group of testPuzzle.groups)
+			state = guess(state, [...group.words]).state;
+		expect(status(state)).toBe("won");
+		expect(board(state)).toEqual([]);
+		expect(unsolvedGroups(state)).toEqual([]);
+	});
+
+	it("loses after four mistakes and lists the unsolved groups easiest first", () => {
+		let state = guess(fresh(), ["Oro", "Plata", "Cobre", "Hierro"]).state;
+		const wrongGuesses = [
+			["Pera", "Uva", "Rojo", "Marte"],
+			["Pera", "Uva", "Verde", "Venus"],
+			["Pera", "Uva", "Azul", "Tierra"],
+			["Pera", "Uva", "Negro", "Júpiter"],
+		];
+		for (const words of wrongGuesses) {
+			expect(status(state)).toBe("playing");
+			state = guess(state, words).state;
+		}
+		expect(status(state)).toBe("lost");
+		expect(mistakesLeft(state)).toBe(0);
+		expect(unsolvedGroups(state).map((g) => g.category)).toEqual([
+			"Frutas",
+			"Colores",
+			"Planetas",
+		]);
+		expect(toggleWord(state, "Pera").selected).toEqual([]);
+		expect(submitGuess(state).outcome).toEqual({
+			kind: "wrong",
+			status: "lost",
+		});
+	});
+
+	it("maps each guess to the difficulties of its words for the share grid", () => {
+		let state = guess(fresh(), ["Pera", "Uva", "Mango", "Oro"]).state;
+		state = guess(state, ["Rojo", "Verde", "Azul", "Negro"]).state;
+		expect(guessDifficulties(state)).toEqual([
+			["yellow", "yellow", "yellow", "purple"],
+			["green", "green", "green", "green"],
+		]);
+	});
+});
+
+describe("restoreGame", () => {
+	it("rebuilds solved groups and mistakes from saved guesses", () => {
+		const played = guess(
+			guess(fresh(), ["Pera", "Uva", "Mango", "Manzana"]).state,
+			["Rojo", "Oro", "Marte", "Venus"],
+		).state;
+		const restored = restoreGame(testPuzzle, {
+			order: played.order,
+			guesses: played.guesses,
+		});
+		expect(board(restored)).toEqual(board(played));
+		expect(solvedGroups(restored).map((g) => g.category)).toEqual(["Frutas"]);
+		expect(mistakesLeft(restored)).toBe(3);
+		expect(restored.selected).toEqual([]);
+	});
+
+	it("starts fresh when the saved data does not match the puzzle", () => {
+		const restored = restoreGame(testPuzzle, {
+			order: ["Pera"],
+			guesses: [["Pera", "Uva", "Mango", "Banana"]],
+		});
+		expect(board(restored)).toEqual(testPuzzle.words);
+		expect(restored.guesses).toEqual([]);
+		const duplicated = restoreGame(testPuzzle, {
+			order: testPuzzle.words,
+			guesses: [["Pera", "Pera", "Uva", "Mango"]],
+		});
+		expect(duplicated.guesses).toEqual([]);
+	});
+});

@@ -1,3 +1,31 @@
 # Conexiones
 
-Versión en español del juego Connections.
+Versión en español del juego de palabras _Connections_: agrupa 16 palabras en 4 grupos de 4. Hay un rompecabezas nuevo cada día y los dos jugadores reciben el mismo, así que pueden comparar resultados con el botón **Compartir**.
+
+Juega en <https://ernestor.github.io/conexiones/>.
+
+## Cómo se juega
+
+- Toca cuatro palabras y pulsa **Enviar**. Si forman un grupo, se agrupan en una barra de color.
+- Tienes cuatro errores. Si tres de cuatro palabras son correctas verás **¡Casi!**.
+- Los colores indican la dificultad: amarillo (fácil), verde, azul y morado (difícil).
+- En **Archivo** están todos los rompecabezas anteriores y un botón **Aleatorio**.
+
+## Desarrollo
+
+Requiere Node 24 y pnpm.
+
+```sh
+pnpm install
+pnpm dev              # http://localhost:3000/conexiones/
+pnpm check            # typecheck + lint + tests + validación de rompecabezas
+pnpm build            # sitio estático en dist/client
+pnpm preview          # sirve el build de producción
+pnpm smoke            # prueba de extremo a extremo con Playwright (requiere `pnpm exec playwright install chromium-headless-shell`)
+```
+
+Los rompecabezas viven en `puzzles/NNN.json`, un archivo por rompecabezas. El formato y las reglas de calidad están en [CLAUDE.md](./CLAUDE.md).
+
+## Despliegue
+
+Cada push a `main` construye el sitio y lo publica en GitHub Pages con el flujo de trabajo en `.github/workflows/deploy.yml`.
