@@ -1,0 +1,22 @@
+{
+  "name": "conexiones",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Versión en español del juego Connections",
+  "packageManager": "pnpm@12.23.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "test": "vitest run",
+    "validate:puzzles": "node scripts/validate-puzzles.ts",
+    "check": "pnpm typecheck && pnpm lint && pnpm test && pnpm validate:puzzles"
+  }
+}

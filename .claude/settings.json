@@ -1,0 +1,63 @@
+{
+	"extraKnownMarketplaces": {
+		"cursor-plugins": {
+			"source": {
+				"source": "github",
+				"repo": "cursor/plugins"
+			}
+		}
+	},
+	"enabledPlugins": {
+		"pstack@cursor-plugins": true
+	},
+	"permissions": {
+		"allow": [
+			"Bash(pnpm install:*)",
+			"Bash(pnpm check:*)",
+			"Bash(pnpm typecheck:*)",
+			"Bash(pnpm lint:*)",
+			"Bash(pnpm test:*)",
+			"Bash(pnpm validate:puzzles:*)",
+			"Bash(pnpm build:*)",
+			"Bash(pnpm preview:*)",
+			"Bash(pnpm dev:*)",
+			"Bash(pnpm exec biome:*)",
+			"Bash(pnpm exec tsc:*)",
+			"Bash(pnpm exec vitest:*)",
+			"Bash(git status:*)",
+			"Bash(git diff:*)",
+			"Bash(git log:*)",
+			"Bash(git add:*)",
+			"Bash(git commit:*)",
+			"Bash(gh pr view:*)",
+			"Bash(gh pr checks:*)",
+			"Bash(gh run view:*)",
+			"Bash(gh run list:*)"
+		]
+	},
+	"hooks": {
+		"PostToolUse": [
+			{
+				"matcher": "Edit|Write",
+				"hooks": [
+					{
+						"type": "command",
+						"command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/post-edit.sh",
+						"timeout": 60
+					}
+				]
+			}
+		],
+		"Stop": [
+			{
+				"hooks": [
+					{
+						"type": "command",
+						"command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/stop-check.sh",
+						"timeout": 180
+					}
+				]
+			}
+		]
+	}
+}
