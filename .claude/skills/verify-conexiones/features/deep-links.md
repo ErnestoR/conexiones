@@ -4,11 +4,11 @@ Every route is a static file: `/conexiones/archivo/index.html`, `/conexiones/rom
 
 ## How to get to it (user POV)
 
-Paste `https://ernestor.github.io/conexiones/rompecabezas/5` into a phone browser.
+Paste `https://ernestor.github.io/conexiones/rompecabezas/<id>` into a phone browser, with an id from `puzzles/`.
 
 ## Driving it with Playwright
 
-`goto("/conexiones/rompecabezas/<id>")` must return 200 and show the heading. An id above the highest existing one returns 404 and shows `Ese rompecabezas no existe`. `goto("/conexiones/rompecabezas/<id>?spa")` forces the smoke server to serve `404.html`; the page must still show 16 tiles.
+`goto("/conexiones/rompecabezas/<id>")` must return 200 and show the heading. An id that is not a playable puzzle (above the highest one, non-numeric, or a placeholder once real puzzles exist) returns 404 and shows `Ese rompecabezas no existe`; any other unknown path shows `Página no encontrada`. `goto("/conexiones/rompecabezas/<id>?spa")` forces the smoke server to serve `404.html`; the page must still show 16 tiles.
 
 ## Gotchas
 

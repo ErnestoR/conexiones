@@ -7,23 +7,10 @@
 }
 
 @theme {
-	--animate-shake: shake 0.4s ease-in-out;
 	--animate-pop: pop 0.3s ease-out;
+	--animate-grow: grow 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+	--animate-merge: merge 0.3s ease-in forwards;
 
-	@keyframes shake {
-		0%,
-		100% {
-			transform: translateX(0);
-		}
-		20%,
-		60% {
-			transform: translateX(-4px);
-		}
-		40%,
-		80% {
-			transform: translateX(4px);
-		}
-	}
 	@keyframes pop {
 		0% {
 			transform: scale(0.96);
@@ -32,6 +19,24 @@
 		100% {
 			transform: scale(1);
 			opacity: 1;
+		}
+	}
+	/* A solved bar growing in where its four tiles were. */
+	@keyframes grow {
+		0% {
+			transform: scale(0.9);
+			opacity: 0;
+		}
+		100% {
+			transform: scale(1);
+			opacity: 1;
+		}
+	}
+	/* The ghosts of those tiles sinking into the bar. */
+	@keyframes merge {
+		to {
+			transform: scale(0.8);
+			opacity: 0;
 		}
 	}
 }

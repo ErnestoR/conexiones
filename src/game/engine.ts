@@ -163,6 +163,43 @@ export function shuffleBoard(
 	return { ...state, order: shuffle(state.order, rng) };
 }
 
+/**
+ * Swaps `raised` into the first row of `words`. Each raised word below the
+ * row trades places with the first non-raised word in the row, so every other
+ * tile keeps its place; raised words already in the row stay where they are.
+ * This is where a solved group gathers before it collapses into its bar.
+ */
+export function raiseToTopRow(
+	words: readonly string[],
+	raised: readonly string[],
+): string[] {
+	const result = [...words];
+	const isRaised = (w: string | undefined) =>
+		w !== undefined && raised.includes(w);
+	let from = GROUP_SIZE;
+	for (let slot = 0; slot < Math.min(GROUP_SIZE, result.length); slot++) {
+		if (isRaised(result[slot])) continue;
+		while (from < result.length && !isRaised(result[from])) from++;
+		if (from >= result.length) break;
+		const incoming = result[from] as string;
+		result[from] = result[slot] as string;
+		result[slot] = incoming;
+		from++;
+	}
+	return result;
+}
+
+/** Applies `raiseToTopRow` to the unsolved board and writes it back into `order`; solved words keep their slots. */
+function raiseInOrder(state: GameState, words: readonly string[]): string[] {
+	const visible = board(state);
+	const raised = raiseToTopRow(visible, words);
+	const visibleSet = new Set(visible);
+	let i = 0;
+	return state.order.map((w) =>
+		visibleSet.has(w) ? (raised[i++] as string) : w,
+	);
+}
+
 function sameSet(a: readonly string[], b: readonly string[]): boolean {
 	return a.length === b.length && a.every((w) => b.includes(w));
 }
@@ -176,6 +213,12 @@ export function bestOverlap(puzzle: Puzzle, guess: readonly string[]): number {
 	);
 }
 
+/**
+ * Records the selection as a guess. A correct guess clears the selection and
+ * raises its words to the first row of the board, where their bar will sit. A
+ * wrong guess keeps the selection so the player can adjust it, unless it was
+ * the last mistake: a finished game has nothing selected.
+ */
 export function submitGuess(state: GameState): {
 	state: GameState;
 	outcome: SubmitOutcome;
@@ -187,20 +230,27 @@ export function submitGuess(state: GameState): {
 	if (state.guesses.some((previous) => sameSet(previous, guess))) {
 		return { state, outcome: { kind: "repeat" } };
 	}
-	const next: GameState = {
-		...state,
-		selected: [],
-		guesses: [...state.guesses, guess],
-	};
+	const guesses = [...state.guesses, guess];
 	const group = matchGroup(state.puzzle, guess);
-	if (group)
+	if (group) {
+		const next: GameState = {
+			...state,
+			order: raiseInOrder(state, guess),
+			selected: [],
+			guesses,
+		};
 		return {
 			state: next,
 			outcome: { kind: "correct", group, status: status(next) },
 		};
+	}
+	const wrong: GameState = { ...state, guesses };
+	const nextStatus = status(wrong);
+	const next: GameState =
+		nextStatus === "playing" ? wrong : { ...wrong, selected: [] };
 	const kind =
 		bestOverlap(state.puzzle, guess) === GROUP_SIZE - 1 ? "one-away" : "wrong";
-	return { state: next, outcome: { kind, status: status(next) } };
+	return { state: next, outcome: { kind, status: nextStatus } };
 }
 
 /** Difficulty of each guessed word, row by row, for the emoji share grid. */

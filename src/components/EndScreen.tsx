@@ -1,6 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import type { Difficulty, Group } from "~/data/schema";
-import { emojiGrid } from "~/game/share";
+import { DIFFICULTY_NAMES, type Difficulty, type Group } from "~/data/schema";
 import type { Stats } from "~/game/storage";
 import { DIFFICULTY_CLASSES } from "./levels";
 
@@ -24,6 +23,37 @@ function title(won: boolean, mistakes: number): string {
 	return "¡Uf, por poco!";
 }
 
+/**
+ * One row of flat squares per guess, in the solved bars' colors. The emoji
+ * version of this grid exists only in the shared text, where plain text is all
+ * there is.
+ */
+function ResultGrid({ rows }: { rows: EndScreenProps["rows"] }) {
+	return (
+		<ol
+			aria-label="Intentos"
+			className="mx-auto mt-4 flex w-fit flex-col gap-1.5"
+		>
+			{rows.map((row, i) => (
+				// biome-ignore lint/suspicious/noArrayIndexKey: guesses are positional and never reorder
+				<li className="flex gap-1.5" key={i}>
+					<span className="sr-only">
+						{`Intento ${i + 1}: ${row.map((d) => DIFFICULTY_NAMES[d]).join(", ")}`}
+					</span>
+					{row.map((difficulty, j) => (
+						<span
+							aria-hidden="true"
+							className={`size-8 rounded-md ${DIFFICULTY_CLASSES[difficulty]}`}
+							// biome-ignore lint/suspicious/noArrayIndexKey: squares are positional and never reorder
+							key={j}
+						/>
+					))}
+				</li>
+			))}
+		</ol>
+	);
+}
+
 const outline =
 	"flex-1 rounded-full border border-stone-900 px-4 py-2.5 font-semibold text-sm hover:bg-stone-200 dark:border-stone-100 dark:hover:bg-stone-800";
 
@@ -42,7 +72,7 @@ export function EndScreen({
 			<section
 				aria-labelledby="end-title"
 				aria-modal="true"
-				className="animate-pop max-h-[92dvh] w-full max-w-sm overflow-y-auto rounded-2xl bg-stone-50 p-6 text-center shadow-xl dark:bg-stone-900"
+				className="animate-pop max-h-[92dvh] w-full max-w-sm overflow-y-auto rounded-2xl bg-stone-50 p-6 text-center shadow-xl motion-reduce:animate-none dark:bg-stone-900"
 				role="dialog"
 			>
 				<h2 className="text-2xl font-black" id="end-title">
@@ -51,9 +81,7 @@ export function EndScreen({
 				<p className="mt-1 text-stone-600 dark:text-stone-400">
 					Conexiones #{puzzleId}
 				</p>
-				<pre className="mt-4 font-sans text-2xl leading-tight">
-					{emojiGrid(rows)}
-				</pre>
+				<ResultGrid rows={rows} />
 
 				{stats ? (
 					<dl className="mt-5 grid grid-cols-4 gap-2 text-center">

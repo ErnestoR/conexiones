@@ -11,6 +11,7 @@ import {
 	guessDifficulties,
 	mistakesLeft,
 	mistakesMade,
+	raiseToTopRow,
 	restoreGame,
 	shuffleBoard,
 	solvedGroups,
@@ -29,11 +30,14 @@ import {
 	saveStats,
 } from "~/game/storage";
 import { Board } from "./Board";
+import { Confetti } from "./Confetti";
 import { Controls } from "./Controls";
 import { EndScreen } from "./EndScreen";
 import { HelpPanel } from "./HelpPanel";
 import { Mistakes } from "./Mistakes";
+import { BOUNCE_TOTAL_MS, MOTION } from "./motion";
 import { Toast } from "./Toast";
+import { useReducedMotion } from "./useReducedMotion";
 
 interface GameProps {
 	puzzle: Puzzle;
@@ -41,22 +45,46 @@ interface GameProps {
 }
 
 const TOAST_MS = 1800;
-const REVEAL_DELAY_MS = 900;
+
+/**
+ * A group on its way into a bar. `words` is the whole visible board with the
+ * group's four words first: while moving, all of them are tiles; while merging,
+ * the first four are ghosts fading into the bar and the rest stay tiles.
+ */
+interface Collapse {
+	group: Group;
+	words: readonly string[];
+	phase: "move" | "merge";
+	/** Solved groups travel as selected tiles; groups revealed after a loss do not. */
+	kind: "solve" | "reveal";
+}
 
 export function Game({ puzzle, heading }: GameProps) {
 	const [state, setState] = useState<GameState>(() => createGame(puzzle));
 	const [loaded, setLoaded] = useState(false);
 	const [toast, setToast] = useState<string | null>(null);
-	const [shaking, setShaking] = useState(false);
+	const [shaking, setShaking] = useState<readonly string[]>([]);
+	const [bouncing, setBouncing] = useState<readonly string[]>([]);
+	const [collapse, setCollapse] = useState<Collapse | null>(null);
+	/** Input is locked from `Enviar` until the result has played out. */
+	const [busy, setBusy] = useState(false);
 	const [revealed, setRevealed] = useState<Group[]>([]);
+	/** Display order of the tiles left after a loss, once the reveal reorders them. */
+	const [revealOrder, setRevealOrder] = useState<readonly string[] | null>(
+		null,
+	);
+	const [celebrating, setCelebrating] = useState(false);
 	const [showEnd, setShowEnd] = useState(false);
 	const [stats, setStats] = useState<Stats | null>(null);
+	const reduced = useReducedMotion();
 	const recorded = useRef(false);
 	const dailyDay = useRef<number | null>(null);
 	const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
 
+	/** Runs `fn` after `ms`, or right away when there is nothing to wait for. */
 	const later = useCallback((fn: () => void, ms: number) => {
-		timers.current.push(setTimeout(fn, ms));
+		if (ms <= 0) fn();
+		else timers.current.push(setTimeout(fn, ms));
 	}, []);
 
 	const showToast = useCallback(
@@ -124,37 +152,100 @@ export function Game({ puzzle, heading }: GameProps) {
 		[puzzle.id],
 	);
 
+	/** Opens the end screen and gives the board back (only `Ver resultado` is left to press). */
+	const openEnd = () => {
+		setBusy(false);
+		setShowEnd(true);
+	};
+
+	/** Total time of a collapse; zero under reduced motion, where the bar just appears. */
+	const collapseMs = reduced ? 0 : MOTION.move + MOTION.merge;
+
+	/** Gathers a group in the first row, then fades its tiles into the bar. */
+	const collapseGroup = (
+		group: Group,
+		words: readonly string[],
+		kind: Collapse["kind"],
+		onDone: () => void,
+	) => {
+		if (reduced) {
+			onDone();
+			return;
+		}
+		setCollapse({ group, words, phase: "move", kind });
+		later(
+			() => setCollapse({ group, words, phase: "merge", kind }),
+			MOTION.move,
+		);
+		later(() => {
+			setCollapse(null);
+			onDone();
+		}, collapseMs);
+	};
+
+	/** After a loss, collapses the remaining groups one by one, easiest first. */
+	const revealRemaining = (final: GameState) => {
+		let visible = board(final);
+		let at = 0;
+		for (const group of unsolvedGroups(final)) {
+			const words = raiseToTopRow(visible, group.words);
+			visible = words.slice(GROUP_SIZE);
+			const rest = visible;
+			later(() => {
+				collapseGroup(group, words, "reveal", () => {
+					setRevealed((current) => [...current, group]);
+					setRevealOrder(rest);
+				});
+			}, at);
+			at += collapseMs + MOTION.revealGap;
+		}
+		later(openEnd, at + 300);
+	};
+
 	const onSubmit = () => {
 		const { state: next, outcome } = submitGuess(state);
 		if (outcome.kind === "repeat") {
 			showToast("Ya lo intentaste");
 			return;
 		}
-		setState(next);
-		if (outcome.kind === "correct") {
-			if (outcome.status === "won") {
-				finish(next);
-				later(() => setShowEnd(true), 1200);
-			}
-			return;
+		const guess = state.selected;
+		setBusy(true);
+		const bounceMs = reduced ? 0 : BOUNCE_TOTAL_MS;
+		if (!reduced) {
+			setBouncing(guess);
+			later(() => setBouncing([]), bounceMs);
 		}
-		setShaking(true);
-		later(() => setShaking(false), 450);
-		if (outcome.kind === "one-away") showToast("¡Casi!");
-		if (outcome.status === "lost") {
-			finish(next);
-			const remaining = unsolvedGroups(next);
-			remaining.forEach((_, i) => {
-				later(
-					() => setRevealed(remaining.slice(0, i + 1)),
-					700 + REVEAL_DELAY_MS * i,
+		later(() => {
+			setState(next);
+			if (outcome.kind === "correct") {
+				if (outcome.status === "won") finish(next);
+				collapseGroup(
+					outcome.group,
+					raiseToTopRow(board(state), guess),
+					"solve",
+					() => {
+						if (outcome.status !== "won") {
+							setBusy(false);
+							return;
+						}
+						if (!reduced) setCelebrating(true);
+						later(openEnd, reduced ? 0 : MOTION.endScreenDelay);
+					},
 				);
-			});
-			later(
-				() => setShowEnd(true),
-				700 + REVEAL_DELAY_MS * remaining.length + 600,
-			);
-		}
+				return;
+			}
+			if (!reduced) {
+				setShaking(guess);
+				later(() => setShaking([]), MOTION.shake);
+			}
+			if (outcome.kind === "one-away") showToast("¡Casi!");
+			if (outcome.status === "lost") {
+				finish(next);
+				later(() => revealRemaining(next), reduced ? 0 : MOTION.shake + 250);
+				return;
+			}
+			later(() => setBusy(false), reduced ? 0 : MOTION.shake);
+		}, bounceMs);
 	};
 
 	const onShare = async () => {
@@ -164,10 +255,28 @@ export function Game({ puzzle, heading }: GameProps) {
 	};
 
 	const gameStatus = status(state);
-	const solved = solvedGroups(state);
-	const revealedWords = new Set(revealed.flatMap((g) => g.words));
-	const words = board(state).filter((w) => !revealedWords.has(w));
 	const playing = gameStatus === "playing";
+	const revealedWords = new Set(revealed.flatMap((g) => g.words));
+	const resting = (revealOrder ?? board(state)).filter(
+		(w) => !revealedWords.has(w),
+	);
+	const words =
+		collapse === null
+			? resting
+			: collapse.phase === "move"
+				? collapse.words
+				: collapse.words.slice(GROUP_SIZE);
+	const bars = [...solvedGroups(state), ...revealed].filter(
+		(g) => g !== collapse?.group,
+	);
+	const merging =
+		collapse?.phase === "merge"
+			? { group: collapse.group, words: collapse.words.slice(0, GROUP_SIZE) }
+			: null;
+	const selected =
+		collapse?.phase === "move" && collapse.kind === "solve"
+			? collapse.words.slice(0, GROUP_SIZE)
+			: state.selected;
 
 	return (
 		<div className="flex flex-col gap-4">
@@ -178,23 +287,29 @@ export function Game({ puzzle, heading }: GameProps) {
 				</p>
 			</div>
 			<Board
-				disabled={!playing}
+				bouncing={bouncing}
+				disabled={!playing || busy}
+				merging={merging}
 				onToggle={(word) => setState((s) => toggleWord(s, word))}
-				selected={state.selected}
+				selected={selected}
 				shaking={shaking}
-				solved={[...solved, ...revealed]}
+				solved={bars}
 				words={words}
 			/>
-			<Mistakes left={mistakesLeft(state)} />
+			{/* Remounted once saved progress is in, so restored mistakes do not pop out on load. */}
+			<Mistakes
+				key={loaded ? "loaded" : "loading"}
+				left={mistakesLeft(state)}
+			/>
 			<Controls
 				canDeselect={state.selected.length > 0}
 				canSubmit={state.selected.length === GROUP_SIZE}
-				disabled={!playing}
+				disabled={!playing || busy}
 				onDeselect={() => setState((s) => clearSelection(s))}
 				onShuffle={() => setState((s) => shuffleBoard(s))}
 				onSubmit={onSubmit}
 			/>
-			{!playing && !showEnd ? (
+			{!playing && !showEnd && !busy ? (
 				<button
 					className="mx-auto rounded-full border border-stone-900 px-4 py-2 text-sm font-semibold hover:bg-stone-200 dark:border-stone-100 dark:hover:bg-stone-800"
 					onClick={() => setShowEnd(true)}
@@ -205,6 +320,7 @@ export function Game({ puzzle, heading }: GameProps) {
 			) : null}
 			<HelpPanel />
 			<Toast message={toast} />
+			{celebrating ? <Confetti onDone={() => setCelebrating(false)} /> : null}
 			{showEnd ? (
 				<EndScreen
 					groups={puzzle.groups}
