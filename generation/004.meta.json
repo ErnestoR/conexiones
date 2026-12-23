@@ -1,0 +1,584 @@
+{
+	"id": 4,
+	"createdAt": "2026-12-23T04:49:49.995Z",
+	"runId": "2026-12-23T04-42-54Z-3n5p",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v1"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 90.9,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 11528,
+			"cacheReadInputTokens": 7262,
+			"cacheCreationInputTokens": 7064
+		},
+		"costUsd": 0.288548,
+		"latencyMs": 99928
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-23T04:48:10.066Z",
+			"finishedAt": "2026-12-23T04:49:49.995Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 8370,
+					"cacheReadInputTokens": 3356,
+					"cacheCreationInputTokens": 1250
+				},
+				"costUsd": 0.178079,
+				"latencyMs": 71758,
+				"requestId": "0879e110-c964-460a-a844-91d3bde01c64",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Estrella",
+					"Puebla",
+					"Adán",
+					"América",
+					"Atlas",
+					"León",
+					"Nemo",
+					"Chihuahua",
+					"Planeta",
+					"Roma",
+					"Guerrero",
+					"Azul",
+					"Tabasco",
+					"Garfio",
+					"Brisa",
+					"Lámina"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Estados de México",
+						"mechanic": "Categoría semántica con palabras de doble significado",
+						"words": [
+							"Puebla",
+							"Chihuahua",
+							"Guerrero",
+							"Tabasco"
+						],
+						"explanation": "Los cuatro son estados de la República Mexicana, aunque también pueden leerse como un equipo o una ciudad (Puebla), un perro (Chihuahua), un combatiente (Guerrero) o una salsa (Tabasco)."
+					},
+					{
+						"difficulty": "green",
+						"category": "Capitanes de ficción",
+						"mechanic": "Referencia cultural: nombres que siguen a «Capitán»",
+						"words": [
+							"América",
+							"Nemo",
+							"Garfio",
+							"Planeta"
+						],
+						"explanation": "Capitán América (Marvel), Capitán Nemo (Veinte mil leguas de viaje submarino), Capitán Garfio (Peter Pan) y Capitán Planeta (la caricatura ecologista)."
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ marino/a",
+						"mechanic": "Completar una expresión común con la palabra que falta después",
+						"words": [
+							"León",
+							"Azul",
+							"Estrella",
+							"Brisa"
+						],
+						"explanation": "León marino, azul marino, estrella marina y brisa marina."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Al revés forman otra palabra",
+						"mechanic": "Inversión completa de las letras, sin considerar los acentos",
+						"words": [
+							"Roma",
+							"Atlas",
+							"Adán",
+							"Lámina"
+						],
+						"explanation": "Leídas de derecha a izquierda: Roma → amor, Atlas → salta, Adán → nada y Lámina → animal."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Equipos de la Liga MX",
+						"words": [
+							"América",
+							"León",
+							"Atlas",
+							"Puebla"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro son clubes del futbol mexicano, pero cada uno pertenece a un grupo distinto. Elegirlos juntos deja incompletas las cuatro categorías."
+					},
+					{
+						"apparentCategory": "Nombres de pila",
+						"words": [
+							"América",
+							"Estrella",
+							"Brisa",
+							"Adán"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro se usan como nombres de persona en México, pero juntarlos rompe los grupos de capitanes, ___ marino/a y palabras al revés."
+					},
+					{
+						"apparentCategory": "Ciudades",
+						"words": [
+							"Roma",
+							"León",
+							"Puebla",
+							"Chihuahua"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro son ciudades, pero Roma se necesita para las palabras al revés y León para ___ marino/a."
+					},
+					{
+						"apparentCategory": "Animales",
+						"words": [
+							"León",
+							"Chihuahua",
+							"Nemo"
+						],
+						"type": "near-miss",
+						"explanation": "Un felino, un perro y el pez payaso más famoso del cine. No hay un cuarto animal a la vista: la palabra «animal» está escondida al revés en Lámina."
+					},
+					{
+						"apparentCategory": "Geografía y mapas",
+						"words": [
+							"Atlas",
+							"Planeta",
+							"América"
+						],
+						"type": "near-miss",
+						"explanation": "El libro de mapas, el planeta y el continente sugieren una clase de geografía, pero no hay una cuarta palabra que complete el grupo con la misma claridad."
+					},
+					{
+						"apparentCategory": "Aventuras en el mar",
+						"words": [
+							"Nemo",
+							"Garfio",
+							"Brisa"
+						],
+						"type": "near-miss",
+						"explanation": "Los dos capitanes navegan y la brisa sopla en la costa, pero Brisa completa una expresión con «marina», mientras que Nemo y Garfio comparten su rango."
+					},
+					{
+						"apparentCategory": "Equipo, ciudad, animal o nombre",
+						"words": [
+							"León"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser felino, ciudad de Guanajuato, club de futbol o nombre propio. Su lugar es «león marino»."
+					},
+					{
+						"apparentCategory": "Equipo, continente o nombre",
+						"words": [
+							"América"
+						],
+						"type": "ambiguous",
+						"explanation": "Sugiere el club de futbol, el continente o un nombre de mujer, pero aquí es el Capitán América."
+					},
+					{
+						"apparentCategory": "Equipo o libro de mapas",
+						"words": [
+							"Atlas"
+						],
+						"type": "ambiguous",
+						"explanation": "Encaja con los equipos de futbol y con la geografía, pero importa por lo que dice al revés: salta."
+					},
+					{
+						"apparentCategory": "Astro o nombre",
+						"words": [
+							"Estrella"
+						],
+						"type": "ambiguous",
+						"explanation": "Se relaciona con Planeta por la astronomía y con América y Brisa como nombre de mujer, pero forma «estrella marina»."
+					},
+					{
+						"apparentCategory": "Equipo, ciudad o estado",
+						"words": [
+							"Puebla"
+						],
+						"type": "ambiguous",
+						"explanation": "Es club, ciudad y estado. Solo la lectura como estado permite completar el tablero."
+					},
+					{
+						"apparentCategory": "Objeto o material",
+						"words": [
+							"Lámina"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece una hoja de metal o una ilustración escolar, pero hay que leerla como una cadena de letras: al revés dice «animal»."
+					},
+					{
+						"apparentCategory": "Personaje bíblico o nombre",
+						"words": [
+							"Adán"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece un nombre propio, pero su significado no cuenta: al revés dice «nada»."
+					},
+					{
+						"apparentCategory": "Estados de México (Nuevo León)",
+						"words": [
+							"León"
+						],
+						"type": "red-herring",
+						"explanation": "Junto a los estados, León recuerda a Nuevo León, pero sin «Nuevo» es una ciudad de Guanajuato y no un estado."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.94,
+					"editorialNotes": "El engaño central es el grupo falso de la Liga MX, con un equipo tomado de cada categoría real. Se revisaron las particiones alternativas: equipos, ciudades y nombres de pila dejan grupos incompletos. León también se lee al revés como «Noel», un nombre propio, pero no puede pasar al grupo morado porque Roma, Atlas, Adán y Lámina no caben en ninguna otra categoría y ___ marino/a se quedaría con tres palabras. Las cuatro inversiones se comprobaron letra por letra, y todas producen palabras comunes sin tomar en cuenta los acentos. En la categoría azul, «marino» concuerda en género con cada sustantivo."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": [],
+				"warnings": []
+			},
+			"boardSeed": "conexiones:4:1",
+			"board": [
+				"Estrella",
+				"Guerrero",
+				"Garfio",
+				"Azul",
+				"León",
+				"Adán",
+				"Atlas",
+				"Planeta",
+				"Nemo",
+				"Puebla",
+				"América",
+				"Tabasco",
+				"Brisa",
+				"Roma",
+				"Lámina",
+				"Chihuahua"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2141,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 743
+				},
+				"costUsd": 0.049183,
+				"latencyMs": 18513,
+				"requestId": "cfe1152d-6b28-440c-9d1e-66f28f92c150",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"GUERRERO",
+							"PUEBLA",
+							"TABASCO",
+							"CHIHUAHUA"
+						],
+						"category": "Estados de México",
+						"explanation": "Los cuatro son entidades federativas de la República Mexicana.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"GARFIO",
+							"NEMO",
+							"PLANETA",
+							"AMÉRICA"
+						],
+						"category": "Capitán ___",
+						"explanation": "Capitanes de ficción: Capitán Garfio, Capitán Nemo, Capitán Planeta y Capitán América.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"ESTRELLA",
+							"AZUL",
+							"LEÓN",
+							"BRISA"
+						],
+						"category": "___ marino / marina",
+						"explanation": "Estrella marina, azul marino, león marino y brisa marina.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"ADÁN",
+							"ATLAS",
+							"ROMA",
+							"LÁMINA"
+						],
+						"category": "Al revés forman otra palabra",
+						"explanation": "ADÁN→NADA, ATLAS→SALTA, ROMA→AMOR, LÁMINA→ANIMAL (sin considerar acentos).",
+						"confidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"ATLAS",
+							"LEÓN",
+							"PUEBLA",
+							"AMÉRICA"
+						],
+						"apparentCategory": "Equipos de la Liga MX",
+						"whyRejected": "Son exactamente cuatro equipos válidos, pero usarlos deja solo tres estados, tres capitanes, tres palabras con 'marino/a' y tres reversibles, sin partición completa posible. AZUL solo evoca a Cruz Azul de forma parcial."
+					},
+					{
+						"words": [
+							"ESTRELLA",
+							"PLANETA",
+							"ATLAS"
+						],
+						"apparentCategory": "Astronomía / cosmos",
+						"whyRejected": "No hay una cuarta entrada clara y ATLAS no es un tipo de cuerpo celeste."
+					},
+					{
+						"words": [
+							"LEÓN",
+							"ROMA",
+							"ADÁN",
+							"ATLAS"
+						],
+						"apparentCategory": "Palabras que se leen al revés (LEÓN→NOEL)",
+						"whyRejected": "LEÓN→NOEL es posible, pero NOEL es nombre propio; LÁMINA solo encaja en este grupo y LEÓN es necesario para '___ marino/a'."
+					},
+					{
+						"words": [
+							"LEÓN",
+							"PUEBLA",
+							"CHIHUAHUA",
+							"ROMA"
+						],
+						"apparentCategory": "Ciudades",
+						"whyRejected": "Categoría demasiado amplia; PUEBLA y CHIHUAHUA son necesarias para completar los estados."
+					},
+					{
+						"words": [
+							"GUERRERO",
+							"ROMA"
+						],
+						"apparentCategory": "Colonias de la Ciudad de México",
+						"whyRejected": "Solo hay dos entradas claras."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"ESTRELLA"
+						],
+						"reason": "'Estrella marina' es correcta y se entiende, pero en el habla cotidiana es más común 'estrella de mar'. Problema menor."
+					}
+				],
+				"invalidCategories": [],
+				"notes": "Partición única según mi análisis. La regla de 'marino/marina' requiere concordancia de género y la de inversión ignora los acentos; ambas convenciones son aceptables. LEÓN (→NOEL) es la única ambigüedad entre grupos, y se resuelve porque LÁMINA no tiene otro lugar."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Estados de México",
+						"solverCategory": "Estados de México",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Capitanes de ficción",
+						"solverCategory": "Capitán ___",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ marino/a",
+						"solverCategory": "___ marino / marina",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Al revés forman otra palabra",
+						"solverCategory": "Al revés forman otra palabra",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "blue",
+						"words": [
+							"ESTRELLA"
+						],
+						"reason": "'Estrella marina' es correcta y se entiende, pero en el habla cotidiana es más común 'estrella de mar'. Problema menor."
+					}
+				],
+				"solverConfidence": 0.97
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "4cc3efa737544d151ad694078cb4d06856c75f0720449c2bbbd6fd400ad632eb",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1017,
+					"cacheReadInputTokens": 1852,
+					"cacheCreationInputTokens": 5071
+				},
+				"costUsd": 0.061286,
+				"latencyMs": 9657,
+				"requestId": "ae312ef1-4baf-42e2-8525-6c36196fcc47",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 97,
+					"misdirectionQuality": 88,
+					"categoryOriginality": 77,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 97
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups; no replacement is required.\n\nUniqueness: the blind solver reached the intended partition and found no alternative. «Lámina» fits only the reversal group, and «Garfio», «Nemo» and «Planeta» fit only the captains. «León» → «Noel» is a real overlap with purple, but «Roma», «Atlas», «Adán» and «Lámina» have no other home, so it cannot produce a second solution.\n\nLinguistic validity: all four reversals are exact when accents are ignored («amor», «salta», «nada», «animal»). The flag on «estrella marina» is minor. «Estrella de mar» is more common in everyday speech, but «estrella marina» is correct, widely understood and used in Mexico, so blue stands.\n\nMisdirection: the Liga MX set («América», «León», «Atlas», «Puebla») is excellent, because it takes exactly one word from each real group. The city and first-name sets add further interference. «Guerrero», «Tabasco», «Garfio» and «Azul» are comparatively inert, which is acceptable.\n\nOptional polish:\n(1) If you want blue to be beyond dispute, replace «Estrella» with another noun that naturally takes «marino/a», such as «Tortuga» or «Fauna». This would weaken the first-name and astronomy decoys, so keeping «Estrella» is preferable.\n(2) Mexican states and fictional captains are familiar categories. A fresher yellow or green would raise originality, but only if the Liga MX trap stays intact.\n(3) State in the purple reveal that accents are ignored."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 88,
+					"categoryOriginality": 77,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 97
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 90.9,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 11528,
+				"cacheReadInputTokens": 7262,
+				"cacheCreationInputTokens": 7064
+			},
+			"costUsd": 0.288548,
+			"latencyMs": 99928
+		}
+	]
+}

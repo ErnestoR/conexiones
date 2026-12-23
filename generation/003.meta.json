@@ -1,0 +1,572 @@
+{
+	"id": 3,
+	"createdAt": "2026-12-23T04:48:10.057Z",
+	"runId": "2026-12-23T04-42-54Z-3n5p",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v1"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 90.6,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 13329,
+			"cacheReadInputTokens": 7262,
+			"cacheCreationInputTokens": 6555
+		},
+		"costUsd": 0.320496,
+		"latencyMs": 118751
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-23T04:46:11.304Z",
+			"finishedAt": "2026-12-23T04:48:10.056Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 10649,
+					"cacheReadInputTokens": 3356,
+					"cacheCreationInputTokens": 1205
+				},
+				"costUsd": 0.223299,
+				"latencyMs": 94316,
+				"requestId": "1ee064e1-45cb-4fde-b4c1-1a15ec8b95ed",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"plata",
+					"catarina",
+					"bronce",
+					"araña",
+					"desayuno",
+					"venado",
+					"lana",
+					"muerte",
+					"calavera",
+					"acero",
+					"fe",
+					"feria",
+					"cena",
+					"varo",
+					"alacrán",
+					"Pinocho"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Dinero, coloquialmente",
+						"mechanic": "Sinónimos coloquiales y significados secundarios",
+						"words": [
+							"lana",
+							"plata",
+							"feria",
+							"varo"
+						],
+						"explanation": "Las cuatro son formas coloquiales de hablar del dinero: «no traigo lana», «cuesta mucha plata», «préstame una feria», «ando sin varo»."
+					},
+					{
+						"difficulty": "green",
+						"category": "Cartas de la Lotería mexicana",
+						"mechanic": "Referencia cultural",
+						"words": [
+							"araña",
+							"alacrán",
+							"venado",
+							"calavera"
+						],
+						"explanation": "El alacrán, la araña, el venado y la calavera son cartas de la Lotería tradicional. La muerte también lo es, pero hace falta en otro grupo."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Santa ___",
+						"mechanic": "Palabras que completan una expresión o un nombre conocido",
+						"words": [
+							"fe",
+							"cena",
+							"muerte",
+							"catarina"
+						],
+						"explanation": "Santa Fe, Santa Cena (o Última Cena), Santa Muerte y Santa Catarina."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Terminan con un número",
+						"mechanic": "Palabras ocultas al final de otra palabra",
+						"words": [
+							"bronce",
+							"acero",
+							"Pinocho",
+							"desayuno"
+						],
+						"explanation": "Las últimas letras de cada palabra forman un número: brONCE, aCERO, pinOCHO y desayUNO."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Metales",
+						"words": [
+							"plata",
+							"bronce",
+							"acero"
+						],
+						"type": "near-miss",
+						"explanation": "Tres metales o aleaciones evidentes, pero no hay un cuarto. «Fe» tienta por ser el símbolo del hierro, aunque no es el nombre de un metal. Plata va con el dinero; bronce y acero esconden números."
+					},
+					{
+						"apparentCategory": "Decoración de Halloween o Día de Muertos",
+						"words": [
+							"araña",
+							"calavera",
+							"muerte"
+						],
+						"type": "near-miss",
+						"explanation": "Comparten un ambiente tétrico, pero falta una cuarta palabra. Araña y calavera son cartas de la Lotería, y muerte completa «Santa Muerte»."
+					},
+					{
+						"apparentCategory": "Materiales",
+						"words": [
+							"lana",
+							"plata",
+							"bronce",
+							"acero"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro son materiales, pero elegirlos deja al grupo del dinero solo con feria y varo, y al de los números solo con Pinocho y desayuno."
+					},
+					{
+						"apparentCategory": "Animales",
+						"words": [
+							"araña",
+							"alacrán",
+							"venado",
+							"catarina"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro son animales, pero elegirlos deja a la Lotería sin cartas suficientes y a «Santa ___» con solo tres palabras."
+					},
+					{
+						"apparentCategory": "Cartas de la Lotería mexicana",
+						"words": [
+							"araña",
+							"alacrán",
+							"venado",
+							"muerte"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro son cartas reales, pero si se usa muerte aquí, calavera se queda sin grupo y «Santa ___» queda incompleta."
+					},
+					{
+						"apparentCategory": "Dinero, metales o materiales",
+						"words": [
+							"plata"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser un metal, un material o una forma coloquial de decir dinero."
+					},
+					{
+						"apparentCategory": "Dinero o materiales",
+						"words": [
+							"lana"
+						],
+						"type": "ambiguous",
+						"explanation": "Es una fibra textil y también una palabra muy mexicana para el dinero."
+					},
+					{
+						"apparentCategory": "Lotería, Día de Muertos o Santa ___",
+						"words": [
+							"muerte"
+						],
+						"type": "ambiguous",
+						"explanation": "Es carta de la Lotería y encaja con lo tétrico, pero se necesita en «Santa Muerte»."
+					},
+					{
+						"apparentCategory": "Animales o Santa ___",
+						"words": [
+							"catarina"
+						],
+						"type": "ambiguous",
+						"explanation": "En México es un insecto, pero también completa «Santa Catarina»."
+					},
+					{
+						"apparentCategory": "Lotería, animales o decoración de Halloween",
+						"words": [
+							"araña"
+						],
+						"type": "ambiguous",
+						"explanation": "Encaja con los animales y con lo tétrico, pero su lugar está entre las cartas de la Lotería."
+					},
+					{
+						"apparentCategory": "Comidas del día",
+						"words": [
+							"desayuno",
+							"cena"
+						],
+						"type": "red-herring",
+						"explanation": "Parecen el inicio de un grupo de comidas, pero no hay más. Desayuno termina en «uno» y cena completa «Santa Cena»."
+					},
+					{
+						"apparentCategory": "Personaje de cuento",
+						"words": [
+							"Pinocho"
+						],
+						"type": "reinterpretation",
+						"explanation": "Hay que olvidarse del personaje y fijarse en cómo se escribe: termina en «ocho»."
+					},
+					{
+						"apparentCategory": "Primera comida del día",
+						"words": [
+							"desayuno"
+						],
+						"type": "reinterpretation",
+						"explanation": "No importa su significado, sino sus últimas letras: «uno»."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.94,
+					"editorialNotes": "Feria y varo solo funcionan como dinero, y necesitan a lana y plata para completar su grupo. Fe, cena y catarina solo encajan en «Santa ___», y muerte es la única cuarta opción natural. Eso obliga a que las otras cuatro cartas formen la Lotería. Los números aparecen siempre al final de la palabra, sin cambios de letras ni de acentos, y ninguna otra entrada termina en número. Se descartó «corona» como carta de la Lotería porque existe Santa Corona y habría permitido una segunda solución completa. Varo también se escribe «baro»; se eligió la grafía con v, de uso común en México."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": [],
+				"warnings": []
+			},
+			"boardSeed": "conexiones:3:1",
+			"board": [
+				"varo",
+				"alacrán",
+				"calavera",
+				"muerte",
+				"acero",
+				"lana",
+				"feria",
+				"catarina",
+				"plata",
+				"Pinocho",
+				"fe",
+				"bronce",
+				"venado",
+				"desayuno",
+				"cena",
+				"araña"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1668,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 730
+				},
+				"costUsd": 0.039619,
+				"latencyMs": 15176,
+				"requestId": "a8f04531-1b4a-433f-8b24-eef9a72f575e",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"VARO",
+							"LANA",
+							"FERIA",
+							"PLATA"
+						],
+						"category": "Formas coloquiales de decir dinero",
+						"explanation": "Las cuatro son sinónimos coloquiales de 'dinero' en México y Latinoamérica.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"ALACRÁN",
+							"CALAVERA",
+							"VENADO",
+							"ARAÑA"
+						],
+						"category": "Cartas de la lotería mexicana",
+						"explanation": "El alacrán, la calavera, el venado y la araña son cartas de la lotería tradicional.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"MUERTE",
+							"CATARINA",
+							"FE",
+							"CENA"
+						],
+						"category": "Santa ___",
+						"explanation": "Santa Muerte, Santa Catarina, Santa Fe y Santa Cena.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"ACERO",
+							"PINOCHO",
+							"BRONCE",
+							"DESAYUNO"
+						],
+						"category": "Terminan en un número",
+						"explanation": "aCERO, pinOCHO, brONCE y desayUNO terminan con el nombre de un número.",
+						"confidence": 0.99,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.98,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"ALACRÁN",
+							"CALAVERA",
+							"MUERTE",
+							"VENADO",
+							"ARAÑA"
+						],
+						"apparentCategory": "Cartas de la lotería mexicana",
+						"whyRejected": "Son cinco candidatas; MUERTE es la única que completa el grupo 'Santa ___', así que debe salir de aquí."
+					},
+					{
+						"words": [
+							"ACERO",
+							"PLATA",
+							"BRONCE"
+						],
+						"apparentCategory": "Metales y aleaciones",
+						"whyRejected": "Solo hay tres; ACERO y BRONCE esconden números y PLATA es dinero."
+					},
+					{
+						"words": [
+							"ALACRÁN",
+							"CATARINA",
+							"VENADO",
+							"ARAÑA"
+						],
+						"apparentCategory": "Animales o bichos",
+						"whyRejected": "CATARINA hace falta en 'Santa ___' y CALAVERA se quedaría sin grupo."
+					},
+					{
+						"words": [
+							"DESAYUNO",
+							"CENA"
+						],
+						"apparentCategory": "Comidas del día",
+						"whyRejected": "Solo hay dos entradas."
+					},
+					{
+						"words": [
+							"CALAVERA",
+							"MUERTE"
+						],
+						"apparentCategory": "Día de Muertos",
+						"whyRejected": "Solo hay dos entradas claras."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "VARO",
+						"reason": "Mexicanismo coloquial; puede ser desconocido fuera de México, aunque es muy común en el país."
+					}
+				],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "La solución parece única. Los números al final y 'Santa ___' fijan ocho entradas; MUERTE resuelve el cruce con la lotería. FERIA como dinero y CATARINA como insecto son usos sobre todo mexicanos. 'Santa Cena' es natural, aunque también se dice 'Última Cena'."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Dinero, coloquialmente",
+						"solverCategory": "Formas coloquiales de decir dinero",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Cartas de la Lotería mexicana",
+						"solverCategory": "Cartas de la lotería mexicana",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Santa ___",
+						"solverCategory": "Santa ___",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Terminan con un número",
+						"solverCategory": "Terminan en un número",
+						"solverConfidence": 0.99,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "obscure-word",
+						"difficulty": "yellow",
+						"words": [
+							"VARO"
+						],
+						"reason": "Mexicanismo coloquial; puede ser desconocido fuera de México, aunque es muy común en el país."
+					}
+				],
+				"solverConfidence": 0.98
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "4cc3efa737544d151ad694078cb4d06856c75f0720449c2bbbd6fd400ad632eb",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1012,
+					"cacheReadInputTokens": 1852,
+					"cacheCreationInputTokens": 4620
+				},
+				"costUsd": 0.057578,
+				"latencyMs": 9259,
+				"requestId": "e32a17c4-1244-4835-a5cf-2254b4b982d7",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 95,
+					"solutionUniqueness": 97,
+					"misdirectionQuality": 86,
+					"categoryOriginality": 80,
+					"difficultyProgression": 86,
+					"vocabularyAccessibility": 90
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups; no replacement is required. The partition is unique: BRONCE, ACERO, PINOCHO and DESAYUNO are the only entries ending in a number, with exact spelling (once, cero, ocho, uno). FERIA and VARO need LANA and PLATA. FE, CENA and CATARINA need MUERTE, which leaves exactly four Lotería cards: ARAÑA, ALACRÁN, VENADO and CALAVERA.\n\nStrengths: MUERTE is a fair fifth Lotería card that is resolved by \"Santa ___\". The false groups are convincing and spread across the board: animals (ARAÑA, ALACRÁN, VENADO, CATARINA) and materials (LANA, PLATA, BRONCE, ACERO). The metals trio and the DESAYUNO/CENA pair also hide the purple mechanic well.\n\nMinor, optional points:\n1. CENA is the softest member of \"Santa ___\", because \"Última Cena\" is more common, but \"Santa Cena\" is established and natural.\n2. VARO, FERIA as money, CATARINA as an insect and the Lotería itself lean Mexican. This suits the register, but players elsewhere in Latin America may find yellow and green harder than intended. The spelling VARO is acceptable, although \"baro\" also circulates.\n3. Colloquial money and Lotería cards are familiar themes for this kind of game, so future boards could use a fresher yellow or green category."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 95,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 86,
+					"categoryOriginality": 80,
+					"difficultyProgression": 86,
+					"vocabularyAccessibility": 90
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 90.6,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 13329,
+				"cacheReadInputTokens": 7262,
+				"cacheCreationInputTokens": 6555
+			},
+			"costUsd": 0.320496,
+			"latencyMs": 118751
+		}
+	]
+}

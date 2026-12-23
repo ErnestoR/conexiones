@@ -47,6 +47,8 @@ export function addUsage(a: TokenUsage, b: TokenUsage): TokenUsage {
 export interface StructuredCompletion<T> {
 	output: T;
 	usage: TokenUsage;
+	/** Cost the provider itself reported; null when it has none and the pipeline estimates from its pricing table. */
+	costUsd: number | null;
 	latencyMs: number;
 	model: string;
 	stopReason: string;
@@ -69,17 +71,24 @@ export type ProviderOutputErrorKind =
 export class ProviderOutputError extends Error {
 	readonly kind: ProviderOutputErrorKind;
 	readonly usage: TokenUsage;
+	/** Cost the provider reported for the discarded reply; null when it has none. */
+	readonly costUsd: number | null;
 	readonly latencyMs: number;
 
 	constructor(
 		kind: ProviderOutputErrorKind,
 		message: string,
-		details: { usage?: TokenUsage; latencyMs?: number } = {},
+		details: {
+			usage?: TokenUsage;
+			costUsd?: number | null;
+			latencyMs?: number;
+		} = {},
 	) {
 		super(message);
 		this.name = "ProviderOutputError";
 		this.kind = kind;
 		this.usage = details.usage ?? EMPTY_USAGE;
+		this.costUsd = details.costUsd ?? null;
 		this.latencyMs = details.latencyMs ?? 0;
 	}
 }

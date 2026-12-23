@@ -99,6 +99,7 @@ export function createMockProvider(
 		return {
 			output: parsed.data,
 			usage: options.usage ?? DEFAULT_USAGE,
+			costUsd: null,
 			latencyMs: options.latencyMs ?? 1,
 			model: options.model ?? "mock-model",
 			stopReason: "end_turn",
