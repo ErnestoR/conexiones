@@ -11,12 +11,31 @@ import path from "node:path";
 import type { RunLog } from "../pipeline/types.js";
 import { listMetaFiles, puzzleMetaPath, runLogPath } from "./metadata.js";
 import type { OutputDirs } from "./output.js";
-import { listPuzzleFiles, puzzleFileName, toJsonText } from "./puzzles.js";
+import {
+	createJsonFile,
+	listPuzzleFiles,
+	puzzleFileName,
+	toJsonText,
+} from "./puzzles.js";
+
+/** The app's daily schedule. The deploy writes it (`scripts/schedule-puzzles.ts` at the repo root); a replacement only empties it. */
+function rotationPath(puzzlesDir: string): string {
+	return path.join(puzzlesDir, "rotation.json");
+}
+
+/**
+ * Puts an empty schedule in a staging folder, before its first puzzle, so the
+ * old days leave with the old set however the staged files are put in place.
+ * The deploy then starts the new set on the day it goes live.
+ */
+export async function stageEmptyRotation(puzzlesDir: string): Promise<void> {
+	await createJsonFile(rotationPath(puzzlesDir), { entries: [] });
+}
 
 /** What `--replace-all` takes out. Placeholders (900-999) and run logs are never part of it. */
 export interface PublishedSet {
 	puzzleIds: number[];
-	/** Every puzzle file and every meta file, including a meta file whose puzzle is gone. */
+	/** Every puzzle file, the daily schedule and every meta file, including a meta file whose puzzle is gone. */
 	files: string[];
 }
 
@@ -25,9 +44,13 @@ export async function readPublishedSet(
 ): Promise<PublishedSet> {
 	const puzzles = await listPuzzleFiles(dirs.puzzlesDir);
 	const metaFiles = await listMetaFiles(dirs.generationDir);
+	const rotation = rotationPath(dirs.puzzlesDir);
 	return {
 		puzzleIds: puzzles.map((file) => file.id),
-		files: [...puzzles, ...metaFiles].map((file) => file.path),
+		files: [
+			...[...puzzles, ...metaFiles].map((file) => file.path),
+			...(existsSync(rotation) ? [rotation] : []),
+		],
 	};
 }
 
@@ -100,6 +123,10 @@ export function swapPublishedSet(
 		}
 		return { ...line, puzzlePath, metaPath };
 	});
+	moves.push([
+		rotationPath(path.join(staged.root, "puzzles")),
+		rotationPath(dirs.puzzlesDir),
+	]);
 	const logPath = runLogPath(dirs.generationDir, staged.runLog.runId);
 
 	const done: typeof moves = [];
@@ -138,7 +165,7 @@ export function swapPublishedSet(
 export function describeStaging(root: string): string {
 	const puzzlesDir = path.join(root, "puzzles");
 	const count = existsSync(puzzlesDir)
-		? readdirSync(puzzlesDir).filter((name) => name.endsWith(".json")).length
+		? readdirSync(puzzlesDir).filter((name) => /^\d+\.json$/.test(name)).length
 		: 0;
 	return count > 0
 		? `The old set is untouched. ${count} accepted puzzle(s) are kept in ${puzzlesDir}, their metadata in ${path.join(root, "generation")}.`
