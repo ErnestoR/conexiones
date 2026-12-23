@@ -18,6 +18,7 @@ import {
 	TIER_NAMES,
 	TIER_SLUGS,
 } from "../src/data/schema.ts";
+import { FIRST_DAY } from "../src/game/daily.ts";
 
 const BASE = "/conexiones";
 const ROOT = join(import.meta.dirname, "..", "dist", "client");
@@ -207,10 +208,29 @@ console.log(
 	).join(", ")})`,
 );
 
-/** Asserts the tier meter in `scope`: its name, its tier, and one lit bar per tier step. */
-async function expectMeter(scope: Page | Locator, tier: DifficultyTier) {
-	const meter = scope.getByRole("img", { name: meterName(tier), exact: true });
+/** What the mark next to a puzzle's number is called: its tier, or `Pictogramas`. */
+const markName = (p: Puzzle) =>
+	p.tiles === "pictogram" ? "Pictogramas" : meterName(p.difficulty);
+
+/**
+ * Asserts the mark next to the puzzle number in `scope`: its name and tooltip,
+ * its tier, and one lit bar per tier step, or the icon and no bars on a
+ * pictogram puzzle.
+ */
+async function expectMark(scope: Page | Locator, p: Puzzle) {
+	const tier = p.difficulty;
+	const meter = scope.getByRole("img", { name: markName(p), exact: true });
 	await meter.waitFor();
+	expect(
+		(await scope
+			.getByRole("img", { name: /^(Dificultad: |Pictogramas$)/ })
+			.count()) === 1,
+		`#${p.id} should carry one mark, ${markName(p)}`,
+	);
+	expect(
+		(await meter.getAttribute("title")) === markName(p),
+		`the mark's tooltip should read ${markName(p)}`,
+	);
 	expect(
 		(await meter.getAttribute("data-tier")) === tier,
 		`the meter should carry tier ${tier}`,
@@ -218,6 +238,13 @@ async function expectMeter(scope: Page | Locator, tier: DifficultyTier) {
 	const bars = await meter
 		.locator("[data-lit]")
 		.evaluateAll((els) => els.map((el) => el.getAttribute("data-lit")));
+	if (p.tiles === "pictogram") {
+		expect(
+			bars.length === 0 && (await meter.locator("svg").isVisible()),
+			`a pictogram puzzle should show the icon and no bars, got ${bars.length} bars`,
+		);
+		return meter;
+	}
 	const lit = bars.filter((value) => value === "true").length;
 	expect(
 		bars.length === 3 && lit === DIFFICULTY_TIERS.indexOf(tier) + 1,
@@ -226,12 +253,22 @@ async function expectMeter(scope: Page | Locator, tier: DifficultyTier) {
 	return meter;
 }
 
+/** What an archive row reads in each state. */
+const ARCHIVE_STATES = {
+	none: "Sin jugar",
+	playing: "En curso",
+	won: "Resuelto",
+	lost: "Fallido",
+} as const;
+type ArchiveState = keyof typeof ARCHIVE_STATES;
+
 await new Promise<void>((resolve) => server.listen(PORT, resolve));
 const browser = await chromium.launch();
 try {
 	await mainJourneys(browser);
 	await tierHeaderShots(browser);
 	await pictogramJourneys(browser);
+	await archiveLayoutJourney(browser);
 	await reducedMotionJourney(browser);
 	if (VIDEO_DIR) await recordClip(browser);
 	console.log("✔ smoke passed");
@@ -293,10 +330,13 @@ async function mainJourneys(browser: Browser) {
 	console.log("✔ prerendered deep link works");
 
 	// The tier meter sits next to the heading, named for assistive tech, with the tier's name beside it.
-	const headerMeter = await expectMeter(page, puzzle.difficulty);
+	const headerMeter = await expectMark(page, puzzle);
 	expect(
-		(await headerMeter.innerText()).trim() === TIER_NAMES[puzzle.difficulty],
-		"the header meter should print the tier's name",
+		(await headerMeter.innerText()).trim() ===
+			(puzzle.tiles === "pictogram"
+				? "Pictogramas"
+				: TIER_NAMES[puzzle.difficulty]),
+		"the header mark should print its name",
 	);
 	const headingBox = await boxOf(
 		page.getByRole("heading", { name: `Rompecabezas #${puzzle.id}` }),
@@ -567,7 +607,7 @@ async function mainJourneys(browser: Browser) {
 		"the end screen should not render emoji squares",
 	);
 	await dialog.getByText(purple.explanation, { exact: true }).waitFor();
-	await expectMeter(dialog, puzzle.difficulty);
+	await expectMark(dialog, puzzle);
 	const endScreen = await snap(page, "end-screen.png", "screen");
 	await dialog.getByRole("button", { name: "Compartir" }).click();
 	const toast = page.getByText("Resultado copiado", { exact: true });
@@ -640,11 +680,11 @@ async function mainJourneys(browser: Browser) {
 	);
 	await filters.getByRole("button", { name: "Todos", pressed: true }).waitFor();
 	for (const p of playable)
-		await expectMeter(
+		await expectMark(
 			page.getByRole("link", {
 				name: new RegExp(`^Rompecabezas #${p.id}(?!\\d)`),
 			}),
-			p.difficulty,
+			p,
 		);
 	let shot: string | null = null;
 	for (const tier of populatedTiers) {
@@ -657,12 +697,13 @@ async function mainJourneys(browser: Browser) {
 			(await archiveRows.count()) === byTier[tier].length,
 			`${tier} should list ${byTier[tier].length} puzzle(s)`,
 		);
-		expect(
-			(await archiveRows
-				.getByRole("img", { name: meterName(tier), exact: true })
-				.count()) === byTier[tier].length,
-			`every ${tier} row should carry a ${tier} meter`,
-		);
+		// Pictogram puzzles are medium: they stay under `Media`, marked by their icon.
+		for (const name of new Set(byTier[tier].map(markName)))
+			expect(
+				(await archiveRows.getByRole("img", { name, exact: true }).count()) ===
+					byTier[tier].filter((p) => markName(p) === name).length,
+				`the ${tier} rows should carry the right number of ${name} marks`,
+			);
 		expect(
 			(await filters
 				.getByRole("button", { name: chipFor(tier) })
@@ -744,12 +785,14 @@ async function tierHeaderShots(browser: Browser) {
 
 async function tierHeaderShotsIn(page: Page, suffix: string) {
 	for (const tier of populatedTiers) {
-		const sample = byTier[tier][0] as Puzzle;
+		// The pictogram journey photographs its own header.
+		const sample = byTier[tier].find((p) => p.tiles === "text");
+		if (!sample) continue;
 		await page.goto(`${ORIGIN}${BASE}/rompecabezas/${sample.id}`);
 		await page
 			.getByRole("heading", { name: `Rompecabezas #${sample.id}`, exact: true })
 			.waitFor();
-		await expectMeter(page, tier);
+		await expectMark(page, sample);
 		const firstTile = await boxOf(
 			page.getByLabel("Tablero").getByRole("button").first(),
 		);
@@ -816,7 +859,11 @@ async function pictogramJourney(
 	await page
 		.getByText("Forma cuatro grupos de cuatro pictogramas.", { exact: true })
 		.waitFor();
-	await expectMeter(page, "medium");
+	const mark = await expectMark(page, special);
+	expect(
+		(await mark.innerText()).trim() === "Pictogramas",
+		"the header should print Pictogramas where the tier's name goes",
+	);
 	expect(
 		(await tiles.count()) === 16,
 		"a pictogram board should show 16 tiles",
@@ -898,8 +945,11 @@ async function pictogramJourney(
 	}
 	const dialog = page.getByRole("dialog");
 	await dialog.getByRole("heading", { name: "¡Perfecto!" }).waitFor();
-	await dialog.getByText("· Pictogramas").waitFor();
-	await expectMeter(dialog, "medium");
+	expect(
+		(await (await expectMark(dialog, special)).innerText()).trim() ===
+			"Pictogramas",
+		"the end screen should print Pictogramas beside the icon",
+	);
 	const explained = (
 		await dialog
 			.getByRole("list", { name: "Explicación de los grupos" })
@@ -927,21 +977,170 @@ async function pictogramJourney(
 	);
 
 	if (suffix) return;
-	// The archive marks pictogram puzzles, and only them, with a badge.
+	// The archive marks pictogram puzzles, and only them, with the icon alone, and needs no font for it.
+	const fonts: string[] = [];
+	page.on("request", (request) => {
+		if (request.resourceType() === "font") fonts.push(request.url());
+	});
 	await page.goto(`${ORIGIN}${BASE}/archivo`);
 	const rows = page.getByRole("list", { name: "Rompecabezas" });
-	await rows
-		.getByRole("link", {
-			name: new RegExp(`^Rompecabezas #${special.id}(?!\\d)`),
-		})
-		.getByText("Pictogramas", { exact: true })
-		.waitFor();
+	const row = rows.getByRole("link", {
+		name: new RegExp(`^Rompecabezas #${special.id}(?!\\d)`),
+	});
 	expect(
-		(await rows.getByText("Pictogramas", { exact: true }).count()) ===
-			playable.filter((p) => p.tiles === "pictogram").length,
-		"only pictogram puzzles should carry the badge",
+		(await (await expectMark(row, special)).innerText()).trim() === "",
+		"an archive row should show the icon without its name",
 	);
-	console.log("✔ archive marks the pictogram puzzle with a badge");
+	expect(
+		(await rows
+			.getByRole("img", { name: "Pictogramas", exact: true })
+			.count()) === playable.filter((p) => p.tiles === "pictogram").length,
+		"only pictogram puzzles should carry the icon",
+	);
+	await page.evaluate(() => document.fonts.ready);
+	expect(
+		fonts.length === 0,
+		`the archive should load no font, got ${fonts.join(", ")}`,
+	);
+	console.log("✔ archive marks the pictogram puzzle with its icon, no font");
+}
+
+/** The localStorage entry that puts `p` in `state`. */
+function savedGame(p: Puzzle, state: ArchiveState): [string, string][] {
+	if (state === "none") return [];
+	const solve = p.groups.map((group) => group.words);
+	const wrong = p.groups.map((group, i) => [
+		...group.words.slice(0, 3),
+		p.groups[(i + 1) % 4]?.words[0],
+	]);
+	const guesses =
+		state === "won" ? solve : state === "lost" ? wrong : wrong.slice(0, 1);
+	return [
+		[
+			`conexiones:puzzle:${p.id}`,
+			JSON.stringify({ v: 1, order: p.words, guesses, recorded: true }),
+		],
+	];
+}
+
+/** Everything wrong with the archive's layout right now: text broken over two lines, parts outside their row or on top of each other. */
+function archiveLayoutProblems(): string[] {
+	const problems: string[] = [];
+	for (const link of document.querySelectorAll<HTMLElement>(
+		'ol[aria-label="Rompecabezas"] a',
+	)) {
+		const row = link.getBoundingClientRect();
+		const style = getComputedStyle(link);
+		const left = row.left + Number.parseFloat(style.paddingLeft);
+		const right = row.right - Number.parseFloat(style.paddingRight);
+		const status = link.lastElementChild as HTMLElement;
+		const parts = [...(link.firstElementChild?.children ?? []), status].map(
+			(el) => ({
+				name:
+					el.getAttribute("aria-label") ??
+					(el.textContent as string).replace(/\s+/g, " "),
+				box: el.getBoundingClientRect(),
+				line: Number.parseFloat(getComputedStyle(el).lineHeight),
+			}),
+		);
+		const report = (what: string) =>
+			problems.push(`${parts[0]?.name} (${parts.at(-1)?.name}): ${what}`);
+		if (parts.length < 3) report(`expected 3 parts, found ${parts.length}`);
+		parts.forEach(({ name, box, line }, i) => {
+			if (box.height > line * 1.5) report(`"${name}" breaks over two lines`);
+			if (
+				box.left < left - 0.5 ||
+				box.right > right + 0.5 ||
+				box.top < row.top ||
+				box.bottom > row.bottom
+			)
+				report(`"${name}" leaves the row`);
+			for (const other of parts.slice(i + 1))
+				if (
+					Math.min(box.right, other.box.right) + 4 >
+						Math.max(box.left, other.box.left) &&
+					Math.min(box.bottom, other.box.bottom) >
+						Math.max(box.top, other.box.top)
+				)
+					report(`"${name}" runs into "${other.name}"`);
+		});
+	}
+	if (document.documentElement.scrollWidth > window.innerWidth)
+		problems.push("the page scrolls sideways");
+	return problems;
+}
+
+/**
+ * No archive row overflows on a narrow phone: every status, on every kind of
+ * puzzle, with and without `Hoy`, with its own number and a three-digit one.
+ */
+async function archiveLayoutJourney(browser: Browser) {
+	// One puzzle per kind of mark takes its turn as today's.
+	const samples = [...new Map(playable.map((p) => [markName(p), p])).values()];
+	const states = Object.keys(ARCHIVE_STATES) as ArchiveState[];
+	await Promise.all(
+		states.map(async (state) => {
+			const context = await browser.newContext({
+				viewport: { width: 320, height: 700 },
+				deviceScaleFactor: 2,
+			});
+			const page = await context.newPage();
+			page.on("pageerror", (error) => {
+				throw error;
+			});
+			await page.addInitScript(
+				(entries) => {
+					for (const [key, value] of entries) localStorage.setItem(key, value);
+				},
+				playable.flatMap((p) => savedGame(p, state)),
+			);
+			const list = page.getByRole("list", { name: "Rompecabezas" });
+			for (const sample of samples) {
+				await page.clock.setFixedTime(
+					new Date(
+						FIRST_DAY.year,
+						FIRST_DAY.month - 1,
+						FIRST_DAY.day + playable.indexOf(sample),
+						12,
+					),
+				);
+				await page.goto(`${ORIGIN}${BASE}/archivo`);
+				await list
+					.getByRole("link", {
+						name: new RegExp(`^Rompecabezas #${sample.id}(?!\\d)`),
+					})
+					.getByText("Hoy", { exact: true })
+					.waitFor();
+				expect(
+					(await list
+						.getByText(ARCHIVE_STATES[state], { exact: false })
+						.count()) === playable.length,
+					`every row should read ${ARCHIVE_STATES[state]}`,
+				);
+				for (const digits of ["own", "three"] as const) {
+					if (digits === "three")
+						await list.getByRole("link").evaluateAll((links) => {
+							for (const link of links) {
+								const number = link.firstElementChild?.firstElementChild;
+								if (number) number.textContent = "Rompecabezas #888";
+							}
+						});
+					for (const width of [320, 360, PHONE.width]) {
+						await page.setViewportSize({ width, height: 700 });
+						const problems = await page.evaluate(archiveLayoutProblems);
+						expect(
+							problems.length === 0,
+							`archive rows should fit at ${width}px with #${sample.id} as today's, got:\n  ${problems.join("\n  ")}`,
+						);
+					}
+				}
+			}
+			await context.close();
+		}),
+	);
+	console.log(
+		`✔ no archive row overflows from 320px up (${states.length} states x ${samples.length} kinds of puzzle, with and without Hoy, three-digit numbers)`,
+	);
 }
 
 /** With prefers-reduced-motion the same solve happens with no movement at all. */
