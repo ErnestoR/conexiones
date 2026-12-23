@@ -5,7 +5,8 @@ The home page shows today's puzzle, chosen from the puzzle list by the player's 
 ## Sub-features
 
 - Heading `Rompecabezas de hoy · #<id>`.
-- Skeleton while the client decides which puzzle is today's (the page is a client-only route).
+- Skeleton while the client decides which puzzle is today's (the route is prerendered; only the game inside it is client-only).
+- The same save is shared with the puzzle's own page, and only daily results move the streaks.
 - `Hoy` badge on the same puzzle in the archive.
 
 ## How to get to it (user POV)
@@ -19,4 +20,4 @@ Open `/conexiones/`. The nav link `Hoy` returns here.
 ## Gotchas
 
 - The prerendered HTML is the SPA shell with a skeleton; assertions must wait for hydration.
-- Which puzzle is "today" depends on the machine's date and `FIRST_DAY`, so assert on the pattern, not a number.
+- Which puzzle is "today" depends on the machine's date and `FIRST_DAY` (2026-12-23), so assert on the pattern, not a number. Dates before `FIRST_DAY` wrap to the end of the list. `page.clock.setFixedTime` pins a date for a deterministic check.

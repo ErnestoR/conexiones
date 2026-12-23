@@ -427,7 +427,8 @@ async function mainJourneys(browser: Browser) {
 	await page.goto(`${ORIGIN}${BASE}/archivo`);
 	await page
 		.getByRole("link", {
-			name: new RegExp(`^Rompecabezas #${puzzle.id}(\\s|$)`),
+			// No whitespace precedes the inline `Hoy` badge, so end on the id's last digit.
+			name: new RegExp(`^Rompecabezas #${puzzle.id}(?!\\d)`),
 		})
 		.getByText("En curso")
 		.waitFor();
@@ -487,7 +488,20 @@ async function mainJourneys(browser: Browser) {
 	await dialog.getByText(purple.explanation, { exact: true }).waitFor();
 	const endScreen = await snap(page, "end-screen.png", "screen");
 	await dialog.getByRole("button", { name: "Compartir" }).click();
-	await page.getByText("Resultado copiado", { exact: true }).waitFor();
+	const toast = page.getByText("Resultado copiado", { exact: true });
+	await toast.waitFor();
+	// The toast ignores pointer events, so hit testing cannot see it: compare the layers instead.
+	expect(
+		await page.evaluate(() => {
+			const layer = (el: Element | null) =>
+				el ? Number(getComputedStyle(el).zIndex) : Number.NaN;
+			return (
+				layer(document.querySelector('[aria-live="assertive"]')) >
+				layer(document.querySelector('[role="dialog"]')?.parentElement ?? null)
+			);
+		}),
+		"the toast should render above the end screen",
+	);
 	const shared = await page.evaluate(() => navigator.clipboard.readText());
 	expect(
 		shared ===

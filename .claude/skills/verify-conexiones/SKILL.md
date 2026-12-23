@@ -16,7 +16,7 @@ pnpm exec playwright install chromium-headless-shell   # once per machine
 pnpm build                                              # writes dist/client, ends with "[prerender] Prerendered N pages"
 ```
 
-Ready means `dist/client/index.html`, `dist/client/404.html`, `dist/client/archivo/index.html` and one `dist/client/rompecabezas/<id>/index.html` per file in `puzzles/` exist.
+Ready means `dist/client/index.html`, `dist/client/404.html`, `dist/client/archivo/index.html` and one `dist/client/rompecabezas/<id>/index.html` per playable puzzle exist (placeholders 900-999 get no page once a real puzzle exists).
 
 `pnpm smoke` starts its own static server on port 4173 (override with `PORT=...`) that mimics GitHub Pages, runs the journeys below, and stops the server. Nothing stays running. For manual poking, `pnpm preview` serves the build at http://localhost:4173/conexiones/. Set `VIDEO_DIR=<dir>` to also record a short WebM clip of a solve and a shuffle.
 
@@ -34,7 +34,7 @@ lsof -i :4173                     # another workspace's preview may hold it: run
 
 `scripts/smoke.ts` is the harness: a Playwright script with a Pages-like server. Handles that are stable:
 
-- Board: `getByLabel("Tablero")`, tiles are `getByRole("button", { name: "<Word>", exact: true })` inside it. Names are the stored word (`Bolígrafo`), not the uppercase rendering. The selection is `getByRole("button", { pressed: true })`; a wrong guess keeps it, so clear it (`Deseleccionar todo`) before the next guess.
+- Board: `getByLabel("Tablero")`, tiles are `getByRole("button", { name: "<Word>", exact: true })` inside it. Names are the stored word (`Bolígrafo`), not the uppercase rendering. The selection is `getByRole("button", { pressed: true })`; a wrong guess keeps it (the fourth mistake clears it), so clear it (`Deseleccionar todo`) before the next guess.
 - Controls: `getByRole("button", { name: "Enviar" | "Mezclar" | "Deseleccionar todo" })`.
 - Mistakes: `getByLabel("<n> de 4")` on the dots.
 - Toasts: `getByText("¡Casi!")`, `getByText("Ya lo intentaste")`, `getByText("Resultado copiado")`.
@@ -51,17 +51,17 @@ Add a journey by extending `scripts/smoke.ts`; keep each step asserting on what 
 ## Evidence
 
 - `pnpm smoke` prints one `✔` line per journey and `✔ smoke passed`. A failure throws with the failing assertion and the page error.
-- Screenshots land in `EVIDENCE_DIR` (default `.context/tmp`): `solve-flight.png` (tiles halfway to the first row), `wrong-shake.png` (kept selection, shake, dot popping out), `smoke.png` (mid-game), `win-confetti.png`, `end-screen.png`. With `VIDEO_DIR` set, a WebM clip of a solve and a shuffle is written there too. For a report, copy what you need to `.context/` and embed it.
+- Screenshots land in `EVIDENCE_DIR` (default `.context/tmp`): `solve-flight.png` (tiles halfway to the first row), `wrong-shake.png` (kept selection, shake, dot popping out), `smoke.png` (mid-game), `win-confetti.png`, `end-screen.png`. With `VIDEO_DIR` set, a WebM clip of a solve and a shuffle is written to that directory under a Playwright-generated name; the script prints the path. For a report, copy what you need to `.context/` and embed it.
 - Persistence is proven by reloading and re-asserting, not by reading localStorage directly. The result grid is proven from the dialog's row labels and the shared text from the clipboard after `Compartir`.
 - Standards: exercise the real player path (click tiles, press Enviar); capture the action and the resulting state; never pass by weakening an assertion.
 
 ## Cleanup
 
-`pnpm smoke` closes the browser and server in a `finally` block. If a run is interrupted, kill only the `node scripts/smoke.ts` process you started (`lsof -i :4173` shows its pid). Screenshots are evidence: leave them in `.context/`.
+`pnpm smoke` closes the browser and server in a `finally` block. If a run is interrupted, kill only the `node scripts/smoke.ts` process you started (`lsof -i :<PORT>` shows its pid, 4173 unless overridden). Screenshots are evidence: leave them in `.context/`.
 
 ## Helpers
 
-- `scripts/smoke.ts` (run with `pnpm smoke`): server + journeys + screenshot.
+- `scripts/smoke.ts` (run with `pnpm smoke`): server + journeys + five screenshots, plus an optional clip.
 - `scripts/validate-puzzles.ts` (run with `pnpm validate:puzzles`): data rules for `puzzles/*.json`.
 
 See [features/README.md](./features/README.md) for the feature map.

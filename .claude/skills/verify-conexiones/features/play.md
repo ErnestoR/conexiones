@@ -1,24 +1,24 @@
 # Playing a puzzle
 
-Select four tiles, press `Enviar`. The four tiles bounce one after another, then the result shows. A correct group slides into the first open row of the grid (each tile swaps places with the tile it displaces, so the rest of the board stays put), its four tiles fade into the colored bar as the bar grows in, and the grid shrinks. A wrong guess shakes the four tiles, which stay selected, and one mistake dot pops out; three of four right shows `¡Casi!`; a repeated guess shows `Ya lo intentaste` and costs nothing. The player clears a kept selection by tapping tiles off or with `Deseleccionar todo`.
+Select four tiles, press `Enviar`. The four tiles bounce one after another, then the result shows. A correct group slides into the first open row of the grid (each tile swaps places with the tile it displaces, so the rest of the board stays put), its four tiles fade into the colored bar as the bar grows in, and the grid shrinks. A wrong guess shakes the four tiles, which stay selected (except the fourth mistake, which clears them), and one mistake dot pops out; three of four right shows `¡Casi!`; a repeated guess shows `Ya lo intentaste` at once, with no bounce, no lock and no cost, and keeps the selection. The player clears a kept selection by tapping tiles off or with `Deseleccionar todo`.
 
 ## Sub-features
 
 - Selection cap of four tiles; a tile pops slightly when it becomes selected. `Deseleccionar todo`.
 - `Mezclar` slides the tiles to their new places (FLIP with transforms); the selection and the solved bars stay where they are.
-- Tiles and the three controls are locked from `Enviar` until the result has played out: about 0.6 s for a wrong guess, 1.3 s for a solve (`MOTION` in `src/components/motion.ts`).
+- Tiles and the three controls are locked from `Enviar` until the result has played out: about 1 s for a wrong guess (bounce plus shake), 1.3 s for a solve, until the dialog opens for the winning solve, and through the whole reveal after the losing guess (`MOTION` in `src/components/motion.ts`).
 - Loss: the remaining groups collapse one by one, easiest first, with the same slide and merge, then the end screen opens. No confetti.
-- `prefers-reduced-motion`: no bounce, slide, shake, merge, press scale or confetti; bars appear in place and spent dots vanish without a transition.
+- `prefers-reduced-motion`: no bounce, slide, shake, merge, press scale or confetti; bars appear in place and spent dots vanish without a transition. After a loss the remaining bars still appear one at a time, 350 ms apart.
 
 ## How to get to it (user POV)
 
-Any puzzle page: `/conexiones/rompecabezas/<id>` or via the archive. The smoke script uses the first playable puzzle, and the second one for the loss and the reduced-motion run.
+Any puzzle page: `/conexiones/rompecabezas/<id>`, via the archive, or the daily puzzle at `/conexiones/` (the same game component). The smoke script uses the first playable puzzle, and the second one for the loss and the reduced-motion run.
 
 ## Driving it with Playwright
 
-Click tiles by accessible name (`getByRole("button", { name: "<Word>", exact: true })` inside `getByLabel("Tablero")`), then `getByRole("button", { name: "Enviar" }).click()`. The selection is `board.getByRole("button", { pressed: true })`. After a solve, assert the category text appears, the tile count drops to 12, and the bar (`board.locator("> div").first()`) has its box at the board's top, above `tiles.first()`; `tiles.allTextContents()` shows the displaced words in the solved words' old places. For one-away, submit three words of one group plus one outsider, wait for `getByText("¡Casi!")`, then assert the four tiles still have `aria-pressed="true"`; mistakes read from `getByLabel("3 de 4")`.
+Click tiles by accessible name (`getByRole("button", { name: "<Word>", exact: true })` inside `getByLabel("Tablero")`), then `getByRole("button", { name: "Enviar" }).click()`. The selection is `board.getByRole("button", { pressed: true })`. After a solve, assert the category text appears, the tile count drops by four, and the bar (`board.locator("> div").first()` for the first solve, `.nth(n)` later: bars stack in solve order) has its box above `tiles.first()`; `tiles.allTextContents()` shows the displaced words in the solved words' old places. For one-away, submit three words of one group plus one outsider, wait for `getByText("¡Casi!")`, then assert the four tiles still have `aria-pressed="true"`; mistakes read from `getByLabel("3 de 4")`.
 
-To photograph a move or a shake: `page.clock.install()` before the first navigation, `page.clock.pauseAt(<future time>)` before `Enviar`, `page.clock.runFor(BOUNCE_TOTAL_MS + 10)` so the result lands, then pause `document.getAnimations()` at the wanted `currentTime` (moves carry `animation.id === "flip"`; the shake, the toast pop and the dot transition are the other running animations). `finish()` them and `page.clock.resume()` to go on. A context with `reducedMotion: "reduce"` must produce no `flip` animation and no `CSSAnimation` during a solve.
+To photograph a move or a shake: `page.clock.install()` before the first navigation, `page.clock.pauseAt(<future time>)` before `Enviar`, `page.clock.runFor(BOUNCE_TOTAL_MS + 10)` so the result lands, then pause `document.getAnimations()` at the wanted `currentTime`. Only moves carry `animation.id === "flip"`; the shake, the toast pop, the dot transition, a bounce still finishing, and the merge and grow keyframes have none, so filter by id when a move is what you want. `finish()` them and `page.clock.resume()` to go on. A context with `reducedMotion: "reduce"` must produce no `flip` animation and no `CSSAnimation` during a solve.
 
 ## Gotchas
 
