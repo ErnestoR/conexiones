@@ -1,5 +1,9 @@
 import { MAX_MISTAKES } from "~/game/engine";
 
+/**
+ * Four dots; a spent one pops and vanishes. The transition only plays on a
+ * change, so a restored game must mount this fresh (see `key` in Game).
+ */
 export function Mistakes({ left }: { left: number }) {
 	return (
 		<div
@@ -14,7 +18,9 @@ export function Mistakes({ left }: { left: number }) {
 			>
 				{Array.from({ length: MAX_MISTAKES }, (_, i) => (
 					<span
-						className={`size-3.5 rounded-full transition-colors ${i < left ? "bg-stone-700 dark:bg-stone-200" : "bg-transparent"}`}
+						className={`size-3.5 rounded-full bg-stone-700 transition-[scale,opacity] duration-300 ease-[cubic-bezier(0.3,-0.9,0.6,1)] motion-reduce:transition-none dark:bg-stone-200 ${
+							i < left ? "" : "scale-0 opacity-0"
+						}`}
 						// biome-ignore lint/suspicious/noArrayIndexKey: dots are positional and never reorder
 						key={i}
 					/>

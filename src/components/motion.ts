@@ -1,0 +1,23 @@
+/** Durations in milliseconds of every piece of board choreography. */
+export const MOTION = {
+	/** Gap between one tile's bounce and the next after `Enviar`. */
+	bounceStep: 90,
+	bounce: 320,
+	/** Tiles travelling to the first row (FLIP) and `Mezclar` moves. */
+	move: 420,
+	/** Four tiles fading into their bar while the bar grows in. */
+	merge: 300,
+	shake: 450,
+	/** Pause between two groups revealed after a loss. */
+	revealGap: 350,
+	/** Confetti plays alone this long before the end screen opens. */
+	endScreenDelay: 1100,
+} as const;
+
+/** How long a submitted guess bounces before its result shows. */
+export const BOUNCE_TOTAL_MS = MOTION.bounceStep * 3 + MOTION.bounce;
+
+/** Id given to every FLIP move so an interrupted move can be continued. */
+export const FLIP_ID = "flip";
+
+export const EASE_OUT = "cubic-bezier(0.2, 0.8, 0.2, 1)";
