@@ -1,0 +1,673 @@
+{
+	"id": 8,
+	"createdAt": "2026-12-23T20:15:21.141Z",
+	"runId": "2026-12-23T20-13-20Z-1l3k",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "fa1a5846b0c718ca8e4cec0bfe7b9cb80ab109f543ffd874c12c46be80b5e3d1"
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 90.6,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 12299,
+			"cacheReadInputTokens": 4222,
+			"cacheCreationInputTokens": 14786
+		},
+		"costUsd": 0.365137,
+		"latencyMs": 120650
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-23T20:13:20.476Z",
+			"finishedAt": "2026-12-23T20:15:21.140Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 8690,
+					"cacheReadInputTokens": 0,
+					"cacheCreationInputTokens": 6841
+				},
+				"costUsd": 0.228536,
+				"latencyMs": 81199,
+				"requestId": "e6621d08-e6bc-44ac-a500-9356850a265e",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"👑",
+					"🦠",
+					"🦁",
+					"🪐",
+					"🗡",
+					"🏹",
+					"🐑",
+					"☁",
+					"🏰",
+					"🌙",
+					"🪟",
+					"🦊",
+					"🎈",
+					"🛡",
+					"🌹",
+					"🐭"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "De la época medieval",
+						"mechanic": "Categoría semántica visual",
+						"words": [
+							"🏰",
+							"👑",
+							"🛡",
+							"🏹"
+						],
+						"explanation": "Castillo, corona, escudo y arco (o arco y flecha): todo lo que esperas ver en una historia de reyes y caballeros. La espada también encajaría, pero hace falta en otro grupo."
+					},
+					{
+						"difficulty": "green",
+						"category": "Aparecen en El Principito",
+						"mechanic": "Referencia cultural",
+						"words": [
+							"🌹",
+							"🦊",
+							"🐑",
+							"🪐"
+						],
+						"explanation": "La rosa que cuida el Principito, el zorro que pide ser domesticado, la oveja (o cordero) que le pide dibujar al aviador y los planetas que visita en su viaje."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Tienen otro significado en la computadora",
+						"mechanic": "Segundo significado de palabras comunes",
+						"words": [
+							"🐭",
+							"☁",
+							"🪟",
+							"🦠"
+						],
+						"explanation": "El ratón (o mouse) mueve el cursor, la nube guarda tus archivos, la ventana se abre y se cierra en la pantalla, y el virus infecta el equipo."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Pez ___",
+						"mechanic": "Nombres que completan una expresión",
+						"words": [
+							"🗡",
+							"🎈",
+							"🌙",
+							"🦁"
+						],
+						"explanation": "Cada nombre completa el de un pez: pez espada, pez globo, pez luna y pez león."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Animales",
+						"words": [
+							"🦊",
+							"🐑",
+							"🦁",
+							"🐭"
+						],
+						"type": "false-group",
+						"explanation": "Zorro, oveja, león y ratón son los únicos cuatro animales del tablero, pero pertenecen a tres grupos distintos. Juntarlos deja incompletos El Principito, la computadora y Pez ___."
+					},
+					{
+						"apparentCategory": "En el cielo",
+						"words": [
+							"🌙",
+							"☁",
+							"🪐"
+						],
+						"type": "near-miss",
+						"explanation": "Luna, nube y planeta piden un sol o una estrella que no está. El globo tienta como cuarto, pero los cuatro se reparten en tres grupos."
+					},
+					{
+						"apparentCategory": "Equipo de un guerrero",
+						"words": [
+							"🗡",
+							"🛡",
+							"🏹"
+						],
+						"type": "near-miss",
+						"explanation": "Espada, escudo y arco parecen pedir un casco o una armadura que no aparece. Además, la espada se necesita para formar pez espada."
+					},
+					{
+						"apparentCategory": "De la época medieval",
+						"words": [
+							"🗡"
+						],
+						"type": "ambiguous",
+						"explanation": "La espada encaja de forma natural con el castillo y el escudo, pero sin ella no se completa Pez ___."
+					},
+					{
+						"apparentCategory": "Animales o símbolos de la realeza",
+						"words": [
+							"🦁"
+						],
+						"type": "ambiguous",
+						"explanation": "El león puede ir con los animales o, como rey de la selva, con la corona y el castillo. En realidad completa pez león."
+					},
+					{
+						"apparentCategory": "En el cielo",
+						"words": [
+							"☁"
+						],
+						"type": "ambiguous",
+						"explanation": "La nube parece ir con la luna y el planeta, pero aquí es la nube donde se guardan archivos."
+					},
+					{
+						"apparentCategory": "El Principito",
+						"words": [
+							"👑"
+						],
+						"type": "ambiguous",
+						"explanation": "La corona recuerda al rey que el Principito visita en un planeta, pero hace falta en el grupo medieval: ninguno de los otros elementos del libro completa Pez ___."
+					},
+					{
+						"apparentCategory": "En el cielo o en el espacio",
+						"words": [
+							"🪐"
+						],
+						"type": "ambiguous",
+						"explanation": "El planeta sugiere astronomía junto a la luna, pero pertenece al viaje del Principito."
+					},
+					{
+						"apparentCategory": "Cosas que flotan en el aire",
+						"words": [
+							"🎈"
+						],
+						"type": "reinterpretation",
+						"explanation": "El globo se ve como un objeto de fiesta o algo que flota en el cielo. Hay que leer su nombre como la segunda mitad de pez globo."
+					},
+					{
+						"apparentCategory": "Coronavirus",
+						"words": [
+							"👑",
+							"🦠"
+						],
+						"type": "red-herring",
+						"explanation": "Corona y virus forman juntos una palabra muy conocida, pero cada uno va en un grupo distinto."
+					},
+					{
+						"apparentCategory": "El Zorro, el héroe enmascarado",
+						"words": [
+							"🦊",
+							"🗡"
+						],
+						"type": "red-herring",
+						"explanation": "El zorro y la espada evocan al justiciero enmascarado, pero no hay más pistas de él en el tablero."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.88,
+					"editorialNotes": "Pez ___ ancla la solución: solo espada, globo, luna y león forman nombres de peces de uso común, así que la espada no puede quedarse en el grupo medieval. Se probó pasar la corona a El Principito y la espada al grupo medieval, pero ninguna ficha sobrante completa Pez ___. Se evitaron la vela y el dragón porque también forman nombres de peces. El glifo de la espada podría leerse como daga, pero el contexto del castillo y el escudo favorece la lectura correcta. El ratón se conoce también como mouse y la oveja como cordero; ambas lecturas funcionan en sus grupos."
+				},
+				"labels": [
+					{
+						"glyph": "👑",
+						"label": "corona"
+					},
+					{
+						"glyph": "🦠",
+						"label": "virus"
+					},
+					{
+						"glyph": "🦁",
+						"label": "león"
+					},
+					{
+						"glyph": "🪐",
+						"label": "planeta"
+					},
+					{
+						"glyph": "🗡",
+						"label": "espada"
+					},
+					{
+						"glyph": "🏹",
+						"label": "arco"
+					},
+					{
+						"glyph": "🐑",
+						"label": "oveja"
+					},
+					{
+						"glyph": "☁",
+						"label": "nube"
+					},
+					{
+						"glyph": "🏰",
+						"label": "castillo"
+					},
+					{
+						"glyph": "🌙",
+						"label": "luna"
+					},
+					{
+						"glyph": "🪟",
+						"label": "ventana"
+					},
+					{
+						"glyph": "🦊",
+						"label": "zorro"
+					},
+					{
+						"glyph": "🎈",
+						"label": "globo"
+					},
+					{
+						"glyph": "🛡",
+						"label": "escudo"
+					},
+					{
+						"glyph": "🌹",
+						"label": "rosa"
+					},
+					{
+						"glyph": "🐭",
+						"label": "ratón"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": [],
+				"warnings": []
+			},
+			"boardSeed": "conexiones:8:1",
+			"board": [
+				"👑",
+				"🌹",
+				"🦠",
+				"🏹",
+				"☁",
+				"🏰",
+				"🪐",
+				"🦁",
+				"🌙",
+				"🛡",
+				"🎈",
+				"🪟",
+				"🐑",
+				"🦊",
+				"🐭",
+				"🗡"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2537,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 765
+				},
+				"costUsd": 0.057279,
+				"latencyMs": 28254,
+				"requestId": "631f8fa3-9232-4708-9af5-e3db4d082037",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🦠",
+							"☁",
+							"🪟",
+							"🐭"
+						],
+						"category": "Informática: virus, nube, ventana, ratón",
+						"explanation": "Los cuatro nombres tienen un segundo significado en computación: virus, nube, ventana y ratón.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"👑",
+							"🏹",
+							"🏰",
+							"🛡"
+						],
+						"category": "Mundo medieval",
+						"explanation": "Corona, arco, castillo y escudo son elementos típicos de la Edad Media, de reyes y caballeros.",
+						"confidence": 0.92,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🌹",
+							"🪐",
+							"🐑",
+							"🦊"
+						],
+						"category": "El Principito",
+						"explanation": "La rosa, el planeta (asteroide), el cordero y el zorro son elementos centrales del libro de Saint-Exupéry.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"🦁",
+							"🌙",
+							"🎈",
+							"🗡"
+						],
+						"category": "Pez ___ (pez león, pez luna, pez globo, pez espada)",
+						"explanation": "Cada nombre completa el nombre común de un pez: pez león, pez luna, pez globo y pez espada.",
+						"confidence": 0.94,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.94,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"👑",
+							"🏰",
+							"🛡",
+							"🗡",
+							"🏹"
+						],
+						"apparentCategory": "Mundo medieval",
+						"whyRejected": "Hay cinco candidatos; la espada se necesita para completar pez león, pez luna y pez globo."
+					},
+					{
+						"words": [
+							"🦁",
+							"🐑",
+							"🦊",
+							"🐭"
+						],
+						"apparentCategory": "Animales",
+						"whyRejected": "Son exactamente cuatro, pero al agruparlos quedan incompletos los grupos de informática, El Principito y peces."
+					},
+					{
+						"words": [
+							"🪐",
+							"🌙",
+							"☁",
+							"🎈"
+						],
+						"apparentCategory": "Cosas en el cielo o el espacio",
+						"whyRejected": "Mezcla astros con objetos que flotan, y rompe los otros grupos."
+					},
+					{
+						"words": [
+							"🦁",
+							"🐑",
+							"🏹"
+						],
+						"apparentCategory": "Signos del zodiaco (Leo, Aries, Sagitario)",
+						"whyRejected": "No hay un cuarto símbolo zodiacal claro."
+					},
+					{
+						"words": [
+							"👑",
+							"🦠"
+						],
+						"apparentCategory": "Coronavirus",
+						"whyRejected": "Solo es una pareja, no forma un grupo de cuatro."
+					},
+					{
+						"words": [
+							"👑",
+							"🌹",
+							"🪐",
+							"🐑",
+							"🦊"
+						],
+						"apparentCategory": "El Principito (con el rey)",
+						"whyRejected": "La corona solo alude indirectamente al rey del libro y hace falta en el grupo medieval."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "🦠",
+						"reason": "El pictograma representa un microbio; puede leerse como microbio, bacteria o germen antes que virus."
+					},
+					{
+						"word": "🗡",
+						"reason": "El pictograma es técnicamente una daga; el grupo de peces exige leerlo como espada."
+					},
+					{
+						"word": "🪐",
+						"reason": "Puede leerse como Saturno en lugar de planeta."
+					}
+				],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "La espada es la pieza clave: parece medieval, pero completa los peces. El arco no puede sustituirla, pues «pez arco» no es un nombre común establecido (sí «pez arquero»). En México se diría «mouse» más que «ratón» en computación, aunque se entiende. La oveja funciona como el cordero o borrego de El Principito."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "blue",
+						"category": "Tienen otro significado en la computadora",
+						"solverCategory": "Informática: virus, nube, ventana, ratón",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "De la época medieval",
+						"solverCategory": "Mundo medieval",
+						"solverConfidence": 0.92,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Aparecen en El Principito",
+						"solverCategory": "El Principito",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Pez ___",
+						"solverCategory": "Pez ___ (pez león, pez luna, pez globo, pez espada)",
+						"solverConfidence": 0.94,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "obscure-word",
+						"difficulty": "blue",
+						"words": [
+							"🦠"
+						],
+						"reason": "El pictograma representa un microbio; puede leerse como microbio, bacteria o germen antes que virus."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"🗡"
+						],
+						"reason": "El pictograma es técnicamente una daga; el grupo de peces exige leerlo como espada."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "green",
+						"words": [
+							"🪐"
+						],
+						"reason": "Puede leerse como Saturno en lugar de planeta."
+					}
+				],
+				"solverConfidence": 0.94,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1072,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 7180
+				},
+				"costUsd": 0.079322,
+				"latencyMs": 11197,
+				"requestId": "ad208ab7-5d69-4d58-b020-42fb1c048ce5",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 94,
+					"misdirectionQuality": 85,
+					"categoryOriginality": 82,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 92
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Strong medium pictogram puzzle; keep all four groups. The blind solver recovered the exact partition and found no alternative.\n\nWhat works:\n- Purple \"Pez ___\" is natural and consistent: pez espada, pez globo, pez luna and pez león are all established names. It also supplies the required change of interpretation.\n- 🗡 is the pivotal decoy, creating five candidates for \"De la época medieval\". The swap 👑 to El Principito (the king) and 🗡 to medieval fails, because none of 🌹, 🦊, 🐑 or 🪐 gives a commonly known \"Pez ___\" name.\n- The false group of four animals (🦊, 🐑, 🦁, 🐭) is convincing and spans three groups. The sky set (🌙, ☁, 🪐, plus 🎈) adds interference across green, blue and purple.\n- Green is a fresh, widely known cultural set, and blue uses familiar secondary meanings.\n\nMinor points, none blocking:\n- 🦠 can be read as \"microbio\" or \"bacteria\" before \"virus\". The other three computing tiles make the reading clear, but a glyph with a more immediate name would be cleaner if this group is ever revised.\n- 🗡 is technically a dagger. The label \"espada\" is acceptable, and the medieval context supports it.\n- 🪐 may be read as \"Saturno\". \"Planeta\" is still an obvious name and fits El Principito.\n- In Mexico the computer device is usually called \"mouse\". The explanation already mentions this, so keep that note.\n- The sky set is really four candidates, not three, since 🎈 fits \"things in the sky\". This is harmless because it cannot complete a partition, but the misdirection could be declared as a second false group."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 85,
+					"categoryOriginality": 82,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 92
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 90.6,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 12299,
+				"cacheReadInputTokens": 4222,
+				"cacheCreationInputTokens": 14786
+			},
+			"costUsd": 0.365137,
+			"latencyMs": 120650
+		}
+	]
+}

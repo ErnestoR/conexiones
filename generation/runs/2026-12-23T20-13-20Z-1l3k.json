@@ -1,0 +1,100 @@
+{
+	"runId": "2026-12-23T20-13-20Z-1l3k",
+	"pipelineVersion": "1.0.0",
+	"startedAt": "2026-12-23T20:13:20.470Z",
+	"finishedAt": "2026-12-23T20:15:21.144Z",
+	"dryRun": false,
+	"mock": false,
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "fa1a5846b0c718ca8e4cec0bfe7b9cb80ab109f543ffd874c12c46be80b5e3d1"
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"batchSize": 1
+	},
+	"context": {
+		"existingPuzzleCount": 7,
+		"startingId": 8
+	},
+	"results": [
+		{
+			"id": 8,
+			"ok": true,
+			"attempts": 1,
+			"score": 90.6,
+			"status": "exact",
+			"costUsd": 0.365137,
+			"puzzlePath": "/Users/eramirez/conductor/workspaces/conexiones/sao-tome/puzzles/008.json",
+			"metaPath": "/Users/eramirez/conductor/workspaces/conexiones/sao-tome/generation/008.meta.json",
+			"rejectionReasons": []
+		}
+	],
+	"failures": [],
+	"totals": {
+		"accepted": 1,
+		"failed": 0,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 12299,
+			"cacheReadInputTokens": 4222,
+			"cacheCreationInputTokens": 14786
+		},
+		"costUsd": 0.365137,
+		"latencyMs": 120650
+	}
+}
