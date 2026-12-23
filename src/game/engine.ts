@@ -65,11 +65,16 @@ export function createGame(puzzle: Puzzle): GameState {
 	return { puzzle, order: puzzle.words, selected: [], guesses: [] };
 }
 
-/** Rebuilds a game from persisted data, falling back to a fresh game when the data does not fit the puzzle. */
-export function restoreGame(
-	puzzle: Puzzle,
-	saved: { order: readonly string[]; guesses: readonly (readonly string[])[] },
-): GameState {
+interface SavedProgress {
+	readonly order: readonly string[];
+	readonly guesses: readonly (readonly string[])[];
+}
+
+/**
+ * Whether saved data was played on these 16 words. A replaced puzzle keeps
+ * its number, so the save found under that number can be another puzzle's.
+ */
+export function savedGameFits(puzzle: Puzzle, saved: SavedProgress): boolean {
 	const words = new Set(allWords(puzzle));
 	const orderValid =
 		saved.order.length === words.size &&
@@ -81,7 +86,12 @@ export function restoreGame(
 			new Set(guess).size === GROUP_SIZE &&
 			guess.every((w) => words.has(w)),
 	);
-	if (!orderValid || !guessesValid) return createGame(puzzle);
+	return orderValid && guessesValid;
+}
+
+/** Rebuilds a game from persisted data, falling back to a fresh game when the data does not fit the puzzle. */
+export function restoreGame(puzzle: Puzzle, saved: SavedProgress): GameState {
+	if (!savedGameFits(puzzle, saved)) return createGame(puzzle);
 	return { puzzle, order: saved.order, selected: [], guesses: saved.guesses };
 }
 

@@ -13,6 +13,7 @@ import {
 	mistakesMade,
 	raiseToTopRow,
 	restoreGame,
+	savedGameFits,
 	shuffleBoard,
 	solvedGroups,
 	status,
@@ -107,7 +108,8 @@ export function Game({ puzzle, heading }: GameProps) {
 		dailyDay.current =
 			index === dailyPuzzleIndex(puzzles.length) ? dayNumber() : null;
 		const saved = loadGame(puzzle.id);
-		if (saved) {
+		// Another puzzle's save is ignored whole, `recorded` included: this game still has to count.
+		if (saved && savedGameFits(puzzle, saved)) {
 			const restored = restoreGame(puzzle, saved);
 			recorded.current = saved.recorded;
 			setState(restored);

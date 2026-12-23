@@ -9,6 +9,7 @@ import {
 	mistakesLeft,
 	raiseToTopRow,
 	restoreGame,
+	savedGameFits,
 	seededRng,
 	shuffleBoard,
 	solvedGroups,
@@ -17,7 +18,7 @@ import {
 	toggleWord,
 	unsolvedGroups,
 } from "./engine";
-import { testPuzzle } from "./fixtures";
+import { pictogramPuzzle, testPuzzle } from "./fixtures";
 
 const fresh = () => createGame(testPuzzle);
 
@@ -287,5 +288,30 @@ describe("restoreGame", () => {
 			guesses: [["Pera", "Pera", "Uva", "Mango"]],
 		});
 		expect(duplicated.guesses).toEqual([]);
+	});
+});
+
+describe("savedGameFits", () => {
+	const finished = {
+		order: testPuzzle.words,
+		guesses: testPuzzle.groups.map((g) => g.words),
+	};
+
+	it("accepts a save of the same words, even if the puzzle's texts were corrected since", () => {
+		expect(savedGameFits(testPuzzle, finished)).toBe(true);
+		expect(savedGameFits({ ...testPuzzle, difficulty: "hard" }, finished)).toBe(
+			true,
+		);
+	});
+
+	it("rejects a finished save of another puzzle that had the same number", () => {
+		const replacement = { ...pictogramPuzzle, id: testPuzzle.id };
+		expect(savedGameFits(replacement, finished)).toBe(false);
+		expect(restoreGame(replacement, finished).guesses).toEqual([]);
+	});
+
+	it("rejects a save that shares all but one word", () => {
+		const order = testPuzzle.words.map((w) => (w === "Oro" ? "Zinc" : w));
+		expect(savedGameFits(testPuzzle, { order, guesses: [] })).toBe(false);
 	});
 });
