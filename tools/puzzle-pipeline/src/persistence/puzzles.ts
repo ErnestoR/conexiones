@@ -125,13 +125,14 @@ export function toArchitectContext(state: ContextState): ArchitectContext {
 	return { existingCategories: [...state.categories], overusedWords };
 }
 
+/** Tab-indented with a final newline: the shape the repo's Biome formatter accepts, so `pnpm check` passes on generated files. */
 export async function writeJsonFile(
 	filePath: string,
 	data: unknown,
 ): Promise<void> {
 	await mkdir(path.dirname(filePath), { recursive: true });
 	const temporary = `${filePath}.${process.pid}.tmp`;
-	await writeFile(temporary, `${JSON.stringify(data, null, 2)}\n`, "utf8");
+	await writeFile(temporary, `${JSON.stringify(data, null, "\t")}\n`, "utf8");
 	await rename(temporary, filePath);
 }
 
