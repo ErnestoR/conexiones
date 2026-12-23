@@ -26,14 +26,35 @@ Both implement the same `StructuredCompletionProvider` interface, so the archite
 pnpm generate --count 5                    # hard puzzles (the default tier): puzzles/NNN.json + generation/NNN.meta.json + generation/runs/<run>.json
 pnpm generate --count 3 --difficulty easy  # a batch of one tier; ids keep counting across tiers (900-999 are ignored)
 pnpm generate --count 1 --tiles pictogram  # a pictogram special: every tile one emoji glyph with a Spanish label, always medium
+pnpm generate --count 20 --replace-all     # escape hatch: replace every existing puzzle with this batch, numbered from 001
 pnpm publish-puzzles                       # git add puzzles/ generation/, commit "feat(puzzles): add puzzles NNN-NNN", push current branch
 ```
 
 1. **Generate.** Each puzzle gets up to `--max-attempts` (default 3) architect attempts. A candidate is accepted only if it passes structural validation, the blind solver does not find a defensible alternative complete solution, no category or expression is judged invalid, and the weighted score reaches `scoring.acceptance.minTotal`. Rejected candidates are never written; the CLI exits non-zero if any puzzle failed and prints token usage and estimated cost for the batch.
 2. **Review.** Open the new `puzzles/NNN.json` files and play them (`pnpm dev` at the repo root, `/conexiones/rompecabezas/NNN`). `generation/NNN.meta.json` has every attempt: provider, prompts and model versions, the solver's report, reconciliation, judge verdict, scores, feedback sent back, usage, cost and latency. Delete a puzzle file and its meta file if you reject it by hand; never renumber.
-3. **Publish.** `pnpm publish-puzzles` stages only `puzzles/` and `generation/`, commits with the puzzle numbers and pushes the current branch (never force). Merge to `main` to deploy.
+3. **Publish.** `pnpm publish-puzzles` stages only `puzzles/` and `generation/`, commits with the puzzle numbers and pushes the current branch (never force). It lists every file as `added`, `changed` or `deleted` first; `--dry-run` stops there. Merge to `main` to deploy.
 
-Other flags: `--difficulty easy|medium|hard` (one tier per batch, default `output.difficulty`); `--tiles text|pictogram` (default `output.tiles`; `pictogram` forces the medium tier and rejects any other `--difficulty`); `--provider anthropic-sdk|claude-code|auto`; `--dry-run` runs everything and writes nothing; `--mock` replays fixture responses with no API calls (implies `--dry-run`); `--model`, `--architect-model`, `--solver-model`, `--judge-model`, `--judge-mode always|on-uncertainty|never`; `--config <path>`.
+Other flags: `--difficulty easy|medium|hard` (one tier per batch, default `output.difficulty`); `--tiles text|pictogram` (default `output.tiles`; `pictogram` forces the medium tier and rejects any other `--difficulty`); `--provider anthropic-sdk|claude-code|auto`; `--replace-all` and `--yes` (see [Adding and replacing](#adding-and-replacing)); `--dry-run` runs everything and writes nothing; `--mock` replays fixture responses with no API calls (implies `--dry-run`); `--model`, `--architect-model`, `--solver-model`, `--judge-model`, `--judge-mode always|on-uncertainty|never`; `--config <path>`.
+
+## Adding and replacing
+
+**Adding is the default.** A run continues after the highest number that has a puzzle or a meta file (900-999 ignored, gaps left alone) and creates files without ever overwriting one. If a file with that number appears while a puzzle is being generated, the puzzle takes the next free number and the log says so.
+
+**`--replace-all` swaps the whole set** for the new batch, numbered from 001. It combines with `--difficulty`, `--tiles`, `--dry-run` and `--mock`.
+
+1. It says how many puzzles will go and asks. `--yes` skips the question; without a terminal and without `--yes` it refuses.
+2. It refuses while `puzzles/` or `generation/` has uncommitted changes, because git is what brings the old set back.
+3. It generates into `.staging/<run>/` (gitignored, `paths.staging`). The architect still gets the avoid-lists of the set being replaced, so the new one does not bring the same categories back.
+4. Only when all `--count` puzzles are accepted does it remove the old puzzles and their meta files and move the new ones in. Placeholders 900-999 and old run logs stay. To undo before publishing, from the repo root: `git restore puzzles generation && git clean -f puzzles generation`.
+
+The batch runs to the end even when a puzzle fails. If any was not accepted, if an error or Ctrl-C cut the run short, or if the published files changed meanwhile, the old set stays as it was, the accepted puzzles stay in `.staging/<run>/`, and the command prints that path and exits non-zero. To go ahead with those anyway, from the repo root:
+
+```sh
+rm puzzles/[0-8]*.json generation/[0-8]*.meta.json
+cp -R tools/puzzle-pipeline/.staging/<run>/{puzzles,generation} .
+```
+
+Players keep their progress only on puzzles whose 16 words did not change; a replaced puzzle starts fresh under its old number.
 
 ## Difficulty tiers
 
@@ -77,7 +98,7 @@ A text run rejects any entry that contains a pictogram (`pictogram-in-text`): pu
 | `scoring.hardReject`                          | Which criteria reject regardless of score; `trustSolverFlagsWithoutJudge` decides what happens when the judge is off                                                                        |
 | `validation.accentVariants`                   | `reject` (default, matches the app validator) or `warn` for SI/SÍ-style pairs                                                                                                               |
 | `pricing`                                     | USD per million tokens per model, used for the cost estimate when the provider reports none                                                                                                 |
-| `output.language`, `shuffleSeedSalt`, `paths` | Fixed `language` value, seed for the reproducible board shuffle, output folders                                                                                                             |
+| `output.language`, `shuffleSeedSalt`, `paths` | Fixed `language` value, seed for the reproducible board shuffle, output and staging folders                                                                                                 |
 
 ## Development
 

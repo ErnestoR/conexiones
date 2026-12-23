@@ -1,4 +1,5 @@
 import path from "node:path";
+import { createInterface } from "node:readline";
 import { parseArgs } from "node:util";
 import {
 	ConfigError,
@@ -11,8 +12,16 @@ import {
 } from "../config.js";
 import { loadDotEnv } from "../env.js";
 import { consoleLogger } from "../logger.js";
+import { createRunId } from "../persistence/metadata.js";
+import { describeStaging } from "../persistence/replace.js";
 import type { PipelineDeps } from "../pipeline/generatePuzzle.js";
-import { runBatch } from "../pipeline/runBatch.js";
+import {
+	confirmReplacement,
+	ReplaceAllRefused,
+	type ReplacementPlan,
+	runReplaceAll,
+} from "../pipeline/replaceAll.js";
+import { type BatchResult, runBatch } from "../pipeline/runBatch.js";
 import { loadPrompts } from "../prompts.js";
 import { createFixtureProvider } from "../provider/fixtures.js";
 import { formatUsd } from "../provider/pricing.js";
@@ -32,7 +41,9 @@ import { loadPictogramCoverage } from "../validation/pictograms.js";
 const USAGE = `Usage: pnpm generate [options]
 
 Generates publication-quality Conexiones puzzles into puzzles/NNN.json and
-their editorial metadata into generation/NNN.meta.json.
+their editorial metadata into generation/NNN.meta.json. New puzzles are added
+after the highest existing number; existing files are never touched unless you
+pass --replace-all.
 
 Options:
   --count <n>            Puzzles to generate (default: config.batchSize)
@@ -45,6 +56,10 @@ Options:
   --judge-model <id>     Model for the editorial judge only
   --judge-mode <mode>    always | on-uncertainty | never
   --provider <name>      anthropic-sdk | claude-code | auto (default: config.provider)
+  --replace-all          Replace every existing puzzle with this batch, numbered from 001 (900-999 stay).
+                         Asks first, needs puzzles/ and generation/ committed, and swaps only when all
+                         --count puzzles are accepted
+  --yes                  With --replace-all: do not ask
   --dry-run              Run the pipeline but write nothing
   --mock                 Use scripted fixture responses (no API calls; implies --dry-run)
   --config <path>        Alternative config.json
@@ -88,6 +103,44 @@ function formatTokens(value: number): string {
 	return value.toLocaleString("en-US");
 }
 
+/** Asks on the terminal; anything but y/yes is a no, including Ctrl-C and Ctrl-D. */
+function askYesNo(question: string): Promise<boolean> {
+	const readline = createInterface({
+		input: process.stdin,
+		output: process.stdout,
+	});
+	return new Promise((resolve) => {
+		readline.once("SIGINT", () => readline.close());
+		readline.once("close", () => resolve(false));
+		readline.question(question, (answer) => {
+			resolve(/^y(es)?$/i.test(answer.trim()));
+			readline.close();
+		});
+	});
+}
+
+/**
+ * Until the returned function is called, an interrupted run says where its
+ * staged puzzles are. The swap itself is synchronous, so a handler runs
+ * before it or after it, never during.
+ */
+function reportStagingOnInterrupt(plan: ReplacementPlan): () => void {
+	const signals = { SIGINT: 130, SIGTERM: 143, SIGHUP: 129 } as const;
+	const names = Object.keys(signals) as (keyof typeof signals)[];
+	const onSignal = (signal: NodeJS.Signals) => {
+		console.error(`\nInterrupted. ${describeStaging(plan.stagingRoot)}`);
+		process.exit(signals[signal as keyof typeof signals]);
+	};
+	for (const name of names) {
+		process.on(name, onSignal);
+	}
+	return () => {
+		for (const name of names) {
+			process.off(name, onSignal);
+		}
+	};
+}
+
 async function main(): Promise<number> {
 	const { values } = parseArgs({
 		options: {
@@ -101,6 +154,8 @@ async function main(): Promise<number> {
 			"judge-model": { type: "string" },
 			"judge-mode": { type: "string" },
 			provider: { type: "string" },
+			"replace-all": { type: "boolean", default: false },
+			yes: { type: "boolean", default: false },
 			"dry-run": { type: "boolean", default: false },
 			mock: { type: "boolean", default: false },
 			config: { type: "string" },
@@ -193,6 +248,16 @@ async function main(): Promise<number> {
 	}
 	const mock = values.mock;
 	const dryRun = values["dry-run"] || mock;
+	const replacement = values["replace-all"]
+		? await confirmReplacement(config, {
+				runId: createRunId(new Date()),
+				count: config.batchSize,
+				dryRun,
+				yes: values.yes,
+				ask: process.stdin.isTTY ? askYesNo : null,
+				logger: consoleLogger,
+			})
+		: null;
 
 	let provider: StructuredCompletionProvider;
 	if (mock) {
@@ -222,7 +287,21 @@ async function main(): Promise<number> {
 		pictogramCoverage,
 	};
 	const startedAt = performance.now();
-	const batch = await runBatch(deps, { count: config.batchSize, dryRun, mock });
+	const options = { count: config.batchSize, dryRun, mock };
+	let batch: BatchResult;
+	let replaced = false;
+	let replacementMessage: string | null = null;
+	if (replacement) {
+		const stopReporting = reportStagingOnInterrupt(replacement);
+		({
+			batch,
+			replaced,
+			message: replacementMessage,
+		} = await runReplaceAll(deps, replacement, options));
+		stopReporting();
+	} else {
+		batch = await runBatch(deps, options);
+	}
 	const elapsedMs = performance.now() - startedAt;
 
 	console.log("");
@@ -278,12 +357,18 @@ async function main(): Promise<number> {
 				console.log(JSON.stringify(result.puzzle, null, 2));
 			}
 		}
-	} else if (batch.totals.accepted > 0) {
+	}
+	if (replacementMessage) {
+		console.log(replacementMessage);
+	}
+	const published = replacement ? replaced : batch.totals.accepted > 0;
+	if (published && !dryRun) {
 		console.log(
 			"Next: review the files, then `pnpm publish-puzzles` to commit and push them.",
 		);
 	}
-	return batch.totals.failed > 0 ? 1 : 0;
+	const oldSetStayed = replacement !== null && !replaced && !dryRun;
+	return batch.totals.failed > 0 || oldSetStayed ? 1 : 0;
 }
 
 main()
@@ -291,7 +376,9 @@ main()
 		process.exitCode = code;
 	})
 	.catch((error: unknown) => {
-		if (error instanceof ConfigError) {
+		if (error instanceof ReplaceAllRefused) {
+			console.error(error.message);
+		} else if (error instanceof ConfigError) {
 			console.error(error.message);
 			console.error("");
 			console.error(USAGE);

@@ -111,6 +111,8 @@ export const PipelineConfigSchema = z.object({
 		generation: z.string().min(1),
 		/** The app's committed list of code points its pictogram font draws. */
 		pictogramCoverage: z.string().min(1),
+		/** Where `--replace-all` keeps a batch until it is complete; same disk as the two above, gitignored. */
+		staging: z.string().min(1).default(".staging"),
 	}),
 	output: z.object({
 		language: z.string().min(1),
@@ -150,6 +152,7 @@ export interface ResolvedConfig extends PipelineConfig {
 	puzzlesDir: string;
 	generationDir: string;
 	pictogramCoveragePath: string;
+	stagingDir: string;
 }
 
 export interface ConfigOverrides {
@@ -293,6 +296,7 @@ export function resolveConfig(
 			options.packageDir,
 			config.paths.pictogramCoverage,
 		),
+		stagingDir: path.resolve(options.packageDir, config.paths.staging),
 	};
 }
 
