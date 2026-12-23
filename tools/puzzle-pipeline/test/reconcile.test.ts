@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
 	canonicalGroupKey,
 	canonicalPartitionKey,
+	EXPECTED_SOLVED,
 	isValidPartition,
 	reconcile,
 } from "../src/evaluation/reconcile.js";
@@ -172,6 +173,48 @@ describe("reconcile", () => {
 		expect(result.alternativeSolutions).toHaveLength(1);
 		expect(result.alternativeSolutions[0]?.source).toBe("solver-alternative");
 		expect(result.discardedAlternatives).toBe(2);
+	});
+
+	it("warns about groups the tier expected the solver to find, and never on an exact solve", () => {
+		const exact = solverReport([
+			solverGroup(yellow),
+			solverGroup(green),
+			solverGroup(blue),
+			solverGroup(purple),
+		]);
+		for (const tier of ["easy", "medium", "hard"] as const) {
+			const result = reconcile(groups, board, exact, { tier });
+			expect(result.expectedMisses).toEqual([]);
+			expect(result.warnings).toEqual([]);
+		}
+		const purpleMissed = solverReport(
+			[
+				solverGroup(yellow),
+				solverGroup(green),
+				solverGroup(blue),
+				solverGroup([...purple.slice(0, 3), pick(blue, 0)], {
+					confidence: 0.2,
+				}),
+			],
+			{ complete: false },
+		);
+		expect(EXPECTED_SOLVED.hard).toEqual(["yellow"]);
+		const hard = reconcile(groups, board, purpleMissed, { tier: "hard" });
+		expect(hard.status).toBe("partial");
+		expect(hard.expectedMisses).toEqual([]);
+		expect(hard.warnings).toEqual([]);
+		const medium = reconcile(groups, board, purpleMissed, { tier: "medium" });
+		expect(medium.expectedMisses).toEqual([]);
+		const easy = reconcile(groups, board, purpleMissed, { tier: "easy" });
+		expect(easy.status).toBe("partial");
+		expect(easy.expectedMisses).toEqual(["purple"]);
+		expect(easy.warnings).toEqual([
+			expect.stringMatching(
+				/^Tier easy: the blind solver did not find the purple group "Romper el ___"/,
+			),
+		]);
+		// Without options the tier is hard, as every caller before tiers existed assumed.
+		expect(reconcile(groups, board, purpleMissed).warnings).toEqual([]);
 	});
 
 	it("reports unsolved boards", () => {

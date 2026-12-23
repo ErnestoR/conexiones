@@ -3,6 +3,11 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { z } from "zod";
 import { DimensionScoresSchema } from "./schema/judge.js";
+import {
+	DIFFICULTY_TIERS,
+	type DifficultyTier,
+	DifficultyTierSchema,
+} from "./schema/puzzle.js";
 
 export const PACKAGE_DIR = path.resolve(
 	path.dirname(fileURLToPath(import.meta.url)),
@@ -41,21 +46,58 @@ const ModelPricingSchema = z.object({
 	cacheWritePerMTok: z.number().nonnegative(),
 });
 
+/** How many decoys of each kind earn full marks for misdirection quality; a zero drops that kind from the score. */
+export const MisdirectionExpectationsSchema = z.object({
+	nearMiss: z.number().int().nonnegative(),
+	falseGroup: z.number().int().nonnegative(),
+	ambiguous: z.number().int().nonnegative(),
+	reinterpretation: z.number().int().nonnegative(),
+	/** Decoys (near-miss, false-group, red-herring) whose words span two or more intended groups. */
+	crossGroup: z.number().int().nonnegative(),
+});
+export type MisdirectionExpectations = z.infer<
+	typeof MisdirectionExpectationsSchema
+>;
+
+const HardRejectSchema = z.object({
+	alternativeCompleteSolution: z.boolean(),
+	invalidCategory: z.boolean(),
+	inconsistentTransformation: z.boolean(),
+	/** With the judge disabled, treat the solver's own flags as confirmed. */
+	trustSolverFlagsWithoutJudge: z.boolean(),
+});
+
 export const ScoringConfigSchema = z.object({
 	weights: DimensionScoresSchema,
+	misdirection: MisdirectionExpectationsSchema,
 	acceptance: z.object({
 		minTotal: z.number().min(0).max(100),
 		minPerDimension: DimensionScoresSchema.partial(),
 	}),
-	hardReject: z.object({
-		alternativeCompleteSolution: z.boolean(),
-		invalidCategory: z.boolean(),
-		inconsistentTransformation: z.boolean(),
-		/** With the judge disabled, treat the solver's own flags as confirmed. */
-		trustSolverFlagsWithoutJudge: z.boolean(),
-	}),
+	hardReject: HardRejectSchema,
 });
 export type ScoringConfig = z.infer<typeof ScoringConfigSchema>;
+
+/** A tier's scoring: every field optional, merged over the base `scoring`. */
+export const ScoringOverrideSchema = z.object({
+	weights: DimensionScoresSchema.partial().optional(),
+	misdirection: MisdirectionExpectationsSchema.partial().optional(),
+	acceptance: z
+		.object({
+			minTotal: z.number().min(0).max(100).optional(),
+			minPerDimension: DimensionScoresSchema.partial().optional(),
+		})
+		.optional(),
+	hardReject: HardRejectSchema.partial().optional(),
+});
+export type ScoringOverride = z.infer<typeof ScoringOverrideSchema>;
+
+const TierConfigSchema = z.object({
+	/** Selects `prompts/difficulty.<tier>.<version>.md`, appended to the architect's system prompt. */
+	promptVersion: z.string().min(1),
+	scoring: ScoringOverrideSchema.optional(),
+});
+export type TierConfig = z.infer<typeof TierConfigSchema>;
 
 export const PipelineConfigSchema = z.object({
 	batchSize: z.number().int().positive(),
@@ -67,7 +109,12 @@ export const PipelineConfigSchema = z.object({
 	}),
 	output: z.object({
 		language: z.string().min(1),
-		difficulty: z.string().min(1),
+		difficulty: DifficultyTierSchema.default("hard"),
+	}),
+	tiers: z.object({
+		easy: TierConfigSchema,
+		medium: TierConfigSchema,
+		hard: TierConfigSchema,
 	}),
 	validation: z.object({
 		accentVariants: z.enum(["reject", "warn"]),
@@ -83,6 +130,10 @@ export const PipelineConfigSchema = z.object({
 });
 export type PipelineConfig = z.infer<typeof PipelineConfigSchema>;
 
+/**
+ * The config a run uses. `output.difficulty` is the tier being generated and
+ * `scoring` is already merged with that tier's override from `tiers`.
+ */
 export interface ResolvedConfig extends PipelineConfig {
 	packageDir: string;
 	configPath: string;
@@ -94,6 +145,7 @@ export interface ConfigOverrides {
 	batchSize?: number;
 	maxAttempts?: number;
 	provider?: ProviderName;
+	difficulty?: DifficultyTier;
 	model?: string;
 	architectModel?: string;
 	solverModel?: string;
@@ -108,7 +160,45 @@ export class ConfigError extends Error {
 	}
 }
 
-/** Pure: validates raw config JSON, applies overrides and resolves paths. */
+function definedEntries<T extends object>(value: T | undefined): Partial<T> {
+	if (!value) {
+		return {};
+	}
+	return Object.fromEntries(
+		Object.entries(value).filter(([, entry]) => entry !== undefined),
+	) as Partial<T>;
+}
+
+/** Pure: lays a tier's partial scoring over the base. Absent fields keep the base value. */
+export function applyScoringOverride(
+	base: ScoringConfig,
+	override: ScoringOverride | undefined,
+): ScoringConfig {
+	if (!override) {
+		return base;
+	}
+	return {
+		weights: { ...base.weights, ...definedEntries(override.weights) },
+		misdirection: {
+			...base.misdirection,
+			...definedEntries(override.misdirection),
+		},
+		acceptance: {
+			minTotal: override.acceptance?.minTotal ?? base.acceptance.minTotal,
+			minPerDimension: {
+				...base.acceptance.minPerDimension,
+				...definedEntries(override.acceptance?.minPerDimension),
+			},
+		},
+		hardReject: { ...base.hardReject, ...definedEntries(override.hardReject) },
+	};
+}
+
+export function describeTiers(): string {
+	return DIFFICULTY_TIERS.join(", ");
+}
+
+/** Pure: validates raw config JSON, applies overrides, merges the tier's scoring and resolves paths. */
 export function resolveConfig(
 	raw: unknown,
 	options: {
@@ -148,19 +238,28 @@ export function resolveConfig(
 			mode: overrides.judgeMode ?? config.roles.judge.mode,
 		},
 	};
-	const weightSum = Object.values(config.scoring.weights).reduce(
+	const difficulty = overrides.difficulty ?? config.output.difficulty;
+	const scoring = applyScoringOverride(
+		config.scoring,
+		config.tiers[difficulty].scoring,
+	);
+	const weightSum = Object.values(scoring.weights).reduce(
 		(sum, weight) => sum + weight,
 		0,
 	);
 	if (weightSum <= 0) {
-		throw new ConfigError("scoring.weights must sum to a positive number.");
+		throw new ConfigError(
+			`scoring.weights for tier ${difficulty} must sum to a positive number.`,
+		);
 	}
 	return {
 		...config,
 		batchSize: overrides.batchSize ?? config.batchSize,
 		maxAttempts: overrides.maxAttempts ?? config.maxAttempts,
 		provider: overrides.provider ?? config.provider,
+		output: { ...config.output, difficulty },
 		roles,
+		scoring,
 		packageDir: options.packageDir,
 		configPath: options.configPath,
 		puzzlesDir: path.resolve(options.packageDir, config.paths.puzzles),

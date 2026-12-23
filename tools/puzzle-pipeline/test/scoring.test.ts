@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { ScoringConfig } from "../src/config.js";
+import type { MisdirectionExpectations, ScoringConfig } from "../src/config.js";
 import { reconcile } from "../src/evaluation/reconcile.js";
 import {
 	scoreCandidate,
@@ -34,6 +34,13 @@ const baseConfig: ScoringConfig = {
 		categoryOriginality: 15,
 		difficultyProgression: 10,
 		vocabularyAccessibility: 10,
+	},
+	misdirection: {
+		nearMiss: 2,
+		falseGroup: 1,
+		ambiguous: 4,
+		reinterpretation: 1,
+		crossGroup: 2,
 	},
 	acceptance: {
 		minTotal: 70,
@@ -219,8 +226,102 @@ describe("scoreCandidate", () => {
 	});
 
 	it("scores misdirection coverage from the declared decoys", () => {
-		expect(scoreMisdirectionQuality(candidate)).toBe(100);
+		expect(scoreMisdirectionQuality(candidate, baseConfig.misdirection)).toBe(
+			100,
+		);
 		const bare = { ...candidate, misdirections: [] };
-		expect(scoreMisdirectionQuality(bare)).toBe(0);
+		expect(scoreMisdirectionQuality(bare, baseConfig.misdirection)).toBe(0);
+	});
+
+	it("scores misdirection against the tier's expectations", () => {
+		const easy: MisdirectionExpectations = {
+			nearMiss: 1,
+			falseGroup: 0,
+			ambiguous: 2,
+			reinterpretation: 0,
+			crossGroup: 1,
+		};
+		// One near-miss trio spanning two groups and two ambiguous words: complete for easy, thin for hard.
+		const light = {
+			...candidate,
+			misdirections: candidate.misdirections.filter(
+				(entry, index) =>
+					(entry.type === "near-miss" && index === 0) ||
+					(entry.type === "ambiguous" &&
+						["Piano", "Récord"].includes(entry.words[0] ?? "")),
+			),
+		};
+		expect(light.misdirections).toHaveLength(3);
+		expect(scoreMisdirectionQuality(light, easy)).toBe(100);
+		expect(
+			scoreMisdirectionQuality(light, baseConfig.misdirection),
+		).toBeLessThan(50);
+		// Extra decoys beyond the expectation earn nothing more.
+		expect(scoreMisdirectionQuality(candidate, easy)).toBe(100);
+		const none: MisdirectionExpectations = {
+			nearMiss: 0,
+			falseGroup: 0,
+			ambiguous: 0,
+			reinterpretation: 0,
+			crossGroup: 0,
+		};
+		expect(scoreMisdirectionQuality(bareOf(candidate), none)).toBe(100);
+	});
+
+	it("penalizes difficulty progression for groups the tier expected the solver to find", () => {
+		const purpleMissed = solverReport([
+			solverGroup(yellow, { estimatedDifficulty: "yellow" }),
+			solverGroup(green, { estimatedDifficulty: "green" }),
+			solverGroup(blue, { estimatedDifficulty: "blue" }),
+			solverGroup([...purple].reverse(), { confidence: 0.2 }),
+		]);
+		// The solver's fourth group is the purple set in another order, so match it by hand.
+		const hard = reconcile(candidate.groups, board, purpleMissed, {
+			tier: "hard",
+		});
+		const easy = reconcile(candidate.groups, board, purpleMissed, {
+			tier: "easy",
+		});
+		expect(hard.expectedMisses).toEqual([]);
+		expect(easy.expectedMisses).toEqual([]);
+		const hesitant = solverReport(
+			[
+				solverGroup(yellow, { estimatedDifficulty: "yellow" }),
+				solverGroup(green, { estimatedDifficulty: "green" }),
+				solverGroup([...blue.slice(0, 2), ...purple.slice(0, 2)], {
+					confidence: 0.3,
+				}),
+				solverGroup([...blue.slice(2), ...purple.slice(2)], {
+					confidence: 0.3,
+				}),
+			],
+			{ complete: false },
+		);
+		const hardPartial = reconcile(candidate.groups, board, hesitant, {
+			tier: "hard",
+		});
+		const easyPartial = reconcile(candidate.groups, board, hesitant, {
+			tier: "easy",
+		});
+		expect(hardPartial.expectedMisses).toEqual([]);
+		expect(easyPartial.expectedMisses).toEqual(["blue", "purple"]);
+		const scoreFor = (reconciliation: typeof hardPartial) =>
+			scoreCandidate({
+				candidate,
+				reconciliation,
+				solver: hesitant,
+				judge: null,
+				existingCategories: [],
+				config: baseConfig,
+			});
+		expect(scoreFor(easyPartial).dimensions.difficultyProgression).toBeLessThan(
+			scoreFor(hardPartial).dimensions.difficultyProgression,
+		);
+		expect(scoreFor(hardPartial).hardRejects).toEqual([]);
+		expect(scoreFor(easyPartial).hardRejects).toEqual([]);
 	});
 });
+
+function bareOf(source: typeof candidate) {
+	return { ...source, misdirections: [] };
+}

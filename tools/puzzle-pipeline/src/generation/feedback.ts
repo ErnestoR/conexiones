@@ -1,3 +1,4 @@
+import type { MisdirectionExpectations } from "../config.js";
 import type { ReconciliationResult } from "../evaluation/reconcile.js";
 import type { EditorialScore } from "../evaluation/scoring.js";
 import type { ProviderOutputError } from "../provider/types.js";
@@ -12,6 +13,7 @@ import {
 	formatIssues,
 	type ValidationResult,
 } from "../validation/structural.js";
+import { describeMisdirectionMinimums } from "./architect.js";
 
 const RESUBMIT =
 	"Return the complete revised puzzle (all 16 entries, four groups, misdirections and validation), not a diff.";
@@ -54,6 +56,7 @@ export interface EditorialFeedbackInput {
 	judge: JudgeOutput | null;
 	score: EditorialScore;
 	minTotal: number;
+	misdirection: MisdirectionExpectations;
 }
 
 function groupLabel(
@@ -90,6 +93,9 @@ export function buildEditorialFeedback(input: EditorialFeedbackInput): string {
 				: "none"
 		}.`,
 	];
+	for (const warning of reconciliation.warnings) {
+		lines.push(`- ${warning}`);
+	}
 	for (const missed of reconciliation.missedGroups) {
 		const placements = missed.solverPlacement
 			.map(
@@ -184,7 +190,7 @@ export function buildEditorialFeedback(input: EditorialFeedbackInput): string {
 		replace.length > 0
 			? `Rework or replace: ${replace.map((difficulty) => groupLabel(candidate, difficulty)).join(", ")}.`
 			: "Adjust individual words rather than whole groups.",
-		"Preserve the misdirection requirements (two near-miss trios, one false group, four ambiguous words, one reinterpretation) and re-run your adversarial self-check for alternative complete solutions.",
+		`Keep the decoy minimums for this tier (${describeMisdirectionMinimums(input.misdirection)}) and re-run your adversarial self-check for alternative complete solutions.`,
 		RESUBMIT,
 	);
 	return lines.join("\n");

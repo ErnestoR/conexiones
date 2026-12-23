@@ -1,9 +1,10 @@
-import type { RoleConfig } from "../config.js";
+import type { MisdirectionExpectations, RoleConfig } from "../config.js";
 import type { LoadedPrompt } from "../prompts.js";
 import type { ProviderMessage, StructuredRequest } from "../provider/types.js";
 import {
 	type ArchitectOutput,
 	ArchitectOutputSchema,
+	type DifficultyTier,
 } from "../schema/puzzle.js";
 
 /** What the architect is told about already-published puzzles. */
@@ -18,12 +19,20 @@ export interface PriorAttempt {
 	feedback: string;
 }
 
+export interface ArchitectOutputSpec {
+	language: string;
+	difficulty: DifficultyTier;
+}
+
 export interface ArchitectRequestInput {
 	role: RoleConfig;
 	prompt: LoadedPrompt;
+	/** Tier addendum, appended to the brief as the second half of the system prompt. */
+	difficultyPrompt: LoadedPrompt;
 	context: ArchitectContext;
 	priorAttempts: readonly PriorAttempt[];
-	output: { language: string; difficulty: string };
+	output: ArchitectOutputSpec;
+	misdirection: MisdirectionExpectations;
 }
 
 function formatList(items: readonly string[], emptyText: string): string {
@@ -33,12 +42,52 @@ function formatList(items: readonly string[], emptyText: string): string {
 	return items.map((item) => `- ${item}`).join("\n");
 }
 
+/** The brief followed by the tier addendum; the addendum wins where they differ. */
+export function architectSystemPrompt(
+	prompt: LoadedPrompt,
+	difficultyPrompt: LoadedPrompt,
+): string {
+	return `${prompt.text}\n\n${difficultyPrompt.text}`;
+}
+
+/** `at least 2 near-miss, 1 false-group, 4 ambiguous and 1 reinterpretation; ...` from the tier's expectations. */
+export function describeMisdirectionMinimums(
+	expectations: MisdirectionExpectations,
+): string {
+	const kinds: [string, number][] = [
+		["near-miss", expectations.nearMiss],
+		["false-group", expectations.falseGroup],
+		["ambiguous", expectations.ambiguous],
+		["reinterpretation", expectations.reinterpretation],
+	];
+	const required = kinds
+		.filter(([, count]) => count > 0)
+		.map(([kind, count]) => `${count} ${kind}`);
+	const optional = kinds
+		.filter(([, count]) => count === 0)
+		.map(([kind]) => kind);
+	const parts: string[] = [];
+	if (required.length > 0) {
+		parts.push(`at least ${required.join(", ")}`);
+	}
+	if (optional.length > 0) {
+		parts.push(`${optional.join(" and ")} optional`);
+	}
+	if (expectations.crossGroup > 0) {
+		parts.push(
+			`at least ${expectations.crossGroup} decoy${expectations.crossGroup === 1 ? "" : "s"} whose words span two or more intended groups`,
+		);
+	}
+	return parts.join("; ");
+}
+
 export function buildInitialTask(
 	context: ArchitectContext,
-	output: { language: string; difficulty: string },
+	output: ArchitectOutputSpec,
+	misdirection: MisdirectionExpectations,
 ): string {
 	return [
-		"Design one new Conexiones puzzle following your instructions.",
+		`Design one new Conexiones puzzle at the ${output.difficulty} tier, following your instructions.`,
 		"",
 		"Output contract (the response schema enforces the shape; these rules complete it):",
 		`- \`language\` is "${output.language}" and \`difficulty\` is "${output.difficulty}".`,
@@ -46,7 +95,8 @@ export function buildInitialTask(
 		"- `words`: the same 16 entries, shuffled so members of one group are not adjacent.",
 		'- Store entries in natural casing with correct accents and ñ (for example "Lima", "árbol"); the game displays them in uppercase, so capitalization can never be a clue.',
 		"- Two entries may never differ only by accents: the game compares words ignoring accents.",
-		'- `misdirections[].type` must be one of: "near-miss" (three words with an obvious connection whose fourth member is missing or belongs elsewhere; include at least two), "false-group" (four words with a defensible connection that cannot be selected without breaking the solution; at least one), "ambiguous" (one entry per word that plausibly fits several categories; at least four), "reinterpretation" (a word that must be re-read through its spelling, pronunciation, grammar or an expression; at least one), "red-herring" (any other deliberate decoy).',
+		'- `misdirections[].type` must be one of: "near-miss" (three words with an obvious connection whose fourth member is missing or belongs elsewhere), "false-group" (four words with a defensible connection that cannot be selected without breaking the solution), "ambiguous" (one entry per word that plausibly fits several categories), "reinterpretation" (a word that must be re-read through its spelling, pronunciation, grammar or an expression), "red-herring" (any other deliberate decoy).',
+		`- Decoy minimums for this tier: ${describeMisdirectionMinimums(misdirection)}.`,
 		"- Every word listed in `misdirections` must be one of the 16 entries.",
 		"- `validation.uniqueWords` is 16 and `validation.editorialNotes` is written in Spanish.",
 		"",
@@ -67,7 +117,14 @@ export function buildArchitectRequest(
 	input: ArchitectRequestInput,
 ): StructuredRequest<ArchitectOutput> {
 	const messages: ProviderMessage[] = [
-		{ role: "user", content: buildInitialTask(input.context, input.output) },
+		{
+			role: "user",
+			content: buildInitialTask(
+				input.context,
+				input.output,
+				input.misdirection,
+			),
+		},
 	];
 	for (const prior of input.priorAttempts) {
 		if (prior.candidate) {
@@ -83,7 +140,7 @@ export function buildArchitectRequest(
 		model: input.role.model,
 		effort: input.role.effort,
 		maxTokens: input.role.maxTokens,
-		system: input.prompt.text,
+		system: architectSystemPrompt(input.prompt, input.difficultyPrompt),
 		messages,
 		schema: ArchitectOutputSchema,
 		schemaName: "conexiones_puzzle",

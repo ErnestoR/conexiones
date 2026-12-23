@@ -1,6 +1,7 @@
 import {
 	BOARD_SIZE,
 	type Difficulty,
+	type DifficultyTier,
 	GROUP_COUNT,
 	GROUP_SIZE,
 	type Group,
@@ -58,6 +59,25 @@ export interface ReconciliationResult {
 	discardedAlternatives: number;
 	linguisticFlags: LinguisticFlag[];
 	solverConfidence: number;
+	/** Groups the tier expects the blind solver to find (`EXPECTED_SOLVED`) that it missed. */
+	expectedMisses: Difficulty[];
+	/** One line per expected miss: surfaced to the log, the judge and the architect's feedback, never a reject. */
+	warnings: string[];
+}
+
+/**
+ * Which intended groups the blind solver is expected to find at each tier.
+ * Missing one is a warning and a difficulty-progression penalty, never a
+ * reject: an unsolved purple on a hard puzzle is by design.
+ */
+export const EXPECTED_SOLVED: Record<DifficultyTier, readonly Difficulty[]> = {
+	easy: ["yellow", "green", "blue", "purple"],
+	medium: ["yellow", "green", "blue"],
+	hard: ["yellow"],
+};
+
+export interface ReconcileOptions {
+	tier: DifficultyTier;
 }
 
 const GROUP_SEPARATOR = "\u001f";
@@ -151,6 +171,7 @@ export function reconcile(
 	intended: readonly Group[],
 	board: readonly string[],
 	solver: SolverOutput,
+	options: ReconcileOptions = { tier: "hard" },
 ): ReconciliationResult {
 	const intendedByKey = new Map(
 		intended.map((group) => [canonicalGroupKey(group.words), group]),
@@ -292,6 +313,18 @@ export function reconcile(
 		status = "partial";
 	}
 
+	const expectedMisses = EXPECTED_SOLVED[options.tier].filter(
+		(difficulty) => !matchedDifficulties.has(difficulty),
+	);
+	const warnings = expectedMisses.map((difficulty) => {
+		const group = intended.find((entry) => entry.difficulty === difficulty);
+		return `Tier ${options.tier}: the blind solver did not find the ${difficulty} group${
+			group ? ` "${group.category}"` : ""
+		}; a ${options.tier} puzzle should let a careful player find ${EXPECTED_SOLVED[
+			options.tier
+		].join(", ")}.`;
+	});
+
 	return {
 		status,
 		matchedGroups,
@@ -302,5 +335,7 @@ export function reconcile(
 		discardedAlternatives,
 		linguisticFlags,
 		solverConfidence: solver.overallConfidence,
+		expectedMisses,
+		warnings,
 	};
 }

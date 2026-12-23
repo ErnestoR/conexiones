@@ -1,4 +1,4 @@
-import type { ScoringConfig } from "../config.js";
+import type { MisdirectionExpectations, ScoringConfig } from "../config.js";
 import {
 	type DimensionScores,
 	type JudgeOutput,
@@ -129,16 +129,36 @@ export function scoreVocabularyAccessibility(
 	return clamp(100 - 15 * obscure);
 }
 
-export function scoreMisdirectionQuality(candidate: ArchitectOutput): number {
+/** Share of the misdirection score each kind of decoy carries when the tier expects it. */
+const MISDIRECTION_COMPONENT_WEIGHTS: Record<
+	keyof MisdirectionExpectations,
+	number
+> = {
+	nearMiss: 25,
+	falseGroup: 20,
+	ambiguous: 20,
+	reinterpretation: 15,
+	crossGroup: 20,
+};
+
+/**
+ * Coverage of the decoys the tier asks for: each kind earns its share in
+ * proportion to `min(count, expected) / expected`; kinds with an expectation
+ * of zero are left out and the others share the whole score.
+ */
+export function scoreMisdirectionQuality(
+	candidate: ArchitectOutput,
+	expectations: MisdirectionExpectations,
+): number {
 	const lookup = wordDifficultyLookup(candidate);
 	const count = (type: string): number =>
 		candidate.misdirections.filter((entry) => entry.type === type).length;
-	const nearMiss = Math.min(count("near-miss"), 2);
-	const falseGroup = Math.min(count("false-group"), 1);
-	const ambiguous = Math.min(count("ambiguous"), 4);
-	const reinterpretation = Math.min(count("reinterpretation"), 1);
-	const crossGroup = Math.min(
-		candidate.misdirections.filter((entry) => {
+	const counts: Record<keyof MisdirectionExpectations, number> = {
+		nearMiss: count("near-miss"),
+		falseGroup: count("false-group"),
+		ambiguous: count("ambiguous"),
+		reinterpretation: count("reinterpretation"),
+		crossGroup: candidate.misdirections.filter((entry) => {
 			if (entry.type === "ambiguous" || entry.type === "reinterpretation") {
 				return false;
 			}
@@ -149,15 +169,21 @@ export function scoreMisdirectionQuality(candidate: ArchitectOutput): number {
 			);
 			return difficulties.size >= 2;
 		}).length,
-		2,
-	);
-	return clamp(
-		(nearMiss / 2) * 25 +
-			falseGroup * 20 +
-			(ambiguous / 4) * 20 +
-			reinterpretation * 15 +
-			(crossGroup / 2) * 20,
-	);
+	};
+	let earned = 0;
+	let available = 0;
+	for (const kind of Object.keys(
+		MISDIRECTION_COMPONENT_WEIGHTS,
+	) as (keyof MisdirectionExpectations)[]) {
+		const expected = expectations[kind];
+		if (expected <= 0) {
+			continue;
+		}
+		const weight = MISDIRECTION_COMPONENT_WEIGHTS[kind];
+		available += weight;
+		earned += (weight * Math.min(counts[kind], expected)) / expected;
+	}
+	return available === 0 ? 100 : clamp((earned / available) * 100);
 }
 
 export function scoreCategoryOriginality(
@@ -204,6 +230,8 @@ export function scoreDifficultyProgression(
 	if (!matched.has("green") && reconciliation.matchedGroups.length > 0) {
 		score -= 5;
 	}
+	// Groups the tier expected the solver to find (see `EXPECTED_SOLVED`).
+	score -= 15 * reconciliation.expectedMisses.length;
 	for (const group of reconciliation.matchedGroups) {
 		const drift = Math.abs(
 			DIFFICULTY_RANK[group.difficulty] -
@@ -280,7 +308,10 @@ export function scoreCandidate(input: ScoringInput): EditorialScore {
 	const heuristic: DimensionScores = {
 		linguisticValidity: scoreLinguisticValidity(reconciliation),
 		solutionUniqueness: scoreSolutionUniqueness(input),
-		misdirectionQuality: scoreMisdirectionQuality(candidate),
+		misdirectionQuality: scoreMisdirectionQuality(
+			candidate,
+			config.misdirection,
+		),
 		categoryOriginality: scoreCategoryOriginality(
 			candidate,
 			input.existingCategories,

@@ -3,7 +3,11 @@ import type { ReconciliationResult } from "../evaluation/reconcile.js";
 import type { EditorialScore } from "../evaluation/scoring.js";
 import type { Effort, ProviderRole, TokenUsage } from "../provider/types.js";
 import type { JudgeOutput } from "../schema/judge.js";
-import type { ArchitectOutput, Puzzle } from "../schema/puzzle.js";
+import type {
+	ArchitectOutput,
+	DifficultyTier,
+	Puzzle,
+} from "../schema/puzzle.js";
 import type { SolverOutput } from "../schema/solver.js";
 import type { ValidationResult } from "../validation/structural.js";
 
@@ -84,6 +88,13 @@ export interface GenerationConfigSnapshot {
 	effort: Record<ProviderRole, Effort>;
 	judgeMode: string;
 	maxAttempts: number;
+	/** Tier the puzzle was commissioned at and the addendum appended to the architect's system prompt. */
+	difficulty: {
+		tier: DifficultyTier;
+		promptVersion: string;
+		promptSha256: string;
+	};
+	/** The tier's effective scoring (base merged with `tiers.<tier>.scoring`). */
 	scoring: ScoringConfig;
 	shuffleSeedSalt: string;
 }

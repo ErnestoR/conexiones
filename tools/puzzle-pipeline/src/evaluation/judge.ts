@@ -2,7 +2,7 @@ import type { JudgeMode, RoleConfig } from "../config.js";
 import type { LoadedPrompt } from "../prompts.js";
 import type { StructuredRequest } from "../provider/types.js";
 import { type JudgeOutput, JudgeOutputSchema } from "../schema/judge.js";
-import type { ArchitectOutput } from "../schema/puzzle.js";
+import type { ArchitectOutput, DifficultyTier } from "../schema/puzzle.js";
 import type { SolverOutput } from "../schema/solver.js";
 import type { ReconciliationResult } from "./reconcile.js";
 import { displayBoard } from "./solver.js";
@@ -28,6 +28,9 @@ export function shouldInvokeJudge(
 export function buildJudgeRequest(input: {
 	role: RoleConfig;
 	prompt: LoadedPrompt;
+	tier: DifficultyTier;
+	/** The tier addendum the architect received, quoted so the judge scores against the same bar. */
+	difficultyPrompt: LoadedPrompt;
 	candidate: ArchitectOutput;
 	board: readonly string[];
 	solver: SolverOutput;
@@ -54,8 +57,14 @@ export function buildJudgeRequest(input: {
 			}),
 		),
 		linguisticFlags: input.reconciliation.linguisticFlags,
+		tierWarnings: input.reconciliation.warnings,
 	};
 	const content = [
+		"## Difficulty tier",
+		`Commissioned tier: ${input.tier}. The tier brief the designer received, which sets the bar for misdirection and progression:`,
+		"",
+		input.difficultyPrompt.text,
+		"",
 		"## Board as shown to players",
 		displayBoard(input.board).join(", "),
 		"",
