@@ -42,7 +42,7 @@ lsof -i :4173                     # must be empty before `pnpm smoke`; kill only
 - End screen: `getByRole("dialog")`, its `pre` holds the emoji grid, the list below shows each group's explanation.
 - Routes: `/conexiones/` (daily, client-only), `/conexiones/rompecabezas/<id>`, `/conexiones/archivo`. Append `?spa` to any URL on the smoke server to force the `404.html` fallback path.
 
-Puzzle `902` (a development placeholder) is the fixture the journeys use: yellow group `Pluma, Marcador, Tiza, Bolígrafo`, green `Nuez, Almendra, Maní, Pistacho`, blue `Caperucita, Pinocho, Cenicienta, Rapunzel`, purple `Pepino, Colmo, Palmada, Alfabeto`. If the placeholders are deleted, point the script at another puzzle's words.
+The script picks the first playable puzzle from `puzzles/` with the app's rule (`playablePuzzles` in `src/data/schema.ts`: placeholders 900-999 only while no real puzzle exists) and derives every word from its groups, so it keeps working when the real set lands or the placeholders are deleted.
 
 Add a journey by extending `scripts/smoke.ts`; keep each step asserting on what a player sees.
 

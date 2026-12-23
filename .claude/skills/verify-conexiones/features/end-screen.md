@@ -14,7 +14,7 @@ Finish any puzzle.
 
 ## Driving it with Playwright
 
-Solve all four groups of puzzle 902, then `getByRole("dialog")`; read `locator("pre").innerText()` and compare with the expected rows (one row per guess, in guess order). Explanations are plain text in the dialog (`getByRole("dialog").getByText("esconden pino, olmo, palma y abeto")`).
+Solve all four groups of the first playable puzzle, then `getByRole("dialog")`; read `locator("pre").innerText()` and compare with the expected rows (one row per guess, in guess order). Explanations are plain text in the dialog (`getByRole("dialog").getByText(group.explanation, { exact: true })`).
 
 ## Gotchas
 

@@ -8,7 +8,7 @@ Play a few moves, reload the page. Open `Archivo` in the header.
 
 ## Driving it with Playwright
 
-After a solve on `/conexiones/rompecabezas/902`, `page.reload()` and assert the solved bar and tile count again. Then `goto("/conexiones/archivo")` and wait for `getByRole("link", { name: /Rompecabezas #902/ }).getByText("En curso")`.
+After a solve on a puzzle page, `page.reload()` and assert the solved bar and tile count again. Then `goto("/conexiones/archivo")` and wait for `getByRole("link", { name: /^Rompecabezas #<id>/ }).getByText("En curso")`.
 
 ## Gotchas
 

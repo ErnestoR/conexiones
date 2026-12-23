@@ -8,7 +8,7 @@ Paste `https://ernestor.github.io/conexiones/rompecabezas/5` into a phone browse
 
 ## Driving it with Playwright
 
-`goto("/conexiones/rompecabezas/902")` must return 200 and show the heading. `goto("/conexiones/rompecabezas/999")` returns 404 and shows `Ese rompecabezas no existe`. `goto("/conexiones/rompecabezas/901?spa")` forces the smoke server to serve `404.html`; the page must still show 16 tiles.
+`goto("/conexiones/rompecabezas/<id>")` must return 200 and show the heading. An id above the highest existing one returns 404 and shows `Ese rompecabezas no existe`. `goto("/conexiones/rompecabezas/<id>?spa")` forces the smoke server to serve `404.html`; the page must still show 16 tiles.
 
 ## Gotchas
 

@@ -10,11 +10,11 @@ Select four tiles, press `Enviar`. Correct groups collapse into a colored bar an
 
 ## How to get to it (user POV)
 
-Any puzzle page: `/conexiones/rompecabezas/902` or via the archive.
+Any puzzle page: `/conexiones/rompecabezas/<id>` or via the archive. The smoke script uses the first playable puzzle.
 
 ## Driving it with Playwright
 
-Click tiles by accessible name (`getByRole("button", { name: "Pluma", exact: true })` inside `getByLabel("Tablero")`), then `getByRole("button", { name: "Enviar" }).click()`. Assert the category text appears (`getByText("Para escribir")`) and the tile count drops to 12. For one-away, submit three words of one group plus one outsider and wait for `getByText("¡Casi!")`; mistakes read from `getByLabel("3 de 4")`.
+Click tiles by accessible name (`getByRole("button", { name: "<Word>", exact: true })` inside `getByLabel("Tablero")`), then `getByRole("button", { name: "Enviar" }).click()`. Assert the category text appears (`getByText(group.category, { exact: true })`) and the tile count drops to 12. For one-away, submit three words of one group plus one outsider and wait for `getByText("¡Casi!")`; mistakes read from `getByLabel("3 de 4")`.
 
 ## Gotchas
 
