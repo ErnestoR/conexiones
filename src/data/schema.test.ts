@@ -1,0 +1,162 @@
+import { describe, expect, it } from "vitest";
+import { testPuzzle } from "~/game/fixtures";
+import {
+	filenameForId,
+	idFromFilename,
+	normalizeWord,
+	validatePuzzleFile,
+	validatePuzzleFiles,
+} from "./schema";
+
+type Patch = Partial<(typeof testPuzzle)["groups"][number]>;
+
+function withGroup(index: number, patch: Patch) {
+	const groups = testPuzzle.groups.map((g, i) =>
+		i === index ? { ...g, ...patch } : g,
+	);
+	return { ...testPuzzle, groups };
+}
+
+const messages = (file: string, raw: unknown) =>
+	validatePuzzleFile(file, raw).map((i) => i.message);
+
+describe("validatePuzzleFile", () => {
+	it("accepts a well-formed puzzle whose id matches its file name", () => {
+		expect(validatePuzzleFile("001.json", testPuzzle)).toEqual([]);
+		expect(validatePuzzleFile("puzzles/001.json", testPuzzle)).toEqual([]);
+	});
+
+	it("requires the id to match the zero-padded file name", () => {
+		expect(messages("002.json", testPuzzle)).toEqual([
+			"id 1 does not match file name (expected 2)",
+		]);
+		expect(messages("1.json", testPuzzle)).toEqual([
+			expect.stringContaining("zero-padded 3-digit"),
+		]);
+		expect(idFromFilename("puzzles/042.json")).toBe(42);
+		expect(idFromFilename("nope.json")).toBeNull();
+		expect(filenameForId(7)).toBe("007.json");
+	});
+
+	it("rejects duplicate words, including accent and case variants", () => {
+		const dup = withGroup(1, { words: ["Rojo", "Verde", "Azul", "PERA"] });
+		expect(messages("001.json", dup)).toEqual([
+			expect.stringContaining('"PERA" duplicates "Pera"'),
+			expect.stringContaining("`words` must contain exactly"),
+		]);
+		const accent = withGroup(1, {
+			words: ["Rojo", "Verde", "Azul", "Jupiter"],
+		});
+		expect(messages("001.json", accent)).toContainEqual(
+			expect.stringContaining("duplicates"),
+		);
+		expect(normalizeWord("Júpiter")).toBe("jupiter");
+	});
+
+	it("requires the grid to be a permutation of the group words", () => {
+		const grid = {
+			...testPuzzle,
+			words: [...testPuzzle.words.slice(0, 15), "Banana"],
+		};
+		expect(messages("001.json", grid)).toEqual([
+			"`words` must contain exactly the 16 group words in any order",
+		]);
+		const shuffled = { ...testPuzzle, words: [...testPuzzle.words].reverse() };
+		expect(messages("001.json", shuffled)).toEqual([]);
+	});
+
+	it("requires the four difficulties in order and distinct categories", () => {
+		const swapped = {
+			...testPuzzle,
+			groups: [
+				testPuzzle.groups[1],
+				testPuzzle.groups[0],
+				testPuzzle.groups[2],
+				testPuzzle.groups[3],
+			],
+		};
+		expect(messages("001.json", swapped)).toEqual([
+			expect.stringContaining(
+				"groups must be in order yellow, green, blue, purple",
+			),
+		]);
+		const repeated = withGroup(1, { difficulty: "yellow" });
+		expect(messages("001.json", repeated)).toContainEqual(
+			expect.stringContaining("groups must be in order"),
+		);
+		const categories = withGroup(1, { category: "frutas" });
+		expect(messages("001.json", categories)).toEqual([
+			"group categories must be distinct",
+		]);
+	});
+
+	it("rejects empty strings, stray whitespace and non-NFC text", () => {
+		const empty = withGroup(0, { explanation: "" });
+		expect(messages("001.json", empty)).toEqual([
+			expect.stringContaining("groups.0.explanation"),
+		]);
+		const spaced = withGroup(0, { category: "Frutas " });
+		expect(messages("001.json", spaced)).toEqual([
+			expect.stringContaining("surrounding whitespace"),
+		]);
+		const nfd = withGroup(2, {
+			words: ["Marte", "Venus", "Tierra", "Júpiter".normalize("NFD")],
+		});
+		expect(messages("001.json", nfd)).toContainEqual(
+			expect.stringContaining("not NFC-normalized"),
+		);
+	});
+
+	it("rejects misdirections that name words outside the puzzle", () => {
+		const stray = {
+			...testPuzzle,
+			misdirections: [
+				{
+					apparentCategory: "X",
+					words: ["Banana"],
+					type: "near-miss",
+					explanation: "Y",
+				},
+			],
+		};
+		expect(messages("001.json", stray)).toEqual([
+			'misdirection word "Banana" is not in the puzzle',
+		]);
+	});
+
+	it("reports schema errors for malformed input", () => {
+		expect(messages("001.json", { id: 1 })).not.toEqual([]);
+		expect(messages("001.json", null)).toEqual([
+			expect.stringContaining("(root)"),
+		]);
+	});
+});
+
+describe("validatePuzzleFiles", () => {
+	it("flags ids reused across files", () => {
+		const issues = validatePuzzleFiles([
+			{ file: "001.json", data: testPuzzle },
+			{ file: "002.json", data: testPuzzle },
+		]);
+		expect(issues.map((i) => `${i.file}: ${i.message}`)).toEqual([
+			"002.json: id 1 does not match file name (expected 2)",
+			"002.json: id 1 is already used by 001.json",
+		]);
+	});
+});
+
+describe("playablePuzzles", () => {
+	it("uses placeholders only while no real puzzle exists", async () => {
+		const { isPlaceholderId, playablePuzzles } = await import("./schema");
+		expect(isPlaceholderId(899)).toBe(false);
+		expect(isPlaceholderId(900)).toBe(true);
+		expect(isPlaceholderId(999)).toBe(true);
+		expect(isPlaceholderId(1000)).toBe(false);
+		const placeholders = [{ id: 901 }, { id: 902 }];
+		expect(playablePuzzles(placeholders)).toEqual(placeholders);
+		expect(playablePuzzles([{ id: 1 }, ...placeholders, { id: 2 }])).toEqual([
+			{ id: 1 },
+			{ id: 2 },
+		]);
+	});
+});

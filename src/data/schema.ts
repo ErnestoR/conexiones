@@ -1,0 +1,200 @@
+import { z } from "zod";
+
+/** Group difficulties in display order, easiest first. */
+export const DIFFICULTIES = ["yellow", "green", "blue", "purple"] as const;
+export type Difficulty = (typeof DIFFICULTIES)[number];
+
+export const DIFFICULTY_NAMES: Record<Difficulty, string> = {
+	yellow: "amarillo",
+	green: "verde",
+	blue: "azul",
+	purple: "morado",
+};
+
+export const DIFFICULTY_EMOJI: Record<Difficulty, string> = {
+	yellow: "🟨",
+	green: "🟩",
+	blue: "🟦",
+	purple: "🟪",
+};
+
+export function difficultyIndex(difficulty: Difficulty): number {
+	return DIFFICULTIES.indexOf(difficulty);
+}
+
+const text = z.string().min(1);
+const difficultySchema = z.enum(DIFFICULTIES);
+
+export const groupSchema = z.object({
+	difficulty: difficultySchema,
+	category: text,
+	mechanic: text,
+	words: z.tuple([text, text, text, text]),
+	explanation: text,
+});
+
+export const misdirectionSchema = z.object({
+	apparentCategory: text,
+	words: z.array(text).min(1),
+	type: text,
+	explanation: text,
+});
+
+export const puzzleSchema = z.object({
+	id: z.number().int().positive(),
+	language: text,
+	difficulty: text,
+	/** The 16 words in the order the grid shows them. A permutation of the group words. */
+	words: z.array(text).length(16),
+	groups: z.tuple([groupSchema, groupSchema, groupSchema, groupSchema]),
+	misdirections: z.array(misdirectionSchema),
+	validation: z.object({
+		uniqueWords: z.number().int(),
+		alternativeCompleteSolutionsFound: z.number().int(),
+		confidence: z.number().min(0).max(1),
+		editorialNotes: z.string(),
+	}),
+});
+
+export type Group = z.infer<typeof groupSchema>;
+export type Puzzle = z.infer<typeof puzzleSchema>;
+
+/** Lowercase, accent-stripped form used to detect near-duplicate words. */
+export function normalizeWord(word: string): string {
+	return word
+		.normalize("NFD")
+		.replace(/[\u0300-\u036f]/g, "")
+		.toLowerCase()
+		.trim();
+}
+
+export interface ValidationIssue {
+	file: string;
+	message: string;
+}
+
+/** Puzzle number encoded in a file name such as `puzzles/007.json`. */
+export function idFromFilename(file: string): number | null {
+	const match = /(^|[\\/])(\d{3})\.json$/.exec(file);
+	return match?.[2] ? Number(match[2]) : null;
+}
+
+/** Ids 900-999 are development placeholders; the real set uses lower numbers. */
+export const PLACEHOLDER_IDS = { min: 900, max: 999 } as const;
+
+export function isPlaceholderId(id: number): boolean {
+	return id >= PLACEHOLDER_IDS.min && id <= PLACEHOLDER_IDS.max;
+}
+
+/**
+ * The puzzles players get. Placeholders are only used while there are no real
+ * puzzles, so the development set keeps working and disappears on its own once
+ * the real set lands.
+ */
+export function playablePuzzles<T extends { id: number }>(
+	all: readonly T[],
+): readonly T[] {
+	const real = all.filter((p) => !isPlaceholderId(p.id));
+	return real.length > 0 ? real : all;
+}
+
+export function filenameForId(id: number): string {
+	return `${String(id).padStart(3, "0")}.json`;
+}
+
+/**
+ * Checks one puzzle file against the data rules in CLAUDE.md: schema shape,
+ * id matching the file name, 16 unique words that the grid permutes exactly,
+ * the four difficulties in order, NFC text without stray whitespace.
+ */
+export function validatePuzzleFile(
+	file: string,
+	raw: unknown,
+): ValidationIssue[] {
+	const issues: ValidationIssue[] = [];
+	const fail = (message: string) => issues.push({ file, message });
+
+	const parsed = puzzleSchema.safeParse(raw);
+	if (!parsed.success) {
+		for (const issue of parsed.error.issues)
+			fail(`${issue.path.join(".") || "(root)"}: ${issue.message}`);
+		return issues;
+	}
+	const puzzle = parsed.data;
+
+	const expectedId = idFromFilename(file);
+	if (expectedId === null)
+		fail("file name must be a zero-padded 3-digit number, like 007.json");
+	else if (expectedId !== puzzle.id)
+		fail(`id ${puzzle.id} does not match file name (expected ${expectedId})`);
+
+	const difficulties = puzzle.groups.map((g) => g.difficulty);
+	if (difficulties.join() !== DIFFICULTIES.join()) {
+		fail(
+			`groups must be in order ${DIFFICULTIES.join(", ")}; got ${difficulties.join(", ")}`,
+		);
+	}
+
+	const categories = new Set(
+		puzzle.groups.map((g) => normalizeWord(g.category)),
+	);
+	if (categories.size !== puzzle.groups.length)
+		fail("group categories must be distinct");
+
+	const strings = [
+		...puzzle.words,
+		...puzzle.groups.flatMap((g) => [g.category, g.explanation, ...g.words]),
+	];
+	for (const value of strings) {
+		if (value !== value.normalize("NFC"))
+			fail(`"${value}" is not NFC-normalized`);
+		if (value !== value.trim()) fail(`"${value}" has surrounding whitespace`);
+		if (/\s{2,}/.test(value)) fail(`"${value}" has repeated whitespace`);
+	}
+
+	const groupWords = puzzle.groups.flatMap((g) => g.words);
+	const seen = new Map<string, string>();
+	for (const word of groupWords) {
+		const key = normalizeWord(word);
+		const previous = seen.get(key);
+		if (previous !== undefined) fail(`"${word}" duplicates "${previous}"`);
+		seen.set(key, word);
+	}
+
+	const sortedGroupWords = [...groupWords].sort();
+	const sortedGridWords = [...puzzle.words].sort();
+	if (sortedGroupWords.join("\u0000") !== sortedGridWords.join("\u0000")) {
+		fail("`words` must contain exactly the 16 group words in any order");
+	}
+
+	for (const misdirection of puzzle.misdirections) {
+		for (const word of misdirection.words) {
+			if (!groupWords.includes(word))
+				fail(`misdirection word "${word}" is not in the puzzle`);
+		}
+	}
+
+	return issues;
+}
+
+/** Validates a whole folder of puzzle files, including unique ids across files. */
+export function validatePuzzleFiles(
+	files: readonly { file: string; data: unknown }[],
+): ValidationIssue[] {
+	const issues = files.flatMap(({ file, data }) =>
+		validatePuzzleFile(file, data),
+	);
+	const seenIds = new Map<number, string>();
+	for (const { file, data } of files) {
+		const parsed = puzzleSchema.safeParse(data);
+		if (!parsed.success) continue;
+		const previous = seenIds.get(parsed.data.id);
+		if (previous)
+			issues.push({
+				file,
+				message: `id ${parsed.data.id} is already used by ${previous}`,
+			});
+		seenIds.set(parsed.data.id, file);
+	}
+	return issues;
+}

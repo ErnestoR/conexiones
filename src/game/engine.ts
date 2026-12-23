@@ -1,0 +1,211 @@
+import {
+	type Difficulty,
+	difficultyIndex,
+	type Group,
+	type Puzzle,
+} from "~/data/schema";
+
+export const MAX_MISTAKES = 4;
+export const GROUP_SIZE = 4;
+
+export type GameStatus = "playing" | "won" | "lost";
+
+/**
+ * The guesses are the source of truth. Everything else (solved groups, the
+ * remaining board, mistakes, status) is derived from them against the puzzle,
+ * so a saved game is just its guesses plus the tile order.
+ */
+export interface GameState {
+	readonly puzzle: Puzzle;
+	/** All 16 words in display order; solved words are filtered out of the board. */
+	readonly order: readonly string[];
+	readonly selected: readonly string[];
+	/** Submitted guesses, each in selection order. */
+	readonly guesses: readonly (readonly string[])[];
+}
+
+export type SubmitOutcome =
+	| { kind: "correct"; group: Group; status: GameStatus }
+	| { kind: "one-away"; status: GameStatus }
+	| { kind: "wrong"; status: GameStatus }
+	| { kind: "repeat" };
+
+export type Rng = () => number;
+
+/** Fisher–Yates shuffle with an injectable random source. */
+export function shuffle<T>(items: readonly T[], rng: Rng = Math.random): T[] {
+	const result = [...items];
+	for (let i = result.length - 1; i > 0; i--) {
+		const j = Math.floor(rng() * (i + 1));
+		const a = result[i] as T;
+		result[i] = result[j] as T;
+		result[j] = a;
+	}
+	return result;
+}
+
+/** Small deterministic pseudo-random source for tests. */
+export function seededRng(seed: number): Rng {
+	let state = seed >>> 0 || 1;
+	return () => {
+		state ^= state << 13;
+		state ^= state >>> 17;
+		state ^= state << 5;
+		state >>>= 0;
+		return state / 4294967296;
+	};
+}
+
+export function allWords(puzzle: Puzzle): string[] {
+	return puzzle.groups.flatMap((g) => [...g.words]);
+}
+
+/** A new game shows the grid in the order the puzzle author chose. */
+export function createGame(puzzle: Puzzle): GameState {
+	return { puzzle, order: puzzle.words, selected: [], guesses: [] };
+}
+
+/** Rebuilds a game from persisted data, falling back to a fresh game when the data does not fit the puzzle. */
+export function restoreGame(
+	puzzle: Puzzle,
+	saved: { order: readonly string[]; guesses: readonly (readonly string[])[] },
+): GameState {
+	const words = new Set(allWords(puzzle));
+	const orderValid =
+		saved.order.length === words.size &&
+		new Set(saved.order).size === words.size &&
+		saved.order.every((w) => words.has(w));
+	const guessesValid = saved.guesses.every(
+		(guess) =>
+			guess.length === GROUP_SIZE &&
+			new Set(guess).size === GROUP_SIZE &&
+			guess.every((w) => words.has(w)),
+	);
+	if (!orderValid || !guessesValid) return createGame(puzzle);
+	return { puzzle, order: saved.order, selected: [], guesses: saved.guesses };
+}
+
+export function groupOf(puzzle: Puzzle, word: string): Group {
+	const group = puzzle.groups.find((g) => g.words.includes(word));
+	if (!group) throw new Error(`"${word}" is not in puzzle ${puzzle.id}`);
+	return group;
+}
+
+/** The group a guess completes, if any. */
+export function matchGroup(
+	puzzle: Puzzle,
+	guess: readonly string[],
+): Group | undefined {
+	return puzzle.groups.find(
+		(g) =>
+			guess.length === GROUP_SIZE && guess.every((w) => g.words.includes(w)),
+	);
+}
+
+/** Solved groups in the order they were solved. */
+export function solvedGroups(state: GameState): Group[] {
+	const solved: Group[] = [];
+	for (const guess of state.guesses) {
+		const group = matchGroup(state.puzzle, guess);
+		if (group) solved.push(group);
+	}
+	return solved;
+}
+
+export function mistakesMade(state: GameState): number {
+	return state.guesses.filter((guess) => !matchGroup(state.puzzle, guess))
+		.length;
+}
+
+export function mistakesLeft(state: GameState): number {
+	return Math.max(0, MAX_MISTAKES - mistakesMade(state));
+}
+
+export function status(state: GameState): GameStatus {
+	if (solvedGroups(state).length === state.puzzle.groups.length) return "won";
+	if (mistakesMade(state) >= MAX_MISTAKES) return "lost";
+	return "playing";
+}
+
+/** Unsolved words in display order. */
+export function board(state: GameState): string[] {
+	const solvedWords = new Set(solvedGroups(state).flatMap((g) => g.words));
+	return state.order.filter((w) => !solvedWords.has(w));
+}
+
+/** Groups not yet solved, easiest first. Used to reveal the answers after a loss. */
+export function unsolvedGroups(state: GameState): Group[] {
+	const solved = new Set(solvedGroups(state));
+	return [...state.puzzle.groups]
+		.filter((g) => !solved.has(g))
+		.sort(
+			(a, b) => difficultyIndex(a.difficulty) - difficultyIndex(b.difficulty),
+		);
+}
+
+export function toggleWord(state: GameState, word: string): GameState {
+	if (status(state) !== "playing" || !board(state).includes(word)) return state;
+	if (state.selected.includes(word)) {
+		return { ...state, selected: state.selected.filter((w) => w !== word) };
+	}
+	if (state.selected.length >= GROUP_SIZE) return state;
+	return { ...state, selected: [...state.selected, word] };
+}
+
+export function clearSelection(state: GameState): GameState {
+	return state.selected.length === 0 ? state : { ...state, selected: [] };
+}
+
+export function shuffleBoard(
+	state: GameState,
+	rng: Rng = Math.random,
+): GameState {
+	return { ...state, order: shuffle(state.order, rng) };
+}
+
+function sameSet(a: readonly string[], b: readonly string[]): boolean {
+	return a.length === b.length && a.every((w) => b.includes(w));
+}
+
+/** How many words of the guess fall in its best-matching group. */
+export function bestOverlap(puzzle: Puzzle, guess: readonly string[]): number {
+	return Math.max(
+		...puzzle.groups.map(
+			(g) => guess.filter((w) => g.words.includes(w)).length,
+		),
+	);
+}
+
+export function submitGuess(state: GameState): {
+	state: GameState;
+	outcome: SubmitOutcome;
+} {
+	if (status(state) !== "playing" || state.selected.length !== GROUP_SIZE) {
+		return { state, outcome: { kind: "wrong", status: status(state) } };
+	}
+	const guess = state.selected;
+	if (state.guesses.some((previous) => sameSet(previous, guess))) {
+		return { state, outcome: { kind: "repeat" } };
+	}
+	const next: GameState = {
+		...state,
+		selected: [],
+		guesses: [...state.guesses, guess],
+	};
+	const group = matchGroup(state.puzzle, guess);
+	if (group)
+		return {
+			state: next,
+			outcome: { kind: "correct", group, status: status(next) },
+		};
+	const kind =
+		bestOverlap(state.puzzle, guess) === GROUP_SIZE - 1 ? "one-away" : "wrong";
+	return { state: next, outcome: { kind, status: status(next) } };
+}
+
+/** Difficulty of each guessed word, row by row, for the emoji share grid. */
+export function guessDifficulties(state: GameState): Difficulty[][] {
+	return state.guesses.map((guess) =>
+		guess.map((w) => groupOf(state.puzzle, w).difficulty),
+	);
+}
