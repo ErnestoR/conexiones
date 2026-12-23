@@ -1,0 +1,595 @@
+{
+	"id": 1,
+	"createdAt": "2026-12-23T04:44:33.730Z",
+	"runId": "2026-12-23T04-42-54Z-3n5p",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v1"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 90.2,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 11301,
+			"cacheReadInputTokens": 8360,
+			"cacheCreationInputTokens": 5958
+		},
+		"costUsd": 0.27538,
+		"latencyMs": 99184
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-23T04:42:54.543Z",
+			"finishedAt": "2026-12-23T04:44:33.729Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 8251,
+					"cacheReadInputTokens": 4454,
+					"cacheCreationInputTokens": 0
+				},
+				"costUsd": 0.165919,
+				"latencyMs": 71619,
+				"requestId": "14972d4c-a188-4b77-9b5b-8b03d69ceac1",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Trucha",
+					"Corona",
+					"Dona",
+					"Oreja",
+					"Mono",
+					"Concha",
+					"Sol",
+					"Águila",
+					"Victoria",
+					"Buzo",
+					"Cuerno",
+					"Campana",
+					"Beso",
+					"Sonar",
+					"Chango",
+					"Indio"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Cervezas mexicanas",
+						"mechanic": "Marcas conocidas con nombre de palabra común",
+						"words": [
+							"Corona",
+							"Victoria",
+							"Indio",
+							"Sol"
+						],
+						"explanation": "Las cuatro son marcas de cerveza mexicana: Corona, Victoria, Indio y Sol."
+					},
+					{
+						"difficulty": "green",
+						"category": "Piezas de pan dulce",
+						"mechanic": "Significado secundario de palabras comunes en un contexto cultural",
+						"words": [
+							"Concha",
+							"Oreja",
+							"Cuerno",
+							"Beso"
+						],
+						"explanation": "En una panadería mexicana, con charola y pinzas en mano, puedes pedir una concha, una oreja, un cuerno o un beso."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Ponte ___ (¡mantente alerta!)",
+						"mechanic": "Expresión coloquial con una palabra faltante",
+						"words": [
+							"Trucha",
+							"Águila",
+							"Buzo",
+							"Chango"
+						],
+						"explanation": "En México, ponerse trucha, águila, buzo o chango significa estar atento y actuar con astucia."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Cambia la N por Ñ y forma otra palabra",
+						"mechanic": "Sustitución de una sola letra",
+						"words": [
+							"Mono",
+							"Dona",
+							"Campana",
+							"Sonar"
+						],
+						"explanation": "Al ponerle su rayita a la N aparece otra palabra: mono → moño, dona → doña, campana → campaña, sonar → soñar."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Animales",
+						"words": [
+							"Trucha",
+							"Águila",
+							"Chango",
+							"Mono"
+						],
+						"type": "false-group",
+						"explanation": "Son exactamente cuatro animales, y chango y mono hasta son sinónimos. Pero Mono hace falta en el grupo de la Ñ, y Buzo se quedaría sin sus compañeros de «ponte ___»."
+					},
+					{
+						"apparentCategory": "Pan dulce",
+						"words": [
+							"Concha",
+							"Oreja",
+							"Cuerno",
+							"Dona"
+						],
+						"type": "false-group",
+						"explanation": "La dona también se vende en la panadería, pero si se usa aquí, Beso queda suelto y no puede ocupar su lugar en el grupo de la Ñ porque no tiene N."
+					},
+					{
+						"apparentCategory": "Bajo el agua",
+						"words": [
+							"Buzo",
+							"Trucha",
+							"Concha",
+							"Sonar"
+						],
+						"type": "false-group",
+						"explanation": "Un buzo, una trucha, una concha y un sonar evocan el mundo submarino, pero elegirlos juntos rompe tres grupos a la vez."
+					},
+					{
+						"apparentCategory": "Cartas de la lotería mexicana",
+						"words": [
+							"Sol",
+							"Corona",
+							"Campana"
+						],
+						"type": "near-miss",
+						"explanation": "El Sol, La Corona y La Campana son cartas de la lotería tradicional, pero ninguna otra palabra del tablero lo es."
+					},
+					{
+						"apparentCategory": "Nombres de mujer",
+						"words": [
+							"Victoria",
+							"Sol",
+							"Concha"
+						],
+						"type": "near-miss",
+						"explanation": "Victoria, Sol y Concha (de Concepción) funcionan como nombres, pero no hay un cuarto."
+					},
+					{
+						"apparentCategory": "Instrumentos que suenan",
+						"words": [
+							"Campana",
+							"Cuerno",
+							"Concha"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres pueden usarse para producir sonido, y Sonar parece confirmar la pista, pero es la acción y no un instrumento."
+					},
+					{
+						"apparentCategory": "Animales, cervezas o lados de una moneda",
+						"words": [
+							"Águila"
+						],
+						"type": "ambiguous",
+						"explanation": "Es un ave, forma pareja con Sol en los volados y también es una marca de cerveza colombiana, pero aquí completa «ponte águila»."
+					},
+					{
+						"apparentCategory": "Mar, nombres de mujer o pan dulce",
+						"words": [
+							"Concha"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser un objeto marino, un apodo de Concepción o un instrumento, pero aquí es una pieza de pan."
+					},
+					{
+						"apparentCategory": "Pan dulce o cambio de letra",
+						"words": [
+							"Dona"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece una pieza segura de panadería, pero su lugar está en el grupo donde se convierte en «doña»."
+					},
+					{
+						"apparentCategory": "Lotería, volados, nombres o cervezas",
+						"words": [
+							"Sol"
+						],
+						"type": "ambiguous",
+						"explanation": "Encaja con las cartas de la lotería, con Águila en un volado y con los nombres de mujer, pero aquí es una cerveza."
+					},
+					{
+						"apparentCategory": "Animales o sinónimos de chango",
+						"words": [
+							"Mono"
+						],
+						"type": "ambiguous",
+						"explanation": "Su significado lo acerca a Chango y a los demás animales, pero lo que importa es su ortografía."
+					},
+					{
+						"apparentCategory": "Lo que hace una campana o un aparato submarino",
+						"words": [
+							"Sonar"
+						],
+						"type": "reinterpretation",
+						"explanation": "Puede leerse como verbo o como aparato de detección, pero hay que verla como una secuencia de letras: con Ñ se vuelve «soñar»."
+					},
+					{
+						"apparentCategory": "Echar un volado: águila o sol",
+						"words": [
+							"Águila",
+							"Sol"
+						],
+						"type": "red-herring",
+						"explanation": "La pareja es inseparable en México, pero aquí cada palabra pertenece a un grupo distinto."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.94,
+					"editorialNotes": "El grupo morado fija la solución: Mono, Dona, Campana y Sonar son las únicas entradas que forman otra palabra común al cambiar N por Ñ. Las demás palabras con N (Corona, Concha, Cuerno, Chango, Indio) no lo permiten. Con ese grupo cerrado, Dona ya no puede ir con los panes ni Mono con los animales. Águila también es una cerveza colombiana, pero la categoría pide cervezas mexicanas y ninguna de las cuatro marcas podría sustituirla en «ponte ___». Los grupos amarillo, verde y azul se apoyan en cultura cotidiana de México; para jugadores de otros países, «ponte chango» y «beso» como pan pueden ser las piezas menos familiares, aunque ambas se deducen por eliminación."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": [],
+				"warnings": []
+			},
+			"boardSeed": "conexiones:1:1",
+			"board": [
+				"Buzo",
+				"Beso",
+				"Mono",
+				"Chango",
+				"Concha",
+				"Oreja",
+				"Dona",
+				"Sol",
+				"Victoria",
+				"Cuerno",
+				"Campana",
+				"Sonar",
+				"Trucha",
+				"Águila",
+				"Indio",
+				"Corona"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1865,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 728
+				},
+				"costUsd": 0.043543,
+				"latencyMs": 16612,
+				"requestId": "c0e1320e-5212-46ba-b311-6ac4fcf9a18d",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"CONCHA",
+							"OREJA",
+							"CUERNO",
+							"BESO"
+						],
+						"category": "Panes dulces mexicanos",
+						"explanation": "Las cuatro son piezas clásicas de la panadería mexicana: concha, oreja, cuerno (cuernito) y beso.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"SOL",
+							"VICTORIA",
+							"INDIO",
+							"CORONA"
+						],
+						"category": "Cervezas mexicanas",
+						"explanation": "Las cuatro son marcas de cerveza mexicana.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"BUZO",
+							"TRUCHA",
+							"ÁGUILA",
+							"CHANGO"
+						],
+						"category": "Ponerse ___ (estar alerta, en México)",
+						"explanation": "En el habla coloquial mexicana, 'ponte buzo', 'ponte trucha', 'ponte águila' y 'ponte chango' significan estar atento o listo.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"MONO",
+							"DONA",
+							"CAMPANA",
+							"SONAR"
+						],
+						"category": "Cambia la N por Ñ y forman otra palabra",
+						"explanation": "MONO→MOÑO, DONA→DOÑA, CAMPANA→CAMPAÑA, SONAR→SOÑAR.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"CONCHA",
+							"OREJA",
+							"CUERNO",
+							"BESO",
+							"DONA"
+						],
+						"apparentCategory": "Panes dulces",
+						"whyRejected": "Hay cinco candidatos; DONA se necesita en el grupo N→Ñ (DOÑA), que solo tiene cuatro miembros posibles."
+					},
+					{
+						"words": [
+							"MONO",
+							"CHANGO",
+							"ÁGUILA",
+							"TRUCHA"
+						],
+						"apparentCategory": "Animales",
+						"whyRejected": "MONO se necesita para MOÑO, y los otros tres comparten con BUZO la expresión 'ponerse ___'. Además, MONO y CHANGO son sinónimos."
+					},
+					{
+						"words": [
+							"SOL",
+							"VICTORIA",
+							"INDIO",
+							"CORONA",
+							"ÁGUILA"
+						],
+						"apparentCategory": "Cervezas",
+						"whyRejected": "Águila es una cerveza colombiana, pero sin ella el grupo de 'ponerse alerta' queda con solo tres entradas."
+					},
+					{
+						"words": [
+							"SOL",
+							"ÁGUILA",
+							"CORONA",
+							"CAMPANA"
+						],
+						"apparentCategory": "Cartas de la lotería mexicana o símbolos",
+						"whyRejected": "ÁGUILA no es una carta tradicional de la lotería, y el conjunto rompe los grupos de cervezas y de N→Ñ."
+					},
+					{
+						"words": [
+							"CONCHA",
+							"TRUCHA",
+							"BUZO",
+							"SONAR"
+						],
+						"apparentCategory": "Mundo marino o submarino",
+						"whyRejected": "Asociación temática vaga; deja incompletos los demás grupos."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "BESO",
+						"reason": "Como pan dulce es menos conocido que la concha o la oreja, sobre todo fuera de México."
+					}
+				],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"CHANGO"
+						],
+						"reason": "'Ponerse chango' es una expresión real en México, pero menos frecuente que 'ponerse trucha', 'buzo' o 'águila', y poco conocida en otros países."
+					}
+				],
+				"invalidCategories": [],
+				"notes": "Partición única: SONAR, CAMPANA y MONO fijan el grupo N→Ñ, y DONA lo completa. Los grupos de alerta, cervezas y panes son muy mexicanos y pueden resultar difíciles para otros latinoamericanos. En los panes, CUERNO suele decirse 'cuernito', aunque 'cuerno' también se usa."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "green",
+						"category": "Piezas de pan dulce",
+						"solverCategory": "Panes dulces mexicanos",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Cervezas mexicanas",
+						"solverCategory": "Cervezas mexicanas",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Ponte ___ (¡mantente alerta!)",
+						"solverCategory": "Ponerse ___ (estar alerta, en México)",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Cambia la N por Ñ y forma otra palabra",
+						"solverCategory": "Cambia la N por Ñ y forman otra palabra",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "blue",
+						"words": [
+							"CHANGO"
+						],
+						"reason": "'Ponerse chango' es una expresión real en México, pero menos frecuente que 'ponerse trucha', 'buzo' o 'águila', y poco conocida en otros países."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "green",
+						"words": [
+							"BESO"
+						],
+						"reason": "Como pan dulce es menos conocido que la concha o la oreja, sobre todo fuera de México."
+					}
+				],
+				"solverConfidence": 0.97
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "4cc3efa737544d151ad694078cb4d06856c75f0720449c2bbbd6fd400ad632eb",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1185,
+					"cacheReadInputTokens": 1852,
+					"cacheCreationInputTokens": 5230
+				},
+				"costUsd": 0.065918,
+				"latencyMs": 10953,
+				"requestId": "0aa41f44-f992-4be5-a48c-953bc4c0da0e",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 94,
+					"solutionUniqueness": 97,
+					"misdirectionQuality": 88,
+					"categoryOriginality": 80,
+					"difficultyProgression": 86,
+					"vocabularyAccessibility": 85
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups; no replacement is required. The blind solver reached the intended partition exactly, and I find no defensible alternative.\n\n- Purple: MONO, DONA, CAMPANA and SONAR all take the same single N→Ñ change and give common words (moño, doña, campaña, soñar). No other entry on the board does, so this group fixes the solution.\n- Blue: 'ponte trucha', 'ponte águila', 'ponte buzo' and 'ponte chango' are all authentic Mexican expressions. 'Ponte chango' is less frequent than the others, but it is real and natural, so the solver's flag does not invalidate the group.\n- Green: BESO is a genuine pan dulce, though less known than CONCHA or OREJA, especially outside Mexico. CUERNO is often said as 'cuernito', but 'cuerno' is also used. Both are fair.\n- Yellow: CORONA, VICTORIA, INDIO and SOL are clear and accessible. ÁGUILA is a Colombian beer, so keep the label specifically 'Cervezas mexicanas'.\n\nMisdirection is strong. The animal set (TRUCHA, ÁGUILA, CHANGO, MONO) and the bread set with DONA are convincing false fours, and both resolve only when the player reads MONO and DONA as spelling rather than meaning. The ÁGUILA/SOL coin-toss pair adds interference between groups.\n\nOptional improvements only:\n1. The beer and bread categories are familiar themes for this kind of game; a fresher angle on one of them would raise originality.\n2. Three groups depend on Mexican culture, so players elsewhere in Latin America may need elimination for BESO and CHANGO. If broader reach matters, that is the main thing to adjust.\n3. The 'Bajo el agua' set (BUZO, TRUCHA, CONCHA, SONAR) is a loose thematic association; describe it as a red herring rather than a true false group."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 94,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 88,
+					"categoryOriginality": 80,
+					"difficultyProgression": 86,
+					"vocabularyAccessibility": 85
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 90.2,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 11301,
+				"cacheReadInputTokens": 8360,
+				"cacheCreationInputTokens": 5958
+			},
+			"costUsd": 0.27538,
+			"latencyMs": 99184
+		}
+	]
+}

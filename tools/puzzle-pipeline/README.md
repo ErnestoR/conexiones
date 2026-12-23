@@ -7,10 +7,18 @@ Generates Conexiones puzzles with Claude in two independent passes and publishes
 ```sh
 cd tools/puzzle-pipeline
 pnpm install
-cp .env.example .env   # then put your key in it; .env is gitignored
 ```
 
-Credentials: `ANTHROPIC_API_KEY` in the shell or in `.env` (here or at the repo root). Default model for every role is `claude-opus-5-6` (needs 30-day data retention); change per role in `config.json`.
+No API key is needed when Claude Code is signed in on this machine (`claude auth login`, once): the default provider `auto` runs every model call through the local Claude Code login. To bill an Anthropic API key instead, put `ANTHROPIC_API_KEY` in the shell or in a gitignored `.env` (here or at the repo root, see `.env.example`); `auto` then picks the SDK. Default model for every role is `claude-opus-5-6` (needs 30-day data retention); change per role in `config.json`.
+
+## Providers
+
+| Provider        | How it calls Claude                                                                                                                                                                                                                                                                                                                                                              | Pick it with                                      |
+| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
+| `claude-code`   | One headless `claude -p` subprocess per call, on the user's Claude Code login (plan usage, no key). `--json-schema` enforces the same JSON schema as the SDK path, `--tools ""` leaves the model no tools, and settings files, hooks, MCP servers and skills are disabled. Usage and the cost estimate come from the CLI's result envelope (list prices, informative on a plan). | `auto` without a key, or `--provider claude-code` |
+| `anthropic-sdk` | `@anthropic-ai/sdk` `messages.parse` with `zodOutputFormat`, billed to `ANTHROPIC_API_KEY`.                                                                                                                                                                                                                                                                                      | `auto` with a key, or `--provider anthropic-sdk`  |
+
+Both implement the same `StructuredCompletionProvider` interface, so the architect, blind solver and judge are identical: three separate calls that share no context, and the solver still receives only the 16 uppercase words. Differences of the `claude-code` provider: a retried architect conversation is sent as one transcribed prompt instead of multi-turn messages; `maxTokens` is not enforced (the CLI has no flag for it); a reply that is not valid JSON for the schema is requested once more before the call counts as a failed attempt; the child process gets the parent environment minus every `CLAUDE*` variable except the login configuration (`CLAUDE_CONFIG_DIR`, `CLAUDE_CODE_OAUTH_TOKEN`, the Bedrock/Vertex/Foundry switches) and minus `ANTHROPIC_API_KEY`, so a run from inside a Claude Code session gets no session side effects and always bills the login. The `claude` executable must be on `PATH`; each call is killed after 10 minutes.
 
 ## Generate → review → publish
 
@@ -21,30 +29,31 @@ pnpm publish-puzzles               # git add puzzles/ generation/, commit "feat(
 ```
 
 1. **Generate.** Each puzzle gets up to `--max-attempts` (default 3) architect attempts. A candidate is accepted only if it passes structural validation, the blind solver does not find a defensible alternative complete solution, no category or expression is judged invalid, and the weighted score reaches `scoring.acceptance.minTotal`. Rejected candidates are never written; the CLI exits non-zero if any puzzle failed and prints token usage and estimated cost for the batch.
-2. **Review.** Open the new `puzzles/NNN.json` files and play them (`pnpm dev` at the repo root, `/conexiones/rompecabezas/NNN`). `generation/NNN.meta.json` has every attempt: prompts and model versions, the solver's report, reconciliation, judge verdict, scores, feedback sent back, usage, cost and latency. Delete a puzzle file and its meta file if you reject it by hand; never renumber.
+2. **Review.** Open the new `puzzles/NNN.json` files and play them (`pnpm dev` at the repo root, `/conexiones/rompecabezas/NNN`). `generation/NNN.meta.json` has every attempt: provider, prompts and model versions, the solver's report, reconciliation, judge verdict, scores, feedback sent back, usage, cost and latency. Delete a puzzle file and its meta file if you reject it by hand; never renumber.
 3. **Publish.** `pnpm publish-puzzles` stages only `puzzles/` and `generation/`, commits with the puzzle numbers and pushes the current branch (never force). Merge to `main` to deploy.
 
-Other flags: `--dry-run` runs everything and writes nothing; `--mock` replays fixture responses with no API calls (implies `--dry-run`); `--model`, `--architect-model`, `--solver-model`, `--judge-model`, `--judge-mode always|on-uncertainty|never`; `--config <path>`.
+Other flags: `--provider anthropic-sdk|claude-code|auto`; `--dry-run` runs everything and writes nothing; `--mock` replays fixture responses with no API calls (implies `--dry-run`); `--model`, `--architect-model`, `--solver-model`, `--judge-model`, `--judge-mode always|on-uncertainty|never`; `--config <path>`.
 
 ## Configuration (`config.json`)
 
 | Key                                  | Meaning                                                                                                                                                                |
 | ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `batchSize`, `maxAttempts`           | Defaults for `--count` and `--max-attempts`                                                                                                                            |
+| `provider`                           | `auto` (default: SDK when `ANTHROPIC_API_KEY` is set, otherwise Claude Code), `anthropic-sdk` or `claude-code`; `--provider` overrides                                 |
 | `roles.<architect\|solver\|judge>`   | `model`, `effort`, `maxTokens`, `promptVersion` (file `prompts/<role>.<version>.md`); judge also has `mode`                                                            |
 | `scoring.weights`                    | Percent weights per dimension (linguistic validity, solution uniqueness, misdirection quality, category originality, difficulty progression, vocabulary accessibility) |
 | `scoring.acceptance`                 | `minTotal` and optional `minPerDimension` floors                                                                                                                       |
 | `scoring.hardReject`                 | Which criteria reject regardless of score; `trustSolverFlagsWithoutJudge` decides what happens when the judge is off                                                   |
 | `validation.accentVariants`          | `reject` (default, matches the app validator) or `warn` for SI/SÍ-style pairs                                                                                          |
-| `pricing`                            | USD per million tokens per model, used for the cost estimate                                                                                                           |
+| `pricing`                            | USD per million tokens per model, used for the cost estimate when the provider reports none                                                                            |
 | `output`, `shuffleSeedSalt`, `paths` | Fixed `language`/`difficulty` values, seed for the reproducible board shuffle, output folders                                                                          |
 
 ## Development
 
 ```sh
-pnpm test        # vitest, mocked provider
+pnpm test        # vitest, mocked provider and a scripted `claude` subprocess
 pnpm typecheck   # tsc --noEmit
 pnpm lint:fix    # biome check --write
 ```
 
-Layout: `src/schema` (zod schemas and types), `src/validation` (normalization, structural checks), `src/generation` (architect request, feedback), `src/evaluation` (solver request, reconciliation, judge, scoring), `src/provider` (provider interface, Anthropic SDK implementation, mock, pricing), `src/persistence`, `src/pipeline`, `src/cli`.
+Layout: `src/schema` (zod schemas and types), `src/validation` (normalization, structural checks), `src/generation` (architect request, feedback), `src/evaluation` (solver request, reconciliation, judge, scoring), `src/provider` (provider interface, Anthropic SDK and Claude Code implementations, provider selection, mock, pricing), `src/persistence`, `src/pipeline`, `src/cli`.

@@ -42,6 +42,28 @@ describe("resolveConfig", () => {
 		expect(config.roles.judge.mode).toBe("always");
 	});
 
+	it("defaults provider to auto and lets the CLI override it", () => {
+		const raw = rawConfig();
+		expect(raw.provider).toBe("auto");
+		delete raw.provider;
+		const config = resolveConfig(raw, {
+			packageDir: PACKAGE_DIR,
+			configPath: "config.json",
+		});
+		expect(config.provider).toBe("auto");
+		const overridden = resolveConfig(rawConfig(), {
+			packageDir: PACKAGE_DIR,
+			configPath: "config.json",
+			overrides: { provider: "claude-code" },
+		});
+		expect(overridden.provider).toBe("claude-code");
+		const invalid = rawConfig();
+		invalid.provider = "openai";
+		expect(() =>
+			resolveConfig(invalid, { packageDir: PACKAGE_DIR, configPath: "x.json" }),
+		).toThrow(/provider/);
+	});
+
 	it("rejects invalid configuration with a readable error", () => {
 		const raw = rawConfig();
 		raw.maxAttempts = 0;

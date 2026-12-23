@@ -6,15 +6,20 @@ import {
 	JudgeModeSchema,
 	loadConfig,
 	PACKAGE_DIR,
+	ProviderNameSchema,
 } from "../config.js";
 import { loadDotEnv } from "../env.js";
 import { consoleLogger } from "../logger.js";
 import type { PipelineDeps } from "../pipeline/generatePuzzle.js";
 import { runBatch } from "../pipeline/runBatch.js";
 import { loadPrompts } from "../prompts.js";
-import { createAnthropicProvider } from "../provider/anthropic.js";
 import { createFixtureProvider } from "../provider/fixtures.js";
 import { formatUsd } from "../provider/pricing.js";
+import {
+	createProvider,
+	describeProvider,
+	resolveProviderName,
+} from "../provider/select.js";
 import type { StructuredCompletionProvider } from "../provider/types.js";
 
 const USAGE = `Usage: pnpm generate [options]
@@ -30,13 +35,16 @@ Options:
   --solver-model <id>    Model for the blind solver only
   --judge-model <id>     Model for the editorial judge only
   --judge-mode <mode>    always | on-uncertainty | never
+  --provider <name>      anthropic-sdk | claude-code | auto (default: config.provider)
   --dry-run              Run the pipeline but write nothing
   --mock                 Use scripted fixture responses (no API calls; implies --dry-run)
   --config <path>        Alternative config.json
   -h, --help             Show this help
 
-Credentials: ANTHROPIC_API_KEY in the environment or in a gitignored .env
-(tools/puzzle-pipeline/.env or the repo root).`;
+Credentials: with provider "auto" (the default) the pipeline uses the
+Anthropic SDK when ANTHROPIC_API_KEY is set (environment or a gitignored .env in
+tools/puzzle-pipeline or the repo root) and otherwise the local Claude Code
+login through \`claude -p\` (sign in once with \`claude auth login\`).`;
 
 function parsePositiveInt(
 	value: string | undefined,
@@ -81,6 +89,7 @@ async function main(): Promise<number> {
 			"solver-model": { type: "string" },
 			"judge-model": { type: "string" },
 			"judge-mode": { type: "string" },
+			provider: { type: "string" },
 			"dry-run": { type: "boolean", default: false },
 			mock: { type: "boolean", default: false },
 			config: { type: "string" },
@@ -126,8 +135,17 @@ async function main(): Promise<number> {
 		}
 		overrides.judgeMode = mode.data;
 	}
+	if (values.provider !== undefined) {
+		const name = ProviderNameSchema.safeParse(values.provider);
+		if (!name.success) {
+			throw new ConfigError(
+				`--provider must be one of anthropic-sdk, claude-code, auto.`,
+			);
+		}
+		overrides.provider = name.data;
+	}
 
-	const config = loadConfig({
+	let config = loadConfig({
 		overrides,
 		...(values.config ? { configPath: values.config } : {}),
 	});
@@ -149,7 +167,10 @@ async function main(): Promise<number> {
 		for (const file of loaded) {
 			console.log(`Loaded ${file}`);
 		}
-		provider = createAnthropicProvider();
+		const providerName = resolveProviderName(config.provider, process.env);
+		console.log(`Provider: ${describeProvider(providerName)}`);
+		provider = createProvider(providerName);
+		config = { ...config, provider: providerName };
 	}
 
 	const deps: PipelineDeps = {

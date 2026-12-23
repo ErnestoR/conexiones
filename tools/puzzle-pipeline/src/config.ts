@@ -14,6 +14,15 @@ const EffortSchema = z.enum(["low", "medium", "high", "xhigh", "max"]);
 export const JudgeModeSchema = z.enum(["always", "on-uncertainty", "never"]);
 export type JudgeMode = z.infer<typeof JudgeModeSchema>;
 
+/** Which implementation answers completions; `auto` resolves at startup (see `provider/select.ts`). */
+export const ProviderNameSchema = z.enum([
+	"anthropic-sdk",
+	"claude-code",
+	"auto",
+]);
+export type ProviderName = z.infer<typeof ProviderNameSchema>;
+export type ResolvedProviderName = Exclude<ProviderName, "auto">;
+
 const RoleConfigSchema = z.object({
 	model: z.string().min(1),
 	effort: EffortSchema,
@@ -51,6 +60,7 @@ export type ScoringConfig = z.infer<typeof ScoringConfigSchema>;
 export const PipelineConfigSchema = z.object({
 	batchSize: z.number().int().positive(),
 	maxAttempts: z.number().int().positive(),
+	provider: ProviderNameSchema.default("auto"),
 	paths: z.object({
 		puzzles: z.string().min(1),
 		generation: z.string().min(1),
@@ -83,6 +93,7 @@ export interface ResolvedConfig extends PipelineConfig {
 export interface ConfigOverrides {
 	batchSize?: number;
 	maxAttempts?: number;
+	provider?: ProviderName;
 	model?: string;
 	architectModel?: string;
 	solverModel?: string;
@@ -148,6 +159,7 @@ export function resolveConfig(
 		...config,
 		batchSize: overrides.batchSize ?? config.batchSize,
 		maxAttempts: overrides.maxAttempts ?? config.maxAttempts,
+		provider: overrides.provider ?? config.provider,
 		roles,
 		packageDir: options.packageDir,
 		configPath: options.configPath,

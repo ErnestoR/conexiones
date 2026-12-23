@@ -48,5 +48,13 @@
 			"tailwindDirectives": true
 		}
 	},
-	"tailwind": { "mergeFunctions": ["clsx", "cn"], "variantFunctions": ["cva"] }
+	"tailwind": { "mergeFunctions": ["clsx", "cn"], "variantFunctions": ["cva"] },
+	"overrides": [
+		{
+			// Machine-written data: the pipeline serializes with one entry per line,
+			// so the formatter must not collapse short arrays onto one line here.
+			"includes": ["puzzles/**", "generation/**"],
+			"json": { "formatter": { "expand": "always" } }
+		}
+	]
 }
