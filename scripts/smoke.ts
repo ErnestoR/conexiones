@@ -8,7 +8,15 @@ import { createServer } from "node:http";
 import { extname, join, normalize } from "node:path";
 import { type Browser, chromium, type Locator, type Page } from "playwright";
 import { BOUNCE_TOTAL_MS, MOTION } from "../src/components/motion.ts";
-import { playablePuzzles, puzzleSchema } from "../src/data/schema.ts";
+import {
+	DIFFICULTY_TIERS,
+	type DifficultyTier,
+	type Puzzle,
+	playablePuzzles,
+	puzzleSchema,
+	TIER_NAMES,
+	TIER_SLUGS,
+} from "../src/data/schema.ts";
 
 const BASE = "/conexiones";
 const ROOT = join(import.meta.dirname, "..", "dist", "client");
@@ -88,6 +96,21 @@ async function until(
 	throw new Error(`✖ timed out waiting for ${what}`);
 }
 
+/** Polls until `locator` matches exactly `expected` elements. */
+async function untilCount(
+	locator: Locator,
+	expected: number,
+	what: string,
+): Promise<void> {
+	for (let i = 0; i < 100; i++) {
+		if ((await locator.count()) === expected) return;
+		await sleep(50);
+	}
+	throw new Error(
+		`✖ timed out waiting for ${what} to have ${expected} item(s), got ${await locator.count()}`,
+	);
+}
+
 /** Holds every running animation (moves, shakes, CSS transitions) at `ms` so a screenshot can look at it. */
 async function holdAnimationsAt(page: Page, ms: number): Promise<void> {
 	await page.evaluate((at) => {
@@ -161,14 +184,49 @@ const puzzle = firstPlayable;
 const other = playable[1] ?? puzzle;
 const missingId = Math.max(...allPuzzles.map((p) => p.id)) + 1;
 const [yellow, green, blue, purple] = puzzle.groups;
+/** Playable puzzles per tier; a tier may be empty, and the archive journey asserts that too. */
+const byTier: Record<DifficultyTier, Puzzle[]> = {
+	easy: [],
+	medium: [],
+	hard: [],
+};
+for (const p of playable) byTier[p.difficulty].push(p);
+const populatedTiers = DIFFICULTY_TIERS.filter((t) => byTier[t].length > 0);
+const emptyTiers = DIFFICULTY_TIERS.filter((t) => byTier[t].length === 0);
+/** The chip for a tier reads `Fácil`, `Media`, `Difícil`. */
+const chipFor = (tier: DifficultyTier) =>
+	new RegExp(`^${TIER_NAMES[tier]}$`, "i");
+const meterName = (tier: DifficultyTier) => `Dificultad: ${TIER_NAMES[tier]}`;
 console.log(
-	`Using puzzle #${puzzle.id} (${playable.length} playable of ${allPuzzles.length} files)`,
+	`Using puzzle #${puzzle.id} (${playable.length} playable of ${allPuzzles.length} files; ${DIFFICULTY_TIERS.map(
+		(t) => `${t}: ${byTier[t].map((p) => p.id).join(",") || "none"}`,
+	).join(", ")})`,
 );
+
+/** Asserts the tier meter in `scope`: its name, its tier, and one lit bar per tier step. */
+async function expectMeter(scope: Page | Locator, tier: DifficultyTier) {
+	const meter = scope.getByRole("img", { name: meterName(tier), exact: true });
+	await meter.waitFor();
+	expect(
+		(await meter.getAttribute("data-tier")) === tier,
+		`the meter should carry tier ${tier}`,
+	);
+	const bars = await meter
+		.locator("[data-lit]")
+		.evaluateAll((els) => els.map((el) => el.getAttribute("data-lit")));
+	const lit = bars.filter((value) => value === "true").length;
+	expect(
+		bars.length === 3 && lit === DIFFICULTY_TIERS.indexOf(tier) + 1,
+		`a ${tier} meter should light ${DIFFICULTY_TIERS.indexOf(tier) + 1} of 3 bars, got ${lit} of ${bars.length}`,
+	);
+	return meter;
+}
 
 await new Promise<void>((resolve) => server.listen(PORT, resolve));
 const browser = await chromium.launch();
 try {
 	await mainJourneys(browser);
+	await tierHeaderShots(browser);
 	await reducedMotionJourney(browser);
 	if (VIDEO_DIR) await recordClip(browser);
 	console.log("✔ smoke passed");
@@ -228,6 +286,24 @@ async function mainJourneys(browser: Browser) {
 		.getByRole("heading", { name: `Rompecabezas #${puzzle.id}`, exact: true })
 		.waitFor();
 	console.log("✔ prerendered deep link works");
+
+	// The tier meter sits next to the heading, named for assistive tech, with the tier's name beside it.
+	const headerMeter = await expectMeter(page, puzzle.difficulty);
+	expect(
+		(await headerMeter.innerText()).trim() === TIER_NAMES[puzzle.difficulty],
+		"the header meter should print the tier's name",
+	);
+	const headingBox = await boxOf(
+		page.getByRole("heading", { name: `Rompecabezas #${puzzle.id}` }),
+	);
+	const meterBox = await boxOf(headerMeter);
+	expect(
+		Math.abs(
+			meterBox.y + meterBox.height / 2 - (headingBox.y + headingBox.height / 2),
+		) < 8 && meterBox.x > headingBox.x + headingBox.width,
+		"the meter should sit on the heading's line, to its right",
+	);
+	console.log(`✔ puzzle header shows the ${puzzle.difficulty} tier meter`);
 
 	// SPA fallback: an unknown path gets 404.html and the client router takes over.
 	expectFallback = true;
@@ -486,6 +562,7 @@ async function mainJourneys(browser: Browser) {
 		"the end screen should not render emoji squares",
 	);
 	await dialog.getByText(purple.explanation, { exact: true }).waitFor();
+	await expectMeter(dialog, puzzle.difficulty);
 	const endScreen = await snap(page, "end-screen.png", "screen");
 	await dialog.getByRole("button", { name: "Compartir" }).click();
 	const toast = page.getByText("Resultado copiado", { exact: true });
@@ -505,11 +582,11 @@ async function mainJourneys(browser: Browser) {
 	const shared = await page.evaluate(() => navigator.clipboard.readText());
 	expect(
 		shared ===
-			`Conexiones #${puzzle.id}\n🟨🟨🟨🟨\n🟩🟩🟩🟦\n🟩🟩🟩🟩\n🟦🟦🟦🟦\n🟪🟪🟪🟪\nhttps://ernestor.github.io/conexiones/`,
-		`shared text should keep the emoji grid, got ${JSON.stringify(shared)}`,
+			`Conexiones #${puzzle.id}\nDificultad: ${TIER_NAMES[puzzle.difficulty]}\n🟨🟨🟨🟨\n🟩🟩🟩🟦\n🟩🟩🟩🟩\n🟦🟦🟦🟦\n🟪🟪🟪🟪\nhttps://ernestor.github.io/conexiones/`,
+		`shared text should name the tier and keep the emoji grid, got ${JSON.stringify(shared)}`,
 	);
 	console.log(
-		`✔ end screen shows flat squares, share text keeps emoji (${endScreen})`,
+		`✔ end screen shows the tier meter and flat squares, share text names the tier and keeps emoji (${endScreen})`,
 	);
 	console.log(`✔ win celebrates before the end screen (${win})`);
 
@@ -543,7 +620,146 @@ async function mainJourneys(browser: Browser) {
 	for (const group of groups)
 		await page.getByText(group.category, { exact: true }).first().waitFor();
 	console.log("✔ loss reveals every group without confetti");
+
+	// Archive filter: chips drive ?dificultad=…, the list, the meters and Aleatorio follow it, and the URL survives a reload.
+	await page.goto(`${ORIGIN}${BASE}/archivo`);
+	const archiveRows = page
+		.getByRole("list", { name: "Rompecabezas" })
+		.getByRole("listitem");
+	const filters = page.getByRole("group", { name: "Filtrar por dificultad" });
+	const chipTodos = filters.getByRole("button", { name: "Todos", exact: true });
+	await archiveRows.first().waitFor();
+	expect(
+		(await archiveRows.count()) === playable.length,
+		"Todos should list every playable puzzle",
+	);
+	await filters.getByRole("button", { name: "Todos", pressed: true }).waitFor();
+	for (const p of playable)
+		await expectMeter(
+			page.getByRole("link", {
+				name: new RegExp(`^Rompecabezas #${p.id}(?!\\d)`),
+			}),
+			p.difficulty,
+		);
+	let shot: string | null = null;
+	for (const tier of populatedTiers) {
+		await filters.getByRole("button", { name: chipFor(tier) }).click();
+		await page.waitForURL(
+			(url) => url.searchParams.get("dificultad") === TIER_SLUGS[tier],
+		);
+		await untilCount(archiveRows, byTier[tier].length, `the ${tier} list`);
+		expect(
+			(await archiveRows.count()) === byTier[tier].length,
+			`${tier} should list ${byTier[tier].length} puzzle(s)`,
+		);
+		expect(
+			(await archiveRows
+				.getByRole("img", { name: meterName(tier), exact: true })
+				.count()) === byTier[tier].length,
+			`every ${tier} row should carry a ${tier} meter`,
+		);
+		expect(
+			(await filters
+				.getByRole("button", { name: chipFor(tier) })
+				.getAttribute("aria-pressed")) === "true",
+			`${tier} should be the pressed chip`,
+		);
+		expect(
+			(await chipTodos.getAttribute("aria-pressed")) === "false",
+			"Todos should not stay pressed under a filter",
+		);
+		if (shot === null && byTier[tier].length < playable.length)
+			shot = await snap(page, "archive-filter.png", "screen");
+	}
+	if (shot === null) shot = await snap(page, "archive-filter.png", "screen");
+	// Reload keeps the filter from the URL.
+	const lastTier = populatedTiers[populatedTiers.length - 1] as DifficultyTier;
+	await page.reload();
+	// The prerendered list is unfiltered; the filter applies once the client hydrates.
+	await untilCount(
+		archiveRows,
+		byTier[lastTier].length,
+		"the filtered list after a reload",
+	);
+	// Aleatorio opens a puzzle of the filtered tier.
+	await page.getByRole("button", { name: "Aleatorio" }).click();
+	await page.waitForURL(/\/rompecabezas\/\d+$/);
+	const openedId = Number(page.url().split("/").pop());
+	expect(
+		byTier[lastTier].some((p) => p.id === openedId),
+		`Aleatorio under ${lastTier} should open a ${lastTier} puzzle, opened #${openedId}`,
+	);
+	// A tier with no puzzles yet says so, and Aleatorio has nothing to pick.
+	const emptyTier = emptyTiers[0];
+	if (emptyTier) {
+		await page.goto(
+			`${ORIGIN}${BASE}/archivo?dificultad=${TIER_SLUGS[emptyTier]}`,
+		);
+		await page
+			.getByText(
+				`Todavía no hay rompecabezas de dificultad ${TIER_NAMES[emptyTier]}.`,
+				{ exact: true },
+			)
+			.waitFor();
+		expect(
+			await page.getByRole("button", { name: "Aleatorio" }).isDisabled(),
+			"Aleatorio should be disabled on an empty tier",
+		);
+		console.log(`✔ archive explains an empty tier (${emptyTier})`);
+	} else {
+		console.log("· every tier has puzzles; empty-tier copy not exercised");
+	}
+	// An unknown value means no filter.
+	await page.goto(`${ORIGIN}${BASE}/archivo?dificultad=brutal`);
+	await filters.getByRole("button", { name: "Todos", pressed: true }).waitFor();
+	expect(
+		(await archiveRows.count()) === playable.length,
+		"an unknown dificultad value should list every puzzle",
+	);
+	console.log(`✔ archive filters by tier through the URL (${shot})`);
 	await context.close();
+}
+
+/** One phone-width shot of the puzzle header per tier that has a puzzle, light and dark, in fresh contexts (no saved games). */
+async function tierHeaderShots(browser: Browser) {
+	for (const colorScheme of ["light", "dark"] as const) {
+		const context = await browser.newContext({
+			viewport: PHONE,
+			deviceScaleFactor: 2,
+			colorScheme,
+		});
+		const page = await context.newPage();
+		page.on("pageerror", (error) => {
+			throw error;
+		});
+		await tierHeaderShotsIn(page, colorScheme === "dark" ? "-dark" : "");
+		await context.close();
+	}
+}
+
+async function tierHeaderShotsIn(page: Page, suffix: string) {
+	for (const tier of populatedTiers) {
+		const sample = byTier[tier][0] as Puzzle;
+		await page.goto(`${ORIGIN}${BASE}/rompecabezas/${sample.id}`);
+		await page
+			.getByRole("heading", { name: `Rompecabezas #${sample.id}`, exact: true })
+			.waitFor();
+		await expectMeter(page, tier);
+		const firstTile = await boxOf(
+			page.getByLabel("Tablero").getByRole("button").first(),
+		);
+		const path = join(EVIDENCE_DIR, `header-${tier}${suffix}.png`);
+		await page.screenshot({
+			path,
+			clip: {
+				x: 0,
+				y: 0,
+				width: PHONE.width,
+				height: Math.ceil(firstTile.y + firstTile.height + 8),
+			},
+		});
+		console.log(`✔ ${tier} header captured from #${sample.id} (${path})`);
+	}
 }
 
 /** With prefers-reduced-motion the same solve happens with no movement at all. */
