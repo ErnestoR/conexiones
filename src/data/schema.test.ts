@@ -144,3 +144,19 @@ describe("validatePuzzleFiles", () => {
 		]);
 	});
 });
+
+describe("playablePuzzles", () => {
+	it("uses placeholders only while no real puzzle exists", async () => {
+		const { isPlaceholderId, playablePuzzles } = await import("./schema");
+		expect(isPlaceholderId(899)).toBe(false);
+		expect(isPlaceholderId(900)).toBe(true);
+		expect(isPlaceholderId(999)).toBe(true);
+		expect(isPlaceholderId(1000)).toBe(false);
+		const placeholders = [{ id: 901 }, { id: 902 }];
+		expect(playablePuzzles(placeholders)).toEqual(placeholders);
+		expect(playablePuzzles([{ id: 1 }, ...placeholders, { id: 2 }])).toEqual([
+			{ id: 1 },
+			{ id: 2 },
+		]);
+	});
+});

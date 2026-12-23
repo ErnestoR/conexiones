@@ -1,4 +1,4 @@
-import { type Puzzle, puzzleSchema } from "./schema";
+import { type Puzzle, playablePuzzles, puzzleSchema } from "./schema";
 
 /**
  * Every puzzle in `puzzles/*.json`, sorted by file name. The daily puzzle
@@ -10,6 +10,8 @@ const files = import.meta.glob("../../puzzles/*.json", {
 	import: "default",
 });
 
-export const puzzles: readonly Puzzle[] = Object.keys(files)
-	.sort((a, b) => a.localeCompare(b))
-	.map((path) => puzzleSchema.parse(files[path]));
+export const puzzles: readonly Puzzle[] = playablePuzzles(
+	Object.keys(files)
+		.sort((a, b) => a.localeCompare(b))
+		.map((path) => puzzleSchema.parse(files[path])),
+);

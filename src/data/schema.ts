@@ -79,6 +79,25 @@ export function idFromFilename(file: string): number | null {
 	return match?.[2] ? Number(match[2]) : null;
 }
 
+/** Ids 900-999 are development placeholders; the real set uses lower numbers. */
+export const PLACEHOLDER_IDS = { min: 900, max: 999 } as const;
+
+export function isPlaceholderId(id: number): boolean {
+	return id >= PLACEHOLDER_IDS.min && id <= PLACEHOLDER_IDS.max;
+}
+
+/**
+ * The puzzles players get. Placeholders are only used while there are no real
+ * puzzles, so the development set keeps working and disappears on its own once
+ * the real set lands.
+ */
+export function playablePuzzles<T extends { id: number }>(
+	all: readonly T[],
+): readonly T[] {
+	const real = all.filter((p) => !isPlaceholderId(p.id));
+	return real.length > 0 ? real : all;
+}
+
 export function filenameForId(id: number): string {
 	return `${String(id).padStart(3, "0")}.json`;
 }
