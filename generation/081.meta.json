@@ -1,0 +1,702 @@
+{
+	"id": 81,
+	"createdAt": "2026-12-24T18:55:50.234Z",
+	"runId": "2026-12-24T18-52-58Z-9gwu",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "fa1a5846b0c718ca8e4cec0bfe7b9cb80ab109f543ffd874c12c46be80b5e3d1"
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 88.3,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 19666,
+			"cacheReadInputTokens": 11963,
+			"cacheCreationInputTokens": 16051
+		},
+		"costUsd": 0.524153,
+		"latencyMs": 171284
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T18:52:58.927Z",
+			"finishedAt": "2026-12-24T18:55:34.110Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 14892,
+					"cacheReadInputTokens": 5294,
+					"cacheCreationInputTokens": 6623
+				},
+				"costUsd": 0.351891,
+				"latencyMs": 128647,
+				"requestId": "3957e1d4-f5c1-4667-ae90-313a3d01be47",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"🕊",
+					"🎯",
+					"🪄",
+					"🍋",
+					"🦉",
+					"🧱",
+					"🌼",
+					"🎠",
+					"🍾",
+					"🧸",
+					"🚂",
+					"🪛",
+					"🎡",
+					"👓",
+					"🪳",
+					"🦜"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "En la feria",
+						"mechanic": "Categoría visual y semántica: cosas que se encuentran en un mismo lugar",
+						"words": [
+							"🎡",
+							"🎠",
+							"🎯",
+							"🧸"
+						],
+						"explanation": "En la feria te subes a la rueda de la fortuna y al carrusel, pruebas puntería con los dardos (el tiro al blanco) y, si ganas, te llevas un peluche."
+					},
+					{
+						"difficulty": "green",
+						"category": "En el mundo de Harry Potter",
+						"mechanic": "Referencia cultural: elementos icónicos de una misma historia",
+						"words": [
+							"🦉",
+							"🪄",
+							"👓",
+							"🚂"
+						],
+						"explanation": "La lechuza Hedwig (también la llaman búho), la varita mágica, los lentes redondos de Harry y el tren (o locomotora) que lleva a Hogwarts."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Le dan apellido a un color",
+						"mechanic": "Expresión para completar: el nombre del dibujo va después de un color",
+						"words": [
+							"🧱",
+							"🍾",
+							"🦜",
+							"🍋"
+						],
+						"explanation": "El nombre de cada dibujo completa un tono: rojo ladrillo, verde botella, verde perico y verde limón. La botella es de champaña y al perico también se le dice loro, pero los tonos se llaman verde botella y verde perico."
+					},
+					{
+						"difficulty": "purple",
+						"category": "También son cocteles",
+						"mechanic": "Doble significado: el nombre del dibujo es también el de una bebida preparada",
+						"words": [
+							"🕊",
+							"🌼",
+							"🪛",
+							"🪳"
+						],
+						"explanation": "Sus nombres se piden en la barra: paloma (tequila con refresco de toronja), margarita (tequila, licor de naranja y limón), desarmador (vodka con jugo de naranja; en otros países, destornillador) y cucaracha (tequila con licor de café, servido en llamas)."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Aves",
+						"words": [
+							"🦉",
+							"🕊",
+							"🦜"
+						],
+						"type": "near-miss",
+						"explanation": "Lechuza, paloma y perico son las únicas tres aves del tablero. No hay una cuarta, y cada una pertenece a un grupo distinto."
+					},
+					{
+						"apparentCategory": "En un bar",
+						"words": [
+							"🍾",
+							"🍋",
+							"🎯"
+						],
+						"type": "near-miss",
+						"explanation": "La botella, el limón y los dardos arman un bar, pero falta el cuarto elemento. La pista del bar sirve para otro grupo: los nombres de los cocteles."
+					},
+					{
+						"apparentCategory": "Juguetes",
+						"words": [
+							"🚂",
+							"🧸",
+							"🪄",
+							"🎯"
+						],
+						"type": "false-group",
+						"explanation": "Tren, peluche, varita y dardos podrían salir de un baúl de juguetes, pero elegirlos deja incompletos los grupos de la feria y de Harry Potter."
+					},
+					{
+						"apparentCategory": "Animales con alas",
+						"words": [
+							"🦉",
+							"🕊",
+							"🦜",
+							"🪳"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro tienen alas, pero juntarlos rompe tres grupos: Harry Potter, los colores y los cocteles."
+					},
+					{
+						"apparentCategory": "Aves o el acto de un mago",
+						"words": [
+							"🕊"
+						],
+						"type": "ambiguous",
+						"explanation": "La paloma parece ir con las aves o salir de la manga de un mago junto a la varita, pero aquí es un coctel."
+					},
+					{
+						"apparentCategory": "Juguetes o paseos de feria",
+						"words": [
+							"🚂"
+						],
+						"type": "ambiguous",
+						"explanation": "El tren puede ser un juguete o el trenecito de la feria, pero hace falta para completar el mundo de Harry Potter."
+					},
+					{
+						"apparentCategory": "Juguetes o el acto de un mago",
+						"words": [
+							"🪄"
+						],
+						"type": "ambiguous",
+						"explanation": "La varita sugiere un espectáculo de magia o un juguete, pero va con la lechuza, los lentes y el tren."
+					},
+					{
+						"apparentCategory": "Bar o ingredientes de un coctel",
+						"words": [
+							"🍋"
+						],
+						"type": "ambiguous",
+						"explanation": "El limón es ingrediente de la margarita y acompaña a la paloma, pero no da nombre a un coctel: da nombre a un tono de verde."
+					},
+					{
+						"apparentCategory": "Construcción y reparaciones",
+						"words": [
+							"🪛",
+							"🧱"
+						],
+						"type": "red-herring",
+						"explanation": "El desarmador y el ladrillo sugieren una obra, pero no hay más piezas que completen esa idea."
+					},
+					{
+						"apparentCategory": "Herramienta",
+						"words": [
+							"🪛"
+						],
+						"type": "reinterpretation",
+						"explanation": "El desarmador deja de ser una herramienta cuando se lee su nombre como el del coctel de vodka con jugo de naranja."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.88,
+					"editorialNotes": "Las tres aves se reparten en tres grupos, así que la primera corazonada no se completa. El tren cabría en la feria, pero ningún elemento de la feria puede ocupar su lugar en Harry Potter. El limón y la botella rondan el tema del bar sin ser nombres de cocteles, por lo que no compiten con el grupo morado. La cucaracha es el coctel menos universal, pero paloma, margarita y desarmador sostienen el patrón. Solo se reutiliza un pictograma de rompecabezas anteriores: la cucaracha."
+				},
+				"labels": [
+					{
+						"glyph": "🕊",
+						"label": "paloma"
+					},
+					{
+						"glyph": "🎯",
+						"label": "dardos"
+					},
+					{
+						"glyph": "🪄",
+						"label": "varita"
+					},
+					{
+						"glyph": "🍋",
+						"label": "limón"
+					},
+					{
+						"glyph": "🦉",
+						"label": "lechuza"
+					},
+					{
+						"glyph": "🧱",
+						"label": "ladrillo"
+					},
+					{
+						"glyph": "🌼",
+						"label": "margarita"
+					},
+					{
+						"glyph": "🎠",
+						"label": "carrusel"
+					},
+					{
+						"glyph": "🍾",
+						"label": "botella"
+					},
+					{
+						"glyph": "🧸",
+						"label": "peluche"
+					},
+					{
+						"glyph": "🚂",
+						"label": "tren"
+					},
+					{
+						"glyph": "🪛",
+						"label": "desarmador"
+					},
+					{
+						"glyph": "🎡",
+						"label": "rueda de la fortuna"
+					},
+					{
+						"glyph": "👓",
+						"label": "lentes"
+					},
+					{
+						"glyph": "🪳",
+						"label": "cucaracha"
+					},
+					{
+						"glyph": "🦜",
+						"label": "perico"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:79:1",
+			"board": [
+				"🪳",
+				"🪄",
+				"🍾",
+				"🦉",
+				"🦜",
+				"🧸",
+				"🎡",
+				"🌼",
+				"🪛",
+				"🚂",
+				"🕊",
+				"🎠",
+				"👓",
+				"🍋",
+				"🧱",
+				"🎯"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2235,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 766
+				},
+				"costUsd": 0.051247,
+				"latencyMs": 17925,
+				"requestId": "a3c64784-ad8c-4d95-a125-c956db1a5691",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🎡",
+							"🎠",
+							"🎯",
+							"🧸"
+						],
+						"category": "En la feria",
+						"explanation": "Rueda de la fortuna, carrusel, tiro al blanco y el oso de peluche que se gana como premio.",
+						"confidence": 0.9,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🪄",
+							"🦉",
+							"👓",
+							"🚂"
+						],
+						"category": "Harry Potter",
+						"explanation": "Varita mágica, lechuza (Hedwig), lentes redondos y el Expreso de Hogwarts.",
+						"confidence": 0.92,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🌼",
+							"🕊",
+							"🪛",
+							"🪳"
+						],
+						"category": "Cocteles y bebidas preparadas",
+						"explanation": "Margarita, paloma, desarmador (vodka con jugo de naranja) y cucaracha (trago flameado de tequila y licor de café).",
+						"confidence": 0.93,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"🍾",
+							"🦜",
+							"🍋",
+							"🧱"
+						],
+						"category": "Dan nombre a tonos de color",
+						"explanation": "Verde botella, verde perico, verde (o amarillo) limón y rojo ladrillo.",
+						"confidence": 0.88,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.9,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"🦉",
+							"🦜",
+							"🕊"
+						],
+						"apparentCategory": "Aves",
+						"whyRejected": "Solo hay tres aves; cada una pertenece a otro grupo (Harry Potter, colores, cocteles)."
+					},
+					{
+						"words": [
+							"🎡",
+							"🎠",
+							"🎯",
+							"🚂"
+						],
+						"apparentCategory": "Feria o parque de diversiones",
+						"whyRejected": "El trenecito encaja en la feria, pero entonces el oso de peluche queda sin grupo: no encaja en Harry Potter, colores ni cocteles."
+					},
+					{
+						"words": [
+							"🧸",
+							"🚂",
+							"🎯",
+							"🪄"
+						],
+						"apparentCategory": "Juguetes",
+						"whyRejected": "Deja a Harry Potter con solo búho y lentes, y a la feria con solo rueda y carrusel."
+					},
+					{
+						"words": [
+							"🍾",
+							"🌼",
+							"🕊",
+							"🪛"
+						],
+						"apparentCategory": "Bebidas alcohólicas",
+						"whyRejected": "La champaña es un vino, no un coctel, y la cucaracha quedaría sin grupo; la botella funciona como tono de verde."
+					},
+					{
+						"words": [
+							"🪄",
+							"🦉",
+							"👓",
+							"🧱"
+						],
+						"apparentCategory": "Harry Potter (muro del andén 9¾)",
+						"whyRejected": "El ladrillo es una asociación más débil que el tren y hace falta para completar los tonos de color."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "🪳",
+						"reason": "La cucaracha como trago es menos conocida que margarita, paloma o desarmador, sobre todo fuera de México."
+					},
+					{
+						"word": "🪛",
+						"reason": "El coctel se llama «desarmador» en México y «destornillador» en otros países; el nombre del pictograma varía por región."
+					}
+				],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Ambigüedades de nombre: 🍾 puede leerse «champaña» y debe leerse «botella»; 🦜 puede ser «loro» y debe ser «perico»; 🌼 puede ser solo «flor» y debe ser «margarita»; 🍋 se ve amarillo, pero en México «verde limón» es lo habitual. 🧸 es el elemento menos directo de la feria (premio, no atracción). El grupo de colores mezcla verdes con un rojo, así que la regla debe ser «tonos de color», no «verde ___»."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "En la feria",
+						"solverCategory": "En la feria",
+						"solverConfidence": 0.9,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "En el mundo de Harry Potter",
+						"solverCategory": "Harry Potter",
+						"solverConfidence": 0.92,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "También son cocteles",
+						"solverCategory": "Cocteles y bebidas preparadas",
+						"solverConfidence": 0.93,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Le dan apellido a un color",
+						"solverCategory": "Dan nombre a tonos de color",
+						"solverConfidence": 0.88,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"🪳"
+						],
+						"reason": "La cucaracha como trago es menos conocida que margarita, paloma o desarmador, sobre todo fuera de México."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"🪛"
+						],
+						"reason": "El coctel se llama «desarmador» en México y «destornillador» en otros países; el nombre del pictograma varía por región."
+					}
+				],
+				"solverConfidence": 0.9,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 934,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 7133
+				},
+				"costUsd": 0.076186,
+				"latencyMs": 8590,
+				"requestId": "32a212ad-f408-4783-9bd6-43831d0fed33",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 90,
+					"solutionUniqueness": 93,
+					"misdirectionQuality": 82,
+					"categoryOriginality": 84,
+					"difficultyProgression": 84,
+					"vocabularyAccessibility": 84
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Strong medium puzzle; all four groups can stay. The blind solver recovered the exact partition and no alternative complete solution holds up: 🚂 could join the fair, but then 🧸 has no home in Harry Potter, colors or cocktails.\n\nStrengths: the three birds (🦉, 🕊, 🦜) are split across three groups, and 🪳 extends them to a tempting false four of winged animals. The bar theme (🍾, 🍋, 🎯) interferes well with the cocktail group. Blue and purple both depend on the Spanish names and use different mechanics.\n\nWeaknesses, all minor:\n1. Purple: 🪳 \"cucaracha\" is the least known cocktail outside Mexico, and 🪛 is \"desarmador\" in Mexico but \"destornillador\" elsewhere (the drink's name changes with it, so the rule survives). This is tolerable because \"paloma\" and \"margarita\" are clear, but \"paloma\" is also mostly a Mexican drink. If revising, replace 🪳 with a more widely known drink name, while checking that the winged-animals false group is not lost without a substitute.\n2. Blue: 🍾 is likely to be read as \"champaña\" and 🦜 as \"loro\", while the rule needs \"botella\" and \"perico\". The explanation already covers both. Three greens and one red make the set slightly uneven, and the category title \"Le dan apellido a un color\" is a little oblique; \"Dan nombre a un tono: verde ___, rojo ___\" would be clearer.\n3. Yellow: 🧸 is a prize rather than an attraction, and 🎯 looks like a target, so the label \"tiro al blanco\" would suit the picture and the fair better than \"dardos\".\n4. The toy false group (🚂, 🧸, 🪄, 🎯) is plausible but weaker than the birds, since 🪄 is not a typical toy."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 90,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 82,
+					"categoryOriginality": 84,
+					"difficultyProgression": 84,
+					"vocabularyAccessibility": 84
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 88.3,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 18061,
+				"cacheReadInputTokens": 9516,
+				"cacheCreationInputTokens": 14522
+			},
+			"costUsd": 0.479324,
+			"latencyMs": 155162
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1605,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1529
+					},
+					"costUsd": 0.044829,
+					"latencyMs": 16122,
+					"requestId": "c9b7a690-8705-4439-81b0-731e0d497829",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Te esperan entre luces, música y olor a algodón de azúcar."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Son parte de la historia de un niño que dormía bajo una escalera."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Al comprar pintura, sus nombres ayudan a explicar cuál quieres."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Por sus nombres no lo creerías, pero hay quien brinda con ellos."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1605,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1529
+		},
+		"costUsd": 0.044829,
+		"latencyMs": 16122
+	}
+}
