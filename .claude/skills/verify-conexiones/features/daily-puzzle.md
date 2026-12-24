@@ -1,26 +1,29 @@
-# Daily puzzle
+# Daily puzzles and locks
 
-The home page shows today's puzzle, chosen by the player's local calendar date from the schedule in `puzzles/rotation.json` (`dailyPuzzleId` in `src/game/daily.ts`), unless an event puzzle has that date (see [themes.md](./themes.md)). The deploy adds new ordinary puzzles to that schedule.
+Each puzzle opens on the `date` in its file, at midnight where the player is, and stays open. The home page shows the puzzles of today's date, at most one of each type, or those of the latest date before it when today has none (`currentDate` and `puzzlesOn` in `src/game/daily.ts`).
 
 ## Sub-features
 
-- Heading `Rompecabezas de hoy · #<id>`, with the tier meter beside it (see [difficulty.md](./difficulty.md)).
-- Skeleton while the client decides which puzzle is today's (the route is prerendered; only the game inside it is client-only).
-- The same save is shared with the puzzle's own page, and only daily results move the streaks.
-- `Hoy` badge on the same puzzle in the archive.
-- On the date of an event puzzle, that puzzle instead of the scheduled one, which loses its turn; the other days do not move.
-- An app left open shows the new day's puzzle when the player comes back to it, never at midnight during a game (`useToday`, `resumedAppJourney`).
-- A puzzle without a day yet is in the archive and has its page, but is nobody's daily puzzle until its deploy schedules it.
+- Heading `Rompecabezas de hoy · #<id>`, with the tier meter beside it (see [difficulty.md](./difficulty.md)). On a day without puzzles it is `Rompecabezas #<id>`, with `Hoy no hay rompecabezas nuevos: juega los del …` above.
+- The board starts on the day's first puzzle that is not finished, in the order easy, medium, hard, pictogram.
+- Day switch, under the heading when the day has more than one: a link per puzzle with its mark, type and result. On the home page it changes the board (`?numero=<id>`); on a puzzle's own page it goes to the other one's page. The end screen offers the next unfinished one, `Siguiente: Media`.
+- Skeleton while the client decides what today is (the routes are prerendered; only the game inside them is client-only).
+- Locked puzzle: its number, meter, theme and `Se abre a la medianoche, al empezar el …`. The board takes its place at midnight, without loading. No built page has a puzzle's words, locked or not.
+- Home page at midnight: the board stays, and `¡Ya se abrieron los del …!` with a `Jugar` button appears. Coming back to an open app shows the new day by itself (`useDayInPlay`).
+- Streak: the first win of the day adds one; a loss resets it only once the day has nothing left to win.
+- `Hoy` badge in the archive on every puzzle dated today.
 
 ## How to get to it (user POV)
 
-Open `/conexiones/`. The nav link `Hoy` returns here.
+Open `/conexiones/`. The nav link `Hoy` returns here. For a lock, open `/conexiones/rompecabezas/<id>` of a puzzle with a later date (`pnpm schedule:puzzles` lists them).
 
 ## Driving it with Playwright
 
-`page.goto(origin + "/conexiones/")`, then `getByRole("heading", { name: /Rompecabezas de hoy · #\d+/ }).waitFor()` and count `getByLabel("Tablero").getByRole("button")` (16).
+`pnpm smoke days`. `dailyPuzzlesJourney` pins every kind of day; `lockedJourney` opens each locked link both ways (its own page and `404.html`) and compares all built pages: with their numbers taken out, only two may differ, text and pictograms; `midnightJourney` starts seconds before midnight on a locked page, the home page and the archive; `timeZoneJourney` uses four `timezoneId`s; `daySwitchJourney` plays through the switch.
 
 ## Gotchas
 
 - The prerendered HTML has a skeleton where the board goes; assertions must wait for hydration.
-- Which puzzle is "today" depends on the machine's date, so assert on the pattern, or pin a date with `page.clock.setFixedTime` and expect `dailyPuzzleId(rotation, events, dayOf("2026-12-31"))`. `dailyRotationJourney` does this for the first day of every entry, the day before it, the start of the next turn, and the days around every event. `pnpm schedule:puzzles` prints the coming days.
+- What "today" shows depends on the date, so pin it, and take what to expect from `puzzlesFor(day)` or `todayId(day)`.
+- `setFixedTime` freezes the date: use `install({ time })` when midnight has to come.
+- The words are in the site's JavaScript and in the repository. A lock is a courtesy, not a secret ([record 0014](../../../../docs/adr/0014-each-puzzle-has-its-date-and-opens-at-midnight.md)).
