@@ -1,0 +1,693 @@
+{
+	"id": 166,
+	"createdAt": "2026-12-24T21:01:27.757Z",
+	"runId": "2026-12-24T20-57-42Z-jdo2",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "fa1a5846b0c718ca8e4cec0bfe7b9cb80ab109f543ffd874c12c46be80b5e3d1"
+		},
+		"subject": {
+			"text": "films, cartoons and stories the whole family knows, together with the clothes, toys and treats of a rainy weekend at home. Four very different angles, one of them about people or characters and one about how things are used or behave. For the last group, use the written form of the names: for instance a letter that is doubled or missing, the same vowel all through the word, the letters in reverse order, or a word that changes meaning with an accent. Keep every category title under 40 characters. Use only pictures that no earlier puzzle has used, and do not spend the allowance for repeats: other puzzles are being made at the same time.",
+			"theme": null,
+			"promptVersion": "v1",
+			"promptSha256": "89e2e62e7fa1550d5d1eb290d902642c0bef008808934f7358f926ab76ba84be"
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 90.6,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 25592,
+			"cacheReadInputTokens": 12833,
+			"cacheCreationInputTokens": 23212
+		},
+		"costUsd": 0.700135,
+		"latencyMs": 225032
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T20:57:42.699Z",
+			"finishedAt": "2026-12-24T21:01:11.501Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 20606,
+					"cacheReadInputTokens": 6164,
+					"cacheCreationInputTokens": 12650
+				},
+				"costUsd": 0.514561,
+				"latencyMs": 179463,
+				"requestId": "a99c7eeb-f3e0-495c-99b3-7441d312211f",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"🧙",
+					"🍲",
+					"🧜",
+					"🪇",
+					"🍴",
+					"💂",
+					"🧚",
+					"🫧",
+					"📯",
+					"🔱",
+					"🤠",
+					"💌",
+					"🐠",
+					"🪽",
+					"🍵",
+					"🕵"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Se reconocen por su sombrero o gorro",
+						"mechanic": "Grupo visual de personajes: el rasgo común está a la vista en el dibujo",
+						"words": [
+							"🧙",
+							"🤠",
+							"🕵",
+							"💂"
+						],
+						"explanation": "Personajes de película a los que identificas por lo que llevan en la cabeza: el mago y su sombrero puntiagudo, el vaquero y su sombrero de ala ancha, el detective y su sombrero de investigador, y el guardia y su gorro alto de piel."
+					},
+					{
+						"difficulty": "green",
+						"category": "En el mundo de La Sirenita",
+						"mechanic": "Referencia cultural: elementos de una misma película",
+						"words": [
+							"🧜",
+							"🔱",
+							"🐠",
+							"🍴"
+						],
+						"explanation": "La sirena es Ariel, el tridente es del rey Tritón, el pez tropical recuerda a su amigo Flounder y entre los cubiertos está el tenedor con el que Ariel se peina."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Se soplan",
+						"mechanic": "Uso compartido: cosas muy distintas con las que haces la misma acción",
+						"words": [
+							"📯",
+							"🫧",
+							"🍵",
+							"🍲"
+						],
+						"explanation": "Soplas la corneta para que suene, soplas para hacer burbujas de jabón, y le soplas al té y al caldo para que se enfríen. Si llamaste trompeta a la corneta, o sopa al caldo, la regla funciona igual."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Su única vocal es la A",
+						"mechanic": "Forma escrita del nombre: la misma vocal en toda la palabra",
+						"words": [
+							"🧚",
+							"🪇",
+							"💌",
+							"🪽"
+						],
+						"explanation": "Hada, maracas, carta y ala: en los cuatro nombres, la única vocal que aparece es la A."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Seres mágicos",
+						"words": [
+							"🧙",
+							"🧚",
+							"🧜"
+						],
+						"type": "near-miss",
+						"explanation": "Mago, hada y sirena parecen el inicio de un grupo de fantasía, pero no hay un cuarto ser mágico en el tablero. Cada uno pertenece a un grupo distinto."
+					},
+					{
+						"apparentCategory": "En la mesa a la hora de comer",
+						"words": [
+							"🍴",
+							"🍲",
+							"🍵"
+						],
+						"type": "near-miss",
+						"explanation": "Cubiertos, caldo y té van juntos en la mesa, pero ningún otro dibujo es comida, bebida ni vajilla. El caldo y el té se soplan; los cubiertos son de La Sirenita."
+					},
+					{
+						"apparentCategory": "Bajo el agua",
+						"words": [
+							"🧜",
+							"🐠",
+							"🔱",
+							"🫧"
+						],
+						"type": "false-group",
+						"explanation": "Sirena, pez, tridente y burbujas forman una escena submarina completa. Si los eliges juntos, los cubiertos se quedan sin grupo y a las cosas que se soplan les falta la cuarta."
+					},
+					{
+						"apparentCategory": "En un restaurante",
+						"words": [
+							"💌",
+							"🍴",
+							"🍲",
+							"🍵"
+						],
+						"type": "red-herring",
+						"explanation": "La carta también es el menú, así que parece acompañar a los cubiertos, el caldo y el té. No puede moverse: sin ella, el grupo de la vocal A se queda con solo tres nombres."
+					},
+					{
+						"apparentCategory": "Seres mágicos o personajes con sombrero",
+						"words": [
+							"🧙"
+						],
+						"type": "ambiguous",
+						"explanation": "El mago invita a buscar magia junto al hada y la sirena, pero lo que cuenta es su sombrero puntiagudo."
+					},
+					{
+						"apparentCategory": "Seres mágicos o nombres con una sola vocal",
+						"words": [
+							"🧚"
+						],
+						"type": "ambiguous",
+						"explanation": "El hada parece un personaje más, pero no lleva sombrero ni sale en La Sirenita. Su lugar está en la escritura de su nombre."
+					},
+					{
+						"apparentCategory": "Bajo el agua o cosas que se soplan",
+						"words": [
+							"🫧"
+						],
+						"type": "ambiguous",
+						"explanation": "Las burbujas combinan con la sirena y el pez, pero solo hay cuatro cosas que se soplan y ellas son indispensables."
+					},
+					{
+						"apparentCategory": "Para hacer música o cosas que se soplan",
+						"words": [
+							"📯"
+						],
+						"type": "ambiguous",
+						"explanation": "La corneta hace pareja con las maracas como instrumento, pero no hay más instrumentos. Lo que importa es que se sopla."
+					},
+					{
+						"apparentCategory": "En la mesa o en La Sirenita",
+						"words": [
+							"🍴"
+						],
+						"type": "ambiguous",
+						"explanation": "Los cubiertos parecen acompañar al caldo y al té, pero no se soplan. Con el tenedor se peina Ariel."
+					},
+					{
+						"apparentCategory": "Cosas sin relación aparente",
+						"words": [
+							"🧚",
+							"🪇",
+							"💌",
+							"🪽"
+						],
+						"type": "reinterpretation",
+						"explanation": "Hay que dejar de ver los dibujos y fijarse en cómo se escriben sus nombres: hada, maracas, carta y ala solo usan la vocal A."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.88,
+					"editorialNotes": "Se probó cada dibujo contra las cuatro categorías. Solo hada, maracas, carta y ala tienen la A como única vocal, y solo corneta, burbujas, té y caldo se soplan. Los cubiertos no caben en otro grupo, así que fijan La Sirenita junto con sirena, tridente y pez. Las burbujas podrían aparecer en esa película, pero moverlas deja incompleto el grupo azul. El hada y la sirena no llevan sombrero ni gorro, por lo que no compiten con el grupo amarillo. No se repite ningún dibujo de la lista de usados. Conviene revisar a 36 píxeles el ala, las maracas y las burbujas, que son dibujos de Unicode 14 y 15."
+				},
+				"labels": [
+					{
+						"glyph": "🧙",
+						"label": "mago"
+					},
+					{
+						"glyph": "🍲",
+						"label": "caldo"
+					},
+					{
+						"glyph": "🧜",
+						"label": "sirena"
+					},
+					{
+						"glyph": "🪇",
+						"label": "maracas"
+					},
+					{
+						"glyph": "🍴",
+						"label": "cubiertos"
+					},
+					{
+						"glyph": "💂",
+						"label": "guardia"
+					},
+					{
+						"glyph": "🧚",
+						"label": "hada"
+					},
+					{
+						"glyph": "🫧",
+						"label": "burbujas"
+					},
+					{
+						"glyph": "📯",
+						"label": "corneta"
+					},
+					{
+						"glyph": "🔱",
+						"label": "tridente"
+					},
+					{
+						"glyph": "🤠",
+						"label": "vaquero"
+					},
+					{
+						"glyph": "💌",
+						"label": "carta"
+					},
+					{
+						"glyph": "🐠",
+						"label": "pez tropical"
+					},
+					{
+						"glyph": "🪽",
+						"label": "ala"
+					},
+					{
+						"glyph": "🍵",
+						"label": "té"
+					},
+					{
+						"glyph": "🕵",
+						"label": "detective"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:166:1",
+			"board": [
+				"💂",
+				"📯",
+				"🍴",
+				"🐠",
+				"🕵",
+				"🍵",
+				"🍲",
+				"💌",
+				"🧙",
+				"🪽",
+				"🫧",
+				"🧜",
+				"🔱",
+				"🪇",
+				"🤠",
+				"🧚"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2238,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 764
+				},
+				"costUsd": 0.051291,
+				"latencyMs": 18079,
+				"requestId": "db4cfa7b-7daf-4887-9efc-28f873229ab1",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"💂",
+							"🕵",
+							"🧙",
+							"🤠"
+						],
+						"category": "Personajes con sombrero",
+						"explanation": "Los cuatro dibujos muestran a alguien con la cabeza cubierta por un sombrero o gorro característico: guardia, detective, mago y vaquero.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🍴",
+							"🐠",
+							"🧜",
+							"🔱"
+						],
+						"category": "La Sirenita",
+						"explanation": "Elementos de la película: el tenedor que Ariel usa como peine, el pez Flounder, la sirena y el tridente del rey Tritón.",
+						"confidence": 0.88,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"📯",
+							"🍵",
+							"🍲",
+							"🫧"
+						],
+						"category": "Cosas que se soplan",
+						"explanation": "Se sopla la corneta para que suene, el té y la sopa para enfriarlos, y las burbujas para formarlas.",
+						"confidence": 0.88,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"💌",
+							"🪽",
+							"🪇",
+							"🧚"
+						],
+						"category": "Nombres cuya única vocal es la A",
+						"explanation": "Carta, ala, maracas y hada solo contienen la vocal A.",
+						"confidence": 0.88,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.9,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"🐠",
+							"🫧",
+							"🧜",
+							"🔱"
+						],
+						"apparentCategory": "Bajo el mar",
+						"whyRejected": "Deja a 🍴 sin grupo: el tenedor no se sopla ni tiene la A como única vocal. Las burbujas hacen falta en «cosas que se soplan»."
+					},
+					{
+						"words": [
+							"🍴",
+							"🍵",
+							"🍲",
+							"💌"
+						],
+						"apparentCategory": "En el restaurante (cubiertos, té, sopa, carta)",
+						"whyRejected": "💌 muestra una carta de amor, no un menú, y al usar este grupo 📯, 🪽, 🪇 y 🧚 quedan sin una regla común precisa."
+					},
+					{
+						"words": [
+							"🧙",
+							"🧜",
+							"🧚"
+						],
+						"apparentCategory": "Seres fantásticos",
+						"whyRejected": "Solo hay tres claros; no hay un cuarto ser fantástico en el tablero."
+					},
+					{
+						"words": [
+							"📯",
+							"🪇"
+						],
+						"apparentCategory": "Instrumentos musicales",
+						"whyRejected": "Solo hay dos instrumentos."
+					},
+					{
+						"words": [
+							"🪽",
+							"🧚"
+						],
+						"apparentCategory": "Cosas con alas",
+						"whyRejected": "Solo hay dos entradas claras."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "📯",
+						"reason": "Es una corneta o cuerno postal, poco familiar en Latinoamérica; su nombre puede variar (corneta, cuerno, trompeta), aunque se entiende que se sopla."
+					}
+				],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "El grupo de la vocal A depende de nombrar 💌 como «carta» (no «sobre» ni «carta de amor») y 🪽 como «ala». 🍴 muestra tenedor y cuchillo, y solo el tenedor remite a La Sirenita. 🫧 encaja tanto en el mar como en soplar, pero la partición completa lo resuelve."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Se reconocen por su sombrero o gorro",
+						"solverCategory": "Personajes con sombrero",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "En el mundo de La Sirenita",
+						"solverCategory": "La Sirenita",
+						"solverConfidence": 0.88,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Se soplan",
+						"solverCategory": "Cosas que se soplan",
+						"solverConfidence": 0.88,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Su única vocal es la A",
+						"solverCategory": "Nombres cuya única vocal es la A",
+						"solverConfidence": 0.88,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "obscure-word",
+						"difficulty": "blue",
+						"words": [
+							"📯"
+						],
+						"reason": "Es una corneta o cuerno postal, poco familiar en Latinoamérica; su nombre puede variar (corneta, cuerno, trompeta), aunque se entiende que se sopla."
+					}
+				],
+				"solverConfidence": 0.9,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1151,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 8278
+				},
+				"costUsd": 0.089686,
+				"latencyMs": 11235,
+				"requestId": "ae14c4c6-3b39-46d0-8e41-31b015795fce",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 91,
+					"solutionUniqueness": 93,
+					"misdirectionQuality": 86,
+					"categoryOriginality": 85,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 89
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups. The partition is unique and the blind solver reproduced it exactly.\n\nStrengths:\n- The false group 🧜 🐠 🔱 🫧 is convincing. It fails fairly because 🍴 cannot be blown on and 'cubiertos' has several vowels.\n- The near-miss trios 🧙 🧚 🧜 and 🍴 🍲 🍵 spread interference across all four groups. The menu sense of 'carta' adds a natural extra decoy.\n- 'Se soplan' is the best category: one everyday action joins very different objects.\n- The progression suits medium: a visual yellow, a cultural green, a use-based blue and a single wordplay group in purple with a one-sentence rule.\n\nMinor points, none blocking:\n1. 💌 is the softest purple entry. It can be read as 'carta de amor' or 'sobre', which break the A-only rule. 'Carta' is still the natural short name. If you revise, a picture with only one common name would be firmer.\n2. 📯 is a postal horn that people may call 'corneta', 'trompeta' or 'cuerno'. The blue rule holds for all of them, so it can stay.\n3. 🍴 shows a fork and a knife, and only the fork belongs to La Sirenita. The explanation already covers this, and the glyph is needed to anchor green.\n4. 🪽, 🪇 and 🫧 are newer than the preferred Unicode 13. Check that they read clearly in monochrome at 36 pixels, especially 🪽 and 🫧.\n5. The purple words relate only loosely to the family-weekend subject; 🧚 is the clearest link. If you replace 💌, choose a toy, costume or story picture whose name uses only the vowel A."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 91,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 86,
+					"categoryOriginality": 85,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 89
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 90.6,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 23995,
+				"cacheReadInputTokens": 10386,
+				"cacheCreationInputTokens": 21692
+			},
+			"costUsd": 0.655538,
+			"latencyMs": 208777
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1597,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1520
+					},
+					"costUsd": 0.044597,
+					"latencyMs": 16255,
+					"requestId": "5e984c65-f110-40dd-8b63-88831698bdc3",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Si un día salen sin peinarse, nadie se va a enterar."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Todos caben en la película de una princesa que se quedó sin voz."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Con cada uno acabas poniendo boca de beso, y no es por cariño."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Di sus nombres en voz alta, como si el doctor te revisara la garganta."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1597,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1520
+		},
+		"costUsd": 0.044597,
+		"latencyMs": 16255
+	}
+}
