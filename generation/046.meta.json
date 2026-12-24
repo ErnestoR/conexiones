@@ -1,0 +1,495 @@
+{
+	"id": 46,
+	"createdAt": "2026-12-24T17:43:36.141Z",
+	"runId": "2026-12-24T17-42-24Z-vb2t",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "3496486883b483e498301706d559c6a33b3530d6c7f498338d02b3ce2ae250fd"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 10,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 20
+			},
+			"misdirection": {
+				"nearMiss": 1,
+				"falseGroup": 0,
+				"ambiguous": 2,
+				"reinterpretation": 0,
+				"crossGroup": 1
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50,
+					"difficultyProgression": 60,
+					"vocabularyAccessibility": 70
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 8243,
+			"cacheReadInputTokens": 8714,
+			"cacheCreationInputTokens": 7623
+		},
+		"costUsd": 0.227611,
+		"latencyMs": 71516
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T17:42:24.608Z",
+			"finishedAt": "2026-12-24T17:43:23.156Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 5687,
+					"cacheReadInputTokens": 4213,
+					"cacheCreationInputTokens": 5858
+				},
+				"costUsd": 0.161455,
+				"latencyMs": 48072,
+				"requestId": "f1772bae-a00e-4f39-98db-83edc5a08832",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Sala",
+					"Aceite",
+					"Menú",
+					"Reloj",
+					"Horario",
+					"Garaje",
+					"Calculadora",
+					"Propina",
+					"Velocímetro",
+					"Chef",
+					"Jardín",
+					"Ropa",
+					"Cuenta",
+					"Control remoto",
+					"Planes",
+					"Pasillo"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Partes de una casa",
+						"mechanic": "Categoría semántica concreta",
+						"words": [
+							"Sala",
+							"Garaje",
+							"Jardín",
+							"Pasillo"
+						],
+						"explanation": "Son espacios que puedes encontrar en una casa."
+					},
+					{
+						"difficulty": "green",
+						"category": "En un restaurante",
+						"mechanic": "Cosas y personas de un mismo lugar",
+						"words": [
+							"Menú",
+							"Chef",
+							"Propina",
+							"Cuenta"
+						],
+						"explanation": "El chef cocina, eliges del menú, pides la cuenta y dejas propina."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Tienen números",
+						"mechanic": "Característica física compartida",
+						"words": [
+							"Reloj",
+							"Calculadora",
+							"Control remoto",
+							"Velocímetro"
+						],
+						"explanation": "Todos son aparatos que llevan números a la vista: las horas, las teclas, los canales o la velocidad."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Cambio de ___",
+						"mechanic": "Completar una expresión común",
+						"words": [
+							"Aceite",
+							"Horario",
+							"Planes",
+							"Ropa"
+						],
+						"explanation": "Cambio de aceite, cambio de horario, cambio de planes y cambio de ropa."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Cosas relacionadas con el auto",
+						"words": [
+							"Garaje",
+							"Velocímetro",
+							"Aceite"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres hacen pensar en un auto, pero no hay una cuarta: Garaje es parte de la casa, Velocímetro tiene números y Aceite completa «Cambio de ___»."
+					},
+					{
+						"apparentCategory": "Tienen números",
+						"words": [
+							"Cuenta"
+						],
+						"type": "ambiguous",
+						"explanation": "La cuenta trae números y recuerda a la calculadora, pero hace falta para completar el grupo del restaurante."
+					},
+					{
+						"apparentCategory": "Tienen números",
+						"words": [
+							"Horario"
+						],
+						"type": "ambiguous",
+						"explanation": "Un horario muestra horas y se asocia con el reloj, pero hace falta para completar «Cambio de ___»."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "Vocabulario cotidiano y sin regionalismos; ninguna palabra aparece en la lista de usadas. La pista falsa del auto toma una palabra de tres grupos distintos y no tiene cuarta. Cuenta y Horario podrían entrar en «Tienen números», pero al moverlas su grupo queda con solo tres palabras y ninguna otra las reemplaza, así que la solución es única."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:46:1",
+			"board": [
+				"Propina",
+				"Ropa",
+				"Pasillo",
+				"Garaje",
+				"Reloj",
+				"Menú",
+				"Chef",
+				"Jardín",
+				"Horario",
+				"Sala",
+				"Velocímetro",
+				"Cuenta",
+				"Aceite",
+				"Planes",
+				"Control remoto",
+				"Calculadora"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1355,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 744
+				},
+				"costUsd": 0.033471,
+				"latencyMs": 10461,
+				"requestId": "b157aeae-845c-4638-874e-7151f6152b3a",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"PASILLO",
+							"GARAJE",
+							"JARDÍN",
+							"SALA"
+						],
+						"category": "Partes de una casa",
+						"explanation": "Los cuatro son espacios de una vivienda.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"PROPINA",
+							"MENÚ",
+							"CHEF",
+							"CUENTA"
+						],
+						"category": "En un restaurante",
+						"explanation": "Elementos propios de la experiencia de comer en un restaurante.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"RELOJ",
+							"VELOCÍMETRO",
+							"CONTROL REMOTO",
+							"CALCULADORA"
+						],
+						"category": "Objetos que tienen números",
+						"explanation": "Los cuatro muestran números en su carátula, pantalla o teclas.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"ROPA",
+							"HORARIO",
+							"ACEITE",
+							"PLANES"
+						],
+						"category": "Cambio de ___",
+						"explanation": "Completan la expresión: cambio de ropa, cambio de horario, cambio de aceite, cambio de planes.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.96,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"GARAJE",
+							"ACEITE",
+							"VELOCÍMETRO",
+							"CONTROL REMOTO"
+						],
+						"apparentCategory": "Relacionado con el automóvil",
+						"whyRejected": "CONTROL REMOTO encaja de forma débil, y quitar GARAJE deja la casa con solo tres espacios."
+					},
+					{
+						"words": [
+							"RELOJ",
+							"HORARIO",
+							"PLANES"
+						],
+						"apparentCategory": "Tiempo y agenda",
+						"whyRejected": "No hay un cuarto elemento claro; HORARIO y PLANES se necesitan en «Cambio de ___»."
+					},
+					{
+						"words": [
+							"CUENTA",
+							"CALCULADORA",
+							"PROPINA"
+						],
+						"apparentCategory": "Cálculos y dinero",
+						"whyRejected": "Solo hay tres; CUENTA y PROPINA son de restaurante y CALCULADORA es un objeto con números."
+					},
+					{
+						"words": [
+							"MENÚ",
+							"CHEF",
+							"ACEITE"
+						],
+						"apparentCategory": "Cocina",
+						"whyRejected": "ACEITE se necesita en «Cambio de ___» y el restaurante ya tiene cuatro elementos exactos."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Tablero limpio con partición aparentemente única. «Objetos que tienen números» es algo amplia (MENÚ y CUENTA también llevan números), pero las demás categorías obligan la solución. GARAJE es natural en Latinoamérica, aunque en México también se dice «cochera»."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Partes de una casa",
+						"solverCategory": "Partes de una casa",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "En un restaurante",
+						"solverCategory": "En un restaurante",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Tienen números",
+						"solverCategory": "Objetos que tienen números",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Cambio de ___",
+						"solverCategory": "Cambio de ___",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.96,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 7042,
+				"cacheReadInputTokens": 6267,
+				"cacheCreationInputTokens": 6602
+			},
+			"costUsd": 0.194926,
+			"latencyMs": 58533
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1201,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1021
+					},
+					"costUsd": 0.032685,
+					"latencyMs": 12983,
+					"requestId": "25489bcd-6c93-4208-affe-43dc399c9b8d",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Se los enseñas a una visita que llega por primera vez."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Hay hambre y nadie quiere cocinar: ahí entran los cuatro."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Fíjate en sus botones o en su carátula: ¿qué llevan todos a la vista?"
+					},
+					{
+						"difficulty": "purple",
+						"clue": "A todos les falta el mismo inicio, y suena a que algo ya no será igual."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1201,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1021
+		},
+		"costUsd": 0.032685,
+		"latencyMs": 12983
+	}
+}

@@ -1,0 +1,630 @@
+{
+	"id": 47,
+	"createdAt": "2026-12-24T17:45:28.867Z",
+	"runId": "2026-12-24T17-43-39Z-jwon",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 88.7,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 13094,
+			"cacheReadInputTokens": 10581,
+			"cacheCreationInputTokens": 13007
+		},
+		"costUsd": 0.368084,
+		"latencyMs": 108993
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T17:43:39.852Z",
+			"finishedAt": "2026-12-24T17:45:12.067Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 8707,
+					"cacheReadInputTokens": 3912,
+					"cacheCreationInputTokens": 5975
+				},
+				"costUsd": 0.22273,
+				"latencyMs": 70887,
+				"requestId": "713631ac-736a-4f56-a09f-9dfcee254304",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"Búfalo",
+					"Flores",
+					"Habanero",
+					"Jirafa",
+					"Serrano",
+					"Cisne",
+					"Tapatío",
+					"Porras",
+					"Valentina",
+					"Raíces",
+					"Camisa",
+					"Poblano",
+					"Botella",
+					"Jalapeño",
+					"Chispas",
+					"Cholula"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Chiles",
+						"mechanic": "Categoría semántica",
+						"words": [
+							"Habanero",
+							"Poblano",
+							"Jalapeño",
+							"Serrano"
+						],
+						"explanation": "Son cuatro variedades de chile muy comunes en la cocina mexicana. Varias también dicen de dónde es una persona, y ahí está la trampa."
+					},
+					{
+						"difficulty": "green",
+						"category": "Tienen cuello",
+						"mechanic": "Atributo compartido",
+						"words": [
+							"Botella",
+							"Camisa",
+							"Jirafa",
+							"Cisne"
+						],
+						"explanation": "La jirafa y el cisne son famosos por su cuello largo; la botella y la camisa también tienen una parte que se llama así."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Marcas de salsa picante",
+						"mechanic": "Marcas que también son otra cosa",
+						"words": [
+							"Valentina",
+							"Búfalo",
+							"Tapatío",
+							"Cholula"
+						],
+						"explanation": "Parecen un nombre de mujer, un animal, un gentilicio y una ciudad, pero las cuatro son marcas de salsa picante."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Echar ___",
+						"mechanic": "Completar una expresión",
+						"words": [
+							"Flores",
+							"Porras",
+							"Raíces",
+							"Chispas"
+						],
+						"explanation": "Echar flores es halagar; echar porras, animar; echar raíces, establecerse en un lugar; y echar chispas, estar furioso."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Gentilicios",
+						"words": [
+							"Tapatío",
+							"Habanero",
+							"Poblano",
+							"Jalapeño"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro dicen de dónde es alguien: Guadalajara, La Habana, Puebla y Xalapa. Pero elegirlos deja a los chiles y a las salsas sin suficientes miembros."
+					},
+					{
+						"apparentCategory": "Animales",
+						"words": [
+							"Búfalo",
+							"Jirafa",
+							"Cisne"
+						],
+						"type": "near-miss",
+						"explanation": "Son tres animales evidentes, pero no hay un cuarto. Búfalo es una marca de salsa, y los otros dos están por su cuello."
+					},
+					{
+						"apparentCategory": "Apellidos",
+						"words": [
+							"Flores",
+							"Porras",
+							"Serrano"
+						],
+						"type": "near-miss",
+						"explanation": "Los tres son apellidos conocidos, pero falta un cuarto claro. Serrano es un chile, y los otros dos completan «Echar ___»."
+					},
+					{
+						"apparentCategory": "Gentilicios o marcas de salsa",
+						"words": [
+							"Tapatío"
+						],
+						"type": "ambiguous",
+						"explanation": "Es la persona originaria de Guadalajara y también una marca de salsa picante."
+					},
+					{
+						"apparentCategory": "Gentilicios, chiles o salsas",
+						"words": [
+							"Habanero"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser alguien de La Habana, un chile o el sabor de una salsa. Aquí cuenta como chile."
+					},
+					{
+						"apparentCategory": "Apellidos o chiles",
+						"words": [
+							"Serrano"
+						],
+						"type": "ambiguous",
+						"explanation": "Es apellido, tipo de jamón y adjetivo de la sierra, pero aquí es un chile."
+					},
+					{
+						"apparentCategory": "Animales, cosas con cuello o salsas",
+						"words": [
+							"Búfalo"
+						],
+						"type": "ambiguous",
+						"explanation": "Se antoja ponerlo con la jirafa y el cisne, pero se necesita para completar las marcas de salsa."
+					},
+					{
+						"apparentCategory": "Apellidos o partes de una planta",
+						"words": [
+							"Flores"
+						],
+						"type": "ambiguous",
+						"explanation": "Funciona como apellido y como parte de una planta junto a Raíces, pero su lugar está en la expresión «echar flores»."
+					},
+					{
+						"apparentCategory": "Nombre de mujer",
+						"words": [
+							"Valentina"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece un nombre propio sin compañía, hasta que se lee como la etiqueta de una botella de salsa."
+					},
+					{
+						"apparentCategory": "Una salsa y su envase",
+						"words": [
+							"Valentina",
+							"Cholula",
+							"Botella"
+						],
+						"type": "red-herring",
+						"explanation": "Al descubrir las salsas, Botella parece parte del mismo tema, pero está en el tablero porque tiene cuello."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "Solo hay cuatro chiles y cuatro marcas de salsa en el tablero. El grupo falso de gentilicios usa a Tapatío, que no es un chile y se necesita entre las salsas. Búfalo también tiene cuello en sentido literal, pero moverlo deja incompletas las salsas y sin lugar a otra palabra del grupo verde. «Echar ___» funciona sin artículo en los cuatro casos y siempre con sentido figurado. No se identificó otra partición completa defendible, y ninguna entrada repite palabras de la lista de puzzles anteriores."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:47:1",
+			"board": [
+				"Valentina",
+				"Serrano",
+				"Chispas",
+				"Flores",
+				"Tapatío",
+				"Jirafa",
+				"Búfalo",
+				"Jalapeño",
+				"Botella",
+				"Cholula",
+				"Cisne",
+				"Habanero",
+				"Poblano",
+				"Porras",
+				"Raíces",
+				"Camisa"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1652,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 746
+				},
+				"costUsd": 0.039427,
+				"latencyMs": 12450,
+				"requestId": "ed8da77b-9569-45c3-8e56-4e5b2b2a2435",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"SERRANO",
+							"JALAPEÑO",
+							"HABANERO",
+							"POBLANO"
+						],
+						"category": "Chiles",
+						"explanation": "Los cuatro son variedades de chile muy usadas en la cocina mexicana.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"VALENTINA",
+							"TAPATÍO",
+							"BÚFALO",
+							"CHOLULA"
+						],
+						"category": "Marcas de salsa picante",
+						"explanation": "Las cuatro son marcas de salsa picante mexicanas o de estilo mexicano.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"CHISPAS",
+							"FLORES",
+							"PORRAS",
+							"RAÍCES"
+						],
+						"category": "Echar ___",
+						"explanation": "Completan expresiones con el verbo «echar»: echar chispas (estar furioso), echar flores (halagar), echar porras (animar), echar raíces (establecerse).",
+						"confidence": 0.98,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"JIRAFA",
+							"BOTELLA",
+							"CISNE",
+							"CAMISA"
+						],
+						"category": "Tienen cuello / Cuello de ___",
+						"explanation": "Todos tienen cuello, y todos completan «cuello de ___»: jirafa, botella, cisne, camisa.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.98,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"TAPATÍO",
+							"POBLANO",
+							"JALAPEÑO",
+							"HABANERO",
+							"SERRANO"
+						],
+						"apparentCategory": "Gentilicios",
+						"whyRejected": "Son cinco candidatos; TAPATÍO no es un chile y se necesita como cuarta marca de salsa junto a VALENTINA, BÚFALO y CHOLULA."
+					},
+					{
+						"words": [
+							"JIRAFA",
+							"BÚFALO",
+							"CISNE"
+						],
+						"apparentCategory": "Animales",
+						"whyRejected": "Solo hay tres animales; BÚFALO es marca de salsa y los otros dos van con «cuello»."
+					},
+					{
+						"words": [
+							"SERRANO",
+							"FLORES",
+							"PORRAS"
+						],
+						"apparentCategory": "Apellidos",
+						"whyRejected": "No hay un cuarto apellido claro, y FLORES y PORRAS se necesitan en «echar ___»."
+					},
+					{
+						"words": [
+							"CHOLULA",
+							"POBLANO"
+						],
+						"apparentCategory": "Puebla",
+						"whyRejected": "Solo hay dos entradas relacionadas con Puebla."
+					},
+					{
+						"words": [
+							"FLORES",
+							"RAÍCES"
+						],
+						"apparentCategory": "Partes de una planta",
+						"whyRejected": "Solo hay dos entradas; ambas completan «echar ___»."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "BÚFALO",
+						"reason": "La palabra es común, pero como marca de salsa se conoce sobre todo en México; fuera del país puede ser difícil de reconocer."
+					},
+					{
+						"word": "TAPATÍO",
+						"reason": "Como marca de salsa es más conocida en Estados Unidos que en México, donde se entiende primero como gentilicio de Guadalajara."
+					}
+				],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Partición única y sólida. El cruce entre chiles, gentilicios y salsas es la trampa principal. «Echar porras» es de uso mexicano, y las marcas de salsa favorecen a jugadores de México y Estados Unidos."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Chiles",
+						"solverCategory": "Chiles",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Marcas de salsa picante",
+						"solverCategory": "Marcas de salsa picante",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Echar ___",
+						"solverCategory": "Echar ___",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "green",
+						"category": "Tienen cuello",
+						"solverCategory": "Tienen cuello / Cuello de ___",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "obscure-word",
+						"difficulty": "blue",
+						"words": [
+							"BÚFALO"
+						],
+						"reason": "La palabra es común, pero como marca de salsa se conoce sobre todo en México; fuera del país puede ser difícil de reconocer."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "blue",
+						"words": [
+							"TAPATÍO"
+						],
+						"reason": "Como marca de salsa es más conocida en Estados Unidos que en México, donde se entiende primero como gentilicio de Guadalajara."
+					}
+				],
+				"solverConfidence": 0.98,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1066,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 5117
+				},
+				"costUsd": 0.062698,
+				"latencyMs": 8858,
+				"requestId": "11afc6d4-4076-41a3-a2fd-7bc92bc8b20f",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 95,
+					"solutionUniqueness": 96,
+					"misdirectionQuality": 84,
+					"categoryOriginality": 78,
+					"difficultyProgression": 82,
+					"vocabularyAccessibility": 82
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Strong medium puzzle; keep all four groups. The partition is unique: the \"Gentilicios\" set (TAPATÍO, HABANERO, POBLANO, JALAPEÑO, with SERRANO as a loose fifth candidate) is a convincing false group, but it leaves the chiles with only SERRANO and takes TAPATÍO from the sauces. BÚFALO literally has a neck, but moving it to \"Tienen cuello\" leaves only three sauce brands and no home for the displaced word.\n\nThe near-miss trios work: BÚFALO/JIRAFA/CISNE (animals) and FLORES/PORRAS/SERRANO (surnames). Interference reaches all four groups. \"Echar ___\" is consistent, article-free and figurative in all four cases, and suits a medium purple.\n\nOptional refinements if revised:\n1. Blue relies on brand knowledge centred on Mexico and the US. BÚFALO and TAPATÍO are the least recognizable as sauces elsewhere in Latin America. This is acceptable because VALENTINA and CHOLULA anchor the set and elimination helps, but it is the main accessibility weakness.\n2. \"Echar porras\" is mainly Mexican usage. It is within the tier's allowance of one purple regionalism, since FLORES, RAÍCES and CHISPAS carry the pattern alone.\n3. Chiles and hot sauces are thematically close, which powers the trap but makes the board slightly less varied. In a future puzzle, pair the chiles with a more distant category.\n4. The blind solver ranked \"Tienen cuello\" hardest and \"Echar ___\" third, so the green-to-purple gradient is fairly flat. No change is required."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 95,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 84,
+					"categoryOriginality": 78,
+					"difficultyProgression": 82,
+					"vocabularyAccessibility": 82
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 88.7,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 11425,
+				"cacheReadInputTokens": 8134,
+				"cacheCreationInputTokens": 11838
+			},
+			"costUsd": 0.324855,
+			"latencyMs": 92195
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1669,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1169
+					},
+					"costUsd": 0.043229,
+					"latencyMs": 16798,
+					"requestId": "5c9bcabb-c4c1-497f-b96f-8bf16a433b09",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Después de cortarlos, ni se te ocurra tallarte los ojos."
+					},
+					{
+						"difficulty": "green",
+						"clue": "A todos les podrías anudar una corbata, y a dos les sobraría espacio."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Unas gotitas de cualquiera y tus papas ya son otra cosa."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Les falta el verbo que va antes de un vistazo, una siesta o la culpa."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1669,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1169
+		},
+		"costUsd": 0.043229,
+		"latencyMs": 16798
+	}
+}
