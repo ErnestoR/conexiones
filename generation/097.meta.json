@@ -1,0 +1,650 @@
+{
+	"id": 97,
+	"createdAt": "2026-12-24T19:11:43.258Z",
+	"runId": "2026-12-24T19-09-32Z-ubhu",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 89.1,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 14794,
+			"cacheReadInputTokens": 10581,
+			"cacheCreationInputTokens": 18155
+		},
+		"costUsd": 0.443268,
+		"latencyMs": 131086
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T19:09:32.145Z",
+			"finishedAt": "2026-12-24T19:11:31.961Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 10273,
+					"cacheReadInputTokens": 3912,
+					"cacheCreationInputTokens": 10818
+				},
+				"costUsd": 0.292794,
+				"latencyMs": 90288,
+				"requestId": "8267e194-7ff9-446c-a0b8-31646bd677db",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"Sentido",
+					"Embarazo",
+					"Villano",
+					"Dolido",
+					"Manejo",
+					"Herido",
+					"Agente",
+					"Contraseña",
+					"Moral",
+					"Binoculares",
+					"Amor",
+					"Ofendido",
+					"Disfraz",
+					"Indignado",
+					"Filo",
+					"Sonido"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Con el orgullo lastimado",
+						"mechanic": "Categoría semántica: estados de ánimo de quien recibió un agravio",
+						"words": [
+							"Ofendido",
+							"Dolido",
+							"Herido",
+							"Indignado"
+						],
+						"explanation": "Así se siente alguien a quien le hicieron o le dijeron algo que le cayó muy mal."
+					},
+					{
+						"difficulty": "green",
+						"category": "En una película de espías",
+						"mechanic": "Categoría contextual: elementos típicos de un género",
+						"words": [
+							"Villano",
+							"Contraseña",
+							"Binoculares",
+							"Disfraz"
+						],
+						"explanation": "El espía vigila con binoculares, se infiltra con un disfraz, consigue la contraseña y se enfrenta al villano."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Prueba de ___",
+						"mechanic": "Completar una expresión común",
+						"words": [
+							"Embarazo",
+							"Manejo",
+							"Sonido",
+							"Amor"
+						],
+						"explanation": "Prueba de embarazo, prueba de manejo, prueba de sonido y prueba de amor."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Doble ___",
+						"mechanic": "Completar una expresión común que cambia la interpretación de cada palabra",
+						"words": [
+							"Sentido",
+							"Agente",
+							"Moral",
+							"Filo"
+						],
+						"explanation": "Doble sentido, doble agente, doble moral y doble filo (como el arma de doble filo)."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Cosas de tránsito",
+						"words": [
+							"Agente",
+							"Sentido",
+							"Manejo"
+						],
+						"type": "near-miss",
+						"explanation": "El agente de tránsito, el sentido de la calle y el manejo sugieren un grupo vial, pero no hay una cuarta palabra: Manejo va con «Prueba de ___» y las otras dos con «Doble ___»."
+					},
+					{
+						"apparentCategory": "Ingredientes de una telenovela",
+						"words": [
+							"Amor",
+							"Embarazo",
+							"Villano"
+						],
+						"type": "near-miss",
+						"explanation": "El amor, el embarazo inesperado y el villano suenan a melodrama, pero falta un cuarto elemento claro: dos completan «Prueba de ___» y Villano pertenece a los espías."
+					},
+					{
+						"apparentCategory": "Sentirse agraviado",
+						"words": [
+							"Sentido",
+							"Dolido",
+							"Ofendido",
+							"Indignado"
+						],
+						"type": "false-group",
+						"explanation": "«Estar sentido» con alguien es estar dolido, así que los cuatro encajan. Pero si se usa Sentido aquí, Herido queda sin grupo y «Doble ___» se queda con solo tres palabras."
+					},
+					{
+						"apparentCategory": "En una película de espías",
+						"words": [
+							"Agente",
+							"Villano",
+							"Disfraz",
+							"Contraseña"
+						],
+						"type": "false-group",
+						"explanation": "Agente es la palabra más obvia para los espías, pero usarla aquí deja a Binoculares sin lugar y a «Doble ___» incompleto."
+					},
+					{
+						"apparentCategory": "Terminan en -IDO",
+						"words": [
+							"Sonido",
+							"Sentido",
+							"Dolido",
+							"Herido"
+						],
+						"type": "red-herring",
+						"explanation": "Comparten terminación, pero Ofendido también la tiene y las palabras se reparten entre tres grupos distintos."
+					},
+					{
+						"apparentCategory": "Orgullo lastimado, tránsito o doble ___",
+						"words": [
+							"Sentido"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser alguien dolido, la dirección de una calle o el significado de una frase."
+					},
+					{
+						"apparentCategory": "Espías, tránsito o doble ___",
+						"words": [
+							"Agente"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser un agente secreto, un agente de tránsito o el que trabaja para los dos bandos."
+					},
+					{
+						"apparentCategory": "Tránsito o prueba de ___",
+						"words": [
+							"Manejo"
+						],
+						"type": "ambiguous",
+						"explanation": "Hace pensar en calles y autos junto con Agente y Sentido, pero aquí completa una expresión."
+					},
+					{
+						"apparentCategory": "Telenovela o espías",
+						"words": [
+							"Villano"
+						],
+						"type": "ambiguous",
+						"explanation": "Es indispensable tanto en un melodrama como en una película de espionaje."
+					},
+					{
+						"apparentCategory": "Valores y principios",
+						"words": [
+							"Moral"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece un concepto de ética, pero hay que leerlo como parte de una expresión: doble moral."
+					},
+					{
+						"apparentCategory": "Cuchillos y armas",
+						"words": [
+							"Filo"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece hablar del borde de un cuchillo, pero funciona como el final de una expresión: arma de doble filo."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.92,
+					"editorialNotes": "Sentido y Agente son los quintos miembros naturales de los grupos amarillo y verde, así que el jugador debe decidir cuál sobra. Moral y Filo solo encajan en «Doble ___», y ese grupo necesita a Sentido y a Agente para completarse, lo que fija la solución. Embarazo, Manejo, Sonido y Amor son las únicas que completan con naturalidad «Prueba de ___». Se descartaron Micrófono (por «prueba de micrófono»), Misión (por «doble misión») y Resentido (contiene la palabra Sentido) para evitar ambigüedades injustas. Ninguna palabra es un regionalismo."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:97:1",
+			"board": [
+				"Herido",
+				"Ofendido",
+				"Moral",
+				"Amor",
+				"Manejo",
+				"Contraseña",
+				"Sonido",
+				"Disfraz",
+				"Sentido",
+				"Binoculares",
+				"Dolido",
+				"Agente",
+				"Embarazo",
+				"Filo",
+				"Indignado",
+				"Villano"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2293,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 748
+				},
+				"costUsd": 0.052263,
+				"latencyMs": 18988,
+				"requestId": "eeb6b6b1-40ea-4e17-bd94-6d5c068c1664",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"HERIDO",
+							"OFENDIDO",
+							"DOLIDO",
+							"INDIGNADO"
+						],
+						"category": "Que se ha sentido agraviado",
+						"explanation": "Adjetivos o participios que describen a quien resiente una ofensa o un agravio.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"CONTRASEÑA",
+							"DISFRAZ",
+							"BINOCULARES",
+							"VILLANO"
+						],
+						"category": "Elementos de una historia de espías",
+						"explanation": "Cosas y personajes típicos de una película de espionaje: contraseña secreta, disfraz, binoculares y el villano.",
+						"confidence": 0.88,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"MORAL",
+							"SENTIDO",
+							"AGENTE",
+							"FILO"
+						],
+						"category": "Doble ___",
+						"explanation": "Doble moral, doble sentido, doble agente, doble filo.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"AMOR",
+							"MANEJO",
+							"SONIDO",
+							"EMBARAZO"
+						],
+						"category": "Prueba de ___",
+						"explanation": "Prueba de amor, prueba de manejo, prueba de sonido, prueba de embarazo.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.95,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"HERIDO",
+							"OFENDIDO",
+							"DOLIDO",
+							"INDIGNADO",
+							"SENTIDO"
+						],
+						"apparentCategory": "Que se ha sentido agraviado",
+						"whyRejected": "Hay cinco candidatos: SENTIDO también significa 'ofendido' o 'resentido', pero hace falta para completar 'Doble ___'."
+					},
+					{
+						"words": [
+							"AGENTE",
+							"CONTRASEÑA",
+							"DISFRAZ",
+							"BINOCULARES"
+						],
+						"apparentCategory": "Mundo del espionaje",
+						"whyRejected": "AGENTE encaja muy bien, pero 'Doble ___' lo necesita, y VILLANO no cabe en ningún otro grupo."
+					},
+					{
+						"words": [
+							"HERIDO",
+							"OFENDIDO",
+							"SONIDO",
+							"SENTIDO",
+							"DOLIDO"
+						],
+						"apparentCategory": "Palabras terminadas en -IDO",
+						"whyRejected": "Es una coincidencia formal con cinco entradas; SONIDO pertenece a 'Prueba de ___' y SENTIDO a 'Doble ___'."
+					},
+					{
+						"words": [
+							"AMOR",
+							"MORAL",
+							"SENTIDO"
+						],
+						"apparentCategory": "Valores y sentimientos",
+						"whyRejected": "Es una asociación vaga, sin una cuarta entrada clara."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"AGENTE"
+						],
+						"reason": "'Doble agente' es de uso común, aunque también es muy frecuente el orden 'agente doble'. Es un reparo menor."
+					}
+				],
+				"invalidCategories": [
+					{
+						"words": [
+							"CONTRASEÑA",
+							"DISFRAZ",
+							"BINOCULARES",
+							"VILLANO"
+						],
+						"category": "Elementos de una historia de espías",
+						"reason": "No es inválida, pero sí algo laxa: VILLANO es propio de casi cualquier género y es un personaje, no un objeto, por lo que encaja peor que AGENTE."
+					}
+				],
+				"notes": "La partición parece única: 'Doble ___' exige SENTIDO y AGENTE, lo que resuelve los dos cruces. Prueba de manejo es de uso latinoamericano. Vocabulario accesible en todo el tablero."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Con el orgullo lastimado",
+						"solverCategory": "Que se ha sentido agraviado",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "En una película de espías",
+						"solverCategory": "Elementos de una historia de espías",
+						"solverConfidence": 0.88,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Doble ___",
+						"solverCategory": "Doble ___",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Prueba de ___",
+						"solverCategory": "Prueba de ___",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "invalid-category",
+						"difficulty": "green",
+						"words": [
+							"CONTRASEÑA",
+							"DISFRAZ",
+							"BINOCULARES",
+							"VILLANO"
+						],
+						"reason": "Elementos de una historia de espías: No es inválida, pero sí algo laxa: VILLANO es propio de casi cualquier género y es un personaje, no un objeto, por lo que encaja peor que AGENTE."
+					},
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "purple",
+						"words": [
+							"AGENTE"
+						],
+						"reason": "'Doble agente' es de uso común, aunque también es muy frecuente el orden 'agente doble'. Es un reparo menor."
+					}
+				],
+				"solverConfidence": 0.95,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1159,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 5427
+				},
+				"costUsd": 0.067038,
+				"latencyMs": 10514,
+				"requestId": "5f648ffb-0b41-4efc-a047-9f028b67da49",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 95,
+					"misdirectionQuality": 84,
+					"categoryOriginality": 73,
+					"difficultyProgression": 83,
+					"vocabularyAccessibility": 98
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Strong medium puzzle; all four groups can stay.\n\nUniqueness: «Moral» and «Filo» only work in «Doble ___», and «Embarazo», «Manejo», «Sonido» and «Amor» are the only natural completions of «Prueba de ___». «Doble ___» therefore needs both «Sentido» and «Agente», which settles the yellow and green overlaps. The blind solver found the same partition and no alternative.\n\nMisdirection: «Sentido» is a real fifth candidate for yellow and «Agente» for green, so the interference is spread across groups. The transit trio («Agente», «Sentido», «Manejo») is a good near miss. The telenovela trio is weaker, because «Villano» is the only strongly melodramatic word in it.\n\nSolver flags, neither disqualifying:\n- Green is a little loose. «Villano» belongs to many genres and is a character among objects. It is still a staple of spy films and fits nowhere else. If you revise, a more spy-specific entry would tighten the group, but check it against «Doble ___» and «Prueba de ___» first.\n- «Agente doble» is also a common order, but «doble agente» is natural and instantly recognized.\n\nOptional improvements:\n- Blue and purple are both fill-in expressions, which limits mechanical variety. A different mechanic for one of them, such as common secondary meanings, would feel fresher.\n- «Doble ___» may be no harder than «Prueba de ___»; the solver ranked them in the opposite order. The dependence on «Sentido» and «Agente» still justifies purple.\n- Yellow is four near-synonyms, three of them ending in -IDO. This suits an accessible group, and «Sonido» and «Sentido» keep the ending from giving it away."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 84,
+					"categoryOriginality": 73,
+					"difficultyProgression": 83,
+					"vocabularyAccessibility": 98
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 89.1,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 13725,
+				"cacheReadInputTokens": 8134,
+				"cacheCreationInputTokens": 16993
+			},
+			"costUsd": 0.412095,
+			"latencyMs": 119790
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1069,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1162
+					},
+					"costUsd": 0.031173,
+					"latencyMs": 11296,
+					"requestId": "347a5931-88b5-48d9-983a-fad7e244b056",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Un comentario cruel puede dejar así a cualquiera."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Quien se gana la vida robando secretos se topa con todo esto."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "A todas les falta algo delante, y sirve para salir de dudas."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Una misma palabra va delante de todas, y vale por dos."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1069,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1162
+		},
+		"costUsd": 0.031173,
+		"latencyMs": 11296
+	}
+}

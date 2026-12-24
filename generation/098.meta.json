@@ -1,0 +1,750 @@
+{
+	"id": 98,
+	"createdAt": "2026-12-24T19:12:06.280Z",
+	"runId": "2026-12-24T19-08-28Z-e02v",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "fa1a5846b0c718ca8e4cec0bfe7b9cb80ab109f543ffd874c12c46be80b5e3d1"
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 88,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 24326,
+			"cacheReadInputTokens": 11963,
+			"cacheCreationInputTokens": 17744
+		},
+		"costUsd": 0.630897,
+		"latencyMs": 218035
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T19:08:28.221Z",
+			"finishedAt": "2026-12-24T19:11:50.822Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 18882,
+					"cacheReadInputTokens": 5294,
+					"cacheCreationInputTokens": 7806
+				},
+				"costUsd": 0.441155,
+				"latencyMs": 169523,
+				"requestId": "2e879a12-80be-4e99-ae94-a0b0e4809a98",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"🐐",
+					"🫀",
+					"👖",
+					"🎮",
+					"🪁",
+					"🪗",
+					"🦏",
+					"💎",
+					"🦄",
+					"🗡",
+					"👔",
+					"🦚",
+					"🖱",
+					"🐏",
+					"🍀",
+					"🐃"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Tienen cuernos (aunque sea uno)",
+						"mechanic": "Atributo visual compartido",
+						"words": [
+							"🐐",
+							"🐃",
+							"🦏",
+							"🦄"
+						],
+						"explanation": "La cabra y el búfalo llevan un par de cuernos; al rinoceronte y al unicornio los distingue el cuerno que tienen al frente. El carnero también tiene, pero hace falta en otro grupo."
+					},
+					{
+						"difficulty": "green",
+						"category": "Tienen botones",
+						"mechanic": "Atributo compartido con doble sentido: botones que se aprietan o que se abrochan",
+						"words": [
+							"🎮",
+							"🖱",
+							"🪗",
+							"👔"
+						],
+						"explanation": "Los del control, el mouse (o ratón) y el acordeón se aprietan; los de la camisa, que aquí aparece con su corbata, se abrochan."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Palos de la baraja inglesa",
+						"mechanic": "Segundo significado del nombre: el objeto también es un palo de la baraja",
+						"words": [
+							"🫀",
+							"💎",
+							"🍀",
+							"🗡"
+						],
+						"explanation": "Corazón, diamante, trébol y espada: sus nombres son los de los cuatro palos de la baraja inglesa. A las espadas también se les llama picas."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Su nombre empieza con algo de comer",
+						"mechanic": "Palabra escondida al inicio del nombre",
+						"words": [
+							"🐏",
+							"🪁",
+							"👖",
+							"🦚"
+						],
+						"explanation": "CARNEro empieza con carne, PAPAlote con papa, PANtalón con pan y PAVOrreal con pavo. Al papalote también se le llama cometa, y al pavorreal, pavo real."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Animales con cuernos",
+						"words": [
+							"🐐",
+							"🐃",
+							"🦏",
+							"🐏"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro tienen cuernos, pero si usas el carnero aquí, el unicornio se queda sin grupo y falta CARNEro entre los nombres que empiezan con comida."
+					},
+					{
+						"apparentCategory": "En un videojuego de aventuras",
+						"words": [
+							"🎮",
+							"🗡",
+							"🫀",
+							"💎"
+						],
+						"type": "false-group",
+						"explanation": "Control en mano, corazones de vida, una espada y diamantes por juntar: parece un grupo perfecto, pero deja solo al trébol y rompe la baraja."
+					},
+					{
+						"apparentCategory": "Sus nombres riman en -ÓN",
+						"words": [
+							"🫀",
+							"🪗",
+							"👖"
+						],
+						"type": "near-miss",
+						"explanation": "Corazón, acordeón y pantalón riman, pero no hay un cuarto nombre en el tablero que termine en -ón. Cada uno va en un grupo distinto."
+					},
+					{
+						"apparentCategory": "Ganado",
+						"words": [
+							"🐐",
+							"🐃",
+							"🐏"
+						],
+						"type": "near-miss",
+						"explanation": "Cabra, búfalo y carnero se crían como ganado, pero no hay un cuarto: el rinoceronte, el unicornio y el pavorreal no lo son."
+					},
+					{
+						"apparentCategory": "Tienen cuernos / Su nombre empieza con algo de comer",
+						"words": [
+							"🐏"
+						],
+						"type": "ambiguous",
+						"explanation": "Sus cuernos enroscados lo mandan con la cabra, pero su nombre empieza con CARNE."
+					},
+					{
+						"apparentCategory": "Tienen botones / Su nombre empieza con algo de comer",
+						"words": [
+							"👖"
+						],
+						"type": "ambiguous",
+						"explanation": "El pantalón también se abrocha con botón y combina con la camisa, pero su nombre empieza con PAN."
+					},
+					{
+						"apparentCategory": "Vidas de un videojuego / Palos de la baraja",
+						"words": [
+							"🫀"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser un órgano, la vida en un videojuego o una rima de acordeón, pero aquí es un palo de la baraja."
+					},
+					{
+						"apparentCategory": "Tesoros de un videojuego / Palos de la baraja",
+						"words": [
+							"💎"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece una joya o el premio de un videojuego, pero aquí es un palo de la baraja."
+					},
+					{
+						"apparentCategory": "Animales / Su nombre empieza con algo de comer",
+						"words": [
+							"🦚"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece ir con los demás animales, pero no tiene cuernos: lo que cuenta es el PAVO con el que empieza su nombre."
+					},
+					{
+						"apparentCategory": "Juguetes y juegos",
+						"words": [
+							"🪁"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece un juguete para volar, pero hay que leer su nombre: PAPAlote empieza con papa."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "La solución es única. Solo carnero, papalote, pantalón y pavorreal empiezan con algo de comer, y solo corazón, diamante, trébol y espada son palos de la baraja inglesa. Con esos dos grupos fijos, los cuernos y los botones quedan determinados. El carnero es un quinto candidato para los cuernos y el pantalón lo es para los botones, así que el grupo morado resuelve ambas dudas. Papalote es el único regionalismo y los otros tres nombres sostienen el patrón. Solo se repiten dos pictogramas de tableros anteriores: cabra y espada."
+				},
+				"labels": [
+					{
+						"glyph": "🐐",
+						"label": "cabra"
+					},
+					{
+						"glyph": "🫀",
+						"label": "corazón"
+					},
+					{
+						"glyph": "👖",
+						"label": "pantalón"
+					},
+					{
+						"glyph": "🎮",
+						"label": "control"
+					},
+					{
+						"glyph": "🪁",
+						"label": "papalote"
+					},
+					{
+						"glyph": "🪗",
+						"label": "acordeón"
+					},
+					{
+						"glyph": "🦏",
+						"label": "rinoceronte"
+					},
+					{
+						"glyph": "💎",
+						"label": "diamante"
+					},
+					{
+						"glyph": "🦄",
+						"label": "unicornio"
+					},
+					{
+						"glyph": "🗡",
+						"label": "espada"
+					},
+					{
+						"glyph": "👔",
+						"label": "camisa"
+					},
+					{
+						"glyph": "🦚",
+						"label": "pavorreal"
+					},
+					{
+						"glyph": "🖱",
+						"label": "mouse"
+					},
+					{
+						"glyph": "🐏",
+						"label": "carnero"
+					},
+					{
+						"glyph": "🍀",
+						"label": "trébol"
+					},
+					{
+						"glyph": "🐃",
+						"label": "búfalo"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:95:1",
+			"board": [
+				"🫀",
+				"🐃",
+				"🐏",
+				"👖",
+				"🦏",
+				"🪗",
+				"🐐",
+				"💎",
+				"🗡",
+				"🦄",
+				"👔",
+				"🦚",
+				"🪁",
+				"🎮",
+				"🍀",
+				"🖱"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2656,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 764
+				},
+				"costUsd": 0.059651,
+				"latencyMs": 21839,
+				"requestId": "62117cd3-f82b-4621-9e0d-d0432e919fb8",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🐃",
+							"🦏",
+							"🐐",
+							"🦄"
+						],
+						"category": "Tienen cuernos",
+						"explanation": "Búfalo, rinoceronte, cabra y unicornio: animales, reales o fantásticos, con uno o más cuernos.",
+						"confidence": 0.93,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🫀",
+							"💎",
+							"🗡",
+							"🍀"
+						],
+						"category": "Palos de la baraja inglesa",
+						"explanation": "Corazón, diamante, espada y trébol son los cuatro palos de la baraja inglesa (corazones, diamantes, espadas/picas y tréboles).",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🪗",
+							"👔",
+							"🎮",
+							"🖱"
+						],
+						"category": "Tienen botones",
+						"explanation": "El acordeón (de botones), la camisa, el control de videojuegos y el mouse tienen botones.",
+						"confidence": 0.93,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"🐏",
+							"👖",
+							"🦚",
+							"🪁"
+						],
+						"category": "Su nombre empieza con un alimento",
+						"explanation": "CARNE-ro, PAN-talón, PAVO real, PAPA-lote: cada nombre comienza con algo que se come.",
+						"confidence": 0.92,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.93,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"🐃",
+							"🐏",
+							"🦏",
+							"🐐",
+							"🦄"
+						],
+						"apparentCategory": "Animales con cuernos",
+						"whyRejected": "Son cinco candidatos; el carnero se necesita en el grupo de alimentos (CARNE-ro), ya que ningún otro animal con cuernos empieza claramente con un alimento."
+					},
+					{
+						"words": [
+							"🪗",
+							"👔",
+							"🎮",
+							"🖱",
+							"👖"
+						],
+						"apparentCategory": "Tienen botones",
+						"whyRejected": "Son cinco candidatos; el pantalón también tiene botón, pero se necesita como PAN-talón."
+					},
+					{
+						"words": [
+							"👖",
+							"🦚",
+							"🪁"
+						],
+						"apparentCategory": "Nombres que empiezan con PA-",
+						"whyRejected": "Pantalón, pavo real y papalote empiezan con PA, pero ninguna otra entrada lo hace; la regla correcta es el alimento inicial."
+					},
+					{
+						"words": [
+							"👖",
+							"👔"
+						],
+						"apparentCategory": "Ropa",
+						"whyRejected": "Solo hay dos prendas en el tablero."
+					},
+					{
+						"words": [
+							"🐃",
+							"🐏",
+							"🦏",
+							"🐐",
+							"🦄",
+							"🦚",
+							"🖱"
+						],
+						"apparentCategory": "Animales",
+						"whyRejected": "Demasiado amplia: hay seis animales, más el ratón de computadora por su nombre, y deja incompletos los demás grupos."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "🪁",
+						"reason": "El nombre varía por región: papalote (México, Centroamérica y Cuba), cometa, barrilete, volantín, papagayo. El grupo solo funciona con «papalote»."
+					},
+					{
+						"word": "🐏",
+						"reason": "En México muchos dirían «borrego»; el grupo exige «carnero»."
+					},
+					{
+						"word": "👖",
+						"reason": "Puede leerse como «jeans» o «mezclilla»; el grupo exige «pantalón»."
+					},
+					{
+						"word": "👔",
+						"reason": "Puede leerse como «corbata», que no tiene botones; hay que fijarse en la camisa."
+					}
+				],
+				"unnaturalExpressions": [],
+				"invalidCategories": [
+					{
+						"words": [
+							"🫀",
+							"💎",
+							"🗡",
+							"🍀"
+						],
+						"category": "Palos de la baraja inglesa",
+						"reason": "Válida, con reservas menores: 🗡 es propiamente una daga y debe leerse como «espada», y 🍀 es un trébol de cuatro hojas, no el de tres de la baraja."
+					}
+				],
+				"notes": "Partición única según mi análisis: carnero y pantalón son los elementos puente entre los grupos de cuernos y botones y el de alimentos. El acordeón cumple claramente la regla de botones en el modelo norteño y por los botones de bajos; el dibujo puede mostrar teclas. El grupo de alimentos depende del nombre mexicano «papalote»."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Tienen cuernos (aunque sea uno)",
+						"solverCategory": "Tienen cuernos",
+						"solverConfidence": 0.93,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Palos de la baraja inglesa",
+						"solverCategory": "Palos de la baraja inglesa",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "green",
+						"category": "Tienen botones",
+						"solverCategory": "Tienen botones",
+						"solverConfidence": 0.93,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Su nombre empieza con algo de comer",
+						"solverCategory": "Su nombre empieza con un alimento",
+						"solverConfidence": 0.92,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "invalid-category",
+						"difficulty": "blue",
+						"words": [
+							"🫀",
+							"💎",
+							"🗡",
+							"🍀"
+						],
+						"reason": "Palos de la baraja inglesa: Válida, con reservas menores: 🗡 es propiamente una daga y debe leerse como «espada», y 🍀 es un trébol de cuatro hojas, no el de tres de la baraja."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"🪁"
+						],
+						"reason": "El nombre varía por región: papalote (México, Centroamérica y Cuba), cometa, barrilete, volantín, papagayo. El grupo solo funciona con «papalote»."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"🐏"
+						],
+						"reason": "En México muchos dirían «borrego»; el grupo exige «carnero»."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"👖"
+						],
+						"reason": "Puede leerse como «jeans» o «mezclilla»; el grupo exige «pantalón»."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "green",
+						"words": [
+							"👔"
+						],
+						"reason": "Puede leerse como «corbata», que no tiene botones; hay que fijarse en la camisa."
+					}
+				],
+				"solverConfidence": 0.93,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1247,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 7698
+				},
+				"costUsd": 0.086966,
+				"latencyMs": 11217,
+				"requestId": "8b85a2cf-f4a9-4dea-a7f2-76fe9eb14453",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 88,
+					"solutionUniqueness": 95,
+					"misdirectionQuality": 84,
+					"categoryOriginality": 80,
+					"difficultyProgression": 87,
+					"vocabularyAccessibility": 85
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups. The partition is unique, and the blind solver found it in full.\n\nStrengths:\n- 🐏 is a real fifth candidate for the horns group and 👖 for the buttons group. Only the purple rule (CARNE-ro, PAN-talón, PAPA-lote, PAVO-rreal) settles both.\n- The videogame false group (🎮, 🗡, 🫀, 💎) is convincing and spans two intended groups.\n- The -ÓN rhyme trio is a good name-based near miss.\n- The progression suits medium: a visual yellow, a double-sense green, a secondary-meaning blue and one easily stated wordplay group in purple.\n\nThe flagged blue category is valid. 🗡 is strictly a dagger and 🍀 has four leaves, but \"espada\" and \"trébol\" are the natural readings once the suits are seen. 🫀 is an anatomical heart, which is a fair change of interpretation.\n\nMinor points, none blocking:\n1. 🐏 may be read as \"borrego\" in Mexico. Mention that name in the purple explanation, as is already done for \"cometa\" and \"pavo real\".\n2. 🪁 depends on the regional name \"papalote\". The tier allows this because the other three names carry the pattern, so add no further regionalisms.\n3. 🦚 is the weakest purple member, because \"pavo\" is a transparent component of \"pavorreal\" rather than a hidden word. If you revise, a name with a less related food at the start would be more surprising.\n4. 👔 may be read as \"corbata\", and the 🪗 drawing may show keys more clearly than buttons. Keep the note about the shirt, and mention the accordion's bass buttons in the green explanation.\n5. Blue is a familiar set and may fall before green. Swapping the two colors is worth considering, but not required."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 88,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 84,
+					"categoryOriginality": 80,
+					"difficultyProgression": 87,
+					"vocabularyAccessibility": 85
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 88,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 22785,
+				"cacheReadInputTokens": 9516,
+				"cacheCreationInputTokens": 16268
+			},
+			"costUsd": 0.587772,
+			"latencyMs": 202579
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1541,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1476
+					},
+					"costUsd": 0.043125,
+					"latencyMs": 15456,
+					"requestId": "85caa789-1967-4d7f-8b0f-4a1758bc0e35",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Hasta el de los cuentos te puede picar si corre hacia ti con la cabeza baja."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Todos traen más de uno, y tus dedos los encuentran casi sin mirar."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Salen a la mesa cuando alguien reparte y los demás disimulan."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Dilos en voz alta y sin prisa: las primeras letras abren el apetito."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1541,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1476
+		},
+		"costUsd": 0.043125,
+		"latencyMs": 15456
+	}
+}
