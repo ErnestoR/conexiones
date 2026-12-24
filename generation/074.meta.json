@@ -1,0 +1,506 @@
+{
+	"id": 74,
+	"createdAt": "2026-12-24T18:49:03.809Z",
+	"runId": "2026-12-24T18-47-31Z-70wt",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "3496486883b483e498301706d559c6a33b3530d6c7f498338d02b3ce2ae250fd"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 10,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 20
+			},
+			"misdirection": {
+				"nearMiss": 1,
+				"falseGroup": 0,
+				"ambiguous": 2,
+				"reinterpretation": 0,
+				"crossGroup": 1
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50,
+					"difficultyProgression": 60,
+					"vocabularyAccessibility": 70
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 11071,
+			"cacheReadInputTokens": 8714,
+			"cacheCreationInputTokens": 10095
+		},
+		"costUsd": 0.303947,
+		"latencyMs": 92585
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T18:47:31.202Z",
+			"finishedAt": "2026-12-24T18:48:56.280Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 8705,
+					"cacheReadInputTokens": 4213,
+					"cacheCreationInputTokens": 8318
+				},
+				"costUsd": 0.241495,
+				"latencyMs": 73414,
+				"requestId": "3aa9c780-9e18-480d-a846-c1da57698211",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Helado",
+					"Leal",
+					"Licuadora",
+					"Perezoso",
+					"Cariñoso",
+					"Refrigerador",
+					"Panda",
+					"Vela",
+					"Microondas",
+					"Polar",
+					"Queso",
+					"Honesto",
+					"Pardo",
+					"Mantequilla",
+					"Generoso",
+					"Lavadora"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Electrodomésticos",
+						"mechanic": "Categoría semántica concreta",
+						"words": [
+							"Refrigerador",
+							"Licuadora",
+							"Lavadora",
+							"Microondas"
+						],
+						"explanation": "Son aparatos eléctricos que se usan en casa."
+					},
+					{
+						"difficulty": "green",
+						"category": "Se derriten",
+						"mechanic": "Característica física compartida",
+						"words": [
+							"Helado",
+							"Mantequilla",
+							"Queso",
+							"Vela"
+						],
+						"explanation": "Todos se derriten con el calor. La vela, que no se come, confirma que la conexión no es la comida."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Cualidades de un buen amigo",
+						"mechanic": "Contexto compartido",
+						"words": [
+							"Leal",
+							"Honesto",
+							"Generoso",
+							"Cariñoso"
+						],
+						"explanation": "Son cualidades positivas que valoramos en un buen amigo."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Oso ___",
+						"mechanic": "Completar una expresión muy común",
+						"words": [
+							"Polar",
+							"Panda",
+							"Pardo",
+							"Perezoso"
+						],
+						"explanation": "Oso polar, oso panda, oso pardo y oso perezoso: todos son nombres comunes de animales que empiezan con «oso»."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Cosas frías",
+						"words": [
+							"Helado",
+							"Refrigerador",
+							"Polar"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres palabras hacen pensar en el frío, pero no hay una cuarta. El helado se derrite, el refrigerador es un electrodoméstico y polar completa «oso polar»."
+					},
+					{
+						"apparentCategory": "Cualidades de un buen amigo",
+						"words": [
+							"Perezoso"
+						],
+						"type": "ambiguous",
+						"explanation": "También describe la forma de ser de una persona, pero no es una cualidad que se busque en un amigo. Aquí completa «oso perezoso»."
+					},
+					{
+						"apparentCategory": "Oso ___",
+						"words": [
+							"Cariñoso"
+						],
+						"type": "ambiguous",
+						"explanation": "«Oso cariñoso» suena a peluche o a caricatura, pero no es el nombre de un animal como los otros cuatro. Es una cualidad de un buen amigo."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "El cruce principal está entre Perezoso y Cariñoso: ambos describen a una persona y ambos suenan bien después de «oso». Se resuelve porque ser perezoso no es una virtud y «oso cariñoso» no es el nombre de un animal. El trío del frío toca tres grupos y no tiene cuarta palabra; por eso se evitaron Hielo, Nieve y Glaciar. En «Se derriten» solo hay tres alimentos, así que tampoco se forma un grupo falso de comida. Solo Vela se repite de puzzles anteriores."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:72:1",
+			"board": [
+				"Queso",
+				"Honesto",
+				"Vela",
+				"Lavadora",
+				"Cariñoso",
+				"Perezoso",
+				"Microondas",
+				"Mantequilla",
+				"Refrigerador",
+				"Panda",
+				"Pardo",
+				"Helado",
+				"Licuadora",
+				"Generoso",
+				"Leal",
+				"Polar"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1572,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 746
+				},
+				"costUsd": 0.037827,
+				"latencyMs": 11643,
+				"requestId": "76d54ed9-832c-427a-a447-39e9e51de777",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"LAVADORA",
+							"MICROONDAS",
+							"REFRIGERADOR",
+							"LICUADORA"
+						],
+						"category": "Electrodomésticos",
+						"explanation": "Aparatos eléctricos de uso doméstico.",
+						"confidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"HONESTO",
+							"CARIÑOSO",
+							"GENEROSO",
+							"LEAL"
+						],
+						"category": "Cualidades positivas de una persona",
+						"explanation": "Adjetivos que describen virtudes o rasgos positivos del carácter.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"QUESO",
+							"VELA",
+							"MANTEQUILLA",
+							"HELADO"
+						],
+						"category": "Cosas que se derriten",
+						"explanation": "Todas se derriten con el calor.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"PEREZOSO",
+							"PANDA",
+							"PARDO",
+							"POLAR"
+						],
+						"category": "Osos (oso ___)",
+						"explanation": "Cada palabra completa el nombre de un tipo de oso: oso perezoso, oso panda, oso pardo y oso polar.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"HONESTO",
+							"CARIÑOSO",
+							"PEREZOSO",
+							"GENEROSO",
+							"LEAL"
+						],
+						"apparentCategory": "Rasgos de personalidad",
+						"whyRejected": "Son cinco candidatos. PEREZOSO es un defecto, no una virtud, y hace falta para completar los osos."
+					},
+					{
+						"words": [
+							"CARIÑOSO",
+							"PEREZOSO",
+							"GENEROSO"
+						],
+						"apparentCategory": "Palabras que terminan en -OSO (esconden OSO)",
+						"whyRejected": "Solo hay tres; ninguna otra entrada del tablero termina en OSO."
+					},
+					{
+						"words": [
+							"CARIÑOSO",
+							"PANDA",
+							"PARDO",
+							"POLAR"
+						],
+						"apparentCategory": "Osos, por los Ositos Cariñositos",
+						"whyRejected": "«Oso cariñoso» no es una especie ni el nombre exacto de los personajes, y dejaría a PEREZOSO entre las virtudes."
+					},
+					{
+						"words": [
+							"QUESO",
+							"MANTEQUILLA",
+							"HELADO"
+						],
+						"apparentCategory": "Lácteos o alimentos",
+						"whyRejected": "Solo hay tres; VELA no es un alimento, pero sí se derrite como los demás."
+					},
+					{
+						"words": [
+							"REFRIGERADOR",
+							"HELADO",
+							"POLAR"
+						],
+						"apparentCategory": "Cosas relacionadas con el frío",
+						"whyRejected": "Solo hay tres y cada una encaja con más precisión en otro grupo."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "La partición parece única. PEREZOSO es la pieza clave: en Latinoamérica «oso perezoso» suele nombrar al perezoso, que no es un oso verdadero, aunque también existe el oso perezoso o bezudo (Melursus ursinus). La regla «oso ___» funciona en ambos casos. El vocabulario es natural en México y Latinoamérica."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Electrodomésticos",
+						"solverCategory": "Electrodomésticos",
+						"solverConfidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Cualidades de un buen amigo",
+						"solverCategory": "Cualidades positivas de una persona",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "green",
+						"category": "Se derriten",
+						"solverCategory": "Cosas que se derriten",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Oso ___",
+						"solverCategory": "Osos (oso ___)",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 10277,
+				"cacheReadInputTokens": 6267,
+				"cacheCreationInputTokens": 9064
+			},
+			"costUsd": 0.279322,
+			"latencyMs": 85057
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 794,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1031
+					},
+					"costUsd": 0.024625,
+					"latencyMs": 7528,
+					"requestId": "0c9a1c64-0a1a-4f56-bce1-ff6336b7207f",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Cuando se va la luz, se toman el día libre."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Déjalos un buen rato bajo el sol y perderán la figura."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Ojalá sea así la persona a la que le cuentas tus secretos."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "A todos les falta delante el mismo peludo, fanático de la miel."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 794,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1031
+		},
+		"costUsd": 0.024625,
+		"latencyMs": 7528
+	}
+}

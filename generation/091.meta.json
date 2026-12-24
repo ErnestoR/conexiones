@@ -1,0 +1,499 @@
+{
+	"id": 91,
+	"createdAt": "2026-12-24T19:05:21.736Z",
+	"runId": "2026-12-24T19-03-26Z-qz4w",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "3496486883b483e498301706d559c6a33b3530d6c7f498338d02b3ce2ae250fd"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 10,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 20
+			},
+			"misdirection": {
+				"nearMiss": 1,
+				"falseGroup": 0,
+				"ambiguous": 2,
+				"reinterpretation": 0,
+				"crossGroup": 1
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50,
+					"difficultyProgression": 60,
+					"vocabularyAccessibility": 70
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 13386,
+			"cacheReadInputTokens": 8714,
+			"cacheCreationInputTokens": 11937
+		},
+		"costUsd": 0.364983,
+		"latencyMs": 115390
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T19:03:26.321Z",
+			"finishedAt": "2026-12-24T19:05:10.912Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 10623,
+					"cacheReadInputTokens": 4213,
+					"cacheCreationInputTokens": 10112
+				},
+				"costUsd": 0.294207,
+				"latencyMs": 91525,
+				"requestId": "542cd6ba-ff22-40f4-b942-b9c212a06cb2",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Receta",
+					"Mancuernas",
+					"Cine",
+					"Colador",
+					"Urgencias",
+					"Espátula",
+					"Huellas",
+					"Caminadora",
+					"Sartén",
+					"Consejos",
+					"Báscula",
+					"Conciertos",
+					"Entrenador",
+					"Juntas",
+					"Cucharón",
+					"Instrucciones"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Utensilios de cocina",
+						"mechanic": "Categoría semántica concreta",
+						"words": [
+							"Sartén",
+							"Colador",
+							"Espátula",
+							"Cucharón"
+						],
+						"explanation": "Los cuatro son utensilios que se usan para preparar o servir la comida."
+					},
+					{
+						"difficulty": "green",
+						"category": "En el gimnasio",
+						"mechanic": "Cosas y personas que se encuentran en un mismo lugar",
+						"words": [
+							"Mancuernas",
+							"Caminadora",
+							"Báscula",
+							"Entrenador"
+						],
+						"explanation": "En el gimnasio levantas mancuernas, corres en la caminadora, te pesas en la báscula y te guía el entrenador."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Cosas que se siguen",
+						"mechanic": "Característica compartida: todas acompañan al verbo «seguir»",
+						"words": [
+							"Receta",
+							"Instrucciones",
+							"Consejos",
+							"Huellas"
+						],
+						"explanation": "Se sigue una receta al cocinar, las instrucciones al armar algo, los consejos de un amigo y las huellas en el camino."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Sala de ___",
+						"mechanic": "Completar una expresión muy común",
+						"words": [
+							"Urgencias",
+							"Juntas",
+							"Conciertos",
+							"Cine"
+						],
+						"explanation": "Sala de urgencias, sala de juntas, sala de conciertos y sala de cine."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Con el doctor",
+						"words": [
+							"Receta",
+							"Báscula",
+							"Urgencias"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres hacen pensar en una visita médica, pero falta la cuarta: la receta se sigue, la báscula está en el gimnasio y urgencias completa «Sala de ___»."
+					},
+					{
+						"apparentCategory": "Utensilios de cocina",
+						"words": [
+							"Receta"
+						],
+						"type": "ambiguous",
+						"explanation": "Una receta recuerda de inmediato a la cocina, pero no es un utensilio: es algo que se sigue paso a paso."
+					},
+					{
+						"apparentCategory": "Utensilios de cocina",
+						"words": [
+							"Báscula"
+						],
+						"type": "ambiguous",
+						"explanation": "También hay básculas para pesar ingredientes, pero el gimnasio la necesita para completar su grupo, y la cocina ya tiene cuatro utensilios claros."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "Tablero fácil con vocabulario cotidiano. El único trío engañoso es el del doctor (Receta, Báscula, Urgencias), con una palabra en cada uno de tres grupos y sin una cuarta candidata clara. Receta y Báscula también evocan la cocina, pero Sartén, Colador, Espátula y Cucharón no caben en ningún otro grupo, así que la solución es única. Solo «Cine» se repite de tableros anteriores."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:90:1",
+			"board": [
+				"Huellas",
+				"Entrenador",
+				"Cucharón",
+				"Mancuernas",
+				"Caminadora",
+				"Urgencias",
+				"Juntas",
+				"Receta",
+				"Conciertos",
+				"Báscula",
+				"Consejos",
+				"Espátula",
+				"Sartén",
+				"Cine",
+				"Colador",
+				"Instrucciones"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1725,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 764
+				},
+				"costUsd": 0.041031,
+				"latencyMs": 13042,
+				"requestId": "933290c2-b779-46cd-835f-e1559b267909",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"CUCHARÓN",
+							"ESPÁTULA",
+							"SARTÉN",
+							"COLADOR"
+						],
+						"category": "Utensilios de cocina",
+						"explanation": "Los cuatro son utensilios que se usan para cocinar.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"ENTRENADOR",
+							"MANCUERNAS",
+							"CAMINADORA",
+							"BÁSCULA"
+						],
+						"category": "Lo que hay en un gimnasio",
+						"explanation": "Personal y equipo que se encuentran habitualmente en un gimnasio.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"HUELLAS",
+							"RECETA",
+							"CONSEJOS",
+							"INSTRUCCIONES"
+						],
+						"category": "Cosas que se siguen",
+						"explanation": "Todas funcionan como objeto del verbo «seguir»: seguir las huellas, una receta, consejos, instrucciones.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"URGENCIAS",
+							"JUNTAS",
+							"CONCIERTOS",
+							"CINE"
+						],
+						"category": "Sala de ___",
+						"explanation": "Completan la expresión «sala de…»: sala de urgencias, sala de juntas, sala de conciertos, sala de cine.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"CUCHARÓN",
+							"ESPÁTULA",
+							"SARTÉN",
+							"COLADOR",
+							"BÁSCULA",
+							"RECETA"
+						],
+						"apparentCategory": "Cocina",
+						"whyRejected": "Hay seis candidatos. BÁSCULA hace falta en el gimnasio, que sin ella solo tiene tres entradas, y RECETA no es un utensilio y hace falta en «cosas que se siguen»."
+					},
+					{
+						"words": [
+							"URGENCIAS",
+							"RECETA",
+							"BÁSCULA",
+							"CONSEJOS"
+						],
+						"apparentCategory": "Consulta médica u hospital",
+						"whyRejected": "La relación de CONSEJOS es vaga, y el grupo dejaría incompletos el gimnasio, «sala de…» y «cosas que se siguen»."
+					},
+					{
+						"words": [
+							"JUNTAS",
+							"CONCIERTOS",
+							"CINE"
+						],
+						"apparentCategory": "Eventos o lugares donde se silencia el celular",
+						"whyRejected": "No hay una cuarta entrada clara; «sala de…» las une con URGENCIAS de forma más precisa."
+					},
+					{
+						"words": [
+							"ENTRENADOR",
+							"CONSEJOS",
+							"INSTRUCCIONES",
+							"RECETA"
+						],
+						"apparentCategory": "Guía u orientación",
+						"whyRejected": "ENTRENADOR es una persona y hace falta en el gimnasio; HUELLAS quedaría sin grupo."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Tablero limpio, con solución única. CAMINADORA, JUNTAS y MANCUERNAS son naturales en México; en otros países se dice también «cinta/trotadora», «reuniones» y «pesas». Pequeña irregularidad: ENTRENADOR es una persona, mientras que el resto de su grupo es equipo, por lo que la categoría debe formularse como «lo que hay en un gimnasio» y no como «equipo de gimnasio»."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Utensilios de cocina",
+						"solverCategory": "Utensilios de cocina",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "En el gimnasio",
+						"solverCategory": "Lo que hay en un gimnasio",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Cosas que se siguen",
+						"solverCategory": "Cosas que se siguen",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Sala de ___",
+						"solverCategory": "Sala de ___",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 12348,
+				"cacheReadInputTokens": 6267,
+				"cacheCreationInputTokens": 10876
+			},
+			"costUsd": 0.335238,
+			"latencyMs": 104567
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1038,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1061
+					},
+					"costUsd": 0.029745,
+					"latencyMs": 10823,
+					"requestId": "ec6ed2fb-ee0b-4843-9760-5adbf78b4d8e",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Después de cenar, a alguien le toca lavarlos."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Cada enero tienen más trabajo, por aquello de los propósitos."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Alguien pasó antes que tú y te dejó por dónde ir."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Les falta algo al principio, y en tu casa ahí va el sillón."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1038,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1061
+		},
+		"costUsd": 0.029745,
+		"latencyMs": 10823
+	}
+}

@@ -1,0 +1,505 @@
+{
+	"id": 78,
+	"createdAt": "2026-12-24T18:52:32.614Z",
+	"runId": "2026-12-24T18-50-50Z-q17i",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "3496486883b483e498301706d559c6a33b3530d6c7f498338d02b3ce2ae250fd"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 10,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 20
+			},
+			"misdirection": {
+				"nearMiss": 1,
+				"falseGroup": 0,
+				"ambiguous": 2,
+				"reinterpretation": 0,
+				"crossGroup": 1
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50,
+					"difficultyProgression": 60,
+					"vocabularyAccessibility": 70
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 12129,
+			"cacheReadInputTokens": 8714,
+			"cacheCreationInputTokens": 10594
+		},
+		"costUsd": 0.329099,
+		"latencyMs": 102472
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T18:50:50.120Z",
+			"finishedAt": "2026-12-24T18:52:19.923Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 9135,
+					"cacheReadInputTokens": 4213,
+					"cacheCreationInputTokens": 8831
+				},
+				"costUsd": 0.254199,
+				"latencyMs": 76587,
+				"requestId": "33e9457e-5e02-4707-9962-6a3f96ec2fc7",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Miel",
+					"Columna",
+					"Harina",
+					"Billar",
+					"Planta",
+					"Dulces",
+					"Zumbido",
+					"Molde",
+					"Trabajo",
+					"Levadura",
+					"Palma",
+					"Panal",
+					"Azúcar",
+					"Aguijón",
+					"Centro",
+					"Yema"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Para hacer un pastel",
+						"mechanic": "Categoría semántica concreta",
+						"words": [
+							"Harina",
+							"Azúcar",
+							"Levadura",
+							"Molde"
+						],
+						"explanation": "Son cosas que usas en la cocina para preparar y hornear un pastel."
+					},
+					{
+						"difficulty": "green",
+						"category": "Cosas de abejas",
+						"mechanic": "Asociación con un mismo animal",
+						"words": [
+							"Miel",
+							"Panal",
+							"Aguijón",
+							"Zumbido"
+						],
+						"explanation": "Las abejas producen miel, construyen panales, pican con el aguijón y hacen un zumbido al volar."
+					},
+					{
+						"difficulty": "blue",
+						"category": "También son partes del cuerpo",
+						"mechanic": "Significado secundario muy conocido",
+						"words": [
+							"Palma",
+							"Planta",
+							"Columna",
+							"Yema"
+						],
+						"explanation": "La palma de la mano, la planta del pie, la columna vertebral y la yema del dedo."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Mesa de ___",
+						"mechanic": "Completar una expresión común",
+						"words": [
+							"Centro",
+							"Billar",
+							"Trabajo",
+							"Dulces"
+						],
+						"explanation": "Mesa de centro, mesa de billar, mesa de trabajo y mesa de dulces."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Cosas dulces",
+						"words": [
+							"Miel",
+							"Azúcar",
+							"Dulces"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres evocan el sabor dulce, pero no hay una cuarta: la miel es de las abejas, el azúcar va en el pastel y los dulces completan «mesa de dulces»."
+					},
+					{
+						"apparentCategory": "Para hacer un pastel",
+						"words": [
+							"Yema"
+						],
+						"type": "ambiguous",
+						"explanation": "La yema de huevo parece un ingrediente del pastel, pero aquí es la yema del dedo, que acompaña a palma, planta y columna."
+					},
+					{
+						"apparentCategory": "Para hacer un pastel",
+						"words": [
+							"Miel"
+						],
+						"type": "ambiguous",
+						"explanation": "La miel podría endulzar un pastel, pero hace falta para completar las cosas de abejas junto con panal, aguijón y zumbido."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.94,
+					"editorialNotes": "Vocabulario cotidiano y sin transformaciones de letras. «Yema» y «Miel» pueden tentar en el grupo del pastel, pero sin ellas los grupos del cuerpo y de las abejas se quedan con tres palabras, así que la solución es única. El trío dulce (Miel, Azúcar, Dulces) cruza tres grupos y no tiene una cuarta palabra. «Palma» y «Planta» sugieren vegetación, pero solo forman un par."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:77:1",
+			"board": [
+				"Harina",
+				"Azúcar",
+				"Miel",
+				"Zumbido",
+				"Palma",
+				"Centro",
+				"Dulces",
+				"Molde",
+				"Panal",
+				"Aguijón",
+				"Trabajo",
+				"Planta",
+				"Levadura",
+				"Columna",
+				"Billar",
+				"Yema"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1726,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 741
+				},
+				"costUsd": 0.040867,
+				"latencyMs": 13195,
+				"requestId": "935c64e7-a4da-444b-9350-3fbdb9a02330",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"MIEL",
+							"ZUMBIDO",
+							"PANAL",
+							"AGUIJÓN"
+						],
+						"category": "Relacionados con las abejas",
+						"explanation": "Lo que las abejas producen, emiten, construyen o poseen.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"HARINA",
+							"AZÚCAR",
+							"MOLDE",
+							"LEVADURA"
+						],
+						"category": "Lo que se usa para hornear un pastel o pan",
+						"explanation": "Ingredientes y utensilio básicos de repostería y panadería.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"CENTRO",
+							"DULCES",
+							"TRABAJO",
+							"BILLAR"
+						],
+						"category": "Mesa de ___",
+						"explanation": "Mesa de centro, mesa de dulces, mesa de trabajo y mesa de billar.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"PALMA",
+							"PLANTA",
+							"COLUMNA",
+							"YEMA"
+						],
+						"category": "Partes del cuerpo (con otro significado)",
+						"explanation": "Palma de la mano, planta del pie, columna vertebral y yema del dedo; todas tienen otra acepción común.",
+						"confidence": 0.94,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.95,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"HARINA",
+							"AZÚCAR",
+							"LEVADURA",
+							"YEMA"
+						],
+						"apparentCategory": "Ingredientes de repostería",
+						"whyRejected": "Dejaría a MOLDE sin grupo y a PALMA, PLANTA y COLUMNA sin cuarta parte del cuerpo."
+					},
+					{
+						"words": [
+							"AZÚCAR",
+							"MIEL",
+							"DULCES"
+						],
+						"apparentCategory": "Cosas dulces",
+						"whyRejected": "No hay una cuarta entrada clara; MIEL hace falta con las abejas y DULCES con «Mesa de ___»."
+					},
+					{
+						"words": [
+							"HARINA",
+							"AZÚCAR",
+							"MIEL",
+							"LEVADURA"
+						],
+						"apparentCategory": "Ingredientes para hornear",
+						"whyRejected": "Dejaría a las abejas con solo tres entradas y a MOLDE sin grupo."
+					},
+					{
+						"words": [
+							"PALMA",
+							"PLANTA",
+							"YEMA"
+						],
+						"apparentCategory": "Botánica (yema como brote)",
+						"whyRejected": "Falta una cuarta entrada; COLUMNA no encaja en botánica, pero sí en partes del cuerpo."
+					},
+					{
+						"words": [
+							"PLANTA",
+							"COLUMNA",
+							"CENTRO"
+						],
+						"apparentCategory": "Arquitectura o edificios",
+						"whyRejected": "Solo hay dos términos arquitectónicos claros y ninguna cuarta entrada; CENTRO completa «Mesa de ___»."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "MOLDE es utensilio y no ingrediente, así que la categoría debe formularse como «para hornear», no como «ingredientes». COLUMNA nombra la parte del cuerpo por elipsis de «columna vertebral», uso habitual; no pertenece a mano o pie como las otras tres, por lo que la regla debe ser «partes del cuerpo» en general. «Mesa de dulces» es muy natural en México. No encontré otra partición completa defendible."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "green",
+						"category": "Cosas de abejas",
+						"solverCategory": "Relacionados con las abejas",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Para hacer un pastel",
+						"solverCategory": "Lo que se usa para hornear un pastel o pan",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Mesa de ___",
+						"solverCategory": "Mesa de ___",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "blue",
+						"category": "También son partes del cuerpo",
+						"solverCategory": "Partes del cuerpo (con otro significado)",
+						"solverConfidence": 0.94,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.95,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 10861,
+				"cacheReadInputTokens": 6267,
+				"cacheCreationInputTokens": 9572
+			},
+			"costUsd": 0.295066,
+			"latencyMs": 89782
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1268,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1022
+					},
+					"costUsd": 0.034033,
+					"latencyMs": 12690,
+					"requestId": "581dddad-70b7-4f95-a1ff-7025e1408bee",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Hacen falta en casa antes de encender el horno y soplar las velitas."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Los encuentras donde manda una reina y casi todos saben volar."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Aunque salgas sin nada en las bolsas, siempre las llevas contigo."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Les falta algo delante: eso que se pone antes de comer y se recoge después."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1268,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1022
+		},
+		"costUsd": 0.034033,
+		"latencyMs": 12690
+	}
+}

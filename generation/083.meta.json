@@ -1,0 +1,639 @@
+{
+	"id": 83,
+	"createdAt": "2026-12-24T18:56:40.280Z",
+	"runId": "2026-12-24T18-54-25Z-fuz7",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 88.5,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 15587,
+			"cacheReadInputTokens": 10581,
+			"cacheCreationInputTokens": 16245
+		},
+		"costUsd": 0.443848,
+		"latencyMs": 135144
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T18:54:25.112Z",
+			"finishedAt": "2026-12-24T18:56:24.737Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 10458,
+					"cacheReadInputTokens": 3912,
+					"cacheCreationInputTokens": 9290
+				},
+				"costUsd": 0.28427,
+				"latencyMs": 89525,
+				"requestId": "7e31fbc2-d429-4a3a-adb3-06be02a7e425",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"Labial",
+					"Boca",
+					"Hueso",
+					"Paquete",
+					"Viaje",
+					"Crema",
+					"Base",
+					"Rubor",
+					"Marfil",
+					"Plan",
+					"Corrector",
+					"Gira",
+					"Fuga",
+					"Rímel",
+					"Pinta",
+					"Perla"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "En la bolsa de maquillaje",
+						"mechanic": "Categoría semántica",
+						"words": [
+							"Labial",
+							"Rímel",
+							"Rubor",
+							"Corrector"
+						],
+						"explanation": "Los cuatro son productos de maquillaje. Base y Crema también parecen caber aquí, pero hacen falta en otros grupos."
+					},
+					{
+						"difficulty": "green",
+						"category": "Tonos de blanco",
+						"mechanic": "Atributo compartido: sustantivos que también nombran un color",
+						"words": [
+							"Hueso",
+							"Marfil",
+							"Perla",
+							"Crema"
+						],
+						"explanation": "Son nombres de tonos cercanos al blanco, comunes en pinturas, telas y vestidos: blanco hueso, marfil, perla y crema."
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ de datos",
+						"mechanic": "Completar la expresión",
+						"words": [
+							"Base",
+							"Plan",
+							"Paquete",
+							"Fuga"
+						],
+						"explanation": "Base de datos, plan de datos, paquete de datos y fuga de datos."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Irse de ___",
+						"mechanic": "Completar la expresión coloquial",
+						"words": [
+							"Viaje",
+							"Gira",
+							"Boca",
+							"Pinta"
+						],
+						"explanation": "Irse de viaje, irse de gira, irse de boca (caerse de frente o hablar de más) e irse de pinta (faltar a clases sin permiso, en México)."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Productos de maquillaje y belleza",
+						"words": [
+							"Labial",
+							"Rímel",
+							"Base",
+							"Crema"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro se guardan en un neceser, pero sin Base se rompe «___ de datos» y sin Crema quedan solo tres tonos de blanco."
+					},
+					{
+						"apparentCategory": "En la agencia de viajes",
+						"words": [
+							"Viaje",
+							"Paquete",
+							"Plan",
+							"Gira"
+						],
+						"type": "false-group",
+						"explanation": "Todo suena a vacaciones organizadas, pero Paquete y Plan van con «de datos», mientras que Viaje y Gira completan «Irse de ___»."
+					},
+					{
+						"apparentCategory": "Palabras de la música",
+						"words": [
+							"Gira",
+							"Fuga",
+							"Base"
+						],
+						"type": "near-miss",
+						"explanation": "La gira de un artista, la fuga de Bach y la base rítmica forman un trío legítimo, pero no hay una cuarta palabra musical."
+					},
+					{
+						"apparentCategory": "Del cuerpo de un elefante",
+						"words": [
+							"Boca",
+							"Hueso",
+							"Marfil"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres se relacionan con el cuerpo del animal, pero falta la cuarta: Hueso y Marfil son tonos de blanco, y Boca completa una expresión."
+					},
+					{
+						"apparentCategory": "Maquillaje o «___ de datos»",
+						"words": [
+							"Base"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser la base de maquillaje, la base rítmica o la base de datos."
+					},
+					{
+						"apparentCategory": "Cosméticos o tonos de blanco",
+						"words": [
+							"Crema"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser un cosmético, un lácteo o un color; aquí funciona como color."
+					},
+					{
+						"apparentCategory": "Música, viajes o «Irse de ___»",
+						"words": [
+							"Gira"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser la gira de un artista, un recorrido o una forma del verbo girar."
+					},
+					{
+						"apparentCategory": "Escapes, música o «___ de datos»",
+						"words": [
+							"Fuga"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser una huida, una composición musical o una filtración de información."
+					},
+					{
+						"apparentCategory": "Vacaciones o «___ de datos»",
+						"words": [
+							"Paquete"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser un envío, un paquete turístico o el paquete de datos del celular."
+					},
+					{
+						"apparentCategory": "Verbo pintar",
+						"words": [
+							"Pinta"
+						],
+						"type": "reinterpretation",
+						"explanation": "Junto a tantos colores y cosméticos parece una forma del verbo pintar, pero hay que leerla como parte de la expresión «irse de pinta»."
+					},
+					{
+						"apparentCategory": "Donde va el labial",
+						"words": [
+							"Boca",
+							"Labial"
+						],
+						"type": "red-herring",
+						"explanation": "El labial se aplica en la boca, así que la pareja invita a juntarlas, pero Boca pertenece a «irse de boca»."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.92,
+					"editorialNotes": "Hay seis candidatas para maquillaje: Labial, Rímel, Rubor, Corrector, Base y Crema. La duda se resuelve porque Crema es indispensable como cuarto tono de blanco y Base como cuarta palabra de «___ de datos». El falso grupo de viajes une el azul con el morado: Plan y Paquete no completan «Irse de ___» con naturalidad, y Viaje y Gira no completan «___ de datos». El único regionalismo es «irse de pinta», de uso mexicano; Viaje, Gira y Boca sostienen el patrón por sí solas. No se encontró otra partición completa defendible."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:81:1",
+			"board": [
+				"Rímel",
+				"Gira",
+				"Base",
+				"Crema",
+				"Labial",
+				"Paquete",
+				"Hueso",
+				"Pinta",
+				"Boca",
+				"Fuga",
+				"Perla",
+				"Marfil",
+				"Rubor",
+				"Viaje",
+				"Plan",
+				"Corrector"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2476,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 730
+				},
+				"costUsd": 0.055779,
+				"latencyMs": 20300,
+				"requestId": "39564da1-d560-463d-a6eb-2d1b9c2f4c7a",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"RÍMEL",
+							"LABIAL",
+							"RUBOR",
+							"CORRECTOR"
+						],
+						"category": "Productos de maquillaje",
+						"explanation": "Los cuatro son cosméticos de color o cobertura para el rostro.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"CREMA",
+							"HUESO",
+							"PERLA",
+							"MARFIL"
+						],
+						"category": "Tonos de blanco",
+						"explanation": "Nombres de tonos blanquecinos: blanco crema, hueso, perla y marfil.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"BASE",
+							"PAQUETE",
+							"FUGA",
+							"PLAN"
+						],
+						"category": "___ de datos",
+						"explanation": "Base de datos, paquete de datos, fuga de datos y plan de datos.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"GIRA",
+							"PINTA",
+							"BOCA",
+							"VIAJE"
+						],
+						"category": "Irse de ___",
+						"explanation": "Irse de gira, irse de pinta (faltar a clases, en México), irse de boca (caerse de frente o hablar de más) e irse de viaje.",
+						"confidence": 0.94,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.95,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"RÍMEL",
+							"BASE",
+							"LABIAL",
+							"RUBOR",
+							"CORRECTOR"
+						],
+						"apparentCategory": "Maquillaje",
+						"whyRejected": "Hay cinco candidatas; BASE se necesita para completar «___ de datos»."
+					},
+					{
+						"words": [
+							"GIRA",
+							"VIAJE",
+							"PAQUETE",
+							"PLAN"
+						],
+						"apparentCategory": "Turismo y viajes",
+						"whyRejected": "Deja a PINTA, BOCA y FUGA con una quinta palabra de maquillaje, sin una regla común."
+					},
+					{
+						"words": [
+							"CREMA",
+							"BASE",
+							"CORRECTOR",
+							"LABIAL"
+						],
+						"apparentCategory": "Cosméticos",
+						"whyRejected": "CREMA es necesaria para los tonos de blanco, que solo tienen cuatro candidatas."
+					},
+					{
+						"words": [
+							"BOCA",
+							"HUESO",
+							"LABIAL"
+						],
+						"apparentCategory": "Cuerpo humano",
+						"whyRejected": "Solo hay tres, y LABIAL es adjetivo, no una parte del cuerpo."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"PINTA"
+						],
+						"reason": "«Irse de pinta» es natural en México, pero puede ser desconocida en otros países de Latinoamérica."
+					},
+					{
+						"words": [
+							"BOCA"
+						],
+						"reason": "«Irse de boca» es una expresión real, aunque su sentido varía según el país (caerse de frente o hablar de más)."
+					}
+				],
+				"invalidCategories": [],
+				"notes": "Tablero sólido y con solución aparentemente única. BASE es el cruce principal entre maquillaje y «de datos»; el grupo de viajes es un buen señuelo."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "En la bolsa de maquillaje",
+						"solverCategory": "Productos de maquillaje",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Tonos de blanco",
+						"solverCategory": "Tonos de blanco",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ de datos",
+						"solverCategory": "___ de datos",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Irse de ___",
+						"solverCategory": "Irse de ___",
+						"solverConfidence": 0.94,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "purple",
+						"words": [
+							"PINTA"
+						],
+						"reason": "«Irse de pinta» es natural en México, pero puede ser desconocida en otros países de Latinoamérica."
+					},
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "purple",
+						"words": [
+							"BOCA"
+						],
+						"reason": "«Irse de boca» es una expresión real, aunque su sentido varía según el país (caerse de frente o hablar de más)."
+					}
+				],
+				"solverConfidence": 0.95,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1080,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 5054
+				},
+				"costUsd": 0.062474,
+				"latencyMs": 9777,
+				"requestId": "cbeea638-3365-4e76-95cb-7863814ebe7d",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 96,
+					"misdirectionQuality": 80,
+					"categoryOriginality": 74,
+					"difficultyProgression": 87,
+					"vocabularyAccessibility": 94
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Strong medium puzzle; keep all four groups. The solution is unique: the four whites (Hueso, Marfil, Perla, Crema) have no substitutes, which forces Crema out of makeup, and Base is required by «___ de datos». No other complete partition is defensible.\n\nThe solver's two linguistic flags do not invalidate purple. «Irse de pinta» is everyday Mexican Spanish and is the single regionalism the tier allows in purple. «Irse de boca» is a real, widely recognized expression, and having two senses is not a flaw. Viaje, Gira and Boca carry the pattern on their own.\n\nMisdirection works well where it matters: Base and Crema pull toward makeup, and Viaje, Gira, Paquete and Plan form a convincing travel false group spanning blue and purple.\n\nOptional polish:\n1) The «cuerpo de un elefante» trio (Boca, Hueso, Marfil) is contrived, and few players would see it. Declare a more natural near-miss, or drop it from the notes. The music trio (Gira, Fuga, Base) is acceptable.\n2) «Tonos de blanco» and the makeup group are familiar categories. If you revise for originality, freshen yellow or green, but preserve the Base/Crema overlap.\n3) Yellow's four words have little pull toward other groups. This is fine for the tier, so no change is required."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 80,
+					"categoryOriginality": 74,
+					"difficultyProgression": 87,
+					"vocabularyAccessibility": 94
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 88.5,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 14014,
+				"cacheReadInputTokens": 8134,
+				"cacheCreationInputTokens": 15074
+			},
+			"costUsd": 0.402523,
+			"latencyMs": 119602
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1573,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1171
+					},
+					"costUsd": 0.041325,
+					"latencyMs": 15542,
+					"requestId": "60c959d6-a3cd-4b01-a432-f82495618e3b",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Salen al rescate cuando toca un retoque rápido frente al espejo."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Quien elige vestido de novia aprende a distinguirlos."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Les falta algo que tu celular gasta cuando no hay wifi."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Con el mismo verbo delante, una te salva de clases y otra te tira al suelo."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1573,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1171
+		},
+		"costUsd": 0.041325,
+		"latencyMs": 15542
+	}
+}

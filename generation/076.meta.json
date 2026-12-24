@@ -1,0 +1,486 @@
+{
+	"id": 76,
+	"createdAt": "2026-12-24T18:50:41.451Z",
+	"runId": "2026-12-24T18-49-14Z-9fza",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "3496486883b483e498301706d559c6a33b3530d6c7f498338d02b3ce2ae250fd"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 10,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 20
+			},
+			"misdirection": {
+				"nearMiss": 1,
+				"falseGroup": 0,
+				"ambiguous": 2,
+				"reinterpretation": 0,
+				"crossGroup": 1
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50,
+					"difficultyProgression": 60,
+					"vocabularyAccessibility": 70
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 9786,
+			"cacheReadInputTokens": 8714,
+			"cacheCreationInputTokens": 10386
+		},
+		"costUsd": 0.280575,
+		"latencyMs": 86496
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T18:49:14.933Z",
+			"finishedAt": "2026-12-24T18:50:31.126Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 7553,
+					"cacheReadInputTokens": 4213,
+					"cacheCreationInputTokens": 8595
+				},
+				"costUsd": 0.220671,
+				"latencyMs": 66391,
+				"requestId": "1922d2e6-7777-4b45-9f1e-b537af0ab1c4",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Cepillo",
+					"Pizza",
+					"Garganta",
+					"Horno",
+					"Espalda",
+					"Calefacción",
+					"Tijeras",
+					"Lasaña",
+					"Secadora",
+					"Muelas",
+					"Pasta",
+					"Fogata",
+					"Espagueti",
+					"Chimenea",
+					"Tinte",
+					"Estómago"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Comida italiana",
+						"mechanic": "Categoría semántica concreta",
+						"words": [
+							"Pizza",
+							"Lasaña",
+							"Pasta",
+							"Espagueti"
+						],
+						"explanation": "Son clásicos de la cocina italiana que encuentras en cualquier restaurante de ese tipo."
+					},
+					{
+						"difficulty": "green",
+						"category": "Dan calor",
+						"mechanic": "Atributo físico compartido",
+						"words": [
+							"Horno",
+							"Fogata",
+							"Chimenea",
+							"Calefacción"
+						],
+						"explanation": "Todos producen calor, ya sea para cocinar o para calentarse."
+					},
+					{
+						"difficulty": "blue",
+						"category": "En la peluquería",
+						"mechanic": "Cosas que comparten un lugar y un uso",
+						"words": [
+							"Cepillo",
+							"Tijeras",
+							"Secadora",
+							"Tinte"
+						],
+						"explanation": "Se usan para peinar, cortar, secar y pintar el cabello."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Dolor de ___",
+						"mechanic": "Completar una expresión muy común",
+						"words": [
+							"Muelas",
+							"Garganta",
+							"Espalda",
+							"Estómago"
+						],
+						"explanation": "Dolor de muelas, dolor de garganta, dolor de espalda y dolor de estómago: molestias que todos conocemos."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Para cuidar los dientes",
+						"words": [
+							"Cepillo",
+							"Pasta",
+							"Muelas"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres hacen pensar en lavarse los dientes, pero no hay una cuarta palabra y cada una pertenece a un grupo distinto: la peluquería, la comida italiana y Dolor de ___."
+					},
+					{
+						"apparentCategory": "Dan calor",
+						"words": [
+							"Secadora"
+						],
+						"type": "ambiguous",
+						"explanation": "La secadora echa aire caliente, pero sin ella la peluquería se queda con solo tres palabras."
+					},
+					{
+						"apparentCategory": "Comida italiana",
+						"words": [
+							"Horno"
+						],
+						"type": "ambiguous",
+						"explanation": "El horno recuerda a la pizza y la lasaña, pero no es una comida: es algo que da calor."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.95,
+					"editorialNotes": "Las palabras son cotidianas y los cuatro grupos se nombran con facilidad. El trío dental (Cepillo, Pasta, Muelas) cruza tres grupos y no tiene cuarta palabra en el tablero. Secadora también podría dar calor, pero ninguna de las cuatro palabras de ese grupo puede ocupar su lugar en la peluquería, así que la solución es única. Las palabras de Dolor de ___ también son partes del cuerpo, pero eso lleva al mismo grupo de cuatro y no crea otra solución. Solo se repite una palabra de rompecabezas anteriores: Tijeras."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:75:1",
+			"board": [
+				"Tinte",
+				"Espagueti",
+				"Garganta",
+				"Lasaña",
+				"Calefacción",
+				"Espalda",
+				"Pasta",
+				"Chimenea",
+				"Secadora",
+				"Estómago",
+				"Pizza",
+				"Tijeras",
+				"Fogata",
+				"Cepillo",
+				"Horno",
+				"Muelas"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1243,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 752
+				},
+				"costUsd": 0.031295,
+				"latencyMs": 9781,
+				"requestId": "d5e22045-4845-4804-b7fd-485e715b7f39",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"ESPAGUETI",
+							"LASAÑA",
+							"PASTA",
+							"PIZZA"
+						],
+						"category": "Comida italiana",
+						"explanation": "Platillos típicos de la cocina italiana.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"CALEFACCIÓN",
+							"CHIMENEA",
+							"FOGATA",
+							"HORNO"
+						],
+						"category": "Fuentes de calor",
+						"explanation": "Cosas que producen o dan calor.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"TINTE",
+							"SECADORA",
+							"TIJERAS",
+							"CEPILLO"
+						],
+						"category": "Cosas de una peluquería o estética",
+						"explanation": "Productos y utensilios que usa un estilista para el cabello.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"GARGANTA",
+							"ESPALDA",
+							"ESTÓMAGO",
+							"MUELAS"
+						],
+						"category": "Dolor de ___",
+						"explanation": "Completan la expresión 'dolor de ___': dolor de garganta, de espalda, de estómago, de muelas.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"PASTA",
+							"CEPILLO",
+							"MUELAS"
+						],
+						"apparentCategory": "Higiene dental",
+						"whyRejected": "Solo hay tres entradas claras; no existe una cuarta y cada una hace falta en otro grupo."
+					},
+					{
+						"words": [
+							"SECADORA",
+							"HORNO",
+							"CALEFACCIÓN",
+							"CHIMENEA"
+						],
+						"apparentCategory": "Aparatos o instalaciones que dan calor en casa",
+						"whyRejected": "SECADORA es necesaria en la peluquería, que sin ella queda con tres entradas, y FOGATA quedaría sin grupo."
+					},
+					{
+						"words": [
+							"PIZZA",
+							"HORNO",
+							"LASAÑA"
+						],
+						"apparentCategory": "Cocina al horno",
+						"whyRejected": "HORNO es el aparato, no un platillo; no cumple la misma regla que los demás."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Partición única y muy directa. PASTA es hiperónimo de ESPAGUETI y LASAÑA, un leve solapamiento de niveles, pero la categoría sigue siendo válida. El grupo de dolores también puede leerse como partes del cuerpo. Vocabulario natural en México y Latinoamérica."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Comida italiana",
+						"solverCategory": "Comida italiana",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Dan calor",
+						"solverCategory": "Fuentes de calor",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "En la peluquería",
+						"solverCategory": "Cosas de una peluquería o estética",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Dolor de ___",
+						"solverCategory": "Dolor de ___",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 8796,
+				"cacheReadInputTokens": 6267,
+				"cacheCreationInputTokens": 9347
+			},
+			"costUsd": 0.251966,
+			"latencyMs": 76172
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 990,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1039
+					},
+					"costUsd": 0.028609,
+					"latencyMs": 10324,
+					"requestId": "0fe070d8-aa89-4f80-9361-3c30d03e9106",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Con un poco de queso encima quedan todavía mejor."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Cuando están prendidos, nadie a su alrededor extraña el suéter."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Llegas con greñas y, gracias a ellos, sales con ganas de una foto."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Les falta el mismo comienzo, ese que te hace buscar una pastilla."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 990,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1039
+		},
+		"costUsd": 0.028609,
+		"latencyMs": 10324
+	}
+}

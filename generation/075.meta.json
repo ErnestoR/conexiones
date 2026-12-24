@@ -1,0 +1,538 @@
+{
+	"id": 75,
+	"createdAt": "2026-12-24T18:49:54.584Z",
+	"runId": "2026-12-24T18-47-53Z-pt7x",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 13819,
+			"cacheReadInputTokens": 8413,
+			"cacheCreationInputTokens": 10310
+		},
+		"costUsd": 0.360566,
+		"latencyMs": 121530
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T18:47:53.035Z",
+			"finishedAt": "2026-12-24T18:49:39.911Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 10848,
+					"cacheReadInputTokens": 3912,
+					"cacheCreationInputTokens": 8438
+				},
+				"costUsd": 0.285254,
+				"latencyMs": 95456,
+				"requestId": "ac17188d-0269-41e6-b6e1-42140e8cc295",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"Molido",
+					"Rizado",
+					"Perdido",
+					"Tostado",
+					"Teñido",
+					"Fundido",
+					"Asado",
+					"Cerrado",
+					"Hervido",
+					"Aislado",
+					"Trenzado",
+					"Rendido",
+					"Resuelto",
+					"Empanizado",
+					"Reventado",
+					"Planchado"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Formas de cocinar un alimento",
+						"mechanic": "Categoría semántica",
+						"words": [
+							"Asado",
+							"Hervido",
+							"Tostado",
+							"Empanizado"
+						],
+						"explanation": "Son maneras de preparar la comida: pollo asado, huevo hervido, pan tostado y pescado empanizado."
+					},
+					{
+						"difficulty": "green",
+						"category": "Así puedes llevar el cabello",
+						"mechanic": "Contexto compartido",
+						"words": [
+							"Rizado",
+							"Teñido",
+							"Trenzado",
+							"Planchado"
+						],
+						"explanation": "Todas describen un look del cabello: con rizos, con tinte, con trenzas o alisado con plancha."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Muy cansado",
+						"mechanic": "Significado secundario coloquial",
+						"words": [
+							"Molido",
+							"Fundido",
+							"Rendido",
+							"Reventado"
+						],
+						"explanation": "Después de un día pesado, uno llega a casa molido, fundido, rendido o reventado."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Caso ___",
+						"mechanic": "Completar la expresión",
+						"words": [
+							"Cerrado",
+							"Perdido",
+							"Aislado",
+							"Resuelto"
+						],
+						"explanation": "Se completan con la misma palabra antes: caso cerrado, caso perdido, caso aislado y caso resuelto."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Lo que se le hace al café",
+						"words": [
+							"Tostado",
+							"Molido",
+							"Hervido"
+						],
+						"type": "near-miss",
+						"explanation": "El café se tuesta, se muele y se hierve, pero falta un cuarto paso, como «colado». Además, «Molido» pertenece al grupo del cansancio."
+					},
+					{
+						"apparentCategory": "Un soldado en apuros",
+						"words": [
+							"Perdido",
+							"Rendido",
+							"Aislado"
+						],
+						"type": "near-miss",
+						"explanation": "Los tres sugieren una batalla que va mal, pero no hay un cuarto, como «herido» o «capturado». «Rendido» significa aquí muy cansado y los otros dos completan «Caso ___»."
+					},
+					{
+						"apparentCategory": "Lo que se le hace a la comida",
+						"words": [
+							"Molido",
+							"Fundido",
+							"Tostado",
+							"Asado"
+						],
+						"type": "false-group",
+						"explanation": "Carne molida, queso fundido, pan tostado y pollo asado parecen un grupo perfecto, pero al usar «Molido» y «Fundido» el grupo del cansancio se queda con solo dos palabras."
+					},
+					{
+						"apparentCategory": "Cocina o cansancio",
+						"words": [
+							"Molido"
+						],
+						"type": "ambiguous",
+						"explanation": "Hace pensar en café o carne, pero también describe a alguien agotado."
+					},
+					{
+						"apparentCategory": "Cocina, focos o cansancio",
+						"words": [
+							"Fundido"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser un queso, un foco, un motor o una persona sin energía."
+					},
+					{
+						"apparentCategory": "Cocina o tono de color",
+						"words": [
+							"Tostado"
+						],
+						"type": "ambiguous",
+						"explanation": "Además de una forma de preparar el pan, es un tono de color que podría sugerir un tinte de cabello."
+					},
+					{
+						"apparentCategory": "Ropa o cabello",
+						"words": [
+							"Planchado"
+						],
+						"type": "ambiguous",
+						"explanation": "Lo primero que viene a la mente es una camisa, pero también se plancha el cabello."
+					},
+					{
+						"apparentCategory": "Derrota o cansancio",
+						"words": [
+							"Rendido"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser quien se dio por vencido o quien ya no puede más de cansancio."
+					},
+					{
+						"apparentCategory": "Extraviado",
+						"words": [
+							"Perdido"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece describir a alguien desorientado o derrotado, pero hay que leerlo como parte de la expresión «caso perdido»."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "Casi todas las palabras parecen simples participios, así que la forma no delata a ningún grupo y hay que fijarse en el uso. La trampa principal es la cocina: seis palabras pueden aplicarse a la comida, pero «Molido» y «Fundido» son indispensables para completar «Muy cansado» junto con «Rendido» y «Reventado». «Planchado» es necesario en el grupo del cabello, que sin él solo tendría tres palabras. «Cerrado», «Perdido», «Aislado» y «Resuelto» son las únicas que forman expresiones habituales con «Caso». No se identificó otra partición completa defendible. No se reutilizan palabras de la lista de rompecabezas anteriores."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:73:1",
+			"board": [
+				"Resuelto",
+				"Empanizado",
+				"Hervido",
+				"Cerrado",
+				"Planchado",
+				"Rendido",
+				"Teñido",
+				"Asado",
+				"Molido",
+				"Fundido",
+				"Perdido",
+				"Trenzado",
+				"Tostado",
+				"Rizado",
+				"Reventado",
+				"Aislado"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1475,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 752
+				},
+				"costUsd": 0.035935,
+				"latencyMs": 11402,
+				"requestId": "ca3b1d92-8e90-4f9a-93b0-9a481ed1f6a3",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"EMPANIZADO",
+							"HERVIDO",
+							"ASADO",
+							"TOSTADO"
+						],
+						"category": "Formas de preparar o cocinar alimentos",
+						"explanation": "Participios que describen cómo se preparó un alimento: pollo empanizado, huevo hervido, pollo asado, pan tostado.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"PLANCHADO",
+							"TEÑIDO",
+							"TRENZADO",
+							"RIZADO"
+						],
+						"category": "Cabello ___ (cómo puede llevarse el pelo)",
+						"explanation": "Todos describen un peinado o tratamiento del cabello.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"RENDIDO",
+							"MOLIDO",
+							"FUNDIDO",
+							"REVENTADO"
+						],
+						"category": "Muy cansado, agotado",
+						"explanation": "Participios usados coloquialmente como sinónimos de exhausto.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"RESUELTO",
+							"CERRADO",
+							"PERDIDO",
+							"AISLADO"
+						],
+						"category": "Caso ___",
+						"explanation": "Completan expresiones con la palabra «caso»: caso resuelto, caso cerrado, caso perdido, caso aislado.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.96,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"FUNDIDO",
+							"MOLIDO",
+							"TOSTADO",
+							"ASADO"
+						],
+						"apparentCategory": "Preparaciones de alimentos (queso fundido, café molido, café tostado, pollo asado)",
+						"whyRejected": "FUNDIDO y MOLIDO se necesitan en el grupo de cansancio, que sin ellos solo tendría RENDIDO y REVENTADO."
+					},
+					{
+						"words": [
+							"RENDIDO",
+							"PERDIDO",
+							"REVENTADO",
+							"FUNDIDO"
+						],
+						"apparentCategory": "Derrotado o acabado",
+						"whyRejected": "PERDIDO no significa cansado y es indispensable para «caso perdido»."
+					},
+					{
+						"words": [
+							"PLANCHADO",
+							"TEÑIDO",
+							"TRENZADO"
+						],
+						"apparentCategory": "Tratamientos de ropa o telas",
+						"whyRejected": "No hay un cuarto elemento claro; con RIZADO, los tres encajan mejor en el cabello."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Tablero limpio, con solución única. Los 16 participios comparten forma gramatical, lo que oculta los grupos. FUNDIDO y MOLIDO son los principales distractores hacia la cocina. EMPANIZADO es léxico propio de México y otras zonas de Latinoamérica (en otros países, «empanado» o «apanado»). En rigor, empanizar es una preparación más que una cocción, por lo que conviene titular el grupo «formas de preparar alimentos»."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Formas de cocinar un alimento",
+						"solverCategory": "Formas de preparar o cocinar alimentos",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Así puedes llevar el cabello",
+						"solverCategory": "Cabello ___ (cómo puede llevarse el pelo)",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Muy cansado",
+						"solverCategory": "Muy cansado, agotado",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Caso ___",
+						"solverCategory": "Caso ___",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.96,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 12323,
+				"cacheReadInputTokens": 5966,
+				"cacheCreationInputTokens": 9190
+			},
+			"costUsd": 0.321189,
+			"latencyMs": 106858
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1496,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1120
+					},
+					"costUsd": 0.039377,
+					"latencyMs": 14672,
+					"requestId": "948c804f-7be9-4ccb-b46c-8562b69b9f3f",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Crudo no se antoja, pero así ya dan ganas de sentarse a la mesa."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Sales del salón de belleza y hasta el espejo nota el cambio."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Después de un día eterno, quien llega así no pasa del sillón."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "A los cuatro les falta delante algo que a un detective le quita el sueño."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1496,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1120
+		},
+		"costUsd": 0.039377,
+		"latencyMs": 14672
+	}
+}

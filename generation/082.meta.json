@@ -1,0 +1,505 @@
+{
+	"id": 82,
+	"createdAt": "2026-12-24T18:56:01.365Z",
+	"runId": "2026-12-24T18-54-33Z-eg39",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "3496486883b483e498301706d559c6a33b3530d6c7f498338d02b3ce2ae250fd"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 10,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 20
+			},
+			"misdirection": {
+				"nearMiss": 1,
+				"falseGroup": 0,
+				"ambiguous": 2,
+				"reinterpretation": 0,
+				"crossGroup": 1
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50,
+					"difficultyProgression": 60,
+					"vocabularyAccessibility": 70
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 10329,
+			"cacheReadInputTokens": 8714,
+			"cacheCreationInputTokens": 11092
+		},
+		"costUsd": 0.297083,
+		"latencyMs": 87619
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T18:54:33.723Z",
+			"finishedAt": "2026-12-24T18:55:47.186Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 7587,
+					"cacheReadInputTokens": 4213,
+					"cacheCreationInputTokens": 9286
+				},
+				"costUsd": 0.226879,
+				"latencyMs": 63059,
+				"requestId": "4d5b0020-e1c8-4798-adac-6654746a8387",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Camiseta",
+					"Francés",
+					"Penal",
+					"Patrulla",
+					"Japonés",
+					"Uniforme",
+					"Llavero",
+					"Postal",
+					"Esposas",
+					"Morse",
+					"Alemán",
+					"Imán",
+					"Secreto",
+					"Artesanía",
+					"Placa",
+					"Portugués"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Idiomas",
+						"mechanic": "Categoría semántica directa",
+						"words": [
+							"Francés",
+							"Japonés",
+							"Alemán",
+							"Portugués"
+						],
+						"explanation": "Los cuatro son idiomas que se hablan en distintas partes del mundo."
+					},
+					{
+						"difficulty": "green",
+						"category": "Cosas de un policía",
+						"mechanic": "Objetos asociados a una profesión",
+						"words": [
+							"Patrulla",
+							"Uniforme",
+							"Esposas",
+							"Placa"
+						],
+						"explanation": "Un policía viste uniforme, muestra su placa, lleva esposas y se mueve en patrulla."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Recuerdos de un viaje",
+						"mechanic": "Objetos que comparten un contexto",
+						"words": [
+							"Camiseta",
+							"Llavero",
+							"Imán",
+							"Artesanía"
+						],
+						"explanation": "Son los recuerdos típicos que compras en un viaje para ti o para regalar: la camiseta del lugar, el llavero, el imán para el refrigerador y la artesanía."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Código ___",
+						"mechanic": "Completar una expresión común",
+						"words": [
+							"Postal",
+							"Secreto",
+							"Penal",
+							"Morse"
+						],
+						"explanation": "Todas completan una expresión muy conocida: código postal, código secreto, código penal y código morse."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Cosas del futbol",
+						"words": [
+							"Penal",
+							"Camiseta",
+							"Uniforme"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres hacen pensar en un partido, pero no hay una cuarta palabra futbolera. Cada una pertenece a un grupo distinto: Código ___, Recuerdos de un viaje y Cosas de un policía."
+					},
+					{
+						"apparentCategory": "Recuerdos de un viaje",
+						"words": [
+							"Postal"
+						],
+						"type": "ambiguous",
+						"explanation": "Una postal también es un recuerdo de viaje, pero hace falta para completar «código postal»; sin ella, Código ___ se queda con solo tres palabras."
+					},
+					{
+						"apparentCategory": "Cosas de un policía",
+						"words": [
+							"Penal"
+						],
+						"type": "ambiguous",
+						"explanation": "Un penal es también una cárcel y recuerda a la policía, pero no es algo que un policía use o lleve: aquí completa «código penal»."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "Solo Postal, Secreto, Penal y Morse completan de forma natural «Código ___», así que ese grupo queda fijo y resuelve las dos ambigüedades (Postal como recuerdo de viaje y Penal como cárcel). Los idiomas no se cruzan con ningún otro grupo y sirven de entrada accesible. El trío del futbol no tiene cuarta palabra en el tablero. Se eligió «Camiseta» en lugar de «Playera» para que se entienda en toda Latinoamérica. Ninguna de las 16 palabras aparece en la lista de palabras ya usadas."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:81:1",
+			"board": [
+				"Japonés",
+				"Secreto",
+				"Camiseta",
+				"Placa",
+				"Francés",
+				"Imán",
+				"Patrulla",
+				"Morse",
+				"Penal",
+				"Artesanía",
+				"Esposas",
+				"Uniforme",
+				"Alemán",
+				"Postal",
+				"Llavero",
+				"Portugués"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1397,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 752
+				},
+				"costUsd": 0.034375,
+				"latencyMs": 10382,
+				"requestId": "42af154d-4d4b-45c3-8c01-6143f380a17c",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"JAPONÉS",
+							"FRANCÉS",
+							"ALEMÁN",
+							"PORTUGUÉS"
+						],
+						"category": "Idiomas",
+						"explanation": "Los cuatro son nombres de idiomas (y también gentilicios).",
+						"confidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"PLACA",
+							"PATRULLA",
+							"ESPOSAS",
+							"UNIFORME"
+						],
+						"category": "Cosas de un policía",
+						"explanation": "Equipo o elementos característicos de un agente de policía.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"CAMISETA",
+							"IMÁN",
+							"ARTESANÍA",
+							"LLAVERO"
+						],
+						"category": "Recuerdos de viaje (souvenirs)",
+						"explanation": "Objetos que los turistas suelen comprar como recuerdo.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"SECRETO",
+							"MORSE",
+							"PENAL",
+							"POSTAL"
+						],
+						"category": "Código ___",
+						"explanation": "Completan la expresión: código secreto, código morse, código penal, código postal.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.98,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"POSTAL",
+							"CAMISETA",
+							"IMÁN",
+							"LLAVERO",
+							"ARTESANÍA"
+						],
+						"apparentCategory": "Recuerdos de viaje",
+						"whyRejected": "Hay cinco candidatos; POSTAL debe ir con «código», que sin ella solo tendría tres entradas."
+					},
+					{
+						"words": [
+							"PENAL",
+							"PLACA",
+							"PATRULLA",
+							"ESPOSAS"
+						],
+						"apparentCategory": "Policía, crimen y cárcel",
+						"whyRejected": "PENAL (prisión o derecho penal) no es equipo policial y se necesita en «Código ___»; UNIFORME completa el grupo policial."
+					},
+					{
+						"words": [
+							"CAMISETA",
+							"PENAL",
+							"UNIFORME"
+						],
+						"apparentCategory": "Futbol",
+						"whyRejected": "Solo hay tres entradas claras y cada una se necesita en otro grupo."
+					},
+					{
+						"words": [
+							"SECRETO",
+							"PLACA",
+							"PATRULLA"
+						],
+						"apparentCategory": "Policía (agente secreto)",
+						"whyRejected": "SECRETO no es un objeto policial y se necesita en «Código ___»."
+					},
+					{
+						"words": [
+							"IMÁN",
+							"ALEMÁN"
+						],
+						"apparentCategory": "Palabras terminadas en -MÁN",
+						"whyRejected": "Solo hay dos entradas."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Solución única: POSTAL es el cruce principal (souvenir o código) y se resuelve porque «Código ___» solo tiene cuatro candidatos. ARTESANÍA es algo más genérica que los demás recuerdos, pero es válida. CAMISETA se entiende en toda la región, aunque en México es común «playera»."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Idiomas",
+						"solverCategory": "Idiomas",
+						"solverConfidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Cosas de un policía",
+						"solverCategory": "Cosas de un policía",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Recuerdos de un viaje",
+						"solverCategory": "Recuerdos de viaje (souvenirs)",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Código ___",
+						"solverCategory": "Código ___",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.98,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 8984,
+				"cacheReadInputTokens": 6267,
+				"cacheCreationInputTokens": 10038
+			},
+			"costUsd": 0.261254,
+			"latencyMs": 73441
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1345,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1054
+					},
+					"costUsd": 0.035829,
+					"latencyMs": 14178,
+					"requestId": "4bcd3605-9d3b-4f5c-8785-5555cbdb0d07",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Con mucha práctica, hasta podrías soñar en cualquiera de los cuatro."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Si gritas que te robaron la cartera, ojalá todo esto llegue rápido."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Se vienen contigo en la maleta de regreso, sin pasar por el correo."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Ponles delante eso que un programador escribe todo el día."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1345,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1054
+		},
+		"costUsd": 0.035829,
+		"latencyMs": 14178
+	}
+}

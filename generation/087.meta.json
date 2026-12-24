@@ -1,0 +1,489 @@
+{
+	"id": 87,
+	"createdAt": "2026-12-24T19:01:27.322Z",
+	"runId": "2026-12-24T19-00-11Z-29op",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "3496486883b483e498301706d559c6a33b3530d6c7f498338d02b3ce2ae250fd"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 10,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 20
+			},
+			"misdirection": {
+				"nearMiss": 1,
+				"falseGroup": 0,
+				"ambiguous": 2,
+				"reinterpretation": 0,
+				"crossGroup": 1
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50,
+					"difficultyProgression": 60,
+					"vocabularyAccessibility": 70
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 8924,
+			"cacheReadInputTokens": 8714,
+			"cacheCreationInputTokens": 11497
+		},
+		"costUsd": 0.272223,
+		"latencyMs": 75942
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T19:00:11.359Z",
+			"finishedAt": "2026-12-24T19:01:14.690Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 6416,
+					"cacheReadInputTokens": 4213,
+					"cacheCreationInputTokens": 9701
+				},
+				"costUsd": 0.206779,
+				"latencyMs": 53558,
+				"requestId": "8f488639-e1c6-481b-8460-d70a529d62a9",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Red",
+					"Avispa",
+					"Panel",
+					"Curva",
+					"Cucaracha",
+					"Señal",
+					"Lombriz",
+					"Eclipse",
+					"Carnada",
+					"Protector",
+					"Mosquito",
+					"Túnel",
+					"Sistema",
+					"Carril",
+					"Anzuelo",
+					"Libélula"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Insectos",
+						"mechanic": "Categoría semántica concreta",
+						"words": [
+							"Avispa",
+							"Cucaracha",
+							"Mosquito",
+							"Libélula"
+						],
+						"explanation": "Los cuatro son insectos: tienen seis patas y los conoce todo el mundo."
+					},
+					{
+						"difficulty": "green",
+						"category": "Cosas para pescar",
+						"mechanic": "Objetos que comparten una actividad",
+						"words": [
+							"Red",
+							"Lombriz",
+							"Carnada",
+							"Anzuelo"
+						],
+						"explanation": "Todo esto sirve para sacar peces del agua: la red, el anzuelo, la carnada y la clásica lombriz."
+					},
+					{
+						"difficulty": "blue",
+						"category": "En la carretera",
+						"mechanic": "Cosas que comparten un lugar",
+						"words": [
+							"Curva",
+							"Señal",
+							"Túnel",
+							"Carril"
+						],
+						"explanation": "Son cosas que encuentras al viajar por carretera: curvas, señales de tránsito, túneles y carriles."
+					},
+					{
+						"difficulty": "purple",
+						"category": "___ solar",
+						"mechanic": "Completar una expresión muy común",
+						"words": [
+							"Panel",
+							"Eclipse",
+							"Protector",
+							"Sistema"
+						],
+						"explanation": "Todas se completan con la palabra «solar»: panel solar, eclipse solar, protector solar y sistema solar."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Se caen cuando falla el internet",
+						"words": [
+							"Red",
+							"Señal",
+							"Sistema"
+						],
+						"type": "near-miss",
+						"explanation": "Se cae la red, se cae la señal y se cae el sistema, pero no hay una cuarta palabra. Cada una pertenece a un grupo distinto: pesca, carretera y «___ solar»."
+					},
+					{
+						"apparentCategory": "Insectos",
+						"words": [
+							"Lombriz"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece un bicho más junto a la avispa y el mosquito, pero la lombriz no es un insecto: no tiene patas. Aquí va con las cosas para pescar."
+					},
+					{
+						"apparentCategory": "En la carretera",
+						"words": [
+							"Red"
+						],
+						"type": "ambiguous",
+						"explanation": "Se habla de la «red de carreteras», pero esa red es el conjunto de caminos y no algo que encuentras al manejar. Aquí es la red de pescar."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.95,
+					"editorialNotes": "Vocabulario cotidiano y sin regionalismos. El único trío engañoso (Red, Señal, Sistema) toca tres grupos y no tiene cuarta palabra. Lombriz puede tentar como quinto bicho, pero ninguno de los cuatro insectos puede ocupar su lugar en la pesca. Red puede sugerir carreteras, pero ninguna palabra de la carretera sirve para pescar. Solo Panel, Eclipse, Protector y Sistema forman expresiones comunes con «solar», por lo que no se encontró otra solución completa."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:86:1",
+			"board": [
+				"Eclipse",
+				"Sistema",
+				"Cucaracha",
+				"Libélula",
+				"Panel",
+				"Señal",
+				"Anzuelo",
+				"Curva",
+				"Túnel",
+				"Mosquito",
+				"Lombriz",
+				"Red",
+				"Avispa",
+				"Carnada",
+				"Protector",
+				"Carril"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1311,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 749
+				},
+				"costUsd": 0.032631,
+				"latencyMs": 9753,
+				"requestId": "a406187d-9a1f-4b6a-9b6a-cf52fc995559",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"CUCARACHA",
+							"LIBÉLULA",
+							"MOSQUITO",
+							"AVISPA"
+						],
+						"category": "Insectos",
+						"explanation": "Los cuatro son insectos en sentido biológico estricto.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"ANZUELO",
+							"LOMBRIZ",
+							"RED",
+							"CARNADA"
+						],
+						"category": "Cosas que se usan para pescar",
+						"explanation": "Son artes, utensilios o cebos empleados en la pesca.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"SEÑAL",
+							"CURVA",
+							"TÚNEL",
+							"CARRIL"
+						],
+						"category": "Elementos de una carretera",
+						"explanation": "Todos se encuentran al conducir por una carretera.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"ECLIPSE",
+							"SISTEMA",
+							"PANEL",
+							"PROTECTOR"
+						],
+						"category": "___ solar",
+						"explanation": "Se completan con la palabra «solar»: eclipse solar, sistema solar, panel solar, protector solar.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"CUCARACHA",
+							"LIBÉLULA",
+							"MOSQUITO",
+							"AVISPA",
+							"LOMBRIZ"
+						],
+						"apparentCategory": "Bichos",
+						"whyRejected": "La lombriz es un anélido, no un insecto, y hace falta como cebo en el grupo de pesca, que sin ella solo tendría tres entradas."
+					},
+					{
+						"words": [
+							"RED",
+							"SISTEMA",
+							"SEÑAL",
+							"PANEL"
+						],
+						"apparentCategory": "Informática y telecomunicaciones",
+						"whyRejected": "La conexión es vaga y deja incompletos los grupos de pesca, carretera y «___ solar»."
+					},
+					{
+						"words": [
+							"SEÑAL",
+							"PANEL",
+							"TÚNEL",
+							"CARRIL"
+						],
+						"apparentCategory": "Palabras terminadas en L / elementos viales",
+						"whyRejected": "PANEL puede ser un panel informativo vial, pero se necesita en «___ solar», y CURVA no encaja en otro grupo."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Tablero limpio, con solución única. La única ambigüedad real es LOMBRIZ (bicho o cebo), y se resuelve porque no es un insecto. Todo el vocabulario es común en México y Latinoamérica."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Insectos",
+						"solverCategory": "Insectos",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Cosas para pescar",
+						"solverCategory": "Cosas que se usan para pescar",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "En la carretera",
+						"solverCategory": "Elementos de una carretera",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "___ solar",
+						"solverCategory": "___ solar",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 7727,
+				"cacheReadInputTokens": 6267,
+				"cacheCreationInputTokens": 10450
+			},
+			"costUsd": 0.23941,
+			"latencyMs": 63311
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1197,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1047
+					},
+					"costUsd": 0.032813,
+					"latencyMs": 12631,
+					"requestId": "ff647873-8192-4f54-bd2a-129bf2549086",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Todos tienen alas, aunque alguno prefiera correr por la cocina."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Con su ayuda y algo de paciencia, la cena sale del agua."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Si vas al volante, más te vale verlos a tiempo."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "A cada uno le falta la misma palabra, y es de las que dan calor."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1197,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1047
+		},
+		"costUsd": 0.032813,
+		"latencyMs": 12631
+	}
+}
