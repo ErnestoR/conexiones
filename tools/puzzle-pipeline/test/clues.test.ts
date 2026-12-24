@@ -45,6 +45,7 @@ const run = (dirs: TempDirs, mock: ReturnType<typeof provider>) =>
 	generatePuzzle(testDeps(mock, testConfig(dirs)), {
 		id: 1,
 		plan: anyDay,
+		output: null,
 		runId: "run",
 	});
 

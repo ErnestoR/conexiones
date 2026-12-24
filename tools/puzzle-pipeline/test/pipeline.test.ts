@@ -65,6 +65,7 @@ describe("generatePuzzle", () => {
 		const result = await generatePuzzle(testDeps(provider, testConfig(dirs)), {
 			id: 7,
 			plan: anyDay,
+			output: null,
 			runId: "run-1",
 		});
 		expect(result.ok).toBe(true);
@@ -113,6 +114,7 @@ describe("generatePuzzle", () => {
 		const result = await generatePuzzle(testDeps(provider, config), {
 			id: 7,
 			plan: anyDay,
+			output: null,
 			runId: "run-tier",
 		});
 		expect(result.ok).toBe(true);
@@ -173,6 +175,7 @@ describe("generatePuzzle", () => {
 		const result = await generatePuzzle(testDeps(provider, config), {
 			id: 1,
 			plan: anyDay,
+			output: null,
 			runId: "run",
 		});
 		expect(result.ok).toBe(true);
@@ -206,6 +209,7 @@ describe("generatePuzzle", () => {
 		const result = await generatePuzzle(testDeps(provider, config), {
 			id: 1,
 			plan: anyDay,
+			output: null,
 			runId: "run",
 		});
 		expect(result.ok).toBe(false);
@@ -239,7 +243,7 @@ describe("generatePuzzle", () => {
 			});
 			const result = await generatePuzzle(
 				testDeps(provider, testConfig(dirs)),
-				{ id: 1, plan: anyDay, runId: "run-decoys" },
+				{ id: 1, plan: anyDay, output: null, runId: "run-decoys" },
 			);
 			if (!result.ok) throw new Error(result.failure.reason);
 			return result;
@@ -281,6 +285,7 @@ describe("generatePuzzle", () => {
 		const result = await generatePuzzle(testDeps(provider, testConfig(dirs)), {
 			id: 1,
 			plan: anyDay,
+			output: null,
 			runId: "run",
 		});
 		expect(result.ok).toBe(true);
@@ -313,6 +318,7 @@ describe("generatePuzzle", () => {
 		const result = await generatePuzzle(testDeps(provider, testConfig(dirs)), {
 			id: 1,
 			plan: anyDay,
+			output: null,
 			runId: "run",
 		});
 		expect(result.ok).toBe(true);
@@ -341,6 +347,7 @@ describe("generatePuzzle", () => {
 		const result = await generatePuzzle(testDeps(provider, testConfig(dirs)), {
 			id: 1,
 			plan: anyDay,
+			output: null,
 			runId: "run",
 		});
 		expect(result.ok).toBe(false);
@@ -378,6 +385,7 @@ describe("generatePuzzle", () => {
 		const result = await generatePuzzle(testDeps(provider, config), {
 			id: 1,
 			plan: anyDay,
+			output: null,
 			runId: "run",
 		});
 		expect(result.ok).toBe(true);
@@ -424,6 +432,7 @@ describe("generatePuzzle", () => {
 		const result = await generatePuzzle(testDeps(provider, testConfig(dirs)), {
 			id: 1,
 			plan: anyDay,
+			output: null,
 			runId: "run",
 		});
 		expect(provider.callsFor("judge")).toHaveLength(1);
@@ -577,6 +586,8 @@ describe("runBatch", () => {
 			"generation/runs/add.json",
 			"puzzles/008.json",
 			"puzzles/009.json",
+			// Empty: the lock of the last save, in the gitignored staging folder.
+			"staging/save.2.lock",
 		]);
 	});
 
@@ -769,8 +780,8 @@ describe("pictogram puzzles", () => {
 		) as { config: { tiles: unknown; difficulty: { tier: string } } };
 		expect(meta.config.tiles).toEqual({
 			kind: "pictogram",
-			promptVersion: "v1",
-			promptSha256: loadTilesPrompt(PACKAGE_DIR, "pictogram", "v1").sha256,
+			promptVersion: "v2",
+			promptSha256: loadTilesPrompt(PACKAGE_DIR, "pictogram", "v2").sha256,
 		});
 		expect(meta.config.difficulty.tier).toBe("medium");
 	});
@@ -795,7 +806,7 @@ describe("pictogram puzzles", () => {
 		});
 		const result = await generatePuzzle(
 			testDeps(provider, pictogramConfig(dirs)),
-			{ id: 9, plan: anyDay, runId: "picto-retry" },
+			{ id: 9, plan: anyDay, output: null, runId: "picto-retry" },
 		);
 		expect(result.ok).toBe(true);
 		if (!result.ok) return;

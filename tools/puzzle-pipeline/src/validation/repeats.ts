@@ -1,5 +1,6 @@
 import type { ResolvedConfig } from "../config.js";
 import { normalizeWord } from "../game.js";
+import type { RejectedIdea } from "../persistence/rejectedIdeas.js";
 import {
 	type ArchitectOutput,
 	GROUP_SIZE,
@@ -32,6 +33,8 @@ export interface UsedContent {
 	entries: UsedEntry[];
 	/** Of every pictogram puzzle, on a pictogram run: pictures may come back, but not the same four as one group. */
 	groups: { category: string; puzzleId: number; entries: UsedEntry[] }[];
+	/** What reviewers turned down: it is in no puzzle, so nothing else remembers it. */
+	rejected: readonly RejectedIdea[];
 }
 
 /** What a puzzle that opens on `date` must not repeat. A puzzle without a date is in no month. */
@@ -39,6 +42,7 @@ export function usedContent(
 	puzzles: readonly Puzzle[],
 	tiles: TileKind,
 	date: string,
+	rejected: readonly RejectedIdea[] = [],
 ): UsedContent {
 	const pictures = tiles === "pictogram";
 	const sameKind = puzzles.filter((puzzle) => puzzle.tiles === tiles);
@@ -67,6 +71,7 @@ export function usedContent(
 					})),
 				)
 			: [],
+		rejected,
 	};
 }
 
@@ -102,9 +107,9 @@ function describeEntry(
 }
 
 /**
- * A candidate may not bring back a category of an earlier puzzle, a group of
- * four pictures under a new name, nor more than `maxReusedWords` of the used
- * entries. Each message names what to change.
+ * A candidate may not bring back a category of an earlier puzzle or one that a
+ * reviewer turned down, a group of four pictures under a new name, nor more
+ * than `maxReusedWords` of the used entries. Each message names what to change.
  */
 export function repeatIssues(
 	candidate: ArchitectOutput,
@@ -124,6 +129,16 @@ export function repeatIssues(
 				message: `Category "${category}" (${difficulty}) was already used in puzzle #${earlier.puzzleId} as "${earlier.category}". Build this group on a different idea.`,
 			});
 		}
+		const turnedDown = used.rejected.find(
+			({ idea }) => key !== "" && categoryKey(idea) === key,
+		);
+		if (turnedDown) {
+			issues.push({
+				code: "idea-rejected",
+				difficulty,
+				message: `Category "${category}" (${difficulty}) was turned down by a reviewer ("${turnedDown.reason}"). Build this group on a different idea.`,
+			});
+		}
 	}
 
 	const labels = new Map(
@@ -135,11 +150,21 @@ export function repeatIssues(
 			entryKeys(other.entry, other.label).some((key) => keys.includes(key)),
 		);
 	};
+	/** Whether each entry can have an earlier one of its own: two new pictures may both look like the same old one. */
+	const pairUp = (
+		[entry, ...rest]: readonly string[],
+		others: readonly UsedEntry[],
+	): boolean =>
+		entry === undefined ||
+		matching(entry, others).some((match) =>
+			pairUp(
+				rest,
+				others.filter((other) => other !== match),
+			),
+		);
 	for (const { category, difficulty, words } of candidate.groups) {
 		const earlier = used.groups.find(
-			({ entries }) =>
-				words.length === GROUP_SIZE &&
-				words.every((entry) => matching(entry, entries).length > 0),
+			({ entries }) => words.length === GROUP_SIZE && pairUp(words, entries),
 		);
 		if (earlier) {
 			issues.push({

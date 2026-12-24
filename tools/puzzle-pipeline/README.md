@@ -33,11 +33,12 @@ pnpm generate --count 5 --from 2027-01-07  # the first five free days of that ty
 pnpm generate --theme navidad --date 2026-12-25  # a themed puzzle, on the day you say
 pnpm generate --count 20 --replace-all     # escape hatch: replace every existing puzzle with this batch, numbered from 001
 pnpm write-clues                           # clues for committed puzzles that lack them (see Clues)
+pnpm reject-idea "<idea>" "<reason>"       # an idea that you turned down, so that it does not come back (see Rejected ideas)
 pnpm publish-puzzles                       # git add puzzles/ generation/, commit "feat(puzzles): add puzzles NNN-NNN", push current branch
 ```
 
-1. **Generate.** Each puzzle gets up to `--max-attempts` (default 3) architect attempts. A candidate is accepted only if it passes the deterministic validation (structure and [repeats](#no-repeats)), the blind solver does not find a defensible alternative complete solution, no category or expression is judged invalid, and the weighted score reaches `scoring.acceptance.minTotal`. Then its four [clues](#clues) are written. Rejected candidates are never written; the CLI exits non-zero if any puzzle failed and prints token usage and estimated cost for the batch.
-2. **Review.** Open the new `puzzles/NNN.json` files and play them (`pnpm dev` at the repo root, `/conexiones/rompecabezas/NNN`). `generation/NNN.meta.json` has every attempt: provider, prompts and model versions, the solver's report, reconciliation, judge verdict, scores, feedback sent back, usage, cost and latency. Delete a puzzle file and its meta file if you reject it by hand; never renumber.
+1. **Generate.** Each puzzle gets up to `--max-attempts` (default 3) architect attempts. A candidate is accepted only if it passes the deterministic validation (structure, [room on a small phone](#the-games-rules) and [repeats](#no-repeats)), the blind solver does not find a defensible alternative complete solution, no category or expression is judged invalid, and the weighted score reaches `scoring.acceptance.minTotal`. Then its four [clues](#clues) are written. Rejected candidates are never written; the CLI exits non-zero if any puzzle failed and prints token usage and estimated cost for the batch.
+2. **Review.** Open the new `puzzles/NNN.json` files and play them (`pnpm dev` at the repo root, `/conexiones/rompecabezas/NNN`). `generation/NNN.meta.json` has every attempt: provider, prompts and model versions, the solver's report, reconciliation, judge verdict, scores, feedback sent back, usage, cost and latency. If you reject a puzzle by hand, delete its file and its meta file, never renumber, and when the idea itself was the problem run `pnpm reject-idea` ([Rejected ideas](#rejected-ideas)).
 3. **Publish.** `pnpm publish-puzzles` stages only `puzzles/` and `generation/`, commits with the puzzle numbers and pushes the current branch (never force). It refuses on `main`, which takes changes only through a pull request: `git switch -c <name>` takes your new files along. It lists every file as `added`, `changed` or `deleted` first; `--dry-run` stops there. Open a pull request and merge it to deploy. Each puzzle opens on the date in its file, so merge before the first of them (see [Dates](#dates)).
 
 Other flags: `--difficulty easy|medium|hard` (one tier per batch, default `output.difficulty`); `--tiles text|pictogram` (default `output.tiles`; `pictogram` forces the medium tier and rejects any other `--difficulty`); `--from` and `--date` (see [Dates](#dates)); `--theme` and `--subject` (see [Themed puzzles](#themed-puzzles)); `--provider anthropic-sdk|claude-code|auto`; `--replace-all` and `--yes` (see [Adding and replacing](#adding-and-replacing)); `--dry-run` runs everything and writes nothing; `--mock` replays fixture responses with no API calls (implies `--dry-run`; fixtures are checked for repeats against each other, not against `puzzles/`); `--model`, `--architect-model`, `--solver-model`, `--judge-model` (the clue writer's model is in `config.json`, or `write-clues --model`), `--judge-mode always|on-uncertainty|never`; `--config <path>`.
@@ -50,8 +51,9 @@ What makes a puzzle valid is written once, in `src/data/` at the repo root. The 
 - `validatePuzzleFile` then judges the file the candidate would become. What only it objects to comes back as `[game-rule]`, so no accepted candidate fails `pnpm validate:puzzles`.
 - Everything that is wrong goes back in one answer, because each attempt is paid for. A decoy without words is left out instead, unless the tier's decoy minimums need it.
 - `clueIssues` checks the [clues](#clues).
+- `measureEntry` gives the width of a word. With it, `src/validation/fit.ts` estimates how a candidate looks on a 320 px phone and rejects, as `[text-too-long]`, a category of three lines (more than about 40 characters) and an entry that stacks too high for its tile. The sizes of the bar and the tile are written there: change them when the app's change. `pnpm smoke play` measures the real page.
 
-**To change a rule,** change it there, then run `pnpm check` at the root and here. What stays here is what a puzzle file cannot get wrong or the game does not care about: the shape of a model's answer (`src/validation/structural.ts`), [repeats](#no-repeats), scoring and the retry feedback.
+**To change a rule,** change it there, then run `pnpm check` at the root and here. What stays here is what a puzzle file cannot get wrong or the game does not care about: the shape of a model's answer (`src/validation/structural.ts`), [repeats](#no-repeats), room on a small phone, scoring and the retry feedback.
 
 ## Clues
 
@@ -101,7 +103,9 @@ pnpm schedule:puzzles --write --from 2026-12-26      # gives every puzzle withou
 
 It writes all the days or, when one of them is taken, impossible or belongs to a puzzle that has already opened, none. It never guesses the day of a themed puzzle. `pnpm validate:puzzles`, in `pnpm check`, fails while a puzzle has no date or a day has two of one type.
 
-Two runs of the same type can work in the same folder at once. Each looks at the folder again before every attempt, before the solver and right before saving. If the other run took the day, the puzzle moves to the next free one, and goes back to the architect when it repeats something [used there](#no-repeats). If it was the day of `--date`, nothing is saved and the run says `day-taken`.
+Two runs of the same type can work in the same folder at once. Each looks at the folder again before every attempt, before the solver and right before saving. If the other run took the day, the puzzle moves to the next free one, and goes back to the architect when it repeats something [used there](#no-repeats). The first three times that happens to a puzzle do not count against `--max-attempts`. If it was the day of `--date`, the run stops there, saves nothing and says `day-taken`.
+
+The last look and the save happen under a lock (`src/persistence/lock.ts`, a file in `.staging/`), so two runs that finish together get different days. A run that crashes does not keep the lock: the next one takes it over, at once when that process is gone and after a minute at most.
 
 Runs do not see the puzzles of another branch. If both branches used a day, the check fails after the second one is rebased: take the new `date` out of its files and run `pnpm schedule:puzzles --write`.
 
@@ -191,13 +195,23 @@ Categories count across both kinds of puzzle, because the idea is the same wheth
 
 Only new candidates are checked; the committed puzzles stay valid. The blind solver sees none of this.
 
+### Rejected ideas
+
+`generation/rejected-ideas.json` keeps what a reviewer turned down, because a deleted puzzle leaves no trace for the next run. Adding one is one step:
+
+```sh
+pnpm reject-idea "<the category as it was written, or the idea in a few words>" "<what is wrong with it>"
+```
+
+The same idea again gets the new reason. The architect of every kind of puzzle receives the list with the reasons, next to the used categories, and a run that is already going reads it again before each attempt. A category that is on the list, compared as above, is rejected as `[idea-rejected]`; close variants are up to the architect. `pnpm publish-puzzles` commits the list with the puzzles. It is public, so never write in it an answer of a puzzle that stays.
+
 ### Pictures by month
 
 Good pictures run out, so they may come back in another month ([why](../../docs/adr/0015-pictures-may-come-back-in-another-month.md)):
 
 - **An ordinary pictogram puzzle** reuses at most `validation.maxReusedWords` pictures (2) of the other pictogram puzzles dated in its month, themed ones included. A picture of December is free in January, and one of January in a December puzzle made later.
 - **A themed one** (`--theme`) may reuse any number. The architect still gets the month's list and is asked to prefer others.
-- **The same four pictures never make a group again,** in any month and on themed puzzles too: under a new category it would still be the old group. The rejection is `[group-reused]`.
+- **Four pictures that were one group never make a group again,** in any month and on themed puzzles too: under a new category it would still be the old group. The rejection is `[group-reused]`.
 - **A picture repeats by glyph or by name,** so 🐁 repeats 🐭 when both are «ratón».
 
 A puzzle without a date is in no month: only its categories and its groups count. `pnpm schedule:puzzles` and `pnpm validate:puzzles` do not compare pictures, so a puzzle moved by hand to another month is not checked again.
@@ -220,7 +234,7 @@ A group the tier expects the solver to find that the solver misses (`EXPECTED_SO
 
 | Stage      | Pictogram run                                                                                                                                                                                                                                                                                                                               |
 | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Architect  | System prompt = brief + `difficulty.medium.vN.md` + `prompts/tiles.pictogram.vN.md` (`tiles.pictogram.promptVersion`); the task asks for bare single-code-point glyphs and a `labels` list (`{ "glyph": "🦒", "label": "jirafa" }`); the response schema requires `labels`.                                                                 |
+| Architect  | System prompt = brief + `difficulty.medium.vN.md` + `prompts/tiles.pictogram.vN.md` (`tiles.pictogram.promptVersion`; v2 prefers expressions and double meanings used in Mexico); the task asks for bare single-code-point glyphs and a `labels` list (`{ "glyph": "🦒", "label": "jirafa" }`); the response schema requires `labels`.      |
 | Validation | Besides the structural rules: every entry is one grapheme cluster and one code point once presentation selectors are stripped (no joiner sequences, flags, keycaps or skin tones), pictographic, and in the app's font coverage (the committed `src/data/pictogram-coverage.json`); every glyph has one non-empty label, labels are unique. |
 | Solver     | Receives the 16 glyphs and one sentence saying they are pictograms known by their Spanish names: no labels, categories or tier.                                                                                                                                                                                                             |
 | Judge      | Receives the tiles addendum and the labels with the intended solution.                                                                                                                                                                                                                                                                      |
@@ -254,4 +268,4 @@ pnpm typecheck   # tsc --noEmit
 pnpm lint:fix    # biome check --write
 ```
 
-Layout: `src/game.ts` (the only door to [the game's rules](#the-games-rules)), `src/commission.ts` (`--theme`, `--subject`), `src/days.ts` (`--from`, `--date`), `src/schema` (zod schemas and types), `src/validation` (text cleanup, structural checks, repeats), `src/generation` (architect and clue requests, feedback), `src/evaluation` (solver request, reconciliation, judge, scoring), `src/provider` (provider interface, Anthropic SDK and Claude Code implementations, provider selection, mock, pricing), `src/persistence`, `src/pipeline`, `src/cli`.
+Layout: `src/game.ts` (the only door to [the game's rules](#the-games-rules)), `src/commission.ts` (`--theme`, `--subject`), `src/days.ts` (`--from`, `--date`), `src/schema` (zod schemas and types), `src/validation` (text cleanup, structural checks, room on a small phone, repeats), `src/generation` (architect and clue requests, feedback), `src/evaluation` (solver request, reconciliation, judge, scoring), `src/provider` (provider interface, Anthropic SDK and Claude Code implementations, provider selection, mock, pricing), `src/persistence`, `src/pipeline`, `src/cli`.

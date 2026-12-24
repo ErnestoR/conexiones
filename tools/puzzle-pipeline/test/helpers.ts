@@ -48,6 +48,7 @@ export const NOTHING_USED: UsedContent = {
 	categories: [],
 	entries: [],
 	groups: [],
+	rejected: [],
 };
 
 /** The plan of a puzzle whose day does not matter to the test. */

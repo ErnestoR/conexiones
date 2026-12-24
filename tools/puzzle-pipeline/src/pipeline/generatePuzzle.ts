@@ -18,6 +18,8 @@ import {
 	buildStructuralFeedback,
 } from "../generation/feedback.js";
 import type { Logger } from "../logger.js";
+import { withSaveLock } from "../persistence/lock.js";
+import { type OutputDirs, saveAcceptedPuzzle } from "../persistence/output.js";
 import { withClue } from "../persistence/puzzles.js";
 import type { PromptSet } from "../prompts.js";
 import { addCost } from "../provider/pricing.js";
@@ -59,6 +61,9 @@ import type {
 import { writeClues } from "./writeClues.js";
 
 export const PIPELINE_VERSION = "1.0.0";
+
+/** How many clashes with another run's new puzzle a puzzle gets an attempt back for. */
+export const MAX_CLASHES = 3;
 
 export interface PipelineDeps {
 	provider: StructuredCompletionProvider;
@@ -212,6 +217,8 @@ export interface GeneratePuzzleInput {
 	 */
 	plan: () => Promise<PuzzlePlan | null>;
 	runId: string;
+	/** Where the puzzle is saved once it is accepted; null in a dry run. */
+	output: OutputDirs | null;
 }
 
 /**
@@ -220,8 +227,10 @@ export interface GeneratePuzzleInput {
  * to `config.maxAttempts`, then writes the accepted puzzle's clues: only then,
  * so the solver and the judge never see one. The day is known before the first
  * call; when another run took it meanwhile, the puzzle gets the next one, or
- * goes back to the architect if it repeats what is used there. Never returns a
- * puzzle that was not accepted or has no clues.
+ * goes back to the architect if it repeats what is used there. Such a clash is
+ * nobody's mistake, so the first `MAX_CLASHES` cost no attempt. The last look
+ * and the save are one step that no other run can come between. Never saves or
+ * returns a puzzle that was not accepted or has no clues.
  */
 export async function generatePuzzle(
 	deps: PipelineDeps,
@@ -235,12 +244,15 @@ export async function generatePuzzle(
 	const maxReusedWords = reuseLimit(config);
 	let fatal = false;
 	let dayTaken = false;
+	let clashes = 0;
 	let clues: ClueWriting | null = null;
 	let clueReasons: string[] = [];
 
 	for (
 		let attemptNumber = 1;
-		attemptNumber <= config.maxAttempts && !fatal && !dayTaken;
+		attemptNumber <= config.maxAttempts + Math.min(clashes, MAX_CLASHES) &&
+		!fatal &&
+		!dayTaken;
 		attemptNumber += 1
 	) {
 		const plan = await input.plan();
@@ -308,13 +320,28 @@ export async function generatePuzzle(
 			);
 			finish();
 		};
-		const { used } = (await input.plan()) ?? plan;
-		const validation = validateStructure(candidate, {
-			tiles: config.output.tiles,
-			repeats: { used, maxReusedWords },
-		});
+		const stopWithoutDay = (): void => {
+			dayTaken = true;
+			const message = `Another run filled ${plan.date} meanwhile.`;
+			rejectByRule({ ok: false, issues: [{ code: "day-taken", message }] });
+		};
+		const validateAgainst = (used: UsedContent): ValidationResult =>
+			validateStructure(candidate, {
+				tiles: config.output.tiles,
+				repeats: { used, maxReusedWords },
+			});
+		// The architect takes minutes: another run may have saved a puzzle since.
+		const current = await input.plan();
+		if (!current) {
+			stopWithoutDay();
+			continue;
+		}
+		const validation = validateAgainst(current.used);
 		record.validation = validation;
 		if (!validation.ok) {
+			if (validateAgainst(plan.used).ok) {
+				clashes += 1;
+			}
 			rejectByRule(validation);
 			continue;
 		}
@@ -452,24 +479,6 @@ export async function generatePuzzle(
 				clueReasons = written.reasons.map((reason) => `clues: ${reason}`);
 				break;
 			}
-			const final = await input.plan();
-			const late: ValidationIssue[] = final
-				? repeatIssues(candidate, final.used, maxReusedWords)
-				: [
-						{
-							code: "day-taken",
-							message: `Another run filled ${plan.date} meanwhile.`,
-						},
-					];
-			if (!final || late.length > 0) {
-				// These clues go with the attempt; the next one writes its own.
-				recordCall(record, clues);
-				clues = null;
-				dayTaken = !final;
-				rejectByRule({ ok: false, issues: late });
-				continue;
-			}
-			puzzle.date = final.date;
 			puzzle.groups = groups.map((group) =>
 				withClue(group, written.clues.get(group.difficulty) as string),
 			);
@@ -483,7 +492,46 @@ export async function generatePuzzle(
 				attempts,
 				clues,
 			};
-			return { ok: true, id: input.id, puzzle, meta };
+			const { output } = input;
+			/** The puzzle where it belongs, or what another run's new puzzle has against it; null when its day is gone. */
+			const settle = async (): Promise<
+				PuzzleGenerationResult | ValidationIssue[] | null
+			> => {
+				const final = await input.plan();
+				if (!final) {
+					return null;
+				}
+				const late = repeatIssues(candidate, final.used, maxReusedWords);
+				if (late.length > 0) {
+					return late;
+				}
+				puzzle.date = final.date;
+				const accepted = { puzzle, meta };
+				const saved = output && (await saveAcceptedPuzzle(output, accepted));
+				return {
+					ok: true,
+					id: saved?.puzzle.id ?? input.id,
+					puzzle: saved?.puzzle ?? puzzle,
+					meta: saved?.meta ?? meta,
+					files: saved,
+				};
+			};
+			const settled = output
+				? await withSaveLock(config.stagingDir, settle)
+				: await settle();
+			if (settled && !Array.isArray(settled)) {
+				return settled;
+			}
+			// These clues go with the attempt; the next one writes its own.
+			recordCall(record, clues);
+			clues = null;
+			if (settled) {
+				clashes += 1;
+				rejectByRule({ ok: false, issues: settled });
+			} else {
+				stopWithoutDay();
+			}
+			continue;
 		}
 
 		record.decision =
