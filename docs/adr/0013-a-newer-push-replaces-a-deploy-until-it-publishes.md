@@ -1,6 +1,6 @@
 # 13. A newer push replaces a deploy, until it publishes
 
-2026-12-24 · PR_LINK
+2026-12-24 · [PR 33](https://github.com/ErnestoR/conexiones/pull/33)
 
 ## Decision
 
