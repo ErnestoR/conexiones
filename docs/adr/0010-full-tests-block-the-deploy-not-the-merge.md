@@ -1,6 +1,6 @@
 # 10. The full tests block the deploy, not the merge
 
-Changed in part by [0011](./0011-main-takes-only-pull-requests.md): `main` has a ruleset, but still no required check.
+Changed in part by [0011](./0011-main-takes-only-pull-requests.md): `main` has a ruleset, but still no required check. [0013](./0013-a-newer-push-replaces-a-deploy-until-it-publishes.md) says what happens when two deploys meet.
 
 2026-12-24 · [PR 20](https://github.com/ErnestoR/conexiones/pull/20)
 

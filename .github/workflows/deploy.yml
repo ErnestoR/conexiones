@@ -14,15 +14,14 @@ on:
 permissions:
   contents: read
 
-# One deploy at a time. None is cut off, and none that waits is dropped, "publish anyway"
-# included. Each builds the newest main when its turn comes, so the last one leaves that live.
-concurrency:
-  group: pages
-  queue: max
-
+# No concurrency here, because nothing may cut off deploy or record. The workflow that site calls has it: a newer
+# push cancels a deploy up to its last test, and waits for one that is past it: docs/adr/0013-a-newer-push-replaces-a-deploy-until-it-publishes.md.
 jobs:
   # Builds the site and tests that build. If a test fails, the jobs below do not run and the live site stays as it is.
   site:
+    permissions:
+      actions: read
+      contents: read
     uses: ./.github/workflows/full-tests.yml
     with:
       release: true
@@ -31,6 +30,8 @@ jobs:
   deploy:
     needs: site
     runs-on: ubuntu-latest
+    # Over the 10 minutes after which deploy-pages gives up by itself.
+    timeout-minutes: 15
     permissions:
       pages: write
       id-token: write
@@ -56,6 +57,7 @@ jobs:
     needs: [site, deploy]
     if: needs.site.outputs.rotation != ''
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     permissions:
       contents: write
       pull-requests: write

@@ -56,7 +56,7 @@ scripts/              validate-puzzles.ts, schedule-puzzles.ts, smoke.ts, build-
 public/               favicon.svg and icons/ (written by build-icons.ts), manifest.webmanifest
 licenses/             third-party licenses: Noto Emoji (SIL OFL 1.1)
 .claude/              settings and hooks, plus skills/verify-conexiones (how agents drive the real build)
-.github/workflows/    ci.yml: `pnpm check` and `pnpm build` on every pull request and on every push except to `main`; full-tests.yml: one build, every smoke part on it and the generator's `check`, on pull requests, where they block nothing, and called by the deploy, which publishes that build only if they pass (docs/adr/0010); deploy.yml: Pages deploy on push to main (schedules new puzzles and records their days through a pull request that merges itself, docs/adr/0011), or by hand, with or without the full tests
+.github/workflows/    ci.yml: `pnpm check` and `pnpm build` on every pull request and on every push except to `main`; full-tests.yml: one build, every smoke part on it and the generator's `check`, on pull requests, where they block nothing, and called by the deploy, which publishes that build only if they pass (docs/adr/0010); deploy.yml: Pages deploy on push to main (schedules new puzzles and records their days through a pull request that merges itself, docs/adr/0011), or by hand, with or without the full tests; a newer push cancels a run of the same pull request, and a deploy until it publishes (docs/adr/0013)
 ```
 
 Before changing how the site, saves, offline play, daily schedule, generator, pictograms or tips work, read the matching record in `docs/adr/` (the file names state the decisions); add one when a choice is surprising or hard to undo, as [its README](./docs/adr/README.md) says.

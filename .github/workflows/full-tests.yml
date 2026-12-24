@@ -33,15 +33,19 @@ on:
 permissions:
   contents: read
 
-# A push to a pull request replaces the run before it. Nothing replaces a deploy's.
+# A newer push cancels the run before it, on the same pull request or on main. On main that goes for a deploy
+# until its tests end, except one that skips them: that is for emergencies, and nothing cancels it.
 concurrency:
-  group: full-tests-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  group: full-tests-${{ inputs.skip_tests && github.run_id || github.ref }}
   cancel-in-progress: true
 
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: ${{ inputs.release && 35 || 10 }}
+    permissions:
+      actions: read
+      contents: read
     outputs:
       commit: ${{ steps.schedule.outputs.commit }}
       rotation: ${{ steps.schedule.outputs.rotation }}
@@ -49,6 +53,31 @@ jobs:
       parts: ${{ steps.smoke.outputs.parts }}
       playwright: ${{ steps.smoke.outputs.playwright }}
     steps:
+      # An earlier deploy that is past its tests still publishes, and records the days of its new puzzles
+      # on main. A build made before that would give those puzzles other days. The limit is over the 15 and
+      # 5 minutes that deploy and record can take. An answer that does not list this attempt is out of date.
+      - name: Wait for the earlier deploys to finish
+        if: inputs.release
+        env:
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          until
+            earlier=$(gh api "repos/{owner}/{repo}/actions/workflows/deploy.yml/runs?per_page=100" --jq '
+              .workflow_runs
+              | (.[] | select("\(.id) \(.run_attempt)" == "\(env.GITHUB_RUN_ID) \(env.GITHUB_RUN_ATTEMPT)")) as $this
+              | map(select(.status != "completed" and .head_branch == $this.head_branch
+                  and [.run_started_at, .id] < [$this.run_started_at, $this.id]) | .id)
+              | if . == [] then "none" else join(", ") end')
+            [ "$earlier" = none ]
+          do
+            echo "Waiting for ${earlier:=GitHub to list this run}"
+            if [ $SECONDS -gt 1500 ]; then
+              echo "::error::Nothing was published: after 25 minutes this deploy still waits for $earlier. Open that run in Actions. When it has ended, choose \"Re-run all jobs\" here."
+              exit 1
+            fi
+            sleep 10
+          done
       - uses: actions/checkout@v7
         with:
           # For a deploy the branch, not the commit that started it: the run before may have recorded a schedule since.
