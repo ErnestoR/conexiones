@@ -30,6 +30,8 @@ jobs:
   deploy:
     needs: site
     runs-on: ubuntu-latest
+    # Over the 10 minutes after which deploy-pages gives up by itself.
+    timeout-minutes: 15
     permissions:
       pages: write
       id-token: write
@@ -55,6 +57,7 @@ jobs:
     needs: [site, deploy]
     if: needs.site.outputs.rotation != ''
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     permissions:
       contents: write
       pull-requests: write

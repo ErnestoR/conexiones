@@ -42,7 +42,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: ${{ inputs.release && 30 || 10 }}
+    timeout-minutes: ${{ inputs.release && 35 || 10 }}
     permissions:
       actions: read
       contents: read
@@ -54,23 +54,29 @@ jobs:
       playwright: ${{ steps.smoke.outputs.playwright }}
     steps:
       # An earlier deploy that is past its tests still publishes, and records the days of its new puzzles
-      # on main. A build made before that would give those puzzles other days.
+      # on main. A build made before that would give those puzzles other days. The limit is over the 15 and
+      # 5 minutes that deploy and record can take. An answer that does not list this attempt is out of date.
       - name: Wait for the earlier deploys to finish
         if: inputs.release
         env:
           GH_REPO: ${{ github.repository }}
           GH_TOKEN: ${{ github.token }}
         run: |
-          export STARTED
           until
-            STARTED=$(gh run view "$GITHUB_RUN_ID" --json startedAt --jq .startedAt) &&
-            earlier=$(gh run list --workflow deploy.yml --limit 100 --json databaseId,headBranch,startedAt,status --jq '
-              .[] | select(.status != "completed" and .headBranch == env.GITHUB_REF_NAME)
-              | select([.startedAt, .databaseId] < [env.STARTED, (env.GITHUB_RUN_ID | tonumber)]) | .databaseId') &&
-              [ -z "$earlier" ]
+            earlier=$(gh api "repos/{owner}/{repo}/actions/workflows/deploy.yml/runs?per_page=100" --jq '
+              .workflow_runs
+              | (.[] | select("\(.id) \(.run_attempt)" == "\(env.GITHUB_RUN_ID) \(env.GITHUB_RUN_ATTEMPT)")) as $this
+              | map(select(.status != "completed" and .head_branch == $this.head_branch
+                  and [.run_started_at, .id] < [$this.run_started_at, $this.id]) | .id)
+              | if . == [] then "none" else join(", ") end')
+            [ "$earlier" = none ]
           do
-            echo "Waiting for ${earlier:-an answer from GitHub}"
-            sleep 5
+            echo "Waiting for ${earlier:=GitHub to list this run}"
+            if [ $SECONDS -gt 1500 ]; then
+              echo "::error::Nothing was published: after 25 minutes this deploy still waits for $earlier. Open that run in Actions. When it has ended, choose \"Re-run all jobs\" here."
+              exit 1
+            fi
+            sleep 10
           done
       - uses: actions/checkout@v7
         with:

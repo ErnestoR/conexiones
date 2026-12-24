@@ -13,7 +13,7 @@ A push to `main` cancels an older deploy that is still building or testing. One 
 - The wait is a step that asks GitHub which earlier deploys are running, because a concurrency group cannot do it. One group for the whole run either cancels the publish too or lets no newer run in to cancel the tests. Separate groups for testing and publishing leave a gap in which the newer run builds without the days that the older one is about to record.
 - Turned down: cancelling the whole run, with `if: always()` on the publish and `record` so that they go on. Every step of both would need it too, and a push would still cancel the emergency run.
 
-The price: a deploy that waits holds a runner, and pushes that never stop coming would keep the site from updating.
+The price: a deploy that waits holds a runner, for up to 25 minutes before it gives up with an error, and pushes that never stop coming would keep the site from updating.
 
 ## What would change our mind
 
