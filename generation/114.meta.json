@@ -1,0 +1,620 @@
+{
+	"id": 114,
+	"createdAt": "2026-12-24T19:29:28.380Z",
+	"runId": "2026-12-24T19-27-08Z-xddw",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 89.4,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 15886,
+			"cacheReadInputTokens": 10581,
+			"cacheCreationInputTokens": 19451
+		},
+		"costUsd": 0.475476,
+		"latencyMs": 139634
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T19:27:08.716Z",
+			"finishedAt": "2026-12-24T19:29:15.118Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 11917,
+					"cacheReadInputTokens": 3912,
+					"cacheCreationInputTokens": 12544
+				},
+				"costUsd": 0.339482,
+				"latencyMs": 103673,
+				"requestId": "f83156ad-aa0b-444f-a1f4-3b9185eedd63",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"Maíz",
+					"Huelga",
+					"Trigo",
+					"Odio",
+					"Avena",
+					"Cizaña",
+					"Medicina",
+					"Idea",
+					"Cultura",
+					"Loco",
+					"Discordia",
+					"Cebada",
+					"Terror",
+					"Centeno",
+					"Hablar",
+					"Anestesia"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Cereales",
+						"mechanic": "Categoría semántica directa con un quinto candidato señuelo",
+						"words": [
+							"Trigo",
+							"Avena",
+							"Cebada",
+							"Centeno"
+						],
+						"explanation": "Los cuatro son cereales. El maíz también lo es, pero hace falta en otro grupo."
+					},
+					{
+						"difficulty": "green",
+						"category": "Se siembran, pero no en el campo",
+						"mechanic": "Atributo compartido en sentido figurado",
+						"words": [
+							"Odio",
+							"Discordia",
+							"Cizaña",
+							"Terror"
+						],
+						"explanation": "Se dice sembrar odio, sembrar discordia, sembrar cizaña y sembrar el terror: nada de esto necesita tierra."
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ general",
+						"mechanic": "Completar una expresión común con la palabra que falta después",
+						"words": [
+							"Cultura",
+							"Medicina",
+							"Anestesia",
+							"Huelga"
+						],
+						"explanation": "Cultura general, medicina general, anestesia general y huelga general."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Ni ___",
+						"mechanic": "Completar una frase coloquial con la palabra que falta antes",
+						"words": [
+							"Idea",
+							"Hablar",
+							"Loco",
+							"Maíz"
+						],
+						"explanation": "¡Ni idea!, ¡ni hablar!, ¡ni loco! y, muy a la mexicana, ¡ni maíz!: cuatro maneras de negar o rechazar algo."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Cereales",
+						"words": [
+							"Maíz",
+							"Trigo",
+							"Avena",
+							"Cebada"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro son cereales, pero si se usa Maíz aquí, Centeno se queda sin grupo y «Ni ___» se queda sin su cuarta palabra."
+					},
+					{
+						"apparentCategory": "Plantas que crecen en el campo",
+						"words": [
+							"Trigo",
+							"Cebada",
+							"Maíz",
+							"Cizaña"
+						],
+						"type": "false-group",
+						"explanation": "La cizaña es una hierba que crece entre el trigo, así que la agrupación es defendible, pero mezcla tres grupos y deja incompletos los demás."
+					},
+					{
+						"apparentCategory": "Tortillas de ___",
+						"words": [
+							"Maíz",
+							"Trigo",
+							"Avena"
+						],
+						"type": "near-miss",
+						"explanation": "Hay tortillas de maíz, de trigo y de avena, pero falta una cuarta opción habitual, como el nopal."
+					},
+					{
+						"apparentCategory": "Conflictos sociales",
+						"words": [
+							"Huelga",
+							"Discordia",
+							"Odio"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres evocan enfrentamiento, pero Huelga se separa de las otras: completa «huelga general»."
+					},
+					{
+						"apparentCategory": "Cereales, siembra o «Ni ___»",
+						"words": [
+							"Maíz"
+						],
+						"type": "ambiguous",
+						"explanation": "Es un cereal y se siembra literalmente, pero su lugar está en la frase «ni maíz»."
+					},
+					{
+						"apparentCategory": "Se siembran, «___ general» o «Ni ___»",
+						"words": [
+							"Idea"
+						],
+						"type": "ambiguous",
+						"explanation": "Se puede sembrar una idea o tener una idea general, pero «Ni ___» la necesita para completarse."
+					},
+					{
+						"apparentCategory": "Plantas o conflictos",
+						"words": [
+							"Cizaña"
+						],
+						"type": "ambiguous",
+						"explanation": "Es una planta que acompaña al trigo y también la discordia que alguien siembra entre los demás."
+					},
+					{
+						"apparentCategory": "Conflictos o «___ general»",
+						"words": [
+							"Huelga"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece ir con Discordia y Odio, pero no se siembra: completa «huelga general»."
+					},
+					{
+						"apparentCategory": "Exclamaciones de rechazo",
+						"words": [
+							"Loco"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece describir a una persona, pero hay que leerlo como parte de la frase «¡ni loco!»."
+					},
+					{
+						"apparentCategory": "Cosas de la salud",
+						"words": [
+							"Medicina",
+							"Anestesia"
+						],
+						"type": "red-herring",
+						"explanation": "Invitan a buscar más palabras de hospital, pero lo que las une es el adjetivo «general»."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.92,
+					"editorialNotes": "Solo Idea, Hablar, Loco y Maíz completan «Ni ___» de forma natural, lo que fija el grupo morado y descarta usar Maíz como cereal o Idea en «sembrar» y «general». Sin Maíz quedan exactamente cuatro cereales. De las ocho palabras restantes, Odio, Discordia, Cizaña y Terror se siembran en sentido figurado, y Cultura, Medicina, Anestesia y Huelga completan «___ general». El único mexicanismo es «ni maíz», en el grupo morado, y las otras tres frases bastan para reconocer el patrón. Solo se repite una palabra de puzzles anteriores: Terror."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:112:1",
+			"board": [
+				"Idea",
+				"Centeno",
+				"Terror",
+				"Avena",
+				"Anestesia",
+				"Discordia",
+				"Cebada",
+				"Huelga",
+				"Odio",
+				"Medicina",
+				"Trigo",
+				"Loco",
+				"Hablar",
+				"Cultura",
+				"Maíz",
+				"Cizaña"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1674,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 739
+				},
+				"costUsd": 0.039811,
+				"latencyMs": 12840,
+				"requestId": "50a7c3a3-ed44-41c4-8656-746220dbd15e",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"CENTENO",
+							"AVENA",
+							"CEBADA",
+							"TRIGO"
+						],
+						"category": "Cereales",
+						"explanation": "Los cuatro son cereales de grano. MAÍZ también lo es, pero se necesita en el grupo de «Ni ___».",
+						"confidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"TERROR",
+							"DISCORDIA",
+							"ODIO",
+							"CIZAÑA"
+						],
+						"category": "Cosas negativas que se siembran (sembrar ___)",
+						"explanation": "Colocaciones figuradas con «sembrar»: sembrar el terror, la discordia, el odio, cizaña.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"ANESTESIA",
+							"HUELGA",
+							"MEDICINA",
+							"CULTURA"
+						],
+						"category": "___ general",
+						"explanation": "Se completan con «general»: anestesia general, huelga general, medicina general, cultura general.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"IDEA",
+							"LOCO",
+							"HABLAR",
+							"MAÍZ"
+						],
+						"category": "Ni ___ (negaciones coloquiales)",
+						"explanation": "Expresiones de negación rotunda: ni idea, ni loco, ni hablar, ni maíz (coloquial en México y otros países: «nada», «para nada»).",
+						"confidence": 0.95,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.96,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"CENTENO",
+							"AVENA",
+							"CEBADA",
+							"TRIGO",
+							"MAÍZ"
+						],
+						"apparentCategory": "Cereales",
+						"whyRejected": "Hay cinco candidatos; MAÍZ es el único que completa «Ni ___» junto con IDEA, LOCO y HABLAR."
+					},
+					{
+						"words": [
+							"TRIGO",
+							"MAÍZ",
+							"CEBADA",
+							"AVENA",
+							"CENTENO",
+							"CIZAÑA"
+						],
+						"apparentCategory": "Plantas o cultivos que se siembran literalmente",
+						"whyRejected": "CIZAÑA es también una gramínea que crece entre el trigo, y los cereales se siembran, pero TERROR, DISCORDIA y ODIO necesitan a CIZAÑA en el sentido figurado."
+					},
+					{
+						"words": [
+							"ANESTESIA",
+							"MEDICINA",
+							"TERROR"
+						],
+						"apparentCategory": "Hospital o medicina",
+						"whyRejected": "Solo dos entradas son realmente médicas; no hay cuatro."
+					},
+					{
+						"words": [
+							"IDEA",
+							"CULTURA",
+							"MEDICINA",
+							"HUELGA",
+							"ANESTESIA"
+						],
+						"apparentCategory": "___ general",
+						"whyRejected": "«Idea general» es una combinación posible, pero IDEA es indispensable para «Ni ___»."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"MAÍZ"
+						],
+						"reason": "«Ni maíz» es una expresión auténtica, pero regional y coloquial; puede resultar desconocida para hablantes de algunos países, como los del Cono Sur."
+					}
+				],
+				"invalidCategories": [],
+				"notes": "Partición única: IDEA, LOCO y HABLAR solo admiten a MAÍZ como cuarta entrada, lo que resuelve el exceso de cereales."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Cereales",
+						"solverCategory": "Cereales",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Se siembran, pero no en el campo",
+						"solverCategory": "Cosas negativas que se siembran (sembrar ___)",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ general",
+						"solverCategory": "___ general",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Ni ___",
+						"solverCategory": "Ni ___ (negaciones coloquiales)",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "purple",
+						"words": [
+							"MAÍZ"
+						],
+						"reason": "«Ni maíz» es una expresión auténtica, pero regional y coloquial; puede resultar desconocida para hablantes de algunos países, como los del Cono Sur."
+					}
+				],
+				"solverConfidence": 0.96,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1047,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 5000
+				},
+				"costUsd": 0.061382,
+				"latencyMs": 9861,
+				"requestId": "658134c7-0c99-48c4-9a07-37babb110efc",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 96,
+					"misdirectionQuality": 80,
+					"categoryOriginality": 80,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 93
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Strong medium puzzle; keep all four groups.\n\nUniqueness: «Hablar» and «Loco» only fit «Ni ___», and that group can only be completed with «Idea» and «Maíz». This leaves exactly four cereals. «Idea» also fits «idea general» and «sembrar una idea», but it cannot be spared from purple, so there is no second partition.\n\nLinguistic flag on «ni maíz»: not a defect. It is an authentic, well-known Mexican colloquialism, and the tier allows one regionalism in purple when the other three words carry the pattern. «Ni idea», «ni hablar» and «ni loco» do so across Latin America.\n\nStrengths: «Maíz» as a fifth cereal is an excellent decoy that forces a change of interpretation. «Cizaña» bridges the crops and the figurative «sembrar» group, and «Idea» plausibly touches three groups. The progression suits the tier.\n\nOptional polish only: the secondary decoys are weaker than the cereal trap. «Medicina» and «Anestesia» form only a pair, and «Tortillas de ___» overlaps with the cereals instead of adding interference elsewhere. If the puzzle is revised, one blue word could be swapped for another natural «___ general» entry that creates a stronger trio across groups, provided uniqueness is preserved. In the green explanation, note that «sembrar» is the shared verb and that «cizaña» is also a literal plant."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 80,
+					"categoryOriginality": 80,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 93
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 89.4,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 14638,
+				"cacheReadInputTokens": 8134,
+				"cacheCreationInputTokens": 18283
+			},
+			"costUsd": 0.440675,
+			"latencyMs": 126374
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1248,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1168
+					},
+					"costUsd": 0.034801,
+					"latencyMs": 13260,
+					"requestId": "c4e5e452-b1ba-4323-829d-d9c764ab7855",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Quien evita el gluten los mira con desconfianza."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Para que broten no hace falta lluvia, basta con una mala intención."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Cada una va seguida de alguien que manda en el cuartel."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Con dos letritas delante, todas sirven para contestar un no rotundo."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1248,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1168
+		},
+		"costUsd": 0.034801,
+		"latencyMs": 13260
+	}
+}

@@ -1,0 +1,570 @@
+{
+	"id": 109,
+	"createdAt": "2026-12-24T19:24:30.835Z",
+	"runId": "2026-12-24T19-22-34Z-15wd",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 13589,
+			"cacheReadInputTokens": 8413,
+			"cacheCreationInputTokens": 14032
+		},
+		"costUsd": 0.385742,
+		"latencyMs": 116175
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T19:22:34.632Z",
+			"finishedAt": "2026-12-24T19:24:13.741Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 9977,
+					"cacheReadInputTokens": 3912,
+					"cacheCreationInputTokens": 12050
+				},
+				"costUsd": 0.29673,
+				"latencyMs": 84685,
+				"requestId": "286d5f94-2215-4c47-a731-044e9dc248af",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"Filtro",
+					"Deuda",
+					"Maquillaje",
+					"Zoom",
+					"Riesgo",
+					"Selfie",
+					"Embargo",
+					"Hipoteca",
+					"Enfoque",
+					"Falta",
+					"Multa",
+					"Rumor",
+					"Rescate",
+					"Maratón",
+					"Trípode",
+					"Remedio"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "En el mundo de la fotografía",
+						"mechanic": "Categoría semántica",
+						"words": [
+							"Selfie",
+							"Zoom",
+							"Enfoque",
+							"Trípode"
+						],
+						"explanation": "Todas son palabras de la fotografía: la selfie que te tomas, el zoom que acerca, el enfoque que da nitidez y el trípode que sostiene la cámara."
+					},
+					{
+						"difficulty": "green",
+						"category": "Se pagan, aunque duela",
+						"mechanic": "Atributo compartido",
+						"words": [
+							"Deuda",
+							"Multa",
+							"Hipoteca",
+							"Rescate"
+						],
+						"explanation": "Se paga una deuda, se paga una multa, se paga la hipoteca y, en un secuestro, se paga el rescate."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Se corren, y no siempre con las piernas",
+						"mechanic": "Distintos significados de un mismo verbo",
+						"words": [
+							"Maratón",
+							"Riesgo",
+							"Rumor",
+							"Maquillaje"
+						],
+						"explanation": "Se corre un maratón, se corre un riesgo, se corre un rumor y, si lloras, se corre el maquillaje."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Sin ___ (frases hechas)",
+						"mechanic": "Completar la expresión",
+						"words": [
+							"Embargo",
+							"Falta",
+							"Remedio",
+							"Filtro"
+						],
+						"explanation": "Sin embargo (no obstante), sin falta (con toda seguridad), sin remedio (inevitablemente) y sin filtro (decir todo lo que se piensa)."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Problemas con un crédito",
+						"words": [
+							"Deuda",
+							"Hipoteca",
+							"Riesgo",
+							"Embargo"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro suenan a banco, pero al juntarlas Multa y Rescate se quedan sin grupo: Riesgo se corre y Embargo completa «sin embargo»."
+					},
+					{
+						"apparentCategory": "Fotografía, con Filtro incluido",
+						"words": [
+							"Filtro",
+							"Selfie",
+							"Zoom",
+							"Enfoque"
+						],
+						"type": "false-group",
+						"explanation": "Filtro también es una palabra de fotografía, pero si se elige aquí, Trípode se queda sin lugar y falta una palabra para «Sin ___»."
+					},
+					{
+						"apparentCategory": "Para verte bien en redes sociales",
+						"words": [
+							"Selfie",
+							"Filtro",
+							"Maquillaje"
+						],
+						"type": "near-miss",
+						"explanation": "El trío es muy natural, pero no hay una cuarta palabra y cada una pertenece a un grupo distinto."
+					},
+					{
+						"apparentCategory": "Sanciones y líos legales",
+						"words": [
+							"Multa",
+							"Falta",
+							"Embargo"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres suenan a problema con la autoridad, pero no hay una cuarta: Multa se paga, y Falta y Embargo completan frases con «sin»."
+					},
+					{
+						"apparentCategory": "Fotografía o frase hecha",
+						"words": [
+							"Filtro"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser el efecto de una foto, pero aquí describe a quien habla «sin filtro»."
+					},
+					{
+						"apparentCategory": "Finanzas o algo que se corre",
+						"words": [
+							"Riesgo"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece ir con Deuda e Hipoteca, pero el riesgo se corre."
+					},
+					{
+						"apparentCategory": "Belleza, «sin maquillaje» o algo que se corre",
+						"words": [
+							"Maquillaje"
+						],
+						"type": "ambiguous",
+						"explanation": "Combina con Selfie y Filtro, y «sin maquillaje» es una frase posible, pero hace falta entre las cosas que se corren."
+					},
+					{
+						"apparentCategory": "Deporte, sanción o frase hecha",
+						"words": [
+							"Falta"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser una infracción en la cancha, una ausencia o una sanción, pero aquí forma «sin falta»."
+					},
+					{
+						"apparentCategory": "Emergencia o algo que se paga",
+						"words": [
+							"Rescate"
+						],
+						"type": "ambiguous",
+						"explanation": "Hace pensar en una operación de emergencia, pero también es el dinero que exige un secuestrador."
+					},
+					{
+						"apparentCategory": "Asunto de bancos y deudas",
+						"words": [
+							"Embargo"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece un sustantivo del mundo legal, pero hay que leerlo como parte del conector «sin embargo», donde pierde ese significado."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "Embargo y Filtro son los anzuelos principales: cada uno parece el quinto miembro de un grupo más sencillo. «Sin riesgo», «sin deuda» y «sin maquillaje» son combinaciones posibles, pero no permiten otra solución completa: Riesgo y Maquillaje son indispensables entre las cosas que se corren, y Deuda entre las que se pagan. Embargo no se paga, así que no puede sustituir a ningún miembro del grupo verde. No se usan regionalismos ni palabras de la lista de entradas anteriores."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:108:1",
+			"board": [
+				"Falta",
+				"Maratón",
+				"Hipoteca",
+				"Multa",
+				"Filtro",
+				"Zoom",
+				"Riesgo",
+				"Rumor",
+				"Trípode",
+				"Selfie",
+				"Maquillaje",
+				"Remedio",
+				"Deuda",
+				"Embargo",
+				"Rescate",
+				"Enfoque"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1803,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 747
+				},
+				"costUsd": 0.042455,
+				"latencyMs": 14398,
+				"requestId": "a16d1c46-a44f-4c94-ae4b-a9e8b48d733a",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"HIPOTECA",
+							"MULTA",
+							"DEUDA",
+							"RESCATE"
+						],
+						"category": "Cosas que se pagan",
+						"explanation": "Todas son complemento natural de «pagar»: pagar la hipoteca, una multa, una deuda, un rescate.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"ZOOM",
+							"TRÍPODE",
+							"SELFIE",
+							"ENFOQUE"
+						],
+						"category": "Fotografía",
+						"explanation": "Términos relacionados con tomar fotos: acercamiento, soporte, autorretrato y nitidez.",
+						"confidence": 0.94,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"FALTA",
+							"REMEDIO",
+							"EMBARGO",
+							"FILTRO"
+						],
+						"category": "Sin ___",
+						"explanation": "Completan expresiones con «sin»: sin falta, sin remedio, sin embargo, sin filtro.",
+						"confidence": 0.94,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"MARATÓN",
+							"RIESGO",
+							"RUMOR",
+							"MAQUILLAJE"
+						],
+						"category": "Cosas que se corren",
+						"explanation": "Distintos sentidos de «correr(se)»: correr un maratón, correr un riesgo, correr el rumor, correrse el maquillaje.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.95,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"ZOOM",
+							"TRÍPODE",
+							"SELFIE",
+							"ENFOQUE",
+							"FILTRO"
+						],
+						"apparentCategory": "Fotografía",
+						"whyRejected": "Hay cinco candidatos; FILTRO se necesita para completar «sin ___», donde los otros cuatro no forman expresiones hechas."
+					},
+					{
+						"words": [
+							"HIPOTECA",
+							"MULTA",
+							"DEUDA",
+							"EMBARGO"
+						],
+						"apparentCategory": "Problemas financieros o legales",
+						"whyRejected": "EMBARGO se necesita en «sin embargo», y RESCATE solo encaja bien con «pagar»."
+					},
+					{
+						"words": [
+							"FILTRO",
+							"MAQUILLAJE",
+							"SELFIE"
+						],
+						"apparentCategory": "Belleza e imagen en redes sociales",
+						"whyRejected": "No hay un cuarto elemento claro y MAQUILLAJE se necesita entre las cosas que se corren."
+					},
+					{
+						"words": [
+							"FALTA",
+							"REMEDIO",
+							"EMBARGO",
+							"RIESGO",
+							"MAQUILLAJE"
+						],
+						"apparentCategory": "Sin ___",
+						"whyRejected": "«Sin riesgo» y «sin maquillaje» son combinaciones literales, no locuciones fijas; además, ambas se necesitan en el grupo de «correr»."
+					},
+					{
+						"words": [
+							"FALTA",
+							"MULTA",
+							"RIESGO"
+						],
+						"apparentCategory": "Infracciones y sanciones",
+						"whyRejected": "RIESGO no es infracción ni sanción, y no hay un grupo de cuatro sólido."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Partición aparentemente única. Matiz menor en el grupo de «correr»: MARATÓN y RIESGO son complemento directo, RUMOR es sujeto y MAQUILLAJE usa el pronominal «correrse»; la regla «cosas que se corren» los cubre a todos. «Sin filtro» es más reciente y coloquial que las otras locuciones, pero natural."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "green",
+						"category": "Se pagan, aunque duela",
+						"solverCategory": "Cosas que se pagan",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "En el mundo de la fotografía",
+						"solverCategory": "Fotografía",
+						"solverConfidence": 0.94,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Sin ___ (frases hechas)",
+						"solverCategory": "Sin ___",
+						"solverConfidence": 0.94,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Se corren, y no siempre con las piernas",
+						"solverCategory": "Cosas que se corren",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.95,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 11780,
+				"cacheReadInputTokens": 5966,
+				"cacheCreationInputTokens": 12797
+			},
+			"costUsd": 0.339185,
+			"latencyMs": 99083
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1809,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1235
+					},
+					"costUsd": 0.046557,
+					"latencyMs": 17092,
+					"requestId": "3e2dec96-dfcc-4a00-b83d-14feb10cac48",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Tienen su momento cuando todos dicen whisky, antes de cualquier retoque."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Nadie suelta ese dinero con gusto, pero qué descanso cuando ya lo entregó."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Un mismo verbo les queda a todos, haya tenis, chisme o lágrimas."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Ponles delante la palabrita que le quita el azúcar al refresco y dirán otra cosa."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1809,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1235
+		},
+		"costUsd": 0.046557,
+		"latencyMs": 17092
+	}
+}
