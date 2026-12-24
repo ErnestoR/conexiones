@@ -337,6 +337,8 @@ const PARTS = {
 		deployJourney,
 		openGameJourney,
 		slowNetworkJourney,
+		lostRequestJourney,
+		fullPhoneJourney,
 		retireJourney,
 	],
 };
@@ -3072,6 +3074,58 @@ async function slowNetworkJourney(browser: Browser) {
 	console.log(
 		`✔ a slow network does not hang the game (${silent.seconds.toFixed(1)} s), and the update comes in when it can`,
 	);
+	await context.close();
+	pages.close();
+}
+
+/** A launch whose requests are lost, as when a phone leaves a Wi-Fi, does not hold up the next one: that one shows the new deploy. */
+async function lostRequestJourney(browser: Browser) {
+	const next = await buildDeploy("next");
+	const { pages, context, open } = await phoneOn(browser, ROOT);
+	const first = await open("/");
+	await untilOffline(first);
+	await first.close();
+
+	pages.site = next.site;
+	pages.network = "lost";
+	const old = await open("/");
+	await dailyHeading(old, todayId(dayNumber())).waitFor();
+	await old.close();
+	pages.network = "up";
+	const page = await open("/");
+	await dailyHeading(page, next.puzzle.id).waitFor({ timeout: 2000 });
+	console.log("✔ a launch on a dead connection does not hold up the next one");
+	await context.close();
+	pages.close();
+}
+
+/** A phone without room for a new deploy plays it from the network, and the copy it has without one. */
+async function fullPhoneJourney(browser: Browser) {
+	const next = await buildDeploy("next");
+	const { pages, context, open } = await phoneOn(browser, ROOT);
+	const first = await open("/");
+	await untilOffline(first);
+	const devtools = await context.newCDPSession(first);
+	const { origin } = pages;
+	const { usage } = await devtools.send("Storage.getUsageAndQuota", { origin });
+	await devtools.send("Storage.overrideQuotaForOrigin", {
+		origin,
+		quotaSize: usage + 20_000,
+	});
+
+	pages.site = next.site;
+	const page = await open("/");
+	await dailyHeading(page, next.puzzle.id).waitFor();
+	await page.goto(`${origin}${BASE}/archivo`);
+	await page
+		.getByRole("link", {
+			name: new RegExp(`^Rompecabezas #${next.puzzle.id}(?!\\d)`),
+		})
+		.waitFor();
+	pages.network = "down";
+	const offline = await open("/");
+	await dailyHeading(offline, todayId(dayNumber())).waitFor();
+	console.log("✔ a phone with no space left still gets the new deploy");
 	await context.close();
 	pages.close();
 }

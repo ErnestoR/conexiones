@@ -26,8 +26,11 @@ export interface PagesServer {
 	origin: string;
 	/** Folder of the built site; assign another one to deploy it. */
 	site: string;
-	/** `down` drops every connection; `stuck` keeps the requests that `sticks` picks waiting until it is over. */
-	network: "up" | "down" | "stuck";
+	/**
+	 * `down` drops every connection. `stuck` and `lost` hold the requests that
+	 * `sticks` picks: until it is over, or for ever, as when a phone changes networks.
+	 */
+	network: "up" | "down" | "stuck" | "lost";
 	sticks: (file: string) => boolean;
 	/** Every answer so far: path under the base, status and bytes of the body as sent. */
 	log: { file: string; status: number; bytes: number }[];
@@ -58,6 +61,7 @@ export async function servePages(
 		const file = decodeURIComponent(url.pathname.slice(BASE.length + 1));
 		while (pages.network === "stuck" && pages.sticks(file))
 			await new Promise((resolve) => setTimeout(resolve, 50));
+		if (pages.network === "lost" && pages.sticks(file)) return;
 		if (pages.network === "down") {
 			req.socket.destroy();
 			return;

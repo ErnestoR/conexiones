@@ -19,8 +19,16 @@ const releases = openReleases({
 });
 
 self.addEventListener("install", (event) => {
-	// Without a whole release there is nothing to serve: the install fails and the site works as if there were no worker.
-	event.waitUntil(releases.refresh());
+	event.waitUntil(
+		releases
+			.refresh()
+			.catch(() => undefined)
+			.then(async () => {
+				// The install fails, and the site works as if there were no worker.
+				if (!(await releases.read(HOME_PAGE)))
+					throw new Error("no release on this device to play");
+			}),
+	);
 	self.skipWaiting();
 });
 
@@ -44,16 +52,18 @@ self.addEventListener("fetch", (event) => {
 	}
 	// An icon or `release.json` opened in a tab of its own is not a page of the app.
 	if (/\.\w+$/.test(file)) return;
-	const refreshed = releases.refresh().then(
-		() => undefined,
-		() => undefined,
+	const opensCopy = releases.refresh().then(
+		({ kept }) => kept,
+		() => true,
 	);
 	// A download that outlasts the wait goes on behind the open page.
-	event.waitUntil(refreshed);
-	const page = file === "" ? HOME_PAGE : SHELL_PAGE;
+	event.waitUntil(opensCopy);
+	const copy = () => answer(request, file === "" ? HOME_PAGE : SHELL_PAGE);
 	event.respondWith(
-		Promise.race([refreshed, wait(LAUNCH_WAIT_MS)]).then(() =>
-			answer(request, page),
+		Promise.race([opensCopy, wait(LAUNCH_WAIT_MS).then(() => true)]).then(
+			// A new release that does not fit on the device is played from the network.
+			(opens) =>
+				opens ? copy() : fetch(request, { cache: "no-cache" }).catch(copy),
 		),
 	);
 });
@@ -63,8 +73,8 @@ self.addEventListener("message", (event) => {
 	const { script } = event.data as { script: string };
 	event.waitUntil(
 		releases.refresh().then(
-			({ files }) => {
-				if (!(script.slice(base.pathname.length) in files))
+			({ newest }) => {
+				if (!(script.slice(base.pathname.length) in newest.files))
 					event.ports[0]?.postMessage("old");
 			},
 			() => undefined,

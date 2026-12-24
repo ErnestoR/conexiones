@@ -37,7 +37,7 @@ export function releaseOf(site: string): Release {
 		]),
 	);
 	const id = hash(JSON.stringify(files)).digest("hex").slice(0, 12);
-	return { id, files };
+	return { id, built: Date.now(), files };
 }
 
 export function writeRelease(site: string): Release {
