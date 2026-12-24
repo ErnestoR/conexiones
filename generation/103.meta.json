@@ -1,0 +1,639 @@
+{
+	"id": 103,
+	"createdAt": "2026-12-24T19:18:07.423Z",
+	"runId": "2026-12-24T19-16-15Z-wwke",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 89.4,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 13255,
+			"cacheReadInputTokens": 10581,
+			"cacheCreationInputTokens": 18720
+		},
+		"costUsd": 0.417008,
+		"latencyMs": 111983
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T19:16:15.411Z",
+			"finishedAt": "2026-12-24T19:17:53.718Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 8976,
+					"cacheReadInputTokens": 3912,
+					"cacheCreationInputTokens": 11341
+				},
+				"costUsd": 0.271038,
+				"latencyMs": 74913,
+				"requestId": "e3b9c737-5e62-42ce-a00e-4fe6fed0e3d3",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"Pantera",
+					"Cuento",
+					"Máquina",
+					"Escenario",
+					"Leyenda",
+					"Álbum",
+					"Listón",
+					"Farsa",
+					"Zona",
+					"Invento",
+					"Ensayo",
+					"Genio",
+					"Vocalista",
+					"Fiera",
+					"Patraña",
+					"Novela"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "En la vida de una banda de música",
+						"mechanic": "Categoría semántica: elementos de un mismo contexto",
+						"words": [
+							"Ensayo",
+							"Álbum",
+							"Escenario",
+							"Vocalista"
+						],
+						"explanation": "Una banda de música tiene vocalista, se prepara en el ensayo, graba un álbum y se sube al escenario."
+					},
+					{
+						"difficulty": "green",
+						"category": "No son verdad",
+						"mechanic": "Categoría semántica: sinónimos de «mentira», algunos por su sentido secundario",
+						"words": [
+							"Cuento",
+							"Farsa",
+							"Invento",
+							"Patraña"
+						],
+						"explanation": "Las cuatro palabras sirven para decir que algo es mentira: «es puro cuento», «es una farsa», «es un invento», «es una patraña»."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Elogios para alguien buenísimo en lo suyo: «eres un/una ___»",
+						"mechanic": "Expresiones coloquiales y sentidos figurados",
+						"words": [
+							"Leyenda",
+							"Genio",
+							"Máquina",
+							"Fiera"
+						],
+						"explanation": "A quien destaca en lo que hace se le dice que es una leyenda, un genio, una máquina o una fiera."
+					},
+					{
+						"difficulty": "purple",
+						"category": "___ rosa",
+						"mechanic": "Completar una expresión con la misma palabra al final",
+						"words": [
+							"Pantera",
+							"Novela",
+							"Listón",
+							"Zona"
+						],
+						"explanation": "La Pantera Rosa, la novela rosa (romántica), el listón rosa (símbolo de la lucha contra el cáncer de mama) y la Zona Rosa (barrio de la Ciudad de México y también de otras ciudades, como Bogotá)."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Géneros literarios",
+						"words": [
+							"Novela",
+							"Cuento",
+							"Ensayo",
+							"Leyenda"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro son géneros narrativos o literarios, pero cada uno pertenece a un grupo distinto. Elegirlos juntos deja incompletos los cuatro grupos."
+					},
+					{
+						"apparentCategory": "En el teatro",
+						"words": [
+							"Ensayo",
+							"Escenario",
+							"Farsa"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres son palabras del teatro, pero no hay una cuarta clara. Farsa va con las mentiras; Ensayo y Escenario, con la banda."
+					},
+					{
+						"apparentCategory": "En el taller de un inventor",
+						"words": [
+							"Genio",
+							"Invento",
+							"Máquina"
+						],
+						"type": "near-miss",
+						"explanation": "Sugieren a un científico o inventor, pero falta la cuarta. Genio y Máquina son elogios, e Invento es una mentira."
+					},
+					{
+						"apparentCategory": "Verbos en primera persona: yo ___",
+						"words": [
+							"Cuento",
+							"Invento",
+							"Ensayo"
+						],
+						"type": "near-miss",
+						"explanation": "Yo cuento, yo invento, yo ensayo: no hay un cuarto verbo conjugado así. Aquí las tres funcionan como sustantivos."
+					},
+					{
+						"apparentCategory": "Géneros literarios, teatro o música",
+						"words": [
+							"Ensayo"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser un texto, la práctica de una obra de teatro o la de una banda."
+					},
+					{
+						"apparentCategory": "Relatos, mentiras o elogios",
+						"words": [
+							"Leyenda"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser un relato tradicional, algo que no es cierto o una persona admirada por su trayectoria."
+					},
+					{
+						"apparentCategory": "Teatro o mentiras",
+						"words": [
+							"Farsa"
+						],
+						"type": "ambiguous",
+						"explanation": "Es un tipo de obra cómica y también un engaño."
+					},
+					{
+						"apparentCategory": "Relatos o mentiras",
+						"words": [
+							"Cuento"
+						],
+						"type": "ambiguous",
+						"explanation": "Es una narración breve, pero en «es puro cuento» significa mentira."
+					},
+					{
+						"apparentCategory": "Inventos o elogios",
+						"words": [
+							"Máquina"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece un aparato, pero también se le dice a alguien muy hábil o imparable."
+					},
+					{
+						"apparentCategory": "Animales salvajes",
+						"words": [
+							"Pantera",
+							"Fiera"
+						],
+						"type": "red-herring",
+						"explanation": "Parecen el inicio de un grupo de animales feroces, pero Pantera completa una expresión y Fiera es un elogio."
+					},
+					{
+						"apparentCategory": "Felino",
+						"words": [
+							"Pantera"
+						],
+						"type": "reinterpretation",
+						"explanation": "Hay que dejar de verla como animal y leerla como la primera mitad de un nombre famoso: la Pantera Rosa."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "La trampa central es el grupo falso de géneros literarios, que toma una palabra de cada grupo. Zona, Listón y Pantera solo encajan con «rosa», y Novela es la cuarta que completa la expresión. Vocalista y Álbum fijan el grupo de la banda; Patraña fija el de las mentiras; Fiera y Genio, el de los elogios. Leyenda podría pasar por algo falso, pero sin ella los elogios se quedan con tres. Farsa podría ir al teatro, pero no a una banda de música. «Listón rosa» es la forma mexicana (en otros países se dice «lazo» o «cinta»), y las otras tres palabras sostienen el patrón por sí solas."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:102:1",
+			"board": [
+				"Fiera",
+				"Escenario",
+				"Máquina",
+				"Pantera",
+				"Genio",
+				"Novela",
+				"Patraña",
+				"Listón",
+				"Álbum",
+				"Zona",
+				"Farsa",
+				"Cuento",
+				"Leyenda",
+				"Invento",
+				"Ensayo",
+				"Vocalista"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1953,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 745
+				},
+				"costUsd": 0.045439,
+				"latencyMs": 14340,
+				"requestId": "a937fc4b-9aa3-4207-96a5-05f752a51331",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"PATRAÑA",
+							"FARSA",
+							"CUENTO",
+							"INVENTO"
+						],
+						"category": "Mentiras o engaños",
+						"explanation": "Los cuatro sustantivos designan algo falso o fabricado para engañar.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"ESCENARIO",
+							"ÁLBUM",
+							"ENSAYO",
+							"VOCALISTA"
+						],
+						"category": "Relacionado con una banda de música",
+						"explanation": "Elementos de la vida de un grupo musical: dónde toca, qué graba, cómo se prepara y quién canta.",
+						"confidence": 0.94,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"FIERA",
+							"MÁQUINA",
+							"GENIO",
+							"LEYENDA"
+						],
+						"category": "Persona extraordinaria en lo que hace",
+						"explanation": "Elogios para alguien sobresaliente: «eres una fiera / una máquina / un genio / una leyenda».",
+						"confidence": 0.94,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"PANTERA",
+							"ZONA",
+							"NOVELA",
+							"LISTÓN"
+						],
+						"category": "___ rosa",
+						"explanation": "Pantera Rosa, Zona Rosa (barrio de la Ciudad de México), novela rosa y listón rosa (símbolo de la lucha contra el cáncer de mama).",
+						"confidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.95,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"NOVELA",
+							"CUENTO",
+							"LEYENDA",
+							"ENSAYO",
+							"FARSA"
+						],
+						"apparentCategory": "Géneros literarios o dramáticos",
+						"whyRejected": "Hay cinco candidatos y cada uno hace falta en otro grupo: NOVELA en «___ rosa», ENSAYO en banda, LEYENDA en elogios, y CUENTO y FARSA en mentiras. Usar cuatro aquí deja incompletos los demás grupos."
+					},
+					{
+						"words": [
+							"FIERA",
+							"PANTERA"
+						],
+						"apparentCategory": "Felinos o animales salvajes",
+						"whyRejected": "Solo hay dos entradas; no se llega a cuatro."
+					},
+					{
+						"words": [
+							"ESCENARIO",
+							"ENSAYO",
+							"FARSA"
+						],
+						"apparentCategory": "Teatro",
+						"whyRejected": "No hay un cuarto miembro claro, y ÁLBUM y VOCALISTA exigen a ESCENARIO y ENSAYO en el grupo musical."
+					},
+					{
+						"words": [
+							"PATRAÑA",
+							"FARSA",
+							"CUENTO",
+							"INVENTO",
+							"LEYENDA"
+						],
+						"apparentCategory": "Relatos falsos",
+						"whyRejected": "LEYENDA puede sugerir algo ficticio, pero no implica engaño y es necesaria como cuarto elogio."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"FIERA",
+							"MÁQUINA"
+						],
+						"reason": "Como elogio se entienden en Latinoamérica, pero «ser un máquina» o «un fiera» suena más propio de España. Es un problema menor."
+					},
+					{
+						"words": [
+							"LISTÓN"
+						],
+						"reason": "«Listón rosa» es natural en México; en otros países se dice «lazo rosa» o «cinta rosa»."
+					}
+				],
+				"invalidCategories": [],
+				"notes": "Tablero sólido, con solución aparentemente única. La trampa principal son los cinco géneros literarios, repartidos entre los cuatro grupos. «Zona Rosa» es una referencia sobre todo mexicana, aunque también se usa en otras ciudades latinoamericanas."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "green",
+						"category": "No son verdad",
+						"solverCategory": "Mentiras o engaños",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "En la vida de una banda de música",
+						"solverCategory": "Relacionado con una banda de música",
+						"solverConfidence": 0.94,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Elogios para alguien buenísimo en lo suyo: «eres un/una ___»",
+						"solverCategory": "Persona extraordinaria en lo que hace",
+						"solverConfidence": 0.94,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "___ rosa",
+						"solverCategory": "___ rosa",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "blue",
+						"words": [
+							"FIERA",
+							"MÁQUINA"
+						],
+						"reason": "Como elogio se entienden en Latinoamérica, pero «ser un máquina» o «un fiera» suena más propio de España. Es un problema menor."
+					},
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "purple",
+						"words": [
+							"LISTÓN"
+						],
+						"reason": "«Listón rosa» es natural en México; en otros países se dice «lazo rosa» o «cinta rosa»."
+					}
+				],
+				"solverConfidence": 0.95,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1013,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 5396
+				},
+				"costUsd": 0.06387,
+				"latencyMs": 9027,
+				"requestId": "563bbcd9-4290-40b8-8c82-a4867118b792",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 90,
+					"solutionUniqueness": 95,
+					"misdirectionQuality": 87,
+					"categoryOriginality": 76,
+					"difficultyProgression": 86,
+					"vocabularyAccessibility": 95
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Strong medium puzzle; keep all four groups. The partition is unique: \"Pantera\", \"Zona\" and \"Listón\" only work with \"___ rosa\", and \"Novela\" is the only viable fourth. \"Leyenda\" could loosely pass as something untrue, but the praise group needs it and no other word can replace it.\n\nMisdirection: the false literary group (\"Novela\", \"Cuento\", \"Ensayo\", \"Leyenda\") is excellent because it takes one word from each group, and \"Farsa\" reinforces it as a dramatic genre. The theater trio (\"Ensayo\", \"Escenario\", \"Farsa\") is a convincing near miss. The inventor trio (\"Genio\", \"Invento\", \"Máquina\") is weaker but acceptable.\n\nLinguistic flags, both minor and not disqualifying:\n- Blue: \"Fiera\" and \"Máquina\" as praise are frequent in Spain, but \"eres una máquina\" and \"es una fiera\" are also understood and used in Latin America. Keep the feminine article in the explanation and avoid the peninsular \"un máquina\" / \"un fiera\". If you want a more Latin American entry, \"Fiera\" is the one to replace, for example with \"Crack\", after rechecking uniqueness.\n- Purple: \"Listón rosa\" is the Mexican form (\"lazo\" or \"cinta\" elsewhere). This is the single regionalism the tier allows in purple, and \"Pantera\", \"Novela\" and \"Zona\" carry the pattern without it.\n\nOptional polish: the yellow band category and the green lies category are familiar themes, so a more specific angle on one of them would raise originality. No change is required."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 90,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 87,
+					"categoryOriginality": 76,
+					"difficultyProgression": 86,
+					"vocabularyAccessibility": 95
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 89.4,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 11942,
+				"cacheReadInputTokens": 8134,
+				"cacheCreationInputTokens": 17482
+			},
+			"costUsd": 0.380347,
+			"latencyMs": 98280
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1313,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1238
+					},
+					"costUsd": 0.036661,
+					"latencyMs": 13703,
+					"requestId": "b0440d58-d53d-4ef7-b861-b5a26d929b00",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Todo eso hace falta para pasar de tocar en la cochera a salir de gira."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Sirven para reclamarle a quien te quiere tomar el pelo."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "¡Qué bonito que te lo griten después de meter un golazo!"
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Cada una se completa con algo que en el jardín tiene espinas."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1313,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1238
+		},
+		"costUsd": 0.036661,
+		"latencyMs": 13703
+	}
+}

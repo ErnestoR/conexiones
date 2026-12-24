@@ -1,0 +1,487 @@
+{
+	"id": 99,
+	"createdAt": "2026-12-24T19:13:41.561Z",
+	"runId": "2026-12-24T19-11-51Z-eks8",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "3496486883b483e498301706d559c6a33b3530d6c7f498338d02b3ce2ae250fd"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 10,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 20
+			},
+			"misdirection": {
+				"nearMiss": 1,
+				"falseGroup": 0,
+				"ambiguous": 2,
+				"reinterpretation": 0,
+				"crossGroup": 1
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50,
+					"difficultyProgression": 60,
+					"vocabularyAccessibility": 70
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 12481,
+			"cacheReadInputTokens": 8714,
+			"cacheCreationInputTokens": 12759
+		},
+		"costUsd": 0.353459,
+		"latencyMs": 110407
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T19:11:51.126Z",
+			"finishedAt": "2026-12-24T19:13:31.067Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 10281,
+					"cacheReadInputTokens": 4213,
+					"cacheCreationInputTokens": 10946
+				},
+				"costUsd": 0.294039,
+				"latencyMs": 91076,
+				"requestId": "5dd88c73-1234-431f-9db5-70875ee80174",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Mantel",
+					"Conejo",
+					"Perdón",
+					"Biberón",
+					"Truco",
+					"Babero",
+					"Limonada",
+					"Prestado",
+					"Cuna",
+					"Permiso",
+					"Pañuelo",
+					"Sándwich",
+					"Ayuda",
+					"Canasta",
+					"Sonaja",
+					"Varita"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Cosas de bebé",
+						"mechanic": "Categoría semántica concreta",
+						"words": [
+							"Biberón",
+							"Babero",
+							"Cuna",
+							"Sonaja"
+						],
+						"explanation": "Un bebé toma leche en el biberón, come con babero, duerme en la cuna y juega con la sonaja."
+					},
+					{
+						"difficulty": "green",
+						"category": "En un show de magia",
+						"mechanic": "Elementos de un mismo escenario",
+						"words": [
+							"Conejo",
+							"Varita",
+							"Pañuelo",
+							"Truco"
+						],
+						"explanation": "El mago mueve la varita, saca un conejo del sombrero, desaparece un pañuelo y sorprende con cada truco."
+					},
+					{
+						"difficulty": "blue",
+						"category": "En un picnic",
+						"mechanic": "Cosas que comparten un contexto",
+						"words": [
+							"Mantel",
+							"Canasta",
+							"Sándwich",
+							"Limonada"
+						],
+						"explanation": "Para un picnic se extiende el mantel sobre el pasto y se saca de la canasta un sándwich y una limonada."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Pedir ___",
+						"mechanic": "Completar una expresión muy común",
+						"words": [
+							"Perdón",
+							"Permiso",
+							"Ayuda",
+							"Prestado"
+						],
+						"explanation": "Todas completan una expresión cotidiana: pedir perdón, pedir permiso, pedir ayuda y pedir prestado."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Cosas de tela",
+						"words": [
+							"Mantel",
+							"Babero",
+							"Pañuelo"
+						],
+						"type": "near-miss",
+						"explanation": "Los tres suelen ser de tela, pero no hay una cuarta prenda o pieza de tela en el tablero. Cada uno pertenece a un grupo distinto: el picnic, el bebé y la magia."
+					},
+					{
+						"apparentCategory": "Cosas de bebé",
+						"words": [
+							"Canasta"
+						],
+						"type": "ambiguous",
+						"explanation": "Una canasta puede recordar a la cuna portátil de un bebé, pero el grupo del bebé ya se completa con cuatro objetos más claros y el picnic necesita su canasta."
+					},
+					{
+						"apparentCategory": "Pedir ___",
+						"words": [
+							"Limonada"
+						],
+						"type": "ambiguous",
+						"explanation": "En un restaurante se puede pedir limonada, pero no es una expresión hecha como pedir perdón o pedir permiso. Su lugar es el picnic."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.94,
+					"editorialNotes": "Vocabulario cotidiano y cuatro categorías que se nombran de inmediato al ver sus palabras juntas. El único trío engañoso es el de las cosas de tela (Mantel, Babero, Pañuelo), repartido en tres grupos y sin cuarto miembro. Canasta y Limonada generan una duda ligera, pero el picnic no se completa sin ellas. No se encontró otra partición completa defendible. Solo se repiten dos palabras de rompecabezas anteriores: Cuna y Canasta."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:98:1",
+			"board": [
+				"Pañuelo",
+				"Truco",
+				"Sonaja",
+				"Cuna",
+				"Permiso",
+				"Ayuda",
+				"Limonada",
+				"Canasta",
+				"Perdón",
+				"Prestado",
+				"Conejo",
+				"Biberón",
+				"Mantel",
+				"Babero",
+				"Varita",
+				"Sándwich"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1201,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 743
+				},
+				"costUsd": 0.030383,
+				"latencyMs": 8839,
+				"requestId": "77bc2037-7b44-4595-ad6e-fc69f9867e6d",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"SONAJA",
+							"CUNA",
+							"BIBERÓN",
+							"BABERO"
+						],
+						"category": "Cosas de bebé",
+						"explanation": "Objetos típicos para el cuidado y entretenimiento de un bebé.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"LIMONADA",
+							"CANASTA",
+							"MANTEL",
+							"SÁNDWICH"
+						],
+						"category": "Cosas para un picnic",
+						"explanation": "Elementos típicos que se llevan a un día de campo.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"PAÑUELO",
+							"TRUCO",
+							"CONEJO",
+							"VARITA"
+						],
+						"category": "Elementos de un mago",
+						"explanation": "Elementos asociados con un espectáculo de magia.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"PERMISO",
+							"AYUDA",
+							"PERDÓN",
+							"PRESTADO"
+						],
+						"category": "Pedir ___",
+						"explanation": "Completan expresiones con el verbo pedir: pedir permiso, pedir ayuda, pedir perdón, pedir prestado.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"PAÑUELO",
+							"MANTEL",
+							"BABERO"
+						],
+						"apparentCategory": "Piezas de tela",
+						"whyRejected": "Solo hay tres piezas claras y cada una hace falta en otro grupo: magia, picnic y bebé."
+					},
+					{
+						"words": [
+							"TRUCO",
+							"CANASTA",
+							"CONEJO"
+						],
+						"apparentCategory": "Juegos de cartas",
+						"whyRejected": "Truco y canasta son juegos de cartas, pero conejo no es un juego conocido y no hay cuatro entradas."
+					},
+					{
+						"words": [
+							"CUNA",
+							"SONAJA",
+							"BIBERÓN",
+							"BABERO",
+							"PAÑUELO"
+						],
+						"apparentCategory": "Cosas de bebé",
+						"whyRejected": "Pañuelo evoca pañal, pero no es un artículo propio de bebé y se necesita en el grupo del mago."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Tablero limpio, con partición prácticamente única. PRESTADO difiere gramaticalmente de los otros tres (participio, no sustantivo), pero \"pedir prestado\" es una expresión natural. SONAJA es de uso mexicano; en otros países se dice sonajero, aunque se entiende."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Cosas de bebé",
+						"solverCategory": "Cosas de bebé",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "En un picnic",
+						"solverCategory": "Cosas para un picnic",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "green",
+						"category": "En un show de magia",
+						"solverCategory": "Elementos de un mago",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Pedir ___",
+						"solverCategory": "Pedir ___",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 11482,
+				"cacheReadInputTokens": 6267,
+				"cacheCreationInputTokens": 11689
+			},
+			"costUsd": 0.324422,
+			"latencyMs": 99915
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 999,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1070
+					},
+					"costUsd": 0.029037,
+					"latencyMs": 10492,
+					"requestId": "0c89005a-6346-44cb-b051-52282d57c698",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Llegan a casa justo cuando los papás dejan de dormir."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Salen a escena y el público se queda preguntando cómo pasó."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Van contigo un domingo de sol, y las hormigas lo agradecen."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Les falta un verbo delante, uno que a la gente orgullosa le cuesta."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 999,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1070
+		},
+		"costUsd": 0.029037,
+		"latencyMs": 10492
+	}
+}

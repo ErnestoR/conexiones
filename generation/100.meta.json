@@ -1,0 +1,564 @@
+{
+	"id": 100,
+	"createdAt": "2026-12-24T19:14:19.114Z",
+	"runId": "2026-12-24T19-11-55Z-3u9i",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 16570,
+			"cacheReadInputTokens": 8413,
+			"cacheCreationInputTokens": 12855
+		},
+		"costUsd": 0.435946,
+		"latencyMs": 143850
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T19:11:55.243Z",
+			"finishedAt": "2026-12-24T19:14:02.555Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 13181,
+					"cacheReadInputTokens": 3912,
+					"cacheCreationInputTokens": 10950
+				},
+				"costUsd": 0.35201,
+				"latencyMs": 114840,
+				"requestId": "5864ca37-9ea4-4c11-aba7-d0e660d0b34c",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"Extensión",
+					"Llamada",
+					"Fórmula",
+					"Química",
+					"Contacto",
+					"Probeta",
+					"Conexión",
+					"Cable",
+					"Muestra",
+					"Chispa",
+					"Enchufe",
+					"Salida",
+					"Fusible",
+					"Escalera",
+					"Microscopio",
+					"Magia"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Materiales de un electricista",
+						"mechanic": "Categoría semántica",
+						"words": [
+							"Cable",
+							"Enchufe",
+							"Fusible",
+							"Extensión"
+						],
+						"explanation": "Son objetos que un electricista instala, cambia o usa para llevar la corriente de un lado a otro."
+					},
+					{
+						"difficulty": "green",
+						"category": "En el laboratorio",
+						"mechanic": "Cosas que se encuentran en un mismo contexto",
+						"words": [
+							"Microscopio",
+							"Probeta",
+							"Fórmula",
+							"Muestra"
+						],
+						"explanation": "En un laboratorio se analiza una muestra, se mira por el microscopio, se mide con la probeta y se sigue una fórmula."
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ de emergencia",
+						"mechanic": "Completar una expresión común",
+						"words": [
+							"Salida",
+							"Escalera",
+							"Llamada",
+							"Contacto"
+						],
+						"explanation": "Salida de emergencia, escalera de emergencia, llamada de emergencia y contacto de emergencia."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Entre dos que se gustan, hay ___",
+						"mechanic": "Sentido figurado de palabras comunes",
+						"words": [
+							"Química",
+							"Chispa",
+							"Conexión",
+							"Magia"
+						],
+						"explanation": "Cuando dos personas se atraen, decimos que entre ellas hay química, hay chispa, hay conexión o hay magia."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Cosas del teléfono",
+						"words": [
+							"Llamada",
+							"Contacto",
+							"Extensión",
+							"Conexión"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro se relacionan con el teléfono, pero elegirlas juntas deja incompletos los grupos del electricista, de emergencia y de la atracción."
+					},
+					{
+						"apparentCategory": "Clase de ciencias",
+						"words": [
+							"Química",
+							"Fórmula",
+							"Probeta",
+							"Microscopio"
+						],
+						"type": "false-group",
+						"explanation": "Parecen un grupo perfecto de ciencias, pero Química hace falta en el grupo de la atracción y Muestra se quedaría sin lugar."
+					},
+					{
+						"apparentCategory": "Electricidad",
+						"words": [
+							"Contacto",
+							"Chispa",
+							"Conexión"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres suenan a electricidad, pero ninguna va con los materiales del electricista: ese grupo ya tiene sus cuatro objetos y falta una cuarta palabra, como «corriente»."
+					},
+					{
+						"apparentCategory": "En un incendio",
+						"words": [
+							"Chispa",
+							"Salida",
+							"Escalera"
+						],
+						"type": "near-miss",
+						"explanation": "La chispa lo inicia, y la salida y la escalera sirven para escapar, pero falta una cuarta palabra, como «extintor»."
+					},
+					{
+						"apparentCategory": "Material eléctrico, teléfono o emergencia",
+						"words": [
+							"Contacto"
+						],
+						"type": "ambiguous",
+						"explanation": "En México es sinónimo de enchufe y también es un registro de la agenda, pero aquí es la persona a la que se avisa en una emergencia."
+					},
+					{
+						"apparentCategory": "Ciencia o atracción",
+						"words": [
+							"Química"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece ir con el laboratorio, pero también es lo que sienten dos personas que se atraen."
+					},
+					{
+						"apparentCategory": "Teléfono, electricidad o atracción",
+						"words": [
+							"Conexión"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser telefónica, eléctrica o de internet, pero aquí es el vínculo entre dos personas."
+					},
+					{
+						"apparentCategory": "Teléfono o electricidad",
+						"words": [
+							"Extensión"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser el número interno de una oficina o el cable que alarga la toma de corriente."
+					},
+					{
+						"apparentCategory": "Laboratorio o hechizos",
+						"words": [
+							"Fórmula"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser científica o mágica, así que tienta a unirla con Magia."
+					},
+					{
+						"apparentCategory": "Electricidad o fuego",
+						"words": [
+							"Chispa"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece un fenómeno eléctrico o el inicio de un incendio, pero hay que leerla en la frase «entre ellos hay chispa»."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.92,
+					"editorialNotes": "Contacto puede entrar con los materiales del electricista, pero ninguno de esos cuatro objetos forma una expresión natural con «de emergencia», así que el intercambio no funciona. Química puede entrar en el laboratorio, pero ninguna palabra de ese grupo completa con naturalidad «entre dos que se gustan, hay ___». Chispa y Conexión suenan a electricidad, pero no son materiales. Se evitó «Interruptor» porque «interruptor de emergencia» habría permitido una segunda solución. El único uso regional es Contacto como sinónimo de enchufe y solo funciona como distractor: el grupo azul se resuelve sin conocerlo."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:98:1",
+			"board": [
+				"Fórmula",
+				"Muestra",
+				"Extensión",
+				"Fusible",
+				"Chispa",
+				"Conexión",
+				"Contacto",
+				"Escalera",
+				"Química",
+				"Magia",
+				"Microscopio",
+				"Cable",
+				"Salida",
+				"Enchufe",
+				"Probeta",
+				"Llamada"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1688,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 758
+				},
+				"costUsd": 0.040243,
+				"latencyMs": 12453,
+				"requestId": "35828cae-09ba-40f3-9913-57f5bee8df2f",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"FÓRMULA",
+							"MUESTRA",
+							"MICROSCOPIO",
+							"PROBETA"
+						],
+						"category": "Cosas de un laboratorio",
+						"explanation": "Elementos con los que se trabaja en un laboratorio científico.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"EXTENSIÓN",
+							"FUSIBLE",
+							"CABLE",
+							"ENCHUFE"
+						],
+						"category": "Elementos de una instalación eléctrica",
+						"explanation": "Objetos físicos que sirven para conducir, conectar o proteger la corriente eléctrica.",
+						"confidence": 0.94,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"CHISPA",
+							"CONEXIÓN",
+							"QUÍMICA",
+							"MAGIA"
+						],
+						"category": "Lo que hay entre dos personas que se atraen",
+						"explanation": "Sustantivos usados en sentido figurado para la atracción o afinidad: 'hay química', 'hubo chispa', 'hay conexión', 'hay magia'.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"CONTACTO",
+							"ESCALERA",
+							"SALIDA",
+							"LLAMADA"
+						],
+						"category": "___ de emergencia",
+						"explanation": "Se completan con 'de emergencia': contacto, escalera, salida y llamada de emergencia.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.95,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"CONTACTO",
+							"ENCHUFE",
+							"CABLE",
+							"EXTENSIÓN",
+							"FUSIBLE",
+							"CHISPA",
+							"CONEXIÓN"
+						],
+						"apparentCategory": "Electricidad",
+						"whyRejected": "Hay siete candidatos. CONTACTO (tomacorriente en México) hace falta para completar '___ de emergencia'; CHISPA y CONEXIÓN hacen falta en el grupo de la atracción."
+					},
+					{
+						"words": [
+							"QUÍMICA",
+							"FÓRMULA",
+							"PROBETA",
+							"MICROSCOPIO",
+							"MUESTRA"
+						],
+						"apparentCategory": "Ciencia o laboratorio",
+						"whyRejected": "Son cinco candidatos; QUÍMICA es una disciplina, no un elemento del laboratorio, y hace falta en el grupo de la atracción."
+					},
+					{
+						"words": [
+							"CONTACTO",
+							"CONEXIÓN",
+							"QUÍMICA",
+							"CHISPA"
+						],
+						"apparentCategory": "Vínculo entre personas",
+						"whyRejected": "CONTACTO no expresa atracción por sí solo, y sin él '___ de emergencia' queda con tres entradas; además, MAGIA quedaría sin grupo."
+					},
+					{
+						"words": [
+							"EXTENSIÓN",
+							"LLAMADA",
+							"CONTACTO",
+							"CONEXIÓN"
+						],
+						"apparentCategory": "Telefonía",
+						"whyRejected": "Deja a ESCALERA y SALIDA sin grupo de cuatro."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "CONTACTO es el principal distractor: en México es el tomacorriente y podría entrar en electricidad, pero ESCALERA, SALIDA y LLAMADA lo necesitan. ENCHUFE se entiende en toda Latinoamérica, aunque en México son más comunes 'contacto' y 'clavija'. FÓRMULA es algo más abstracta que el resto de su grupo, pero encaja si la categoría es amplia."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "green",
+						"category": "En el laboratorio",
+						"solverCategory": "Cosas de un laboratorio",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Materiales de un electricista",
+						"solverCategory": "Elementos de una instalación eléctrica",
+						"solverConfidence": 0.94,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Entre dos que se gustan, hay ___",
+						"solverCategory": "Lo que hay entre dos personas que se atraen",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ de emergencia",
+						"solverCategory": "___ de emergencia",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.95,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 14869,
+				"cacheReadInputTokens": 5966,
+				"cacheCreationInputTokens": 11708
+			},
+			"costUsd": 0.392253,
+			"latencyMs": 127293
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1701,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1147
+					},
+					"costUsd": 0.043693,
+					"latencyMs": 16557,
+					"requestId": "dd560b48-c67c-435a-a966-bf0366f22aa2",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Con las manos mojadas, ni se te ocurra agarrarlos."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Alguien de bata blanca los tiene sobre la mesa mientras busca respuestas."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Les falta el mismo final, y ojalá nunca te toque usarlos con prisa."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Se notan en el aire cuando una primera cita va de maravilla."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1701,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1147
+		},
+		"costUsd": 0.043693,
+		"latencyMs": 16557
+	}
+}

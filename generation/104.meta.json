@@ -1,0 +1,486 @@
+{
+	"id": 104,
+	"createdAt": "2026-12-24T19:19:26.156Z",
+	"runId": "2026-12-24T19-18-04Z-hr1n",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "3496486883b483e498301706d559c6a33b3530d6c7f498338d02b3ce2ae250fd"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 10,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 20
+			},
+			"misdirection": {
+				"nearMiss": 1,
+				"falseGroup": 0,
+				"ambiguous": 2,
+				"reinterpretation": 0,
+				"crossGroup": 1
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50,
+					"difficultyProgression": 60,
+					"vocabularyAccessibility": 70
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 9660,
+			"cacheReadInputTokens": 8714,
+			"cacheCreationInputTokens": 13248
+		},
+		"costUsd": 0.300951,
+		"latencyMs": 81998
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T19:18:04.131Z",
+			"finishedAt": "2026-12-24T19:19:17.012Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 7255,
+					"cacheReadInputTokens": 4213,
+					"cacheCreationInputTokens": 11453
+				},
+				"costUsd": 0.237575,
+				"latencyMs": 61103,
+				"requestId": "75e69c26-950b-4ae5-8e17-49f3b48e7f4b",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Novela",
+					"Carroza",
+					"Himno",
+					"Apio",
+					"Tambor",
+					"Biblioteca",
+					"Berenjena",
+					"Agenda",
+					"Palacio",
+					"Coliflor",
+					"Revista",
+					"Serpentinas",
+					"Calabaza",
+					"Selección",
+					"Confeti",
+					"Diccionario"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Verduras",
+						"mechanic": "Categoría semántica concreta",
+						"words": [
+							"Calabaza",
+							"Coliflor",
+							"Berenjena",
+							"Apio"
+						],
+						"explanation": "Las cuatro son verduras que se encuentran en cualquier mercado."
+					},
+					{
+						"difficulty": "green",
+						"category": "En un desfile",
+						"mechanic": "Cosas que se encuentran en un mismo lugar o evento",
+						"words": [
+							"Carroza",
+							"Confeti",
+							"Tambor",
+							"Serpentinas"
+						],
+						"explanation": "En un desfile pasan las carrozas, suenan los tambores y vuelan el confeti y las serpentinas."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Tienen páginas",
+						"mechanic": "Característica compartida",
+						"words": [
+							"Agenda",
+							"Diccionario",
+							"Novela",
+							"Revista"
+						],
+						"explanation": "Sirven para cosas distintas (organizarse, consultar, disfrutar una historia o informarse), pero todas tienen páginas."
+					},
+					{
+						"difficulty": "purple",
+						"category": "___ nacional",
+						"mechanic": "Completar una expresión muy común",
+						"words": [
+							"Himno",
+							"Selección",
+							"Biblioteca",
+							"Palacio"
+						],
+						"explanation": "Himno nacional, selección nacional, biblioteca nacional y palacio nacional."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "El cuento de Cenicienta",
+						"words": [
+							"Calabaza",
+							"Carroza",
+							"Palacio"
+						],
+						"type": "near-miss",
+						"explanation": "La calabaza que se convierte en carroza para ir al palacio recuerda a Cenicienta, pero falta una cuarta pieza, como la zapatilla. Cada palabra va en un grupo distinto: verduras, desfile y ___ nacional."
+					},
+					{
+						"apparentCategory": "Tienen páginas",
+						"words": [
+							"Biblioteca"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece ir con la novela, el diccionario y la revista, pero la biblioteca es el lugar que los guarda: no tiene páginas. Completa «biblioteca nacional»."
+					},
+					{
+						"apparentCategory": "En un desfile",
+						"words": [
+							"Himno"
+						],
+						"type": "ambiguous",
+						"explanation": "Junto al tambor, el himno puede sonar a desfile, pero ese grupo ya tiene cuatro elementos más claros, y «himno nacional» es la expresión que revela el grupo morado."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "Vocabulario cotidiano y cuatro categorías fáciles de nombrar. El único trío engañoso, el de Cenicienta, reparte sus palabras entre tres grupos y no tiene cuarto elemento en el tablero. «Biblioteca» e «Himno» pueden tentar hacia otro grupo, pero ni las cosas con páginas ni las del desfile restantes forman una expresión habitual con «nacional», así que no se encontró otra solución completa. Solo «Palacio» y «Calabaza» (antes en plural) coinciden con palabras de puzzles anteriores."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:103:1",
+			"board": [
+				"Tambor",
+				"Himno",
+				"Berenjena",
+				"Novela",
+				"Selección",
+				"Serpentinas",
+				"Carroza",
+				"Calabaza",
+				"Biblioteca",
+				"Revista",
+				"Palacio",
+				"Coliflor",
+				"Agenda",
+				"Apio",
+				"Diccionario",
+				"Confeti"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1524,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 752
+				},
+				"costUsd": 0.036915,
+				"latencyMs": 11753,
+				"requestId": "dba60312-2e25-42c1-a5f5-ec21b4e537af",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"BERENJENA",
+							"CALABAZA",
+							"COLIFLOR",
+							"APIO"
+						],
+						"category": "Verduras",
+						"explanation": "Las cuatro son verduras u hortalizas de uso común en la cocina.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"NOVELA",
+							"REVISTA",
+							"AGENDA",
+							"DICCIONARIO"
+						],
+						"category": "Impresos con páginas (libros y publicaciones)",
+						"explanation": "Son objetos de papel encuadernados que se leen, se consultan o se usan para escribir.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"TAMBOR",
+							"SERPENTINAS",
+							"CARROZA",
+							"CONFETI"
+						],
+						"category": "Cosas de un carnaval o desfile",
+						"explanation": "Son elementos típicos de un carnaval: música de tambor, carros alegóricos, serpentinas y confeti.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"HIMNO",
+							"SELECCIÓN",
+							"BIBLIOTECA",
+							"PALACIO"
+						],
+						"category": "___ Nacional",
+						"explanation": "Cada palabra forma una expresión establecida con «Nacional»: Himno Nacional, Selección Nacional, Biblioteca Nacional, Palacio Nacional.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"CALABAZA",
+							"CARROZA",
+							"PALACIO"
+						],
+						"apparentCategory": "La Cenicienta",
+						"whyRejected": "Solo hay tres entradas claras; no hay una cuarta (zapatilla, hada, etc.) y cada una hace falta en otro grupo."
+					},
+					{
+						"words": [
+							"BIBLIOTECA",
+							"NOVELA",
+							"REVISTA",
+							"DICCIONARIO"
+						],
+						"apparentCategory": "Libros y lectura",
+						"whyRejected": "BIBLIOTECA es un lugar, no un impreso. Además, dejaría a AGENDA en «___ Nacional», una expresión mucho menos fija que Biblioteca Nacional."
+					},
+					{
+						"words": [
+							"HIMNO",
+							"TAMBOR",
+							"SELECCIÓN"
+						],
+						"apparentCategory": "Música, ceremonia o partido de fútbol",
+						"whyRejected": "No hay una cuarta entrada clara, y TAMBOR hace falta para completar el grupo del carnaval."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Tablero limpio y con solución única. AGENDA es la entrada menos típica de su grupo, porque se escribe más que se lee; conviene una categoría amplia como «impresos con páginas». En México, «carro alegórico» compite con CARROZA, que también puede evocar la carroza fúnebre, pero se entiende bien. CALABAZA y APIO son de uso general, aunque en partes de Sudamérica se dice «zapallo» y en Venezuela «apio» puede nombrar otra raíz."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Verduras",
+						"solverCategory": "Verduras",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Tienen páginas",
+						"solverCategory": "Impresos con páginas (libros y publicaciones)",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "green",
+						"category": "En un desfile",
+						"solverCategory": "Cosas de un carnaval o desfile",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "___ nacional",
+						"solverCategory": "___ Nacional",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 8779,
+				"cacheReadInputTokens": 6267,
+				"cacheCreationInputTokens": 12205
+			},
+			"costUsd": 0.27449,
+			"latencyMs": 72856
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 881,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1043
+					},
+					"costUsd": 0.026461,
+					"latencyMs": 9142,
+					"requestId": "971aedc0-d4c2-4bda-b856-adacabec562e",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Muchos niños los dejan en el plato y piden pasar al postre."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Llenan la calle de fiesta mientras la gente mira desde la acera."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Puedes doblarles una esquinita para no perder el lugar."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "A todos les falta la misma palabra para ser de un país entero."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 881,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1043
+		},
+		"costUsd": 0.026461,
+		"latencyMs": 9142
+	}
+}

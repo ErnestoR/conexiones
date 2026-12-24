@@ -1,0 +1,626 @@
+{
+	"id": 107,
+	"createdAt": "2026-12-24T19:22:24.653Z",
+	"runId": "2026-12-24T19-19-55Z-c7at",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 90.5,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 17289,
+			"cacheReadInputTokens": 10581,
+			"cacheCreationInputTokens": 18861
+		},
+		"costUsd": 0.498816,
+		"latencyMs": 148813
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T19:19:55.818Z",
+			"finishedAt": "2026-12-24T19:22:06.403Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 12143,
+					"cacheReadInputTokens": 3912,
+					"cacheCreationInputTokens": 11818
+				},
+				"costUsd": 0.338194,
+				"latencyMs": 103742,
+				"requestId": "8f3e3cb7-c763-41b5-916e-bf0a6fee6bc4",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"Ojo",
+					"Anchura",
+					"Pan",
+					"Fortuna",
+					"Cerebro",
+					"Riñón",
+					"Altura",
+					"Longitud",
+					"Barbaridad",
+					"Amores",
+					"Grosor",
+					"Tierra",
+					"Profundidad",
+					"Árbol",
+					"Dineral",
+					"Puerco"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Dimensiones de un objeto",
+						"mechanic": "Categoría semántica directa",
+						"words": [
+							"Anchura",
+							"Longitud",
+							"Grosor",
+							"Profundidad"
+						],
+						"explanation": "Son dimensiones que se miden en un objeto: qué tan ancho, largo, grueso o profundo es."
+					},
+					{
+						"difficulty": "green",
+						"category": "Tienen corteza",
+						"mechanic": "Atributo compartido",
+						"words": [
+							"Pan",
+							"Cerebro",
+							"Tierra",
+							"Árbol"
+						],
+						"explanation": "La corteza del pan, la corteza cerebral, la corteza terrestre y la corteza del árbol."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Es carísimo: cuesta un/una ___",
+						"mechanic": "Expresiones coloquiales para completar",
+						"words": [
+							"Riñón",
+							"Fortuna",
+							"Dineral",
+							"Barbaridad"
+						],
+						"explanation": "Cuando algo es muy caro, cuesta un riñón, una fortuna, un dineral o una barbaridad."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Mal de ___",
+						"mechanic": "Expresión para completar con la palabra que falta al inicio",
+						"words": [
+							"Ojo",
+							"Amores",
+							"Altura",
+							"Puerco"
+						],
+						"explanation": "Mal de ojo, mal de amores, mal de altura y mal de puerco: el sueño que da después de comer mucho, como se dice en México."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Partes del cuerpo",
+						"words": [
+							"Ojo",
+							"Riñón",
+							"Cerebro"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres son partes del cuerpo, pero no hay una cuarta: cada una pertenece a un grupo distinto."
+					},
+					{
+						"apparentCategory": "Lo que promete el horóscopo: salud, dinero y amor",
+						"words": [
+							"Dineral",
+							"Amores",
+							"Fortuna"
+						],
+						"type": "near-miss",
+						"explanation": "Dinero, amor y buena suerte invitan a buscar la salud, que no aparece en el tablero."
+					},
+					{
+						"apparentCategory": "Dimensiones de un objeto",
+						"words": [
+							"Altura",
+							"Anchura",
+							"Longitud",
+							"Profundidad"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro son dimensiones, pero si se eligen juntas, Grosor queda sin grupo y «Mal de ___» se queda con tres palabras."
+					},
+					{
+						"apparentCategory": "Cuesta un/una ___",
+						"words": [
+							"Ojo",
+							"Riñón",
+							"Fortuna",
+							"Dineral"
+						],
+						"type": "false-group",
+						"explanation": "También se dice que algo cuesta un ojo de la cara, pero usar Ojo aquí deja a Barbaridad sin grupo y a «Mal de ___» incompleto."
+					},
+					{
+						"apparentCategory": "Partes del cuerpo, cosas caras o males",
+						"words": [
+							"Ojo"
+						],
+						"type": "ambiguous",
+						"explanation": "Es parte del cuerpo, es lo que cuesta algo muy caro y también completa «mal de ojo»."
+					},
+					{
+						"apparentCategory": "Dimensiones o males",
+						"words": [
+							"Altura"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece una dimensión más, pero hace falta para completar «mal de altura»."
+					},
+					{
+						"apparentCategory": "Partes del cuerpo o cosas caras",
+						"words": [
+							"Riñón"
+						],
+						"type": "ambiguous",
+						"explanation": "Se lee primero como órgano, pero aquí es el precio exagerado de algo."
+					},
+					{
+						"apparentCategory": "Partes del cuerpo o cosas con corteza",
+						"words": [
+							"Cerebro"
+						],
+						"type": "ambiguous",
+						"explanation": "Hace pareja con Ojo y Riñón, pero su lugar está en la corteza cerebral."
+					},
+					{
+						"apparentCategory": "Buena suerte o mucho dinero",
+						"words": [
+							"Fortuna"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser la suerte, como en la rueda de la fortuna, o una gran cantidad de dinero."
+					},
+					{
+						"apparentCategory": "Animal o comida",
+						"words": [
+							"Puerco"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece un animal o una carne, pero debe leerse como el final de la expresión «mal de puerco»."
+					},
+					{
+						"apparentCategory": "Comida",
+						"words": [
+							"Pan",
+							"Puerco"
+						],
+						"type": "red-herring",
+						"explanation": "Juntos sugieren los ingredientes de una torta, pero pertenecen a grupos distintos y no hay más comida en el tablero."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "Las dos trampas principales son Altura, quinta candidata a dimensión, y Ojo, quinto candidato a «cuesta un/una ___». Ambas se resuelven igual: Grosor y Barbaridad solo caben en un grupo, así que Altura y Ojo deben ir a «Mal de ___». El riñón también tiene corteza en anatomía, pero moverlo ahí no permite completar los demás grupos. «Mal de puerco» es el único mexicanismo (también se oye «mal del puerco») y las otras tres expresiones sostienen el patrón por sí solas. Solo se repiten dos palabras de puzzles anteriores: Tierra y Árbol."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:106:1",
+			"board": [
+				"Longitud",
+				"Ojo",
+				"Barbaridad",
+				"Tierra",
+				"Fortuna",
+				"Puerco",
+				"Riñón",
+				"Pan",
+				"Anchura",
+				"Árbol",
+				"Dineral",
+				"Altura",
+				"Grosor",
+				"Cerebro",
+				"Amores",
+				"Profundidad"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2109,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 747
+				},
+				"costUsd": 0.048575,
+				"latencyMs": 16337,
+				"requestId": "753b9927-60cd-4d9d-a5e7-a61cdfef5564",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"LONGITUD",
+							"ANCHURA",
+							"GROSOR",
+							"PROFUNDIDAD"
+						],
+						"category": "Dimensiones o medidas físicas",
+						"explanation": "Sustantivos que nombran magnitudes lineales de un objeto.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"BARBARIDAD",
+							"FORTUNA",
+							"RIÑÓN",
+							"DINERAL"
+						],
+						"category": "Costar un/una ___ (ser muy caro)",
+						"explanation": "Se dice que algo muy caro cuesta una barbaridad, una fortuna, un riñón o un dineral.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"TIERRA",
+							"PAN",
+							"ÁRBOL",
+							"CEREBRO"
+						],
+						"category": "Tienen corteza",
+						"explanation": "Corteza terrestre, corteza del pan, corteza del árbol y corteza cerebral.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"OJO",
+							"PUERCO",
+							"AMORES",
+							"ALTURA"
+						],
+						"category": "Mal de ___",
+						"explanation": "Mal de ojo, mal del puerco (o mal de puerco), mal de amores y mal de altura.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"LONGITUD",
+							"ANCHURA",
+							"ALTURA",
+							"GROSOR",
+							"PROFUNDIDAD"
+						],
+						"apparentCategory": "Dimensiones",
+						"whyRejected": "Hay cinco candidatas; ALTURA es la única que también completa «mal de ___», grupo que la necesita."
+					},
+					{
+						"words": [
+							"OJO",
+							"RIÑÓN",
+							"FORTUNA",
+							"DINERAL",
+							"BARBARIDAD"
+						],
+						"apparentCategory": "Costar un/una ___",
+						"whyRejected": "Hay cinco candidatas; OJO se necesita en «mal de ojo» y, además, la expresión completa es «costar un ojo de la cara»."
+					},
+					{
+						"words": [
+							"OJO",
+							"RIÑÓN",
+							"CEREBRO"
+						],
+						"apparentCategory": "Órganos del cuerpo",
+						"whyRejected": "Solo hay tres y cada uno pertenece a otro grupo."
+					},
+					{
+						"words": [
+							"TIERRA",
+							"ÁRBOL",
+							"PUERCO",
+							"PAN"
+						],
+						"apparentCategory": "Campo, granja o alimentos",
+						"whyRejected": "Asociación vaga, sin una regla precisa; PUERCO no tiene corteza y se necesita en «mal del puerco»."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"PUERCO"
+						],
+						"reason": "«Mal del puerco» (somnolencia después de comer) es muy natural en México, pero menos conocido en otros países latinoamericanos; se alternan las formas «del» y «de»."
+					}
+				],
+				"invalidCategories": [],
+				"notes": "Partición prácticamente única: los cruces de ALTURA y OJO se resuelven con «mal de ___». «Mal de riñón» existe como expresión descriptiva, pero intercambiar RIÑÓN y OJO da un resultado más débil, porque «costar un ojo» queda incompleto sin «de la cara»."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Dimensiones de un objeto",
+						"solverCategory": "Dimensiones o medidas físicas",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Es carísimo: cuesta un/una ___",
+						"solverCategory": "Costar un/una ___ (ser muy caro)",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "green",
+						"category": "Tienen corteza",
+						"solverCategory": "Tienen corteza",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Mal de ___",
+						"solverCategory": "Mal de ___",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "purple",
+						"words": [
+							"PUERCO"
+						],
+						"reason": "«Mal del puerco» (somnolencia después de comer) es muy natural en México, pero menos conocido en otros países latinoamericanos; se alternan las formas «del» y «de»."
+					}
+				],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1189,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 5097
+				},
+				"costUsd": 0.064998,
+				"latencyMs": 10486,
+				"requestId": "6494a329-e596-4b88-9e89-a6988c6d8c15",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 91,
+					"misdirectionQuality": 83,
+					"categoryOriginality": 82,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 95
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Strong medium puzzle; keep all four groups. The blind solver recovered the exact intended partition and found no complete alternative.\n\nValidity: PUERCO is acceptable. \"Mal de puerco\" / \"mal del puerco\" is natural in Mexico, and the tier allows one regionalism in purple when the other three words carry the pattern, which OJO, AMORES and ALTURA do. The \"de/del\" variation is minor and already covered in the notes.\n\nUniqueness: the closest rival is swapping OJO and RIÑÓN (\"cuesta un ojo\" / \"mal de riñón\"). It is not a fair alternative: \"cuesta un ojo\" needs \"de la cara\", and \"mal de riñón\" is only a loose description, not a set phrase like \"mal de ojo\". If you want to remove even this doubt, replace RIÑÓN with another price expression such as \"Ojo de la cara\" only if OJO also leaves purple; otherwise leave it, because RIÑÓN supports the body-part trio. RIÑÓN also has a \"corteza renal\", but moving it to green does not produce a complete partition.\n\nMisdirection: ALTURA as a fifth dimension and OJO as a fifth price expression are effective and spread across yellow, blue and purple. OJO / RIÑÓN / CEREBRO is a good near-miss trio. The horoscope trio (DINERAL, AMORES, FORTUNA) is the weakest decoy, since DINERAL does not naturally suggest \"dinero\" in that set; a stronger second trio would be the main optional improvement.\n\nProgression: yellow is accessible, green and blue are fair, and purple is obvious once seen. No changes are required."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 83,
+					"categoryOriginality": 82,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 95
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 90.5,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 15441,
+				"cacheReadInputTokens": 8134,
+				"cacheCreationInputTokens": 17662
+			},
+			"costUsd": 0.451767,
+			"latencyMs": 130565
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1848,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1199
+					},
+					"costUsd": 0.047049,
+					"latencyMs": 18248,
+					"requestId": "ec5f3ba6-16f8-4731-b97e-623294bbfdf3",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Las sacas con cinta métrica y ninguna te marea en la montaña."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Por fuera comparten algo que muchos niños le quitan al sándwich."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Cualquiera te sirve, sin añadirle nada, para quejarte de la cuenta."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Algo les falta delante: lo que te da tras una comilona o una mirada pesada."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1848,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1199
+		},
+		"costUsd": 0.047049,
+		"latencyMs": 18248
+	}
+}

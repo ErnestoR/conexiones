@@ -1,0 +1,541 @@
+{
+	"id": 105,
+	"createdAt": "2026-12-24T19:19:47.016Z",
+	"runId": "2026-12-24T19-18-17Z-4o9t",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 10565,
+			"cacheReadInputTokens": 8413,
+			"cacheCreationInputTokens": 13596
+		},
+		"costUsd": 0.321774,
+		"latencyMs": 89869
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T19:18:17.120Z",
+			"finishedAt": "2026-12-24T19:19:35.143Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 8049,
+					"cacheReadInputTokens": 3912,
+					"cacheCreationInputTokens": 11654
+				},
+				"costUsd": 0.255002,
+				"latencyMs": 67870,
+				"requestId": "c727f860-9cf6-43bd-b3bc-ee5c894d6296",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"Hidalgo",
+					"Costilla",
+					"Juárez",
+					"Viva",
+					"Falda",
+					"Gótica",
+					"Otra",
+					"Molino",
+					"Natal",
+					"Escudero",
+					"Bravo",
+					"Chuleta",
+					"Mancha",
+					"Olé",
+					"Filete",
+					"Universitaria"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Cortes de carne",
+						"mechanic": "Categoría semántica accesible",
+						"words": [
+							"Costilla",
+							"Falda",
+							"Chuleta",
+							"Filete"
+						],
+						"explanation": "Los cuatro son cortes que se piden en la carnicería. La falda aquí no es ropa: es el corte que suele cocerse y deshebrarse."
+					},
+					{
+						"difficulty": "green",
+						"category": "En el mundo de Don Quijote",
+						"mechanic": "Conjunto cultural",
+						"words": [
+							"Hidalgo",
+							"Molino",
+							"Mancha",
+							"Escudero"
+						],
+						"explanation": "El ingenioso hidalgo de la Mancha confunde los molinos con gigantes y viaja con su escudero, Sancho Panza."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Gritos del público emocionado",
+						"mechanic": "Palabras comunes usadas como exclamación",
+						"words": [
+							"Bravo",
+							"Viva",
+							"Otra",
+							"Olé"
+						],
+						"explanation": "Entre signos de exclamación, todas son gritos del público en un espectáculo: ¡Bravo!, ¡Viva!, ¡Otra! y ¡Olé!"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Ciudad ___",
+						"mechanic": "Completar la expresión",
+						"words": [
+							"Juárez",
+							"Gótica",
+							"Natal",
+							"Universitaria"
+						],
+						"explanation": "Ciudad Juárez, Ciudad Gótica (la de Batman), ciudad natal y Ciudad Universitaria."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Apellidos de la historia de México",
+						"words": [
+							"Hidalgo",
+							"Costilla",
+							"Juárez",
+							"Bravo"
+						],
+						"type": "false-group",
+						"explanation": "Miguel Hidalgo y Costilla, Benito Juárez y Nicolás Bravo forman un grupo defendible, pero cada palabra pertenece a un grupo distinto y elegirlas juntas deja los cuatro incompletos."
+					},
+					{
+						"apparentCategory": "De la Edad Media",
+						"words": [
+							"Hidalgo",
+							"Escudero",
+							"Molino",
+							"Gótica"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro evocan la época medieval, pero Gótica completa «Ciudad ___» y Mancha se quedaría sin grupo."
+					},
+					{
+						"apparentCategory": "Independencia de México",
+						"words": [
+							"Hidalgo",
+							"Bravo",
+							"Viva"
+						],
+						"type": "near-miss",
+						"explanation": "Dos insurgentes y el «¡Viva!» del Grito. Juárez parece la cuarta, pero es de la época de la Reforma, décadas después."
+					},
+					{
+						"apparentCategory": "Cómo puede ser una chica",
+						"words": [
+							"Viva",
+							"Gótica",
+							"Universitaria"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres funcionan como adjetivos en femenino: lista, de estilo gótico o estudiante. Falta la cuarta, porque Bravo está en masculino."
+					},
+					{
+						"apparentCategory": "Héroe, estado mexicano, ciudad o noble",
+						"words": [
+							"Hidalgo"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser el cura de la Independencia, un estado, Ciudad Hidalgo o el noble de la novela de Cervantes. Solo como personaje de Don Quijote se completa la cuadrícula."
+					},
+					{
+						"apparentCategory": "Prenda, ladera o corte",
+						"words": [
+							"Falda"
+						],
+						"type": "ambiguous",
+						"explanation": "Se piensa primero en la ropa o en la falda de una montaña, pero aquí es un corte de carne."
+					},
+					{
+						"apparentCategory": "Apellido, carácter o aplauso",
+						"words": [
+							"Bravo"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser un apellido histórico, un toro o alguien enojado, pero aquí es lo que se grita al aplaudir."
+					},
+					{
+						"apparentCategory": "Hueso, apellido o corte",
+						"words": [
+							"Costilla"
+						],
+						"type": "ambiguous",
+						"explanation": "Es un hueso, el segundo apellido de Miguel Hidalgo y también un corte de carne."
+					},
+					{
+						"apparentCategory": "Estilo artístico, moda o ciudad",
+						"words": [
+							"Gótica"
+						],
+						"type": "ambiguous",
+						"explanation": "Sugiere catedrales medievales o ropa negra, pero aquí nombra la ciudad de Batman."
+					},
+					{
+						"apparentCategory": "Palabra suelta sin tema aparente",
+						"words": [
+							"Otra"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece un simple adjetivo o pronombre. Hay que leerla como exclamación: el «¡Otra, otra!» con que se pide una canción más."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "El señuelo central es la historia de México: Hidalgo, Costilla, Juárez y Bravo están repartidos en los cuatro grupos. Hidalgo también podría completar «Ciudad ___», pero Don Quijote se quedaría con tres palabras, porque ni Juárez, ni Gótica, ni Natal, ni Universitaria pertenecen a la novela. Los cuatro cortes de carne no tienen reemplazo y Olé y Otra fijan el grupo de los gritos. No se identificó otra partición completa. No hay juegos de letras: el grupo morado se resuelve con una expresión."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:105:1",
+			"board": [
+				"Mancha",
+				"Chuleta",
+				"Filete",
+				"Viva",
+				"Molino",
+				"Natal",
+				"Bravo",
+				"Gótica",
+				"Falda",
+				"Juárez",
+				"Hidalgo",
+				"Costilla",
+				"Olé",
+				"Otra",
+				"Escudero",
+				"Universitaria"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1334,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 743
+				},
+				"costUsd": 0.033043,
+				"latencyMs": 10128,
+				"requestId": "8a7ad083-4fbf-4450-be91-01b63d1c7ea7",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"CHULETA",
+							"FILETE",
+							"FALDA",
+							"COSTILLA"
+						],
+						"category": "Cortes de carne",
+						"explanation": "Los cuatro son cortes de carne habituales en carnicerías mexicanas y latinoamericanas.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"VIVA",
+							"BRAVO",
+							"OLÉ",
+							"OTRA"
+						],
+						"category": "Gritos del público",
+						"explanation": "Exclamaciones con las que el público anima o celebra: ¡viva!, ¡bravo!, ¡olé!, ¡otra!",
+						"confidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"MANCHA",
+							"MOLINO",
+							"ESCUDERO",
+							"HIDALGO"
+						],
+						"category": "Elementos de Don Quijote",
+						"explanation": "La Mancha, los molinos de viento, el escudero Sancho Panza y el hidalgo Alonso Quijano.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"NATAL",
+							"GÓTICA",
+							"JUÁREZ",
+							"UNIVERSITARIA"
+						],
+						"category": "Ciudad ___",
+						"explanation": "Completan una expresión con «Ciudad»: Ciudad natal, Ciudad Gótica, Ciudad Juárez, Ciudad Universitaria.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"JUÁREZ",
+							"HIDALGO",
+							"BRAVO",
+							"COSTILLA"
+						],
+						"apparentCategory": "Apellidos de próceres mexicanos (Benito Juárez, Miguel Hidalgo y Costilla, Nicolás Bravo)",
+						"whyRejected": "COSTILLA es solo el segundo apellido de Hidalgo, y usar las cuatro deja incompletos los grupos de carne, gritos, Quijote y Ciudad ___."
+					},
+					{
+						"words": [
+							"HIDALGO",
+							"JUÁREZ",
+							"NATAL",
+							"GÓTICA",
+							"UNIVERSITARIA"
+						],
+						"apparentCategory": "Ciudad ___ (con Ciudad Hidalgo)",
+						"whyRejected": "Ciudad Hidalgo existe en Michoacán y Chiapas, pero HIDALGO es necesario para el grupo de Don Quijote, que sin él solo tiene tres entradas."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Partición única y sólida. HIDALGO encaja también en «Ciudad ___», pero se resuelve por conteo. MANCHA aparece sin artículo (La Mancha), detalle menor. OLÉ se asocia más con España, pero es de uso común en México (toros, futbol)."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Cortes de carne",
+						"solverCategory": "Cortes de carne",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Gritos del público emocionado",
+						"solverCategory": "Gritos del público",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "green",
+						"category": "En el mundo de Don Quijote",
+						"solverCategory": "Elementos de Don Quijote",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Ciudad ___",
+						"solverCategory": "Ciudad ___",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 9383,
+				"cacheReadInputTokens": 5966,
+				"cacheCreationInputTokens": 12397
+			},
+			"costUsd": 0.288045,
+			"latencyMs": 77998
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1182,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1199
+					},
+					"costUsd": 0.033729,
+					"latencyMs": 11871,
+					"requestId": "ec4c8b53-a756-4a0a-a248-6a9bb361ed97",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Se piden por kilo, y el perro de la casa espera que sobre algo."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Te llevan a una aventura que empezó por leer demasiados libros."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Dilas a todo pulmón, como si estuvieras en primera fila."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "A todas les falta lo mismo delante, y de noche se llena de luces."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1182,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1199
+		},
+		"costUsd": 0.033729,
+		"latencyMs": 11871
+	}
+}
