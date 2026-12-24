@@ -1,0 +1,699 @@
+{
+	"id": 61,
+	"createdAt": "2026-12-24T18:29:55.289Z",
+	"runId": "2026-12-24T18-27-24Z-2n0v",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "fa1a5846b0c718ca8e4cec0bfe7b9cb80ab109f543ffd874c12c46be80b5e3d1"
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 89.1,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 17184,
+			"cacheReadInputTokens": 11963,
+			"cacheCreationInputTokens": 15028
+		},
+		"costUsd": 0.466329,
+		"latencyMs": 150957
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T18:27:24.309Z",
+			"finishedAt": "2026-12-24T18:29:42.465Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 11956,
+					"cacheReadInputTokens": 5294,
+					"cacheCreationInputTokens": 5962
+				},
+				"costUsd": 0.287883,
+				"latencyMs": 104321,
+				"requestId": "99be22a0-068e-44ff-afe3-9ba65a5a01c0",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"🦞",
+					"🌽",
+					"🎢",
+					"🐬",
+					"🌡",
+					"🦑",
+					"📏",
+					"🍌",
+					"🍩",
+					"🧄",
+					"🐳",
+					"🌊",
+					"🐙",
+					"🪀",
+					"🔬",
+					"📦"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Animales del mar",
+						"mechanic": "Categoría visual directa",
+						"words": [
+							"🐙",
+							"🐳",
+							"🐬",
+							"🦑"
+						],
+						"explanation": "Pulpo, ballena, delfín y calamar son animales que viven en el mar. La langosta también lo es, pero su nombre hace falta en otro grupo."
+					},
+					{
+						"difficulty": "green",
+						"category": "Suben y bajan",
+						"mechanic": "Atributo compartido",
+						"words": [
+							"🌊",
+							"🪀",
+							"🎢",
+							"🌡"
+						],
+						"explanation": "La ola, el yoyo, la montaña rusa y el termómetro tienen algo en común: suben y bajan."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Pan de ___",
+						"mechanic": "Completar la expresión con el nombre del dibujo",
+						"words": [
+							"🧄",
+							"🍌",
+							"🌽",
+							"📦"
+						],
+						"explanation": "Los nombres completan la expresión: pan de ajo, pan de plátano (o de banana), pan de elote (o de maíz) y pan de caja, el que viene rebanado."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Empiezan con una nota musical",
+						"mechanic": "Palabra escondida al inicio del nombre",
+						"words": [
+							"🍩",
+							"📏",
+							"🔬",
+							"🦞"
+						],
+						"explanation": "Cada nombre empieza con una nota musical: DO-na, RE-gla, MI-croscopio y LA-ngosta."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Mariscos",
+						"words": [
+							"🐙",
+							"🦑",
+							"🦞"
+						],
+						"type": "near-miss",
+						"explanation": "Pulpo, calamar y langosta forman un trío de marisquería, pero no hay un cuarto marisco: la ballena y el delfín no van en el menú."
+					},
+					{
+						"apparentCategory": "Instrumentos de laboratorio",
+						"words": [
+							"🌡",
+							"📏",
+							"🔬"
+						],
+						"type": "near-miss",
+						"explanation": "Termómetro, regla y microscopio sirven para medir u observar en un laboratorio, pero falta el cuarto. El termómetro sube y baja; los otros dos empiezan con una nota."
+					},
+					{
+						"apparentCategory": "Cosas de comer",
+						"words": [
+							"🍩",
+							"🧄",
+							"🍌",
+							"🌽"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro son alimentos, pero juntarlos deja a la caja sin grupo y a las notas musicales sin DO."
+					},
+					{
+						"apparentCategory": "Animales del mar",
+						"words": [
+							"🐳",
+							"🐬",
+							"🐙",
+							"🦞"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro viven en el mar, pero si la langosta entra aquí, el calamar se queda sin lugar y falta la nota LA."
+					},
+					{
+						"apparentCategory": "Animales del mar / Mariscos / Empiezan con una nota musical",
+						"words": [
+							"🦞"
+						],
+						"type": "ambiguous",
+						"explanation": "La langosta parece del grupo marino, pero se necesita por el inicio de su nombre: LA."
+					},
+					{
+						"apparentCategory": "Cosas del mar / Suben y bajan",
+						"words": [
+							"🌊"
+						],
+						"type": "ambiguous",
+						"explanation": "La ola invita a ponerla con los animales marinos, pero no es un animal: su pista es el movimiento."
+					},
+					{
+						"apparentCategory": "Cosas de comer / Panadería / Empiezan con una nota musical",
+						"words": [
+							"🍩"
+						],
+						"type": "ambiguous",
+						"explanation": "La dona parece ir con la comida o con el pan, pero no completa «pan de ___»: importa que empieza con DO."
+					},
+					{
+						"apparentCategory": "Instrumentos de laboratorio / Suben y bajan",
+						"words": [
+							"🌡"
+						],
+						"type": "ambiguous",
+						"explanation": "El termómetro hace pareja con la regla y el microscopio porque mide, pero aquí cuenta que sube y baja."
+					},
+					{
+						"apparentCategory": "Cosas de comer / Pan de ___",
+						"words": [
+							"🌽"
+						],
+						"type": "ambiguous",
+						"explanation": "El elote parece un alimento más, pero su lugar está en la expresión «pan de elote»."
+					},
+					{
+						"apparentCategory": "Un paquete o una mudanza",
+						"words": [
+							"📦"
+						],
+						"type": "reinterpretation",
+						"explanation": "La caja no se relaciona con ningún otro objeto del tablero: hay que leer su nombre dentro de la expresión «pan de caja»."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "Hay cinco animales marinos para cuatro lugares; el desempate es la langosta, único dibujo cuyo nombre empieza con LA. Ningún otro nombre del tablero empieza con una nota musical. La caja solo encaja en «pan de ___», lo que descarta el grupo de comida, y la ola solo cabe en «suben y bajan» porque no es un animal. Solo se reutiliza un pictograma de juegos anteriores: 🌽, ahora con el nombre «elote»."
+				},
+				"labels": [
+					{
+						"glyph": "🦞",
+						"label": "langosta"
+					},
+					{
+						"glyph": "🌽",
+						"label": "elote"
+					},
+					{
+						"glyph": "🎢",
+						"label": "montaña rusa"
+					},
+					{
+						"glyph": "🐬",
+						"label": "delfín"
+					},
+					{
+						"glyph": "🌡",
+						"label": "termómetro"
+					},
+					{
+						"glyph": "🦑",
+						"label": "calamar"
+					},
+					{
+						"glyph": "📏",
+						"label": "regla"
+					},
+					{
+						"glyph": "🍌",
+						"label": "plátano"
+					},
+					{
+						"glyph": "🍩",
+						"label": "dona"
+					},
+					{
+						"glyph": "🧄",
+						"label": "ajo"
+					},
+					{
+						"glyph": "🐳",
+						"label": "ballena"
+					},
+					{
+						"glyph": "🌊",
+						"label": "ola"
+					},
+					{
+						"glyph": "🐙",
+						"label": "pulpo"
+					},
+					{
+						"glyph": "🪀",
+						"label": "yoyo"
+					},
+					{
+						"glyph": "🔬",
+						"label": "microscopio"
+					},
+					{
+						"glyph": "📦",
+						"label": "caja"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:61:1",
+			"board": [
+				"🔬",
+				"🎢",
+				"🪀",
+				"🐙",
+				"🐳",
+				"🍩",
+				"🍌",
+				"📏",
+				"🐬",
+				"📦",
+				"🌡",
+				"🦑",
+				"🌊",
+				"🦞",
+				"🧄",
+				"🌽"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2732,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 765
+				},
+				"costUsd": 0.061179,
+				"latencyMs": 22658,
+				"requestId": "64ed8024-b652-4500-bce5-62955afb9860",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🐙",
+							"🐳",
+							"🐬",
+							"🦑"
+						],
+						"category": "Animales marinos",
+						"explanation": "Pulpo, ballena, delfín y calamar viven en el mar. La langosta también cabe, pero se necesita en el grupo de las notas musicales.",
+						"confidence": 0.93,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🎢",
+							"🪀",
+							"🌡",
+							"🌊"
+						],
+						"category": "Cosas que suben y bajan",
+						"explanation": "La montaña rusa, el yoyo, el termómetro (su nivel o temperatura) y la ola suben y bajan.",
+						"confidence": 0.93,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🍌",
+							"🧄",
+							"🌽",
+							"📦"
+						],
+						"category": "Cosas con envoltura que se quita o se abre para llegar al contenido",
+						"explanation": "El plátano y el ajo tienen cáscara, el elote tiene hojas y el paquete o caja tiene empaque: hay que pelarlos o abrirlos para llegar a lo de adentro.",
+						"confidence": 0.75,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"🍩",
+							"📏",
+							"🔬",
+							"🦞"
+						],
+						"category": "Sus nombres empiezan con una nota musical",
+						"explanation": "DOna, REgla, MIcroscopio, LAngosta.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.92,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"🐙",
+							"🐳",
+							"🐬",
+							"🦑",
+							"🦞"
+						],
+						"apparentCategory": "Animales marinos",
+						"whyRejected": "Son cinco candidatos; la langosta es la única cuyo nombre empieza con nota musical (LA) y completa ese grupo."
+					},
+					{
+						"words": [
+							"🔬",
+							"📏",
+							"🌡"
+						],
+						"apparentCategory": "Instrumentos de medición o de laboratorio",
+						"whyRejected": "Solo hay tres, y el microscopio no mide propiamente. No hay un cuarto elemento."
+					},
+					{
+						"words": [
+							"🍩",
+							"🍌",
+							"🧄",
+							"🌽"
+						],
+						"apparentCategory": "Alimentos",
+						"whyRejected": "La dona se necesita para la nota DO, y sin ella el paquete queda sin grupo."
+					},
+					{
+						"words": [
+							"🍌",
+							"🧄",
+							"🌽",
+							"🦞"
+						],
+						"apparentCategory": "Alimentos que se pelan",
+						"whyRejected": "Deja al paquete sin grupo y al grupo de notas musicales sin LA."
+					},
+					{
+						"words": [
+							"🐙",
+							"🐳",
+							"🐬",
+							"🌊"
+						],
+						"apparentCategory": "Cosas del mar",
+						"whyRejected": "La ola se necesita entre las cosas que suben y bajan, que sin ella queda con tres."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [
+					{
+						"words": [
+							"🍌",
+							"🧄",
+							"🌽",
+							"📦"
+						],
+						"category": "Cosas que se pelan",
+						"reason": "Con la regla estricta de «pelar», el paquete no cumple: se abre o se desenvuelve. La categoría debe redactarse de forma más amplia, por ejemplo «hay que quitarles la envoltura»."
+					}
+				],
+				"notes": "El grupo musical depende de los nombres dona (en España, «donut» o «rosquilla», que también empieza con DO en el primer caso), regla, microscopio y langosta. 📦 puede leerse como caja o paquete y 🌽 como elote, maíz o mazorca, pero eso no afecta la solución. El termómetro es el elemento menos literal de «suben y bajan», pues lo que sube y baja es su nivel o lectura."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Animales del mar",
+						"solverCategory": "Animales marinos",
+						"solverConfidence": 0.93,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Suben y bajan",
+						"solverCategory": "Cosas que suben y bajan",
+						"solverConfidence": 0.93,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Pan de ___",
+						"solverCategory": "Cosas con envoltura que se quita o se abre para llegar al contenido",
+						"solverConfidence": 0.75,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Empiezan con una nota musical",
+						"solverCategory": "Sus nombres empiezan con una nota musical",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "invalid-category",
+						"difficulty": "blue",
+						"words": [
+							"🍌",
+							"🧄",
+							"🌽",
+							"📦"
+						],
+						"reason": "Cosas que se pelan: Con la regla estricta de «pelar», el paquete no cumple: se abre o se desenvuelve. La categoría debe redactarse de forma más amplia, por ejemplo «hay que quitarles la envoltura»."
+					}
+				],
+				"solverConfidence": 0.92,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1220,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 6915
+				},
+				"costUsd": 0.080162,
+				"latencyMs": 11156,
+				"requestId": "0b5c327b-43d8-4b70-8c33-98026e9eb38a",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 91,
+					"solutionUniqueness": 95,
+					"misdirectionQuality": 84,
+					"categoryOriginality": 80,
+					"difficultyProgression": 85,
+					"vocabularyAccessibility": 90
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Strong medium puzzle; keep all four groups.\n\n- Partition: it is unique. 🦞 is the only sea animal whose name starts with a note (LA), 📦 only fits «pan de ___», and 🌊 is not an animal. The blind solver found the exact partition and no alternative.\n- Solver flag on blue: it concerns the solver's own guessed rule («cosas que se pelan»), not the intended one. «Pan de ajo», «pan de plátano», «pan de elote» and «pan de caja» are all real, natural expressions, so the category is valid.\n- Blue, minor weakness: «pan de caja» is mainly Mexican (elsewhere «pan de molde», «pan lactal» or «pan tajado»), and the tier reserves regionalisms for purple. The other three expressions carry the pattern, so it is acceptable. The solver placed the group by elimination without seeing the expression, so the end-screen explanation should add that «pan de caja» is also called «pan de molde» in other countries.\n- Purple: the rule is consistent and short: DO-na, RE-gla, MI-croscopio, LA-ngosta. No other label on the board starts with a note. The device is familiar but well suited to pictures.\n- Green: 🌡 is the loosest member, since its level or reading is what goes up and down. Say so in the explanation.\n- Misdirection: the food set 🍩 🧄 🍌 🌽 is a convincing false group of four, and the five sea animals plus the lab trio 🌡 📏 🔬 spread interference across all the groups. Note that 🐳 🐬 🐙 🦞 is a real overlap with yellow, not a separate false category."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 91,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 84,
+					"categoryOriginality": 80,
+					"difficultyProgression": 85,
+					"vocabularyAccessibility": 90
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 89.1,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 15908,
+				"cacheReadInputTokens": 9516,
+				"cacheCreationInputTokens": 13642
+			},
+			"costUsd": 0.429224,
+			"latencyMs": 138135
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1276,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1386
+					},
+					"costUsd": 0.037105,
+					"latencyMs": 12822,
+					"requestId": "f52ed327-a5ed-4fb1-a2ea-55b9864de806",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Nadan de maravilla y ninguno necesita armadura."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Llegan a lo más alto, pero nunca se quedan ahí."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Antes de cada nombre falta algo que sale calientito del horno."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Di cada nombre despacio: el comienzo te sonará a clase de piano."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1276,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1386
+		},
+		"costUsd": 0.037105,
+		"latencyMs": 12822
+	}
+}
