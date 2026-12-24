@@ -1,0 +1,575 @@
+{
+	"id": 158,
+	"createdAt": "2026-12-24T20:15:56.727Z",
+	"runId": "2026-12-24T20-13-45Z-ldzx",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 99,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 15501,
+			"cacheReadInputTokens": 8413,
+			"cacheCreationInputTokens": 19276
+		},
+		"costUsd": 0.465934,
+		"latencyMs": 131420
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T20:13:45.281Z",
+			"finishedAt": "2026-12-24T20:15:42.252Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 12485,
+					"cacheReadInputTokens": 3912,
+					"cacheCreationInputTokens": 17370
+				},
+				"costUsd": 0.38945,
+				"latencyMs": 105232,
+				"requestId": "d40d7365-8e92-46be-ac1d-717d5f968533",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"Mayor",
+					"Solitario",
+					"Susto",
+					"Coronel",
+					"Póker",
+					"Cólera",
+					"Único",
+					"Blackjack",
+					"Soledad",
+					"Adoptivo",
+					"Canasta",
+					"Ángel",
+					"Uno",
+					"Pocos amigos",
+					"General",
+					"Pródigo"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Se juegan con cartas",
+						"mechanic": "Categoría semántica con un quinto candidato que pertenece a otro grupo",
+						"words": [
+							"Uno",
+							"Solitario",
+							"Blackjack",
+							"Canasta"
+						],
+						"explanation": "Los cuatro son juegos de cartas. Póker también lo es, pero hace falta en otro grupo."
+					},
+					{
+						"difficulty": "green",
+						"category": "En títulos de Gabriel García Márquez",
+						"mechanic": "Referencia cultural",
+						"words": [
+							"Coronel",
+							"General",
+							"Soledad",
+							"Cólera"
+						],
+						"explanation": "«El coronel no tiene quien le escriba», «El general en su laberinto», «Cien años de soledad» y «El amor en los tiempos del cólera»."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Hijo ___",
+						"mechanic": "Completar la expresión con la palabra que falta antes",
+						"words": [
+							"Único",
+							"Mayor",
+							"Pródigo",
+							"Adoptivo"
+						],
+						"explanation": "Hijo único, hijo mayor, hijo pródigo e hijo adoptivo."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Cara de ___",
+						"mechanic": "Expresiones coloquiales que describen un gesto o un rostro",
+						"words": [
+							"Póker",
+							"Pocos amigos",
+							"Ángel",
+							"Susto"
+						],
+						"explanation": "Cara de póker (no revela nada), cara de pocos amigos (de mal humor), cara de ángel (inocente) y cara de susto (espantada)."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Rangos militares",
+						"words": [
+							"Coronel",
+							"General",
+							"Mayor"
+						],
+						"type": "near-miss",
+						"explanation": "Los tres son grados del ejército, pero no hay un cuarto. Coronel y General vienen de títulos de García Márquez y Mayor completa «hijo mayor»."
+					},
+					{
+						"apparentCategory": "Emociones",
+						"words": [
+							"Cólera",
+							"Susto",
+							"Soledad"
+						],
+						"type": "near-miss",
+						"explanation": "Parecen estados de ánimo, pero falta el cuarto. Cólera y Soledad son de García Márquez y Susto completa «cara de susto»."
+					},
+					{
+						"apparentCategory": "Sin compañía",
+						"words": [
+							"Solitario",
+							"Soledad",
+							"Único",
+							"Pocos amigos"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro sugieren a alguien que está solo, pero cada uno pertenece a un grupo distinto, así que elegirlos juntos rompe los cuatro grupos."
+					},
+					{
+						"apparentCategory": "Juegos de cartas",
+						"words": [
+							"Póker",
+							"Blackjack",
+							"Uno",
+							"Solitario"
+						],
+						"type": "false-group",
+						"explanation": "Todos son juegos de cartas, pero si se usa Póker aquí, Canasta se queda sin grupo y «Cara de ___» se queda con tres."
+					},
+					{
+						"apparentCategory": "Juego de cartas o cara inexpresiva",
+						"words": [
+							"Póker"
+						],
+						"type": "ambiguous",
+						"explanation": "Es el juego de cartas más famoso, pero aquí se necesita para «cara de póker»."
+					},
+					{
+						"apparentCategory": "Rango militar o hermano de más edad",
+						"words": [
+							"Mayor"
+						],
+						"type": "ambiguous",
+						"explanation": "Junto a Coronel y General parece un grado militar, pero completa «hijo mayor»."
+					},
+					{
+						"apparentCategory": "Persona sola o juego de cartas",
+						"words": [
+							"Solitario"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede describir a alguien sin compañía, pero aquí es el juego que se juega sin rivales."
+					},
+					{
+						"apparentCategory": "Básquetbol, súper o juego de cartas",
+						"words": [
+							"Canasta"
+						],
+						"type": "ambiguous",
+						"explanation": "Sugiere un cesto o una anotación, pero también es un juego de baraja."
+					},
+					{
+						"apparentCategory": "Número o juego de cartas",
+						"words": [
+							"Uno"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece un número, o un sinónimo de Único, pero es el juego de cartas de colores."
+					},
+					{
+						"apparentCategory": "Enojo",
+						"words": [
+							"Cólera"
+						],
+						"type": "reinterpretation",
+						"explanation": "A primera vista es la cólera, el enojo. En el título de García Márquez es el cólera, la enfermedad."
+					},
+					{
+						"apparentCategory": "Vida social escasa",
+						"words": [
+							"Pocos amigos"
+						],
+						"type": "reinterpretation",
+						"explanation": "Leído literalmente habla de soledad, pero dentro de «cara de pocos amigos» describe un gesto de mal humor."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "El eje del engaño es la soledad: Solitario, Soledad, Único y Pocos amigos caen en cuatro grupos distintos. Hay cinco juegos de cartas posibles, pero solo Póker completa «Cara de ___», lo que fija el grupo amarillo. Mayor no aparece en los títulos de García Márquez considerados y es necesario para «Hijo ___», por lo que los rangos militares se quedan en tres. No se encontró otra partición completa defendible. Canasta es la única entrada idéntica a una palabra ya usada; Amigos aparece antes solo como palabra suelta."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:156:1",
+			"board": [
+				"Uno",
+				"Adoptivo",
+				"Soledad",
+				"Único",
+				"Coronel",
+				"General",
+				"Mayor",
+				"Póker",
+				"Cólera",
+				"Ángel",
+				"Blackjack",
+				"Pródigo",
+				"Solitario",
+				"Canasta",
+				"Pocos amigos",
+				"Susto"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1600,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 755
+				},
+				"costUsd": 0.038459,
+				"latencyMs": 11715,
+				"requestId": "6304ce04-0ac4-4feb-9e2e-9f7c79ac50c3",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"UNO",
+							"BLACKJACK",
+							"SOLITARIO",
+							"CANASTA"
+						],
+						"category": "Juegos de cartas",
+						"explanation": "Los cuatro son juegos de naipes o cartas. PÓKER también lo es, pero se necesita en 'Cara de ___'.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"ADOPTIVO",
+							"ÚNICO",
+							"MAYOR",
+							"PRÓDIGO"
+						],
+						"category": "Hijo ___",
+						"explanation": "Hijo adoptivo, hijo único, hijo mayor, hijo pródigo.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"PÓKER",
+							"ÁNGEL",
+							"POCOS AMIGOS",
+							"SUSTO"
+						],
+						"category": "Cara de ___",
+						"explanation": "Cara de póker, cara de ángel, cara de pocos amigos, cara de susto.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"SOLEDAD",
+							"CORONEL",
+							"GENERAL",
+							"CÓLERA"
+						],
+						"category": "Palabras en títulos de Gabriel García Márquez",
+						"explanation": "Cien años de soledad, El coronel no tiene quien le escriba, El general en su laberinto, El amor en los tiempos del cólera.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"CORONEL",
+							"GENERAL",
+							"MAYOR"
+						],
+						"apparentCategory": "Grados militares",
+						"whyRejected": "Solo hay tres; no existe un cuarto grado en el tablero. MAYOR va con 'Hijo ___' y los otros dos con García Márquez."
+					},
+					{
+						"words": [
+							"UNO",
+							"PÓKER",
+							"BLACKJACK",
+							"SOLITARIO",
+							"CANASTA"
+						],
+						"apparentCategory": "Juegos de cartas",
+						"whyRejected": "Hay cinco candidatos; PÓKER es el único que también completa 'Cara de ___', grupo que sin él queda con tres."
+					},
+					{
+						"words": [
+							"SOLEDAD",
+							"SOLITARIO",
+							"ÚNICO",
+							"UNO"
+						],
+						"apparentCategory": "Soledad, unicidad o estar solo",
+						"whyRejected": "Relación semántica imprecisa (mezcla sustantivo, adjetivos y número) y deja incompletos los demás grupos."
+					},
+					{
+						"words": [
+							"CÓLERA",
+							"SUSTO",
+							"SOLEDAD"
+						],
+						"apparentCategory": "Emociones o estados de ánimo",
+						"whyRejected": "Solo hay tres candidatos y SOLEDAD no es estrictamente una emoción."
+					},
+					{
+						"words": [
+							"SOLEDAD",
+							"ÁNGEL"
+						],
+						"apparentCategory": "Nombres de persona",
+						"whyRejected": "No hay cuatro nombres propios claros en el tablero."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Partición única: PÓKER y MAYOR son las entradas ambiguas y ambas quedan forzadas por el conteo. 'Cara de susto' y 'cara de ángel' son algo menos fijas que las otras dos, pero naturales. POCOS AMIGOS, por ser la única entrada de dos palabras, delata pronto el grupo 'Cara de ___'."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Se juegan con cartas",
+						"solverCategory": "Juegos de cartas",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Hijo ___",
+						"solverCategory": "Hijo ___",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Cara de ___",
+						"solverCategory": "Cara de ___",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "green",
+						"category": "En títulos de Gabriel García Márquez",
+						"solverCategory": "Palabras en títulos de Gabriel García Márquez",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 99,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 14085,
+				"cacheReadInputTokens": 5966,
+				"cacheCreationInputTokens": 18125
+			},
+			"costUsd": 0.427909,
+			"latencyMs": 116947
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1416,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1151
+					},
+					"costUsd": 0.038025,
+					"latencyMs": 14473,
+					"requestId": "4ee1183a-a4e0-4b75-aa50-0ffc3d4cc780",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Hay que barajar bien, pero no hace falta saber mentir."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Más que en un cuartel, búscalas en un librero con sabor a Caribe."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "A todos les falta delante una palabra que las mamás dicen con cariño."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Lo que les falta a estas palabras lo ves cada mañana en el espejo."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1416,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1151
+		},
+		"costUsd": 0.038025,
+		"latencyMs": 14473
+	}
+}
