@@ -75,7 +75,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           # For a deploy the branch, not the commit that started it: the run before may have recorded a schedule since.
-          ref: ${{ inputs.release && 'main' || '' }}
+          ref: ${{ inputs.release && 'ErnestoR/ernestor/rehearse-dates' || '' }}
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
