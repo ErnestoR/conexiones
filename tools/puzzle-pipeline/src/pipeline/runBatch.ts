@@ -63,8 +63,12 @@ export async function runBatch(
 	const startingId = await nextFreeId(output);
 	// Fixture puzzles are only held against each other: they are not new, and one day the real set will share their words.
 	const earlier = options.mock ? [] : [...existing.puzzles];
+	const { commission } = config;
+	const about = commission
+		? ` about ${commission.theme?.name ?? "one subject"}${commission.date ? ` for ${commission.date}` : ""}`
+		: "";
 	logger.info(
-		`Run ${runId}: ${options.count} ${config.output.difficulty}${config.output.tiles === "pictogram" ? " pictogram" : ""} puzzle(s) starting at id ${startingId}, ${earlier.length} earlier puzzle(s) not to repeat${
+		`Run ${runId}: ${options.count} ${config.output.difficulty}${config.output.tiles === "pictogram" ? " pictogram" : ""} puzzle(s)${about} starting at id ${startingId}, ${earlier.length} earlier puzzle(s) not to repeat${
 			options.dryRun ? " (dry run, nothing will be written)" : ""
 		}`,
 	);

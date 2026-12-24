@@ -172,7 +172,7 @@ function main(): number {
 	console.log(
 		values["dry-run"]
 			? "Dry run: no git command was executed."
-			: `Pushed ${branch} to ${values.remote}. New puzzles get their days when main is deployed with them.`,
+			: `Pushed ${branch} to ${values.remote}. New puzzles get their days when main is deployed with them; an event puzzle has its own date.`,
 	);
 	return 0;
 }

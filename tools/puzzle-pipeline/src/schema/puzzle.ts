@@ -97,12 +97,15 @@ export function architectOutputSchema(
  * The persisted, player-facing puzzle file (`puzzles/NNN.json`); `difficulty`
  * is the tier the pipeline stamped, whatever the architect echoed. A file
  * without `tiles` is a text puzzle; a pictogram puzzle maps every glyph to its
- * Spanish name in `labels`.
+ * Spanish name in `labels`. An event puzzle carries its `theme` and, when it is
+ * the daily puzzle of a day, that `date`.
  */
 export const PuzzleSchema = ArchitectOutputSchema.extend({
 	id: z.number().int().nonnegative(),
 	difficulty: DifficultyTierSchema,
 	tiles: TileKindSchema.default("text"),
+	theme: z.string().optional(),
+	date: z.string().optional(),
 	labels: z.record(z.string(), z.string()).optional(),
 });
 export type Puzzle = z.infer<typeof PuzzleSchema>;

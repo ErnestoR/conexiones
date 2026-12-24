@@ -5,7 +5,7 @@ import type { ResolvedConfig } from "./config.js";
 import type { DifficultyTier, TileKind } from "./schema/puzzle.js";
 
 export interface LoadedPrompt {
-	/** `architect`, `solver`, `judge`, `difficulty.<tier>` for a tier addendum, or `tiles.<kind>` for a tiles addendum. */
+	/** `architect`, `solver`, `judge`, `difficulty.<tier>` for a tier addendum, `tiles.<kind>` for a tiles addendum, or `subject`. */
 	name: string;
 	version: string;
 	text: string;
@@ -21,6 +21,8 @@ export interface PromptSet {
 	difficulty: LoadedPrompt;
 	/** The addendum for pictogram tiles, appended after the tier's and quoted to the judge; null on a text run. */
 	tiles: LoadedPrompt | null;
+	/** The addendum for a puzzle about one subject, appended last and quoted to the judge; null without `--theme` or `--subject`. */
+	subject: LoadedPrompt | null;
 }
 
 /** Prompts live in `prompts/<name>.<version>.md` and are versioned independently. */
@@ -87,5 +89,8 @@ export function loadPrompts(config: ResolvedConfig): PromptSet {
 						config.tiles.pictogram.promptVersion,
 					)
 				: null,
+		subject: config.commission
+			? loadPrompt(config.packageDir, "subject", config.subject.promptVersion)
+			: null,
 	};
 }

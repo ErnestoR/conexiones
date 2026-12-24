@@ -10,22 +10,28 @@ export function displayBoard(board: readonly string[]): string[] {
 }
 
 /**
- * The solver receives only the shuffled board. No categories, difficulties,
- * misdirection metadata, labels or architect conversation ever reach this
- * request; on a pictogram board it is told what players are told, that the
- * entries are pictograms known by their Spanish names.
+ * The solver receives the shuffled board and what players read above it: on a
+ * pictogram board, that the entries are pictograms known by their Spanish
+ * names; on a themed puzzle, the theme's name. No categories, difficulties,
+ * misdirection metadata, labels, subject or architect conversation ever reach
+ * this request.
  */
 export function buildSolverRequest(input: {
 	role: RoleConfig;
 	prompt: LoadedPrompt;
 	board: readonly string[];
 	tiles?: TileKind;
+	/** The theme's Spanish name; null when players see none, even if the puzzle has a subject. */
+	theme?: string | null;
 }): StructuredRequest<SolverOutput> {
 	const shown = displayBoard(input.board);
 	const content = [
 		input.tiles === "pictogram"
 			? "Solve this Conexiones board. Every entry is a pictogram (an emoji glyph) that players know by its Spanish name; a group may rest on what the pictures show or on their names. Copy entries exactly as shown."
 			: "Solve this Conexiones board. Copy entries exactly as shown.",
+		...(input.theme
+			? [`Players see the puzzle's theme before they start: ${input.theme}.`]
+			: []),
 		"",
 		...shown.map(
 			(word, index) => `${String(index + 1).padStart(2, " ")}. ${word}`,

@@ -101,6 +101,14 @@ export interface GenerationConfigSnapshot {
 		promptVersion: string | null;
 		promptSha256: string | null;
 	};
+	/** What the puzzle was commissioned about and the addendum appended last; null when it could be about anything. */
+	subject: {
+		text: string;
+		theme: string | null;
+		date: string | null;
+		promptVersion: string;
+		promptSha256: string;
+	} | null;
 	/** The tier's effective scoring (base merged with `tiers.<tier>.scoring`). */
 	scoring: ScoringConfig;
 	shuffleSeedSalt: string;

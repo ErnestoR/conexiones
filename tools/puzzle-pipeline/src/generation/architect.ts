@@ -1,3 +1,4 @@
+import type { Commission } from "../commission.js";
 import type { MisdirectionExpectations, RoleConfig } from "../config.js";
 import type { LoadedPrompt } from "../prompts.js";
 import type { ProviderMessage, StructuredRequest } from "../provider/types.js";
@@ -29,6 +30,10 @@ export interface ArchitectRequestInput {
 	difficultyPrompt: LoadedPrompt;
 	/** Tiles addendum, appended after the tier's on a pictogram run; null on a text run. */
 	tilesPrompt?: LoadedPrompt | null;
+	/** Subject addendum, appended last on a run with a commission; null otherwise. */
+	subjectPrompt?: LoadedPrompt | null;
+	/** What the puzzle is about; null when it can be about anything. */
+	commission?: Commission | null;
 	used: UsedContent;
 	maxReusedWords: number;
 	priorAttempts: readonly PriorAttempt[];
@@ -43,13 +48,14 @@ function formatList(items: readonly string[], emptyText: string): string {
 	return items.map((item) => `- ${item}`).join("\n");
 }
 
-/** The brief, the tier addendum, then the tiles addendum when there is one; a later part wins where they differ. */
+/** The brief, the tier addendum, then the tiles and subject addenda when there are; a later part wins where they differ. */
 export function architectSystemPrompt(
 	prompt: LoadedPrompt,
 	difficultyPrompt: LoadedPrompt,
 	tilesPrompt: LoadedPrompt | null = null,
+	subjectPrompt: LoadedPrompt | null = null,
 ): string {
-	return [prompt, difficultyPrompt, tilesPrompt]
+	return [prompt, difficultyPrompt, tilesPrompt, subjectPrompt]
 		.filter((part): part is LoadedPrompt => part !== null)
 		.map((part) => part.text)
 		.join("\n\n");
@@ -100,14 +106,25 @@ function formatUsedEntries({ entries }: UsedContent): string {
 	);
 }
 
+/** The subject, and what players already know about it when they start. */
+export function describeSubject({ subject, theme }: Commission): string[] {
+	return [
+		subject,
+		theme
+			? `Players see the theme "${theme.name}" before they start, so noticing it is no discovery and it can be nobody's category.`
+			: "Players are not told the subject. Finding out that the four groups share one is a bonus, never a clue they need.",
+	];
+}
+
 export function buildInitialTask({
 	used,
 	maxReusedWords,
 	output,
 	misdirection,
+	commission,
 }: Pick<
 	ArchitectRequestInput,
-	"used" | "maxReusedWords" | "output" | "misdirection"
+	"used" | "maxReusedWords" | "output" | "misdirection" | "commission"
 >): string {
 	const pictogram = output.tiles === "pictogram";
 	return [
@@ -115,6 +132,13 @@ export function buildInitialTask({
 			? `Design one new Conexiones puzzle at the ${output.difficulty} tier with pictogram tiles, following your instructions.`
 			: `Design one new Conexiones puzzle at the ${output.difficulty} tier, following your instructions.`,
 		"",
+		...(commission
+			? [
+					"Subject of all four groups (see # Subject in your instructions):",
+					...describeSubject(commission),
+					"",
+				]
+			: []),
 		"Output contract (the response schema enforces the shape; these rules complete it):",
 		`- \`language\` is "${output.language}" and \`difficulty\` is "${output.difficulty}".`,
 		"- `groups`: exactly four, in the order yellow, green, blue, purple, each with exactly four `words` and a distinct `category`.",
@@ -178,6 +202,7 @@ export function buildArchitectRequest(
 			input.prompt,
 			input.difficultyPrompt,
 			input.tilesPrompt ?? null,
+			input.subjectPrompt ?? null,
 		),
 		messages,
 		schema: architectOutputSchema(input.output.tiles),
