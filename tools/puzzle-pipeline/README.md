@@ -47,6 +47,7 @@ What makes a puzzle valid is written once, in `src/data/` at the repo root. The 
 
 - `contentIssues` says what is wrong with the words, categories, decoys and labels. Its messages are written for both readers: they go back to the architect as they are.
 - `validatePuzzleFile` then judges the file the candidate would become. What only it objects to comes back as `[game-rule]`, so no accepted candidate fails `pnpm validate:puzzles`.
+- Everything that is wrong goes back in one answer, because each attempt is paid for. A decoy without words is left out instead, unless the tier's decoy minimums need it.
 - `clueIssues` checks the [clues](#clues).
 
 **To change a rule,** change it there, then run `pnpm check` at the root and here. What stays here is what a puzzle file cannot get wrong or the game does not care about: the shape of a model's answer (`src/validation/structural.ts`), [repeats](#no-repeats), scoring and the retry feedback.

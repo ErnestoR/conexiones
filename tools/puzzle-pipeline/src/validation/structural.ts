@@ -2,6 +2,8 @@ import {
 	type ContentIssue,
 	contentIssues,
 	filenameForId,
+	groupSchema,
+	misdirectionSchema,
 	normalizeEntry,
 	PICTOGRAM_TIER,
 	validatePuzzleFile,
@@ -52,11 +54,19 @@ export interface StructuralValidationOptions {
 	repeats?: { used: UsedContent; maxReusedWords: number };
 }
 
+/** What the game asks of a group's other texts. `shapeIssues` explains the category and the words better, and the clue comes later. */
+const groupTexts = groupSchema.omit({
+	category: true,
+	clue: true,
+	words: true,
+});
+
 /**
  * Deterministic validation of an architect candidate, already canonicalized.
  * What makes a puzzle valid is the game's decision: `contentIssues` and, for
  * whatever nothing here explains, its file validator. Only the shape of a
  * model's answer and what it repeats from earlier puzzles are checked here.
+ * Every problem is reported at once, because each retry is paid for.
  * Runs before any second LLM call; a failing result short-circuits the attempt.
  */
 export function validateStructure(
@@ -64,19 +74,28 @@ export function validateStructure(
 	options: StructuralValidationOptions = {},
 ): ValidationResult {
 	const tiles = options.tiles ?? "text";
-	const issues = [
-		...shapeIssues(candidate),
+	const shape = shapeIssues(candidate);
+	const issues: ValidationIssue[] = [
+		...shape,
 		...contentIssues({
 			...candidate,
 			tiles,
+			// In the file's order, so that the file check words a problem the same way.
+			groups: sortGroups(candidate.groups),
 			labels: (candidate.labels ?? []).map(({ glyph, label }) => [
 				glyph,
 				label,
 			]),
 		}),
 	];
-	if (issues.length === 0) {
-		issues.push(...fileIssues(candidate, tiles));
+	if (shape.length === 0) {
+		// Without the right shape there is no file to judge. With it, the file has the content issues too.
+		const known = new Set(issues.map(({ message }) => message));
+		issues.push(
+			...fileIssues(candidate, tiles).filter(
+				({ message }) => !known.has(message),
+			),
+		);
 	}
 	if (options.repeats) {
 		const { used, maxReusedWords } = options.repeats;
@@ -85,7 +104,7 @@ export function validateStructure(
 	return { ok: issues.length === 0, issues };
 }
 
-/** Counts, blanks and missing groups. The game's schema refuses these too, but in words that do not tell a model what to change. */
+/** Counts, blanks and missing groups. Where the game's schema would not tell a model what to change, the words are ours. */
 function shapeIssues(candidate: ArchitectOutput): ValidationIssue[] {
 	const issues: ValidationIssue[] = [];
 	const { groups, words: board } = candidate;
@@ -113,7 +132,8 @@ function shapeIssues(candidate: ArchitectOutput): ValidationIssue[] {
 			});
 		}
 	}
-	for (const { category, difficulty, words } of groups) {
+	for (const group of groups) {
+		const { category, difficulty, words } = group;
 		if (normalizeEntry(category) === "") {
 			issues.push({
 				code: "category-empty",
@@ -138,6 +158,20 @@ function shapeIssues(candidate: ArchitectOutput): ValidationIssue[] {
 				});
 			}
 		}
+		issues.push(
+			...schemaIssues(
+				`the ${difficulty} group's `,
+				groupTexts.safeParse(group),
+			),
+		);
+	}
+	for (const [index, decoy] of candidate.misdirections.entries()) {
+		issues.push(
+			...schemaIssues(
+				`misdirections.${index}.`,
+				misdirectionSchema.safeParse(decoy),
+			),
+		);
 	}
 	const unique = new Set(
 		groups.flatMap((group) => group.words.map(normalizeEntry)),
@@ -176,6 +210,21 @@ function shapeIssues(candidate: ArchitectOutput): ValidationIssue[] {
 	return issues;
 }
 
+/** What the game's schema says about one part of a candidate, which `where` names. */
+function schemaIssues(
+	where: string,
+	{
+		error,
+	}: ReturnType<
+		typeof groupTexts.safeParse | typeof misdirectionSchema.safeParse
+	>,
+): ValidationIssue[] {
+	return (error?.issues ?? []).map(({ path, message }) => ({
+		code: "game-rule",
+		message: `${where}${path.join(".")}: ${message}`,
+	}));
+}
+
 /**
  * The game's verdict on the file this candidate would become, so that none is
  * accepted that `pnpm validate:puzzles` refuses. The pipeline adds the number,
@@ -204,13 +253,7 @@ function fileIssues(
 			confidence: 1,
 			editorialNotes: "",
 		},
-	}).map(({ message }) => ({
-		code: "game-rule",
-		message: message.replace(
-			/^groups\.(\d)\./,
-			(_, index: string) => `the ${DIFFICULTIES[Number(index)]} group's `,
-		),
-	}));
+	}).map(({ message }) => ({ code: "game-rule", message }));
 }
 
 export function formatIssues(issues: readonly ValidationIssue[]): string {

@@ -1,4 +1,5 @@
 import type { ResolvedConfig } from "../config.js";
+import { dropEmptyDecoys } from "../evaluation/decoys.js";
 import { buildJudgeRequest, shouldInvokeJudge } from "../evaluation/judge.js";
 import {
 	type ReconciliationStatus,
@@ -261,9 +262,9 @@ export async function generatePuzzle(
 			continue;
 		}
 
-		const candidate: ArchitectOutput = canonicalizeCandidate(
-			architectCall.output,
-			config.output.tiles,
+		const candidate: ArchitectOutput = dropEmptyDecoys(
+			canonicalizeCandidate(architectCall.output, config.output.tiles),
+			config.scoring.misdirection,
 		);
 		record.candidate = candidate;
 		const validation = validateStructure(candidate, {

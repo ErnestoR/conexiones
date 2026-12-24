@@ -3,7 +3,7 @@ import { SAMPLE_PICTOGRAM_ARCHITECT_OUTPUT } from "../src/provider/fixtures.js";
 import type { ArchitectOutput } from "../src/schema/puzzle.js";
 import { canonicalizeCandidate } from "../src/validation/canonicalize.js";
 import { validateStructure } from "../src/validation/structural.js";
-import { cloneCandidate, groupAt } from "./helpers.js";
+import { cloneCandidate, groupAt, pick } from "./helpers.js";
 
 /** Validates a candidate the way the pipeline does, cleaned up first. */
 function codes(candidate: ArchitectOutput) {
@@ -103,6 +103,55 @@ describe("validateStructure", () => {
 		const { result, issueCodes } = codes(candidate);
 		expect(issueCodes).toEqual(["accent-variant"]);
 		expect(result.issues[0]?.message).toContain("Papa, Papá");
+	});
+
+	it("reports everything at once, whatever else is wrong", () => {
+		const candidate = cloneCandidate();
+		groupAt(candidate, 0).explanation = " ";
+		groupAt(candidate, 3).mechanic = "";
+		pick(candidate.misdirections, 1).explanation = "";
+		const texts = [
+			"the yellow group's explanation: ",
+			"the purple group's mechanic: ",
+			"misdirections.1.explanation: ",
+		];
+		const reported = (broken: ArchitectOutput) => {
+			const { issues } = codes(broken).result;
+			for (const text of texts)
+				expect(
+					issues.filter(({ message }) => message.startsWith(text)),
+				).toHaveLength(1);
+			return issues
+				.map(({ code }) => code)
+				.filter((code) => code !== "game-rule");
+		};
+		expect(reported(candidate)).toEqual([]);
+
+		const repeated = structuredClone(candidate);
+		groupAt(repeated, 1).words[0] = pick(groupAt(repeated, 0).words, 0);
+		expect(reported(repeated)).toContain("word-in-multiple-groups");
+
+		const five = structuredClone(candidate);
+		five.groups.push({ ...groupAt(five, 1), category: "Otra" });
+		expect(reported(five)).toContain("group-count");
+
+		const three = structuredClone(candidate);
+		three.groups.splice(1, 1);
+		expect(reported(three)).toContain("group-count");
+	});
+
+	it("says each thing once", () => {
+		const candidate = cloneCandidate();
+		groupAt(candidate, 1).category = groupAt(
+			candidate,
+			0,
+		).category.toUpperCase();
+		pick(candidate.misdirections, 0).words.push("Trompeta");
+		candidate.groups.reverse();
+		expect(codes(candidate).issueCodes).toEqual([
+			"category-repeated",
+			"misdirection-unknown-word",
+		]);
 	});
 
 	it("spells the board and the decoys as the groups do", () => {

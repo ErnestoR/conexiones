@@ -18,7 +18,7 @@ import {
 } from "../src/provider/fixtures.js";
 import { createMockProvider, type MockResponse } from "../src/provider/mock.js";
 import { ProviderRequestError } from "../src/provider/types.js";
-import { PuzzleSchema } from "../src/schema/puzzle.js";
+import { type ArchitectOutput, PuzzleSchema } from "../src/schema/puzzle.js";
 import {
 	cloneCandidate,
 	createTempDirs,
@@ -230,6 +230,46 @@ describe("generatePuzzle", () => {
 			"user",
 		]);
 		expect(secondRequest?.messages[2]?.content).toContain("[group-size]");
+	});
+
+	it("leaves out a decoy without words, unless the tier's minimums need it", async () => {
+		const dirs = await createTempDirs();
+		const { misdirection } = testConfig(dirs).scoring;
+		const generate = async (candidate: ArchitectOutput) => {
+			const provider = mock({
+				architect: [{ output: candidate }, { output: SAMPLE_ARCHITECT_OUTPUT }],
+			});
+			const result = await generatePuzzle(
+				testDeps(provider, testConfig(dirs)),
+				{ id: 1, used: NOTHING_USED, runId: "run-decoys" },
+			);
+			if (!result.ok) throw new Error(result.failure.reason);
+			return result;
+		};
+
+		const extra = cloneCandidate();
+		extra.misdirections.splice(1, 0, {
+			...pick(extra.misdirections, 0),
+			words: [" "],
+		});
+		const accepted = await generate(extra);
+		expect(accepted.meta.attempts).toHaveLength(1);
+		expect(accepted.puzzle.misdirections).toEqual(
+			SAMPLE_ARCHITECT_OUTPUT.misdirections,
+		);
+
+		// Emptied instead of added: the hard tier wants every ambiguous word.
+		const needed = cloneCandidate();
+		const ambiguous = needed.misdirections.filter(
+			({ type }) => type === "ambiguous",
+		);
+		for (const decoy of ambiguous.slice(misdirection.ambiguous - 1))
+			decoy.words = [];
+		const retried = await generate(needed);
+		expect(retried.meta.attempts).toHaveLength(2);
+		expect(retried.meta.attempts[0]?.feedback).toMatch(
+			/misdirections\.\d+\.words: /,
+		);
 	});
 
 	it("treats an unparseable model reply as a failed attempt and recovers on the next one", async () => {
