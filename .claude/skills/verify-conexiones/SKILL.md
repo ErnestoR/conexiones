@@ -18,7 +18,7 @@ pnpm build                                              # builds the pictogram f
 
 Ready means `dist/client/index.html`, `dist/client/404.html`, `dist/client/sw.js`, `dist/client/release.json`, `dist/client/archivo/index.html` and one `dist/client/rompecabezas/<id>/index.html` per playable puzzle exist (placeholders 900-999 get no page once a real puzzle exists).
 
-`pnpm smoke` starts its own static server on port 4173 (override with `PORT=...`) that mimics GitHub Pages (`scripts/pages-server.ts`), runs the journeys below, and stops the server. Nothing stays running. `pnpm smoke play`, `looks`, `days`, `sound`, `tips` or `offline` runs one part, so the parts can run side by side, each with its own `PORT`. For manual poking, `pnpm preview` serves the build at http://localhost:4173/conexiones/. Set `VIDEO_DIR=<dir>` to also record a short WebM clip of a solve and a shuffle.
+`pnpm smoke` starts its own static server on port 4173 (override with `PORT=...`) that mimics GitHub Pages (`scripts/pages-server.ts`), runs the journeys below, and stops the server. Nothing stays running. `pnpm smoke play`, `looks`, `days`, `sound`, `tips` or `offline` runs one part, so the parts can run side by side, each with its own `PORT`; `pnpm smoke --list` prints them as JSON. For manual poking, `pnpm preview` serves the build at http://localhost:4173/conexiones/. Set `VIDEO_DIR=<dir>` to also record a short WebM clip of a solve and a shuffle.
 
 ## Doctor
 
@@ -58,10 +58,17 @@ Add a journey by extending `scripts/smoke.ts`; keep each step asserting on what 
 
 ## Evidence
 
-- `pnpm smoke` prints one `✔` line per journey and `✔ smoke passed`. A failure throws with the failing assertion and the page error.
+- `pnpm smoke` prints one `✔` line per journey and `✔ smoke passed`. A failure exits with 1 after logging what every open page showed (its accessibility tree) and, last, the journey, the assertion or page error and its stack. Puzzle texts are replaced by their place in the file, `‹#12 blue word 3›` (`scripts/spoilers.ts`), because CI logs are public: look the word up in `puzzles/`, and do not quote it in a pull request.
 - Screenshots land in `EVIDENCE_DIR` (default `.context/tmp`): `solve-flight.png` (tiles halfway to the first row), `wrong-shake.png` (kept selection, shake, dot popping out), `smoke.png` (mid-game), `win-confetti.png`, `end-screen.png`, `archive-filter.png` (a filter chip active: `Pictogramas` when a pictogram puzzle exists), and `header-<tier>.png` plus `header-<tier>-dark.png` for each tier that has a puzzle, and `pictogram-board.png`, `pictogram-solved.png`, `pictogram-end.png` with `-dark` twins when a pictogram puzzle exists, `archive-themes.png` and `theme-<id>.png` with `-dark` twins when a themed puzzle exists, `install-help.png` and `safe-area-end.png` (an invented puzzle, safe to share), plus `tips-320-light.png` and `tips-320-dark.png` (three tips on the narrowest phone; they show a real group), `sound-switch-320.png` and `win-sound.wav`, the sound as the build renders it. With `VIDEO_DIR` set, a WebM clip of a solve and a shuffle is written to that directory under a Playwright-generated name; the script prints the path. For a report, copy what you need to `.context/` and embed it.
 - Persistence is proven by reloading and re-asserting, not by reading localStorage directly. The result grid is proven from the dialog's row labels and the shared text from the clipboard after `Compartir`.
 - Standards: exercise the real player path (click tiles, press Enviar); capture the action and the resulting state; never pass by weakening an assertion.
+
+## In CI
+
+- `.github/workflows/ci.yml` runs `pnpm check` and `pnpm build` on every push and pull request.
+- `.github/workflows/full-tests.yml` runs on every pull request that changes more than Markdown (the generator's prompts count as code): one build, then a job for each part of `pnpm smoke --list` against it, and `pnpm -C tools/puzzle-pipeline check` in a job of its own. A part added to `PARTS` in `scripts/smoke.ts` gets its job without touching the workflow. It informs and blocks nothing ([why](../../../docs/adr/0010-full-tests-do-not-block-merging.md)).
+- The runner draws text in Liberation Sans, as wide as Arial: over Android's Roboto, under San Francisco, which iPhones and a local run on a Mac use. A word can therefore pass in CI and fail locally; the local result is the stricter one.
+- It uploads no screenshots, since they show puzzle words. To see a failure, build the branch and run that part locally, with `TZ=UTC` for one about dates.
 
 ## Cleanup
 
@@ -70,6 +77,7 @@ Add a journey by extending `scripts/smoke.ts`; keep each step asserting on what 
 ## Helpers
 
 - `scripts/smoke.ts` (run with `pnpm smoke`): server + journeys + screenshots, plus an optional clip.
+- `scripts/spoilers.ts`: replaces puzzle texts by their place in what the smoke test logs about a failure.
 - `scripts/pages-server.ts`: a local GitHub Pages that can go down, get stuck or deploy another build.
 - `scripts/validate-puzzles.ts` (run with `pnpm validate:puzzles`): data rules for `puzzles/*.json` and the daily schedule `puzzles/rotation.json`.
 - `scripts/schedule-puzzles.ts` (run with `pnpm schedule:puzzles`): prints which puzzle each coming day shows, events included; read-only outside the deploy workflow.

@@ -1,0 +1,107 @@
+name: Full tests
+
+# The tests that take a browser or belong to the generator. Nothing requires
+# them to merge or to deploy: see docs/adr/0010-full-tests-do-not-block-merging.md.
+on:
+  pull_request:
+    # Not on changes to documents alone. The generator's prompts are Markdown too, but its tests read them.
+    paths:
+      - "**"
+      - "!**/*.md"
+      - "tools/puzzle-pipeline/prompts/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: full-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      parts: ${{ steps.smoke.outputs.parts }}
+      playwright: ${{ steps.smoke.outputs.playwright }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: dist/client
+          if-no-files-found: error
+          retention-days: 7
+      # The script says which parts there are, so a new one gets its job by itself.
+      - id: smoke
+        run: |
+          parts=$(pnpm --silent smoke --list)
+          playwright=$(pnpm exec playwright --version)
+          { echo "parts=$parts"; echo "playwright=$playwright"; } | tee -a "$GITHUB_OUTPUT"
+
+  # The log is the only evidence: screenshots show puzzle words, and anybody can
+  # download the artifacts of a public repository.
+  smoke:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(needs.build.outputs.parts) }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }} ${{ needs.build.outputs.playwright }}
+      - run: pnpm exec playwright install chromium-headless-shell
+      # The site is drawn in the system's font. The runner's is DejaVu, far wider than any
+      # phone's, so words that fit on every phone would fail. Liberation Sans comes with the
+      # runner too, and is about as wide as phones' fonts: over Android's, under the iPhone's.
+      - name: Use a font as wide as a phone's
+        run: |
+          mkdir -p ~/.config/fontconfig
+          cat > ~/.config/fontconfig/fonts.conf <<'END'
+          <fontconfig>
+            <match>
+              <test name="family"><string>sans-serif</string></test>
+              <edit name="family" mode="prepend" binding="strong"><string>Liberation Sans</string></edit>
+            </match>
+          </fontconfig>
+          END
+          fc-match system-ui | tee /dev/stderr | grep -q '"Liberation Sans"'
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: dist/client
+      - run: pnpm smoke ${{ matrix.part }}
+
+  # No API key and no Claude Code login here: a test that called a model would fail.
+  generator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      # The generator shares the site's schema, themes and clue rules, so it needs both installs.
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm -C tools/puzzle-pipeline install --frozen-lockfile
+      - run: pnpm -C tools/puzzle-pipeline check

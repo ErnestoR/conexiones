@@ -1,6 +1,7 @@
 // End-to-end smoke test against the production build, served the way GitHub
 // Pages serves it: files under /conexiones/, 404.html for unknown paths.
 // Usage: pnpm build && pnpm smoke [part ...]   (needs `pnpm exec playwright install chromium-headless-shell` once)
+// `--list` prints the parts as JSON instead: CI runs each in a job of its own.
 // Whatever fails is logged without spoilers, since CI logs are public.
 // Screenshots land in EVIDENCE_DIR (default .context/tmp). Set VIDEO_DIR to also
 // record a short clip of a solve and a shuffle as WebM.
@@ -341,6 +342,10 @@ const PARTS = {
 };
 const PART_NAMES = Object.keys(PARTS) as (keyof typeof PARTS)[];
 const asked = process.argv.slice(2);
+if (asked.includes("--list")) {
+	console.log(JSON.stringify(PART_NAMES));
+	process.exit();
+}
 const unknown = asked.filter((name) => !(name in PARTS));
 if (unknown.length > 0) {
 	console.error(
