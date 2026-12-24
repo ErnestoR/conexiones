@@ -1,0 +1,494 @@
+{
+	"id": 118,
+	"createdAt": "2026-12-24T19:33:29.216Z",
+	"runId": "2026-12-24T19-31-24Z-2gap",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "3496486883b483e498301706d559c6a33b3530d6c7f498338d02b3ce2ae250fd"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 10,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 20
+			},
+			"misdirection": {
+				"nearMiss": 1,
+				"falseGroup": 0,
+				"ambiguous": 2,
+				"reinterpretation": 0,
+				"crossGroup": 1
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50,
+					"difficultyProgression": 60,
+					"vocabularyAccessibility": 70
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 14528,
+			"cacheReadInputTokens": 8714,
+			"cacheCreationInputTokens": 14827
+		},
+		"costUsd": 0.410943,
+		"latencyMs": 124244
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T19:31:24.949Z",
+			"finishedAt": "2026-12-24T19:33:19.325Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 12086,
+					"cacheReadInputTokens": 4213,
+					"cacheCreationInputTokens": 13035
+				},
+				"costUsd": 0.346851,
+				"latencyMs": 103625,
+				"requestId": "f35ac5dd-dbf7-44fc-8bc7-61b11dd2d39d",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Tableta",
+					"Poema",
+					"Átomo",
+					"Órbita",
+					"Canción",
+					"Gota",
+					"Despegue",
+					"Celular",
+					"Pulga",
+					"Tripulación",
+					"Cajero automático",
+					"Declaración",
+					"Cápsula",
+					"Computadora",
+					"Carta",
+					"Microbio"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Aparatos con pantalla",
+						"mechanic": "Categoría semántica concreta",
+						"words": [
+							"Tableta",
+							"Celular",
+							"Computadora",
+							"Cajero automático"
+						],
+						"explanation": "Los cuatro son aparatos que usamos mirando una pantalla."
+					},
+					{
+						"difficulty": "green",
+						"category": "En una misión espacial",
+						"mechanic": "Elementos de un mismo contexto",
+						"words": [
+							"Cápsula",
+							"Órbita",
+							"Despegue",
+							"Tripulación"
+						],
+						"explanation": "En una misión espacial, la tripulación viaja en una cápsula que, tras el despegue, entra en órbita."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Cosas muy pequeñas",
+						"mechanic": "Característica compartida",
+						"words": [
+							"Átomo",
+							"Gota",
+							"Pulga",
+							"Microbio"
+						],
+						"explanation": "Vienen de mundos distintos, pero todos destacan por su tamaño diminuto."
+					},
+					{
+						"difficulty": "purple",
+						"category": "___ de amor",
+						"mechanic": "Completar una expresión muy común",
+						"words": [
+							"Carta",
+							"Canción",
+							"Poema",
+							"Declaración"
+						],
+						"explanation": "Carta de amor, canción de amor, poema de amor y declaración de amor."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Presentaciones de una medicina",
+						"words": [
+							"Tableta",
+							"Cápsula",
+							"Gota"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres recuerdan a la farmacia, pero no hay una cuarta: la tableta tiene pantalla, la cápsula viaja al espacio y la gota es una cosa muy pequeña."
+					},
+					{
+						"apparentCategory": "Cosas muy pequeñas",
+						"words": [
+							"Cápsula"
+						],
+						"type": "ambiguous",
+						"explanation": "Una cápsula de medicina es pequeña, pero aquí es la nave donde viaja la tripulación; sin ella, la misión espacial se queda con tres palabras."
+					},
+					{
+						"apparentCategory": "En una misión espacial",
+						"words": [
+							"Computadora"
+						],
+						"type": "ambiguous",
+						"explanation": "Una misión espacial usa computadoras, pero esta palabra hace falta para completar los aparatos con pantalla."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "Vocabulario cotidiano y sin regionalismos. El único trío engañoso (tableta, cápsula, gota) se reparte entre tres grupos y no tiene una cuarta palabra en el tablero. Cápsula podría pasar por cosa pequeña y Computadora por parte de una misión espacial, pero mover cualquiera de las dos deja incompleto su grupo original. No se encontró otra solución completa. Carta es la única palabra repetida de rompecabezas anteriores."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:117:1",
+			"board": [
+				"Microbio",
+				"Despegue",
+				"Poema",
+				"Tableta",
+				"Celular",
+				"Gota",
+				"Canción",
+				"Carta",
+				"Pulga",
+				"Cápsula",
+				"Computadora",
+				"Declaración",
+				"Átomo",
+				"Tripulación",
+				"Cajero automático",
+				"Órbita"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1443,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 765
+				},
+				"costUsd": 0.035399,
+				"latencyMs": 10729,
+				"requestId": "3345a0f5-4cf7-4375-a33f-6253d1557d10",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"TABLETA",
+							"CELULAR",
+							"COMPUTADORA",
+							"CAJERO AUTOMÁTICO"
+						],
+						"category": "Aparatos con pantalla",
+						"explanation": "Los cuatro son dispositivos electrónicos que se usan mediante una pantalla.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"DESPEGUE",
+							"CÁPSULA",
+							"TRIPULACIÓN",
+							"ÓRBITA"
+						],
+						"category": "Misión espacial",
+						"explanation": "Elementos o etapas de un viaje espacial tripulado.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"POEMA",
+							"CANCIÓN",
+							"CARTA",
+							"DECLARACIÓN"
+						],
+						"category": "___ de amor",
+						"explanation": "Todas se completan con «de amor»: poema de amor, canción de amor, carta de amor, declaración de amor.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"MICROBIO",
+							"GOTA",
+							"PULGA",
+							"ÁTOMO"
+						],
+						"category": "Cosas muy pequeñas",
+						"explanation": "Las cuatro son cosas de tamaño diminuto.",
+						"confidence": 0.94,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.95,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"TABLETA",
+							"CÁPSULA",
+							"GOTA"
+						],
+						"apparentCategory": "Presentaciones de medicamentos",
+						"whyRejected": "Solo hay tres entradas claras; no existe una cuarta en el tablero, y cada una hace falta en otro grupo."
+					},
+					{
+						"words": [
+							"MICROBIO",
+							"CELULAR",
+							"ÁTOMO"
+						],
+						"apparentCategory": "Biología y ciencia microscópica",
+						"whyRejected": "CELULAR sería adjetivo entre sustantivos y no hay una cuarta entrada clara; además, se necesita en el grupo de pantallas."
+					},
+					{
+						"words": [
+							"POEMA",
+							"CANCIÓN",
+							"CARTA",
+							"DECLARACIÓN"
+						],
+						"apparentCategory": "Textos o cosas que se escriben",
+						"whyRejected": "Son las mismas cuatro entradas del grupo, pero «de amor» es una regla más precisa."
+					},
+					{
+						"words": [
+							"ÁTOMO",
+							"ÓRBITA"
+						],
+						"apparentCategory": "Física atómica",
+						"whyRejected": "Solo hay dos entradas; ÓRBITA encaja en el grupo espacial."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Tablero limpio, con vocabulario común en México y Latinoamérica. «Cosas muy pequeñas» es la categoría más laxa, porque GOTA y PULGA son visibles y MICROBIO y ÁTOMO no, pero es defendible. El cruce de medicamentos (TABLETA, CÁPSULA, GOTA) es una buena trampa de tres."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Aparatos con pantalla",
+						"solverCategory": "Aparatos con pantalla",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "En una misión espacial",
+						"solverCategory": "Misión espacial",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "___ de amor",
+						"solverCategory": "___ de amor",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Cosas muy pequeñas",
+						"solverCategory": "Cosas muy pequeñas",
+						"solverConfidence": 0.94,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.95,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 13529,
+				"cacheReadInputTokens": 6267,
+				"cacheCreationInputTokens": 13800
+			},
+			"costUsd": 0.38225,
+			"latencyMs": 114354
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 999,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1027
+					},
+					"costUsd": 0.028693,
+					"latencyMs": 9890,
+					"requestId": "4dbd4ad2-dafc-4e15-977e-4565c3417d56",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Si los usas a oscuras, te iluminan la cara."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Su aventura arranca con una cuenta regresiva y sigue muy lejos de casa."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Podrías tener cualquiera en la mano y ni siquiera notarlo."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Les falta un final, y es de esos que aceleran el corazón."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 999,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1027
+		},
+		"costUsd": 0.028693,
+		"latencyMs": 9890
+	}
+}

@@ -1,0 +1,504 @@
+{
+	"id": 126,
+	"createdAt": "2026-12-24T19:41:37.145Z",
+	"runId": "2026-12-24T19-39-16Z-8omr",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "3496486883b483e498301706d559c6a33b3530d6c7f498338d02b3ce2ae250fd"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 10,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 20
+			},
+			"misdirection": {
+				"nearMiss": 1,
+				"falseGroup": 0,
+				"ambiguous": 2,
+				"reinterpretation": 0,
+				"crossGroup": 1
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50,
+					"difficultyProgression": 60,
+					"vocabularyAccessibility": 70
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 16330,
+			"cacheReadInputTokens": 8714,
+			"cacheCreationInputTokens": 15629
+		},
+		"costUsd": 0.453399,
+		"latencyMs": 140715
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T19:39:16.400Z",
+			"finishedAt": "2026-12-24T19:41:28.169Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 13865,
+					"cacheReadInputTokens": 4213,
+					"cacheCreationInputTokens": 13801
+				},
+				"costUsd": 0.388559,
+				"latencyMs": 119474,
+				"requestId": "e35e4b6b-c9be-492a-a028-18376ae961e3",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Ratón",
+					"Estéreo",
+					"Insomnio",
+					"Virus",
+					"Ronquidos",
+					"Contagio",
+					"Castor",
+					"Radio",
+					"Mocos",
+					"Ruido",
+					"Audífonos",
+					"Hámster",
+					"Tocadiscos",
+					"Ardilla",
+					"Estornudo",
+					"Pesadilla"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Roedores",
+						"mechanic": "Categoría semántica concreta",
+						"words": [
+							"Ratón",
+							"Castor",
+							"Hámster",
+							"Ardilla"
+						],
+						"explanation": "Los cuatro son animales roedores, famosos por sus grandes dientes delanteros."
+					},
+					{
+						"difficulty": "green",
+						"category": "Para escuchar música",
+						"mechanic": "Objetos con la misma función",
+						"words": [
+							"Estéreo",
+							"Radio",
+							"Audífonos",
+							"Tocadiscos"
+						],
+						"explanation": "Son aparatos que usamos para escuchar nuestras canciones favoritas."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Cosas de la gripe",
+						"mechanic": "Contexto compartido",
+						"words": [
+							"Virus",
+							"Contagio",
+							"Mocos",
+							"Estornudo"
+						],
+						"explanation": "La gripe la causa un virus, se pasa por contagio y llega con mocos y más de un estornudo."
+					},
+					{
+						"difficulty": "purple",
+						"category": "No te dejan dormir",
+						"mechanic": "Efecto compartido",
+						"words": [
+							"Insomnio",
+							"Ronquidos",
+							"Ruido",
+							"Pesadilla"
+						],
+						"explanation": "Por culpa de cualquiera de ellos puedes pasar una mala noche: el insomnio, los ronquidos de alguien, el ruido o una pesadilla."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Cosas de la computadora",
+						"words": [
+							"Ratón",
+							"Audífonos",
+							"Virus"
+						],
+						"type": "near-miss",
+						"explanation": "Los tres hacen pensar en una computadora, pero no hay un cuarto elemento. Cada uno pertenece a un grupo distinto: roedores, música y gripe."
+					},
+					{
+						"apparentCategory": "Cosas de la gripe",
+						"words": [
+							"Ronquidos"
+						],
+						"type": "ambiguous",
+						"explanation": "Con la nariz tapada es común roncar, pero los ronquidos no son propios de la gripe y sí son un clásico de las malas noches."
+					},
+					{
+						"apparentCategory": "Para escuchar música",
+						"words": [
+							"Ruido"
+						],
+						"type": "ambiguous",
+						"explanation": "Se relaciona con el sonido, como el estéreo o la radio, pero no es un aparato: es algo que no te deja dormir."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "Los roedores y los aparatos para escuchar música son conjuntos cerrados de cuatro, lo que da dos entradas claras al tablero. El trío de la computadora (Ratón, Audífonos, Virus) cruza tres grupos y no tiene cuarto elemento. Ronquidos podría tentar en la gripe, pero Virus, Contagio, Mocos y Estornudo ya la completan y ninguno encaja mejor en el grupo del sueño. Ruido no es un aparato, así que solo cabe entre lo que no te deja dormir. Se reutilizan únicamente dos palabras de puzzles anteriores: Ardilla y Radio."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:124:1",
+			"board": [
+				"Radio",
+				"Ratón",
+				"Tocadiscos",
+				"Insomnio",
+				"Ardilla",
+				"Ronquidos",
+				"Mocos",
+				"Pesadilla",
+				"Hámster",
+				"Audífonos",
+				"Ruido",
+				"Virus",
+				"Estornudo",
+				"Estéreo",
+				"Contagio",
+				"Castor"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1602,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 758
+				},
+				"costUsd": 0.038523,
+				"latencyMs": 12267,
+				"requestId": "0f5eb49f-dd89-4624-8624-d854e9804557",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"RATÓN",
+							"ARDILLA",
+							"HÁMSTER",
+							"CASTOR"
+						],
+						"category": "Roedores",
+						"explanation": "Los cuatro son mamíferos del orden de los roedores.",
+						"confidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"RADIO",
+							"TOCADISCOS",
+							"AUDÍFONOS",
+							"ESTÉREO"
+						],
+						"category": "Aparatos para escuchar música o audio",
+						"explanation": "Los cuatro son dispositivos con los que se escucha audio.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"MOCOS",
+							"VIRUS",
+							"ESTORNUDO",
+							"CONTAGIO"
+						],
+						"category": "Relacionados con el resfriado o la gripe",
+						"explanation": "Causa (virus), síntomas (mocos, estornudo) y transmisión (contagio) de un resfriado.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"INSOMNIO",
+							"RONQUIDOS",
+							"PESADILLA",
+							"RUIDO"
+						],
+						"category": "Cosas que arruinan el sueño o no dejan dormir",
+						"explanation": "Los cuatro impiden o interrumpen el descanso nocturno.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.96,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"RUIDO",
+							"RADIO",
+							"ESTÉREO",
+							"TOCADISCOS",
+							"AUDÍFONOS"
+						],
+						"apparentCategory": "Sonido",
+						"whyRejected": "RUIDO no es un aparato, y se necesita para completar el grupo de lo que no deja dormir."
+					},
+					{
+						"words": [
+							"RONQUIDOS",
+							"ESTORNUDO",
+							"RUIDO"
+						],
+						"apparentCategory": "Sonidos, en especial los que hace el cuerpo",
+						"whyRejected": "Solo hay tres candidatos claros y RUIDO es el término genérico. Sin ESTORNUDO, el grupo del resfriado queda incompleto."
+					},
+					{
+						"words": [
+							"RATÓN",
+							"AUDÍFONOS",
+							"VIRUS"
+						],
+						"apparentCategory": "Computación",
+						"whyRejected": "Solo hay tres candidatos, no comparten una regla precisa (VIRUS no es un accesorio) y RATÓN hace falta entre los roedores."
+					},
+					{
+						"words": [
+							"MOCOS",
+							"RONQUIDOS",
+							"ESTORNUDO"
+						],
+						"apparentCategory": "Relacionados con la nariz",
+						"whyRejected": "No hay un cuarto elemento claro, y separarlos así rompe los grupos del resfriado y del sueño."
+					},
+					{
+						"words": [
+							"ARDILLA",
+							"PESADILLA"
+						],
+						"apparentCategory": "Terminan en -DILLA",
+						"whyRejected": "Solo dos entradas cumplen el patrón."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Partición única y muy accesible, con cuatro grupos semánticos directos y sin juego de palabras. La única ambigüedad notable es RUIDO (sonido o sueño). El grupo del resfriado es algo laxo porque mezcla causa, síntomas y transmisión, pero es coherente. El vocabulario es natural en México y Latinoamérica."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Roedores",
+						"solverCategory": "Roedores",
+						"solverConfidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Para escuchar música",
+						"solverCategory": "Aparatos para escuchar música o audio",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Cosas de la gripe",
+						"solverCategory": "Relacionados con el resfriado o la gripe",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "No te dejan dormir",
+						"solverCategory": "Cosas que arruinan el sueño o no dejan dormir",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.96,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 15467,
+				"cacheReadInputTokens": 6267,
+				"cacheCreationInputTokens": 14559
+			},
+			"costUsd": 0.427082,
+			"latencyMs": 131741
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 863,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1070
+					},
+					"costUsd": 0.026317,
+					"latencyMs": 8974,
+					"requestId": "95be9287-a586-4179-ba84-6cb3f65cc6f9",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Si sonrieran, lo primero que verías serían sus dientes de adelante."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Con su ayuda, hasta lavar los platos se hace cantando."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Cuando andan cerca, caen bien los pañuelos y un caldito de pollo."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Por su culpa acabas mirando el techo a las tres de la mañana."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 863,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1070
+		},
+		"costUsd": 0.026317,
+		"latencyMs": 8974
+	}
+}

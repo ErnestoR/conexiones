@@ -1,0 +1,634 @@
+{
+	"id": 117,
+	"createdAt": "2026-12-24T19:32:51.024Z",
+	"runId": "2026-12-24T19-28-57Z-ejr2",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "fa1a5846b0c718ca8e4cec0bfe7b9cb80ab109f543ffd874c12c46be80b5e3d1"
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 25367,
+			"cacheReadInputTokens": 9795,
+			"cacheCreationInputTokens": 11190
+		},
+		"costUsd": 0.598843,
+		"latencyMs": 233229
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T19:28:57.777Z",
+			"finishedAt": "2026-12-24T19:32:36.138Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 20336,
+					"cacheReadInputTokens": 5294,
+					"cacheCreationInputTokens": 8853
+				},
+				"costUsd": 0.478611,
+				"latencyMs": 186723,
+				"requestId": "b8accf83-8388-4cce-80b4-9706984dcabd",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"🎃",
+					"🛰",
+					"🦥",
+					"⚰",
+					"📰",
+					"🪦",
+					"🐨",
+					"🔭",
+					"🦂",
+					"👽",
+					"🌍",
+					"💐",
+					"🍦",
+					"💀",
+					"⚱",
+					"🛸"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Relacionados con el espacio",
+						"mechanic": "Asociación visual y semántica directa",
+						"words": [
+							"🛸",
+							"🛰",
+							"🔭",
+							"🌍"
+						],
+						"explanation": "Ovni, satélite, telescopio y Tierra: todos caben en un libro sobre el espacio. El extraterrestre también cabría, pero hace falta en otro grupo."
+					},
+					{
+						"difficulty": "green",
+						"category": "En el panteón",
+						"mechanic": "Cosas que se encuentran en un mismo contexto",
+						"words": [
+							"⚰",
+							"🪦",
+							"⚱",
+							"💐"
+						],
+						"explanation": "Ataúd, lápida (o tumba), urna y ramo de flores: todo esto se ve en un panteón o cementerio. La calavera parece del grupo, pero su nombre guarda otro secreto."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Su nombre también es un adjetivo",
+						"mechanic": "Doble función gramatical del nombre",
+						"words": [
+							"🦥",
+							"🍦",
+							"📰",
+							"👽"
+						],
+						"explanation": "Perezoso (un alumno perezoso), helado (un viento helado), periódico (un examen periódico) y extraterrestre (vida extraterrestre). También funciona si pensaste en «diario» para el periódico o en «marciano» para el extraterrestre."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Su nombre esconde un ALA (y ninguno vuela)",
+						"mechanic": "Palabra escondida dentro del nombre",
+						"words": [
+							"🐨",
+							"🎃",
+							"💀",
+							"🦂"
+						],
+						"explanation": "Los cuatro nombres contienen la palabra ALA: koALA, cALAbaza, cALAvera y ALAcrán. La calabaza también se llama zapallo, y el alacrán, escorpión, pero el ala solo aparece en los nombres koala, calabaza, calavera y alacrán."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Decoración de Halloween",
+						"words": [
+							"🎃",
+							"💀",
+							"🪦",
+							"⚰"
+						],
+						"type": "false-group",
+						"explanation": "Calabaza, calavera, lápida y ataúd forman una decoración de Halloween perfecta, pero elegirlos deja sin completar el panteón y el grupo de las alas escondidas."
+					},
+					{
+						"apparentCategory": "Invasión extraterrestre",
+						"words": [
+							"👽",
+							"🛸",
+							"🌍",
+							"🛰"
+						],
+						"type": "false-group",
+						"explanation": "El extraterrestre encaja con el ovni, la Tierra y el satélite, pero entonces sobra el telescopio y los adjetivos se quedan con solo tres miembros."
+					},
+					{
+						"apparentCategory": "Animales",
+						"words": [
+							"🦥",
+							"🐨",
+							"🦂"
+						],
+						"type": "near-miss",
+						"explanation": "Perezoso, koala y alacrán son los únicos tres animales del tablero. No hay un cuarto, y además pertenecen a dos grupos distintos."
+					},
+					{
+						"apparentCategory": "Disfraces de Halloween",
+						"words": [
+							"👽",
+							"💀",
+							"🎃"
+						],
+						"type": "near-miss",
+						"explanation": "Extraterrestre, calavera y calabaza son disfraces clásicos, pero falta el cuarto: no hay fantasma ni vampiro."
+					},
+					{
+						"apparentCategory": "En el panteón",
+						"words": [
+							"💀"
+						],
+						"type": "ambiguous",
+						"explanation": "La calavera podría ir en el panteón o en Halloween, pero hace falta por el ALA de cALAvera."
+					},
+					{
+						"apparentCategory": "Relacionados con el espacio",
+						"words": [
+							"👽"
+						],
+						"type": "ambiguous",
+						"explanation": "El extraterrestre parece del espacio y también parece un disfraz, pero aquí cuenta como adjetivo: vida extraterrestre."
+					},
+					{
+						"apparentCategory": "Halloween o cosas de la huerta",
+						"words": [
+							"🎃"
+						],
+						"type": "ambiguous",
+						"explanation": "La calabaza sugiere Halloween o comida, pero va con los nombres que esconden un ALA."
+					},
+					{
+						"apparentCategory": "Animales que viven en los árboles",
+						"words": [
+							"🦥"
+						],
+						"type": "ambiguous",
+						"explanation": "El perezoso parece ir con el koala por ser animal trepador y dormilón, pero su nombre también es un adjetivo."
+					},
+					{
+						"apparentCategory": "Animales que viven en los árboles",
+						"words": [
+							"🐨"
+						],
+						"type": "ambiguous",
+						"explanation": "El koala parece pareja natural del perezoso, pero lo que cuenta es el ALA con que termina su nombre."
+					},
+					{
+						"apparentCategory": "Objetos cotidianos sin relación",
+						"words": [
+							"🍦",
+							"📰"
+						],
+						"type": "reinterpretation",
+						"explanation": "El helado y el periódico no tienen nada en común como objetos. Hay que leer sus nombres como adjetivos: un viento helado, un examen periódico."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "Solo koala, calabaza, calavera y alacrán contienen ALA, así que el grupo morado es cerrado. Eso obliga a sacar la calavera del panteón y la calabaza de Halloween. El extraterrestre cabe en el espacio, pero sin él los adjetivos se quedan en tres, y ni ovni, satélite, telescopio ni Tierra pueden reemplazarlo. Los tres animales del tablero se reparten entre azul y morado. Solo se reutiliza un pictograma de puzzles anteriores: el alacrán."
+				},
+				"labels": [
+					{
+						"glyph": "🎃",
+						"label": "calabaza"
+					},
+					{
+						"glyph": "🛰",
+						"label": "satélite"
+					},
+					{
+						"glyph": "🦥",
+						"label": "perezoso"
+					},
+					{
+						"glyph": "⚰",
+						"label": "ataúd"
+					},
+					{
+						"glyph": "📰",
+						"label": "periódico"
+					},
+					{
+						"glyph": "🪦",
+						"label": "lápida"
+					},
+					{
+						"glyph": "🐨",
+						"label": "koala"
+					},
+					{
+						"glyph": "🔭",
+						"label": "telescopio"
+					},
+					{
+						"glyph": "🦂",
+						"label": "alacrán"
+					},
+					{
+						"glyph": "👽",
+						"label": "extraterrestre"
+					},
+					{
+						"glyph": "🌍",
+						"label": "Tierra"
+					},
+					{
+						"glyph": "💐",
+						"label": "ramo"
+					},
+					{
+						"glyph": "🍦",
+						"label": "helado"
+					},
+					{
+						"glyph": "💀",
+						"label": "calavera"
+					},
+					{
+						"glyph": "⚱",
+						"label": "urna"
+					},
+					{
+						"glyph": "🛸",
+						"label": "ovni"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:114:1",
+			"board": [
+				"🦥",
+				"📰",
+				"🎃",
+				"⚱",
+				"🍦",
+				"🛰",
+				"🦂",
+				"🌍",
+				"👽",
+				"🛸",
+				"💐",
+				"⚰",
+				"🐨",
+				"🔭",
+				"🪦",
+				"💀"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 3498,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 763
+				},
+				"costUsd": 0.076483,
+				"latencyMs": 31622,
+				"requestId": "b05fe05e-50c9-49c0-b9a5-1933663f34eb",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"⚱",
+							"💐",
+							"⚰",
+							"🪦"
+						],
+						"category": "Cosas de un funeral o entierro",
+						"explanation": "Urna, flores (ramo), ataúd y lápida: elementos presentes en un funeral o un panteón.",
+						"confidence": 0.92,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🛰",
+							"🌍",
+							"🛸",
+							"🔭"
+						],
+						"category": "El espacio",
+						"explanation": "Satélite, Tierra, ovni y telescopio: todos se relacionan con el espacio y la astronomía.",
+						"confidence": 0.9,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🦥",
+							"📰",
+							"🍦",
+							"👽"
+						],
+						"category": "Sustantivos que también son adjetivos",
+						"explanation": "Perezoso, periódico, helado y extraterrestre nombran la imagen y también funcionan como adjetivos (alumno perezoso, pago periódico, té helado, vida extraterrestre).",
+						"confidence": 0.88,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"🎃",
+							"🦂",
+							"🐨",
+							"💀"
+						],
+						"category": "Nombres que esconden ALA",
+						"explanation": "cALAbaza, ALAcrán, koALA y cALAvera contienen la palabra «ala».",
+						"confidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.93,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"⚱",
+							"⚰",
+							"🪦",
+							"💀"
+						],
+						"apparentCategory": "La muerte",
+						"whyRejected": "La calavera hace falta en el grupo de ALA; el ramo de flores completa el grupo funerario y no encaja en otro."
+					},
+					{
+						"words": [
+							"👽",
+							"🛸",
+							"🛰",
+							"🔭"
+						],
+						"apparentCategory": "El espacio y los extraterrestres",
+						"whyRejected": "Hay cinco candidatos espaciales con la Tierra; 👽 (extraterrestre) es el que también es adjetivo."
+					},
+					{
+						"words": [
+							"🦥",
+							"🐨",
+							"🦂"
+						],
+						"apparentCategory": "Animales",
+						"whyRejected": "Solo hay tres animales claros; el extraterrestre no es un animal."
+					},
+					{
+						"words": [
+							"🎃",
+							"💀",
+							"👽"
+						],
+						"apparentCategory": "Halloween",
+						"whyRejected": "No hay un cuarto elemento claro sin romper los demás grupos; ⚰ y 🪦 son funerarios."
+					},
+					{
+						"words": [
+							"📰",
+							"🍦",
+							"💐"
+						],
+						"apparentCategory": "Cosas que se venden en puestos callejeros",
+						"whyRejected": "Falta un cuarto elemento preciso y la regla es vaga."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "La solución depende de leer 🦂 como «alacrán» (usual en México) y no «escorpión», y 👽 como «extraterrestre» y no «alien» o «marciano». 💀 debe leerse «calavera», no «cráneo». 🌍 y 🛸 también podrían dar adjetivos o nombres distintos, pero encajan mejor en el espacio."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "green",
+						"category": "En el panteón",
+						"solverCategory": "Cosas de un funeral o entierro",
+						"solverConfidence": 0.92,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Relacionados con el espacio",
+						"solverCategory": "El espacio",
+						"solverConfidence": 0.9,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Su nombre también es un adjetivo",
+						"solverCategory": "Sustantivos que también son adjetivos",
+						"solverConfidence": 0.88,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Su nombre esconde un ALA (y ninguno vuela)",
+						"solverCategory": "Nombres que esconden ALA",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.93,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 23834,
+				"cacheReadInputTokens": 7348,
+				"cacheCreationInputTokens": 9616
+			},
+			"costUsd": 0.555094,
+			"latencyMs": 218345
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1533,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1574
+					},
+					"costUsd": 0.043749,
+					"latencyMs": 14884,
+					"requestId": "f7711f3f-aa03-4f0c-8f6d-5f0392732fcf",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Quedan bien entre cohetes y estrellas, y ninguno tiene cara."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Acompañan el último adiós a alguien muy querido."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Dilos en voz alta: así puede ser un alumno, un viento o una visita."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Si los escribes letra por letra, verás que llevan dentro algo de pájaro."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1533,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1574
+		},
+		"costUsd": 0.043749,
+		"latencyMs": 14884
+	}
+}

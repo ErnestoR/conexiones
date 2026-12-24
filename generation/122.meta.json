@@ -1,0 +1,550 @@
+{
+	"id": 122,
+	"createdAt": "2026-12-24T19:37:28.086Z",
+	"runId": "2026-12-24T19-35-45Z-ymmc",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 11794,
+			"cacheReadInputTokens": 8413,
+			"cacheCreationInputTokens": 15501
+		},
+		"costUsd": 0.361594,
+		"latencyMs": 102987
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T19:35:45.074Z",
+			"finishedAt": "2026-12-24T19:37:13.327Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 8783,
+					"cacheReadInputTokens": 3912,
+					"cacheCreationInputTokens": 13562
+				},
+				"costUsd": 0.284946,
+				"latencyMs": 76777,
+				"requestId": "8454141a-4f10-452d-9a09-7a5b9b9982a2",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"Laguna",
+					"Tokio",
+					"Cuerda",
+					"Ginebra",
+					"Berlín",
+					"Gimnasia",
+					"Ron",
+					"Charco",
+					"Tequila",
+					"Dieta",
+					"Cálculo",
+					"Río",
+					"Anuncio",
+					"Vodka",
+					"Nairobi",
+					"Agilidad"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Bebidas destiladas",
+						"mechanic": "Categoría semántica directa",
+						"words": [
+							"Tequila",
+							"Ron",
+							"Vodka",
+							"Ginebra"
+						],
+						"explanation": "Las cuatro son bebidas alcohólicas destiladas. Ginebra también es una ciudad suiza, pero aquí se sirve con agua tónica."
+					},
+					{
+						"difficulty": "green",
+						"category": "Personajes de La casa de papel",
+						"mechanic": "Referencia cultural: nombres de ciudades usados como alias",
+						"words": [
+							"Tokio",
+							"Berlín",
+							"Nairobi",
+							"Río"
+						],
+						"explanation": "Son alias de integrantes de la banda del Profesor en la serie La casa de papel, todos tomados de ciudades."
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ mental",
+						"mechanic": "Completar la expresión",
+						"words": [
+							"Laguna",
+							"Gimnasia",
+							"Cálculo",
+							"Agilidad"
+						],
+						"explanation": "Laguna mental, gimnasia mental, cálculo mental y agilidad mental son expresiones de uso común."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Se saltan (y no siempre con los pies)",
+						"mechanic": "Distintos sentidos de un mismo verbo",
+						"words": [
+							"Cuerda",
+							"Charco",
+							"Dieta",
+							"Anuncio"
+						],
+						"explanation": "Se salta la cuerda, se salta un charco, te saltas la dieta y saltas el anuncio antes de ver un video."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Ciudades del mundo",
+						"words": [
+							"Ginebra",
+							"Berlín",
+							"Nairobi",
+							"Tokio"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro son ciudades, pero si se eligen juntas, Río queda sin grupo y a las bebidas destiladas les falta la cuarta."
+					},
+					{
+						"apparentCategory": "Para ponerse en forma",
+						"words": [
+							"Cuerda",
+							"Gimnasia",
+							"Agilidad",
+							"Dieta"
+						],
+						"type": "false-group",
+						"explanation": "Parecen parte de un plan para estar en forma, pero mezclan dos grupos: Gimnasia y Agilidad van con «mental», mientras que Cuerda y Dieta se saltan."
+					},
+					{
+						"apparentCategory": "Cuerpos de agua",
+						"words": [
+							"Río",
+							"Laguna",
+							"Charco"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres tienen agua, pero no hay una cuarta en el tablero y cada una pertenece a un grupo distinto."
+					},
+					{
+						"apparentCategory": "Sedes de Juegos Olímpicos de verano",
+						"words": [
+							"Berlín",
+							"Tokio",
+							"Río"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres ciudades han sido sede olímpica, pero ni Nairobi ni Ginebra lo han sido. Gimnasia refuerza la pista falsa."
+					},
+					{
+						"apparentCategory": "Bebida o ciudad",
+						"words": [
+							"Ginebra"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser la ciudad suiza, junto a Berlín y Tokio, o la bebida destilada."
+					},
+					{
+						"apparentCategory": "Cuerpo de agua, ciudad o personaje",
+						"words": [
+							"Río"
+						],
+						"type": "ambiguous",
+						"explanation": "Sugiere agua junto a Laguna y Charco, y también Río de Janeiro, pero es el personaje de la serie."
+					},
+					{
+						"apparentCategory": "Ejercicio físico o mental",
+						"words": [
+							"Gimnasia"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece ir con Cuerda y Dieta, pero aquí el ejercicio es para la mente."
+					},
+					{
+						"apparentCategory": "Bebida o pueblo de Jalisco",
+						"words": [
+							"Tequila"
+						],
+						"type": "ambiguous",
+						"explanation": "También es el nombre de un pueblo de Jalisco, lo que alimenta la falsa pista de los lugares."
+					},
+					{
+						"apparentCategory": "Equipo de ejercicio o algo que se salta",
+						"words": [
+							"Cuerda"
+						],
+						"type": "ambiguous",
+						"explanation": "Encaja en una rutina de ejercicio, pero lo que importa es el verbo que la acompaña: saltar."
+					},
+					{
+						"apparentCategory": "Cuerpos de agua",
+						"words": [
+							"Laguna"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece un lugar con agua, pero en «laguna mental» es un olvido momentáneo."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "Hay cinco nombres de ciudades muy conocidas para un grupo de cuatro. Ginebra se resuelve porque las bebidas solo tienen cuatro candidatas posibles: Tequila, Ron, Vodka y Ginebra. El trío de agua se reparte entre verde, azul y morado, y la falsa rutina de ejercicio combina azul y morado. Si se elige esa rutina, Laguna y Cálculo se quedan sin compañeras. El morado se basa en usos cotidianos del verbo saltar, dos literales y dos figurados, sin juegos de letras ni regionalismos. Solo Cuerda se repite de puzzles anteriores. No se encontró otra partición completa defendible."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:122:1",
+			"board": [
+				"Laguna",
+				"Tequila",
+				"Tokio",
+				"Nairobi",
+				"Ginebra",
+				"Dieta",
+				"Gimnasia",
+				"Ron",
+				"Cuerda",
+				"Río",
+				"Berlín",
+				"Anuncio",
+				"Vodka",
+				"Charco",
+				"Agilidad",
+				"Cálculo"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1538,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 743
+				},
+				"costUsd": 0.037123,
+				"latencyMs": 11452,
+				"requestId": "2a450ba0-95dc-4735-b17e-0f98b0d7060a",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"TEQUILA",
+							"GINEBRA",
+							"RON",
+							"VODKA"
+						],
+						"category": "Bebidas destiladas",
+						"explanation": "Los cuatro son licores destilados de alta graduación.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"TOKIO",
+							"NAIROBI",
+							"RÍO",
+							"BERLÍN"
+						],
+						"category": "Personajes de La casa de papel",
+						"explanation": "Son alias de integrantes de la banda en la serie La casa de papel, tomados de nombres de ciudades.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"LAGUNA",
+							"GIMNASIA",
+							"AGILIDAD",
+							"CÁLCULO"
+						],
+						"category": "___ mental",
+						"explanation": "Laguna mental, gimnasia mental, agilidad mental y cálculo mental.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"DIETA",
+							"CUERDA",
+							"ANUNCIO",
+							"CHARCO"
+						],
+						"category": "Cosas que se saltan (saltar o saltarse)",
+						"explanation": "Saltarse la dieta, saltar la cuerda, saltar el anuncio y saltar el charco: sentidos literales y figurados de saltar.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.96,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"LAGUNA",
+							"RÍO",
+							"CHARCO"
+						],
+						"apparentCategory": "Cuerpos o acumulaciones de agua",
+						"whyRejected": "Solo hay tres entradas; RÍO se necesita en La casa de papel, LAGUNA en ___ mental y CHARCO en cosas que se saltan."
+					},
+					{
+						"words": [
+							"TOKIO",
+							"NAIROBI",
+							"BERLÍN",
+							"GINEBRA",
+							"RÍO"
+						],
+						"apparentCategory": "Ciudades del mundo",
+						"whyRejected": "GINEBRA es indispensable como cuarto destilado; las otras cuatro comparten un vínculo más preciso, la serie. TEQUILA también es un municipio de Jalisco."
+					},
+					{
+						"words": [
+							"GIMNASIA",
+							"DIETA",
+							"CUERDA",
+							"AGILIDAD"
+						],
+						"apparentCategory": "Ejercicio, salud y condición física",
+						"whyRejected": "Es una asociación vaga; deja sin completar los grupos de ___ mental y de cosas que se saltan."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Solución única, a mi juicio. Detalle menor: el grupo de saltar mezcla la forma transitiva (saltar la cuerda, el charco) con la pronominal (saltarse la dieta), por lo que conviene titularlo \"saltar(se)\". \"Saltar el charco\" también significa cruzar el Atlántico. El grupo de la serie exige conocer La casa de papel, aunque también puede resolverse como ciudades."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Bebidas destiladas",
+						"solverCategory": "Bebidas destiladas",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Personajes de La casa de papel",
+						"solverCategory": "Personajes de La casa de papel",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ mental",
+						"solverCategory": "___ mental",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Se saltan (y no siempre con los pies)",
+						"solverCategory": "Cosas que se saltan (saltar o saltarse)",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.96,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 10321,
+				"cacheReadInputTokens": 5966,
+				"cacheCreationInputTokens": 14305
+			},
+			"costUsd": 0.322069,
+			"latencyMs": 88229
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1473,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1196
+					},
+					"costUsd": 0.039525,
+					"latencyMs": 14758,
+					"requestId": "c47e795b-5d4d-4f78-9597-c14da188c0d4",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Con una copita de más, mañana no te levanta nadie."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Guarda el mapa: así se llaman entre sí unos ladrones muy queridos."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Les falta la misma palabra, y todo ocurre entre tus orejas."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Con un mismo verbo juegas, evitas mojarte, caes en la tentación y ganas tiempo."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1473,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1196
+		},
+		"costUsd": 0.039525,
+		"latencyMs": 14758
+	}
+}

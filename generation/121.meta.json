@@ -1,0 +1,549 @@
+{
+	"id": 121,
+	"createdAt": "2026-12-24T19:35:35.715Z",
+	"runId": "2026-12-24T19-33-40Z-1pg7",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 99,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 13500,
+			"cacheReadInputTokens": 8413,
+			"cacheCreationInputTokens": 15208
+		},
+		"costUsd": 0.39337,
+		"latencyMs": 114730
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T19:33:40.955Z",
+			"finishedAt": "2026-12-24T19:35:19.845Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 10183,
+					"cacheReadInputTokens": 3912,
+					"cacheCreationInputTokens": 13328
+				},
+				"costUsd": 0.311074,
+				"latencyMs": 85546,
+				"requestId": "79099de9-c9fe-42fb-9744-3849e5033515",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"Instagram",
+					"Templo",
+					"Servidor",
+					"Cerca",
+					"Contador",
+					"Muro",
+					"Premio",
+					"Aspiradora",
+					"Adulto",
+					"Cigarro",
+					"Valla",
+					"Enemigo",
+					"Reja",
+					"Dominio",
+					"Cafetera",
+					"Osa"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Delimitan un terreno",
+						"mechanic": "Categoría semántica",
+						"words": [
+							"Cerca",
+							"Valla",
+							"Muro",
+							"Reja"
+						],
+						"explanation": "Una cerca, una valla, un muro y una reja sirven para rodear o separar un terreno."
+					},
+					{
+						"difficulty": "green",
+						"category": "Tienen filtro",
+						"mechanic": "Atributo compartido",
+						"words": [
+							"Cigarro",
+							"Cafetera",
+							"Instagram",
+							"Aspiradora"
+						],
+						"explanation": "El del cigarro va en la punta, el de la cafetera retiene el café molido, los de Instagram cambian tus fotos y el de la aspiradora atrapa el polvo."
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ público",
+						"mechanic": "Completar la expresión",
+						"words": [
+							"Servidor",
+							"Dominio",
+							"Contador",
+							"Enemigo"
+						],
+						"explanation": "Servidor público, dominio público, contador público y enemigo público."
+					},
+					{
+						"difficulty": "purple",
+						"category": "___ mayor",
+						"mechanic": "Completar la expresión",
+						"words": [
+							"Osa",
+							"Templo",
+							"Adulto",
+							"Premio"
+						],
+						"explanation": "Osa Mayor (la constelación), Templo Mayor (el de Tenochtitlan), adulto mayor y premio mayor (el de la lotería)."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Cosas de internet",
+						"words": [
+							"Instagram",
+							"Servidor",
+							"Dominio",
+							"Muro"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro pertenecen al mundo digital, pero salen de tres grupos distintos: Instagram tiene filtros, Servidor y Dominio se completan con «público» y Muro delimita un terreno."
+					},
+					{
+						"apparentCategory": "En un videojuego",
+						"words": [
+							"Enemigo",
+							"Premio",
+							"Servidor"
+						],
+						"type": "near-miss",
+						"explanation": "Hay enemigos que vencer, premios que ganar y un servidor para jugar en línea, pero falta una cuarta palabra clara. Enemigo y Servidor van con «público», y Premio va con «mayor»."
+					},
+					{
+						"apparentCategory": "Terminan en -dor o -dora",
+						"words": [
+							"Servidor",
+							"Contador",
+							"Aspiradora"
+						],
+						"type": "near-miss",
+						"explanation": "Comparten la terminación de quien o lo que realiza una acción, pero no hay una cuarta: Cafetera se parece, aunque termina en -era."
+					},
+					{
+						"apparentCategory": "En una cárcel",
+						"words": [
+							"Reja",
+							"Muro",
+							"Cigarro"
+						],
+						"type": "red-herring",
+						"explanation": "Evocan una escena de prisión, pero Reja y Muro delimitan terrenos y Cigarro tiene filtro."
+					},
+					{
+						"apparentCategory": "Internet o barreras",
+						"words": [
+							"Muro"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser el muro de una red social o la pared que rodea un terreno."
+					},
+					{
+						"apparentCategory": "Informática, videojuegos o gobierno",
+						"words": [
+							"Servidor"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser la computadora que aloja un sitio o el funcionario: servidor público."
+					},
+					{
+						"apparentCategory": "Internet, poder o derechos de autor",
+						"words": [
+							"Dominio"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser la dirección de un sitio web, el control sobre algo o una obra de dominio público."
+					},
+					{
+						"apparentCategory": "Aparatos o profesiones",
+						"words": [
+							"Contador"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser un aparato que lleva la cuenta, como la Cafetera y la Aspiradora son aparatos, o el profesional de los impuestos: contador público."
+					},
+					{
+						"apparentCategory": "Adverbio de lugar",
+						"words": [
+							"Cerca"
+						],
+						"type": "reinterpretation",
+						"explanation": "A primera vista es lo contrario de «lejos», pero aquí es un sustantivo: la cerca que rodea un terreno."
+					},
+					{
+						"apparentCategory": "Animales",
+						"words": [
+							"Osa"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece un animal, pero al completarla con «mayor» se convierte en una constelación."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "El grupo falso de internet cruza amarillo, verde y azul; si se elige, ninguno de esos tres grupos puede completarse. Las expresiones con «público» y «mayor» no se intercambian de forma natural entre sí. «Templo Mayor» es la referencia más mexicana, y las otras tres palabras del grupo morado sostienen el patrón por sí solas. Solo «Premio» aparece en la lista de palabras ya usadas."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:120:1",
+			"board": [
+				"Cigarro",
+				"Osa",
+				"Muro",
+				"Dominio",
+				"Adulto",
+				"Enemigo",
+				"Valla",
+				"Servidor",
+				"Contador",
+				"Cerca",
+				"Instagram",
+				"Aspiradora",
+				"Premio",
+				"Reja",
+				"Cafetera",
+				"Templo"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1696,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 743
+				},
+				"costUsd": 0.040283,
+				"latencyMs": 13315,
+				"requestId": "a450f8bd-342a-45a6-bfd5-06f3002af3ad",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"MURO",
+							"VALLA",
+							"CERCA",
+							"REJA"
+						],
+						"category": "Barreras que delimitan un espacio",
+						"explanation": "Las cuatro son estructuras que cierran, separan o delimitan un terreno.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"DOMINIO",
+							"ENEMIGO",
+							"SERVIDOR",
+							"CONTADOR"
+						],
+						"category": "___ público",
+						"explanation": "Dominio público, enemigo público, servidor público, contador público.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"OSA",
+							"ADULTO",
+							"PREMIO",
+							"TEMPLO"
+						],
+						"category": "___ mayor",
+						"explanation": "Osa Mayor, adulto mayor, premio mayor, Templo Mayor.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"CIGARRO",
+							"INSTAGRAM",
+							"ASPIRADORA",
+							"CAFETERA"
+						],
+						"category": "Cosas que tienen filtro",
+						"explanation": "El cigarro, la aspiradora y la cafetera usan filtros físicos; Instagram tiene filtros de imagen.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"DOMINIO",
+							"SERVIDOR",
+							"INSTAGRAM",
+							"MURO"
+						],
+						"apparentCategory": "Internet y redes sociales",
+						"whyRejected": "INSTAGRAM es necesario en el grupo de filtros y MURO en el de barreras; DOMINIO y SERVIDOR completan '___ público'."
+					},
+					{
+						"words": [
+							"ASPIRADORA",
+							"CAFETERA",
+							"CONTADOR",
+							"SERVIDOR"
+						],
+						"apparentCategory": "Aparatos o máquinas",
+						"whyRejected": "Categoría demasiado vaga; CONTADOR y SERVIDOR encajan con precisión en '___ público'."
+					},
+					{
+						"words": [
+							"ADULTO",
+							"ENEMIGO",
+							"SERVIDOR",
+							"CONTADOR"
+						],
+						"apparentCategory": "Personas",
+						"whyRejected": "Categoría genérica; ADULTO se necesita para '___ mayor' y dejaría a DOMINIO sin grupo."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Tablero limpio y con solución única aparente. 'Templo Mayor' es una referencia mexicana y 'contador público' es de uso latinoamericano; ambas son adecuadas para el público. VALLA y CERCA tienen homófonos o dobles sentidos (vaya, cerca como adverbio), pero no generan otro grupo."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Delimitan un terreno",
+						"solverCategory": "Barreras que delimitan un espacio",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ público",
+						"solverCategory": "___ público",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "___ mayor",
+						"solverCategory": "___ mayor",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "green",
+						"category": "Tienen filtro",
+						"solverCategory": "Cosas que tienen filtro",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 99,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 11879,
+				"cacheReadInputTokens": 5966,
+				"cacheCreationInputTokens": 14071
+			},
+			"costUsd": 0.351357,
+			"latencyMs": 98861
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1621,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1137
+					},
+					"costUsd": 0.042013,
+					"latencyMs": 15869,
+					"requestId": "6b6e5080-add2-4c07-a15c-873a854412fc",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Evitan que el perro del vecino acabe en tu jardín."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Nada sale igual que como entró, ya sea humo, aire o una selfie."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Les falta algo que todo cantante quiere ver frente al escenario."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Si naciste antes que tus hermanos, ya tienes la palabra que falta."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1621,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1137
+		},
+		"costUsd": 0.042013,
+		"latencyMs": 15869
+	}
+}

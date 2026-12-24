@@ -1,0 +1,569 @@
+{
+	"id": 119,
+	"createdAt": "2026-12-24T19:33:32.032Z",
+	"runId": "2026-12-24T19-31-41Z-ncmp",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 13147,
+			"cacheReadInputTokens": 8413,
+			"cacheCreationInputTokens": 14948
+		},
+		"costUsd": 0.38423,
+		"latencyMs": 110680
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T19:31:41.323Z",
+			"finishedAt": "2026-12-24T19:33:19.326Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 10199,
+					"cacheReadInputTokens": 3912,
+					"cacheCreationInputTokens": 13039
+				},
+				"costUsd": 0.309082,
+				"latencyMs": 86170,
+				"requestId": "b18b56e6-30a8-41bc-82b6-128d2560f198",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"Lunar",
+					"Peca",
+					"Carbón",
+					"Pulpo",
+					"Cicatriz",
+					"Óleo",
+					"Tatuaje",
+					"Azteca",
+					"Vapor",
+					"Periódico",
+					"Chino",
+					"Ampolla",
+					"Sello",
+					"Maya",
+					"Arruga",
+					"Grano"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Se ven en la piel",
+						"mechanic": "Categoría semántica",
+						"words": [
+							"Peca",
+							"Cicatriz",
+							"Arruga",
+							"Ampolla"
+						],
+						"explanation": "Las cuatro son marcas o alteraciones que aparecen en la piel. Lunar, Grano y Tatuaje también lo parecen, pero cada uno hace falta en otro grupo."
+					},
+					{
+						"difficulty": "green",
+						"category": "Tienen tinta",
+						"mechanic": "Atributo compartido",
+						"words": [
+							"Tatuaje",
+							"Pulpo",
+							"Sello",
+							"Periódico"
+						],
+						"explanation": "El tatuaje se hace con tinta, el pulpo la lanza para defenderse, el sello la estampa y el periódico se imprime con ella."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Calendario ___",
+						"mechanic": "Completar la expresión",
+						"words": [
+							"Lunar",
+							"Maya",
+							"Azteca",
+							"Chino"
+						],
+						"explanation": "Calendario lunar, calendario maya, calendario azteca y calendario chino."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Al ___",
+						"mechanic": "Completar la expresión",
+						"words": [
+							"Grano",
+							"Vapor",
+							"Carbón",
+							"Óleo"
+						],
+						"explanation": "Ir al grano, verduras al vapor, carne al carbón y pintura al óleo: todas se completan con «al»."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Marcas en la piel",
+						"words": [
+							"Peca",
+							"Cicatriz",
+							"Lunar",
+							"Grano"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro se ven en la piel, pero elegirlas deja sin cuarta palabra a «Calendario ___» y a «Al ___»."
+					},
+					{
+						"apparentCategory": "Pueblos y civilizaciones",
+						"words": [
+							"Maya",
+							"Azteca",
+							"Chino"
+						],
+						"type": "near-miss",
+						"explanation": "Parecen culturas milenarias, pero no hay una cuarta como Inca o Egipcio. La palabra que las acompaña es Lunar, y lo que comparten es el calendario."
+					},
+					{
+						"apparentCategory": "Arte y técnicas de dibujo",
+						"words": [
+							"Óleo",
+							"Carbón",
+							"Tatuaje"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres evocan el trabajo de un artista, pero falta una cuarta, como Acuarela. Óleo y Carbón van con «al», y Tatuaje va con la tinta."
+					},
+					{
+						"apparentCategory": "Cosas de papel",
+						"words": [
+							"Periódico",
+							"Sello",
+							"Carbón"
+						],
+						"type": "red-herring",
+						"explanation": "El papel periódico, el papel carbón y el sello sobre un documento sugieren una papelería, pero Carbón pertenece a «Al ___»."
+					},
+					{
+						"apparentCategory": "Se ven en la piel / Calendario ___",
+						"words": [
+							"Lunar"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser una mancha de la piel o el adjetivo relativo a la Luna."
+					},
+					{
+						"apparentCategory": "Se ven en la piel / Al ___",
+						"words": [
+							"Grano"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser una imperfección de la piel, una semilla o el final de «ir al grano»."
+					},
+					{
+						"apparentCategory": "Se ven en la piel / Tienen tinta",
+						"words": [
+							"Tatuaje"
+						],
+						"type": "ambiguous",
+						"explanation": "Está en la piel, pero también está hecho con tinta, y solo ese grupo lo necesita."
+					},
+					{
+						"apparentCategory": "Arte / Papel / Al ___",
+						"words": [
+							"Carbón"
+						],
+						"type": "ambiguous",
+						"explanation": "Sirve para dibujar, da nombre a un tipo de papel y completa «al carbón»."
+					},
+					{
+						"apparentCategory": "Nacionalidad o cabello / Calendario ___",
+						"words": [
+							"Chino"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser una nacionalidad, el cabello rizado en México o un tipo de calendario."
+					},
+					{
+						"apparentCategory": "Marcas en la piel",
+						"words": [
+							"Grano"
+						],
+						"type": "reinterpretation",
+						"explanation": "Hay que dejar de verlo como algo de la piel y leerlo dentro de la frase «ir al grano»."
+					},
+					{
+						"apparentCategory": "Marcas en la piel",
+						"words": [
+							"Lunar"
+						],
+						"type": "reinterpretation",
+						"explanation": "Pasa de sustantivo, la mancha en la piel, a adjetivo en «calendario lunar»."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "Siete palabras pueden verse en la piel, pero tres de ellas son indispensables en otros grupos: sin Tatuaje solo quedan tres cosas con tinta, sin Lunar solo tres calendarios y sin Grano solo tres expresiones con «al». Peca, Cicatriz, Arruga y Ampolla no encajan en ningún otro grupo, así que la solución es única. No hay juegos de letras: azul y morado se resuelven con expresiones de uso común. Ninguna de las 16 palabras aparece en la lista de palabras ya usadas."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:117:1",
+			"board": [
+				"Chino",
+				"Sello",
+				"Carbón",
+				"Peca",
+				"Cicatriz",
+				"Maya",
+				"Vapor",
+				"Grano",
+				"Azteca",
+				"Tatuaje",
+				"Arruga",
+				"Óleo",
+				"Lunar",
+				"Periódico",
+				"Ampolla",
+				"Pulpo"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1582,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 740
+				},
+				"costUsd": 0.037979,
+				"latencyMs": 11805,
+				"requestId": "16b10f92-0fd9-440b-9896-bd0153d34b64",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"PECA",
+							"CICATRIZ",
+							"ARRUGA",
+							"AMPOLLA"
+						],
+						"category": "Marcas o alteraciones en la piel",
+						"explanation": "Las cuatro son cosas que aparecen en la piel.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"CHINO",
+							"MAYA",
+							"AZTECA",
+							"LUNAR"
+						],
+						"category": "Calendario ___",
+						"explanation": "Calendario chino, calendario maya, calendario azteca y calendario lunar.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"SELLO",
+							"TATUAJE",
+							"PERIÓDICO",
+							"PULPO"
+						],
+						"category": "Cosas que tienen o usan tinta",
+						"explanation": "El sello se entinta, el tatuaje se hace con tinta, el periódico se imprime con tinta y el pulpo la expulsa.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"CARBÓN",
+							"VAPOR",
+							"ÓLEO",
+							"GRANO"
+						],
+						"category": "Al ___",
+						"explanation": "Expresiones completas con «al»: al carbón, al vapor, al óleo y (ir) al grano.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.96,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"PECA",
+							"CICATRIZ",
+							"ARRUGA",
+							"AMPOLLA",
+							"GRANO",
+							"LUNAR",
+							"TATUAJE"
+						],
+						"apparentCategory": "Marcas en la piel",
+						"whyRejected": "Hay siete candidatas. LUNAR es necesaria para «calendario ___», GRANO para «al ___» y TATUAJE para tinta; quedan exactamente cuatro."
+					},
+					{
+						"words": [
+							"CARBÓN",
+							"ÓLEO",
+							"TATUAJE",
+							"SELLO"
+						],
+						"apparentCategory": "Técnicas de arte o de dibujo",
+						"whyRejected": "SELLO y TATUAJE no son técnicas pictóricas equivalentes, y sin CARBÓN y ÓLEO el grupo «al ___» no se completa."
+					},
+					{
+						"words": [
+							"CHINO",
+							"MAYA",
+							"AZTECA"
+						],
+						"apparentCategory": "Pueblos o civilizaciones",
+						"whyRejected": "Solo hay tres; la cuarta, LUNAR, revela que la regla es «calendario ___»."
+					},
+					{
+						"words": [
+							"PULPO",
+							"CARBÓN",
+							"VAPOR",
+							"GRANO"
+						],
+						"apparentCategory": "Comida y cocina",
+						"whyRejected": "Mezcla ingredientes con métodos de cocción; no hay una regla única."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Partición única: CHINO, MAYA y AZTECA obligan a usar LUNAR; CARBÓN, VAPOR y ÓLEO obligan a usar GRANO; SELLO, PERIÓDICO y PULPO obligan a usar TATUAJE. La relación con la tinta varía (la contiene, la usa o la produce), pero es justa. Todo el vocabulario es común en México y Latinoamérica."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Se ven en la piel",
+						"solverCategory": "Marcas o alteraciones en la piel",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Calendario ___",
+						"solverCategory": "Calendario ___",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "green",
+						"category": "Tienen tinta",
+						"solverCategory": "Cosas que tienen o usan tinta",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Al ___",
+						"solverCategory": "Al ___",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.96,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 11781,
+				"cacheReadInputTokens": 5966,
+				"cacheCreationInputTokens": 13779
+			},
+			"costUsd": 0.347061,
+			"latencyMs": 97975
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1366,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1169
+					},
+					"costUsd": 0.037169,
+					"latencyMs": 12705,
+					"requestId": "1d86f8a9-4868-49fe-9883-34591be45c05",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "El sol, los años, una caída o unos zapatos nuevos te las pueden dejar."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Comparten algo que mancha, y uno de ellos hasta lo usa para escapar."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "A todos les falta delante algo que solemos estrenar en enero."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Con dos letras delante, sirven para cocinar, pintar o hablar sin rodeos."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1366,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1169
+		},
+		"costUsd": 0.037169,
+		"latencyMs": 12705
+	}
+}

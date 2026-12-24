@@ -1,0 +1,493 @@
+{
+	"id": 123,
+	"createdAt": "2026-12-24T19:39:06.548Z",
+	"runId": "2026-12-24T19-37-44Z-ociv",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "3496486883b483e498301706d559c6a33b3530d6c7f498338d02b3ce2ae250fd"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 10,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 20
+			},
+			"misdirection": {
+				"nearMiss": 1,
+				"falseGroup": 0,
+				"ambiguous": 2,
+				"reinterpretation": 0,
+				"crossGroup": 1
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50,
+					"difficultyProgression": 60,
+					"vocabularyAccessibility": 70
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 9562,
+			"cacheReadInputTokens": 8714,
+			"cacheCreationInputTokens": 15474
+		},
+		"costUsd": 0.316799,
+		"latencyMs": 82042
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T19:37:44.477Z",
+			"finishedAt": "2026-12-24T19:38:57.614Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 7323,
+					"cacheReadInputTokens": 4213,
+					"cacheCreationInputTokens": 13685
+				},
+				"costUsd": 0.256791,
+				"latencyMs": 62688,
+				"requestId": "63d679c4-a194-485b-8550-95f2f1ff7253",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Pingüino",
+					"Farmacia",
+					"Trébol",
+					"África",
+					"Galleta",
+					"Antártida",
+					"Guasón",
+					"Heladería",
+					"Europa",
+					"Acertijo",
+					"Panadería",
+					"Número",
+					"Ferretería",
+					"Amuleto",
+					"Asia",
+					"Gatúbela"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Continentes",
+						"mechanic": "Categoría semántica directa",
+						"words": [
+							"África",
+							"Asia",
+							"Europa",
+							"Antártida"
+						],
+						"explanation": "Los cuatro son continentes del planeta."
+					},
+					{
+						"difficulty": "green",
+						"category": "Negocios del barrio",
+						"mechanic": "Categoría semántica: lugares donde se compra",
+						"words": [
+							"Farmacia",
+							"Heladería",
+							"Panadería",
+							"Ferretería"
+						],
+						"explanation": "Son negocios comunes donde se compran medicinas, helados, pan y herramientas."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Villanos de Batman",
+						"mechanic": "Conjunto cultural con palabras de uso común",
+						"words": [
+							"Guasón",
+							"Gatúbela",
+							"Pingüino",
+							"Acertijo"
+						],
+						"explanation": "El Guasón, Gatúbela, el Pingüino y el Acertijo le complican las noches a Batman en Ciudad Gótica."
+					},
+					{
+						"difficulty": "purple",
+						"category": "___ de la suerte",
+						"mechanic": "Completar una expresión muy común",
+						"words": [
+							"Amuleto",
+							"Trébol",
+							"Galleta",
+							"Número"
+						],
+						"explanation": "Amuleto de la suerte, trébol de la suerte, galleta de la suerte y número de la suerte."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Cosas del frío",
+						"words": [
+							"Pingüino",
+							"Antártida",
+							"Heladería"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres hacen pensar en hielo y frío, pero no hay una cuarta: el Pingüino es villano de Batman, la Antártida es un continente y la Heladería es un negocio."
+					},
+					{
+						"apparentCategory": "Animales",
+						"words": [
+							"Pingüino"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece un animal que vive en la Antártida, pero no hay otros animales en el tablero. Junto al Guasón y Gatúbela se reconoce al villano."
+					},
+					{
+						"apparentCategory": "Cosas de la panadería",
+						"words": [
+							"Galleta"
+						],
+						"type": "ambiguous",
+						"explanation": "Hace pensar en la Panadería, pero no es un negocio: completa la expresión «galleta de la suerte»."
+					},
+					{
+						"apparentCategory": "Juegos para pensar",
+						"words": [
+							"Acertijo"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece un pasatiempo que podría ir con Número, pero no hay más juegos mentales: es el villano de Batman que deja adivinanzas."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.95,
+					"editorialNotes": "Las 16 entradas son palabras cotidianas y cada grupo se reconoce al ver juntas sus cuatro palabras. El único trío engañoso (Pingüino, Antártida, Heladería) toca tres grupos distintos y no tiene cuarta palabra. Guasón y Gatúbela sirven de ancla para reinterpretar Pingüino y Acertijo, y Amuleto ayuda a descubrir la expresión del grupo morado. Se usan los nombres de los villanos conocidos en Latinoamérica. Galleta y Número solo habían aparecido antes en plural. No se encontró otra partición completa defendible."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:123:1",
+			"board": [
+				"Gatúbela",
+				"Asia",
+				"Trébol",
+				"Pingüino",
+				"Europa",
+				"Farmacia",
+				"Ferretería",
+				"Acertijo",
+				"Panadería",
+				"Galleta",
+				"Número",
+				"Antártida",
+				"Heladería",
+				"Guasón",
+				"África",
+				"Amuleto"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1354,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 760
+				},
+				"costUsd": 0.033579,
+				"latencyMs": 10421,
+				"requestId": "984f77e9-36a2-4a73-b9a8-ae4ec231c86b",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"ASIA",
+							"EUROPA",
+							"ANTÁRTIDA",
+							"ÁFRICA"
+						],
+						"category": "Continentes",
+						"explanation": "Los cuatro son nombres de continentes.",
+						"confidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"FARMACIA",
+							"FERRETERÍA",
+							"PANADERÍA",
+							"HELADERÍA"
+						],
+						"category": "Tiendas o comercios",
+						"explanation": "Los cuatro son establecimientos comerciales de barrio.",
+						"confidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"GATÚBELA",
+							"PINGÜINO",
+							"ACERTIJO",
+							"GUASÓN"
+						],
+						"category": "Villanos de Batman",
+						"explanation": "Nombres latinoamericanos de Catwoman, Penguin, Riddler y Joker.",
+						"confidence": 0.99,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"TRÉBOL",
+							"GALLETA",
+							"NÚMERO",
+							"AMULETO"
+						],
+						"category": "___ de la suerte",
+						"explanation": "Cada palabra se completa con «de la suerte»: trébol de la suerte, galleta de la suerte, número de la suerte, amuleto de la suerte.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.98,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"PINGÜINO",
+							"ANTÁRTIDA",
+							"HELADERÍA"
+						],
+						"apparentCategory": "Cosas relacionadas con el frío",
+						"whyRejected": "Solo hay tres candidatas y cada una es necesaria en su propio grupo (villanos, continentes, comercios)."
+					},
+					{
+						"words": [
+							"GALLETA",
+							"PANADERÍA",
+							"PINGÜINO"
+						],
+						"apparentCategory": "Pan, galletas y pastelitos (Pingüinos de Marinela)",
+						"whyRejected": "No hay una regla única ni una cuarta entrada; PANADERÍA es un comercio, no un producto."
+					},
+					{
+						"words": [
+							"ACERTIJO",
+							"NÚMERO",
+							"TRÉBOL"
+						],
+						"apparentCategory": "Juegos, acertijos y cartas",
+						"whyRejected": "La relación es vaga, no hay una cuarta entrada clara y ACERTIJO completa a los villanos de Batman."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Partición única y limpia. «Galleta de la suerte» convive con «galleta de la fortuna» (muy usual en México), pero ambas son comprensibles. «Trébol de la suerte» también es natural. GATÚBELA a veces se considera antiheroína, pero es villana clásica. Tablero más bien fácil: tres de los grupos son categorías directas."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Continentes",
+						"solverCategory": "Continentes",
+						"solverConfidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Negocios del barrio",
+						"solverCategory": "Tiendas o comercios",
+						"solverConfidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Villanos de Batman",
+						"solverCategory": "Villanos de Batman",
+						"solverConfidence": 0.99,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "___ de la suerte",
+						"solverCategory": "___ de la suerte",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.98,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 8677,
+				"cacheReadInputTokens": 6267,
+				"cacheCreationInputTokens": 14445
+			},
+			"costUsd": 0.29037,
+			"latencyMs": 73109
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 885,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1029
+					},
+					"costUsd": 0.026429,
+					"latencyMs": 8933,
+					"requestId": "8c79062d-5000-4c5e-affe-929990ed96f0",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Dale vueltas a un globo terráqueo y los verás pasar."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Sales a hacer un mandado y seguro pasas por alguna."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Si andan sueltos, alguien tiene que ponerse la capa esta noche."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Les falta eso que le deseas a alguien antes de un examen."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 885,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1029
+		},
+		"costUsd": 0.026429,
+		"latencyMs": 8933
+	}
+}
