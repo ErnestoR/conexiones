@@ -8,7 +8,7 @@ The top of the archive is a month: for every day, its number, its theme's icon, 
 - Each type has its place in a day: easy and medium above, pictogram and hard below. A missing one leaves its place empty.
 - Every day of a theme shows the icon, also before it has a puzzle. An open themed day has the theme's tint.
 - An open day is a link: today's goes to the home page, another one to its first unfinished puzzle. A locked day, or one without puzzles, is not.
-- `Mes anterior` and `Mes siguiente` go from the first month with a puzzle to the last one or the current one; `?mes=2026-12` keeps the month, and a month that does not exist shows the current one.
+- `Mes anterior` and `Mes siguiente` go from the first month with a puzzle to the last one or the current one; `?mes=2026-12` keeps the month, and a month that does not exist shows the current one. The [list under it](./persistence-archive.md) shows the same month.
 - At midnight the new day opens by itself.
 
 ## How to get to it (user POV)

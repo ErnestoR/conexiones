@@ -4,6 +4,7 @@ import {
 	archiveFilter,
 	archiveSearch,
 	filterPuzzles,
+	puzzlesByDate,
 	randomPuzzle,
 } from "./archive";
 
@@ -61,6 +62,39 @@ describe("filterPuzzles", () => {
 		expect(ids("pictogram")).toEqual([5]);
 		expect(ids("medium")).toEqual([4, 5]);
 		expect(filterPuzzles(puzzles.slice(0, 4), "pictogram")).toEqual([]);
+	});
+});
+
+describe("puzzlesByDate", () => {
+	// Numbers follow neither the dates nor the types.
+	const dated = [
+		{ id: 1, difficulty: "hard", tiles: "text", date: "2026-12-31" },
+		{ id: 2, difficulty: "medium", tiles: "pictogram", date: "2026-12-31" },
+		{ id: 3, difficulty: "medium", tiles: "text", date: "2027-01-01" },
+		{ id: 4, difficulty: "medium", tiles: "text", date: "2026-12-31" },
+		{ id: 5, difficulty: "easy", tiles: "text", date: "2026-12-31" },
+		{ id: 6, difficulty: "easy", tiles: "text", date: "2026-12-09" },
+	] as const;
+	const ids = (puzzles: readonly (typeof dated)[number][]) =>
+		puzzlesByDate(puzzles).map(({ date, day }) => [
+			date,
+			day.map(({ id }) => id),
+		]);
+
+	it("starts with the newest day, and each day with its easy puzzle", () => {
+		expect(ids(dated)).toEqual([
+			["2027-01-01", [3]],
+			["2026-12-31", [5, 4, 1, 2]],
+			["2026-12-09", [6]],
+		]);
+	});
+
+	it("has no day without a puzzle that the filter lists", () => {
+		expect(ids(filterPuzzles(dated, "medium"))).toEqual([
+			["2027-01-01", [3]],
+			["2026-12-31", [4, 2]],
+		]);
+		expect(ids([])).toEqual([]);
 	});
 });
 

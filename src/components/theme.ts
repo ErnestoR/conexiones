@@ -53,6 +53,15 @@ export function archiveRow(theme: ThemeId | undefined): Look {
 	return { className: className + ribbon, ...look };
 }
 
+/** The tint around today's title and rows in the archive. */
+export const TODAY_TINT = "bg-amber-100 dark:bg-[#42310e]";
+
+/** Under the rows of an archive's day: the page's background, also in today's block, so that a row and its theme's tint look the same on every day. */
+export const DAY_ROWS = "bg-stone-50 dark:bg-stone-900";
+
+/** The title of an archive's day. */
+export const DAY_TITLE = "text-stone-600 dark:text-stone-400";
+
 /** Accessible name and tooltip of the theme's icon. */
 export function themeLabel(theme: ThemeId): string {
 	return `Tema: ${THEMES[theme].name}`;

@@ -3,9 +3,11 @@ import {
 	type ArchiveFilter,
 	type DifficultyTier,
 	FILTER_SLUGS,
+	type Puzzle,
 	type TileKind,
 } from "~/data/schema";
 import type { Month } from "./calendar";
+import { puzzlesOn } from "./daily";
 
 /** The archive's search params: `?dificultad=<slug>`, or nothing for every puzzle, and `?mes=2026-12`, or nothing for this month's calendar. */
 export type ArchiveSearch = { dificultad?: string; mes?: Month };
@@ -39,6 +41,16 @@ export function filterPuzzles<
 			? puzzle.tiles === "pictogram"
 			: puzzle.difficulty === filter,
 	);
+}
+
+/** The archive's list: each date that has a puzzle, newest first, with its puzzles in the order a day plays them. */
+export function puzzlesByDate<
+	T extends Pick<Puzzle, "date" | "difficulty" | "tiles">,
+>(puzzles: readonly T[]): { date: string; day: T[] }[] {
+	return [...new Set(puzzles.map(({ date }) => date))]
+		.sort()
+		.reverse()
+		.map((date) => ({ date, day: puzzlesOn(puzzles, date) }));
 }
 
 /** `Aleatorio`: an unplayed puzzle from the pool, or any of them once all are played. */

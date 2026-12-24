@@ -39,9 +39,12 @@ import {
 import { THEMES, type ThemeId, themeOfDay } from "../src/data/themes.ts";
 import {
 	dayName,
+	longDayName,
+	type Month,
 	monthName,
 	monthOf,
 	nextMonth,
+	shownMonth,
 } from "../src/game/calendar.ts";
 import {
 	currentDate,
@@ -276,6 +279,83 @@ async function expectTheme(scope: Page | Locator, p: Puzzle, printed: boolean) {
 	);
 }
 
+/** The archive's list: under each day's title, a list of rows. */
+const archiveList = (page: Page) =>
+	page.getByRole("region", { name: "Rompecabezas abiertos" });
+
+/** The archive at the month that has the puzzle. */
+const archiveOf = ({ date }: Puzzle) =>
+	`${ORIGIN}${BASE}/archivo?mes=${monthOf(date)}`;
+
+/** The puzzles that the archive lists in a month. */
+const inMonth = (puzzles: readonly Puzzle[], month: Month) =>
+	puzzles.filter(({ date }) => monthOf(date) === month);
+
+/**
+ * Asserts that the archive lists the month's puzzles among these and no other,
+ * by day from the newest, with `Hoy` and the tint on the block of `today` and
+ * nowhere else, or that it says that the month has none.
+ */
+async function expectArchiveDays(
+	page: Page,
+	puzzles: readonly Puzzle[],
+	today: number,
+	when: string,
+	month = shownMonth(dates, undefined, monthOf(dateOf(today))),
+) {
+	const listed = inMonth(puzzles, month);
+	const expected = dates
+		.toReversed()
+		.map((date) => ({ date, day: puzzlesOn(listed, date) }))
+		.filter(({ day }) => day.length > 0)
+		.map(
+			({ date, day }) =>
+				`${longDayName(date)}${dayOf(date) === today ? " Hoy (tinted)" : ""}: ${day.map((p) => `#${p.id}`).join(" ")}`,
+		)
+		.join("\n");
+	const list = archiveList(page);
+	const none = list.getByText(
+		/^No hay rompecabezas abiertos.* en \S+ de \d+\.$/,
+	);
+	await list.getByRole("listitem").or(none).first().waitFor();
+	const titles = list.getByRole("heading", { level: 3 });
+	const read = async () => {
+		const days = await titles.evaluateAll((all) =>
+			all.map((title) => {
+				const block = title.parentElement as HTMLElement;
+				const tinted =
+					getComputedStyle(block).backgroundColor !==
+					getComputedStyle(block.parentElement as HTMLElement).backgroundColor;
+				const rows = document.querySelectorAll(
+					`ol[aria-labelledby="${title.id}"] > li`,
+				);
+				const numbers = [...rows].map((row) => row.textContent?.match(/#\d+/));
+				return `${title.textContent?.trim()}${tinted ? " (tinted)" : ""}: ${numbers.join(" ")}`;
+			}),
+		);
+		return days.join("\n");
+	};
+	let shown = await read();
+	// It changes a moment after the URL does.
+	for (let i = 0; i < 100 && shown !== expected; i++) {
+		await sleep(50);
+		shown = await read();
+	}
+	expect(
+		shown === expected,
+		`the archive ${when} should list:\n${expected}\ngot:\n${shown}`,
+	);
+	expect(
+		(await list.getByRole("listitem").count()) === listed.length &&
+			(await list.getByRole("listitem").getByText("Hoy").count()) === 0,
+		`every row should be under its day's title, and none say Hoy ${when}`,
+	);
+	expect(
+		(await none.count()) === (listed.length === 0 ? 1 : 0),
+		`the archive should say so when ${monthName(month)} has no puzzle, and only then ${when}`,
+	);
+}
+
 /** What an archive row reads in each state. */
 const ARCHIVE_STATES = {
 	none: "Sin jugar",
@@ -316,6 +396,7 @@ const PARTS = {
 		timeZoneJourney,
 		daySwitchJourney,
 		calendarJourney,
+		archiveOpeningJourney,
 		oldSavesJourney,
 		resumedAppJourney,
 		replacedPuzzleJourney,
@@ -798,10 +879,9 @@ async function mainJourneys(browser: Browser) {
 	console.log("✔ guesses persist in localStorage");
 
 	// Archive reflects progress.
-	await page.goto(`${ORIGIN}${BASE}/archivo`);
+	await page.goto(archiveOf(puzzle));
 	await page
 		.getByRole("link", {
-			// No whitespace precedes the inline `Hoy` badge, so end on the id's last digit.
 			name: new RegExp(`^Rompecabezas #${puzzle.id}(?!\\d)`),
 		})
 		.getByText("En curso")
@@ -938,37 +1018,41 @@ async function mainJourneys(browser: Browser) {
 
 	// Archive filter: chips drive ?dificultad=…, the list, the marks and Aleatorio follow it, and the URL survives a reload.
 	await page.goto(`${ORIGIN}${BASE}/archivo`);
-	const archiveRows = page
-		.getByRole("list", { name: "Rompecabezas" })
-		.getByRole("listitem");
+	const archiveRows = archiveList(page).getByRole("listitem");
 	const filters = page.getByRole("group", { name: "Filtrar rompecabezas" });
-	await archiveRows.first().waitFor();
-	expect(
-		(await archiveRows.count()) === playable.length,
-		"Todos should list every playable puzzle",
-	);
+	await expectArchiveDays(page, playable, lastDay, "under Todos");
 	await filters.getByRole("button", { name: "Todos", pressed: true }).waitFor();
 	expect(
 		(await filters.getByRole("button").allTextContents()).join(" ") ===
 			"Todos Fácil Media Difícil Pictogramas",
 		"the filter chips should read Todos, Fácil, Media, Difícil, Pictogramas",
 	);
-	for (const p of playable) {
-		const row = page.getByRole("link", {
-			name: new RegExp(`^Rompecabezas #${p.id}(?!\\d)`),
-		});
-		await expectMark(row, p);
-		await expectTheme(row, p, false);
+	const months = [...new Set(dates.map(monthOf))];
+	for (const month of months) {
+		await page.goto(`${ORIGIN}${BASE}/archivo?mes=${month}`);
+		await expectArchiveDays(page, playable, lastDay, `in ${month}`, month);
+		for (const p of inMonth(playable, month)) {
+			const row = page.getByRole("link", {
+				name: new RegExp(`^Rompecabezas #${p.id}(?!\\d)`),
+			});
+			await expectMark(row, p);
+			await expectTheme(row, p, false);
+		}
 	}
 	/** The list, the marks and the one pressed chip all match `filter`. */
-	const expectFiltered = async (filter: ArchiveFilter, when: string) => {
-		const expected = listedUnder[filter];
-		// The prerendered list is unfiltered; the filter applies once the client hydrates.
-		await untilCount(
-			archiveRows,
-			expected.length,
-			`the ${filter} list ${when}`,
+	const expectFiltered = async (
+		filter: ArchiveFilter,
+		month: Month,
+		when: string,
+	) => {
+		await expectArchiveDays(
+			page,
+			listedUnder[filter],
+			lastDay,
+			`under ${filter} ${when}`,
+			month,
 		);
+		const expected = inMonth(listedUnder[filter], month);
 		// Pictogram puzzles are medium: they stay under `Media`, marked by their icon.
 		for (const name of new Set(playable.map(markName)))
 			expect(
@@ -983,58 +1067,49 @@ async function mainJourneys(browser: Browser) {
 			active.length === 1 && chipFor(filter).test(active[0] ?? ""),
 			`${filter} should be the only pressed chip ${when}, got ${active.join(", ")}`,
 		);
+		if (expected.length === 0)
+			await page
+				.getByText(
+					`No hay rompecabezas abiertos ${filter === "pictogram" ? "de pictogramas" : `de dificultad ${TIER_NAMES[filter]}`} en ${monthName(month)}.`,
+					{ exact: true },
+				)
+				.waitFor();
 	};
+	const random = page.getByRole("button", { name: "Aleatorio" });
 	let shot = "";
-	for (const filter of ARCHIVE_FILTERS) {
-		if (listedUnder[filter].length === 0) continue;
-		await page.goto(`${ORIGIN}${BASE}/archivo`);
-		await filters.getByRole("button", { name: chipFor(filter) }).click();
-		await page.waitForURL(
-			(url) => url.searchParams.get("dificultad") === FILTER_SLUGS[filter],
-		);
-		await expectFiltered(filter, "after a tap");
-		await page.reload();
-		await expectFiltered(filter, "after a reload");
-		shot = await snap(page, "archive-filter.png", "screen");
-		await page.getByRole("button", { name: "Aleatorio" }).click();
-		await page.waitForURL(/\/rompecabezas\/\d+$/);
-		const openedId = Number(page.url().split("/").pop());
-		expect(
-			listedUnder[filter].some((p) => p.id === openedId),
-			`Aleatorio under ${filter} should open one of its puzzles, opened #${openedId}`,
-		);
-	}
-	// A filter with no puzzles yet says so, and Aleatorio has nothing to pick.
-	const emptyFilters = ARCHIVE_FILTERS.filter(
-		(f) => listedUnder[f].length === 0,
-	);
-	for (const filter of emptyFilters) {
-		await page.goto(
-			`${ORIGIN}${BASE}/archivo?dificultad=${FILTER_SLUGS[filter]}`,
-		);
-		await page
-			.getByText(
-				filter === "pictogram"
-					? "Todavía no hay rompecabezas de pictogramas."
-					: `Todavía no hay rompecabezas de dificultad ${TIER_NAMES[filter]}.`,
-				{ exact: true },
-			)
-			.waitFor();
-		expect(
-			await page.getByRole("button", { name: "Aleatorio" }).isDisabled(),
-			`Aleatorio should be disabled when ${filter} is empty`,
-		);
-		console.log(`✔ archive explains an empty filter (${filter})`);
-	}
-	if (emptyFilters.length === 0)
-		console.log("· every filter has puzzles; empty copy not exercised");
+	for (const filter of ARCHIVE_FILTERS)
+		for (const month of months) {
+			await page.goto(`${ORIGIN}${BASE}/archivo?mes=${month}`);
+			await filters.getByRole("button", { name: chipFor(filter) }).click();
+			await page.waitForURL(
+				(url) =>
+					url.searchParams.get("dificultad") === FILTER_SLUGS[filter] &&
+					url.searchParams.get("mes") === month,
+			);
+			await expectFiltered(filter, month, `in ${month} after a tap`);
+			await page.reload();
+			await expectFiltered(filter, month, `in ${month} after a reload`);
+			// `Aleatorio` picks from every month, also when the one in sight has none.
+			if (listedUnder[filter].length === 0) {
+				expect(
+					await random.isDisabled(),
+					`Aleatorio should be disabled when ${filter} is empty`,
+				);
+				continue;
+			}
+			shot = await snap(page, "archive-filter.png", "screen");
+			await random.click();
+			await page.waitForURL(/\/rompecabezas\/\d+$/);
+			const openedId = Number(page.url().split("/").pop());
+			expect(
+				listedUnder[filter].some((p) => p.id === openedId),
+				`Aleatorio under ${filter} should open one of its puzzles, opened #${openedId}`,
+			);
+		}
 	// An unknown value means no filter.
 	await page.goto(`${ORIGIN}${BASE}/archivo?dificultad=brutal`);
 	await filters.getByRole("button", { name: "Todos", pressed: true }).waitFor();
-	expect(
-		(await archiveRows.count()) === playable.length,
-		"an unknown dificultad value should list every puzzle",
-	);
+	await expectArchiveDays(page, playable, lastDay, "under an unknown filter");
 	console.log(
 		`✔ archive filters by tier and by pictograms through the URL (${shot})`,
 	);
@@ -1262,8 +1337,8 @@ async function pictogramArchive(browser: Browser, special: PictogramPuzzle) {
 	page.on("request", (request) => {
 		if (request.resourceType() === "font") fonts.push(request.url());
 	});
-	await page.goto(`${ORIGIN}${BASE}/archivo`);
-	const rows = page.getByRole("list", { name: "Rompecabezas" });
+	await page.goto(archiveOf(special));
+	const rows = archiveList(page);
 	const row = rows.getByRole("link", {
 		name: new RegExp(`^Rompecabezas #${special.id}(?!\\d)`),
 	});
@@ -1274,7 +1349,8 @@ async function pictogramArchive(browser: Browser, special: PictogramPuzzle) {
 	expect(
 		(await rows
 			.getByRole("img", { name: "Pictogramas", exact: true })
-			.count()) === playable.filter((p) => p.tiles === "pictogram").length,
+			.count()) ===
+			inMonth(listedUnder.pictogram, monthOf(special.date)).length,
 		"only pictogram puzzles should carry the icon",
 	);
 	await page.evaluate(() => document.fonts.ready);
@@ -1309,14 +1385,13 @@ function savedGame(p: Puzzle, state: ArchiveState): [string, string][] {
 	];
 }
 
-/** Everything wrong with the archive's layout right now: text broken over two lines, parts outside their row or on top of each other, filter chips cut off or too small to tap. */
+/** Everything wrong with the archive's layout right now: text broken over two lines, a day's title that runs into the rows, parts outside their row or on top of each other, filter chips cut off or too small to tap. */
 function archiveLayoutProblems(): string[] {
 	const problems: string[] = [];
 	const filters = document.querySelector("fieldset") as HTMLElement;
-	// The list's width, not the fieldset's: a fieldset grows with chips that do not wrap.
-	const area = (
-		document.querySelector('ol[aria-label="Rompecabezas"]') as HTMLElement
-	).getBoundingClientRect();
+	const list = filters.parentElement as HTMLElement;
+	// The section's width, not the fieldset's: a fieldset grows with chips that do not wrap.
+	const area = list.getBoundingClientRect();
 	const chips = [...filters.querySelectorAll("button")].map((el) => {
 		const text = document.createRange();
 		text.selectNodeContents(el);
@@ -1353,9 +1428,32 @@ function archiveLayoutProblems(): string[] {
 			)
 				report(`runs into "${other.name}"`);
 	});
-	for (const link of document.querySelectorAll<HTMLElement>(
-		'ol[aria-label="Rompecabezas"] a',
-	)) {
+	const fontSize = (el: Element) =>
+		Number.parseFloat(getComputedStyle(el).fontSize);
+	const heading = list.querySelector("h2") as HTMLElement;
+	let above = filters.getBoundingClientRect().bottom;
+	for (const title of list.querySelectorAll("h3")) {
+		const report = (what: string) =>
+			problems.push(`day title "${title.textContent}" ${what}`);
+		const rows = title.nextElementSibling as HTMLElement;
+		const text = document.createRange();
+		text.selectNodeContents(title);
+		const box = text.getBoundingClientRect();
+		if (
+			box.height >
+			Number.parseFloat(getComputedStyle(title).lineHeight) * 1.5
+		)
+			report("breaks over two lines");
+		if (box.left < area.left - 0.5 || box.right > area.right + 0.5)
+			report("leaves the list");
+		if (box.top < above) report("runs into what is above it");
+		if (box.bottom > rows.getBoundingClientRect().top)
+			report("runs into its rows");
+		if (fontSize(title) >= fontSize(heading))
+			report("is as large as the page's other headings");
+		above = rows.getBoundingClientRect().bottom;
+	}
+	for (const link of list.querySelectorAll<HTMLElement>("ol a")) {
 		const row = link.getBoundingClientRect();
 		const style = getComputedStyle(link);
 		const left = row.left + Number.parseFloat(style.paddingLeft);
@@ -1509,15 +1607,7 @@ async function dailyPuzzlesJourney(browser: Browser) {
 		await page.goto(`${ORIGIN}${BASE}/archivo`);
 		await page.getByRole("table").waitFor();
 		const open = playable.filter((p) => isOpen(p, day));
-		const rows = page
-			.getByRole("list", { name: "Rompecabezas" })
-			.getByRole("listitem");
-		expect(
-			(await rows.count()) === open.length &&
-				(await rows.getByText("Hoy", { exact: true }).count()) ===
-					(isFilled ? shown.length : 0),
-			`the archive should list what is open on ${dateOf(day)} and mark that day's puzzles`,
-		);
+		await expectArchiveDays(page, open, day, `on ${dateOf(day)}`);
 		const linked = await page
 			.locator('main a[href*="/rompecabezas/"]')
 			.evaluateAll((links) =>
@@ -1636,6 +1726,8 @@ async function midnightJourney(browser: Browser) {
 				"a day should not open before midnight",
 			);
 			await day.getByRole("link").waitFor();
+			const open = playable.filter((p) => isOpen(p, lastDay));
+			await expectArchiveDays(archive, open, lastDay, "after midnight");
 		},
 	];
 	await Promise.all(checks.map((check) => check()));
@@ -1925,6 +2017,185 @@ async function calendarJourney(browser: Browser) {
 	await context.close();
 }
 
+/** Init script: every place where the archive has been painted, in order, since it was last emptied. A jump or an animation leaves more than one. */
+function recordPlaces() {
+	const places: number[] = [];
+	(window as unknown as PlacesWindow).places = places;
+	const look = () => {
+		if (document.querySelector("#open-puzzles") && places.at(-1) !== scrollY)
+			places.push(scrollY);
+		requestAnimationFrame(look);
+	};
+	look();
+}
+type PlacesWindow = Window & { places: number[] };
+
+/**
+ * The archive opens on today's block, scrolled as little as that takes, in one
+ * go and without touching the focus. Once it is open, or when the player comes
+ * back to it, it stays where the player left it.
+ */
+async function archiveOpeningJourney(browser: Browser) {
+	const date = dateOf(lastDay);
+	const month = monthOf(date);
+	const other = dates.map(monthOf).find((m) => m !== month);
+	const without = ARCHIVE_FILTERS.find(
+		(filter) => !listedUnder[filter].some((p) => p.date === date),
+	);
+	const open = async (options: Parameters<Browser["newContext"]>[0]) => {
+		const context = await browser.newContext(options);
+		await context.addInitScript(recordPlaces);
+		const page = watched(await context.newPage());
+		const block = page.locator(`div:has(> #day-${date})`);
+		return {
+			page,
+			block,
+			/** Where the archive is, once it has been left alone for a while, and what it did to get there. */
+			settled: async () => {
+				await archiveList(page).waitFor();
+				await sleep(300);
+				return page.evaluate(() => ({
+					y: scrollY,
+					places: (window as unknown as PlacesWindow).places.splice(0),
+					focus: document.activeElement?.textContent ?? "",
+					isBody: document.activeElement === document.body,
+				}));
+			},
+			/** A tap that scrolls nothing itself, as `click` would. */
+			tap: (target: Locator) =>
+				target.evaluate((el) => (el as HTMLElement).click()),
+		};
+	};
+	type Visit = Awaited<ReturnType<typeof open>>;
+	const expectStill = async (
+		{ settled }: Visit,
+		expected: number,
+		when: string,
+	) => {
+		const { y, places } = await settled();
+		expect(
+			Math.abs(y - expected) <= 1 && places.length <= 1,
+			`the archive should stay at ${expected} ${when}, went through ${places.join(", ")} to ${y}`,
+		);
+	};
+	const expectOnToday = async (visit: Visit, how: string) => {
+		const { y, places, ...focus } = await visit.settled();
+		const { top, bottom, height } = await visit.block.evaluate((el) => {
+			const { top, bottom } = el.getBoundingClientRect();
+			return { top, bottom, height: innerHeight };
+		});
+		const MARGIN = 16;
+		const needed = Math.max(0, y + bottom + MARGIN - height);
+		expect(
+			top >= 0 && Math.abs(y - needed) <= 1,
+			`today's block should be in sight, ${how}, after scrolling ${needed}, got ${y} with the block from ${top} to ${bottom} of ${height}`,
+		);
+		expect(
+			places.length === 1,
+			`the archive should be painted in one place only, ${how}, got ${places.join(", ")}`,
+		);
+		return { y, ...focus };
+	};
+
+	const sizes = [
+		{ width: 320, height: 568 },
+		PHONE,
+		// The calendar and today's block both fit.
+		{ width: 1280, height: 1400 },
+	];
+	const visit = async (viewport: (typeof sizes)[number]) => {
+		const visit = await open({
+			viewport,
+			reducedMotion: viewport === PHONE ? "reduce" : "no-preference",
+		});
+		const { page, tap, settled } = visit;
+		const size = `at ${viewport.width}x${viewport.height}`;
+		await page.goto(`${ORIGIN}${BASE}/`);
+		await dailyHeading(page, todayId(lastDay)).waitFor();
+		await page.getByRole("link", { name: "Archivo", exact: true }).click();
+		const { y, focus } = await expectOnToday(visit, `from a link ${size}`);
+		expect(focus === "Archivo", `the focus should stay on the link ${size}`);
+		for (const query of ["", "?spa"]) {
+			await page.goto(`${ORIGIN}${BASE}/archivo${query}`);
+			const { isBody } = await expectOnToday(visit, `at its address ${size}`);
+			expect(isBody, `opening the archive should focus nothing ${size}`);
+		}
+
+		// Open, it only goes where the player takes it.
+		const chips = page.getByRole("group", { name: "Filtrar rompecabezas" });
+		for (const filter of [...ARCHIVE_FILTERS.map(chipFor), "Todos"]) {
+			await tap(chips.getByRole("button", { name: filter }));
+			await expectStill(visit, y, `after a tap on ${filter} ${size}`);
+		}
+		const back = other && other < month ? "Mes anterior" : "Mes siguiente";
+		const forth = back === "Mes anterior" ? "Mes siguiente" : "Mes anterior";
+		if (other)
+			for (const step of [back, forth]) {
+				await tap(page.getByRole("button", { name: step }));
+				await expectStill(visit, y, `after a tap on ${step} ${size}`);
+			}
+
+		// Back from a puzzle, and after a reload, it is where the player left it.
+		const last = archiveList(page).getByRole("link").last();
+		await last.scrollIntoViewIfNeeded();
+		const { y: left } = await settled();
+		await tap(last);
+		await page.getByLabel("Tablero").waitFor();
+		await page.goBack();
+		await expectStill(visit, left, `back from a puzzle ${size}`);
+		// Every page below comes from the shell, as from the service worker: Pages redirects `/archivo`, and with that a reload loses its place in the history.
+		await page.goto(`${ORIGIN}${BASE}/archivo?spa`);
+		await last.scrollIntoViewIfNeeded();
+		const { y: before } = await settled();
+		await page.reload();
+		await expectStill(visit, before, `after a reload ${size}`);
+
+		// Without today's block it stays at the top, also when the block comes up later.
+		if (without) {
+			await page.goto(
+				`${ORIGIN}${BASE}/archivo?spa&dificultad=${FILTER_SLUGS[without]}`,
+			);
+			await expectStill(visit, 0, `with today filtered out ${size}`);
+			expect((await visit.block.count()) === 0, `${without} should hide today`);
+			await tap(chips.getByRole("button", { name: "Todos" }));
+			await visit.block.waitFor();
+			await expectStill(visit, 0, `with today back in the list ${size}`);
+		}
+		if (other) {
+			await page.goto(`${ORIGIN}${BASE}/archivo?spa&mes=${other}`);
+			await expectStill(visit, 0, `in another month ${size}`);
+			await tap(page.getByRole("button", { name: forth }));
+			await visit.block.waitFor();
+			await expectStill(visit, 0, `on the way to this month ${size}`);
+			await tap(
+				calendarDay(
+					page,
+					dates.find((d) => monthOf(d) === month) as string,
+				).getByRole("link"),
+			);
+			await page.getByLabel("Tablero").waitFor();
+			await page.goBack();
+			await visit.block.waitFor();
+			await expectStill(visit, 0, `back from a day of the calendar ${size}`);
+			await page.reload();
+			await visit.block.waitFor();
+			await expectStill(visit, 0, `after reloading that ${size}`);
+		}
+		await page.context().close();
+		return y;
+	};
+	const scrolled = await Promise.all(sizes.map(visit));
+	expect(
+		(scrolled[0] as number) > 0 && scrolled.at(-1) === 0,
+		`a phone should scroll to today and a tall screen should not, got ${scrolled.join(", ")}`,
+	);
+	console.log(
+		`✔ the archive opens on today's block, once, and stays where the player leaves it (scrolled ${sizes.map(({ width, height }, i) => `${scrolled[i]} at ${width}x${height}`).join(", ")})`,
+	);
+	if (!without) console.log("· no filter hides today's puzzles; not exercised");
+	if (!other) console.log("· every puzzle is in one month; not exercised");
+}
+
 /** Games and stats saved before puzzles had dates still count: they are in the calendar, also the one of a puzzle that was open and is locked again, and the streak goes on. */
 async function oldSavesJourney(browser: Browser) {
 	const past = playable.filter((p) => dayOf(p.date) < lastDay);
@@ -2021,16 +2292,16 @@ async function themeJourneys(browser: Browser) {
 		page.on("request", (request) => {
 			if (request.resourceType() === "font") fonts.push(request.url());
 		});
-		await page.goto(`${ORIGIN}${BASE}/archivo`);
-		const list = page.getByRole("list", { name: "Rompecabezas" });
+		const list = archiveList(page);
 		const rowOf = (p: Puzzle) =>
 			list.getByRole("link", {
 				name: new RegExp(`^Rompecabezas #${p.id}(?!\\d)`),
 			});
 		const background = (p: Puzzle) =>
 			rowOf(p).evaluate((el) => getComputedStyle(el).backgroundColor);
-		const plain = playable.find((p) => !p.theme);
-		for (const p of themed) {
+		for (const p of themed.toReversed()) {
+			await page.goto(archiveOf(p));
+			const plain = inMonth(playable, monthOf(p.date)).find((q) => !q.theme);
 			await expectTheme(rowOf(p), p, false);
 			expect(
 				!plain || (await background(p)) !== (await background(plain)),
@@ -2078,9 +2349,10 @@ async function themeJourneys(browser: Browser) {
 
 /**
  * Nothing in the archive overflows, from a narrow phone to a desktop: the
- * calendar, the filter chips, and the rows in every status, on every kind of puzzle, with and
- * without `Hoy`, with their own number and a three-digit one, in light and dark
- * mode, where a theme's icon sits on a wider disc.
+ * calendar, the filter chips, the days' titles, with and without `Hoy`, and the
+ * rows in every status, on every kind of puzzle, with their own texts and with a
+ * three-digit number under the longest day, in light and dark mode, where a
+ * theme's icon sits on a wider disc.
  */
 async function archiveLayoutJourney(browser: Browser) {
 	// One puzzle per kind of mark, with and without each theme, takes its turn as today's.
@@ -2108,30 +2380,35 @@ async function archiveLayoutJourney(browser: Browser) {
 				},
 				playable.flatMap((p) => savedGame(p, state)),
 			);
-			const list = page.getByRole("list", { name: "Rompecabezas" });
+			const list = archiveList(page);
 			for (const sample of samples) {
 				await page.clock.setFixedTime(noonOf(dayOf(sample.date)));
 				await page.goto(`${ORIGIN}${BASE}/archivo`);
 				await list
+					.getByRole("list", { name: `${longDayName(sample.date)} Hoy` })
 					.getByRole("link", {
 						name: new RegExp(`^Rompecabezas #${sample.id}(?!\\d)`),
 					})
-					.getByText("Hoy", { exact: true })
 					.waitFor();
 				expect(
 					(await list
 						.getByText(ARCHIVE_STATES[state], { exact: false })
 						.count()) ===
-						playable.filter((p) => isOpen(p, dayOf(sample.date))).length,
+						inMonth(playable, monthOf(sample.date)).filter((p) =>
+							isOpen(p, dayOf(sample.date)),
+						).length,
 					`every row should read ${ARCHIVE_STATES[state]}`,
 				);
-				for (const digits of ["own", "three"] as const) {
-					if (digits === "three")
-						await list.getByRole("link").evaluateAll((links) => {
-							for (const link of links) {
+				for (const texts of ["own", "longest"] as const) {
+					if (texts === "longest")
+						await list.evaluate((all) => {
+							for (const link of all.querySelectorAll("ol a")) {
 								const number = link.firstElementChild?.firstElementChild;
 								if (number) number.textContent = "Rompecabezas #888";
 							}
+							for (const { firstChild } of all.querySelectorAll("h3"))
+								if (firstChild)
+									firstChild.textContent = "miércoles 30 de septiembre";
 						});
 					for (const width of [320, 360, PHONE.width, 768, 1280]) {
 						await page.setViewportSize({ width, height: 700 });
@@ -2150,7 +2427,7 @@ async function archiveLayoutJourney(browser: Browser) {
 		}),
 	);
 	console.log(
-		`✔ no archive row, filter chip or calendar day overflows from 320px up (${states.length} states x ${samples.length} kinds of puzzle, with and without Hoy, three-digit numbers, light and dark)`,
+		`✔ no archive row, day title, filter chip or calendar day overflows from 320px up (${states.length} states x ${samples.length} kinds of puzzle, with and without Hoy, three-digit numbers, light and dark)`,
 	);
 }
 
@@ -2287,7 +2564,7 @@ async function replacedPuzzleJourney(browser: Browser) {
 		},
 		[`conexiones:puzzle:${puzzle.id}`, saved[1]] as const,
 	);
-	await page.goto(`${ORIGIN}${BASE}/archivo`);
+	await page.goto(archiveOf(puzzle));
 	await page
 		.getByRole("link", {
 			name: new RegExp(`^Rompecabezas #${puzzle.id}(?!\\d)`),
@@ -2578,7 +2855,7 @@ async function tipsJourney(browser: Browser) {
 	await page.reload();
 	await expectTips(page, 0, all);
 	await expectPair(page, puzzle, yellow);
-	await page.goto(`${ORIGIN}${BASE}/archivo`);
+	await page.goto(archiveOf(puzzle));
 	await page
 		.getByRole("link", {
 			name: new RegExp(`^Rompecabezas #${puzzle.id}(?!\\d)`),
@@ -3480,11 +3757,24 @@ async function offlineJourney(browser: Browser) {
 	console.log("✔ words, pictograms, tips and the win sound work offline");
 
 	// Unknown URLs, filters and links that never had a file behave as they do online.
-	await page.goto(`${pages.origin}${BASE}/archivo?dificultad=media`);
-	await untilCount(
-		page.getByRole("list", { name: "Rompecabezas" }).getByRole("listitem"),
-		byTier.medium.length,
-		"the filtered archive offline",
+	const month = monthOf(dateOf(lastDay));
+	await page.goto(
+		`${pages.origin}${BASE}/archivo?mes=${month}&dificultad=media`,
+	);
+	const expectMedium = (when: string) =>
+		expectArchiveDays(page, byTier.medium, nextDay, when, month);
+	await expectMedium("under medium offline");
+	const last = archiveList(page).getByRole("link").last();
+	await last.scrollIntoViewIfNeeded();
+	const { y: before } = await boxOf(last);
+	// The page hears of a scroll in the next frame.
+	await sleep(300);
+	await page.reload();
+	await expectMedium("after a reload offline");
+	const { y: after } = await boxOf(last);
+	expect(
+		Math.abs(before - after) <= 1,
+		`a reload should keep the player's place in the archive, went from ${before} to ${after}`,
 	);
 	await page
 		.locator("nav a.active")
@@ -3718,7 +4008,7 @@ async function fullPhoneJourney(browser: Browser) {
 	pages.site = next.site;
 	const page = await open("/");
 	await dailyHeading(page, next.puzzle.id).waitFor();
-	await page.goto(`${origin}${BASE}/archivo`);
+	await page.goto(`${origin}${BASE}/archivo?mes=${monthOf(next.puzzle.date)}`);
 	await page
 		.getByRole("link", {
 			name: new RegExp(`^Rompecabezas #${next.puzzle.id}(?!\\d)`),

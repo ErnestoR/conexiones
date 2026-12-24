@@ -1,7 +1,7 @@
 import { type Puzzle, playablePuzzles, puzzleSchema } from "./schema";
 
 /**
- * Every puzzle file in `puzzles/`, sorted by name: the archive's order.
+ * Every puzzle file in `puzzles/`, sorted by name, so by number.
  * `pnpm validate:puzzles` (part of `pnpm check`) guarantees the files parse.
  */
 const files = import.meta.glob("../../puzzles/*.json", {

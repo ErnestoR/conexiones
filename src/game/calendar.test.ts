@@ -1,11 +1,13 @@
 import { describe, expect, it } from "vitest";
 import {
 	dayName,
+	hasMonth,
 	isMonth,
 	longDayName,
 	monthName,
 	monthOf,
 	nextMonth,
+	shownMonth,
 	weeksOf,
 } from "./calendar";
 
@@ -56,6 +58,37 @@ describe("a month", () => {
 		expect(nextMonth("2026-12")).toBe("2027-01");
 		expect(nextMonth("2027-01", -1)).toBe("2026-12");
 		expect(monthOf("2027-01-06")).toBe("2027-01");
+	});
+});
+
+describe("the months of the archive", () => {
+	const dates = ["2027-02-03", "2026-12-24", "2026-12-01"];
+	const shown = (asked: string | undefined, now: string) =>
+		shownMonth(dates, asked, now);
+
+	it("go from the first puzzle to the last, or to the current month", () => {
+		const has = (month: string, now: string) => hasMonth(dates, month, now);
+		expect(has("2026-11", "2026-12")).toBe(false);
+		expect(has("2026-12", "2026-12")).toBe(true);
+		// No puzzle of its own, but between two that have one.
+		expect(has("2027-01", "2026-12")).toBe(true);
+		expect(has("2027-02", "2026-12")).toBe(true);
+		expect(has("2027-03", "2026-12")).toBe(false);
+		expect(has("2027-03", "2027-03")).toBe(true);
+		expect(has("2026-10", "2026-10")).toBe(false);
+	});
+
+	it("start with the current one, unless another is asked for", () => {
+		expect(shown(undefined, "2026-12")).toBe("2026-12");
+		expect(shown("2027-02", "2026-12")).toBe("2027-02");
+		expect(shown("2027-03", "2026-12")).toBe("2026-12");
+		expect(shown(undefined, "2027-05")).toBe("2027-05");
+	});
+
+	it("start with the first puzzle on a clock set before it", () => {
+		expect(shown(undefined, "2026-10")).toBe("2026-12");
+		expect(shown("2026-10", "2026-10")).toBe("2026-12");
+		expect(shownMonth([], undefined, "2026-10")).toBe("2026-10");
 	});
 });
 

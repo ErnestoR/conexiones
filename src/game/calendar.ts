@@ -17,6 +17,31 @@ export function nextMonth(month: Month, step: 1 | -1 = 1): Month {
 	return first.toISOString().slice(0, 7);
 }
 
+/** Whether the archive goes as far as a month: from the first one with a puzzle to the last, or to the current one when that is later. */
+export function hasMonth(
+	dates: readonly string[],
+	month: Month,
+	now: Month,
+): boolean {
+	const months = dates.map(monthOf);
+	return (
+		months.some((other) => other <= month) &&
+		(month <= now || months.some((other) => other >= month))
+	);
+}
+
+/** The month the archive shows: the one asked for, if it goes that far, or the current one. A clock set before the first puzzle shows where they begin. */
+export function shownMonth(
+	dates: readonly string[],
+	asked: Month | undefined,
+	now: Month,
+): Month {
+	const month = [asked, now].find(
+		(month) => month !== undefined && hasMonth(dates, month, now),
+	);
+	return month ?? dates.map(monthOf).sort()[0] ?? now;
+}
+
 /** The weeks of a month, Sunday first as on a Mexican calendar; null where the week belongs to another month. */
 export function weeksOf(month: Month): (string | null)[][] {
 	const first = dayOf(`${month}-01`);
