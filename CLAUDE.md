@@ -56,6 +56,8 @@ licenses/             third-party licenses: Noto Emoji (SIL OFL 1.1)
 .github/workflows/    CI on pull requests, Pages deploy on push to main (schedules new puzzles and commits their days)
 ```
 
+Before changing how the site, saves, daily schedule, generator, pictograms or tips work, read the matching record in `docs/adr/` (the file names state the decisions); add one when a choice is surprising or hard to undo, as [its README](./docs/adr/README.md) says.
+
 ## Rules
 
 Each rule names what enforces it, as pstack's `correct` skill asks. "Judgment" means nothing fails when the rule is skipped. When an agent breaks a judgment rule twice, add a check (type, lint, test, script) instead of more prose, and update this table.
