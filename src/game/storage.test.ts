@@ -1,5 +1,14 @@
-import { describe, expect, it } from "vitest";
-import { EMPTY_STATS, recordResult } from "./storage";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+	EMPTY_STATS,
+	loadGame,
+	loadSoundOn,
+	loadStats,
+	recordResult,
+	saveGame,
+	saveSoundOn,
+	saveStats,
+} from "./storage";
 
 describe("recordResult", () => {
 	it("counts games and builds a streak from consecutive daily wins", () => {
@@ -55,5 +64,55 @@ describe("recordResult", () => {
 		const twice = recordResult(once, { won: true, dailyDay: 3 });
 		expect(twice.currentStreak).toBe(1);
 		expect(twice.lastWonDay).toBe(3);
+	});
+});
+
+describe("the sound switch", () => {
+	const saved = new Map<string, string>();
+	beforeEach(() => {
+		saved.clear();
+		vi.stubGlobal("window", {
+			localStorage: {
+				getItem: (key: string) => saved.get(key) ?? null,
+				setItem: (key: string, value: string) => saved.set(key, value),
+			},
+		});
+	});
+	afterEach(() => vi.unstubAllGlobals());
+
+	it("is on by default and remembers what the player chose", () => {
+		expect(loadSoundOn()).toBe(true);
+		saveSoundOn(false);
+		expect(loadSoundOn()).toBe(false);
+		saveSoundOn(true);
+		expect(loadSoundOn()).toBe(true);
+	});
+
+	it("falls back to on when the saved value is broken", () => {
+		for (const raw of ["", "nope", "0", '"false"', "{}"]) {
+			saved.set("conexiones:sound", raw);
+			expect(loadSoundOn()).toBe(true);
+		}
+	});
+
+	it("leaves progress and stats alone", () => {
+		const game = { v: 1, order: ["a"], guesses: [["a"]], recorded: true };
+		const stats = { ...EMPTY_STATS, played: 7, won: 5, maxStreak: 3 };
+		saveGame(3, { ...game, v: 1 });
+		saveStats(stats);
+		saveSoundOn(false);
+		saveSoundOn(true);
+		expect(loadGame(3)).toEqual(game);
+		expect(loadStats()).toEqual(stats);
+	});
+
+	it("is on, and does not throw, without localStorage", () => {
+		vi.stubGlobal("window", {
+			get localStorage() {
+				throw new Error("blocked");
+			},
+		});
+		saveSoundOn(false);
+		expect(loadSoundOn()).toBe(true);
 	});
 });

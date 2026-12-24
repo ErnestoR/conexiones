@@ -8,6 +8,7 @@ import {
 import type { Stats } from "~/game/storage";
 import { DifficultyIndicator } from "./DifficultyIndicator";
 import { DIFFICULTY_CLASSES } from "./levels";
+import { SoundSwitch } from "./SoundSwitch";
 
 interface EndScreenProps {
 	won: boolean;
@@ -19,6 +20,8 @@ interface EndScreenProps {
 	/** Glyph names of a pictogram puzzle, listed next to each glyph so players learn them; null on a text puzzle. */
 	labels: Readonly<Record<string, string>> | null;
 	stats: Stats | null;
+	soundOn: boolean;
+	onToggleSound: () => void;
 	onShare: () => void;
 	onClose: () => void;
 }
@@ -73,6 +76,8 @@ export function EndScreen({
 	groups,
 	labels,
 	stats,
+	soundOn,
+	onToggleSound,
 	onShare,
 	onClose,
 }: EndScreenProps) {
@@ -81,10 +86,16 @@ export function EndScreen({
 			<section
 				aria-labelledby="end-title"
 				aria-modal="true"
-				className="animate-pop max-h-[92dvh] w-full max-w-sm overflow-y-auto rounded-2xl bg-stone-50 p-6 text-center shadow-xl motion-reduce:animate-none dark:bg-stone-900"
+				className="animate-pop relative max-h-[92dvh] w-full max-w-sm overflow-y-auto rounded-2xl bg-stone-50 p-6 text-center shadow-xl motion-reduce:animate-none dark:bg-stone-900"
 				role="dialog"
 			>
-				<h2 className="text-2xl font-black" id="end-title">
+				<SoundSwitch
+					className="absolute top-2 right-2"
+					on={soundOn}
+					onToggle={onToggleSound}
+				/>
+				{/* The padding keeps a long title clear of the switch. */}
+				<h2 className="px-6 text-2xl font-black text-balance" id="end-title">
 					{title(won, mistakes)}
 				</h2>
 				<p className="mt-1 flex flex-wrap items-center justify-center gap-x-2 text-stone-600 dark:text-stone-400">

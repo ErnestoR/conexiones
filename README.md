@@ -10,6 +10,7 @@ Juega en <https://ernestor.github.io/conexiones/>.
 - Tienes cuatro errores. Si tres de cuatro palabras son correctas verás **¡Casi!**.
 - Los colores indican la dificultad: amarillo (fácil), verde, azul y morado (difícil).
 - En **Archivo** están todos los rompecabezas anteriores y un botón **Aleatorio**.
+- Al ganar se oye estallar un cañón de confeti y después una melodía corta. El botón del altavoz, junto a **¿Cómo se juega?** y en la pantalla final, apaga o enciende el sonido.
 - Algunos rompecabezas son especiales de **pictogramas**: las 16 fichas son dibujos en lugar de palabras. Los grupos se arman por lo que muestran o por sus nombres en español, que aparecen al terminar.
 
 ## Desarrollo
