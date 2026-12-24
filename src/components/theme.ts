@@ -25,14 +25,17 @@ export function themeColors(theme: ThemeId): CSSProperties {
 /** Hover of an archive row without a theme. */
 export const PLAIN_ROW = "hover:bg-stone-100 dark:hover:bg-stone-800";
 
-/** Background of a puzzle's archive row: its theme's tint, and the ribbon if it has one. */
-export function archiveRow(theme: ThemeId | undefined): {
+interface Look {
 	className: string;
 	style?: CSSProperties;
-} {
+}
+
+/** The tint of what belongs to a theme, an archive row or a calendar day, or the plain look without one. */
+export function themeTint(theme: ThemeId | undefined): Look {
 	if (!theme) return { className: PLAIN_ROW };
 	return {
-		className: `bg-(--row-light) hover:bg-(--row-light-hover) dark:bg-(--row-dark) dark:hover:bg-(--row-dark-hover) ${THEMES[theme].ribbon ? "gift-ribbon" : ""}`,
+		className:
+			"bg-(--row-light) hover:bg-(--row-light-hover) dark:bg-(--row-dark) dark:hover:bg-(--row-dark-hover)",
 		style: {
 			...themeColors(theme),
 			"--row-light": rowWash(theme, "light", "rest"),
@@ -41,6 +44,13 @@ export function archiveRow(theme: ThemeId | undefined): {
 			"--row-dark-hover": rowWash(theme, "dark", "hover"),
 		} as CSSProperties,
 	};
+}
+
+/** Background of a puzzle's archive row: its theme's tint, and the ribbon if it has one. */
+export function archiveRow(theme: ThemeId | undefined): Look {
+	const { className, ...look } = themeTint(theme);
+	const ribbon = theme && THEMES[theme].ribbon ? " gift-ribbon" : "";
+	return { className: className + ribbon, ...look };
 }
 
 /** Accessible name and tooltip of the theme's icon. */

@@ -5,9 +5,10 @@ import {
 	FILTER_SLUGS,
 	type TileKind,
 } from "~/data/schema";
+import type { Month } from "./calendar";
 
-/** The archive's search params: `?dificultad=<slug>`, or nothing for every puzzle. */
-export type ArchiveSearch = { dificultad?: string };
+/** The archive's search params: `?dificultad=<slug>`, or nothing for every puzzle, and `?mes=2026-12`, or nothing for this month's calendar. */
+export type ArchiveSearch = { dificultad?: string; mes?: Month };
 
 /** The URL of a filter. */
 export function archiveSearch(filter: ArchiveFilter | null): ArchiveSearch {

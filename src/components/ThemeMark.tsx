@@ -6,16 +6,26 @@ interface ThemeMarkProps {
 	theme: ThemeId;
 	/** Print the theme's name next to the icon. */
 	showLabel?: boolean;
+	/** Small enough for a day of the calendar. */
+	small?: boolean;
 }
 
+const SIZE = "size-[18px] dark:-mx-0.5 dark:-my-px dark:size-[26px] dark:p-1";
+const SMALL_SIZE =
+	"size-3.5 dark:p-[2px] min-[380px]:dark:size-[18px] min-[380px]:dark:p-[3px]";
+
 /**
- * What marks an event puzzle: its theme's icon in the theme's color, on a small
+ * What marks a themed puzzle: its theme's icon in the theme's color, on a small
  * disc in dark mode, as Noto Emoji draws it (SIL OFL 1.1,
  * licenses/noto-emoji-OFL-1.1.txt), inlined so that no page loads the font for
  * it. One `img` for assistive tech, named `Tema: <name>`, which is also the
  * hover tooltip.
  */
-export function ThemeMark({ theme, showLabel = false }: ThemeMarkProps) {
+export function ThemeMark({
+	theme,
+	showLabel = false,
+	small = false,
+}: ThemeMarkProps) {
 	const { viewBox, path } = icons[theme];
 	const label = themeLabel(theme);
 	return (
@@ -29,7 +39,7 @@ export function ThemeMark({ theme, showLabel = false }: ThemeMarkProps) {
 		>
 			<svg
 				aria-hidden="true"
-				className="icon-bold size-[18px] text-(--theme-light) dark:-mx-0.5 dark:-my-px dark:size-[26px] dark:rounded-full dark:bg-(--theme-light) dark:p-1 dark:text-(--theme-dark)"
+				className={`icon-bold text-(--theme-light) dark:rounded-full dark:bg-(--theme-light) dark:text-(--theme-dark) ${small ? SMALL_SIZE : SIZE}`}
 				fill="currentColor"
 				viewBox={viewBox}
 			>

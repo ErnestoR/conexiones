@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { DIFFICULTIES } from "~/data/schema";
+import type { StreakDay } from "./daily";
 import { TIP_KINDS } from "./tips";
 
 const PREFIX = "conexiones:";
@@ -21,7 +22,7 @@ const statsSchema = z.object({
 	won: z.number().int().nonnegative(),
 	currentStreak: z.number().int().nonnegative(),
 	maxStreak: z.number().int().nonnegative(),
-	/** Day number of the last daily puzzle that was won, for streaks. */
+	/** Day number of the last day that was won, for streaks. */
 	lastWonDay: z.number().int().nullable(),
 });
 export type Stats = z.infer<typeof statsSchema>;
@@ -87,29 +88,36 @@ export function saveSoundOn(on: boolean): void {
 	write("sound", on);
 }
 
+/** A finished game that counts for the streak. */
+export interface DailyResult extends StreakDay {
+	/** Every puzzle of that day is finished, so this was the last chance to win it. */
+	over: boolean;
+}
+
 /**
- * Counts a finished game. Streaks only follow daily puzzles: a win on day N
- * extends a streak whose last win was day N-1, any loss resets it.
+ * Counts a finished game. Streaks only follow daily puzzles, by days: the first
+ * win of a day adds it to the streak when the day before it was won too, and a
+ * loss breaks the streak only once the day has no puzzle left to win it with.
+ * On a day with one puzzle that is: a win adds one, a loss resets.
  */
 export function recordResult(
 	stats: Stats,
-	result: { won: boolean; dailyDay: number | null },
+	{ won, daily }: { won: boolean; daily: DailyResult | null },
 ): Stats {
 	const next: Stats = {
 		...stats,
 		played: stats.played + 1,
-		won: stats.won + (result.won ? 1 : 0),
+		won: stats.won + (won ? 1 : 0),
 	};
-	if (result.dailyDay === null) return next;
-	if (!result.won) return { ...next, currentStreak: 0 };
-	if (stats.lastWonDay === result.dailyDay) return next;
-	const continues =
-		stats.lastWonDay !== null && result.dailyDay - stats.lastWonDay === 1;
+	const last = stats.lastWonDay ?? Number.NEGATIVE_INFINITY;
+	if (daily === null || last >= daily.day) return next;
+	if (!won) return daily.over ? { ...next, currentStreak: 0 } : next;
+	const continues = daily.before !== null && last >= daily.before;
 	const currentStreak = continues ? stats.currentStreak + 1 : 1;
 	return {
 		...next,
 		currentStreak,
 		maxStreak: Math.max(stats.maxStreak, currentStreak),
-		lastWonDay: result.dailyDay,
+		lastWonDay: daily.day,
 	};
 }

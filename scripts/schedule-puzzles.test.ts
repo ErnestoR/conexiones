@@ -2,125 +2,167 @@ import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import type { Rotation } from "../src/data/rotation";
-import { calendar, schedulePuzzles, writeRotation } from "./schedule-puzzles";
+import {
+	assignDays,
+	calendar,
+	type Entry,
+	fillDays,
+	readEntries,
+	writeDays,
+} from "./schedule-puzzles";
 
-const EIGHT = [1, 2, 3, 4, 5, 6, 7, 8];
-const FIRST: Rotation = {
-	entries: [{ from: "2026-12-23", start: 1, puzzles: EIGHT }],
-};
+const entry = (id: number, date: string | null, rest: Partial<Entry> = {}) => ({
+	id,
+	file: `${String(id).padStart(3, "0")}.json`,
+	type: "easy" as const,
+	themed: false,
+	date,
+	...rest,
+});
+const TODAY = "2026-12-24";
+const days = (entries: Entry[]) => entries.map(({ date }) => date);
 
-const NO_EVENTS = new Map<string, number>();
+describe("assignDays", () => {
+	const entries = [
+		entry(1, "2026-12-01"),
+		entry(2, "2026-12-30"),
+		entry(3, null, { themed: true }),
+		entry(4, null, { type: "medium" }),
+	];
 
-/** A puzzles/ folder; the schedule looks at the file names, `theme` and `date`. */
-function folder(
-	ids: number[],
-	rotation: Rotation,
-	themed: Record<number, object> = {},
-): string {
-	const dir = mkdtempSync(join(tmpdir(), "conexiones-schedule-"));
-	for (const id of ids)
-		writeFileSync(
-			join(dir, `${String(id).padStart(3, "0")}.json`),
-			JSON.stringify(themed[id] ?? {}),
-		);
-	writeRotation(dir, rotation);
-	return dir;
-}
-
-describe("schedulePuzzles", () => {
-	it("schedules the files without a day, never a placeholder, and does it once", () => {
-		const dir = folder([...EIGHT, 9, 10, 901], FIRST);
-		const deployed = schedulePuzzles(dir, new Date("2027-01-10T12:00-06:00"));
-		expect(deployed.added).toEqual([9, 10]);
-		expect(deployed.rotation.entries.at(-1)).toEqual({
-			from: "2027-01-12",
-			start: 9,
-			puzzles: [9, 10],
-		});
-		writeRotation(dir, deployed.rotation);
-		const again = schedulePuzzles(dir, new Date("2027-03-01T12:00-06:00"));
-		expect(again).toEqual({
-			rotation: deployed.rotation,
-			added: [],
-			events: NO_EVENTS,
-		});
+	it("gives the puzzles their days, also several on one", () => {
+		expect(
+			days(assignDays(entries, ["3=2026-12-25", "004=2026-12-25"], TODAY)),
+		).toEqual(["2026-12-01", "2026-12-30", "2026-12-25", "2026-12-25"]);
 	});
 
-	it("never schedules a themed puzzle, with a date or without", () => {
-		const themed = {
-			9: { theme: "navidad", date: "2026-12-25" },
-			10: { theme: "navidad" },
-		};
-		const goLive = new Date("2026-12-24T12:00-06:00");
-		const alone = schedulePuzzles(
-			folder([...EIGHT, 9, 10], FIRST, themed),
-			goLive,
-		);
-		expect(alone.added).toEqual([]);
-		// Nothing to record: the deploy commits only a rotation that changed.
-		expect(alone.rotation).toEqual(FIRST);
-		expect(alone.events).toEqual(new Map([["2026-12-25", 9]]));
-		const mixed = schedulePuzzles(
-			folder([...EIGHT, 9, 10, 11], FIRST, themed),
-			goLive,
-		);
-		expect(mixed.added).toEqual([11]);
-		expect(mixed.rotation.entries.at(-1)?.puzzles).toEqual([11]);
+	it("moves a puzzle that has not opened, and swaps two", () => {
+		expect(
+			days(assignDays(entries, ["2=2027-01-02", "3=2026-12-30"], TODAY)),
+		).toEqual(["2026-12-01", "2027-01-02", "2026-12-30", null]);
 	});
 
-	it("refuses a rotation that holds a themed puzzle", () => {
-		const dir = folder(EIGHT, FIRST, { 3: { theme: "navidad" } });
-		expect(() => schedulePuzzles(dir, new Date("2026-12-24T12:00Z"))).toThrow(
-			"puzzle 3 has a theme",
-		);
+	it.each([
+		[
+			"a day that is taken by its type",
+			["3=2026-12-30"],
+			"two easy puzzles: #2 and #3",
+		],
+		["a puzzle that has opened", ["1=2026-12-28"], "#1 opened on 2026-12-01"],
+		["a puzzle that does not exist", ["9=2026-12-28"], "no puzzle #9"],
+		["an impossible day", ["3=2026-02-30"], '"3=2026-02-30" is not'],
+		["a slip in the year", ["3=2025-12-26"], '"3=2025-12-26" is not'],
+		["something else", ["3"], '"3" is not'],
+		["one puzzle twice", ["3=2026-12-26", "3=2026-12-27"], "#3 is asked twice"],
+	])("refuses %s", (_, asked, message) => {
+		expect(() => assignDays(entries, asked, TODAY)).toThrow(message);
 	});
 
-	it("refuses to build on a broken rotation", () => {
-		expect(() =>
-			schedulePuzzles(folder([1, 2], FIRST), new Date("2027-01-10T12:00Z")),
-		).toThrow("puzzle 3 does not exist");
-	});
-
-	it("writes one value per line, the way Biome formats puzzles/", () => {
-		const dir = folder([1], {
-			entries: [{ from: "2026-12-23", start: 1, puzzles: [1] }],
-		});
-		expect(readFileSync(join(dir, "rotation.json"), "utf8")).toBe(
-			'{\n\t"entries": [\n\t\t{\n\t\t\t"from": "2026-12-23",\n\t\t\t"start": 1,\n\t\t\t"puzzles": [\n\t\t\t\t1\n\t\t\t]\n\t\t}\n\t]\n}\n',
+	it("says everything that is wrong at once", () => {
+		expect(() => assignDays(entries, ["9=x", "8=2027-01-01"], TODAY)).toThrow(
+			/"9=x"[\s\S]*#8/,
 		);
 	});
 });
 
-describe("calendar", () => {
-	it("runs from today until the newest puzzle has come up", () => {
-		expect(calendar(FIRST, NO_EVENTS, 5)).toEqual([
-			"2026-12-28  #6",
-			"2026-12-29  #7",
-			"2026-12-30  #8",
+describe("fillDays", () => {
+	it("gives each type its own first free day, in number order", () => {
+		const filled = fillDays(
+			[
+				entry(1, "2026-12-26"),
+				entry(2, null),
+				entry(3, null, { type: "pictogram" }),
+				entry(4, null),
+				entry(5, null, { type: "medium" }),
+			],
+			TODAY,
+		);
+		expect(days(filled)).toEqual([
+			"2026-12-26",
+			"2026-12-27",
+			"2026-12-26",
+			"2026-12-28",
+			"2026-12-26",
 		]);
-		expect(calendar(FIRST, NO_EVENTS, 8)).toHaveLength(14);
+		expect(fillDays(filled, TODAY)).toEqual(filled);
 	});
 
-	it("shows events on their day, and later ones after the last turn", () => {
-		const events = new Map([
-			["2027-01-06", 10],
-			["2026-12-25", 9],
-			["2026-01-06", 11],
+	it("does not guess a themed puzzle's day", () => {
+		expect(() => fillDays([entry(7, null, { themed: true })], TODAY)).toThrow(
+			"pnpm schedule:puzzles 7=<day>",
+		);
+	});
+});
+
+describe("the files", () => {
+	const puzzle = (id: number, rest: object = {}) => ({
+		id,
+		language: "es-MX",
+		difficulty: "medium",
+		...rest,
+		words: ["Uno", "Dos"],
+		groups: [],
+	});
+	const folder = (...puzzles: { id: number }[]) => {
+		const dir = mkdtempSync(join(tmpdir(), "conexiones-schedule-"));
+		for (const p of puzzles)
+			writeFileSync(
+				join(dir, `${String(p.id).padStart(3, "0")}.json`),
+				`${JSON.stringify(p, null, "\t")}\n`,
+			);
+		return dir;
+	};
+
+	it("are read by type, without the placeholders", () => {
+		const dir = folder(
+			puzzle(1, { tiles: "pictogram", date: "2026-12-01" }),
+			puzzle(2, { theme: "navidad" }),
+			puzzle(901),
+		);
+		expect(readEntries(dir)).toEqual([
+			entry(1, "2026-12-01", { type: "pictogram" }),
+			entry(2, null, { type: "medium", themed: true }),
 		]);
-		expect(calendar(FIRST, events, 1)).toEqual([
-			"2026-12-24  #2",
-			"2026-12-25  #9  event, instead of #3",
-			"2026-12-26  #4",
-			"2026-12-27  #5",
-			"2026-12-28  #6",
-			"2026-12-29  #7",
-			"2026-12-30  #8",
-			"2027-01-06  #10  event, instead of #7",
+	});
+
+	it("get the date before the words, and nothing else changes", () => {
+		const dir = folder(
+			puzzle(1, { theme: "navidad" }),
+			puzzle(2, { date: "2026-12-26" }),
+			puzzle(3, { date: "2026-12-27" }),
+		);
+		const read = (name: string) => readFileSync(join(dir, name), "utf8");
+		const untouched = read("003.json");
+		const before = readEntries(dir);
+		const after = assignDays(before, ["1=2026-12-25", "2=2026-12-28"], TODAY);
+		expect(writeDays(dir, before, after).map(({ id }) => id)).toEqual([1, 2]);
+		expect(read("001.json")).toBe(
+			`${JSON.stringify(puzzle(1, { theme: "navidad", date: "2026-12-25" }), null, "\t")}\n`,
+		);
+		expect(read("002.json")).toBe(
+			`${JSON.stringify(puzzle(2, { date: "2026-12-28" }), null, "\t")}\n`,
+		);
+		expect(read("003.json")).toBe(untouched);
+	});
+});
+
+describe("calendar", () => {
+	it("has every day to the end of the last month; three types make a day complete", () => {
+		const lines = calendar([
+			entry(1, "2026-12-30"),
+			entry(2, "2026-12-30", { type: "medium" }),
+			entry(3, "2026-12-30", { type: "pictogram" }),
+			entry(4, "2026-12-29", { type: "hard" }),
 		]);
-		expect(calendar({ entries: [] }, events, 1)).toEqual([
-			"2026-12-25  #9  event",
-			"2027-01-06  #10  event",
+		expect(lines).toEqual([
+			"2026-12-29  hard #4  missing easy, medium, pictogram",
+			"2026-12-30  easy #1  medium #2  pictogram #3",
+			"2026-12-31  missing easy, medium, pictogram  (kept for Año Nuevo)",
+			"1 of 3 days complete. Missing: 2 easy, 2 medium, 2 pictogram.",
 		]);
+	});
+
+	it("says so when nothing has a date", () => {
+		expect(calendar([entry(1, null)])).toEqual(["No puzzle has a date."]);
 	});
 });

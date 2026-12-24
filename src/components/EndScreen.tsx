@@ -4,11 +4,14 @@ import {
 	type Difficulty,
 	type Group,
 	type Puzzle,
+	puzzleType,
 } from "~/data/schema";
 import type { Stats } from "~/game/storage";
 import { tipsUsed } from "~/game/tips";
 import { DifficultyIndicator } from "./DifficultyIndicator";
+import { typeName } from "./difficulty";
 import { DIFFICULTY_CLASSES } from "./levels";
+import { PuzzleLink } from "./PuzzleLink";
 import { SoundSwitch } from "./SoundSwitch";
 import { ThemeMark } from "./ThemeMark";
 
@@ -24,6 +27,9 @@ interface EndScreenProps {
 	/** Glyph names of a pictogram puzzle, listed next to each glyph so players learn them; null on a text puzzle. */
 	labels: Readonly<Record<string, string>> | null;
 	stats: Stats | null;
+	/** The first of the day's puzzles left to finish. */
+	next: Puzzle | undefined;
+	home: boolean;
 	soundOn: boolean;
 	onToggleSound: () => void;
 	onShare: () => void;
@@ -81,6 +87,8 @@ export function EndScreen({
 	groups,
 	labels,
 	stats,
+	next,
+	home,
 	soundOn,
 	onToggleSound,
 	onShare,
@@ -145,6 +153,11 @@ export function EndScreen({
 					>
 						Compartir
 					</button>
+					{next ? (
+						<PuzzleLink className={outline} home={home} id={next.id}>
+							Siguiente: {typeName(puzzleType(next))}
+						</PuzzleLink>
+					) : null}
 					<div className="flex gap-2">
 						<button className={outline} onClick={onClose} type="button">
 							Ver tablero

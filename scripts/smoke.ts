@@ -22,11 +22,6 @@ import {
 	TIP_GUARD_MS,
 } from "../src/components/motion.ts";
 import {
-	playableRotation,
-	ROTATION_FILE,
-	rotationSchema,
-} from "../src/data/rotation.ts";
-import {
 	ARCHIVE_FILTERS,
 	type ArchiveFilter,
 	DIFFICULTY_TIERS,
@@ -38,16 +33,22 @@ import {
 	pictogramLabels,
 	playablePuzzles,
 	puzzleSchema,
+	puzzleType,
 	TIER_NAMES,
 } from "../src/data/schema.ts";
-import { THEMES, type ThemeId } from "../src/data/themes.ts";
+import { THEMES, type ThemeId, themeOfDay } from "../src/data/themes.ts";
 import {
-	dailyPuzzleId,
+	dayName,
+	monthName,
+	monthOf,
+	nextMonth,
+} from "../src/game/calendar.ts";
+import {
+	currentDate,
 	dateOf,
-	dayNumber,
 	dayOf,
-	eventDays,
-	rotationPuzzleId,
+	isOpen,
+	puzzlesOn,
 } from "../src/game/daily.ts";
 import { tipPair } from "../src/game/tips.ts";
 import { BASE, HOST, type PagesServer, servePages } from "./pages-server.ts";
@@ -160,26 +161,23 @@ const allPuzzles = await Promise.all(
 	),
 );
 const playable = playablePuzzles(allPuzzles);
-const rotation = playableRotation(
-	rotationSchema.parse(
-		JSON.parse(await readFile(join(PUZZLES_DIR, ROTATION_FILE), "utf8")),
-	),
-	playable.filter((p) => !p.theme).map((p) => p.id),
-);
-/** The puzzles that have a day; a new one gets its first when it is deployed. */
-const scheduled = rotation.entries.flatMap((entry) => entry.puzzles);
-/** The event puzzles, each on its own date instead of the rotation's puzzle. */
-const events = eventDays(playable);
-const todayId = (day: number) => dailyPuzzleId(rotation, events, day);
+const dates = [...new Set(playable.map((p) => p.date))].sort();
+const firstDay = dayOf(dates[0] as string);
+const lastDay = dayOf(dates.at(-1) as string);
+/** The first day after them all: until the next deploy, it shows the latest ones. */
+const nextDay = lastDay + 1;
 const noonOf = (day: number) => new Date(`${dateOf(day)}T12:00`);
-/** The first day that shows a puzzle. */
-function dayShowing({ id, date }: Puzzle): number {
-	const from =
-		date ?? rotation.entries.find((entry) => entry.puzzles.includes(id))?.from;
-	let day = dayOf(from as string);
-	while (todayId(day) !== id) day += 1;
-	return day;
-}
+const midnightOf = (day: number) => new Date(`${dateOf(day)}T00:00`);
+/** The puzzles that a day shows, in their order: its own, or the latest ones before it. */
+const puzzlesFor = (day: number) =>
+	puzzlesOn(playable, currentDate(playable, day) ?? "");
+/** The one it starts on when none has been played. */
+const todayId = (day: number) => puzzlesFor(day)[0]?.id;
+const typeName = (p: Puzzle) => {
+	const type = puzzleType(p);
+	const name = type === "pictogram" ? "pictogramas" : TIER_NAMES[type];
+	return name.charAt(0).toUpperCase() + name.slice(1);
+};
 const firstPlayable = playable[0];
 expect(firstPlayable, "puzzles/ must contain at least one puzzle");
 // Narrowed here so the journey functions below see a defined puzzle too.
@@ -311,9 +309,14 @@ const PARTS = {
 		reducedMotionJourney,
 	],
 	days: [
-		dailyRotationJourney,
+		dailyPuzzlesJourney,
+		lockedJourney,
+		midnightJourney,
+		timeZoneJourney,
+		daySwitchJourney,
+		calendarJourney,
+		oldSavesJourney,
 		resumedAppJourney,
-		eventTimeZoneJourney,
 		replacedPuzzleJourney,
 	],
 	sound: [
@@ -332,6 +335,7 @@ const PARTS = {
 		installJourney,
 		safeAreaJourney,
 		offlineJourney,
+		offlineMidnightJourney,
 		deployJourney,
 		openGameJourney,
 		slowNetworkJourney,
@@ -368,10 +372,14 @@ const browser = await chromium.launch({
 	// As strict as a phone: no audio until the player taps.
 	args: ["--autoplay-policy=user-gesture-required"],
 });
-// Each journey sees the site as on a first visit; the `offline` part lets the service worker in.
+// Each journey sees the site as on a first visit, at noon of the last day with a puzzle, when all of
+// them are open. The `offline` part lets the service worker in.
 const newContext = browser.newContext.bind(browser);
-browser.newContext = (options) =>
-	newContext({ serviceWorkers: "block", ...options });
+browser.newContext = async (options) => {
+	const context = await newContext({ serviceWorkers: "block", ...options });
+	await context.clock.setSystemTime(noonOf(lastDay));
+	return context;
+};
 console.log(
 	`Chromium ${browser.version()}, ${new Date().toISOString()}, time zone ${Intl.DateTimeFormat().resolvedOptions().timeZone}`,
 );
@@ -523,7 +531,8 @@ async function mainJourneys(browser: Browser) {
 	// A controllable clock: time flows normally until a capture pauses it, which
 	// freezes the game's timers (not the browser's animations) so a move or a
 	// shake can be photographed halfway through.
-	await page.clock.install();
+	const began = Date.now();
+	await page.clock.install({ time: noonOf(lastDay) });
 	page.on("pageerror", (error) => {
 		throw error;
 	});
@@ -537,7 +546,9 @@ async function mainJourneys(browser: Browser) {
 	let ahead = 0;
 	const pauseClock = () => {
 		ahead += 10_000;
-		return page.clock.pauseAt(Date.now() + ahead);
+		return page.clock.pauseAt(
+			noonOf(lastDay).getTime() + Date.now() - began + ahead,
+		);
 	};
 
 	// Daily puzzle renders on the client from the shell.
@@ -1287,7 +1298,12 @@ function savedGame(p: Puzzle, state: ArchiveState): [string, string][] {
 	return [
 		[
 			`conexiones:puzzle:${p.id}`,
-			JSON.stringify({ v: 1, order: p.words, guesses, recorded: true }),
+			JSON.stringify({
+				v: 1,
+				order: p.words,
+				guesses,
+				recorded: state !== "playing",
+			}),
 		],
 	];
 }
@@ -1380,104 +1396,517 @@ function archiveLayoutProblems(): string[] {
 	return problems;
 }
 
-/**
- * The home page and the archive's `Hoy` follow the schedule: each entry's first
- * day, the day before it, the turn after the last, and every event with the days
- * around it.
- */
-async function dailyRotationJourney(browser: Browser) {
-	const context = await browser.newContext({ viewport: PHONE });
-	const page = await context.newPage();
+/** Everything wrong with the calendar's layout right now: a day whose number, icon or marks leave its box or touch each other. */
+function calendarLayoutProblems(): string[] {
+	const problems: string[] = [];
+	for (const cell of document.querySelectorAll<HTMLElement>("table td > *")) {
+		const box = cell.getBoundingClientRect();
+		const [head, marks] = cell.firstElementChild?.children ?? [];
+		const parts = [...(head?.children ?? []), ...(marks?.children ?? [])].map(
+			(el) => el.getBoundingClientRect(),
+		);
+		const day = head?.textContent;
+		parts.forEach((part, i) => {
+			if (
+				part.left < box.left ||
+				part.right > box.right ||
+				part.top < box.top ||
+				part.bottom > box.bottom
+			)
+				problems.push(`part ${i + 1} of day ${day} leaves its box`);
+			for (const other of parts.slice(i + 1))
+				if (
+					part.right > other.left &&
+					other.right > part.left &&
+					part.bottom > other.top &&
+					other.bottom > part.top
+				)
+					problems.push(`part ${i + 1} of day ${day} touches another`);
+		});
+	}
+	return problems;
+}
+
+function watched(page: Page): Page {
 	page.on("pageerror", (error) => {
 		throw error;
 	});
-	const starts = rotation.entries.map((entry) => dayOf(entry.from));
-	const wrap = (starts.at(-1) as number) + scheduled.length;
-	const eventsAt = [...events.keys()].map(dayOf);
-	for (const day of eventsAt)
-		expect(
-			todayId(day) !== rotationPuzzleId(rotation, day) &&
-				[day - 1, day + 1].every(
-					(d) =>
-						eventsAt.includes(d) ||
-						todayId(d) === rotationPuzzleId(rotation, d),
-				),
-			`the event of ${dateOf(day)} should change that day and no other`,
-		);
+	return page;
+}
+
+/** The switch between a day's puzzles. */
+function daySwitch(page: Page): Locator {
+	return page.getByRole("navigation", { name: /^Rompecabezas del / });
+}
+
+/** The calendar's square of a date, which says everything it shows. */
+function calendarDay(page: Page, date: string): Locator {
+	return page
+		.getByRole("table")
+		.getByRole("cell", { name: new RegExp(`^${dayName(date)}(,|\\.)`) });
+}
+
+function lockedNotice(page: Page): Locator {
+	return page.getByText(/^Se abre a la medianoche, al empezar el /);
+}
+
+/** What the site shows on every kind of day: one with some of the types, a themed one, one without puzzles, before the first and after the last. */
+async function dailyPuzzlesJourney(browser: Browser) {
+	const kinds = new Map(
+		dates.map((date) => [puzzlesFor(dayOf(date)).map(typeName).join(), date]),
+	);
+	const empty = dates
+		.map((date) => dayOf(date) + 1)
+		.find((day) => day < lastDay && !dates.includes(dateOf(day)));
 	const days = [
 		...new Set([
-			...[...starts, wrap].flatMap((d) => [d - 1, d]),
-			...eventsAt.flatMap((d) => [d - 1, d, d + 1]),
+			firstDay - 1,
+			firstDay,
+			...[...kinds.values()].map(dayOf),
+			...playable.filter((p) => p.theme).map((p) => dayOf(p.date)),
+			...(empty === undefined ? [] : [empty]),
+			lastDay,
+			lastDay + 1,
+			lastDay + 400,
 		]),
 	];
-	for (const day of days) {
-		const id = todayId(day);
+	const visit = async (day: number) => {
+		const context = await browser.newContext({ viewport: PHONE });
+		const page = watched(await context.newPage());
 		await page.clock.setFixedTime(noonOf(day));
+		const shown = puzzlesFor(day);
+		const isFilled = dates.includes(dateOf(day));
 		await page.goto(`${ORIGIN}${BASE}/`);
-		await page
-			.getByRole("heading", {
-				name: `Rompecabezas de hoy · #${id}`,
-				exact: true,
-			})
-			.waitFor();
-		await page.goto(`${ORIGIN}${BASE}/archivo`);
-		const today = page.getByRole("link").filter({
-			has: page.getByText("Hoy", { exact: true }),
-			hasText: /Rompecabezas #/,
-		});
-		await today.waitFor();
+		const [start] = shown;
+		if (start) {
+			await page
+				.getByRole("heading", {
+					name: `Rompecabezas ${isFilled ? "de hoy · " : ""}#${start.id}`,
+					exact: true,
+				})
+				.waitFor();
+			await untilCount(
+				page.getByLabel("Tablero").getByRole("button"),
+				16,
+				`the board of ${dateOf(day)}`,
+			);
+		} else await lockedNotice(page).waitFor();
 		expect(
-			new RegExp(`^Rompecabezas #${id}(?!\\d)`).test(
-				(await today.textContent()) ?? "",
-			),
-			`the archive should mark #${id} as today's on ${dateOf(day)}`,
+			(await page.getByText(/^Hoy no hay rompecabezas nuevos/).count()) ===
+				(start && !isFilled ? 1 : 0),
+			`${dateOf(day)} should say so when it has no puzzle of its own, and only then`,
 		);
-	}
+		const names = await daySwitch(page).getByRole("link").allTextContents();
+		expect(
+			names.join() ===
+				(shown.length > 1 ? shown : [])
+					.map((p) => `${typeName(p)}, Sin jugar`)
+					.join(),
+			`${dateOf(day)} should offer its ${shown.length} puzzle(s), got ${names.join(" / ")}`,
+		);
+
+		await page.goto(`${ORIGIN}${BASE}/archivo`);
+		await page.getByRole("table").waitFor();
+		const open = playable.filter((p) => isOpen(p, day));
+		const rows = page
+			.getByRole("list", { name: "Rompecabezas" })
+			.getByRole("listitem");
+		expect(
+			(await rows.count()) === open.length &&
+				(await rows.getByText("Hoy", { exact: true }).count()) ===
+					(isFilled ? shown.length : 0),
+			`the archive should list what is open on ${dateOf(day)} and mark that day's puzzles`,
+		);
+		const linked = await page
+			.locator('main a[href*="/rompecabezas/"]')
+			.evaluateAll((links) =>
+				links.map((link) => Number(link.getAttribute("href")?.match(/\d+$/))),
+			);
+		expect(
+			linked.every((id) => open.some((p) => p.id === id)),
+			`the archive and the calendar should lead to no locked puzzle on ${dateOf(day)}`,
+		);
+		const random = page.getByRole("button", { name: "Aleatorio" });
+		expect(
+			(await random.isDisabled()) === (open.length === 0),
+			"Aleatorio needs an open puzzle",
+		);
+		if (open.length > 0) {
+			await random.click();
+			await page.waitForURL(/\/rompecabezas\/\d+$/);
+			await page.getByLabel("Tablero").waitFor();
+		}
+		await context.close();
+	};
+	await Promise.all(days.map(visit));
 	console.log(
-		`✔ the daily puzzle follows the rotation (${days.map((d) => `${dateOf(d)} #${todayId(d)}`).join(", ")})`,
+		`✔ ${days.length} kinds of day show their puzzles, or the latest ones before them (${days.map((day) => `${dateOf(day)} ${puzzlesFor(day).length}`).join(", ")})`,
+	);
+}
+
+/** A puzzle whose day has not come opens from nowhere, and its built page says nothing about it. */
+async function lockedJourney(browser: Browser) {
+	const context = await browser.newContext({ viewport: PHONE });
+	const page = watched(await context.newPage());
+	const locked = playable.filter((p) => !isOpen(p, lastDay - 1));
+	await page.clock.setFixedTime(noonOf(lastDay - 1));
+	for (const p of locked)
+		for (const query of ["", "?spa"]) {
+			await page.goto(`${ORIGIN}${BASE}/rompecabezas/${p.id}${query}`);
+			await lockedNotice(page).waitFor();
+			await expectMark(page, p);
+			await expectTheme(page, p, true);
+			expect(
+				(await page.getByLabel("Tablero").count()) === 0,
+				`#${p.id} should show no board before its day`,
+			);
+		}
+	const shot = await snap(page, "locked.png", "screen");
+	// What is asked for in the URL is not one of today's.
+	await page.goto(`${ORIGIN}${BASE}/?numero=${locked[0]?.id}`);
+	await dailyHeading(page, todayId(lastDay - 1)).waitFor();
+
+	// The number, and whether the tiles are pictograms, are all that a built page tells.
+	const shapes = new Map<string, number>();
+	for (const p of playable) {
+		const response = await context.request.get(
+			`${ORIGIN}${BASE}/rompecabezas/${p.id}`,
+		);
+		expect(response.ok(), `#${p.id} should have a page of its own`);
+		const shape = (await response.text()).replace(/\d+/g, "0");
+		shapes.set(`${p.tiles} ${shape}`, p.id);
+	}
+	const kinds = new Set(playable.map((p) => p.tiles)).size;
+	expect(
+		shapes.size === kinds,
+		`the built pages should differ in nothing but the number, got ${shapes.size} kinds: #${[...shapes.values()].join(", #")}`,
+	);
+	console.log(
+		`✔ a locked puzzle opens from no link, and no built page gives its puzzle away (${shot})`,
 	);
 	await context.close();
 }
 
-/** An event starts and ends at the player's own midnight, not at one instant for everybody. */
-async function eventTimeZoneJourney(browser: Browser) {
-	const event = playable.find((p) => p.date);
-	if (!event?.date) {
-		console.log("· puzzles/ has no event puzzle; time zones not exercised");
+/** Midnight passes with the site open: a locked puzzle opens by itself, a game goes on, and nothing loads again. */
+async function midnightJourney(browser: Browser) {
+	const opening = puzzlesFor(lastDay)[0] as Puzzle;
+	const before = todayId(lastDay - 1);
+	const at = async (path: string) => {
+		const context = await browser.newContext({ viewport: PHONE });
+		const page = watched(await context.newPage());
+		await page.clock.install({
+			time: midnightOf(lastDay).getTime() - 4000,
+		});
+		await page.goto(`${ORIGIN}${BASE}${path}`);
+		return page;
+	};
+	const [locked, home, archive] = await Promise.all(
+		[`/rompecabezas/${opening.id}`, "/", "/archivo"].map(at),
+	);
+	if (!locked || !home || !archive) return;
+	const date = dateOf(lastDay);
+	const checks = [
+		async () => {
+			await lockedNotice(locked).waitFor();
+			const loads = countLoads(locked);
+			await locked.getByLabel("Tablero").waitFor();
+			expect(loads.count === 0, "opening a puzzle should not load the page");
+		},
+		async () => {
+			await dailyHeading(home, before).waitFor();
+			const tiles = home.getByLabel("Tablero").getByRole("button");
+			await tiles.first().click();
+			await home
+				.getByText(`¡Ya se abrieron los del ${dayName(date)}!`)
+				.waitFor();
+			await dailyHeading(home, before).waitFor();
+			expect(
+				(await pressed(home.getByLabel("Tablero")).count()) === 1,
+				"midnight should not take the board away from the player",
+			);
+			await home.getByRole("button", { name: "Jugar" }).click();
+			await dailyHeading(home, opening.id).waitFor();
+		},
+		async () => {
+			const day = calendarDay(archive, date);
+			await day.waitFor();
+			expect(
+				(await day.getByRole("link").count()) === 0,
+				"a day should not open before midnight",
+			);
+			await day.getByRole("link").waitFor();
+		},
+	];
+	await Promise.all(checks.map((check) => check()));
+	for (const page of [locked, home, archive]) await page.context().close();
+	console.log("✔ puzzles open at midnight with the page open");
+}
+
+/** A day begins at the player's own midnight, not at one instant for everybody. */
+async function timeZoneJourney(browser: Browser) {
+	const opening = puzzlesFor(lastDay)[0] as Puzzle;
+	// Midnight in Mexico City (UTC-6), already that morning in Madrid and that evening in Kiribati.
+	const midnight = Date.parse(`${opening.date}T06:00Z`);
+	await Promise.all(
+		(
+			[
+				["America/Mexico_City", false, true],
+				["Europe/Madrid", true, true],
+				["Pacific/Kiritimati", true, true],
+				["Pacific/Pago_Pago", false, false],
+			] as const
+		).map(async ([timezoneId, before, after]) => {
+			const context = await browser.newContext({ viewport: PHONE, timezoneId });
+			const page = watched(await context.newPage());
+			for (const [instant, isOpen] of [
+				[midnight - 1000, before],
+				[midnight, after],
+			] as const) {
+				await page.clock.setFixedTime(instant);
+				await page.goto(`${ORIGIN}${BASE}/`);
+				await dailyHeading(
+					page,
+					todayId(isOpen ? lastDay : lastDay - 1),
+				).waitFor();
+				await page.goto(`${ORIGIN}${BASE}/rompecabezas/${opening.id}`);
+				await (isOpen
+					? page.getByLabel("Tablero")
+					: lockedNotice(page)
+				).waitFor();
+			}
+			await context.close();
+		}),
+	);
+	console.log("✔ a day begins at each player's own midnight (4 time zones)");
+}
+
+/** The day with the most puzzles, from the home page: from one to the next, and back to the first that is not finished. */
+async function daySwitchJourney(browser: Browser) {
+	const [date] = [...dates].sort(
+		(a, b) => puzzlesFor(dayOf(b)).length - puzzlesFor(dayOf(a)).length,
+	);
+	const day = puzzlesFor(dayOf(date as string));
+	const [first, second] = day;
+	if (!first || !second) {
+		console.log("· no day has two puzzles; the day switch is not exercised");
 		return;
 	}
-	const day = dayOf(event.date);
-	// Midnight in Mexico City (UTC-6), already the event's morning in Madrid and its evening in Kiribati.
-	const midnight = Date.parse(`${event.date}T06:00Z`);
-	for (const [timezoneId, before, after] of [
-		["America/Mexico_City", day - 1, day],
-		["Europe/Madrid", day, day],
-		["Pacific/Kiritimati", day, day],
-		["Pacific/Pago_Pago", day - 1, day - 1],
-	] as const) {
-		const context = await browser.newContext({ viewport: PHONE, timezoneId });
-		const page = await context.newPage();
-		page.on("pageerror", (error) => {
-			throw error;
-		});
-		for (const [instant, shown] of [
-			[midnight - 1000, before],
-			[midnight, after],
-		] as const) {
-			await page.clock.setFixedTime(instant);
-			await page.goto(`${ORIGIN}${BASE}/`);
-			await page
-				.getByRole("heading", {
-					name: `Rompecabezas de hoy · #${todayId(shown)}`,
-					exact: true,
-				})
-				.waitFor();
-		}
-		await context.close();
-	}
-	console.log(
-		`✔ event puzzle #${event.id} starts at each player's own midnight (4 time zones)`,
+	const context = await browser.newContext({
+		viewport: PHONE,
+		reducedMotion: "reduce",
+	});
+	const page = watched(await context.newPage());
+	await page.clock.setSystemTime(noonOf(dayOf(first.date)));
+	await page.goto(`${ORIGIN}${BASE}/`);
+	await dailyHeading(page, first.id).waitFor();
+	const links = daySwitch(page).getByRole("link");
+	const current = daySwitch(page).locator("[aria-current]");
+	expect(
+		(await current.textContent()) === `${typeName(first)}, Sin jugar`,
+		"the switch should mark the puzzle on the board",
 	);
+	for (const width of [320, 360, PHONE.width]) {
+		await page.setViewportSize({ width, height: PHONE.height });
+		const boxes = await links.evaluateAll((els) =>
+			els.map((el) => ({
+				top: el.getBoundingClientRect().top,
+				height: el.getBoundingClientRect().height,
+				cut: el.scrollWidth > el.clientWidth,
+			})),
+		);
+		expect(
+			boxes.every(
+				({ top, height, cut }) => top === boxes[0]?.top && height >= 44 && !cut,
+			) &&
+				(await page.evaluate(
+					() => document.documentElement.scrollWidth <= window.innerWidth,
+				)),
+			`the day's ${day.length} puzzles should fit in one row at ${width}px, got ${JSON.stringify(boxes)}`,
+		);
+	}
+
+	// By keyboard, to the second one and back.
+	await links.nth(1).focus();
+	await page.keyboard.press("Enter");
+	await dailyHeading(page, second.id).waitFor();
+	expect(
+		new URL(page.url()).searchParams.get("numero") === String(second.id),
+		"the URL should keep the puzzle on the board",
+	);
+	await links.first().click();
+	await dailyHeading(page, first.id).waitFor();
+	await solveAll(page, first);
+	const dialog = page.getByRole("dialog");
+	await dialog
+		.getByRole("link", { name: `Siguiente: ${typeName(second)}` })
+		.click();
+	await dailyHeading(page, second.id).waitFor();
+	expect(
+		(await links.first().textContent()) === `${typeName(first)}, Resuelto`,
+		"the switch should say which ones are solved",
+	);
+	await page.goto(`${ORIGIN}${BASE}/`);
+	await dailyHeading(page, second.id).waitFor();
+	console.log(
+		`✔ the day's puzzles follow one another, from the first that is not finished (${day.length} on ${date})`,
+	);
+	await context.close();
+}
+
+/** The calendar: every month with puzzles, each day's results, and the theme of the days that have one. */
+async function calendarJourney(browser: Browser) {
+	const context = await browser.newContext({ viewport: PHONE });
+	const page = watched(await context.newPage());
+	await page.addInitScript(
+		(entries) => {
+			for (const [key, value] of entries) localStorage.setItem(key, value);
+		},
+		playable.flatMap((p, i) =>
+			savedGame(
+				p,
+				(["won", "lost", "playing", "none"] as const)[i % 4] ?? "none",
+			),
+		),
+	);
+	const states = ["Resuelto", "Fallido", "En curso", "Sin jugar"];
+	// Halfway through, so that there are days on both sides.
+	const today = dayOf(dates[Math.floor(dates.length / 2)] as string);
+	await page.clock.setFixedTime(noonOf(today));
+	const first = monthOf(dates[0] as string);
+	const last = monthOf(dates.at(-1) as string);
+	await page.goto(`${ORIGIN}${BASE}/archivo?mes=${first}`);
+	const previous = page.getByRole("button", { name: "Mes anterior" });
+	const next = page.getByRole("button", { name: "Mes siguiente" });
+	await page.getByRole("table", { name: monthName(first) }).waitFor();
+	expect(await previous.isDisabled(), "the calendar starts at its first month");
+	for (let month = first; month <= last; month = nextMonth(month)) {
+		const table = page.getByRole("table", { name: monthName(month) });
+		await table.waitFor();
+		for (const date of dates.filter((d) => monthOf(d) === month)) {
+			const day = puzzlesFor(dayOf(date));
+			const open = dayOf(date) <= today;
+			const theme = day.find((p) => p.theme)?.theme ?? themeOfDay(date);
+			const cell = calendarDay(page, date);
+			const text = (await cell.getByRole("link").count())
+				? await cell.getByRole("link").getAttribute("aria-label")
+				: await cell.locator(".sr-only").textContent();
+			const expected = [
+				dayName(date) + (dayOf(date) === today ? ", hoy" : ""),
+				...(theme ? [`Tema: ${THEMES[theme].name}`] : []),
+				...day.map(
+					(p) =>
+						`${typeName(p)}: ${(open ? (states[playable.indexOf(p) % 4] as string) : "Bloqueado").toLowerCase()}`,
+				),
+			].join(". ");
+			expect(
+				text === expected,
+				`${date} should read "${expected}", got "${text}"`,
+			);
+			expect(
+				(await cell.locator("[data-result]").count()) === day.length,
+				`${date} should show one mark per puzzle`,
+			);
+		}
+		if (month === last) break;
+		await next.click();
+		await page.waitForURL((url) => url.searchParams.has("mes"));
+	}
+	expect(
+		(await next.isDisabled()) || last < monthOf(dateOf(today)),
+		"the calendar ends at its last month",
+	);
+	await page.reload();
+	await page.getByRole("table", { name: monthName(last) }).waitFor();
+
+	// A tap leads to that day's puzzles; today's are on the home page.
+	await page.goto(`${ORIGIN}${BASE}/archivo?mes=${first}`);
+	await calendarDay(page, dates[0] as string)
+		.getByRole("link")
+		.click();
+	await page.getByRole("heading", { name: /^Rompecabezas #\d+$/ }).waitFor();
+	expect(
+		puzzlesFor(firstDay).some((p) => page.url().endsWith(`/${p.id}`)),
+		"a day should lead to one of its puzzles",
+	);
+	await page.goto(`${ORIGIN}${BASE}/archivo`);
+	await calendarDay(page, dateOf(today)).getByRole("link").click();
+	await page.waitForURL(`${ORIGIN}${BASE}/`);
+	console.log(
+		`✔ the calendar shows every day's results (${monthName(first)} to ${monthName(last)})`,
+	);
+	await context.close();
+}
+
+/** Games and stats saved before puzzles had dates still count: they are in the calendar, also the one of a puzzle that was open and is locked again, and the streak goes on. */
+async function oldSavesJourney(browser: Browser) {
+	const past = playable.filter((p) => dayOf(p.date) < lastDay);
+	const [won, lost] = past;
+	const target = puzzlesFor(lastDay)[0] as Puzzle;
+	if (!won || !lost) return;
+	const context = await browser.newContext({
+		viewport: PHONE,
+		reducedMotion: "reduce",
+	});
+	const page = watched(await context.newPage());
+	const filled = currentDate(playable, lastDay - 1) as string;
+	const stats = {
+		v: 1,
+		played: 9,
+		won: 7,
+		currentStreak: 4,
+		maxStreak: 5,
+		lastWonDay: dayOf(filled),
+	};
+	await page.addInitScript(
+		(entries) => {
+			for (const [key, value] of entries)
+				if (!localStorage.getItem(key)) localStorage.setItem(key, value);
+		},
+		[
+			...savedGame(won, "won"),
+			...savedGame(lost, "lost"),
+			["conexiones:stats", JSON.stringify(stats)] as [string, string],
+		],
+	);
+	for (const [p, state] of [
+		[won, "won"],
+		[lost, "lost"],
+	] as const) {
+		await page.goto(`${ORIGIN}${BASE}/archivo?mes=${monthOf(p.date)}`);
+		await calendarDay(page, p.date)
+			.locator(`[data-result="${state}"]`)
+			.first()
+			.waitFor();
+	}
+	// Played before it got its date: locked until then, and its game is there when it opens.
+	await page.clock.setFixedTime(noonOf(lastDay - 1));
+	await page.goto(`${ORIGIN}${BASE}/`);
+	await page.evaluate(
+		([key, value]) => localStorage.setItem(key, value),
+		savedGame(target, "playing")[0] as [string, string],
+	);
+	await page.goto(`${ORIGIN}${BASE}/rompecabezas/${target.id}`);
+	await lockedNotice(page).waitFor();
+	await page.goto(`${ORIGIN}${BASE}/archivo?mes=${monthOf(target.date)}`);
+	const day = calendarDay(page, target.date);
+	await day.locator('[data-result="locked"]').first().waitFor();
+	await page.clock.setFixedTime(noonOf(lastDay));
+	await comeBack(page);
+	await day.locator('[data-result="playing"]').waitFor();
+
+	await page.goto(`${ORIGIN}${BASE}/`);
+	await dailyHeading(page, target.id).waitFor();
+	await mistakeDots(page, 3).waitFor();
+	await solveAll(page, target);
+	const shown = page.getByRole("dialog").locator("dd");
+	await shown.first().waitFor();
+	const numbers = (await shown.allTextContents()).join(" ");
+	expect(
+		numbers === "10 8 5 5",
+		`a win should add to the saved stats and streak, got ${numbers}`,
+	);
+	console.log("✔ older games and stats are kept, and the streak goes on");
+	await context.close();
 }
 
 /** One puzzle per theme, light and dark: the icon and name on its page and end screen, the icon and tint of its archive row. */
@@ -1561,18 +1990,14 @@ async function themeJourneys(browser: Browser) {
 
 /**
  * Nothing in the archive overflows, from a narrow phone to a desktop: the
- * filter chips, and the rows in every status, on every kind of puzzle, with and
+ * calendar, the filter chips, and the rows in every status, on every kind of puzzle, with and
  * without `Hoy`, with their own number and a three-digit one, in light and dark
  * mode, where a theme's icon sits on a wider disc.
  */
 async function archiveLayoutJourney(browser: Browser) {
 	// One puzzle per kind of mark, with and without each theme, takes its turn as today's.
 	const samples = [
-		...new Map(
-			playable
-				.filter((p) => scheduled.includes(p.id) || p.date)
-				.map((p) => [`${markName(p)} ${p.theme}`, p]),
-		).values(),
+		...new Map(playable.map((p) => [`${markName(p)} ${p.theme}`, p])).values(),
 	];
 	const states = Object.keys(ARCHIVE_STATES) as ArchiveState[];
 	const runs = states.flatMap((state) =>
@@ -1597,7 +2022,7 @@ async function archiveLayoutJourney(browser: Browser) {
 			);
 			const list = page.getByRole("list", { name: "Rompecabezas" });
 			for (const sample of samples) {
-				await page.clock.setFixedTime(noonOf(dayShowing(sample)));
+				await page.clock.setFixedTime(noonOf(dayOf(sample.date)));
 				await page.goto(`${ORIGIN}${BASE}/archivo`);
 				await list
 					.getByRole("link", {
@@ -1608,7 +2033,8 @@ async function archiveLayoutJourney(browser: Browser) {
 				expect(
 					(await list
 						.getByText(ARCHIVE_STATES[state], { exact: false })
-						.count()) === playable.length,
+						.count()) ===
+						playable.filter((p) => isOpen(p, dayOf(sample.date))).length,
 					`every row should read ${ARCHIVE_STATES[state]}`,
 				);
 				for (const digits of ["own", "three"] as const) {
@@ -1621,7 +2047,10 @@ async function archiveLayoutJourney(browser: Browser) {
 						});
 					for (const width of [320, 360, PHONE.width, 768, 1280]) {
 						await page.setViewportSize({ width, height: 700 });
-						const problems = await page.evaluate(archiveLayoutProblems);
+						const problems = [
+							...(await page.evaluate(archiveLayoutProblems)),
+							...(await page.evaluate(calendarLayoutProblems)),
+						];
 						expect(
 							problems.length === 0,
 							`the archive should fit at ${width}px in ${colorScheme} mode with #${sample.id} as today's, got:\n  ${problems.join("\n  ")}`,
@@ -1633,7 +2062,7 @@ async function archiveLayoutJourney(browser: Browser) {
 		}),
 	);
 	console.log(
-		`✔ no archive row or filter chip overflows from 320px up (${states.length} states x ${samples.length} kinds of puzzle, with and without Hoy, three-digit numbers, light and dark)`,
+		`✔ no archive row, filter chip or calendar day overflows from 320px up (${states.length} states x ${samples.length} kinds of puzzle, with and without Hoy, three-digit numbers, light and dark)`,
 	);
 }
 
@@ -1806,7 +2235,7 @@ async function resumedAppJourney(browser: Browser) {
 	page.on("pageerror", (error) => {
 		throw error;
 	});
-	const day = dayOf(rotation.entries[0]?.from as string);
+	const day = lastDay - 1;
 	await page.clock.setFixedTime(noonOf(day));
 	await page.goto(`${ORIGIN}${BASE}/`);
 	await dailyHeading(page, todayId(day)).waitFor();
@@ -1817,10 +2246,10 @@ async function resumedAppJourney(browser: Browser) {
 	await context.close();
 }
 
+/** The home page with this puzzle on the board, whether it is today's or the latest there is. */
 function dailyHeading(page: Page, id: number | undefined): Locator {
 	return page.getByRole("heading", {
-		name: `Rompecabezas de hoy · #${id}`,
-		exact: true,
+		name: new RegExp(`^Rompecabezas (de hoy · )?#${id}$`),
 	});
 }
 
@@ -2513,6 +2942,7 @@ async function winSoundRender(browser: Browser) {
 	}, RATE);
 	const page = await context.newPage();
 	await page.goto(`${ORIGIN}${BASE}/rompecabezas/${puzzle.id}`);
+	await soundSwitch(page).waitFor();
 	const encoded = await page.evaluate(async () => {
 		const { offline } = window as unknown as { offline: OfflineAudioContext };
 		// Every source must be scheduled before rendering starts.
@@ -2636,7 +3066,7 @@ function wav(samples: Float32Array, rate: number): Buffer {
 	return Buffer.concat([header, data]);
 }
 
-/** An event puzzle nobody will ever play, for a deploy that changes today's puzzle and for screenshots that spoil nothing. */
+/** A puzzle nobody will ever play, for a deploy that changes what today shows and for screenshots that spoil nothing. */
 function inventedPuzzle(date: string): Puzzle {
 	const groups = [
 		["yellow", "Frutas", ["Mango", "Piña", "Papaya", "Melón"]],
@@ -2671,13 +3101,13 @@ function inventedPuzzle(date: string): Puzzle {
 
 interface Deploy {
 	site: string;
-	/** The puzzle that this deploy adds: today's. */
+	/** The puzzle that this deploy adds, for the day after the last one that the others have. */
 	puzzle: Puzzle;
 }
 
 /**
  * The site of a later deploy, built for real from a copy of the repo with one
- * more puzzle, which is today's: `next`, or `retired`, without offline play.
+ * more puzzle, for `nextDay`: `next`, or `retired`, without offline play.
  */
 function buildDeploy(kind: "next" | "retired"): Promise<Deploy> {
 	const build = async (): Promise<Deploy> => {
@@ -2687,7 +3117,7 @@ function buildDeploy(kind: "next" | "retired"): Promise<Deploy> {
 		await rm(copy, { recursive: true, force: true });
 		for (const path of APP_PATHS)
 			await cp(join(repo, path), join(copy, path), { recursive: true });
-		const added = inventedPuzzle(dateOf(dayNumber()));
+		const added = inventedPuzzle(dateOf(nextDay));
 		await writeFile(
 			join(copy, "puzzles", `${String(added.id).padStart(3, "0")}.json`),
 			JSON.stringify(added),
@@ -2717,7 +3147,7 @@ function buildDeploy(kind: "next" | "retired"): Promise<Deploy> {
 	return started;
 }
 
-/** A phone with the service worker allowed, on a site of its own. */
+/** A phone with the service worker allowed, on a site of its own, on the first day that only the next deploy has a puzzle for. */
 async function phoneOn(
 	browser: Browser,
 	site: string,
@@ -2733,6 +3163,7 @@ async function phoneOn(
 		reducedMotion: "reduce",
 		serviceWorkers: "allow",
 	});
+	await context.clock.setSystemTime(noonOf(nextDay));
 	await context.addInitScript(recordAudio);
 	context.on("weberror", (error) => {
 		throw error.error();
@@ -2840,6 +3271,7 @@ async function installJourney(browser: Browser) {
 
 	// Chromium cannot pretend to be installed, so the rule for the app is applied to the tab.
 	const app = await browser.newContext({ viewport: PHONE });
+	await app.clock.setSystemTime(noonOf(nextDay));
 	const inApp = await app.newPage();
 	await inApp.route("**/*.css", async (route) => {
 		const response = await route.fetch();
@@ -2914,7 +3346,7 @@ async function offlineJourney(browser: Browser) {
 	pages.network = "down";
 
 	const page = await open("/");
-	await dailyHeading(page, todayId(dayNumber())).waitFor();
+	await dailyHeading(page, todayId(nextDay)).waitFor();
 	const tiles = page.getByLabel("Tablero").getByRole("button");
 	for (const p of playable) {
 		await page.goto(`${pages.origin}${BASE}/rompecabezas/${p.id}`);
@@ -2977,6 +3409,34 @@ async function offlineJourney(browser: Browser) {
 	await page.goto(`${pages.origin}${BASE}/archivo/`);
 	await page.getByRole("heading", { name: "Archivo" }).waitFor();
 	console.log("✔ deep links and unknown puzzles work offline");
+	await context.close();
+	pages.close();
+}
+
+/** Without a network, a puzzle that was locked at the last visit opens at midnight, and the next launch starts on it. */
+async function offlineMidnightJourney(browser: Browser) {
+	const opening = puzzlesFor(lastDay)[0] as Puzzle;
+	const { pages, context, open } = await phoneOn(browser, ROOT);
+	await context.clock.setSystemTime(noonOf(lastDay - 1));
+	const first = await open("/");
+	await dailyHeading(first, todayId(lastDay - 1)).waitFor();
+	await untilOffline(first);
+	await first.close();
+	pages.network = "down";
+
+	await context.clock.setSystemTime(midnightOf(lastDay).getTime() - 4000);
+	const page = await open(`/rompecabezas/${opening.id}`);
+	await lockedNotice(page).waitFor();
+	const loads = countLoads(page);
+	await untilCount(
+		page.getByLabel("Tablero").getByRole("button"),
+		16,
+		"the board that opens at midnight",
+	);
+	expect(loads.count === 0, "it should open without loading the page again");
+	const home = await open("/");
+	await dailyHeading(home, opening.id).waitFor();
+	console.log("✔ a locked puzzle opens at midnight without a network");
 	await context.close();
 	pages.close();
 }
@@ -3104,7 +3564,7 @@ async function slowNetworkJourney(browser: Browser) {
 	const launch = async (what: string) => {
 		const start = Date.now();
 		const page = await open("/");
-		await dailyHeading(page, todayId(dayNumber())).waitFor();
+		await dailyHeading(page, todayId(nextDay)).waitFor();
 		const seconds = (Date.now() - start) / 1000;
 		expect(seconds < 5, `${what} should not hang the game: ${seconds} s`);
 		return { page, seconds };
@@ -3143,7 +3603,7 @@ async function lostRequestJourney(browser: Browser) {
 	pages.site = next.site;
 	pages.network = "lost";
 	const old = await open("/");
-	await dailyHeading(old, todayId(dayNumber())).waitFor();
+	await dailyHeading(old, todayId(nextDay)).waitFor();
 	await old.close();
 	pages.network = "up";
 	const page = await open("/");
@@ -3178,7 +3638,7 @@ async function fullPhoneJourney(browser: Browser) {
 		.waitFor();
 	pages.network = "down";
 	const offline = await open("/");
-	await dailyHeading(offline, todayId(dayNumber())).waitFor();
+	await dailyHeading(offline, todayId(nextDay)).waitFor();
 	console.log("✔ a phone with no space left still gets the new deploy");
 	await context.close();
 	pages.close();

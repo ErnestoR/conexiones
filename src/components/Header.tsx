@@ -11,7 +11,11 @@ export function Header() {
 					Conexiones
 				</Link>
 				<nav aria-label="Principal" className="flex gap-1">
-					<Link activeOptions={{ exact: true }} className={navLink} to="/">
+					<Link
+						activeOptions={{ exact: true, includeSearch: false }}
+						className={navLink}
+						to="/"
+					>
 						Hoy
 					</Link>
 					<Link className={navLink} to="/archivo">

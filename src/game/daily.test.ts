@@ -1,318 +1,141 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
-	playableRotation,
-	type Rotation,
-	rotationIssues,
-	unscheduledIds,
-} from "~/data/rotation";
-import {
-	dailyPuzzleId,
+	currentDate,
 	dateOf,
 	dayNumber,
 	dayOf,
-	type EventDays,
-	eventDays,
-	FIRST_DAY,
-	rotationPuzzleId,
-	scheduleNew,
+	isOpen,
+	puzzlesOn,
+	streakDay,
+	untilMidnight,
 } from "./daily";
 
-const ids = (first: number, last: number) =>
-	Array.from({ length: last - first + 1 }, (_, i) => first + i);
+const puzzle = (
+	id: number,
+	date: string,
+	difficulty: "easy" | "medium" | "hard" = "easy",
+	tiles: "text" | "pictogram" = "text",
+) => ({ id, date, difficulty, tiles });
 
-/** What was live when the rotation file was introduced: puzzles 1 to 8 from the first day. */
-const FIRST_EIGHT: Rotation = {
-	entries: [{ from: FIRST_DAY, start: 1, puzzles: ids(1, 8) }],
-};
+const PUZZLES = [
+	puzzle(1, "2026-12-01", "hard"),
+	puzzle(2, "2026-12-01"),
+	puzzle(3, "2026-12-02"),
+	puzzle(4, "2026-12-25", "medium", "pictogram"),
+	puzzle(5, "2026-12-25"),
+	puzzle(6, "2026-12-25", "medium"),
+	puzzle(7, "2027-01-06", "medium"),
+];
 
-/** The puzzles from one date to another, both included. */
-function shown(
-	rotation: Rotation,
-	from: string,
-	to: string,
-	events: EventDays = new Map(),
-) {
-	return ids(dayOf(from), dayOf(to)).map((day) =>
-		dailyPuzzleId(rotation, events, day),
-	);
-}
-
-/** A deploy with puzzles 1 to `last`, at an instant such as `2027-01-10T12:00-06:00` (Mexico City). */
-function deploy(before: Rotation, last: number, goLive: string): Rotation {
-	const now = new Date(goLive);
-	const after = scheduleNew(before, ids(1, last), now);
-	// Whatever the case under test: no player anywhere sees their day change, today included.
-	for (let offset = -12; offset <= 14; offset += 1) {
-		const localDate = new Date(now.getTime() + offset * 3_600_000)
-			.toISOString()
-			.slice(0, 10);
-		for (let day = -3; day <= dayOf(localDate); day += 1)
-			expect(rotationPuzzleId(after, day)).toBe(rotationPuzzleId(before, day));
-	}
-	expect(rotationIssues(after, ids(1, last))).toEqual([]);
-	expect(unscheduledIds(after, ids(1, last))).toEqual([]);
-	return after;
-}
+afterEach(() => vi.unstubAllEnvs());
 
 describe("dayNumber", () => {
-	it("is 0 on the first day and counts local calendar days", () => {
+	it("is 0 on the first day and counts local calendar days, before it too", () => {
 		expect(dayNumber(new Date(2026, 11, 23, 0))).toBe(0);
 		expect(dayNumber(new Date(2026, 11, 23, 23, 59))).toBe(0);
 		expect(dayNumber(new Date(2026, 11, 24, 0))).toBe(1);
 		expect(dayNumber(new Date(2027, 0, 1, 12))).toBe(9);
+		expect(dayNumber(new Date(2026, 11, 1, 12))).toBe(-22);
 	});
 
-	it("agrees with the dates in the rotation file", () => {
+	it("agrees with the dates in the puzzle files", () => {
 		expect(dayOf("2027-01-01")).toBe(9);
-		expect(dateOf(9)).toBe("2027-01-01");
-		expect(dateOf(dayOf("2028-02-29"))).toBe("2028-02-29");
+		for (const date of ["2026-12-01", "2027-01-01", "2028-02-29"])
+			expect(dateOf(dayOf(date))).toBe(date);
 	});
 });
 
-describe("dailyPuzzleId", () => {
-	it("shows the first eight in order and starts over", () => {
-		expect(shown(FIRST_EIGHT, "2026-12-23", "2027-01-01")).toEqual([
-			1, 2, 3, 4, 5, 6, 7, 8, 1, 2,
-		]);
+describe("a puzzle opens", () => {
+	it("at the start of its date, and stays open", () => {
+		const [, , , christmas] = PUZZLES;
+		const at = (day: string) => isOpen(christmas as never, dayOf(day));
+		expect(at("2026-12-24")).toBe(false);
+		expect(at("2026-12-25")).toBe(true);
+		expect(at("2027-08-01")).toBe(true);
 	});
 
-	it("counts back when the clock is set before the first day", () => {
-		expect(shown(FIRST_EIGHT, "2026-12-20", "2026-12-23")).toEqual([
-			6, 7, 8, 1,
-		]);
+	it.each([
+		["America/Mexico_City", "2026-12-25T06:00Z"],
+		["America/Tijuana", "2026-12-25T08:00Z"],
+		["Europe/Madrid", "2026-12-24T23:00Z"],
+		["Asia/Kolkata", "2026-12-24T18:30Z"],
+		["Pacific/Kiritimati", "2026-12-24T10:00Z"],
+		["Pacific/Pago_Pago", "2026-12-25T11:00Z"],
+	])("in %s at its own midnight", (zone, midnight) => {
+		vi.stubEnv("TZ", zone);
+		const start = Date.parse(midnight);
+		const openAt = (ms: number) =>
+			isOpen({ date: "2026-12-25" }, dayNumber(new Date(ms)));
+		expect(openAt(start - 60_000)).toBe(false);
+		expect(openAt(start - 1)).toBe(false);
+		expect(openAt(start)).toBe(true);
+		expect(openAt(start + 60_000)).toBe(true);
+		expect(untilMidnight(new Date(start - 1))).toBe(1);
+		expect(untilMidnight(new Date(start - 60_000))).toBe(60_000);
+		expect(untilMidnight(new Date(start))).toBe(86_400_000);
 	});
 
-	it("has nothing to show without entries", () => {
-		expect(shown({ entries: [] }, FIRST_DAY, FIRST_DAY)).toEqual([undefined]);
+	it("when the clocks change: the day is an hour longer or shorter", () => {
+		vi.stubEnv("TZ", "Europe/Madrid");
+		expect(untilMidnight(new Date("2027-03-28T00:00"))).toBe(23 * 3_600_000);
+		expect(untilMidnight(new Date("2027-10-31T00:00"))).toBe(25 * 3_600_000);
 	});
 });
 
-describe("event puzzles", () => {
-	const events = eventDays([
-		{ id: 9, date: "2026-12-25" },
-		{ id: 10 },
-		{ id: 11, date: "2027-01-06" },
-	]);
+describe("puzzlesOn", () => {
+	const ids = (date: string) => puzzlesOn(PUZZLES, date).map(({ id }) => id);
 
-	it("take over their own date and leave every other day as scheduled", () => {
-		const without = shown(FIRST_EIGHT, "2026-12-20", "2027-02-20");
-		const expected = [...without];
-		expected[dayOf("2026-12-25") - dayOf("2026-12-20")] = 9;
-		expected[dayOf("2027-01-06") - dayOf("2026-12-20")] = 11;
-		expect(shown(FIRST_EIGHT, "2026-12-20", "2027-02-20", events)).toEqual(
-			expected,
-		);
-		// #3 loses its turn; #4 does not move up.
-		expect(shown(FIRST_EIGHT, "2026-12-23", "2026-12-27", events)).toEqual([
-			1, 2, 9, 4, 5,
-		]);
+	it("gives what a day has, easy first and pictograms last, whatever types are missing", () => {
+		expect(ids("2026-12-01")).toEqual([2, 1]);
+		expect(ids("2026-12-02")).toEqual([3]);
+		expect(ids("2026-12-25")).toEqual([5, 6, 4]);
+		expect(ids("2027-01-06")).toEqual([7]);
+		expect(ids("2026-12-03")).toEqual([]);
+	});
+});
+
+describe("currentDate", () => {
+	const on = (date: string) => currentDate(PUZZLES, dayOf(date));
+
+	it("is the day itself when it has a puzzle, or else the latest one that had", () => {
+		expect(on("2026-12-01")).toBe("2026-12-01");
+		expect(on("2026-12-02")).toBe("2026-12-02");
+		expect(on("2026-12-24")).toBe("2026-12-02");
+		expect(on("2026-12-25")).toBe("2026-12-25");
+		expect(on("2027-01-05")).toBe("2026-12-25");
 	});
 
-	it("come once: not the year before, nor the year after, nor in a later turn", () => {
-		const all = shown(FIRST_EIGHT, "2025-12-01", "2028-12-31", events);
-		expect(all.filter((id) => id === 9)).toHaveLength(1);
-		expect(all.filter((id) => id === 11)).toHaveLength(1);
-		expect(all).not.toContain(10);
+	it("stays on the last filled day from then on", () => {
+		expect(on("2027-01-07")).toBe("2027-01-06");
+		expect(on("2031-05-05")).toBe("2027-01-06");
 	});
 
-	it("do not hold back or shift puzzles added around them", () => {
-		// #9 is the event; the deploy adds only the ordinary #12 and #13.
-		const goLive = new Date("2026-12-24T12:00-06:00");
-		const after = scheduleNew(FIRST_EIGHT, [...ids(1, 8), 12, 13], goLive);
-		expect(shown(after, "2026-12-24", "2027-01-02", events)).toEqual([
-			2, 9, 4, 5, 6, 7, 8, 12, 13, 1,
-		]);
+	it("is none before the first day, or without puzzles", () => {
+		expect(on("2026-11-30")).toBeUndefined();
+		expect(currentDate([], 0)).toBeUndefined();
 	});
+});
 
-	it("still have their day when there is no rotation", () => {
-		expect(shown({ entries: [] }, "2026-12-24", "2026-12-26", events)).toEqual([
-			undefined,
-			9,
-			undefined,
-		]);
-	});
+describe("streakDay", () => {
+	const played = (date: string, today: string) =>
+		streakDay(PUZZLES, { date }, dayOf(today));
 
-	describe("follow the player's own calendar", () => {
-		afterEach(() => vi.unstubAllEnvs());
-
-		it.each([
-			["America/Mexico_City", "2026-12-25T06:00Z", "2026-12-26T06:00Z"],
-			["America/Tijuana", "2026-12-25T08:00Z", "2026-12-26T08:00Z"],
-			["Europe/Madrid", "2026-12-24T23:00Z", "2026-12-25T23:00Z"],
-			["Pacific/Kiritimati", "2026-12-24T10:00Z", "2026-12-25T10:00Z"],
-			["Pacific/Pago_Pago", "2026-12-25T11:00Z", "2026-12-26T11:00Z"],
-		])("%s: from local midnight to local midnight", (zone, start, end) => {
-			vi.stubEnv("TZ", zone);
-			const at = (instant: string, ms = 0) =>
-				dailyPuzzleId(
-					FIRST_EIGHT,
-					events,
-					dayNumber(new Date(Date.parse(instant) + ms)),
-				);
-			expect(at(start, -1)).toBe(2);
-			expect(at(start)).toBe(9);
-			expect(at(end, -1)).toBe(9);
-			expect(at(end)).toBe(4);
+	it("is the day of a daily puzzle and the one before it that had puzzles", () => {
+		expect(played("2026-12-02", "2026-12-02")).toEqual({
+			day: dayOf("2026-12-02"),
+			before: dayOf("2026-12-01"),
 		});
-	});
-});
-
-describe("adding puzzles", () => {
-	it("during the first turn: they wait for the puzzles that have not come up yet", () => {
-		const after = deploy(FIRST_EIGHT, 13, "2026-12-26T12:00-06:00");
-		expect(shown(after, "2026-12-26", "2027-01-06")).toEqual([
-			4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 1, 2,
-		]);
-	});
-
-	it("after the first turn: they start on the first date nobody has reached, then the whole set goes on", () => {
-		// The case that used to turn #2 into #10: day 9, from 8 to 13 puzzles.
-		const after = deploy(FIRST_EIGHT, 13, "2027-01-01T12:00-06:00");
-		expect(after.entries[1]).toEqual({
-			from: "2027-01-03",
-			start: 9,
-			puzzles: [9, 10, 11, 12, 13],
-		});
-		expect(shown(after, "2027-01-01", "2027-01-09")).toEqual([
-			2, 3, 9, 10, 11, 12, 13, 1, 2,
-		]);
-		// Every puzzle once per turn from then on.
-		expect(new Set(shown(after, "2027-01-08", "2027-01-20")).size).toBe(13);
-	});
-
-	it("twice close together: the second batch follows the first instead of cutting in", () => {
-		const first = deploy(FIRST_EIGHT, 12, "2027-01-10T12:00-06:00");
-		const running = deploy(first, 15, "2027-01-11T18:00-06:00");
-		expect(shown(running, "2027-01-12", "2027-01-19")).toEqual([
-			9, 10, 11, 12, 13, 14, 15, 1,
-		]);
-		// The same day, before the first batch has started.
-		const sameDay = deploy(first, 15, "2027-01-10T13:00-06:00");
-		expect(shown(sameDay, "2027-01-11", "2027-01-19")).toEqual([
-			4, 9, 10, 11, 12, 13, 14, 15, 1,
-		]);
-	});
-
-	it("late: only the day of the deploy counts, however long ago the puzzles were published", () => {
-		// Published on January 2 and stuck in a pull request; `deploy` checks that nothing moved until then.
-		const after = deploy(FIRST_EIGHT, 10, "2027-01-15T09:00-06:00");
-		expect(after.entries[1]?.from).toBe("2027-01-17");
-		expect(shown(after, "2027-01-14", "2027-01-19")).toEqual([
-			7, 8, 1, 9, 10, 1,
-		]);
-	});
-
-	it("leaves the evening's and the small hours' players alone too", () => {
-		for (const [goLive, from] of [
-			["2027-01-10T00:30-06:00", "2027-01-11"],
-			["2027-01-10T23:59-06:00", "2027-01-12"],
-			// Already the 11th in Kiribati (UTC+14).
-			["2027-01-10T10:00Z", "2027-01-12"],
-		] as const)
-			expect(deploy(FIRST_EIGHT, 9, goLive).entries[1]?.from).toBe(from);
-	});
-
-	it("changes nothing when every puzzle has its days", () => {
-		expect(
-			scheduleNew(FIRST_EIGHT, ids(1, 8), new Date("2027-02-01T12:00Z")),
-		).toBe(FIRST_EIGHT);
-	});
-});
-
-describe("an empty rotation", () => {
-	it("after a replace-all: #1 is the puzzle of the day it goes live, and later additions wait their turn", () => {
-		const after = scheduleNew(
-			{ entries: [] },
-			ids(1, 5),
-			new Date("2027-01-10T12:00-06:00"),
+		expect(played("2026-12-25", "2026-12-25")?.before).toBe(
+			dayOf("2026-12-02"),
 		);
-		expect(after.entries).toEqual([
-			{ from: "2027-01-10", start: 1, puzzles: [1, 2, 3, 4, 5] },
-		]);
-		const added = deploy(after, 7, "2027-01-11T12:00-06:00");
-		expect(shown(added, "2027-01-10", "2027-01-17")).toEqual([
-			1, 2, 3, 4, 5, 6, 7, 1,
-		]);
+		expect(played("2026-12-01", "2026-12-01")?.before).toBeNull();
 	});
 
-	it("before that deploy, or with placeholders only: every puzzle in order from the first day", () => {
-		const placeholders = playableRotation({ entries: [] }, [901, 902, 903]);
-		expect(shown(placeholders, "2026-12-22", "2026-12-26")).toEqual([
-			903, 901, 902, 903, 901,
-		]);
-		expect(playableRotation(FIRST_EIGHT, ids(1, 9))).toBe(FIRST_EIGHT);
-	});
-});
-
-describe("rotationIssues", () => {
-	const two: Rotation = {
-		entries: [
-			...FIRST_EIGHT.entries,
-			{ from: "2027-01-03", start: 9, puzzles: [9, 10] },
-		],
-	};
-
-	it("accepts what the deploy writes, with puzzles still waiting for one", () => {
-		expect(rotationIssues(two, ids(1, 10))).toEqual([]);
-		expect(rotationIssues(two, ids(1, 12))).toEqual([]);
-		expect(rotationIssues({ entries: [] }, ids(1, 3))).toEqual([]);
-		expect(unscheduledIds(two, ids(1, 12))).toEqual([11, 12]);
+	it("counts the last filled day while the days after it are empty", () => {
+		expect(played("2026-12-02", "2026-12-20")?.day).toBe(dayOf("2026-12-02"));
 	});
 
-	it("reports a themed puzzle in the rotation", () => {
-		expect(rotationIssues(two, ids(1, 9), [10])).toEqual([
-			"entry from 2027-01-03: puzzle 10 has a theme; themed puzzles never enter the rotation",
-		]);
-	});
-
-	it.each<[string, (rotation: Rotation) => unknown, string]>([
-		["a missing list", () => ({}), "entries: "],
-		[
-			"a puzzle without a file",
-			(r) => {
-				r.entries[1]?.puzzles.push(11);
-				return r;
-			},
-			"entry from 2027-01-03: puzzle 11 does not exist",
-		],
-		[
-			"a puzzle scheduled twice",
-			(r) => {
-				r.entries[1]?.puzzles.push(4);
-				return r;
-			},
-			"entry from 2027-01-03: puzzle 4 is already scheduled",
-		],
-		[
-			"dates out of order",
-			(r) => ({ entries: r.entries.toReversed() }),
-			"entry from 2026-12-23: starts before the previous entry (2027-01-03)",
-		],
-		[
-			"a start that skips puzzles",
-			(r) => ({
-				entries: r.entries.map((e, i) => (i === 1 ? { ...e, start: 3 } : e)),
-			}),
-			"entry from 2027-01-03: starts at puzzle 3; the schedule is at 9",
-		],
-		[
-			"a date that cuts the first turn short",
-			(r) => ({
-				entries: r.entries.map((e, i) =>
-					i === 1 ? { ...e, from: "2026-12-27" } : e,
-				),
-			}),
-			"entry from 2026-12-27: starts at puzzle 9; the schedule is at 5",
-		],
-		[
-			"an impossible date",
-			(r) => ({
-				entries: r.entries.map((e) => ({ ...e, from: "2027-02-30" })),
-			}),
-			"entries.0.from: ",
-		],
-	])("reports %s", (_, change, message) => {
-		const issues = rotationIssues(change(structuredClone(two)), ids(1, 10));
-		expect(issues.join("\n")).toContain(message);
+	it("is none for a puzzle of an earlier day", () => {
+		expect(played("2026-12-01", "2026-12-02")).toBeNull();
 	});
 });

@@ -24,7 +24,7 @@ export const Route = createRootRoute({
 			{
 				name: "description",
 				content:
-					"Agrupa 16 palabras en 4 grupos de 4. Un rompecabezas nuevo cada día.",
+					"Agrupa 16 palabras en 4 grupos de 4. Rompecabezas nuevos cada día.",
 			},
 			{ name: "color-scheme", content: "light dark" },
 			{ name: "apple-mobile-web-app-title", content: "Conexiones" },
