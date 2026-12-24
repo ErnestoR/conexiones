@@ -66,7 +66,8 @@ Add a journey by extending `scripts/smoke.ts`; keep each step asserting on what 
 ## In CI
 
 - `.github/workflows/ci.yml` runs `pnpm check` and `pnpm build` on every push and pull request.
-- `.github/workflows/full-tests.yml` runs on every pull request that changes more than Markdown (the generator's prompts count as code): one build, then a job for each part of `pnpm smoke --list` against it, and `pnpm -C tools/puzzle-pipeline check` in a job of its own. A part added to `PARTS` in `scripts/smoke.ts` gets its job without touching the workflow. It informs and blocks nothing ([why](../../../docs/adr/0010-full-tests-do-not-block-merging.md)).
+- `.github/workflows/full-tests.yml` runs on every pull request that changes more than Markdown (the generator's prompts count as code): one build, then a job for each part of `pnpm smoke --list` against it, and `pnpm -C tools/puzzle-pipeline check` in a job of its own. A part added to `PARTS` in `scripts/smoke.ts` gets its job without touching the workflow. It informs and does not block the merge.
+- `.github/workflows/deploy.yml` calls that same workflow after a merge and publishes the build it tested only if everything passes ([why, and how to publish anyway](../../../docs/adr/0010-full-tests-block-the-deploy-not-the-merge.md)). In the deploy, `puzzles/rotation.json` can have days that are not on `main` yet.
 - The runner draws text in Liberation Sans, as wide as Arial: over Android's Roboto, under San Francisco, which iPhones and a local run on a Mac use. A word can therefore pass in CI and fail locally; the local result is the stricter one.
 - It uploads no screenshots, since they show puzzle words. To see a failure, build the branch and run that part locally, with `TZ=UTC` for one about dates.
 

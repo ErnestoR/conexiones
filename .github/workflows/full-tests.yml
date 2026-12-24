@@ -1,7 +1,8 @@
 name: Full tests
 
-# The tests that take a browser or belong to the generator. Nothing requires
-# them to merge or to deploy: see docs/adr/0010-full-tests-do-not-block-merging.md.
+# One build of the site, then the tests that take a browser or belong to the generator.
+# On a pull request they inform and block nothing. The deploy calls this workflow and
+# publishes the build it made only if they pass: docs/adr/0010-full-tests-block-the-deploy-not-the-merge.md.
 on:
   pull_request:
     # Not on changes to documents alone. The generator's prompts are Markdown too, but its tests read them.
@@ -9,12 +10,32 @@ on:
       - "**"
       - "!**/*.md"
       - "tools/puzzle-pipeline/prompts/**"
+  workflow_call:
+    inputs:
+      release:
+        description: Build what the deploy publishes, the newest main with its new puzzles scheduled.
+        type: boolean
+        default: false
+      skip_tests:
+        description: Only build.
+        type: boolean
+        default: false
+    outputs:
+      commit:
+        value: ${{ jobs.build.outputs.commit }}
+      rotation:
+        description: The new puzzles/rotation.json, or nothing when no puzzle needed days.
+        value: ${{ jobs.build.outputs.rotation }}
+      attempt:
+        description: The attempt of the run that made the build.
+        value: ${{ jobs.build.outputs.attempt }}
 
 permissions:
   contents: read
 
+# A push to a pull request replaces the run before it. Nothing replaces a deploy's.
 concurrency:
-  group: full-tests-${{ github.ref }}
+  group: full-tests-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
   cancel-in-progress: true
 
 jobs:
@@ -22,34 +43,53 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
+      commit: ${{ steps.schedule.outputs.commit }}
+      rotation: ${{ steps.schedule.outputs.rotation }}
+      attempt: ${{ steps.smoke.outputs.attempt }}
       parts: ${{ steps.smoke.outputs.parts }}
       playwright: ${{ steps.smoke.outputs.playwright }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          # For a deploy the branch, not the commit that started it: the run before may have recorded a schedule since.
+          ref: ${{ inputs.release && 'main' || '' }}
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      # New puzzles get their days here, not when they are published: only the
+      # deploy knows the day they go live (see "The daily rotation" in tools/puzzle-pipeline/README.md).
+      - name: Schedule new puzzles
+        id: schedule
+        if: inputs.release
+        run: |
+          pnpm schedule:puzzles --write
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          if ! git diff --quiet -- puzzles/rotation.json; then
+            { echo "rotation<<END"; cat puzzles/rotation.json; echo "END"; } >> "$GITHUB_OUTPUT"
+          fi
+      # On a pull request, ci.yml does.
+      - run: pnpm check
+        if: inputs.release
       - run: pnpm build
-      - uses: actions/upload-artifact@v7
+      # The package that the deploy publishes and the smoke test unpacks.
+      - uses: actions/upload-pages-artifact@v5
         with:
-          name: site
           path: dist/client
-          if-no-files-found: error
-          retention-days: 7
       # The script says which parts there are, so a new one gets its job by itself.
       - id: smoke
         run: |
           parts=$(pnpm --silent smoke --list)
           playwright=$(pnpm exec playwright --version)
-          { echo "parts=$parts"; echo "playwright=$playwright"; } | tee -a "$GITHUB_OUTPUT"
+          { echo "parts=$parts"; echo "playwright=$playwright"; echo "attempt=$GITHUB_RUN_ATTEMPT"; } | tee -a "$GITHUB_OUTPUT"
 
   # The log is the only evidence: screenshots show puzzle words, and anybody can
   # download the artifacts of a public repository.
   smoke:
     needs: build
+    if: ${{ !inputs.skip_tests }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     strategy:
@@ -58,6 +98,8 @@ jobs:
         part: ${{ fromJSON(needs.build.outputs.parts) }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.build.outputs.commit }}
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
@@ -86,16 +128,26 @@ jobs:
           fc-match system-ui | tee /dev/stderr | grep -q '"Liberation Sans"'
       - uses: actions/download-artifact@v8
         with:
-          name: site
-          path: dist/client
+          name: github-pages
+          path: dist
+      - run: mkdir dist/client && tar -xf dist/artifact.tar -C dist/client
+      # The days that the build gave to new puzzles are not on main until it is published.
+      - if: needs.build.outputs.rotation
+        env:
+          ROTATION: ${{ needs.build.outputs.rotation }}
+        run: printf '%s\n' "$ROTATION" > puzzles/rotation.json
       - run: pnpm smoke ${{ matrix.part }}
 
   # No API key and no Claude Code login here: a test that called a model would fail.
   generator:
+    needs: build
+    if: ${{ !inputs.skip_tests }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.build.outputs.commit }}
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
