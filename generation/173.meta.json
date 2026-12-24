@@ -1,0 +1,734 @@
+{
+	"id": 173,
+	"createdAt": "2026-12-24T22:07:27.361Z",
+	"runId": "2026-12-24T21-59-53Z-4odx",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "fa1a5846b0c718ca8e4cec0bfe7b9cb80ab109f543ffd874c12c46be80b5e3d1"
+		},
+		"subject": {
+			"text": "everyday life in Mexico, in the widest sense. There is no single setting: the four groups may come from anywhere and need nothing else in common, so choose them as freely as for an ordinary puzzle. Three limits. Never use the fill-in \"___ de Pascua\": \"flor de Pascua\" is not said in Mexico, where that plant is a nochebuena. No group of names that hide a short word. Every phrase must be one that people in Mexico say. Keep every category title under 40 characters.",
+			"theme": null,
+			"promptVersion": "v1",
+			"promptSha256": "89e2e62e7fa1550d5d1eb290d902642c0bef008808934f7358f926ab76ba84be"
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 88.7,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 49603,
+			"cacheReadInputTokens": 12833,
+			"cacheCreationInputTokens": 24889
+		},
+		"costUsd": 1.193771,
+		"latencyMs": 454097
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T21:59:53.236Z",
+			"finishedAt": "2026-12-24T22:07:15.016Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 44078,
+					"cacheReadInputTokens": 6164,
+					"cacheCreationInputTokens": 13914
+				},
+				"costUsd": 0.994113,
+				"latencyMs": 405211,
+				"requestId": "eebbe314-a89c-4435-ade1-f875b06b94f1",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"🏈",
+					"📚",
+					"🪧",
+					"⏰",
+					"🫓",
+					"👷",
+					"🥣",
+					"🚧",
+					"🪮",
+					"📣",
+					"🗝",
+					"🏇",
+					"✊",
+					"🚽",
+					"🛳",
+					"🌺"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Los usas recién levantado",
+						"mechanic": "Grupo visual y semántico: objetos de la rutina de la mañana",
+						"words": [
+							"⏰",
+							"🚽",
+							"🪮",
+							"🥣"
+						],
+						"explanation": "La rutina de todas las mañanas: suena el despertador, pasas al escusado (o taza), te arreglas con el peine y desayunas cereal en un tazón."
+					},
+					{
+						"difficulty": "green",
+						"category": "En una marcha o manifestación",
+						"mechanic": "Contexto compartido: lo que se ve en una marcha",
+						"words": [
+							"🪧",
+							"📣",
+							"✊",
+							"🚧"
+						],
+						"explanation": "En una marcha se levantan pancartas, se gritan consignas con el megáfono, se alza el puño y se colocan vallas (o barreras) para cerrar la calle."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Tienen casco (no siempre en la cabeza)",
+						"mechanic": "Doble significado de la palabra «casco»",
+						"words": [
+							"👷",
+							"🏈",
+							"🏇",
+							"🛳"
+						],
+						"explanation": "El albañil lo usa en la obra; en el futbol americano es parte del equipo; el jinete lo lleva en la cabeza (y su caballo, en las patas); y el casco del crucero es la parte del barco que toca el agua."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Con -ERO, el objeto donde se ponen",
+						"mechanic": "Juego de palabras con los nombres: terminación -ERO",
+						"words": [
+							"🌺",
+							"📚",
+							"🫓",
+							"🗝"
+						],
+						"explanation": "Ponle la terminación -ERO a cada nombre y tendrás el objeto donde se pone: flor → florero, libro → librero, tortilla → tortillero y llave → llavero."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Antes de irse a la escuela",
+						"words": [
+							"⏰",
+							"🥣",
+							"🪮",
+							"📚"
+						],
+						"type": "false-group",
+						"explanation": "Despertador, tazón de cereal, peine y libros cuentan la mañana de un estudiante. Pero los libros no se usan recién levantado y, si se van con este grupo, el escusado se queda sin lugar y a -ERO le falta el librero."
+					},
+					{
+						"apparentCategory": "La porra en el estadio",
+						"words": [
+							"🏈",
+							"📣",
+							"🪧",
+							"✊"
+						],
+						"type": "false-group",
+						"explanation": "Un partido de futbol americano con megáfono, pancarta y puño en alto parece un grupo completo. Al elegirlo, la valla queda suelta y solo quedan tres con casco."
+					},
+					{
+						"apparentCategory": "Lo que echas a la mochila",
+						"words": [
+							"📚",
+							"🗝",
+							"🪮"
+						],
+						"type": "near-miss",
+						"explanation": "Libros, llave y peine caben en la mochila, pero no hay un cuarto objeto para llevar: el peine es de la rutina de la mañana y los otros dos van con -ERO."
+					},
+					{
+						"apparentCategory": "Competencias deportivas",
+						"words": [
+							"🏈",
+							"🏇",
+							"🚧"
+						],
+						"type": "near-miss",
+						"explanation": "Futbol americano, carrera de caballos y vallas suenan a deportes, pero no hay un cuarto. La valla es de la marcha y los otros dos tienen casco."
+					},
+					{
+						"apparentCategory": "En la mesa a la hora de comer",
+						"words": [
+							"🫓",
+							"🥣",
+							"🌺"
+						],
+						"type": "near-miss",
+						"explanation": "Tortilla, tazón y una flor de adorno arman la mesa, pero falta el cuarto elemento. El tazón es del desayuno; la tortilla y la flor esperan su -ERO."
+					},
+					{
+						"apparentCategory": "En una obra en la calle",
+						"words": [
+							"🚧"
+						],
+						"type": "ambiguous",
+						"explanation": "La valla hace pensar en una obra, junto al albañil, o en una carrera con obstáculos. Aquí cierra la calle durante la marcha."
+					},
+					{
+						"apparentCategory": "En una obra en la calle",
+						"words": [
+							"👷"
+						],
+						"type": "ambiguous",
+						"explanation": "El albañil parece hacer pareja con la valla, pero lo que cuenta es el casco que trae puesto."
+					},
+					{
+						"apparentCategory": "Cosas de la escuela o de la mochila",
+						"words": [
+							"📚"
+						],
+						"type": "ambiguous",
+						"explanation": "Los libros caben en la mañana escolar y en la mochila, pero su lugar es el librero."
+					},
+					{
+						"apparentCategory": "Lo que tomas al salir de casa",
+						"words": [
+							"🗝"
+						],
+						"type": "ambiguous",
+						"explanation": "La llave parece parte de la rutina de la mañana, pero no se usa recién levantado: su nombre lleva a llavero."
+					},
+					{
+						"apparentCategory": "Deportes o ambiente de estadio",
+						"words": [
+							"🏈"
+						],
+						"type": "ambiguous",
+						"explanation": "El balón sugiere deportes o una porra con megáfono y pancartas, pero la pista es el casco de los jugadores."
+					},
+					{
+						"apparentCategory": "Vacaciones y viajes",
+						"words": [
+							"🛳"
+						],
+						"type": "reinterpretation",
+						"explanation": "El crucero parece no tener nada que ver con albañiles o jinetes hasta que recuerdas que el cuerpo de un barco también se llama casco."
+					},
+					{
+						"apparentCategory": "Comida",
+						"words": [
+							"🫓"
+						],
+						"type": "reinterpretation",
+						"explanation": "La tortilla se ve como comida, pero hay que leer su nombre y cambiarle el final: tortillero."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.88,
+					"editorialNotes": "Se probó cada pictograma contra las cuatro categorías. Solo flor, libro, tortilla y llave forman con -ERO el objeto donde se ponen. Solo albañil, futbol americano, jinete y crucero tienen casco. El escusado solo cabe en la rutina de la mañana, y la valla solo cabe en la marcha, así que los dos grupos falsos dejan una pieza sin lugar. Los libros y la llave no se usan recién levantado, por lo que no pueden cambiarse por ninguna pieza del grupo amarillo. «Librero» se usa aquí como el mueble, que es el sentido común en México; los otros tres nombres sostienen el patrón por sí solos. Los únicos nombres que coinciden con puzzles anteriores son «llave» y, en plural, «libros»; ningún glifo se repite."
+				},
+				"labels": [
+					{
+						"glyph": "🏈",
+						"label": "futbol americano"
+					},
+					{
+						"glyph": "📚",
+						"label": "libros"
+					},
+					{
+						"glyph": "🪧",
+						"label": "pancarta"
+					},
+					{
+						"glyph": "⏰",
+						"label": "despertador"
+					},
+					{
+						"glyph": "🫓",
+						"label": "tortilla"
+					},
+					{
+						"glyph": "👷",
+						"label": "albañil"
+					},
+					{
+						"glyph": "🥣",
+						"label": "tazón"
+					},
+					{
+						"glyph": "🚧",
+						"label": "valla"
+					},
+					{
+						"glyph": "🪮",
+						"label": "peine"
+					},
+					{
+						"glyph": "📣",
+						"label": "megáfono"
+					},
+					{
+						"glyph": "🗝",
+						"label": "llave"
+					},
+					{
+						"glyph": "🏇",
+						"label": "jinete"
+					},
+					{
+						"glyph": "✊",
+						"label": "puño"
+					},
+					{
+						"glyph": "🚽",
+						"label": "escusado"
+					},
+					{
+						"glyph": "🛳",
+						"label": "crucero"
+					},
+					{
+						"glyph": "🌺",
+						"label": "flor"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:173:1",
+			"board": [
+				"🏇",
+				"🥣",
+				"🗝",
+				"🪮",
+				"🫓",
+				"🪧",
+				"⏰",
+				"🚧",
+				"🛳",
+				"🌺",
+				"👷",
+				"📚",
+				"🏈",
+				"🚽",
+				"📣",
+				"✊"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2836,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 763
+				},
+				"costUsd": 0.063243,
+				"latencyMs": 24060,
+				"requestId": "aa32ca7e-9901-4ea0-91ff-a2dc94af11d9",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"⏰",
+							"🚽",
+							"🪮",
+							"🥣"
+						],
+						"category": "Rutina de la mañana",
+						"explanation": "Pasos típicos al empezar el día: suena el despertador, se va al baño, se peina uno y se desayuna.",
+						"confidence": 0.9,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🪧",
+							"📣",
+							"✊",
+							"🚧"
+						],
+						"category": "Protesta o manifestación",
+						"explanation": "Elementos de una marcha: pancarta, megáfono, puño en alto y valla o bloqueo.",
+						"confidence": 0.92,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🏇",
+							"👷",
+							"🏈",
+							"🛳"
+						],
+						"category": "Tienen casco",
+						"explanation": "El jinete (y el caballo), el albañil y el jugador de futbol americano llevan casco; el barco tiene casco como parte de su estructura.",
+						"confidence": 0.92,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"🗝",
+							"🌺",
+							"📚",
+							"🫓"
+						],
+						"category": "Su nombre + -ero = objeto que los guarda",
+						"explanation": "Llave → llavero, flor → florero, libro → librero, tortilla → tortillero.",
+						"confidence": 0.92,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.91,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"🚧",
+							"👷",
+							"🪧"
+						],
+						"apparentCategory": "Obra en construcción",
+						"whyRejected": "No hay un cuarto elemento claro; 👷 hace falta en el grupo del casco y 🚧 en el de la protesta."
+					},
+					{
+						"words": [
+							"🌺",
+							"📚",
+							"🫓",
+							"⏰"
+						],
+						"apparentCategory": "Negocios terminados en -ería (florería, librería, tortillería, relojería)",
+						"whyRejected": "Es válido por sí solo, pero deja 🗝, 🥣, 🪮 y 🚽 sin una regla precisa; ⏰ encaja mejor en la rutina matutina."
+					},
+					{
+						"words": [
+							"🏇",
+							"🏈",
+							"📣"
+						],
+						"apparentCategory": "Deportes y animación",
+						"whyRejected": "Solo hay dos deportes claros, y el megáfono pertenece a la protesta."
+					},
+					{
+						"words": [
+							"🗝",
+							"⏰",
+							"🚽",
+							"🪮",
+							"🥣"
+						],
+						"apparentCategory": "Rutina antes de salir de casa",
+						"whyRejected": "Son cinco candidatos; 🗝 es necesaria para llavero en el grupo de -ero."
+					},
+					{
+						"words": [
+							"🗝",
+							"🪮"
+						],
+						"apparentCategory": "Cosas con dientes",
+						"whyRejected": "Solo hay dos elementos claros."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "🫓",
+						"reason": "El glifo es un pan plano genérico; puede leerse como arepa, pan pita o tortilla, y el grupo exige leer «tortilla»."
+					},
+					{
+						"word": "🌺",
+						"reason": "Muchos lo nombrarían hibisco o jamaica; el grupo exige el nombre genérico «flor»."
+					},
+					{
+						"word": "🪮",
+						"reason": "Pictograma reciente de un peine tipo afro; puede no reconocerse de inmediato o no verse en algunos dispositivos."
+					}
+				],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "«Librero» como mueble es uso mexicano y de otros países de Latinoamérica; en otras regiones se dice biblioteca o estantería. 🚧 es la pieza menos directa de la protesta, pues sugiere primero una obra. En el grupo del casco se mezclan el casco protector y el del barco, lo cual es un juego de polisemia válido."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Los usas recién levantado",
+						"solverCategory": "Rutina de la mañana",
+						"solverConfidence": 0.9,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "En una marcha o manifestación",
+						"solverCategory": "Protesta o manifestación",
+						"solverConfidence": 0.92,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Tienen casco (no siempre en la cabeza)",
+						"solverCategory": "Tienen casco",
+						"solverConfidence": 0.92,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Con -ERO, el objeto donde se ponen",
+						"solverCategory": "Su nombre + -ero = objeto que los guarda",
+						"solverConfidence": 0.92,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"🫓"
+						],
+						"reason": "El glifo es un pan plano genérico; puede leerse como arepa, pan pita o tortilla, y el grupo exige leer «tortilla»."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"🌺"
+						],
+						"reason": "Muchos lo nombrarían hibisco o jamaica; el grupo exige el nombre genérico «flor»."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "yellow",
+						"words": [
+							"🪮"
+						],
+						"reason": "Pictograma reciente de un peine tipo afro; puede no reconocerse de inmediato o no verse en algunos dispositivos."
+					}
+				],
+				"solverConfidence": 0.91,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1387,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 8711
+				},
+				"costUsd": 0.09787,
+				"latencyMs": 12483,
+				"requestId": "99665117-829d-4f8a-85e9-945e6c16af3c",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 92,
+					"solutionUniqueness": 93,
+					"misdirectionQuality": 80,
+					"categoryOriginality": 82,
+					"difficultyProgression": 87,
+					"vocabularyAccessibility": 87
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Strong medium puzzle: the blind solver recovered all four groups exactly, and no alternative partition holds. Keep all four groups.\n\nStrengths:\n- Purple is regular and natural in Mexico: florero, librero, tortillero and llavero are all containers or holders, and no other tile's name yields one with -ERO.\n- Blue makes good use of the double meaning of «casco», with 🛳 as the change of interpretation.\n- The false groups ⏰ 🥣 🪮 📚 (school morning) and 🏈 📣 🪧 ✊ (stadium) are plausible and spread across the groups. Neither can complete a partition. The solver also found an unplanned -ERÍA set (florería, librería, tortillería, relojería), which is a good extra decoy and does not complete a partition either.\n\nOptional polish, none of it blocking:\n1. 🪮 is a recent emoji (Unicode 15) drawn as an afro pick, so it is the least instantly readable tile. If you revise, consider 🪥 (cepillo de dientes), which suits yellow equally well, and update the decoys that use 🪮.\n2. 🚧 is the loosest member of green, since it suggests roadworks first, especially beside 👷. It is fair because the other three carry the group and it fits nowhere else.\n3. 🫓 is a generic flatbread and 🌺 may be named «jamaica» or «hibisco». Both resolve once the -ERO rule is seen, helped by 📚 and 🗝.\n4. The label «libros» is plural while the rule uses «libro»; the explanation already handles this, but the label «libro» would be cleaner.\n5. Some declared near-misses are weak, notably 🏈 🏇 🚧 as sports and 🫓 🥣 🌺 as a table setting. The decoys would be stronger if the list relied on the two false groups and the -ERÍA set.\n6. Yellow is universal rather than distinctly Mexican, which the open subject allows."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 92,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 80,
+					"categoryOriginality": 82,
+					"difficultyProgression": 87,
+					"vocabularyAccessibility": 87
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 88.7,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 48301,
+				"cacheReadInputTokens": 10386,
+				"cacheCreationInputTokens": 23388
+			},
+			"costUsd": 1.155226,
+			"latencyMs": 441754
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1302,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1501
+					},
+					"costUsd": 0.038545,
+					"latencyMs": 12343,
+					"requestId": "87572cd2-b3bc-4fdd-a133-aa8b4051519c",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Cada día te ven con cara de sueño antes que nadie."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Salen a la calle cuando mucha gente quiere que la escuchen."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Todos llevan algo duro contra los golpes, aunque a uno le pegan más las olas."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Di el nombre de cada cosa, alárgale el final y sabrás dónde acomodarla."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1302,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1501
+		},
+		"costUsd": 0.038545,
+		"latencyMs": 12343
+	}
+}
