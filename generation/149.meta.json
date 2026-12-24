@@ -1,0 +1,478 @@
+{
+	"id": 149,
+	"createdAt": "2026-12-24T20:06:39.490Z",
+	"runId": "2026-12-24T20-04-59Z-hu3v",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "3496486883b483e498301706d559c6a33b3530d6c7f498338d02b3ce2ae250fd"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 10,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 20
+			},
+			"misdirection": {
+				"nearMiss": 1,
+				"falseGroup": 0,
+				"ambiguous": 2,
+				"reinterpretation": 0,
+				"crossGroup": 1
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50,
+					"difficultyProgression": 60,
+					"vocabularyAccessibility": 70
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 98,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 11383,
+			"cacheReadInputTokens": 8714,
+			"cacheCreationInputTokens": 18266
+		},
+		"costUsd": 0.375555,
+		"latencyMs": 100017
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T20:04:59.442Z",
+			"finishedAt": "2026-12-24T20:06:27.408Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 8984,
+					"cacheReadInputTokens": 4213,
+					"cacheCreationInputTokens": 16435
+				},
+				"costUsd": 0.312011,
+				"latencyMs": 79002,
+				"requestId": "90ebed86-02cc-4458-a3ee-e2d5bc8fead5",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Virginia",
+					"Discípulo",
+					"Retina",
+					"Noé",
+					"Aprendiz",
+					"Texas",
+					"Eva",
+					"Iris",
+					"Moisés",
+					"Pupila",
+					"Estudiante",
+					"California",
+					"Córnea",
+					"Sansón",
+					"Hawái",
+					"Alumno"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Estados de Estados Unidos",
+						"mechanic": "Categoría semántica directa",
+						"words": [
+							"Texas",
+							"California",
+							"Hawái",
+							"Virginia"
+						],
+						"explanation": "Los cuatro son estados de Estados Unidos. Virginia también es nombre de mujer, pero aquí es un lugar."
+					},
+					{
+						"difficulty": "green",
+						"category": "Personajes de la Biblia",
+						"mechanic": "Conjunto cultural",
+						"words": [
+							"Noé",
+							"Eva",
+							"Moisés",
+							"Sansón"
+						],
+						"explanation": "Noé construyó el arca, Eva vivió en el paraíso, Moisés abrió el mar y Sansón tenía la fuerza en el cabello."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Personas que aprenden",
+						"mechanic": "Función compartida",
+						"words": [
+							"Alumno",
+							"Estudiante",
+							"Aprendiz",
+							"Discípulo"
+						],
+						"explanation": "Las cuatro palabras nombran a alguien que aprende de un maestro."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Partes del ojo",
+						"mechanic": "Segundo significado común",
+						"words": [
+							"Iris",
+							"Pupila",
+							"Retina",
+							"Córnea"
+						],
+						"explanation": "Las cuatro son partes del ojo. Iris también es un nombre y pupila también puede ser una alumna, pero junto a retina y córnea todo queda a la vista."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Nombres de mujer",
+						"words": [
+							"Iris",
+							"Eva",
+							"Virginia"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres son nombres de mujer, pero no hay un cuarto en el tablero: Iris es parte del ojo, Eva es personaje de la Biblia y Virginia es un estado."
+					},
+					{
+						"apparentCategory": "Personas que aprenden",
+						"words": [
+							"Pupila"
+						],
+						"type": "ambiguous",
+						"explanation": "Una pupila también es una alumna, pero sin ella las partes del ojo se quedan en tres."
+					},
+					{
+						"apparentCategory": "Personajes de la Biblia",
+						"words": [
+							"Discípulo"
+						],
+						"type": "ambiguous",
+						"explanation": "Hace pensar en los discípulos de Jesús, pero los personajes de la Biblia aparecen aquí con nombre propio; un discípulo es alguien que aprende."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.95,
+					"editorialNotes": "Vocabulario cotidiano y cuatro categorías semánticas, sin juegos de letras. El trío de nombres de mujer toca tres grupos y no tiene cuarto miembro. Pupila podría entrar con quienes aprenden, pero el ojo solo tiene cuatro candidatas (iris, pupila, retina y córnea), así que la solución es única. Discípulo evoca la Biblia, pero no es un nombre propio como Noé, Eva, Moisés y Sansón. Ninguna palabra aparece en la lista de palabras ya usadas."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:148:1",
+			"board": [
+				"Eva",
+				"Aprendiz",
+				"Córnea",
+				"Moisés",
+				"Texas",
+				"Virginia",
+				"Retina",
+				"Iris",
+				"Noé",
+				"Estudiante",
+				"California",
+				"Discípulo",
+				"Alumno",
+				"Hawái",
+				"Sansón",
+				"Pupila"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1169,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 752
+				},
+				"costUsd": 0.029815,
+				"latencyMs": 8935,
+				"requestId": "b2f80e00-7909-45cd-a9ab-f75a6d2b5732",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"TEXAS",
+							"VIRGINIA",
+							"CALIFORNIA",
+							"HAWÁI"
+						],
+						"category": "Estados de Estados Unidos",
+						"explanation": "Los cuatro son estados de la Unión Americana.",
+						"confidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"APRENDIZ",
+							"ESTUDIANTE",
+							"DISCÍPULO",
+							"ALUMNO"
+						],
+						"category": "Personas que aprenden",
+						"explanation": "Sustantivos que designan a quien recibe enseñanza.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"EVA",
+							"MOISÉS",
+							"NOÉ",
+							"SANSÓN"
+						],
+						"category": "Personajes del Antiguo Testamento",
+						"explanation": "Los cuatro son figuras bíblicas del Antiguo Testamento.",
+						"confidence": 0.99,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"CÓRNEA",
+							"RETINA",
+							"IRIS",
+							"PUPILA"
+						],
+						"category": "Partes del ojo",
+						"explanation": "Los cuatro son estructuras del ojo; PUPILA también puede significar alumna, pero aquí es necesaria para completar el grupo.",
+						"confidence": 0.99,
+						"estimatedDifficulty": "green"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.98,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"PUPILA",
+							"ALUMNO",
+							"DISCÍPULO",
+							"ESTUDIANTE",
+							"APRENDIZ"
+						],
+						"apparentCategory": "Personas que aprenden",
+						"whyRejected": "Hay cinco candidatos; PUPILA debe ir con las partes del ojo, que sin ella solo tienen tres entradas."
+					},
+					{
+						"words": [
+							"EVA",
+							"IRIS",
+							"VIRGINIA"
+						],
+						"apparentCategory": "Nombres de mujer",
+						"whyRejected": "Solo hay tres nombres femeninos claros, y cada uno es necesario en su propio grupo."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Partición única. El único cruce fuerte es PUPILA (ojo / alumna). Todas las categorías son semánticas directas, por lo que el tablero es fácil y carece de un grupo morado auténtico."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Estados de Estados Unidos",
+						"solverCategory": "Estados de Estados Unidos",
+						"solverConfidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Personas que aprenden",
+						"solverCategory": "Personas que aprenden",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Personajes de la Biblia",
+						"solverCategory": "Personajes del Antiguo Testamento",
+						"solverConfidence": 0.99,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Partes del ojo",
+						"solverCategory": "Partes del ojo",
+						"solverConfidence": 0.99,
+						"estimatedDifficulty": "green"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.98,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 80,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 98,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 10153,
+				"cacheReadInputTokens": 6267,
+				"cacheCreationInputTokens": 17187
+			},
+			"costUsd": 0.341826,
+			"latencyMs": 87937
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1230,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1079
+					},
+					"costUsd": 0.033729,
+					"latencyMs": 12080,
+					"requestId": "f6eb855f-d434-41e4-a491-ac69170e0c80",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Para irte de vacaciones a cualquiera, primero te piden la visa."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Más de una abuela se sabe sus aventuras de tanto ir a misa."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Hasta el mejor maestro empezó siendo uno de ellos."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Sin que lo notes, trabajan para ti mientras lees esta frase."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1230,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1079
+		},
+		"costUsd": 0.033729,
+		"latencyMs": 12080
+	}
+}
