@@ -277,9 +277,10 @@ function formatIssues(error: z.ZodError): string {
 	return rest > 0 ? `${shown}; and ${rest} more` : shown;
 }
 
+/** The end of what the command said, without the home folder's name: it is saved in the run log, which is public. */
 function tail(text: string, lines = 5): string {
 	const kept = text.trim().split("\n").slice(-lines).join("\n").trim();
-	return kept === "" ? "" : `\n${kept}`;
+	return kept === "" ? "" : `\n${kept.replaceAll(os.homedir(), "~")}`;
 }
 
 function describeExit(result: CommandResult): string {

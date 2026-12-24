@@ -2,6 +2,7 @@ import { createRunId, writeRunLog } from "../persistence/metadata.js";
 import {
 	nextFreeId,
 	type OutputDirs,
+	repoPath,
 	saveAcceptedPuzzle,
 } from "../persistence/output.js";
 import {
@@ -123,8 +124,8 @@ export async function runBatch(
 				score: summary.finalScore,
 				status: summary.reconciliationStatus,
 				costUsd: summary.costUsd,
-				puzzlePath: saved?.puzzlePath ?? null,
-				metaPath: saved?.metaPath ?? null,
+				puzzlePath: saved && repoPath(saved.puzzlePath),
+				metaPath: saved && repoPath(saved.metaPath),
 				rejectionReasons: [],
 			});
 			nextId = nextPuzzleId([id]);

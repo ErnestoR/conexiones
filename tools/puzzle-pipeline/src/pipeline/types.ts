@@ -176,6 +176,7 @@ export interface RunResultLine {
 	score: number | null;
 	status: string | null;
 	costUsd: number | null;
+	/** Both from the repo root (see `repoPath`). */
 	puzzlePath: string | null;
 	metaPath: string | null;
 	rejectionReasons: string[];

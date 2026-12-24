@@ -4,6 +4,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { PACKAGE_DIR } from "../src/config.js";
 import { normalizeEntry } from "../src/game.js";
+import { repoPath } from "../src/persistence/output.js";
 import { generatePuzzle } from "../src/pipeline/generatePuzzle.js";
 import { runBatch } from "../src/pipeline/runBatch.js";
 import { loadDifficultyPrompt, loadTilesPrompt } from "../src/prompts.js";
@@ -450,8 +451,13 @@ describe("runBatch", () => {
 			await readFile(batch.runLogPath ?? "", "utf8"),
 		) as {
 			context: { existingPuzzleCount: number };
+			results: { puzzlePath: string; metaPath: string }[];
 		};
 		expect(runLog.context.existingPuzzleCount).toBe(2);
+		expect(runLog.results[0]).toMatchObject({
+			puzzlePath: repoPath(path.join(dirs.puzzlesDir, "003.json")),
+			metaPath: repoPath(path.join(dirs.generationDir, "003.meta.json")),
+		});
 
 		// The architect knows every category and word in use, the first puzzle of the batch included.
 		const [first, second] = provider

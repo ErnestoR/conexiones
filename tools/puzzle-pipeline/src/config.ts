@@ -17,6 +17,7 @@ export const PACKAGE_DIR = path.resolve(
 	path.dirname(fileURLToPath(import.meta.url)),
 	"..",
 );
+export const REPO_ROOT = path.resolve(PACKAGE_DIR, "../..");
 export const DEFAULT_CONFIG_PATH = path.join(PACKAGE_DIR, "config.json");
 
 const EffortSchema = z.enum(["low", "medium", "high", "xhigh", "max"]);

@@ -1,8 +1,18 @@
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { REPO_ROOT } from "../src/config.js";
+import { repoPath } from "../src/persistence/output.js";
 import { createJsonFile } from "../src/persistence/puzzles.js";
 import { createTempDirs } from "./helpers.js";
+
+describe("repoPath", () => {
+	it("leaves out where the repo is on this computer", () => {
+		expect(repoPath(path.join(REPO_ROOT, "puzzles", "001.json"))).toBe(
+			"puzzles/001.json",
+		);
+	});
+});
 
 describe("createJsonFile", () => {
 	it("writes tab-indented JSON with a final newline, the format the repo's Biome check accepts", async () => {

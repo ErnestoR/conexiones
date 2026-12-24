@@ -4,6 +4,7 @@ import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { type Logger, silentLogger } from "../src/logger.js";
+import { repoPath } from "../src/persistence/output.js";
 import {
 	readPublishedSet,
 	swapPublishedSet,
@@ -250,8 +251,8 @@ describe("runReplaceAll", () => {
 			after.generation["runs/new-run.json"] ?? "",
 		) as RunLog;
 		expect(log.results.map((line) => line.puzzlePath)).toEqual([
-			path.join(dirs.puzzlesDir, "001.json"),
-			path.join(dirs.puzzlesDir, "002.json"),
+			repoPath(path.join(dirs.puzzlesDir, "001.json")),
+			repoPath(path.join(dirs.puzzlesDir, "002.json")),
 		]);
 		expect(result.batch.runLogPath).toBe(
 			path.join(dirs.generationDir, "runs", "new-run.json"),
@@ -356,8 +357,8 @@ describe("swapPublishedSet", () => {
 		await seedMeta(path.join(root, "generation"), 1);
 		const line = (id: number) => ({
 			id,
-			puzzlePath: path.join(root, "puzzles", `00${id}.json`),
-			metaPath: path.join(root, "generation", `00${id}.meta.json`),
+			puzzlePath: repoPath(path.join(root, "puzzles", `00${id}.json`)),
+			metaPath: repoPath(path.join(root, "generation", `00${id}.meta.json`)),
 		});
 		const result = swapPublishedSet(dirs, await readPublishedSet(dirs), {
 			root,

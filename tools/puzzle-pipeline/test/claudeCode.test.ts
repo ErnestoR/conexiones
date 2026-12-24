@@ -362,7 +362,7 @@ describe("claude-code provider", () => {
 		const runner = fakeRunner([
 			exited("", {
 				exitCode: 3,
-				stderr: "first line\nError: something broke",
+				stderr: `first line\nError: something broke in ${os.homedir()}/.local/claude`,
 			}),
 		]);
 		const error = await provider(runner.run)
@@ -375,6 +375,9 @@ describe("claude-code provider", () => {
 		expect(error.retryable).toBe(false);
 		expect(error.message).toContain("exit code 3");
 		expect(error.message).toContain("something broke");
+		// The run log keeps this message, and it is public.
+		expect(error.message).toContain("something broke in ~/.local/claude");
+		expect(error.message).not.toContain(os.homedir());
 	});
 
 	it("turns a timed-out child into a retryable request error", async () => {

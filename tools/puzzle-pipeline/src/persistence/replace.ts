@@ -8,10 +8,11 @@ import {
 	writeFileSync,
 } from "node:fs";
 import path from "node:path";
+import { REPO_ROOT } from "../config.js";
 import { filenameForId } from "../game.js";
 import type { RunLog } from "../pipeline/types.js";
 import { listMetaFiles, puzzleMetaPath, runLogPath } from "./metadata.js";
-import type { OutputDirs } from "./output.js";
+import { type OutputDirs, repoPath } from "./output.js";
 import { createJsonFile, listPuzzleFiles, toJsonText } from "./puzzles.js";
 
 /** The app's daily schedule. The deploy writes it (`scripts/schedule-puzzles.ts` at the repo root); a replacement only empties it. */
@@ -115,9 +116,16 @@ export function swapPublishedSet(
 		const puzzlePath = path.join(dirs.puzzlesDir, filenameForId(line.id));
 		const metaPath = puzzleMetaPath(dirs.generationDir, line.id);
 		if (line.puzzlePath && line.metaPath) {
-			moves.push([line.puzzlePath, puzzlePath], [line.metaPath, metaPath]);
+			moves.push(
+				[path.resolve(REPO_ROOT, line.puzzlePath), puzzlePath],
+				[path.resolve(REPO_ROOT, line.metaPath), metaPath],
+			);
 		}
-		return { ...line, puzzlePath, metaPath };
+		return {
+			...line,
+			puzzlePath: repoPath(puzzlePath),
+			metaPath: repoPath(metaPath),
+		};
 	});
 	moves.push([
 		rotationPath(path.join(staged.root, "puzzles")),
