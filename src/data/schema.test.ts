@@ -158,6 +158,64 @@ describe("validatePuzzleFiles", () => {
 	});
 });
 
+describe("event puzzles", () => {
+	const event = { ...testPuzzle, theme: "navidad", date: "2026-12-25" };
+
+	it("carry a theme, and a date when they have a day", () => {
+		expect(messages("001.json", event)).toEqual([]);
+		expect(messages("001.json", { ...testPuzzle, theme: "navidad" })).toEqual(
+			[],
+		);
+		expect(
+			messages("002.json", { ...pictogramPuzzle, theme: "dia-de-reyes" }),
+		).toEqual([]);
+	});
+
+	it("reject an unknown theme", () => {
+		expect(messages("001.json", { ...event, theme: "pascua" })).toEqual([
+			expect.stringContaining(
+				'theme: unknown theme "pascua"; themes.json has navidad, ',
+			),
+		]);
+	});
+
+	it("reject a date that is not a calendar day", () => {
+		for (const date of ["2026-02-30", "2026-12-5", "25/12/2026", "12-25", ""])
+			expect(messages("001.json", { ...event, date })).toEqual([
+				expect.stringMatching(/^date: /),
+			]);
+	});
+
+	it("reject a date without a theme", () => {
+		expect(messages("001.json", { ...testPuzzle, date: "2026-12-25" })).toEqual(
+			[expect.stringContaining("needs a theme")],
+		);
+	});
+
+	it("reject two puzzles on the same day", () => {
+		const file = (id: number, patch: object) => ({
+			file: filenameForId(id),
+			data: { ...event, id, ...patch },
+		});
+		expect(
+			validatePuzzleFiles([file(1, {}), file(2, { theme: "ano-nuevo" })]),
+		).toEqual([
+			{
+				file: "002.json",
+				message: "2026-12-25 is already the day of 001.json",
+			},
+		]);
+		expect(
+			validatePuzzleFiles([
+				file(1, {}),
+				file(2, { date: "2027-12-25" }),
+				file(3, { date: undefined }),
+				file(4, { date: undefined }),
+			]),
+		).toEqual([]);
+	});
+});
+
 describe("playablePuzzles", () => {
 	it("uses placeholders only while no real puzzle exists", async () => {
 		const { isPlaceholderId, playablePuzzles } = await import("./schema");

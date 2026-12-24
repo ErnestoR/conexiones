@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { pictogramIssue, stripVariationSelectors } from "./pictograms.ts";
+import { THEME_IDS } from "./themes.ts";
 
 /** Group difficulties in display order, easiest first. */
 export const DIFFICULTIES = ["yellow", "green", "blue", "purple"] as const;
@@ -74,6 +75,15 @@ const puzzleBase = z.object({
 	id: z.number().int().positive(),
 	language: text,
 	difficulty: z.enum(DIFFICULTY_TIERS),
+	/** Marks a themed puzzle, which never enters the rotation (see `themes.json`). */
+	theme: z
+		.enum(THEME_IDS, {
+			error: ({ input }) =>
+				`unknown theme ${JSON.stringify(input)}; themes.json has ${THEME_IDS.join(", ")}`,
+		})
+		.optional(),
+	/** The day a themed puzzle is the daily one, in each player's local calendar. */
+	date: z.iso.date().optional(),
 	/** The 16 entries in the order the grid shows them. A permutation of the group words. */
 	words: z.array(text).length(16),
 	groups: z.tuple([groupSchema, groupSchema, groupSchema, groupSchema]),
@@ -280,10 +290,13 @@ export function validatePuzzleFile(
 
 	for (const message of tileIssues(puzzle)) fail(message);
 
+	if (puzzle.date !== undefined && puzzle.theme === undefined)
+		fail(`date ${puzzle.date} needs a theme: only event puzzles have a day`);
+
 	return issues;
 }
 
-/** Validates a whole folder of puzzle files, including unique ids across files. */
+/** Validates a whole folder of puzzle files, including unique ids and event days across files. */
 export function validatePuzzleFiles(
 	files: readonly { file: string; data: unknown }[],
 ): ValidationIssue[] {
@@ -291,6 +304,7 @@ export function validatePuzzleFiles(
 		validatePuzzleFile(file, data),
 	);
 	const seenIds = new Map<number, string>();
+	const seenDates = new Map<string, string>();
 	for (const { file, data } of files) {
 		const parsed = puzzleSchema.safeParse(data);
 		if (!parsed.success) continue;
@@ -301,6 +315,15 @@ export function validatePuzzleFiles(
 				message: `id ${parsed.data.id} is already used by ${previous}`,
 			});
 		seenIds.set(parsed.data.id, file);
+		const { date } = parsed.data;
+		if (date === undefined) continue;
+		const claimed = seenDates.get(date);
+		if (claimed)
+			issues.push({
+				file,
+				message: `${date} is already the day of ${claimed}`,
+			});
+		seenDates.set(date, file);
 	}
 	return issues;
 }
