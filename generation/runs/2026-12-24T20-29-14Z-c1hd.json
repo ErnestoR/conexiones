@@ -1,0 +1,110 @@
+{
+	"runId": "2026-12-24T20-29-14Z-c1hd",
+	"pipelineVersion": "1.0.0",
+	"startedAt": "2026-12-24T20:29:14.038Z",
+	"finishedAt": "2026-12-24T20:36:03.665Z",
+	"dryRun": false,
+	"mock": false,
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "fa1a5846b0c718ca8e4cec0bfe7b9cb80ab109f543ffd874c12c46be80b5e3d1"
+		},
+		"subject": {
+			"text": "home sweet home and its small pleasures: cooking and desserts, getting dressed, a party with music and dancing, family game night, films and the tales told at bedtime. Short, crisp titles of at most five words for every group. No sports and no old gadgets. Let the last group play with how the names are spelled or sound, for example what happens when one letter changes, moves or leaves, or when the name is read backwards",
+			"theme": null,
+			"promptVersion": "v1",
+			"promptSha256": "89e2e62e7fa1550d5d1eb290d902642c0bef008808934f7358f926ab76ba84be"
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"batchSize": 1
+	},
+	"context": {
+		"existingPuzzleCount": 156,
+		"startingId": 161
+	},
+	"results": [
+		{
+			"id": 161,
+			"ok": true,
+			"date": "2027-01-26",
+			"attempts": 1,
+			"score": 90.6,
+			"status": "exact",
+			"costUsd": 1.067519,
+			"puzzlePath": "puzzles/161.json",
+			"metaPath": "generation/161.meta.json",
+			"rejectionReasons": []
+		}
+	],
+	"failures": [],
+	"totals": {
+		"accepted": 1,
+		"failed": 0,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 44074,
+			"cacheReadInputTokens": 12833,
+			"cacheCreationInputTokens": 22930
+		},
+		"costUsd": 1.067519,
+		"latencyMs": 409559
+	}
+}

@@ -1,0 +1,110 @@
+{
+	"runId": "2026-12-24T20-24-07Z-oz4r",
+	"pipelineVersion": "1.0.0",
+	"startedAt": "2026-12-24T20:24:07.482Z",
+	"finishedAt": "2026-12-24T20:29:05.139Z",
+	"dryRun": false,
+	"mock": false,
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "fa1a5846b0c718ca8e4cec0bfe7b9cb80ab109f543ffd874c12c46be80b5e3d1"
+		},
+		"subject": {
+			"text": "an evening of fairy tales, films and songs at home: the characters and objects of classic tales and of well-known films, what is in the wardrobe, the pantry and the toy box, and musical instruments. No sports and no old technology. The last group should be a neat trick with the spelling of the picture names, such as changing, adding or swapping one letter to get another everyday word",
+			"theme": null,
+			"promptVersion": "v1",
+			"promptSha256": "89e2e62e7fa1550d5d1eb290d902642c0bef008808934f7358f926ab76ba84be"
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"batchSize": 1
+	},
+	"context": {
+		"existingPuzzleCount": 156,
+		"startingId": 160
+	},
+	"results": [
+		{
+			"id": 161,
+			"ok": true,
+			"date": "2027-01-26",
+			"attempts": 1,
+			"score": 89.1,
+			"status": "linguistically-invalid",
+			"costUsd": 0.836231,
+			"puzzlePath": "puzzles/161.json",
+			"metaPath": "generation/161.meta.json",
+			"rejectionReasons": []
+		}
+	],
+	"failures": [],
+	"totals": {
+		"accepted": 1,
+		"failed": 0,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 32394,
+			"cacheReadInputTokens": 12833,
+			"cacheCreationInputTokens": 23219
+		},
+		"costUsd": 0.836231,
+		"latencyMs": 297565
+	}
+}

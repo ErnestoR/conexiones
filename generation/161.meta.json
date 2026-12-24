@@ -1,0 +1,749 @@
+{
+	"id": 161,
+	"createdAt": "2026-12-24T20:36:03.640Z",
+	"runId": "2026-12-24T20-29-14Z-c1hd",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "fa1a5846b0c718ca8e4cec0bfe7b9cb80ab109f543ffd874c12c46be80b5e3d1"
+		},
+		"subject": {
+			"text": "home sweet home and its small pleasures: cooking and desserts, getting dressed, a party with music and dancing, family game night, films and the tales told at bedtime. Short, crisp titles of at most five words for every group. No sports and no old gadgets. Let the last group play with how the names are spelled or sound, for example what happens when one letter changes, moves or leaves, or when the name is read backwards",
+			"theme": null,
+			"promptVersion": "v1",
+			"promptSha256": "89e2e62e7fa1550d5d1eb290d902642c0bef008808934f7358f926ab76ba84be"
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 90.6,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 44074,
+			"cacheReadInputTokens": 12833,
+			"cacheCreationInputTokens": 22930
+		},
+		"costUsd": 1.067519,
+		"latencyMs": 409559
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T20:29:14.056Z",
+			"finishedAt": "2026-12-24T20:35:50.531Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 38582,
+					"cacheReadInputTokens": 6164,
+					"cacheCreationInputTokens": 11617
+				},
+				"costUsd": 0.865817,
+				"latencyMs": 360830,
+				"requestId": "e2d5e139-dd83-4fc5-8974-6a96f36497b0",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"🪶",
+					"💃",
+					"🥠",
+					"🫘",
+					"🪩",
+					"🏮",
+					"🪞",
+					"🪆",
+					"🍮",
+					"🦪",
+					"🎶",
+					"🪔",
+					"🕺",
+					"🪈",
+					"🪅",
+					"🍽"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "En la pista de baile",
+						"mechanic": "Categoría visual y semántica: lo que se ve y se oye donde la gente baila",
+						"words": [
+							"🪩",
+							"💃",
+							"🕺",
+							"🎶"
+						],
+						"explanation": "La bola disco (o bola de espejos) brilla en el techo, suena la música, y la bailarina y el bailarín se lucen en la pista."
+					},
+					{
+						"difficulty": "green",
+						"category": "Traen sorpresa por dentro",
+						"mechanic": "Atributo compartido: hay que abrirlos para descubrir lo que esconden",
+						"words": [
+							"🪅",
+							"🥠",
+							"🪆",
+							"🦪"
+						],
+						"explanation": "La piñata esconde dulces; la galleta de la fortuna, un mensaje; la matrioska (o muñeca rusa), otra muñeca más pequeña; y la ostra (u ostión), a veces, una perla."
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ mágico/a(s)",
+						"mechanic": "Completar la expresión: el nombre de cada dibujo va antes de «mágico», «mágica» o «mágicos»",
+						"words": [
+							"🪔",
+							"🫘",
+							"🪈",
+							"🪞"
+						],
+						"explanation": "Lámpara mágica (la de Aladino), frijoles mágicos (los de Jack, también llamados habichuelas mágicas), flauta mágica (la de la ópera de Mozart) y espejo mágico (el de la madrastra de Blancanieves)."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Sin L, otra palabra",
+						"mechanic": "Juego de letras: al nombre de cada dibujo se le quita la L y queda otra palabra",
+						"words": [
+							"🍮",
+							"🍽",
+							"🏮",
+							"🪶"
+						],
+						"explanation": "Quita la L de cada nombre: flan se vuelve fan, plato se vuelve pato, farol se vuelve faro y pluma se vuelve puma."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Cosas de comer",
+						"words": [
+							"🫘",
+							"🍮",
+							"🥠",
+							"🦪"
+						],
+						"type": "false-group",
+						"explanation": "Frijoles, flan, galleta de la fortuna y ostra son los cuatro alimentos del tablero, pero vienen de tres grupos distintos. Si se juntan, no quedan palabras suficientes para completar los grupos de lo mágico, de las sorpresas ni de la L."
+					},
+					{
+						"apparentCategory": "Cosas de una fiesta",
+						"words": [
+							"🪅",
+							"🪩",
+							"🎶",
+							"🏮"
+						],
+						"type": "false-group",
+						"explanation": "Piñata, bola disco, música y farol arman una fiesta, pero la piñata hace falta entre las sorpresas y el farol entre los nombres que pierden la L."
+					},
+					{
+						"apparentCategory": "Dan luz o brillan",
+						"words": [
+							"🪔",
+							"🏮",
+							"🪩"
+						],
+						"type": "near-miss",
+						"explanation": "Lámpara, farol y bola disco iluminan el ambiente, pero no hay una cuarta luz: el espejo solo refleja. Cada una pertenece a un grupo distinto."
+					},
+					{
+						"apparentCategory": "Figuras de persona",
+						"words": [
+							"💃",
+							"🕺",
+							"🪆"
+						],
+						"type": "near-miss",
+						"explanation": "Bailarina, bailarín y matrioska tienen forma humana, pero falta la cuarta figura. La matrioska está en el tablero por lo que lleva dentro."
+					},
+					{
+						"apparentCategory": "En un restaurante chino",
+						"words": [
+							"🏮",
+							"🥠",
+							"🍽"
+						],
+						"type": "near-miss",
+						"explanation": "El farol, la galleta de la fortuna y el plato evocan un restaurante chino, pero no hay un cuarto elemento claro."
+					},
+					{
+						"apparentCategory": "___ mágico/a(s)",
+						"words": [
+							"🪶"
+						],
+						"type": "ambiguous",
+						"explanation": "La pluma mágica de Dumbo también completaría la expresión. No puede moverse: el grupo mágico ya tiene sus cuatro, y sin la pluma nadie más completa el grupo de la L."
+					},
+					{
+						"apparentCategory": "Traen sorpresa por dentro",
+						"words": [
+							"🪔"
+						],
+						"type": "ambiguous",
+						"explanation": "En el cuento, la lámpara guarda un genio. No puede moverse: las sorpresas ya son cuatro, y ninguna de ellas podría ocupar su lugar en otro grupo."
+					},
+					{
+						"apparentCategory": "Postres y antojos dulces",
+						"words": [
+							"🍮"
+						],
+						"type": "ambiguous",
+						"explanation": "El flan invita a buscar comida o postres, pero lo que cuenta es cómo se escribe: sin la L es fan."
+					},
+					{
+						"apparentCategory": "Música para la fiesta",
+						"words": [
+							"🪈"
+						],
+						"type": "ambiguous",
+						"explanation": "La flauta parece ir con la música y el baile, pero la pista ya tiene sus cuatro y la flauta completa «flauta mágica»."
+					},
+					{
+						"apparentCategory": "Sin L, otra palabra",
+						"words": [
+							"🪩"
+						],
+						"type": "ambiguous",
+						"explanation": "Si se dice solo «bola», al quitar la L queda boa. Su nombre completo es bola disco, y sin ella la pista de baile se queda con tres."
+					},
+					{
+						"apparentCategory": "Cosas para servir la mesa",
+						"words": [
+							"🍽"
+						],
+						"type": "reinterpretation",
+						"explanation": "El plato parece un objeto de cocina, pero hay que leer su nombre letra por letra: sin la L es pato."
+					},
+					{
+						"apparentCategory": "Comida de todos los días",
+						"words": [
+							"🫘"
+						],
+						"type": "reinterpretation",
+						"explanation": "Los frijoles dejan de ser un guiso cuando se completan con «mágicos» y se convierten en los del cuento de Jack."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.86,
+					"editorialNotes": "Se probaron los dieciséis nombres contra las cuatro categorías. Solo flan, plato, farol y pluma dan otra palabra al quitar la L del nombre completo, así que el grupo morado queda fijo; «bola» daría boa, pero el nombre es bola disco y la pista la necesita. Con el morado fijo, la pluma no puede pasar al grupo mágico. La lámpara tampoco puede pasar a las sorpresas, porque ninguna de las cuatro sorpresas completa «___ mágico/a». Solo se repiten dos pictogramas de puzzles anteriores: pluma y espejo. La flauta y los frijoles son emojis posteriores a Unicode 13, por lo que conviene confirmar que la fuente los dibuja. La lámpara es de aceite, como la de Aladino."
+				},
+				"labels": [
+					{
+						"glyph": "🪶",
+						"label": "pluma"
+					},
+					{
+						"glyph": "💃",
+						"label": "bailarina"
+					},
+					{
+						"glyph": "🥠",
+						"label": "galleta de la fortuna"
+					},
+					{
+						"glyph": "🫘",
+						"label": "frijoles"
+					},
+					{
+						"glyph": "🪩",
+						"label": "bola disco"
+					},
+					{
+						"glyph": "🏮",
+						"label": "farol"
+					},
+					{
+						"glyph": "🪞",
+						"label": "espejo"
+					},
+					{
+						"glyph": "🪆",
+						"label": "matrioska"
+					},
+					{
+						"glyph": "🍮",
+						"label": "flan"
+					},
+					{
+						"glyph": "🦪",
+						"label": "ostra"
+					},
+					{
+						"glyph": "🎶",
+						"label": "música"
+					},
+					{
+						"glyph": "🪔",
+						"label": "lámpara"
+					},
+					{
+						"glyph": "🕺",
+						"label": "bailarín"
+					},
+					{
+						"glyph": "🪈",
+						"label": "flauta"
+					},
+					{
+						"glyph": "🪅",
+						"label": "piñata"
+					},
+					{
+						"glyph": "🍽",
+						"label": "plato"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:161:1",
+			"board": [
+				"🪶",
+				"🪞",
+				"💃",
+				"🪆",
+				"🪩",
+				"🎶",
+				"🍽",
+				"🦪",
+				"🪈",
+				"🥠",
+				"🪔",
+				"🏮",
+				"🪅",
+				"🍮",
+				"🕺",
+				"🫘"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2568,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 766
+				},
+				"costUsd": 0.057907,
+				"latencyMs": 21246,
+				"requestId": "faf89c0b-224a-4532-8bc5-cf5ed9d697bc",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"💃",
+							"🕺",
+							"🪩",
+							"🎶"
+						],
+						"category": "En la discoteca / noche de baile",
+						"explanation": "Bailarina, bailarín, bola de disco y música: elementos de una pista de baile.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🪆",
+							"🦪",
+							"🥠",
+							"🪅"
+						],
+						"category": "Guardan una sorpresa en su interior",
+						"explanation": "La matrioska guarda otras muñecas; la ostra, una perla; la galleta de la fortuna, un mensaje; la piñata, dulces.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🪞",
+							"🪔",
+							"🪈",
+							"🫘"
+						],
+						"category": "Objetos mágicos de cuentos (___ mágico/a)",
+						"explanation": "Espejo mágico (Blancanieves), lámpara mágica (Aladino), flauta mágica (Hamelín o Mozart) y frijoles mágicos (Jack).",
+						"confidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"🪶",
+							"🍽",
+							"🍮",
+							"🏮"
+						],
+						"category": "Si les quitas la L, forman otra palabra",
+						"explanation": "Pluma → puma, plato → pato, flan → fan, farol → faro.",
+						"confidence": 0.93,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.94,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"🪈",
+							"🏮",
+							"🍮",
+							"🫘"
+						],
+						"apparentCategory": "Nombres que empiezan con F (flauta, farol, flan, frijoles)",
+						"whyRejected": "Es un grupo exacto de cuatro, pero deja pluma, espejo, plato y lámpara sin una regla común defendible."
+					},
+					{
+						"words": [
+							"🍽",
+							"🦪",
+							"🥠",
+							"🍮",
+							"🫘"
+						],
+						"apparentCategory": "Comida y mesa",
+						"whyRejected": "El plato no es un alimento, y usar los otros cuatro rompe los grupos de sorpresa interior, objetos mágicos y quitar la L."
+					},
+					{
+						"words": [
+							"🪔",
+							"🏮",
+							"🪩"
+						],
+						"apparentCategory": "Cosas que iluminan",
+						"whyRejected": "Solo hay dos fuentes de luz claras; la bola de disco refleja la luz y no hay un cuarto miembro."
+					},
+					{
+						"words": [
+							"🎶",
+							"🪈",
+							"💃",
+							"🕺"
+						],
+						"apparentCategory": "Música y baile",
+						"whyRejected": "La flauta se necesita como objeto mágico, y la bola de disco solo encaja en la discoteca."
+					},
+					{
+						"words": [
+							"🪅",
+							"🏮",
+							"🪩",
+							"🎶"
+						],
+						"apparentCategory": "Fiesta y decoración",
+						"whyRejected": "La piñata encaja con las cosas que guardan algo dentro y el farol con quitar la L."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "🏮",
+						"reason": "El nombre es ambiguo: puede leerse como farol, linterna, lámpara china o farolito; la regla de la L exige «farol»."
+					},
+					{
+						"word": "🪔",
+						"reason": "Es una lámpara de aceite (diya), poco conocida en Latinoamérica; puede leerse como vela o candil."
+					},
+					{
+						"word": "🍽",
+						"reason": "Muestra plato y cubiertos; puede leerse como «cubiertos», pero la regla exige «plato»."
+					},
+					{
+						"word": "🦪",
+						"reason": "Puede leerse como ostra, ostión o concha, aunque el grupo funciona con cualquiera de esos nombres."
+					}
+				],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "La regla de la L depende del nombre exacto de cada pictograma; el más frágil es 🏮 (farol). «Flauta» sin L da «fauta», que no es palabra, así que no compite. «Bola» sin L da «boa», pero 🪩 suele llamarse «bola de disco» y hace falta en la discoteca. El cruce de las cuatro F parece un señuelo eficaz."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "En la pista de baile",
+						"solverCategory": "En la discoteca / noche de baile",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Traen sorpresa por dentro",
+						"solverCategory": "Guardan una sorpresa en su interior",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ mágico/a(s)",
+						"solverCategory": "Objetos mágicos de cuentos (___ mágico/a)",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Sin L, otra palabra",
+						"solverCategory": "Si les quitas la L, forman otra palabra",
+						"solverConfidence": 0.93,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"🏮"
+						],
+						"reason": "El nombre es ambiguo: puede leerse como farol, linterna, lámpara china o farolito; la regla de la L exige «farol»."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "blue",
+						"words": [
+							"🪔"
+						],
+						"reason": "Es una lámpara de aceite (diya), poco conocida en Latinoamérica; puede leerse como vela o candil."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"🍽"
+						],
+						"reason": "Muestra plato y cubiertos; puede leerse como «cubiertos», pero la regla exige «plato»."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "green",
+						"words": [
+							"🦪"
+						],
+						"reason": "Puede leerse como ostra, ostión o concha, aunque el grupo funciona con cualquiera de esos nombres."
+					}
+				],
+				"solverConfidence": 0.94,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1589,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 9021
+				},
+				"costUsd": 0.10439,
+				"latencyMs": 14376,
+				"requestId": "673dcdea-ec09-4617-b8c4-78a2b7f6f503",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 94,
+					"solutionUniqueness": 88,
+					"misdirectionQuality": 85,
+					"categoryOriginality": 84,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 85
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Strong medium puzzle; keep all four groups. The blind solver recovered the exact partition, and the difficulty rises cleanly from picture set to shared attribute to fill-in to letter play.\n\nValidity: all four L-removals work (flan→fan, plato→pato, farol→faro, pluma→puma). «lámpara mágica», «frijoles mágicos», «flauta mágica» and «espejo mágico» are all natural and widely known.\n\nUniqueness: one three-way rotation is not covered in the designer's notes. 🪈 could join the dancers and 🎶, 🪶 could become «pluma mágica», and 🪩 read as «bola» could give «boa». I do not confirm it as a second solution: a flute does not belong «En la pista de baile», «pluma mágica» is much weaker than «flauta mágica», and nobody would take the disco ball off the dance floor. To close it completely, replace 🪶 with another L-removal glyph that has no magic reading, or swap 🪈 for a magic object with no musical link. This is optional.\n\nMisdirection: the food foursome (🫘, 🍮, 🥠, 🦪) is a convincing false group spread over three intended groups, and the party and light decoys support it. The board also has an undeclared exact foursome of names starting with F: flauta, farol, flan, frijoles. It cannot complete a partition, so it is a good decoy; declare it in `misdirections`.\n\nWeakest points are the picture names. 🏮 may be read as «linterna» or «lámpara china», and purple needs «farol». 🍽 shows cutlery and may be read as «cubiertos». 🪔 is a diya and may be read as «vela» or «candil». All three can be recovered from the rest of their groups, so they are acceptable. If you revise only one tile, make it 🏮.\n\nTechnical: 🪩, 🫘 and 🪈 are newer than Unicode 13, so confirm that the monochrome Noto Emoji font draws them legibly at 36 px.\n\nSubject: dancing, tales, dessert and party are present, although the surprise group (🦪, 🪆) is only loosely tied to home. No change is required."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 94,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 85,
+					"categoryOriginality": 84,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 85
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 90.6,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 42739,
+				"cacheReadInputTokens": 10386,
+				"cacheCreationInputTokens": 21404
+			},
+			"costUsd": 1.028114,
+			"latencyMs": 396452
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1335,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1526
+					},
+					"costUsd": 0.039405,
+					"latencyMs": 13107,
+					"requestId": "649c2b20-6421-4197-9c3e-794a31a2e346",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Donde se juntan, nadie puede dejar los pies quietos."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Lo bueno empieza cuando se abren o se rompen."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "A todos les falta una palabra que en los cuentos lo puede todo."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Escribe sus nombres, cómete la misma letra y mira en qué se convierten."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1335,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1526
+		},
+		"costUsd": 0.039405,
+		"latencyMs": 13107
+	}
+}
