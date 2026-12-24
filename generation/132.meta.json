@@ -1,0 +1,557 @@
+{
+	"id": 132,
+	"createdAt": "2026-12-24T19:48:19.297Z",
+	"runId": "2026-12-24T19-46-24Z-1i82",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 13482,
+			"cacheReadInputTokens": 8413,
+			"cacheCreationInputTokens": 16480
+		},
+		"costUsd": 0.403186,
+		"latencyMs": 115227
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T19:46:24.040Z",
+			"finishedAt": "2026-12-24T19:48:04.787Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 9923,
+					"cacheReadInputTokens": 3912,
+					"cacheCreationInputTokens": 14523
+				},
+				"costUsd": 0.315434,
+				"latencyMs": 84297,
+				"requestId": "5007b324-5df7-4408-a9a8-7b1810485c39",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"Pulso",
+					"Ejército",
+					"Respiración",
+					"Cero",
+					"Quemadura",
+					"Voz",
+					"Juramento",
+					"Digestión",
+					"Presión",
+					"Circulación",
+					"Primaria",
+					"Gelatina",
+					"Reproducción",
+					"Arresto",
+					"Piernas",
+					"Temperatura"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Funciones del cuerpo humano",
+						"mechanic": "Categoría semántica",
+						"words": [
+							"Respiración",
+							"Digestión",
+							"Circulación",
+							"Reproducción"
+						],
+						"explanation": "Son las funciones del cuerpo que se estudian en la clase de biología: respiración, digestión, circulación y reproducción."
+					},
+					{
+						"difficulty": "green",
+						"category": "Tiemblan",
+						"mechanic": "Atributo compartido",
+						"words": [
+							"Pulso",
+							"Voz",
+							"Piernas",
+							"Gelatina"
+						],
+						"explanation": "Con los nervios te tiemblan el pulso, la voz y las piernas; la gelatina tiembla con solo mover el plato."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Tienen grados (y no siempre de calor)",
+						"mechanic": "Distintos significados de una misma palabra",
+						"words": [
+							"Temperatura",
+							"Quemadura",
+							"Primaria",
+							"Ejército"
+						],
+						"explanation": "La temperatura se mide en grados, las quemaduras son de primer, segundo o tercer grado, la primaria se cursa por grados y en el ejército hay grados militares."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Bajo ___",
+						"mechanic": "Completar la expresión",
+						"words": [
+							"Presión",
+							"Cero",
+							"Juramento",
+							"Arresto"
+						],
+						"explanation": "Trabajar bajo presión, estar a diez grados bajo cero, declarar bajo juramento y quedar bajo arresto."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Signos vitales",
+						"words": [
+							"Pulso",
+							"Temperatura",
+							"Presión",
+							"Respiración"
+						],
+						"type": "false-group",
+						"explanation": "Son justo los cuatro signos vitales que revisa un médico, pero cada uno pertenece a un grupo distinto. Elegirlos juntos deja incompletos los cuatro grupos."
+					},
+					{
+						"apparentCategory": "Se te cortan",
+						"words": [
+							"Voz",
+							"Respiración",
+							"Circulación",
+							"Digestión"
+						],
+						"type": "false-group",
+						"explanation": "Se te puede cortar la voz, la respiración, la circulación o la digestión, pero entonces Reproducción se queda sin grupo, porque no tiembla, no tiene grados ni completa «Bajo ___»."
+					},
+					{
+						"apparentCategory": "Cosas del termómetro: frío y calor",
+						"words": [
+							"Temperatura",
+							"Cero",
+							"Quemadura"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres remiten al calor o al frío, pero no hay una cuarta. Cero se separa para formar «bajo cero»."
+					},
+					{
+						"apparentCategory": "La vida militar",
+						"words": [
+							"Ejército",
+							"Juramento",
+							"Arresto"
+						],
+						"type": "near-miss",
+						"explanation": "El juramento a la bandera y el arresto como castigo acompañan bien a Ejército, pero falta una cuarta palabra. Ejército va con los grados y las otras dos con «Bajo ___»."
+					},
+					{
+						"apparentCategory": "Signos vitales o expresión con «bajo»",
+						"words": [
+							"Presión"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece la presión arterial y encaja con Pulso y Temperatura, pero completa «bajo presión»."
+					},
+					{
+						"apparentCategory": "Signos vitales o cosas que tiemblan",
+						"words": [
+							"Pulso"
+						],
+						"type": "ambiguous",
+						"explanation": "Sugiere una revisión médica, pero aquí cuenta que a uno le tiembla el pulso."
+					},
+					{
+						"apparentCategory": "Signos vitales, cosas que se cortan o funciones del cuerpo",
+						"words": [
+							"Respiración"
+						],
+						"type": "ambiguous",
+						"explanation": "Es un signo vital y también se corta con un susto, pero pertenece a las funciones del cuerpo."
+					},
+					{
+						"apparentCategory": "Cosas que se cortan o cosas que tiemblan",
+						"words": [
+							"Voz"
+						],
+						"type": "ambiguous",
+						"explanation": "La voz se corta y también tiembla. Solo la segunda lectura permite completar el tablero."
+					},
+					{
+						"apparentCategory": "Signos vitales o cosas con grados",
+						"words": [
+							"Temperatura"
+						],
+						"type": "ambiguous",
+						"explanation": "Es un signo vital y va bien con Cero, pero su grupo es el de los grados."
+					},
+					{
+						"apparentCategory": "Un número",
+						"words": [
+							"Cero"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece un número o una marca del termómetro, pero hay que leerlo como parte de la expresión «bajo cero»."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "El engaño central son los cuatro signos vitales, repartidos uno en cada grupo. Reproducción ancla el grupo amarillo, porque no se corta ni es un signo vital. Gelatina y Piernas anclan el verde, Primaria y Ejército el azul, y Juramento y Arresto el morado. Cero se relaciona con los grados, pero no los tiene, y ninguna palabra del grupo azul podría ocupar su lugar en «Bajo ___». No se encontró otra partición completa defendible. Ninguna categoría depende de regionalismos ni de juegos ortográficos. Piernas es la única entrada cercana a una palabra ya usada (Pierna)."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:131:1",
+			"board": [
+				"Juramento",
+				"Cero",
+				"Pulso",
+				"Circulación",
+				"Presión",
+				"Temperatura",
+				"Gelatina",
+				"Ejército",
+				"Arresto",
+				"Digestión",
+				"Reproducción",
+				"Voz",
+				"Piernas",
+				"Primaria",
+				"Quemadura",
+				"Respiración"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2163,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 768
+				},
+				"costUsd": 0.049823,
+				"latencyMs": 16422,
+				"requestId": "a8012f0c-90f9-4f5f-968d-c50e99f56a84",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"CIRCULACIÓN",
+							"DIGESTIÓN",
+							"REPRODUCCIÓN",
+							"RESPIRACIÓN"
+						],
+						"category": "Funciones del cuerpo humano",
+						"explanation": "Las cuatro son funciones o procesos biológicos básicos que se estudian en la escuela.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"GELATINA",
+							"VOZ",
+							"PIERNAS",
+							"PULSO"
+						],
+						"category": "Cosas que tiemblan",
+						"explanation": "La gelatina tiembla al moverse; la voz, las piernas y el pulso tiemblan por nervios o miedo.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"TEMPERATURA",
+							"EJÉRCITO",
+							"PRIMARIA",
+							"QUEMADURA"
+						],
+						"category": "Tienen grados",
+						"explanation": "Grados de temperatura, grados militares, grados escolares y quemaduras de primer, segundo o tercer grado.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"JURAMENTO",
+							"CERO",
+							"ARRESTO",
+							"PRESIÓN"
+						],
+						"category": "Bajo ___",
+						"explanation": "Bajo juramento, bajo cero, bajo arresto, bajo presión.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.96,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"PULSO",
+							"PRESIÓN",
+							"TEMPERATURA",
+							"RESPIRACIÓN"
+						],
+						"apparentCategory": "Signos vitales",
+						"whyRejected": "Es un grupo válido por sí solo, pero deja a los otros tres conjuntos con solo tres entradas cada uno: «Bajo ___» necesita PRESIÓN, «tienen grados» necesita TEMPERATURA, «tiemblan» necesita PULSO y las funciones corporales necesitan RESPIRACIÓN."
+					},
+					{
+						"words": [
+							"CIRCULACIÓN",
+							"PRESIÓN",
+							"PULSO"
+						],
+						"apparentCategory": "Sistema cardiovascular",
+						"whyRejected": "No hay una cuarta entrada clara y cada una hace falta en otro grupo."
+					},
+					{
+						"words": [
+							"CERO",
+							"TEMPERATURA",
+							"QUEMADURA"
+						],
+						"apparentCategory": "Calor, frío y grados",
+						"whyRejected": "CERO es un valor y no algo que tenga grados; además completa «bajo cero»."
+					},
+					{
+						"words": [
+							"EJÉRCITO",
+							"JURAMENTO",
+							"ARRESTO"
+						],
+						"apparentCategory": "Ámbito militar o legal",
+						"whyRejected": "No hay una cuarta entrada y la relación es vaga; JURAMENTO y ARRESTO encajan con precisión en «Bajo ___»."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "La solución parece única. El grupo falso de signos vitales toma exactamente una entrada de cada grupo real. Matices menores: «bajo temperatura» no es una expresión natural, por lo que no compite con PRESIÓN; y la temperatura se mide en grados, mientras que las otras tres se dividen en grados, aunque la regla «tienen grados» se sostiene."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Funciones del cuerpo humano",
+						"solverCategory": "Funciones del cuerpo humano",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Tiemblan",
+						"solverCategory": "Cosas que tiemblan",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Tienen grados (y no siempre de calor)",
+						"solverCategory": "Tienen grados",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Bajo ___",
+						"solverCategory": "Bajo ___",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.96,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 12086,
+				"cacheReadInputTokens": 5966,
+				"cacheCreationInputTokens": 15291
+			},
+			"costUsd": 0.365257,
+			"latencyMs": 100719
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1396,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1189
+					},
+					"costUsd": 0.037929,
+					"latencyMs": 14508,
+					"requestId": "700dd89b-1e23-4351-93e5-7cca75904b15",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Seguro te tocó exponer alguna en biología, con todo y cartulina."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Ni antes de hablar en público ni en el plato saben quedarse quietos."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "El meteorólogo, la dermatóloga, la maestra y el general usan la misma palabra."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "A todos les falta delante una palabra que no alcanza la repisa de arriba."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1396,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1189
+		},
+		"costUsd": 0.037929,
+		"latencyMs": 14508
+	}
+}

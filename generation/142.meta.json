@@ -1,0 +1,567 @@
+{
+	"id": 142,
+	"createdAt": "2026-12-24T19:59:28.073Z",
+	"runId": "2026-12-24T19-57-28Z-p5mo",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 13388,
+			"cacheReadInputTokens": 8413,
+			"cacheCreationInputTokens": 17598
+		},
+		"costUsd": 0.41025,
+		"latencyMs": 119055
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T19:57:28.990Z",
+			"finishedAt": "2026-12-24T19:59:11.747Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 10416,
+					"cacheReadInputTokens": 3912,
+					"cacheCreationInputTokens": 15682
+				},
+				"costUsd": 0.334566,
+				"latencyMs": 92094,
+				"requestId": "eeae45ae-ec3c-46e8-87b0-f2c5a905bf0d",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"Medias",
+					"Capitán",
+					"Broche",
+					"Duque",
+					"Liga",
+					"Conde",
+					"Gatas",
+					"Copa",
+					"Barón",
+					"Domicilio",
+					"Miss",
+					"Pasador",
+					"Club",
+					"Peineta",
+					"Marqués",
+					"Diario"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Títulos de nobleza",
+						"mechanic": "Categoría semántica",
+						"words": [
+							"Duque",
+							"Conde",
+							"Marqués",
+							"Barón"
+						],
+						"explanation": "Los cuatro son títulos de la nobleza europea. Capitán se les parece, pero es un rango, no un título nobiliario."
+					},
+					{
+						"difficulty": "green",
+						"category": "Para sujetar el cabello",
+						"mechanic": "Función compartida, con palabras de varios significados",
+						"words": [
+							"Liga",
+							"Pasador",
+							"Broche",
+							"Peineta"
+						],
+						"explanation": "Con los cuatro se recoge o se sujeta el cabello, aunque liga también es un torneo, pasador un cerrojo y broche un cierre de ropa."
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ América",
+						"mechanic": "Completar la expresión",
+						"words": [
+							"Capitán",
+							"Miss",
+							"Club",
+							"Copa"
+						],
+						"explanation": "Capitán América (el superhéroe), Miss América (el certamen), Club América (el equipo mexicano) y Copa América (el torneo de selecciones)."
+					},
+					{
+						"difficulty": "purple",
+						"category": "A ___ (frases hechas)",
+						"mechanic": "Completar la expresión con cambio de interpretación",
+						"words": [
+							"Medias",
+							"Gatas",
+							"Diario",
+							"Domicilio"
+						],
+						"explanation": "A medias (sin terminar o entre dos), a gatas (con manos y rodillas en el suelo), a diario (todos los días) y a domicilio (hasta tu casa)."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "En el mundo del futbol",
+						"words": [
+							"Club",
+							"Copa",
+							"Capitán",
+							"Liga"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro son palabras futboleras, pero si se juntan, Miss se queda sin grupo y falta una pieza para sujetar el cabello."
+					},
+					{
+						"apparentCategory": "Nombres clásicos para un perro",
+						"words": [
+							"Duque",
+							"Barón",
+							"Conde",
+							"Capitán"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro son nombres típicos de mascota, pero Capitán se necesita para completar ___ América y Marqués quedaría suelto."
+					},
+					{
+						"apparentCategory": "Van antes del nombre de un personaje",
+						"words": [
+							"Capitán",
+							"Conde",
+							"Miss"
+						],
+						"type": "near-miss",
+						"explanation": "Capitán Garfio, Conde Drácula y Miss Piggy sugieren un grupo de tratamientos, pero no hay un cuarto igual de claro: Conde es de la nobleza y los otros dos van con América."
+					},
+					{
+						"apparentCategory": "Cosas de la ropa",
+						"words": [
+							"Medias",
+							"Liga",
+							"Broche"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres hacen pensar en vestirse, pero falta una cuarta prenda o accesorio de ropa: Liga y Broche van en el cabello y Medias completa una frase."
+					},
+					{
+						"apparentCategory": "Rango, futbol o superhéroe",
+						"words": [
+							"Capitán"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece acompañar a los nobles por su autoridad y al futbol por su brazalete, pero completa Capitán América."
+					},
+					{
+						"apparentCategory": "Torneo o accesorio",
+						"words": [
+							"Liga"
+						],
+						"type": "ambiguous",
+						"explanation": "Junto a Copa y Club parece una competencia deportiva, pero aquí es la banda elástica para el cabello."
+					},
+					{
+						"apparentCategory": "Trofeo, recipiente o torneo",
+						"words": [
+							"Copa"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser un trofeo o un recipiente para vino, pero aquí forma el nombre de un torneo específico."
+					},
+					{
+						"apparentCategory": "Cierre de ropa, joya o accesorio para el cabello",
+						"words": [
+							"Broche"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede cerrar una prenda o adornar una solapa, pero aquí sujeta el cabello."
+					},
+					{
+						"apparentCategory": "Prenda, uniforme de futbol o frase hecha",
+						"words": [
+							"Medias"
+						],
+						"type": "ambiguous",
+						"explanation": "Encaja con la ropa y con el uniforme de un futbolista, pero su grupo depende de la frase «a medias»."
+					},
+					{
+						"apparentCategory": "Animales",
+						"words": [
+							"Gatas"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece el plural de un animal, y más junto a nombres de mascota, pero hay que leerla dentro de la frase «a gatas»."
+					},
+					{
+						"apparentCategory": "Periódico o cuaderno personal",
+						"words": [
+							"Diario"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece un objeto que se lee o se escribe, pero con una A delante significa «todos los días»."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "El ancla es Miss, que solo encaja en ___ América. Ese grupo necesita también a Capitán, Club y Copa, lo que desarma el falso grupo de futbol y devuelve a Liga con los accesorios para el cabello. Los nobles quedan completos sin Capitán, y las cuatro palabras restantes, sin relación aparente entre sí, se resuelven al anteponerles la A. No se identificó otra partición completa. No hay grupos basados en transformaciones de letras, y Copa es la única palabra repetida de puzzles anteriores."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:141:1",
+			"board": [
+				"Marqués",
+				"Diario",
+				"Duque",
+				"Gatas",
+				"Barón",
+				"Copa",
+				"Club",
+				"Pasador",
+				"Miss",
+				"Conde",
+				"Medias",
+				"Broche",
+				"Liga",
+				"Domicilio",
+				"Peineta",
+				"Capitán"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1371,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 735
+				},
+				"costUsd": 0.033719,
+				"latencyMs": 10637,
+				"requestId": "b837ed49-6acd-4ee3-bd02-1ab48bfb6a14",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"MARQUÉS",
+							"DUQUE",
+							"BARÓN",
+							"CONDE"
+						],
+						"category": "Títulos nobiliarios",
+						"explanation": "Los cuatro son títulos de la nobleza.",
+						"confidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"PASADOR",
+							"BROCHE",
+							"LIGA",
+							"PEINETA"
+						],
+						"category": "Accesorios para el cabello",
+						"explanation": "Los cuatro son objetos que sirven para sujetar o adornar el pelo.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"DIARIO",
+							"GATAS",
+							"MEDIAS",
+							"DOMICILIO"
+						],
+						"category": "Locuciones con «A ___»",
+						"explanation": "A diario, a gatas, a medias, a domicilio: todas son locuciones adverbiales que se completan con la preposición «a».",
+						"confidence": 0.98,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"COPA",
+							"CLUB",
+							"MISS",
+							"CAPITÁN"
+						],
+						"category": "___ América",
+						"explanation": "Copa América, Club América, Miss América y Capitán América.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.98,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"COPA",
+							"CLUB",
+							"LIGA",
+							"CAPITÁN"
+						],
+						"apparentCategory": "Futbol",
+						"whyRejected": "LIGA hace falta en los accesorios para el cabello, y MISS quedaría sin grupo; COPA, CLUB y CAPITÁN se completan con «América»."
+					},
+					{
+						"words": [
+							"MEDIAS",
+							"LIGA",
+							"BROCHE"
+						],
+						"apparentCategory": "Lencería y prendas de vestir",
+						"whyRejected": "No hay un cuarto elemento claro, y MEDIAS es necesaria para «a medias»."
+					},
+					{
+						"words": [
+							"CAPITÁN",
+							"MARQUÉS",
+							"DUQUE",
+							"BARÓN",
+							"CONDE"
+						],
+						"apparentCategory": "Títulos o rangos",
+						"whyRejected": "CAPITÁN es un rango militar o deportivo, no un título nobiliario."
+					},
+					{
+						"words": [
+							"DIARIO",
+							"CLUB",
+							"LIGA"
+						],
+						"apparentCategory": "Organizaciones o medios de comunicación",
+						"whyRejected": "Vínculo demasiado vago y sin un cuarto elemento exacto."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Tablero limpio, con solución aparentemente única. LIGA como accesorio para el cabello es natural en México, pero en otros países se dice colita, gomita, etc. PASADOR y BROCHE también varían por región."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Títulos de nobleza",
+						"solverCategory": "Títulos nobiliarios",
+						"solverConfidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Para sujetar el cabello",
+						"solverCategory": "Accesorios para el cabello",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "A ___ (frases hechas)",
+						"solverCategory": "Locuciones con «A ___»",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ América",
+						"solverCategory": "___ América",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.98,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 11787,
+				"cacheReadInputTokens": 5966,
+				"cacheCreationInputTokens": 16417
+			},
+			"costUsd": 0.368285,
+			"latencyMs": 102731
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1601,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1181
+					},
+					"costUsd": 0.041965,
+					"latencyMs": 16324,
+					"requestId": "5bef6d93-8c1b-4fb8-9626-5b8981ed6ed5",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Suenan a castillo, carruaje y apellido larguísimo."
+					},
+					{
+						"difficulty": "green",
+						"clue": "En un día de mucho viento, agradeces traer alguno en la cabeza."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Les falta la misma palabra, una donde caben muchísimos países."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Ponles una letra suelta por delante y dirán cómo, cuándo o dónde."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1601,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1181
+		},
+		"costUsd": 0.041965,
+		"latencyMs": 16324
+	}
+}

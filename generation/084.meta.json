@@ -1,0 +1,498 @@
+{
+	"id": 84,
+	"createdAt": "2026-12-24T18:57:48.290Z",
+	"runId": "2026-12-24T18-56-09Z-bwnm",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "3496486883b483e498301706d559c6a33b3530d6c7f498338d02b3ce2ae250fd"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 10,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 20
+			},
+			"misdirection": {
+				"nearMiss": 1,
+				"falseGroup": 0,
+				"ambiguous": 2,
+				"reinterpretation": 0,
+				"crossGroup": 1
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50,
+					"difficultyProgression": 60,
+					"vocabularyAccessibility": 70
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 11410,
+			"cacheReadInputTokens": 8714,
+			"cacheCreationInputTokens": 11228
+		},
+		"costUsd": 0.319791,
+		"latencyMs": 98263
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T18:56:10.004Z",
+			"finishedAt": "2026-12-24T18:57:37.114Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 8834,
+					"cacheReadInputTokens": 4213,
+					"cacheCreationInputTokens": 9440
+				},
+				"costUsd": 0.253051,
+				"latencyMs": 75186,
+				"requestId": "755e3386-e997-4b77-a218-ca4412eee8d0",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Cuadro",
+					"Marte",
+					"Alfombra",
+					"Semillas",
+					"Carne",
+					"Pala",
+					"Guía",
+					"Venus",
+					"Maceta",
+					"Exposición",
+					"Júpiter",
+					"Tarjeta",
+					"Saturno",
+					"Caperucita",
+					"Arbusto",
+					"Fósil"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Planetas",
+						"mechanic": "Categoría semántica directa",
+						"words": [
+							"Marte",
+							"Venus",
+							"Júpiter",
+							"Saturno"
+						],
+						"explanation": "Los cuatro son planetas del sistema solar."
+					},
+					{
+						"difficulty": "green",
+						"category": "En el jardín",
+						"mechanic": "Cosas que se encuentran en un mismo lugar",
+						"words": [
+							"Maceta",
+							"Semillas",
+							"Arbusto",
+							"Pala"
+						],
+						"explanation": "Son cosas que encuentras o usas en un jardín: la maceta, las semillas, el arbusto y la pala para mover la tierra."
+					},
+					{
+						"difficulty": "blue",
+						"category": "En un museo",
+						"mechanic": "Cosas que comparten un contexto",
+						"words": [
+							"Cuadro",
+							"Guía",
+							"Exposición",
+							"Fósil"
+						],
+						"explanation": "En un museo puedes admirar un cuadro, seguir a un guía, recorrer una exposición y ver un fósil."
+					},
+					{
+						"difficulty": "purple",
+						"category": "___ roja",
+						"mechanic": "Completar una expresión muy común",
+						"words": [
+							"Caperucita",
+							"Alfombra",
+							"Tarjeta",
+							"Carne"
+						],
+						"explanation": "Todas se completan con «roja»: Caperucita Roja, alfombra roja, tarjeta roja y carne roja."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Adornan la casa",
+						"words": [
+							"Cuadro",
+							"Alfombra",
+							"Maceta"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres sirven para decorar una casa, pero no hay una cuarta. El cuadro va en el museo, la alfombra es roja y la maceta está en el jardín."
+					},
+					{
+						"apparentCategory": "En un museo",
+						"words": [
+							"Venus"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede recordar a la Venus de Milo, una escultura de museo, pero hace falta para completar los cuatro planetas."
+					},
+					{
+						"apparentCategory": "___ roja",
+						"words": [
+							"Marte"
+						],
+						"type": "ambiguous",
+						"explanation": "Es famoso como «el planeta rojo», pero «Marte roja» no es una expresión: va con los demás planetas."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "Vocabulario cotidiano y sin regionalismos. El tablero solo tiene cuatro planetas, así que mover Venus al museo o Marte a «___ roja» deja incompleto el grupo amarillo. El trío de decoración toma una palabra de cada uno de los otros tres grupos y no tiene una cuarta; se descartó «Cruz» (Cruz Roja) porque también podía pasar por adorno de la casa. Solo se repite una palabra de puzzles anteriores: «Tarjeta»."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:83:1",
+			"board": [
+				"Maceta",
+				"Tarjeta",
+				"Júpiter",
+				"Arbusto",
+				"Cuadro",
+				"Venus",
+				"Semillas",
+				"Caperucita",
+				"Exposición",
+				"Alfombra",
+				"Guía",
+				"Carne",
+				"Fósil",
+				"Saturno",
+				"Marte",
+				"Pala"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1528,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 747
+				},
+				"costUsd": 0.036955,
+				"latencyMs": 11902,
+				"requestId": "0ed41503-64c9-4ce0-96a3-7d2a103f0171",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"JÚPITER",
+							"VENUS",
+							"SATURNO",
+							"MARTE"
+						],
+						"category": "Planetas del sistema solar",
+						"explanation": "Los cuatro son planetas del sistema solar (y también dioses romanos).",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"MACETA",
+							"ARBUSTO",
+							"SEMILLAS",
+							"PALA"
+						],
+						"category": "Cosas que hay en un jardín o vivero",
+						"explanation": "Plantas, insumos y herramientas propios de la jardinería.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"CUADRO",
+							"EXPOSICIÓN",
+							"GUÍA",
+							"FÓSIL"
+						],
+						"category": "Lo que se encuentra en un museo",
+						"explanation": "Un museo puede tener cuadros, exposiciones, guías y fósiles.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"TARJETA",
+							"CAPERUCITA",
+							"ALFOMBRA",
+							"CARNE"
+						],
+						"category": "___ roja",
+						"explanation": "Se completan con «roja»: tarjeta roja, Caperucita Roja, alfombra roja, carne roja.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"MARTE",
+							"TARJETA",
+							"CAPERUCITA",
+							"ALFOMBRA",
+							"CARNE"
+						],
+						"apparentCategory": "Cosas asociadas con el rojo",
+						"whyRejected": "Marte es «el planeta rojo», pero no forma la expresión «Marte roja», y hace falta para completar los planetas."
+					},
+					{
+						"words": [
+							"PALA",
+							"FÓSIL",
+							"EXPOSICIÓN",
+							"GUÍA"
+						],
+						"apparentCategory": "Arqueología o paleontología",
+						"whyRejected": "La pala sirve para excavar, pero sin ella el grupo de jardinería queda con solo tres entradas."
+					},
+					{
+						"words": [
+							"VENUS",
+							"SATURNO",
+							"CUADRO",
+							"EXPOSICIÓN"
+						],
+						"apparentCategory": "Arte (Venus de Milo, Saturno de Goya)",
+						"whyRejected": "Venus y Saturno son necesarios para los planetas, que solo tienen cuatro candidatos."
+					},
+					{
+						"words": [
+							"ARBUSTO",
+							"MARTE",
+							"CUADRO"
+						],
+						"apparentCategory": "Arte y palabras ocultas (BUSTO en ARBUSTO, ARTE en MARTE)",
+						"whyRejected": "No hay cuatro entradas que cumplan una misma regla de palabra oculta."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Tablero limpio y de solución única. Los grupos de jardín y museo son asociaciones temáticas algo abiertas, pero no generan ambigüedad real. Vocabulario común en toda Latinoamérica."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Planetas",
+						"solverCategory": "Planetas del sistema solar",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "En el jardín",
+						"solverCategory": "Cosas que hay en un jardín o vivero",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "En un museo",
+						"solverCategory": "Lo que se encuentra en un museo",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "___ roja",
+						"solverCategory": "___ roja",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 10362,
+				"cacheReadInputTokens": 6267,
+				"cacheCreationInputTokens": 10187
+			},
+			"costUsd": 0.290006,
+			"latencyMs": 87088
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1048,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1041
+					},
+					"costUsd": 0.029785,
+					"latencyMs": 11175,
+					"requestId": "081d8860-0946-4a48-8978-b5876900bbc9",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Espera a que anochezca, mira hacia arriba y a lo mejor los encuentras."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Te los topas donde alguien riega por las tardes y acaba con tierra en las uñas."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Hay un lugar para verlos donde se camina despacio y no se toca nada."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "A todas les falta la misma palabra: así se te pone la cara con la vergüenza."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1048,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1041
+		},
+		"costUsd": 0.029785,
+		"latencyMs": 11175
+	}
+}

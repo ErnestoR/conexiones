@@ -1,0 +1,574 @@
+{
+	"id": 71,
+	"createdAt": "2026-12-24T18:47:14.041Z",
+	"runId": "2026-12-24T18-44-57Z-clye",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "3496486883b483e498301706d559c6a33b3530d6c7f498338d02b3ce2ae250fd"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 10,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 20
+			},
+			"misdirection": {
+				"nearMiss": 1,
+				"falseGroup": 0,
+				"ambiguous": 2,
+				"reinterpretation": 0,
+				"crossGroup": 1
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50,
+					"difficultyProgression": 60,
+					"vocabularyAccessibility": 70
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 91.9,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 15442,
+			"cacheReadInputTokens": 10882,
+			"cacheCreationInputTokens": 14779
+		},
+		"costUsd": 0.429281,
+		"latencyMs": 136473
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T18:44:57.543Z",
+			"finishedAt": "2026-12-24T18:46:58.621Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 11209,
+					"cacheReadInputTokens": 4213,
+					"cacheCreationInputTokens": 8032
+				},
+				"costUsd": 0.289287,
+				"latencyMs": 97290,
+				"requestId": "0d78ff43-f121-4d92-9eaa-d7ace85ef5e1",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Radio",
+					"Guepardo",
+					"Metro",
+					"Superman",
+					"Flash",
+					"Bomberos",
+					"Dron",
+					"Hormiga",
+					"Servicio",
+					"Helicóptero",
+					"Televisión",
+					"Rayo",
+					"Bumerán",
+					"Chapulín Colorado",
+					"Velocista",
+					"Policía"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Vuelan",
+						"mechanic": "Categoría semántica: característica compartida",
+						"words": [
+							"Superman",
+							"Helicóptero",
+							"Dron",
+							"Bumerán"
+						],
+						"explanation": "Los cuatro van por el aire: el superhéroe, el helicóptero, el dron y el bumerán que regresa."
+					},
+					{
+						"difficulty": "green",
+						"category": "Son muy rápidos",
+						"mechanic": "Categoría semántica: atributo compartido",
+						"words": [
+							"Flash",
+							"Guepardo",
+							"Rayo",
+							"Velocista"
+						],
+						"explanation": "Todos destacan por su velocidad: el superhéroe más veloz, el felino más rápido, el rayo de una tormenta y quien corre los cien metros."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Tienen antenas",
+						"mechanic": "Característica compartida entre cosas muy distintas",
+						"words": [
+							"Chapulín Colorado",
+							"Hormiga",
+							"Radio",
+							"Televisión"
+						],
+						"explanation": "La hormiga las lleva en la cabeza, el Chapulín Colorado tiene sus famosas antenitas de vinil, y la radio y la televisión las usan para captar la señal."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Estación de ___",
+						"mechanic": "Completar una expresión común",
+						"words": [
+							"Policía",
+							"Bomberos",
+							"Metro",
+							"Servicio"
+						],
+						"explanation": "Estación de policía, estación de bomberos, estación de metro y estación de servicio (la gasolinera)."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Superhéroes",
+						"words": [
+							"Superman",
+							"Flash",
+							"Chapulín Colorado"
+						],
+						"type": "near-miss",
+						"explanation": "Los tres son superhéroes, pero no hay un cuarto en el tablero. Cada uno va en un grupo distinto: Superman vuela, Flash es muy rápido y el Chapulín Colorado tiene antenas."
+					},
+					{
+						"apparentCategory": "Estación de ___",
+						"words": [
+							"Radio"
+						],
+						"type": "ambiguous",
+						"explanation": "«Estación de radio» es una expresión muy común, pero sin Radio solo quedan tres cosas con antenas. Policía, Bomberos, Metro y Servicio ya completan el grupo de las estaciones."
+					},
+					{
+						"apparentCategory": "Son muy rápidos",
+						"words": [
+							"Superman"
+						],
+						"type": "ambiguous",
+						"explanation": "Superman también es rapidísimo, pero hace falta entre los que vuelan: ni Flash, ni el guepardo, ni el rayo, ni el velocista pueden ocupar su lugar."
+					},
+					{
+						"apparentCategory": "Son muy rápidos",
+						"words": [
+							"Metro"
+						],
+						"type": "ambiguous",
+						"explanation": "El metro es un transporte rápido, pero su lugar está en «estación de metro»; ese grupo se queda incompleto sin él."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "El señuelo principal es el trío de superhéroes, con un integrante en cada uno de tres grupos y sin un cuarto en el tablero. Radio y Televisión podrían ir después de «Estación de», pero ambas son necesarias para completar las antenas, y Policía, Bomberos, Metro y Servicio no caben en otro grupo. Ninguna de las cosas con antenas ni de las rápidas vuela, así que Superman, Helicóptero, Dron y Bumerán quedan fijos. No se encontró otra partición completa. Todo el vocabulario es cotidiano y ninguna palabra aparece en la lista de las ya usadas."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:69:1",
+			"board": [
+				"Hormiga",
+				"Rayo",
+				"Televisión",
+				"Velocista",
+				"Superman",
+				"Bomberos",
+				"Policía",
+				"Guepardo",
+				"Bumerán",
+				"Helicóptero",
+				"Servicio",
+				"Flash",
+				"Metro",
+				"Radio",
+				"Chapulín Colorado",
+				"Dron"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1832,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 758
+				},
+				"costUsd": 0.043123,
+				"latencyMs": 13949,
+				"requestId": "cfd52332-3be5-4497-97d4-2fb948762525",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"RAYO",
+							"VELOCISTA",
+							"GUEPARDO",
+							"FLASH"
+						],
+						"category": "Cosas y seres muy rápidos",
+						"explanation": "Los cuatro son ejemplos proverbiales de velocidad: el rayo, el corredor de velocidad, el felino más rápido y el superhéroe velocista.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"SUPERMAN",
+							"BUMERÁN",
+							"HELICÓPTERO",
+							"DRON"
+						],
+						"category": "Cosas y personajes que vuelan",
+						"explanation": "Todos se desplazan por el aire: el superhéroe, el objeto arrojadizo y las dos aeronaves.",
+						"confidence": 0.94,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"BOMBEROS",
+							"POLICÍA",
+							"SERVICIO",
+							"METRO"
+						],
+						"category": "Estación de ___",
+						"explanation": "Completan la expresión: estación de bomberos, de policía, de servicio y de metro.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"HORMIGA",
+							"TELEVISIÓN",
+							"RADIO",
+							"CHAPULÍN COLORADO"
+						],
+						"category": "Tienen antenas",
+						"explanation": "La hormiga tiene antenas de insecto; la televisión y la radio usan antenas de recepción; el Chapulín Colorado lleva sus «antenitas de vinil».",
+						"confidence": 0.95,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.95,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"SUPERMAN",
+							"FLASH",
+							"CHAPULÍN COLORADO"
+						],
+						"apparentCategory": "Superhéroes",
+						"whyRejected": "Solo hay tres claros; no hay un cuarto superhéroe en el tablero. Cada uno se reparte por un atributo: vuela, es rápido o tiene antenas."
+					},
+					{
+						"words": [
+							"RADIO",
+							"TELEVISIÓN",
+							"BOMBEROS",
+							"POLICÍA",
+							"SERVICIO",
+							"METRO"
+						],
+						"apparentCategory": "Estación de ___",
+						"whyRejected": "Hay seis candidatos, pero RADIO y TELEVISIÓN son necesarios para completar el grupo de las antenas con HORMIGA y CHAPULÍN COLORADO."
+					},
+					{
+						"words": [
+							"SUPERMAN",
+							"RAYO",
+							"FLASH",
+							"GUEPARDO",
+							"VELOCISTA"
+						],
+						"apparentCategory": "Muy rápidos",
+						"whyRejected": "Superman también es veloz, pero hace falta con BUMERÁN, HELICÓPTERO y DRON, que solo tienen tres miembros sin él."
+					},
+					{
+						"words": [
+							"HELICÓPTERO",
+							"DRON",
+							"RADIO",
+							"TELEVISIÓN"
+						],
+						"apparentCategory": "Aparatos con antena",
+						"whyRejected": "Los drones y helicópteros pueden llevar antena, pero no es su rasgo típico, y HORMIGA y CHAPULÍN COLORADO quedarían sin grupo."
+					},
+					{
+						"words": [
+							"RADIO",
+							"TELEVISIÓN",
+							"SERVICIO",
+							"POLICÍA"
+						],
+						"apparentCategory": "Medios o servicios públicos",
+						"whyRejected": "Categoría vaga que deja incompletos los demás grupos."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"SERVICIO"
+						],
+						"reason": "«Estación de servicio» es correcta y se entiende, aunque en México lo cotidiano es «gasolinera»."
+					}
+				],
+				"invalidCategories": [],
+				"notes": "La partición parece única: HORMIGA y CHAPULÍN COLORADO obligan a usar RADIO y TELEVISIÓN en el grupo de las antenas. La referencia al Chapulín Colorado es muy conocida en México y Latinoamérica."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "green",
+						"category": "Son muy rápidos",
+						"solverCategory": "Cosas y seres muy rápidos",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Vuelan",
+						"solverCategory": "Cosas y personajes que vuelan",
+						"solverConfidence": 0.94,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Estación de ___",
+						"solverCategory": "Estación de ___",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Tienen antenas",
+						"solverCategory": "Tienen antenas",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "purple",
+						"words": [
+							"SERVICIO"
+						],
+						"reason": "«Estación de servicio» es correcta y se entiende, aunque en México lo cotidiano es «gasolinera»."
+					}
+				],
+				"solverConfidence": 0.95,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1020,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 4887
+				},
+				"costUsd": 0.059938,
+				"latencyMs": 9816,
+				"requestId": "08f92a03-e9b4-49ce-b9aa-0e4d9a8c1a0f",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 94,
+					"misdirectionQuality": 88,
+					"categoryOriginality": 80,
+					"difficultyProgression": 86,
+					"vocabularyAccessibility": 96
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Strong easy-tier puzzle; keep all four groups. The blind solver found the exact intended partition, and no alternative holds up: HORMIGA and CHAPULÍN COLORADO fit only \"Tienen antenas\", which forces RADIO and TELEVISIÓN there and leaves exactly POLICÍA, BOMBEROS, METRO and SERVICIO for \"Estación de ___\".\n\nThe superhero trio (SUPERMAN, FLASH, CHAPULÍN COLORADO) is an ideal near-miss: one member in each of three groups and no fourth on the board. RADIO (estación de radio) and SUPERMAN (also fast) add fair, light overlap.\n\nThe solver's flag on SERVICIO is not a defect. \"Estación de servicio\" is standard, widely understood Spanish across Latin America, even if \"gasolinera\" is more common in Mexican speech.\n\nOptional polish only:\n1. VELOCISTA is the plainest member of \"Son muy rápidos\" because it nearly names the category. A less literal fast thing would be fresher, provided it does not fly or have antennas.\n2. DRON and HELICÓPTERO can technically carry antennas. This is not a defining trait and creates no second solution, so no change is needed.\n3. TELEVISIÓN also loosely fits \"Estación de ___\" (estación de televisión). The declared misdirections should list it alongside RADIO."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 88,
+					"categoryOriginality": 80,
+					"difficultyProgression": 86,
+					"vocabularyAccessibility": 96
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 91.9,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 14061,
+				"cacheReadInputTokens": 8435,
+				"cacheCreationInputTokens": 13677
+			},
+			"costUsd": 0.392348,
+			"latencyMs": 121055
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1381,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1102
+					},
+					"costUsd": 0.036933,
+					"latencyMs": 15418,
+					"requestId": "321d8152-7144-45be-86c9-7cb2e8791ccb",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Van de un lado a otro sin tocar el suelo ni toparse con el tráfico."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Si parpadeas justo cuando pasan, te los pierdes."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Fíjate en lo que les asoma por arriba: les sirve para captar señales."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "A todos les falta algo delante: el año tiene cuatro y en la calle ves más."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1381,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1102
+		},
+		"costUsd": 0.036933,
+		"latencyMs": 15418
+	}
+}

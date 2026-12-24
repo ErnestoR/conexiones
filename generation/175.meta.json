@@ -1,0 +1,740 @@
+{
+	"id": 175,
+	"createdAt": "2026-12-24T22:51:12.673Z",
+	"runId": "2026-12-24T22-44-47Z-la7v",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "fa1a5846b0c718ca8e4cec0bfe7b9cb80ab109f543ffd874c12c46be80b5e3d1"
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 87.2,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 41992,
+			"cacheReadInputTokens": 26117,
+			"cacheCreationInputTokens": 9848
+		},
+		"costUsd": 0.92388,
+		"latencyMs": 384705
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T22:44:47.938Z",
+			"finishedAt": "2026-12-24T22:51:01.134Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 35780,
+					"cacheReadInputTokens": 19448,
+					"cacheCreationInputTokens": 0
+				},
+				"costUsd": 0.719498,
+				"latencyMs": 327486,
+				"requestId": "2afc7cd2-c073-4f1c-a252-64e456cbf94e",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"🚄",
+					"🍙",
+					"👮",
+					"🫎",
+					"🦷",
+					"🐡",
+					"🐗",
+					"🥘",
+					"🦮",
+					"🍱",
+					"🛻",
+					"🦡",
+					"🍛",
+					"🪺",
+					"🖋",
+					"🌎"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Llevan arroz",
+						"mechanic": "Grupo visual y semántico: platillos con un ingrediente en común",
+						"words": [
+							"🍙",
+							"🥘",
+							"🍱",
+							"🍛"
+						],
+						"explanation": "El onigiri es una bola de arroz, la paella se cocina con arroz, el bento trae su porción de arroz y el curry se sirve con arroz."
+					},
+					{
+						"difficulty": "green",
+						"category": "Los encuentras en el bosque",
+						"mechanic": "Contexto compartido: cosas que se ven en un mismo lugar",
+						"words": [
+							"🫎",
+							"🐗",
+							"🦡",
+							"🪺"
+						],
+						"explanation": "En el bosque viven el alce, el jabalí y el tejón, y entre las ramas hay algún nido. La clave es pensar en el lugar y no solo en los animales."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Tienen placa o placas",
+						"mechanic": "Distintos significados de una misma palabra",
+						"words": [
+							"👮",
+							"🛻",
+							"🦷",
+							"🌎"
+						],
+						"explanation": "El policía muestra su placa, la pickup (o camioneta) lleva placas de circulación, en la muela (o diente) se forma placa dental y la Tierra tiene placas tectónicas."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Su nombre completo junta dos sustantivos",
+						"mechanic": "Nombres compuestos: el segundo sustantivo, por sí solo, es otra cosa",
+						"words": [
+							"🚄",
+							"🐡",
+							"🖋",
+							"🦮"
+						],
+						"explanation": "Tren BALA, pez GLOBO, pluma FUENTE y perro GUÍA: cada nombre une dos sustantivos sin «de» en medio, y el segundo significa otra cosa cuando va solo."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Cosas de Japón",
+						"words": [
+							"🚄",
+							"🐡",
+							"🍙",
+							"🍱"
+						],
+						"type": "false-group",
+						"explanation": "El tren bala, el pez globo, el onigiri y el bento hacen pensar en Japón, pero juntarlos deja incompletos el grupo del arroz y el de los nombres dobles."
+					},
+					{
+						"apparentCategory": "Mamíferos de cuatro patas",
+						"words": [
+							"🫎",
+							"🐗",
+							"🦡",
+							"🦮"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro son mamíferos, pero si usas al perro guía aquí, el nido se queda sin grupo y falta un nombre doble."
+					},
+					{
+						"apparentCategory": "Mamíferos salvajes",
+						"words": [
+							"🫎",
+							"🐗",
+							"🦡"
+						],
+						"type": "near-miss",
+						"explanation": "El trío es evidente, pero no hay un cuarto mamífero salvaje: el que completa el grupo es el nido, porque la conexión es el bosque."
+					},
+					{
+						"apparentCategory": "Un operativo policiaco",
+						"words": [
+							"👮",
+							"🛻",
+							"🦮"
+						],
+						"type": "near-miss",
+						"explanation": "El policía, su camioneta y su perro parecen un equipo, pero no hay un cuarto elemento y el perro es guía, no policía."
+					},
+					{
+						"apparentCategory": "Animales, ayudantes de la policía o portadores de placa",
+						"words": [
+							"🦮"
+						],
+						"type": "ambiguous",
+						"explanation": "El perro encaja con los mamíferos, acompaña al policía y hasta podría llevar una placa en el collar, pero lo que importa es su nombre completo: perro guía."
+					},
+					{
+						"apparentCategory": "Animales o cosas de Japón",
+						"words": [
+							"🐡"
+						],
+						"type": "ambiguous",
+						"explanation": "El pez globo parece ir con los demás animales o con lo japonés, pero no vive en el bosque: cuenta por la palabra «globo»."
+					},
+					{
+						"apparentCategory": "Vehículos o cosas de Japón",
+						"words": [
+							"🚄"
+						],
+						"type": "ambiguous",
+						"explanation": "El tren bala hace pareja con la pickup como vehículo y también apunta a Japón, pero su lugar depende de la palabra «bala»."
+					},
+					{
+						"apparentCategory": "Vehículos o equipo de la policía",
+						"words": [
+							"🛻"
+						],
+						"type": "ambiguous",
+						"explanation": "La pickup invita a buscar más vehículos o a verla como patrulla, pero está ahí por sus placas de circulación."
+					},
+					{
+						"apparentCategory": "Cosas para escribir",
+						"words": [
+							"🖋"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece un simple objeto para escribir y no tiene compañeros de escritorio. Hay que decir su nombre completo, pluma fuente, para notar los dos sustantivos."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.86,
+					"editorialNotes": "El nido solo cabe en el bosque, así que el perro guía no puede ocupar ese lugar. La pluma fuente solo cabe en los nombres dobles, y ese grupo necesita también al tren bala, al pez globo y al perro guía. El perro podría llevar placa, pero ninguno de los cuatro elementos del grupo de las placas puede sustituirlo entre los nombres dobles. Por eso no se encontró otra partición completa. Solo se repiten dos pictogramas de puzzles anteriores: la muela (por glifo) y la Tierra (por nombre). Punto por vigilar: el perro guía se distingue de un perro común por su arnés, que conviene revisar a 36 píxeles."
+				},
+				"labels": [
+					{
+						"glyph": "🚄",
+						"label": "tren bala"
+					},
+					{
+						"glyph": "🍙",
+						"label": "onigiri"
+					},
+					{
+						"glyph": "👮",
+						"label": "policía"
+					},
+					{
+						"glyph": "🫎",
+						"label": "alce"
+					},
+					{
+						"glyph": "🦷",
+						"label": "muela"
+					},
+					{
+						"glyph": "🐡",
+						"label": "pez globo"
+					},
+					{
+						"glyph": "🐗",
+						"label": "jabalí"
+					},
+					{
+						"glyph": "🥘",
+						"label": "paella"
+					},
+					{
+						"glyph": "🦮",
+						"label": "perro guía"
+					},
+					{
+						"glyph": "🍱",
+						"label": "bento"
+					},
+					{
+						"glyph": "🛻",
+						"label": "pickup"
+					},
+					{
+						"glyph": "🦡",
+						"label": "tejón"
+					},
+					{
+						"glyph": "🍛",
+						"label": "curry"
+					},
+					{
+						"glyph": "🪺",
+						"label": "nido"
+					},
+					{
+						"glyph": "🖋",
+						"label": "pluma fuente"
+					},
+					{
+						"glyph": "🌎",
+						"label": "Tierra"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:175:1",
+			"board": [
+				"🍙",
+				"🐗",
+				"🦷",
+				"👮",
+				"🚄",
+				"🍱",
+				"🍛",
+				"🦮",
+				"🐡",
+				"🪺",
+				"🖋",
+				"🛻",
+				"🥘",
+				"🫎",
+				"🦡",
+				"🌎"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 3500,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 766
+				},
+				"costUsd": 0.076547,
+				"latencyMs": 31840,
+				"requestId": "89adc504-b012-471f-bf01-0a3563d88dae",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🍙",
+							"🍱",
+							"🍛",
+							"🥘"
+						],
+						"category": "Platillos con arroz",
+						"explanation": "Onigiri, bento, arroz con curry y paella: todos llevan arroz.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🐗",
+							"🫎",
+							"🦡",
+							"🪺"
+						],
+						"category": "Se encuentran en el bosque",
+						"explanation": "Jabalí, alce, tejón y nido: fauna y elementos propios del bosque. El nido no es un animal, así que la regla debe ser el lugar y no la especie.",
+						"confidence": 0.65,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🦮",
+							"🚄",
+							"🐡",
+							"🖋"
+						],
+						"category": "Nombres compuestos de dos sustantivos",
+						"explanation": "Perro guía, tren bala, pez globo y pluma fuente: el segundo sustantivo califica al primero.",
+						"confidence": 0.9,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"🦷",
+							"👮",
+							"🛻",
+							"🌎"
+						],
+						"category": "Tienen placa(s)",
+						"explanation": "Placa dental (diente), placa de policía, placas de la camioneta y placas tectónicas (Tierra).",
+						"confidence": 0.93,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.88,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"🐗",
+							"🫎",
+							"🦡",
+							"🐡",
+							"🦮"
+						],
+						"apparentCategory": "Animales",
+						"whyRejected": "Son cinco candidatos; pez globo y perro guía hacen falta en los nombres compuestos, y el nido quedaría sin grupo."
+					},
+					{
+						"words": [
+							"🍙",
+							"🍱",
+							"🚄",
+							"🐡"
+						],
+						"apparentCategory": "Japón (onigiri, bento, tren bala, fugu)",
+						"whyRejected": "Dejaría al curry y a la paella sin otros dos platillos con los que agruparse."
+					},
+					{
+						"words": [
+							"🚄",
+							"🛻",
+							"👮"
+						],
+						"apparentCategory": "Vehículos y tránsito",
+						"whyRejected": "Solo hay dos vehículos y no aparece un cuarto elemento claro."
+					},
+					{
+						"words": [
+							"🪺",
+							"🖋"
+						],
+						"apparentCategory": "Aves (nido, pluma)",
+						"whyRejected": "Solo hay dos elementos; el pictograma de la pluma es una pluma fuente."
+					},
+					{
+						"words": [
+							"🦮",
+							"👮",
+							"🛻",
+							"🦷"
+						],
+						"apparentCategory": "Llevan placa (incluida la placa de identificación del perro)",
+						"whyRejected": "El perro guía es necesario en los nombres compuestos, y la Tierra solo encaja por las placas tectónicas."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "🍙",
+						"reason": "El nombre 'onigiri' puede ser desconocido para parte del público, aunque se reconoce como bola de arroz."
+					},
+					{
+						"word": "🦡",
+						"reason": "El tejón es difícil de identificar en tamaño pequeño, y en México 'tejón' suele designar al coatí."
+					},
+					{
+						"word": "🫎",
+						"reason": "Emoji reciente: puede no mostrarse en dispositivos antiguos y confundirse con un venado o un reno."
+					}
+				],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"🖋"
+						],
+						"reason": "'Pluma fuente' es natural en México y buena parte de Latinoamérica, pero en otras regiones se dice 'estilográfica' o 'lapicera fuente', y muchos jugadores leerán solo 'pluma'."
+					}
+				],
+				"invalidCategories": [
+					{
+						"words": [
+							"🐗",
+							"🫎",
+							"🦡",
+							"🪺"
+						],
+						"category": "Animales del bosque",
+						"reason": "Si la categoría prevista fuera 'animales', el nido no cumpliría la regla; solo funciona como 'cosas que se encuentran en el bosque', una regla algo laxa."
+					}
+				],
+				"notes": "El grupo del bosque es el menos seguro: sale en parte por eliminación y el nido es su elemento más débil. Los otros tres grupos son sólidos."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Llevan arroz",
+						"solverCategory": "Platillos con arroz",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Los encuentras en el bosque",
+						"solverCategory": "Se encuentran en el bosque",
+						"solverConfidence": 0.65,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Su nombre completo junta dos sustantivos",
+						"solverCategory": "Nombres compuestos de dos sustantivos",
+						"solverConfidence": 0.9,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Tienen placa o placas",
+						"solverCategory": "Tienen placa(s)",
+						"solverConfidence": 0.93,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "invalid-category",
+						"difficulty": "green",
+						"words": [
+							"🐗",
+							"🫎",
+							"🦡",
+							"🪺"
+						],
+						"reason": "Animales del bosque: Si la categoría prevista fuera 'animales', el nido no cumpliría la regla; solo funciona como 'cosas que se encuentran en el bosque', una regla algo laxa."
+					},
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "purple",
+						"words": [
+							"🖋"
+						],
+						"reason": "'Pluma fuente' es natural en México y buena parte de Latinoamérica, pero en otras regiones se dice 'estilográfica' o 'lapicera fuente', y muchos jugadores leerán solo 'pluma'."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "yellow",
+						"words": [
+							"🍙"
+						],
+						"reason": "El nombre 'onigiri' puede ser desconocido para parte del público, aunque se reconoce como bola de arroz."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "green",
+						"words": [
+							"🦡"
+						],
+						"reason": "El tejón es difícil de identificar en tamaño pequeño, y en México 'tejón' suele designar al coatí."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "green",
+						"words": [
+							"🫎"
+						],
+						"reason": "Emoji reciente: puede no mostrarse en dispositivos antiguos y confundirse con un venado o un reno."
+					}
+				],
+				"solverConfidence": 0.88,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1552,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 7618
+				},
+				"costUsd": 0.092426,
+				"latencyMs": 13843,
+				"requestId": "4df791db-6f3f-4e01-9c2d-d8ce45ee1a8c",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 88,
+					"solutionUniqueness": 94,
+					"misdirectionQuality": 84,
+					"categoryOriginality": 82,
+					"difficultyProgression": 84,
+					"vocabularyAccessibility": 77
+				},
+				"keepGroups": [
+					"yellow",
+					"blue",
+					"purple"
+				],
+				"feedback": "The partition is sound: the blind solver reproduced all four groups, and no alternative complete solution holds up. 🦮 could wear a 'placa', but none of 👮, 🛻, 🦷 or 🌎 can replace it among the compound names.\n\nKEEP blue ('Tienen placa o placas'). It uses four distinct, natural senses of one word (policía, circulación, dental, tectónicas) and is the best group on the board.\n\nKEEP purple ('tren bala', 'pez globo', 'pluma fuente', 'perro guía'). The rule is consistent, short to state and obvious once seen. 'Pluma fuente' is natural in Mexico and much of Latin America. The explanation could mention 'estilográfica' as a regional variant. Check that the harness on 🦮 is visible at 36 px, because the group depends on reading it as a guide dog.\n\nKEEP yellow. 🍙, 🍱, 🍛 and 🥘 share rice clearly. 'Onigiri' is not a universally known name, but the picture reads as a rice ball and the group does not depend on the name. 🥘 can look like a generic stew, so mention 'cazuela' or 'guiso' as a possible reading.\n\nIMPROVE green ('Los encuentras en el bosque'). It is valid as a place-based category, so the solver's objection to 'animales' does not apply to the intended rule. It is still the weakest group: the rule is loose, and 🪺 is placed partly by elimination because nests also occur in parks and gardens. 🦡 is hard to identify in monochrome at 36 px, and in Mexico 'tejón' often means the coatí. 🫎 is a recent glyph (Unicode 15, beyond the preferred Unicode 13) and can be confused with a deer or reindeer. If revising, replace 🦡 and 🫎 with clearer forest silhouettes such as 🦌, 🐿 or 🦉, and consider a more distinctively forest non-animal, such as 🍄 or 🌲, instead of 🪺. Keep three wild mammals so the near-miss trio and the false group with 🦮 survive, and recheck uniqueness after any swap.\n\nMisdirection suits the medium tier. The Japan false group (🚄, 🐡, 🍙, 🍱) and the mammal false group (🫎, 🐗, 🦡, 🦮) are convincing and spread the interference across yellow, green and purple. The police trio (👮, 🛻, 🦮) adds a link between blue and purple."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 88,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 84,
+					"categoryOriginality": 82,
+					"difficultyProgression": 84,
+					"vocabularyAccessibility": 77
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 87.2,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 40832,
+				"cacheReadInputTokens": 23670,
+				"cacheCreationInputTokens": 8384
+			},
+			"costUsd": 0.888471,
+			"latencyMs": 373169
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1160,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1464
+					},
+					"costUsd": 0.035409,
+					"latencyMs": 11536,
+					"requestId": "de6c4f76-05a6-45ac-b956-3d208caa82f4",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Vienen de cocinas distintas, pero el mismo granito los acompaña."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Con botas, silencio y suerte, los verías en un paseo entre pinos."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Lo que comparten se enseña, se atornilla, se cepilla o hasta tiembla."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Dilos con todo y apellido: ese apellido, por su cuenta, es otra cosa."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1160,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1464
+		},
+		"costUsd": 0.035409,
+		"latencyMs": 11536
+	}
+}

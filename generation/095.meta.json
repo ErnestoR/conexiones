@@ -1,0 +1,635 @@
+{
+	"id": 95,
+	"createdAt": "2026-12-24T19:09:21.137Z",
+	"runId": "2026-12-24T19-07-12Z-7qnh",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 88.2,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 15043,
+			"cacheReadInputTokens": 10581,
+			"cacheCreationInputTokens": 17672
+		},
+		"costUsd": 0.444384,
+		"latencyMs": 128833
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T19:07:12.277Z",
+			"finishedAt": "2026-12-24T19:09:08.285Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 11139,
+					"cacheReadInputTokens": 3912,
+					"cacheCreationInputTokens": 10462
+				},
+				"costUsd": 0.307266,
+				"latencyMs": 94786,
+				"requestId": "16ede19e-e701-41cc-b833-fc6cf9f86c38",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"Pastor",
+					"Campaña",
+					"Danés",
+					"Urna",
+					"Cañón",
+					"Candidato",
+					"Labrador",
+					"Cambio",
+					"Debate",
+					"Premio",
+					"Campo",
+					"Salchicha",
+					"Empeño",
+					"Bóxer",
+					"Votante",
+					"Hermano"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Razas de perro",
+						"mechanic": "Categoría semántica con palabras de doble sentido",
+						"words": [
+							"Salchicha",
+							"Labrador",
+							"Pastor",
+							"Bóxer"
+						],
+						"explanation": "Son perros de raza muy conocidos: el salchicha, el labrador, el pastor y el bóxer."
+					},
+					{
+						"difficulty": "green",
+						"category": "En unas elecciones",
+						"mechanic": "Elementos de un mismo contexto",
+						"words": [
+							"Urna",
+							"Candidato",
+							"Debate",
+							"Votante"
+						],
+						"explanation": "Todos forman parte de un proceso electoral: el candidato participa en el debate y el votante deposita su voto en la urna."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Gran ___",
+						"mechanic": "Completar una expresión o un nombre conocido",
+						"words": [
+							"Danés",
+							"Hermano",
+							"Cañón",
+							"Premio"
+						],
+						"explanation": "Gran Danés (el perro), Gran Hermano (el programa de televisión), Gran Cañón (el del río Colorado) y Gran Premio (la carrera de autos)."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Casa de ___",
+						"mechanic": "Completar una expresión común",
+						"words": [
+							"Campo",
+							"Campaña",
+							"Empeño",
+							"Cambio"
+						],
+						"explanation": "Casa de campo, casa de campaña (para acampar), casa de empeño y casa de cambio."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "En unas elecciones",
+						"words": [
+							"Campaña",
+							"Candidato",
+							"Debate",
+							"Urna"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro son electorales, pero si se usa Campaña aquí, Votante se queda sin grupo y Casa de ___ se queda con solo tres palabras."
+					},
+					{
+						"apparentCategory": "Razas de perro",
+						"words": [
+							"Danés",
+							"Labrador",
+							"Pastor",
+							"Bóxer"
+						],
+						"type": "false-group",
+						"explanation": "El gran danés invita a poner Danés con los perros, pero entonces Salchicha queda suelta y Gran ___ pierde una de sus cuatro palabras."
+					},
+					{
+						"apparentCategory": "La vida rural",
+						"words": [
+							"Labrador",
+							"Pastor",
+							"Campo"
+						],
+						"type": "near-miss",
+						"explanation": "El labrador y el pastor trabajan en el campo, pero no hay una cuarta palabra rural: los dos primeros son perros y Campo completa Casa de ___."
+					},
+					{
+						"apparentCategory": "Asuntos de dinero",
+						"words": [
+							"Cambio",
+							"Empeño",
+							"Premio"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres pueden relacionarse con dinero, pero falta la cuarta. Premio pertenece a Gran ___ y las otras dos a Casa de ___."
+					},
+					{
+						"apparentCategory": "Vocabulario militar",
+						"words": [
+							"Cañón",
+							"Campaña",
+							"Campo"
+						],
+						"type": "near-miss",
+						"explanation": "Un cañón, una campaña militar y un campo de batalla sugieren guerra, pero no hay una cuarta palabra que complete el grupo."
+					},
+					{
+						"apparentCategory": "Elecciones, milicia o acampar",
+						"words": [
+							"Campaña"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser electoral, militar o publicitaria, pero aquí completa casa de campaña."
+					},
+					{
+						"apparentCategory": "Oficio del campo, líder religioso o perro",
+						"words": [
+							"Pastor"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede cuidar ovejas, dirigir una iglesia o recordar los tacos al pastor, pero aquí es un perro."
+					},
+					{
+						"apparentCategory": "Nacionalidad, idioma o perro",
+						"words": [
+							"Danés"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece un gentilicio, un idioma o una raza de perro, pero aquí completa Gran Danés."
+					},
+					{
+						"apparentCategory": "Ropa interior o perro",
+						"words": [
+							"Bóxer"
+						],
+						"type": "ambiguous",
+						"explanation": "También es una prenda de ropa interior, pero aquí es una raza de perro."
+					},
+					{
+						"apparentCategory": "Dinero suelto o promesa electoral",
+						"words": [
+							"Cambio"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser el dinero que te devuelven al pagar o lo que promete un candidato, pero aquí completa casa de cambio."
+					},
+					{
+						"apparentCategory": "Esfuerzo y dedicación",
+						"words": [
+							"Empeño"
+						],
+						"type": "reinterpretation",
+						"explanation": "A primera vista es una cualidad, la de esforzarse, pero hay que leerla dentro de la expresión casa de empeño."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "Hay cinco candidatas para los perros y cinco para las elecciones. Danés solo se resuelve al descubrir Gran ___, y Campaña al descubrir Casa de ___. Salchicha y Votante no tienen otro grupo posible, por lo que anclan sus categorías y evitan una segunda solución. Aunque «gran» puede acompañar a muchos sustantivos, solo Danés, Hermano, Cañón y Premio forman aquí nombres o expresiones fijas. El único regionalismo es «casa de campaña» (carpa o tienda de campaña en otros países); está en el grupo morado y las otras tres palabras sostienen el patrón por sí solas. Campo ya apareció en un juego anterior; Campaña es nueva, aunque sin la ñ coincide con Campana, así que en el peor caso hay dos repeticiones, dentro del límite."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:93:1",
+			"board": [
+				"Danés",
+				"Pastor",
+				"Labrador",
+				"Urna",
+				"Premio",
+				"Campo",
+				"Hermano",
+				"Cambio",
+				"Salchicha",
+				"Debate",
+				"Bóxer",
+				"Votante",
+				"Cañón",
+				"Candidato",
+				"Campaña",
+				"Empeño"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1664,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 748
+				},
+				"costUsd": 0.039683,
+				"latencyMs": 12548,
+				"requestId": "c1ffc97f-f992-4d16-920a-3331fda767e9",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"PASTOR",
+							"LABRADOR",
+							"SALCHICHA",
+							"BÓXER"
+						],
+						"category": "Razas de perro",
+						"explanation": "Pastor (alemán), labrador, salchicha y bóxer son nombres comunes de razas o tipos de perro.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"URNA",
+							"DEBATE",
+							"VOTANTE",
+							"CANDIDATO"
+						],
+						"category": "Elecciones",
+						"explanation": "Elementos y participantes de un proceso electoral.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"CAMPO",
+							"CAMBIO",
+							"CAMPAÑA",
+							"EMPEÑO"
+						],
+						"category": "Casa de ___",
+						"explanation": "Casa de campo, casa de cambio, casa de campaña (tienda de acampar en México) y casa de empeño.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"DANÉS",
+							"PREMIO",
+							"HERMANO",
+							"CAÑÓN"
+						],
+						"category": "Gran ___",
+						"explanation": "Gran Danés, Gran Premio, Gran Hermano y Gran Cañón.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.98,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"DANÉS",
+							"PASTOR",
+							"LABRADOR",
+							"SALCHICHA",
+							"BÓXER"
+						],
+						"apparentCategory": "Razas de perro",
+						"whyRejected": "Son cinco candidatos; DANÉS se necesita en «Gran ___», que solo tiene otros tres miembros claros (PREMIO, HERMANO, CAÑÓN), y la raza se llama «gran danés»."
+					},
+					{
+						"words": [
+							"URNA",
+							"DEBATE",
+							"VOTANTE",
+							"CANDIDATO",
+							"CAMPAÑA"
+						],
+						"apparentCategory": "Elecciones",
+						"whyRejected": "Son cinco candidatos; CAMPAÑA se necesita en «Casa de ___», que solo tiene otros tres miembros (CAMPO, CAMBIO, EMPEÑO)."
+					},
+					{
+						"words": [
+							"PASTOR",
+							"LABRADOR",
+							"CAMPO"
+						],
+						"apparentCategory": "Vida rural y oficios del campo",
+						"whyRejected": "Solo hay tres entradas, y CAMPO no es un oficio."
+					},
+					{
+						"words": [
+							"CAMPO",
+							"CAMPAÑA",
+							"CAMBIO"
+						],
+						"apparentCategory": "Palabras que empiezan con CAM-",
+						"whyRejected": "No hay una cuarta entrada: CAÑÓN y CANDIDATO empiezan con CA-, no con CAM-."
+					},
+					{
+						"words": [
+							"CAMPAÑA",
+							"CAÑÓN",
+							"EMPEÑO"
+						],
+						"apparentCategory": "Palabras con Ñ",
+						"whyRejected": "Solo hay tres entradas con Ñ."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"CAMPAÑA"
+						],
+						"reason": "«Casa de campaña» es muy natural en México, pero en buena parte de Latinoamérica se dice «carpa» o «tienda de campaña». Es un regionalismo, no un error."
+					}
+				],
+				"invalidCategories": [],
+				"notes": "Partición única: DANÉS y CAMPAÑA son los cruces deliberados y ambos se resuelven por conteo. PASTOR es forma abreviada de «pastor alemán» u otros pastores, aceptable en el uso común."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Razas de perro",
+						"solverCategory": "Razas de perro",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "En unas elecciones",
+						"solverCategory": "Elecciones",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Casa de ___",
+						"solverCategory": "Casa de ___",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Gran ___",
+						"solverCategory": "Gran ___",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "purple",
+						"words": [
+							"CAMPAÑA"
+						],
+						"reason": "«Casa de campaña» es muy natural en México, pero en buena parte de Latinoamérica se dice «carpa» o «tienda de campaña». Es un regionalismo, no un error."
+					}
+				],
+				"solverConfidence": 0.98,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 980,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 5302
+				},
+				"costUsd": 0.062458,
+				"latencyMs": 8648,
+				"requestId": "af452a29-10b3-4c3f-ad31-ff24ebe1cfec",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 95,
+					"solutionUniqueness": 97,
+					"misdirectionQuality": 80,
+					"categoryOriginality": 70,
+					"difficultyProgression": 82,
+					"vocabularyAccessibility": 97
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups; the puzzle is publishable at the medium tier.\n\nValidity: Every expression is natural and instantly recognizable. \"Casa de campaña\" is a Mexican regionalism, not an error. The tier allows one regionalism in purple when the other three words carry the pattern, and \"casa de campo\", \"casa de empeño\" and \"casa de cambio\" do. The linguistic flag should not block the puzzle. \"Pastor\" as short for pastor alemán is acceptable common usage.\n\nUniqueness: The partition is forced. \"Gran ___\" needs DANÉS and \"Casa de ___\" needs CAMPAÑA. SALCHICHA and VOTANTE have no other home. \"Gran\" can loosely precede many nouns (\"gran debate\", \"gran cambio\"), but only DANÉS, HERMANO, CAÑÓN and PREMIO form fixed names, and no swap completes a second partition.\n\nMisdirection: The two five-candidate sets (dogs with DANÉS, elections with CAMPAÑA) are convincing and spread across two groups. PASTOR / LABRADOR / CAMPO is a good rural trio. The money trio (CAMBIO, EMPEÑO, PREMIO) and the military trio (CAÑÓN, CAMPAÑA, CAMPO) are weaker but plausible.\n\nOptional improvements, not required:\n1. Blue and purple share the same fill-in mechanic, and dog breeds and elections are familiar themes, which limits originality. In a revision, one of the fill-in groups could use a different mechanic, such as a common secondary meaning.\n2. VOTANTE is a very literal anchor. A word with a second meaning, such as \"Boleta\", would add ambiguity to green without breaking uniqueness.\n3. Blue and purple are close in difficulty, and the blind solver ranked them in reverse order. This is minor, since the reinterpretation of EMPEÑO and CAMPAÑA justifies \"Casa de ___\" as purple."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 95,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 80,
+					"categoryOriginality": 70,
+					"difficultyProgression": 82,
+					"vocabularyAccessibility": 97
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 88.2,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 13783,
+				"cacheReadInputTokens": 8134,
+				"cacheCreationInputTokens": 16512
+			},
+			"costUsd": 0.409407,
+			"latencyMs": 115982
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1260,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1160
+					},
+					"costUsd": 0.034977,
+					"latencyMs": 12851,
+					"requestId": "d77076b4-db12-4e8e-9f22-a91db81396d3",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Te reciben moviendo la cola, y a su nombre no le falta nada."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Cada uno tiene su papel cuando toca decidir quién manda."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Solos se quedan chicos: les falta algo delante."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "¿Y si antes de cada palabra pones el lugar al que vuelves cada noche?"
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1260,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1160
+		},
+		"costUsd": 0.034977,
+		"latencyMs": 12851
+	}
+}

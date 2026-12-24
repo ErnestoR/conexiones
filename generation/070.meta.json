@@ -1,0 +1,635 @@
+{
+	"id": 70,
+	"createdAt": "2026-12-24T18:45:40.459Z",
+	"runId": "2026-12-24T18-44-06Z-2qjg",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 89.6,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 11169,
+			"cacheReadInputTokens": 10581,
+			"cacheCreationInputTokens": 15105
+		},
+		"costUsd": 0.346368,
+		"latencyMs": 93474
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T18:44:06.959Z",
+			"finishedAt": "2026-12-24T18:45:26.154Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 6871,
+					"cacheReadInputTokens": 3912,
+					"cacheCreationInputTokens": 7914
+				},
+				"costUsd": 0.201522,
+				"latencyMs": 56183,
+				"requestId": "b8973621-d39f-45a6-969e-62cffe068734",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"Espacio",
+					"Corriente",
+					"Velocidad",
+					"Onda",
+					"Lista",
+					"Fuerza",
+					"Control",
+					"Escape",
+					"Gravedad",
+					"Servicio",
+					"Flecha",
+					"Factura",
+					"Lugar",
+					"Inicio",
+					"Hambre",
+					"Masa"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Conceptos de la clase de física",
+						"mechanic": "Categoría semántica",
+						"words": [
+							"Masa",
+							"Fuerza",
+							"Gravedad",
+							"Velocidad"
+						],
+						"explanation": "Son conceptos básicos que se estudian en física: masa, fuerza, gravedad y velocidad."
+					},
+					{
+						"difficulty": "green",
+						"category": "Teclas de la computadora",
+						"mechanic": "Conjunto contextual",
+						"words": [
+							"Escape",
+							"Inicio",
+							"Espacio",
+							"Flecha"
+						],
+						"explanation": "Las cuatro están en el teclado: Escape (Esc), Inicio, la barra de Espacio y las teclas de Flecha."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Fuera de ___",
+						"mechanic": "Completar una expresión",
+						"words": [
+							"Control",
+							"Lugar",
+							"Servicio",
+							"Onda"
+						],
+						"explanation": "Fuera de control, fuera de lugar, fuera de servicio y fuera de onda."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Pasar ___",
+						"mechanic": "Completar una expresión con un mismo verbo que cambia de sentido",
+						"words": [
+							"Lista",
+							"Factura",
+							"Corriente",
+							"Hambre"
+						],
+						"explanation": "Pasar lista (en el salón), pasar factura (tener consecuencias), pasar corriente (a un auto sin batería) y pasar hambre (no tener qué comer)."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Teclas de la computadora",
+						"words": [
+							"Control",
+							"Escape",
+							"Inicio",
+							"Flecha"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro son teclas, pero si Control se queda aquí, «Fuera de ___» pierde a su cuarto integrante. La tecla que falta es Espacio."
+					},
+					{
+						"apparentCategory": "Conceptos de física",
+						"words": [
+							"Masa",
+							"Fuerza",
+							"Velocidad",
+							"Onda"
+						],
+						"type": "false-group",
+						"explanation": "La onda también se estudia en física, pero usarla aquí deja a Gravedad sin grupo y rompe «Fuera de ___»."
+					},
+					{
+						"apparentCategory": "En el taller mecánico",
+						"words": [
+							"Escape",
+							"Servicio",
+							"Corriente",
+							"Velocidad"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro hacen pensar en un auto, pero cada una pertenece a un grupo distinto."
+					},
+					{
+						"apparentCategory": "El recibo de la luz",
+						"words": [
+							"Corriente",
+							"Servicio",
+							"Factura"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres remiten a pagar la electricidad, pero no hay una cuarta. Corriente y Factura van con «Pasar», y Servicio va con «Fuera de»."
+					},
+					{
+						"apparentCategory": "Un viaje espacial",
+						"words": [
+							"Espacio",
+							"Gravedad",
+							"Velocidad"
+						],
+						"type": "near-miss",
+						"explanation": "Parece el inicio de un grupo de astronautas, pero no hay cohete ni órbita que lo complete. Espacio es una tecla."
+					},
+					{
+						"apparentCategory": "Física o teclado",
+						"words": [
+							"Espacio"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser un concepto de física, el cosmos, un sinónimo de lugar o la barra del teclado."
+					},
+					{
+						"apparentCategory": "Teclado o expresión",
+						"words": [
+							"Control"
+						],
+						"type": "ambiguous",
+						"explanation": "Es una tecla muy conocida, pero aquí completa «Fuera de control»."
+					},
+					{
+						"apparentCategory": "Física o expresión",
+						"words": [
+							"Onda"
+						],
+						"type": "ambiguous",
+						"explanation": "Es un fenómeno físico, pero aquí completa «Fuera de onda»."
+					},
+					{
+						"apparentCategory": "Física, electricidad o expresión",
+						"words": [
+							"Corriente"
+						],
+						"type": "ambiguous",
+						"explanation": "Se estudia en física y también describe algo de mala calidad, pero aquí completa «Pasar corriente»."
+					},
+					{
+						"apparentCategory": "Autos o teclado",
+						"words": [
+							"Escape"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser una fuga o el tubo de un auto, pero aquí es la tecla Esc."
+					},
+					{
+						"apparentCategory": "Adjetivo que significa inteligente o preparada",
+						"words": [
+							"Lista"
+						],
+						"type": "reinterpretation",
+						"explanation": "Puede leerse como adjetivo o como una enumeración, pero solo encaja al completar la expresión «Pasar lista»."
+					},
+					{
+						"apparentCategory": "Sinónimos de sitio",
+						"words": [
+							"Lugar",
+							"Espacio"
+						],
+						"type": "red-herring",
+						"explanation": "Son casi sinónimos, pero una completa «Fuera de lugar» y la otra es una tecla."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.92,
+					"editorialNotes": "La física atrae siete palabras (Masa, Fuerza, Gravedad, Velocidad, Onda, Corriente y Espacio) y el teclado atrae cinco (Escape, Inicio, Flecha, Espacio y Control). La solución es única: Escape, Inicio y Flecha solo caben juntas en el teclado. Si se completan con Control, «Fuera de ___» se queda con Lugar, Servicio y Onda, y ninguna palabra restante forma una expresión natural. Por eso la cuarta tecla es Espacio. Lista, Factura y Hambre solo comparten «Pasar», y Corriente es la única que las completa. «Pasar corriente» es el uso más regional, pero las otras tres palabras bastan para descubrir el patrón."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:68:1",
+			"board": [
+				"Velocidad",
+				"Espacio",
+				"Flecha",
+				"Lista",
+				"Masa",
+				"Servicio",
+				"Escape",
+				"Lugar",
+				"Gravedad",
+				"Corriente",
+				"Fuerza",
+				"Onda",
+				"Factura",
+				"Hambre",
+				"Control",
+				"Inicio"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1823,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 743
+				},
+				"costUsd": 0.042823,
+				"latencyMs": 13967,
+				"requestId": "73821af1-0f2c-4017-9515-a266a412b98e",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"VELOCIDAD",
+							"MASA",
+							"GRAVEDAD",
+							"FUERZA"
+						],
+						"category": "Conceptos de física",
+						"explanation": "Magnitudes o conceptos básicos de la mecánica clásica.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"ESPACIO",
+							"FLECHA",
+							"ESCAPE",
+							"INICIO"
+						],
+						"category": "Teclas de la computadora",
+						"explanation": "Nombres de teclas de un teclado: barra de espacio, flecha, escape (Esc) e inicio (Home).",
+						"confidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"SERVICIO",
+							"LUGAR",
+							"ONDA",
+							"CONTROL"
+						],
+						"category": "Fuera de ___",
+						"explanation": "Completan expresiones: fuera de servicio, fuera de lugar, fuera de onda, fuera de control.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"LISTA",
+							"FACTURA",
+							"HAMBRE",
+							"CORRIENTE"
+						],
+						"category": "Pasar ___",
+						"explanation": "Completan expresiones con el verbo pasar: pasar lista, pasar factura, pasar hambre, pasar corriente (a otro auto).",
+						"confidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.96,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"ESPACIO",
+							"ESCAPE",
+							"CONTROL",
+							"FLECHA"
+						],
+						"apparentCategory": "Teclas de la computadora",
+						"whyRejected": "CONTROL es una tecla válida, pero hace falta en «fuera de ___», que solo tiene cuatro candidatos; INICIO no encaja en otro grupo."
+					},
+					{
+						"words": [
+							"ONDA",
+							"CORRIENTE",
+							"FUERZA",
+							"MASA"
+						],
+						"apparentCategory": "Conceptos de física",
+						"whyRejected": "ONDA es necesaria en «fuera de ___» y CORRIENTE en «pasar ___»; sin ellas esos grupos quedan con tres."
+					},
+					{
+						"words": [
+							"ESPACIO",
+							"VELOCIDAD",
+							"GRAVEDAD",
+							"MASA"
+						],
+						"apparentCategory": "Conceptos de física",
+						"whyRejected": "ESPACIO también es una magnitud física, pero si sale de las teclas, CONTROL tendría que ocupar su sitio y «fuera de ___» quedaría incompleto."
+					},
+					{
+						"words": [
+							"ESPACIO",
+							"LUGAR",
+							"INICIO"
+						],
+						"apparentCategory": "Sitio o posición",
+						"whyRejected": "Solo ESPACIO y LUGAR son casi sinónimos; no hay cuatro entradas con esa relación."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"CORRIENTE"
+						],
+						"reason": "«Pasar corriente» (arrancar un auto con cables) es natural en México, pero menos usual en otros países, donde se dice «hacer puente» o «pasar energía»."
+					}
+				],
+				"invalidCategories": [],
+				"notes": "Partición única según mi análisis: «fuera de ___» y «pasar ___» tienen exactamente cuatro candidatos naturales cada una, lo que resuelve los cruces de CONTROL, ONDA, CORRIENTE y ESPACIO. FLECHA es algo genérica como tecla (son cuatro), pero es aceptable."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Conceptos de la clase de física",
+						"solverCategory": "Conceptos de física",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Teclas de la computadora",
+						"solverCategory": "Teclas de la computadora",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Fuera de ___",
+						"solverCategory": "Fuera de ___",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Pasar ___",
+						"solverCategory": "Pasar ___",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "purple",
+						"words": [
+							"CORRIENTE"
+						],
+						"reason": "«Pasar corriente» (arrancar un auto con cables) es natural en México, pero menos usual en otros países, donde se dice «hacer puente» o «pasar energía»."
+					}
+				],
+				"solverConfidence": 0.96,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1101,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 5245
+				},
+				"costUsd": 0.064422,
+				"latencyMs": 9021,
+				"requestId": "1da5c70e-ae94-4309-b567-2659b8989429",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 92,
+					"solutionUniqueness": 96,
+					"misdirectionQuality": 86,
+					"categoryOriginality": 74,
+					"difficultyProgression": 87,
+					"vocabularyAccessibility": 96
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups; no replacement is required.\n\nUniqueness: the partition holds. If «Control» goes to the keyboard group and «Espacio» to physics, «Fuera de ___» is left with only «Lugar», «Servicio» and «Onda», and no displaced word («Masa», «Fuerza», «Gravedad», «Velocidad») completes it naturally. «Lista», «Factura» and «Hambre» need «Corriente».\n\nLinguistic flag on «Corriente»: «pasar corriente» is natural in Mexico and less usual elsewhere. The medium tier allows one regionalism in purple when the other three words carry the pattern, and «pasar lista», «pasar factura» and «pasar hambre» do. It is not a defect.\n\nMisdirection: strong for medium. Physics attracts «Onda», «Corriente» and «Espacio», the keyboard attracts «Control», and the interference touches all four groups. The «taller mecánico» set (Escape, Servicio, Corriente, Velocidad) is a plausible extra false group.\n\nOptional polish:\n(1) «Flecha» is slightly generic, since there are four arrow keys; the explanation could say «las teclas de flecha».\n(2) Physics concepts and keyboard keys are familiar themes, and blue and purple share the same fill-in mechanic, so originality is solid rather than outstanding. For future puzzles, vary the mechanic of one of the two harder groups."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 92,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 86,
+					"categoryOriginality": 74,
+					"difficultyProgression": 87,
+					"vocabularyAccessibility": 96
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 89.6,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 9795,
+				"cacheReadInputTokens": 8134,
+				"cacheCreationInputTokens": 13902
+			},
+			"costUsd": 0.308767,
+			"latencyMs": 79171
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1374,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1203
+					},
+					"costUsd": 0.037601,
+					"latencyMs": 14303,
+					"requestId": "fb046c3d-dcb6-4b89-83ed-fb51073e412d",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Todas entran en juego cuando a Newton le cae la manzana."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Las tocas frente a la pantalla, y cada una hace lo suyo sin ayuda de otra."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Delante de cada una cabe algo que empieza como el grito para correr a un intruso."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Te abren la puerta, y lo que haces enseguida es el verbo que les falta."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1374,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1203
+		},
+		"costUsd": 0.037601,
+		"latencyMs": 14303
+	}
+}

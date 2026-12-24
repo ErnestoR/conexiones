@@ -1,0 +1,558 @@
+{
+	"id": 125,
+	"createdAt": "2026-12-24T19:39:33.244Z",
+	"runId": "2026-12-24T19-37-37Z-79da",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 13236,
+			"cacheReadInputTokens": 8413,
+			"cacheCreationInputTokens": 15602
+		},
+		"costUsd": 0.391242,
+		"latencyMs": 115770
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T19:37:37.445Z",
+			"finishedAt": "2026-12-24T19:39:20.902Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 10552,
+					"cacheReadInputTokens": 3912,
+					"cacheCreationInputTokens": 13689
+				},
+				"costUsd": 0.321342,
+				"latencyMs": 92600,
+				"requestId": "140225f1-fc15-4054-a940-b7e08e15af28",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"Recta",
+					"Fría",
+					"Bueno",
+					"Radio",
+					"Civil",
+					"Tibia",
+					"Caliente",
+					"Hola",
+					"Cráneo",
+					"Diga",
+					"Sucia",
+					"Paralela",
+					"Aló",
+					"Telefónica",
+					"Fémur",
+					"Mundial"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Huesos",
+						"mechanic": "Categoría semántica con palabras de doble sentido",
+						"words": [
+							"Tibia",
+							"Radio",
+							"Fémur",
+							"Cráneo"
+						],
+						"explanation": "Los cuatro forman parte del esqueleto. La tibia no habla aquí de temperatura, y el radio (en el antebrazo) no es el de la música ni el del círculo."
+					},
+					{
+						"difficulty": "green",
+						"category": "Así contestamos el teléfono",
+						"mechanic": "Contexto cultural: fórmulas para responder una llamada",
+						"words": [
+							"Bueno",
+							"Aló",
+							"Diga",
+							"Hola"
+						],
+						"explanation": "Son respuestas típicas al levantar la bocina en distintos países: «¿Bueno?» en México, «¿Aló?» en buena parte de Sudamérica, «¿Diga?» en España y «¿Hola?» en Argentina, entre otros."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Línea ___",
+						"mechanic": "Completar la expresión con la palabra que falta antes",
+						"words": [
+							"Recta",
+							"Paralela",
+							"Telefónica",
+							"Caliente"
+						],
+						"explanation": "Línea recta, línea paralela, línea telefónica y línea caliente."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Guerra ___",
+						"mechanic": "Completar la expresión con la palabra que falta antes",
+						"words": [
+							"Fría",
+							"Mundial",
+							"Civil",
+							"Sucia"
+						],
+						"explanation": "Guerra Fría, guerra mundial, guerra civil y guerra sucia."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Temperaturas",
+						"words": [
+							"Fría",
+							"Tibia",
+							"Caliente"
+						],
+						"type": "near-miss",
+						"explanation": "El trío salta a la vista, pero no hay una cuarta temperatura (falta «Helada» o «Templada») y cada palabra pertenece a un grupo distinto."
+					},
+					{
+						"apparentCategory": "Términos de geometría",
+						"words": [
+							"Radio",
+							"Recta",
+							"Paralela"
+						],
+						"type": "near-miss",
+						"explanation": "Parecen vocabulario de la clase de geometría, pero falta el cuarto término: Radio es un hueso, y Recta y Paralela completan «Línea ___»."
+					},
+					{
+						"apparentCategory": "Así puede salir el agua de la llave",
+						"words": [
+							"Fría",
+							"Tibia",
+							"Caliente",
+							"Sucia"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro describen el agua de forma natural, pero al juntarlas quedan solo tres huesos y tres expresiones con «Línea», así que el tablero ya no se puede completar."
+					},
+					{
+						"apparentCategory": "Cosas de una llamada",
+						"words": [
+							"Telefónica",
+							"Aló",
+							"Diga",
+							"Hola"
+						],
+						"type": "red-herring",
+						"explanation": "Telefónica remite a las llamadas, pero nadie contesta diciendo «¿Telefónica?»: completa «Línea ___» y su lugar aquí es de Bueno."
+					},
+					{
+						"apparentCategory": "Hueso, geometría o medio de comunicación",
+						"words": [
+							"Radio"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser el radio de un círculo, el aparato que transmite música o el hueso del antebrazo."
+					},
+					{
+						"apparentCategory": "Hueso o temperatura",
+						"words": [
+							"Tibia"
+						],
+						"type": "ambiguous",
+						"explanation": "Junto a Fría y Caliente parece un adjetivo de temperatura, pero es el hueso de la pierna."
+					},
+					{
+						"apparentCategory": "Temperatura o tipo de línea",
+						"words": [
+							"Caliente"
+						],
+						"type": "ambiguous",
+						"explanation": "Sugiere temperatura o agua, pero completa «Línea caliente»."
+					},
+					{
+						"apparentCategory": "Temperatura o tipo de guerra",
+						"words": [
+							"Fría"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece ir con Tibia y Caliente, pero completa «Guerra Fría»."
+					},
+					{
+						"apparentCategory": "Llamadas o tipo de línea",
+						"words": [
+							"Telefónica"
+						],
+						"type": "ambiguous",
+						"explanation": "Se siente cercana a las formas de contestar una llamada, pero funciona como adjetivo de «Línea»."
+					},
+					{
+						"apparentCategory": "Adjetivos",
+						"words": [
+							"Bueno"
+						],
+						"type": "reinterpretation",
+						"explanation": "Entre tantos adjetivos parece uno más, pero hay que leerlo como pregunta: «¿Bueno?», la forma mexicana de contestar el teléfono."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "Las temperaturas son el señuelo central: Fría, Tibia y Caliente se reparten entre tres grupos, y Sucia completa la trampa del agua. Solo hay cuatro huesos y cuatro formas de contestar el teléfono, lo que fija esos dos grupos. De las ocho palabras restantes, Fría, Mundial, Civil y Sucia no forman expresiones habituales con «Línea», por lo que la división entre «Línea» y «Guerra» es única. Solo se reutiliza una palabra de rompecabezas anteriores: Radio."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:123:1",
+			"board": [
+				"Paralela",
+				"Radio",
+				"Mundial",
+				"Telefónica",
+				"Fémur",
+				"Bueno",
+				"Hola",
+				"Caliente",
+				"Diga",
+				"Civil",
+				"Sucia",
+				"Cráneo",
+				"Aló",
+				"Recta",
+				"Tibia",
+				"Fría"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1443,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 741
+				},
+				"costUsd": 0.035207,
+				"latencyMs": 10829,
+				"requestId": "74a3fdcf-6841-4b73-bf86-72e8adf877fd",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"BUENO",
+							"HOLA",
+							"DIGA",
+							"ALÓ"
+						],
+						"category": "Formas de contestar el teléfono",
+						"explanation": "Saludos usados al responder una llamada en distintos países hispanohablantes: «¿Bueno?» (México), «¿Hola?» (Argentina y otros), «¿Diga?» (España, Cuba), «¿Aló?» (Chile, Perú, Colombia y otros).",
+						"confidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"RADIO",
+							"FÉMUR",
+							"CRÁNEO",
+							"TIBIA"
+						],
+						"category": "Huesos del cuerpo",
+						"explanation": "Los cuatro nombran estructuras óseas del cuerpo humano. RADIO y TIBIA tienen además otros sentidos que despistan.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"MUNDIAL",
+							"CIVIL",
+							"SUCIA",
+							"FRÍA"
+						],
+						"category": "Guerra ___",
+						"explanation": "Guerra mundial, guerra civil, guerra sucia y Guerra Fría.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"PARALELA",
+							"TELEFÓNICA",
+							"CALIENTE",
+							"RECTA"
+						],
+						"category": "Línea ___",
+						"explanation": "Línea paralela, línea telefónica, línea caliente y línea recta.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.98,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"CALIENTE",
+							"TIBIA",
+							"FRÍA"
+						],
+						"apparentCategory": "Temperaturas",
+						"whyRejected": "Solo hay tres; TIBIA es necesaria en huesos, FRÍA en «guerra» y CALIENTE en «línea»."
+					},
+					{
+						"words": [
+							"TELEFÓNICA",
+							"BUENO",
+							"HOLA",
+							"DIGA",
+							"ALÓ"
+						],
+						"apparentCategory": "Teléfono",
+						"whyRejected": "TELEFÓNICA no es una forma de contestar; completa «línea»."
+					},
+					{
+						"words": [
+							"PARALELA",
+							"RECTA",
+							"RADIO"
+						],
+						"apparentCategory": "Geometría",
+						"whyRejected": "Solo hay tres términos claros y RADIO es necesario para completar los huesos."
+					},
+					{
+						"words": [
+							"RADIO",
+							"TELEFÓNICA",
+							"MUNDIAL"
+						],
+						"apparentCategory": "Medios y comunicaciones",
+						"whyRejected": "Asociación vaga, sin regla precisa ni cuarto elemento."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Partición única a mi juicio. DIGA como respuesta telefónica se asocia sobre todo con España (también Cuba), pero es ampliamente reconocible. CRÁNEO es en rigor un conjunto de huesos, aunque en el uso común se acepta como hueso."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "green",
+						"category": "Así contestamos el teléfono",
+						"solverCategory": "Formas de contestar el teléfono",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Huesos",
+						"solverCategory": "Huesos del cuerpo",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Guerra ___",
+						"solverCategory": "Guerra ___",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Línea ___",
+						"solverCategory": "Línea ___",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.98,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 11995,
+				"cacheReadInputTokens": 5966,
+				"cacheCreationInputTokens": 14430
+			},
+			"costUsd": 0.356549,
+			"latencyMs": 103429
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1241,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1172
+					},
+					"costUsd": 0.034693,
+					"latencyMs": 12341,
+					"requestId": "78cc7d7c-b042-4737-8b13-7b50442ae457",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Van contigo a todas partes, aunque el espejo no te los enseñe."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Según el país, cambia lo primero que sueltas después del ring."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "A todas les falta delante eso de lo que no hay que salirse al colorear."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Antes de cada una cabe algo que ojalá solo existiera en los libros de historia."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1241,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1172
+		},
+		"costUsd": 0.034693,
+		"latencyMs": 12341
+	}
+}

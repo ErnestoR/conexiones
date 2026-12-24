@@ -1,0 +1,547 @@
+{
+	"id": 140,
+	"createdAt": "2026-12-24T19:57:19.168Z",
+	"runId": "2026-12-24T19-55-24Z-r1i8",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 13103,
+			"cacheReadInputTokens": 8413,
+			"cacheCreationInputTokens": 17412
+		},
+		"costUsd": 0.403062,
+		"latencyMs": 114207
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T19:55:24.930Z",
+			"finishedAt": "2026-12-24T19:57:05.155Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 10246,
+					"cacheReadInputTokens": 3912,
+					"cacheCreationInputTokens": 15413
+				},
+				"costUsd": 0.329014,
+				"latencyMs": 89670,
+				"requestId": "e83ebe18-e068-420a-8e8d-833d7cde622f",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"Platón",
+					"Miércoles",
+					"Sancho",
+					"Bonaparte",
+					"Rayos",
+					"Descartes",
+					"Voltaire",
+					"Watson",
+					"Cartera",
+					"Sócrates",
+					"Viernes",
+					"Diablos",
+					"Robin",
+					"Martes",
+					"Caracoles",
+					"Aristóteles"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Filósofos",
+						"mechanic": "Categoría semántica",
+						"words": [
+							"Platón",
+							"Sócrates",
+							"Aristóteles",
+							"Voltaire"
+						],
+						"explanation": "Los cuatro son filósofos célebres: tres griegos de la Antigüedad y un francés de la Ilustración."
+					},
+					{
+						"difficulty": "green",
+						"category": "Fieles compañeros del protagonista",
+						"mechanic": "Conjunto cultural",
+						"words": [
+							"Sancho",
+							"Watson",
+							"Robin",
+							"Viernes"
+						],
+						"explanation": "Sancho acompaña a Don Quijote; Watson, a Sherlock Holmes; Robin, a Batman, y Viernes, a Robinson Crusoe."
+					},
+					{
+						"difficulty": "blue",
+						"category": "¡___! (exclamaciones de sorpresa o enojo)",
+						"mechanic": "Expresiones coloquiales y significados secundarios",
+						"words": [
+							"Miércoles",
+							"Caracoles",
+							"Rayos",
+							"Diablos"
+						],
+						"explanation": "Entre signos de exclamación, las cuatro expresan sorpresa o enojo sin decir una grosería: ¡miércoles!, ¡caracoles!, ¡rayos! y ¡diablos!"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Su nombre esconde la palabra ARTE",
+						"mechanic": "Palabra escondida",
+						"words": [
+							"Martes",
+							"Descartes",
+							"Bonaparte",
+							"Cartera"
+						],
+						"explanation": "Todas contienen ARTE con sus letras seguidas: m-ARTE-s, desc-ARTE-s, bonap-ARTE y c-ARTE-ra."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Días de la semana",
+						"words": [
+							"Martes",
+							"Miércoles",
+							"Viernes"
+						],
+						"type": "near-miss",
+						"explanation": "Son tres días evidentes, pero no hay un cuarto en el tablero y cada uno pertenece a un grupo distinto."
+					},
+					{
+						"apparentCategory": "Franceses célebres",
+						"words": [
+							"Voltaire",
+							"Descartes",
+							"Bonaparte"
+						],
+						"type": "near-miss",
+						"explanation": "Los tres son franceses famosos, pero falta el cuarto: Voltaire va con los filósofos y los otros dos esconden ARTE."
+					},
+					{
+						"apparentCategory": "Filósofos",
+						"words": [
+							"Platón",
+							"Sócrates",
+							"Aristóteles",
+							"Descartes"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro son filósofos, pero al elegirlos Voltaire se queda sin grupo y falta una palabra que esconda ARTE."
+					},
+					{
+						"apparentCategory": "Filósofo, francés célebre o palabra con ARTE",
+						"words": [
+							"Descartes"
+						],
+						"type": "ambiguous",
+						"explanation": "Encaja de forma natural entre los filósofos y entre los franceses, pero se necesita por su ortografía."
+					},
+					{
+						"apparentCategory": "Día de la semana o exclamación",
+						"words": [
+							"Miércoles"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece un día más del calendario, pero también es una forma suave de evitar una grosería."
+					},
+					{
+						"apparentCategory": "Día de la semana o personaje literario",
+						"words": [
+							"Viernes"
+						],
+						"type": "ambiguous",
+						"explanation": "Además de ser un día, es el compañero de Robinson Crusoe en la isla."
+					},
+					{
+						"apparentCategory": "Día de la semana o palabra con ARTE",
+						"words": [
+							"Martes"
+						],
+						"type": "ambiguous",
+						"explanation": "Se lee primero como día, pero su lugar depende de las letras que contiene."
+					},
+					{
+						"apparentCategory": "Francés célebre o filósofo",
+						"words": [
+							"Voltaire"
+						],
+						"type": "ambiguous",
+						"explanation": "Comparte nacionalidad con Descartes y Bonaparte, pero va con los filósofos."
+					},
+					{
+						"apparentCategory": "Un objeto para guardar el dinero",
+						"words": [
+							"Cartera"
+						],
+						"type": "reinterpretation",
+						"explanation": "No importa el objeto, sino su escritura: hay que ver ARTE dentro de c-ARTE-ra."
+					},
+					{
+						"apparentCategory": "Apodos de equipos del futbol mexicano",
+						"words": [
+							"Rayos",
+							"Diablos"
+						],
+						"type": "red-herring",
+						"explanation": "Evocan al Necaxa y al Toluca, pero aquí funcionan como exclamaciones."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "Los tres días de la semana se reparten entre verde, azul y morado, así que esa pista obvia no lleva a un grupo completo. Hay cinco filósofos posibles, pero solo Descartes contiene ARTE; Platón, Sócrates, Aristóteles y Voltaire no caben en otro grupo. Únicamente Martes, Descartes, Bonaparte y Cartera contienen ARTE, y solo Miércoles, Caracoles, Rayos y Diablos funcionan como exclamaciones habituales. Viernes es la referencia menos inmediata del grupo verde, pero Sancho, Watson y Robin dejan claro el patrón. No se encontró otra partición completa."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:139:1",
+			"board": [
+				"Aristóteles",
+				"Platón",
+				"Robin",
+				"Descartes",
+				"Sócrates",
+				"Caracoles",
+				"Bonaparte",
+				"Diablos",
+				"Watson",
+				"Cartera",
+				"Martes",
+				"Miércoles",
+				"Viernes",
+				"Rayos",
+				"Voltaire",
+				"Sancho"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1406,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 753
+				},
+				"costUsd": 0.034563,
+				"latencyMs": 10526,
+				"requestId": "66e17cba-a565-472d-a082-29b63db8c772",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"ARISTÓTELES",
+							"PLATÓN",
+							"SÓCRATES",
+							"VOLTAIRE"
+						],
+						"category": "Filósofos",
+						"explanation": "Los cuatro son filósofos célebres. DESCARTES también lo es, pero se necesita en el grupo de ARTE.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"ROBIN",
+							"WATSON",
+							"VIERNES",
+							"SANCHO"
+						],
+						"category": "Compañeros o ayudantes de un protagonista",
+						"explanation": "Robin (Batman), Watson (Sherlock Holmes), Viernes (Robinson Crusoe) y Sancho (Don Quijote).",
+						"confidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"CARACOLES",
+							"DIABLOS",
+							"MIÉRCOLES",
+							"RAYOS"
+						],
+						"category": "Interjecciones eufemísticas de sorpresa o enojo",
+						"explanation": "¡Caracoles!, ¡diablos!, ¡miércoles! y ¡rayos! se usan como exclamaciones suaves en lugar de groserías.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"DESCARTES",
+							"BONAPARTE",
+							"CARTERA",
+							"MARTES"
+						],
+						"category": "Contienen la palabra ARTE",
+						"explanation": "DESC-ARTE-S, BONAP-ARTE, C-ARTE-RA, M-ARTE-S.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.98,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"MARTES",
+							"MIÉRCOLES",
+							"VIERNES"
+						],
+						"apparentCategory": "Días de la semana",
+						"whyRejected": "Solo hay tres días en el tablero; cada uno pertenece a otro grupo (ARTE, interjecciones, compañeros)."
+					},
+					{
+						"words": [
+							"ARISTÓTELES",
+							"PLATÓN",
+							"SÓCRATES",
+							"VOLTAIRE",
+							"DESCARTES"
+						],
+						"apparentCategory": "Filósofos",
+						"whyRejected": "Hay cinco candidatos; DESCARTES es el único que contiene ARTE y completa ese grupo."
+					},
+					{
+						"words": [
+							"BONAPARTE",
+							"VOLTAIRE",
+							"DESCARTES"
+						],
+						"apparentCategory": "Franceses célebres",
+						"whyRejected": "Solo hay tres y no existe un cuarto claro."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Solución única: BONAPARTE y CARTERA solo encajan en ARTE, y ese grupo exige MARTES y DESCARTES, lo que fija a los filósofos. VIERNES como personaje de Robinson Crusoe es la referencia cultural menos inmediata, pero es justa."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Filósofos",
+						"solverCategory": "Filósofos",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Fieles compañeros del protagonista",
+						"solverCategory": "Compañeros o ayudantes de un protagonista",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "¡___! (exclamaciones de sorpresa o enojo)",
+						"solverCategory": "Interjecciones eufemísticas de sorpresa o enojo",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Su nombre esconde la palabra ARTE",
+						"solverCategory": "Contienen la palabra ARTE",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.98,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 11652,
+				"cacheReadInputTokens": 5966,
+				"cacheCreationInputTokens": 16166
+			},
+			"costUsd": 0.363577,
+			"latencyMs": 100196
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1451,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1246
+					},
+					"costUsd": 0.039485,
+					"latencyMs": 14011,
+					"requestId": "c395061f-6634-465e-9608-611ae620866a",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Vivían haciéndose preguntas, y uno de sus colegas anda en otra parte."
+					},
+					{
+						"difficulty": "green",
+						"clue": "La aventura lleva el nombre de otro, pero sin su ayuda no sería igual."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Se te escapan si te pegas en el dedo chiquito del pie y hay niños cerca."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Fíjate bien entre sus letras: todas guardan algo digno de un museo."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1451,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1246
+		},
+		"costUsd": 0.039485,
+		"latencyMs": 14011
+	}
+}

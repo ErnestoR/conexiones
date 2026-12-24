@@ -1,0 +1,571 @@
+{
+	"id": 89,
+	"createdAt": "2026-12-24T19:03:15.457Z",
+	"runId": "2026-12-24T19-01-33Z-926s",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 11944,
+			"cacheReadInputTokens": 8413,
+			"cacheCreationInputTokens": 11861
+		},
+		"costUsd": 0.335474,
+		"latencyMs": 101850
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T19:01:33.584Z",
+			"finishedAt": "2026-12-24T19:02:58.945Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 8639,
+					"cacheReadInputTokens": 3912,
+					"cacheCreationInputTokens": 9952
+				},
+				"costUsd": 0.253186,
+				"latencyMs": 72966,
+				"requestId": "ef814620-6be6-4031-910e-8ad9796f3d07",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"Moda",
+					"Ecuación",
+					"Función",
+					"Números",
+					"Telón",
+					"Jueces",
+					"Cena",
+					"Ángulo",
+					"Éxodo",
+					"Palco",
+					"Exponente",
+					"Palabra",
+					"Teorema",
+					"Voluntad",
+					"Hechos",
+					"Butacas"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "En el teatro",
+						"mechanic": "Categoría semántica: cosas propias de un teatro",
+						"words": [
+							"Telón",
+							"Butacas",
+							"Palco",
+							"Función"
+						],
+						"explanation": "El público ocupa las butacas o un palco, se levanta el telón y empieza la función."
+					},
+					{
+						"difficulty": "green",
+						"category": "Vocabulario de matemáticas",
+						"mechanic": "Categoría de contexto: términos de una misma disciplina",
+						"words": [
+							"Ecuación",
+							"Ángulo",
+							"Exponente",
+							"Teorema"
+						],
+						"explanation": "Los cuatro son términos básicos de álgebra y geometría. Función, Números y Moda también suenan a matemáticas, pero hacen falta en otros grupos."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Libros de la Biblia",
+						"mechanic": "Significado secundario: palabras comunes que también son títulos",
+						"words": [
+							"Números",
+							"Jueces",
+							"Éxodo",
+							"Hechos"
+						],
+						"explanation": "Éxodo, Números y Jueces son libros del Antiguo Testamento; Hechos (de los Apóstoles) es del Nuevo."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Última ___",
+						"mechanic": "Completar la expresión: palabras que van después de «última»",
+						"words": [
+							"Cena",
+							"Palabra",
+							"Voluntad",
+							"Moda"
+						],
+						"explanation": "La Última Cena, tener la última palabra, cumplir la última voluntad y vestir a la última moda."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Más términos de matemáticas",
+						"words": [
+							"Función",
+							"Números",
+							"Moda"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres se usan en matemáticas (la moda, en estadística), pero cada una pertenece a un grupo distinto: teatro, Biblia y «Última ___»."
+					},
+					{
+						"apparentCategory": "Palabras de la religión",
+						"words": [
+							"Cena",
+							"Palabra",
+							"Voluntad"
+						],
+						"type": "near-miss",
+						"explanation": "La cena del Señor, la palabra de Dios y la voluntad divina parecen ir con los libros de la Biblia, pero ninguna es título de un libro: las une «Última ___»."
+					},
+					{
+						"apparentCategory": "Última ___",
+						"words": [
+							"Cena",
+							"Palabra",
+							"Voluntad",
+							"Función"
+						],
+						"type": "false-group",
+						"explanation": "«Última función» también es una frase natural, pero si Función se va con este grupo, el teatro se queda con solo tres palabras."
+					},
+					{
+						"apparentCategory": "Vocabulario de matemáticas",
+						"words": [
+							"Función",
+							"Números",
+							"Ecuación",
+							"Teorema"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro son de matemáticas, pero elegirlas deja incompletos el teatro y los libros de la Biblia."
+					},
+					{
+						"apparentCategory": "Teatro, matemáticas o «Última ___»",
+						"words": [
+							"Función"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser una función de teatro, una función matemática o la última función. Solo el teatro la necesita."
+					},
+					{
+						"apparentCategory": "Matemáticas, teatro o Biblia",
+						"words": [
+							"Números"
+						],
+						"type": "ambiguous",
+						"explanation": "Sugiere matemáticas e incluso números musicales en un escenario, pero es el título de un libro de la Biblia."
+					},
+					{
+						"apparentCategory": "Matemáticas o «Última ___»",
+						"words": [
+							"Moda"
+						],
+						"type": "ambiguous",
+						"explanation": "En estadística es el valor que más se repite; aquí completa «última moda»."
+					},
+					{
+						"apparentCategory": "Biblia o «Última ___»",
+						"words": [
+							"Cena"
+						],
+						"type": "ambiguous",
+						"explanation": "La Última Cena es un episodio bíblico, pero no un libro; aquí cuenta la expresión."
+					},
+					{
+						"apparentCategory": "Biblia o «Última ___»",
+						"words": [
+							"Palabra"
+						],
+						"type": "ambiguous",
+						"explanation": "A la Biblia se le llama la Palabra de Dios, pero aquí se trata de tener la última palabra."
+					},
+					{
+						"apparentCategory": "En un tribunal",
+						"words": [
+							"Jueces",
+							"Hechos"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parecen los jueces y los hechos de un caso legal, pero deben leerse como títulos de libros de la Biblia."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "Siete palabras pueden pasar por matemáticas, pero Función, Números y Moda son indispensables en otros grupos. El teatro solo se completa con Función, y los libros de la Biblia solo con Números. Al fijar esos dos grupos, Ecuación, Ángulo, Exponente y Teorema no funcionan con «Última», así que Moda debe completar el morado. Butacas va en plural para que los libros de la Biblia no se delaten por su forma. Solo se reutiliza una palabra de puzzles anteriores: Cena."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:88:1",
+			"board": [
+				"Exponente",
+				"Éxodo",
+				"Telón",
+				"Ángulo",
+				"Jueces",
+				"Teorema",
+				"Voluntad",
+				"Números",
+				"Cena",
+				"Función",
+				"Ecuación",
+				"Palabra",
+				"Moda",
+				"Palco",
+				"Hechos",
+				"Butacas"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1606,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 748
+				},
+				"costUsd": 0.038523,
+				"latencyMs": 12374,
+				"requestId": "a7b3c1e3-a5d5-4bc5-bc52-b1ee27d9cb48",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"ÉXODO",
+							"JUECES",
+							"NÚMEROS",
+							"HECHOS"
+						],
+						"category": "Libros de la Biblia",
+						"explanation": "Éxodo, Números y Jueces son libros del Antiguo Testamento; Hechos (de los Apóstoles), del Nuevo Testamento.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"TELÓN",
+							"PALCO",
+							"BUTACAS",
+							"FUNCIÓN"
+						],
+						"category": "En el teatro",
+						"explanation": "Elementos propios de un teatro: el telón, el palco, las butacas y la función que se presenta.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"EXPONENTE",
+							"ÁNGULO",
+							"TEOREMA",
+							"ECUACIÓN"
+						],
+						"category": "Términos de matemáticas",
+						"explanation": "Los cuatro son conceptos matemáticos.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"VOLUNTAD",
+							"CENA",
+							"PALABRA",
+							"MODA"
+						],
+						"category": "Última ___",
+						"explanation": "Completan expresiones con «última»: última voluntad, la Última Cena, la última palabra, (a la) última moda.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.98,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"FUNCIÓN",
+							"ECUACIÓN",
+							"TEOREMA",
+							"EXPONENTE"
+						],
+						"apparentCategory": "Términos de matemáticas",
+						"whyRejected": "FUNCIÓN también es un término matemático, pero se necesita en el grupo del teatro, que sin ella solo tiene TELÓN, PALCO y BUTACAS."
+					},
+					{
+						"words": [
+							"NÚMEROS",
+							"ÁNGULO",
+							"ECUACIÓN",
+							"TEOREMA"
+						],
+						"apparentCategory": "Términos de matemáticas",
+						"whyRejected": "NÚMEROS es indispensable para completar los libros de la Biblia, que solo tienen cuatro candidatos."
+					},
+					{
+						"words": [
+							"MODA",
+							"FUNCIÓN",
+							"NÚMEROS",
+							"EXPONENTE"
+						],
+						"apparentCategory": "Matemáticas y estadística",
+						"whyRejected": "MODA es un término estadístico, pero hace falta para completar «Última ___»."
+					},
+					{
+						"words": [
+							"CENA",
+							"PALABRA",
+							"ÉXODO",
+							"HECHOS"
+						],
+						"apparentCategory": "Religión o Biblia",
+						"whyRejected": "CENA y PALABRA evocan lo bíblico, pero no son libros de la Biblia."
+					},
+					{
+						"words": [
+							"FUNCIÓN",
+							"CENA",
+							"PALABRA",
+							"VOLUNTAD"
+						],
+						"apparentCategory": "Última ___",
+						"whyRejected": "«Última función» es posible, pero mover FUNCIÓN dejaría el grupo del teatro con solo tres entradas."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Partición única: Biblia tiene exactamente cuatro candidatos y teatro necesita FUNCIÓN; con ello, NÚMEROS, FUNCIÓN y MODA quedan fijadas fuera de matemáticas. Vocabulario accesible en México y Latinoamérica."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "blue",
+						"category": "Libros de la Biblia",
+						"solverCategory": "Libros de la Biblia",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "En el teatro",
+						"solverCategory": "En el teatro",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Vocabulario de matemáticas",
+						"solverCategory": "Términos de matemáticas",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Última ___",
+						"solverCategory": "Última ___",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.98,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 10245,
+				"cacheReadInputTokens": 5966,
+				"cacheCreationInputTokens": 10700
+			},
+			"costUsd": 0.291709,
+			"latencyMs": 85340
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1699,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1161
+					},
+					"costUsd": 0.043765,
+					"latencyMs": 16510,
+					"requestId": "cdc08f8b-f8a9-4a53-bfc2-43a2871bc6f9",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Llega temprano, apaga el celular y prepárate para aplaudir."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Todos salen al pizarrón el día que te explican la hipotenusa."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "En muchos hoteles, te esperan juntos en el cajón del buró."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Suenan muy conocidas si les pones delante a quien cierra la fila."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1699,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1161
+		},
+		"costUsd": 0.043765,
+		"latencyMs": 16510
+	}
+}

@@ -1,0 +1,554 @@
+{
+	"id": 146,
+	"createdAt": "2026-12-24T20:04:09.857Z",
+	"runId": "2026-12-24T20-01-44Z-ijcu",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 16998,
+			"cacheReadInputTokens": 8413,
+			"cacheCreationInputTokens": 18063
+		},
+		"costUsd": 0.48617,
+		"latencyMs": 145786
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T20:01:44.038Z",
+			"finishedAt": "2026-12-24T20:03:57.943Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 14536,
+					"cacheReadInputTokens": 3912,
+					"cacheCreationInputTokens": 16200
+				},
+				"costUsd": 0.42111,
+				"latencyMs": 123933,
+				"requestId": "9c6c2483-f478-4c32-a5b1-3813c87f3e9a",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"Grave",
+					"Terminal",
+					"Nombre",
+					"Fábula",
+					"Fosa",
+					"Crónica",
+					"Cantante",
+					"Muelle",
+					"Poesía",
+					"Bien",
+					"Puerto",
+					"Aguda",
+					"Parada",
+					"Ronca",
+					"Biografía",
+					"Sentido"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Géneros literarios",
+						"mechanic": "Categoría semántica",
+						"words": [
+							"Fábula",
+							"Poesía",
+							"Biografía",
+							"Crónica"
+						],
+						"explanation": "Los cuatro son géneros que se escriben y se leen: fábula, poesía, biografía y crónica."
+					},
+					{
+						"difficulty": "green",
+						"category": "Lugares donde abordas un transporte",
+						"mechanic": "Contexto compartido",
+						"words": [
+							"Terminal",
+							"Parada",
+							"Muelle",
+							"Puerto"
+						],
+						"explanation": "En la terminal, la parada, el muelle o el puerto te subes a un autobús, un avión, una lancha o un barco."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Voz ___",
+						"mechanic": "Completar la expresión",
+						"words": [
+							"Aguda",
+							"Grave",
+							"Ronca",
+							"Cantante"
+						],
+						"explanation": "Voz aguda, voz grave, voz ronca y voz cantante, la que lleva quien manda en un grupo."
+					},
+					{
+						"difficulty": "purple",
+						"category": "___ común",
+						"mechanic": "Completar la expresión con una palabra final",
+						"words": [
+							"Sentido",
+							"Fosa",
+							"Bien",
+							"Nombre"
+						],
+						"explanation": "Sentido común, fosa común, bien común y nombre común."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Así puede ser una enfermedad",
+						"words": [
+							"Crónica",
+							"Aguda",
+							"Grave",
+							"Terminal"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro describen una enfermedad, pero elegirlas deja incompletos los géneros literarios, los lugares para abordar y las voces."
+					},
+					{
+						"apparentCategory": "¿Cómo sigue la paciente?",
+						"words": [
+							"Bien",
+							"Grave",
+							"Ronca"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres responden a cómo está alguien, pero falta una cuarta como «mal» o «mejor». «Bien» va con «común» y las otras dos con «voz»."
+					},
+					{
+						"apparentCategory": "En la clase de español",
+						"words": [
+							"Nombre",
+							"Aguda",
+							"Grave"
+						],
+						"type": "near-miss",
+						"explanation": "Recuerdan a la gramática y la acentuación, pero no hay una «esdrújula» ni un «verbo» que complete el grupo."
+					},
+					{
+						"apparentCategory": "Relacionados con el mar",
+						"words": [
+							"Muelle",
+							"Puerto",
+							"Fosa"
+						],
+						"type": "near-miss",
+						"explanation": "Muelle, puerto y fosa marina sugieren un grupo del mar, pero no hay cuarto elemento y la fosa es la común."
+					},
+					{
+						"apparentCategory": "Enfermedad, acentuación o voz",
+						"words": [
+							"Grave"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede describir una enfermedad, una palabra según su acento o una voz."
+					},
+					{
+						"apparentCategory": "Enfermedad, acentuación o voz",
+						"words": [
+							"Aguda"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser una enfermedad, una palabra acentuada en la última sílaba o una voz."
+					},
+					{
+						"apparentCategory": "Enfermedad o texto",
+						"words": [
+							"Crónica"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece un adjetivo médico, pero aquí es un género literario."
+					},
+					{
+						"apparentCategory": "Enfermedad o transporte",
+						"words": [
+							"Terminal"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede describir una enfermedad sin cura o ser el lugar de donde salen autobuses y aviones."
+					},
+					{
+						"apparentCategory": "Estar de pie o transporte",
+						"words": [
+							"Parada"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede describir a alguien que está de pie, pero aquí es el lugar donde se espera el autobús."
+					},
+					{
+						"apparentCategory": "Respuesta a «¿cómo estás?»",
+						"words": [
+							"Bien"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece un adverbio, pero en «bien común» funciona como sustantivo."
+					},
+					{
+						"apparentCategory": "Persona que se dedica a la música",
+						"words": [
+							"Cantante"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece un oficio, pero en «llevar la voz cantante» funciona como adjetivo."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "El señuelo principal es el grupo de la enfermedad (Crónica, Aguda, Grave, Terminal), que cruza tres grupos. Si se elige, los géneros literarios y los lugares para abordar se quedan con tres palabras cada uno, sin reemplazo posible. Se revisaron los cruces entre «Voz ___» y «___ común»: ninguna palabra funciona de forma natural en ambas expresiones. Solo «Sentido» se repite de rompecabezas anteriores. No se usan regionalismos ni juegos estructurales."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:146:1",
+			"board": [
+				"Ronca",
+				"Sentido",
+				"Terminal",
+				"Poesía",
+				"Cantante",
+				"Bien",
+				"Aguda",
+				"Puerto",
+				"Biografía",
+				"Fosa",
+				"Crónica",
+				"Nombre",
+				"Muelle",
+				"Grave",
+				"Fábula",
+				"Parada"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1316,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 744
+				},
+				"costUsd": 0.032691,
+				"latencyMs": 9941,
+				"requestId": "c3fa1e7a-382f-4345-97b1-fee3313a9dca",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"TERMINAL",
+							"PUERTO",
+							"MUELLE",
+							"PARADA"
+						],
+						"category": "Lugares de llegada y salida de transportes",
+						"explanation": "Sitios donde los vehículos o embarcaciones paran para que suban y bajen pasajeros o carga.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"POESÍA",
+							"BIOGRAFÍA",
+							"CRÓNICA",
+							"FÁBULA"
+						],
+						"category": "Géneros literarios",
+						"explanation": "Los cuatro son géneros o formas de escritura literaria o narrativa.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"SENTIDO",
+							"BIEN",
+							"NOMBRE",
+							"FOSA"
+						],
+						"category": "___ común",
+						"explanation": "Sentido común, bien común, nombre común, fosa común.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"RONCA",
+							"CANTANTE",
+							"AGUDA",
+							"GRAVE"
+						],
+						"category": "Voz ___",
+						"explanation": "Voz ronca, voz cantante (llevar la voz cantante), voz aguda, voz grave.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.96,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"TERMINAL",
+							"CRÓNICA",
+							"AGUDA",
+							"GRAVE"
+						],
+						"apparentCategory": "Enfermedad ___ (tipos de enfermedad)",
+						"whyRejected": "Es un grupo válido por sí solo, pero deja a RONCA y CANTANTE sin otras dos entradas que completen «voz ___», y deja con solo tres entradas a los géneros literarios y a los lugares de transporte."
+					},
+					{
+						"words": [
+							"AGUDA",
+							"GRAVE"
+						],
+						"apparentCategory": "Tipos de palabras según su acentuación",
+						"whyRejected": "Solo hay dos entradas; faltan esdrújula y sobresdrújula."
+					},
+					{
+						"words": [
+							"RONCA",
+							"SENTIDO",
+							"PARADA"
+						],
+						"apparentCategory": "Formas verbales (roncar, sentir, parar)",
+						"whyRejected": "Mezcla un presente con participios y no forma un cuarteto preciso que permita completar el tablero."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Solución única. CANTANTE funciona sobre todo por la locución «llevar la voz cantante», mientras que las otras tres describen cualidades de la voz; la regla «voz ___» cubre las cuatro. La trampa de «enfermedad ___» es fuerte y justa."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "green",
+						"category": "Lugares donde abordas un transporte",
+						"solverCategory": "Lugares de llegada y salida de transportes",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Géneros literarios",
+						"solverCategory": "Géneros literarios",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "purple",
+						"category": "___ común",
+						"solverCategory": "___ común",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Voz ___",
+						"solverCategory": "Voz ___",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.96,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 15852,
+				"cacheReadInputTokens": 5966,
+				"cacheCreationInputTokens": 16944
+			},
+			"costUsd": 0.453801,
+			"latencyMs": 133874
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1146,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1119
+					},
+					"costUsd": 0.032369,
+					"latencyMs": 11912,
+					"requestId": "b43982e2-8523-46ba-b6f2-4cb5ea8ca891",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Te esperan en la librería, cada una en su estante."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Si llegas tarde, te toca quedarte ahí diciendo adiós."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "A todas les falta algo que se pierde de tanto gritar."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Ponles detrás una palabra que no tiene nada de rara y es de todos."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1146,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1119
+		},
+		"costUsd": 0.032369,
+		"latencyMs": 11912
+	}
+}

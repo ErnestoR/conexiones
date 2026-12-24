@@ -1,0 +1,485 @@
+{
+	"id": 133,
+	"createdAt": "2026-12-24T19:50:05.887Z",
+	"runId": "2026-12-24T19-48-02Z-5msb",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "3496486883b483e498301706d559c6a33b3530d6c7f498338d02b3ce2ae250fd"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 10,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 20
+			},
+			"misdirection": {
+				"nearMiss": 1,
+				"falseGroup": 0,
+				"ambiguous": 2,
+				"reinterpretation": 0,
+				"crossGroup": 1
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50,
+					"difficultyProgression": 60,
+					"vocabularyAccessibility": 70
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 14001,
+			"cacheReadInputTokens": 8714,
+			"cacheCreationInputTokens": 16401
+		},
+		"costUsd": 0.412995,
+		"latencyMs": 123317
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T19:48:02.541Z",
+			"finishedAt": "2026-12-24T19:49:56.827Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 11666,
+					"cacheReadInputTokens": 4213,
+					"cacheCreationInputTokens": 14631
+				},
+				"costUsd": 0.351219,
+				"latencyMs": 103106,
+				"requestId": "f5799e6c-94b9-4d36-a675-40acb27b81e8",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Amarillo",
+					"Kilo",
+					"Bart",
+					"Luz",
+					"Hotel",
+					"Celeste",
+					"Gas",
+					"Flanders",
+					"Internet",
+					"Lisa",
+					"Hora",
+					"Gris",
+					"Krusty",
+					"Visitas",
+					"Morado",
+					"Agua"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Colores",
+						"mechanic": "Categoría semántica directa",
+						"words": [
+							"Amarillo",
+							"Celeste",
+							"Gris",
+							"Morado"
+						],
+						"explanation": "Los cuatro son nombres de colores de uso cotidiano."
+					},
+					{
+						"difficulty": "green",
+						"category": "Personajes de Los Simpson",
+						"mechanic": "Referencia cultural",
+						"words": [
+							"Bart",
+							"Lisa",
+							"Krusty",
+							"Flanders"
+						],
+						"explanation": "Los hermanos Bart y Lisa, el payaso Krusty y el vecino Flanders viven en Springfield."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Servicios de la casa",
+						"mechanic": "Función compartida",
+						"words": [
+							"Luz",
+							"Agua",
+							"Gas",
+							"Internet"
+						],
+						"explanation": "Son los servicios que se contratan para una casa y cuyo recibo llega cada cierto tiempo."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Cuarto de ___",
+						"mechanic": "Completar una expresión común",
+						"words": [
+							"Hora",
+							"Kilo",
+							"Hotel",
+							"Visitas"
+						],
+						"explanation": "Cuarto de hora, cuarto de kilo, cuarto de hotel y cuarto de visitas: a veces «cuarto» es una fracción y a veces una habitación."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Nombres de mujer",
+						"words": [
+							"Luz",
+							"Lisa",
+							"Celeste"
+						],
+						"type": "near-miss",
+						"explanation": "Los tres son nombres de mujer conocidos, pero no hay un cuarto en el tablero y cada uno pertenece a un grupo distinto: servicios, Los Simpson y colores."
+					},
+					{
+						"apparentCategory": "Personajes de Los Simpson",
+						"words": [
+							"Amarillo"
+						],
+						"type": "ambiguous",
+						"explanation": "Es el color de piel de Los Simpson y puede tentar junto a Bart y Lisa, pero no es un personaje: va con los colores."
+					},
+					{
+						"apparentCategory": "Nombres de mujer",
+						"words": [
+							"Celeste"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede leerse como nombre de mujer, igual que Lisa, pero aquí es el tono de azul claro que completa los colores."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "Rompecabezas de nivel fácil con vocabulario cotidiano. El único trío engañoso es el de nombres de mujer (Luz, Lisa, Celeste), repartido en tres grupos y sin cuarto integrante. Amarillo coquetea con Los Simpson, pero ese grupo ya tiene cuatro personajes y sin Amarillo solo quedarían tres colores. El grupo morado se resuelve con una expresión muy común y premia notar los dos sentidos de «cuarto»: fracción y habitación. No se encontró otra partición completa defendible. Solo se reutiliza una palabra de rompecabezas anteriores: Luz."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:132:1",
+			"board": [
+				"Krusty",
+				"Kilo",
+				"Visitas",
+				"Luz",
+				"Gas",
+				"Celeste",
+				"Hora",
+				"Bart",
+				"Internet",
+				"Amarillo",
+				"Morado",
+				"Lisa",
+				"Agua",
+				"Hotel",
+				"Flanders",
+				"Gris"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1395,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 724
+				},
+				"costUsd": 0.034111,
+				"latencyMs": 11152,
+				"requestId": "8d454265-bf16-4935-96ac-974f868fd38d",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"KRUSTY",
+							"BART",
+							"LISA",
+							"FLANDERS"
+						],
+						"category": "Personajes de Los Simpson",
+						"explanation": "Los cuatro son personajes de la serie Los Simpson.",
+						"confidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"CELESTE",
+							"AMARILLO",
+							"MORADO",
+							"GRIS"
+						],
+						"category": "Colores",
+						"explanation": "Los cuatro son nombres de colores.",
+						"confidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"LUZ",
+							"GAS",
+							"INTERNET",
+							"AGUA"
+						],
+						"category": "Servicios del hogar",
+						"explanation": "Servicios domésticos que se contratan y se pagan periódicamente.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"KILO",
+							"VISITAS",
+							"HORA",
+							"HOTEL"
+						],
+						"category": "Cuarto de ___",
+						"explanation": "Completan la expresión «cuarto de ___», alternando los sentidos de fracción y habitación: cuarto de kilo, cuarto de hora, cuarto de visitas, cuarto de hotel.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.98,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"LUZ",
+							"CELESTE",
+							"LISA"
+						],
+						"apparentCategory": "Nombres de mujer",
+						"whyRejected": "Solo hay tres candidatas claras, y cada una hace falta en su propio grupo (servicios, colores y Los Simpson)."
+					},
+					{
+						"words": [
+							"INTERNET",
+							"AGUA",
+							"GAS",
+							"HOTEL"
+						],
+						"apparentCategory": "Gastos o servicios de un alojamiento",
+						"whyRejected": "HOTEL no es un servicio del hogar; LUZ completa el grupo con exactitud y HOTEL se necesita en «cuarto de ___»."
+					},
+					{
+						"words": [
+							"KILO",
+							"HOTEL"
+						],
+						"apparentCategory": "Alfabeto fonético de la OTAN",
+						"whyRejected": "Solo hay dos entradas que cumplen la regla."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Tablero limpio y de solución única. Tres grupos son muy directos; la dificultad está en el doble sentido de «cuarto». «Cuarto de hotel» y «cuarto de visitas» son naturales en México y Latinoamérica."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "green",
+						"category": "Personajes de Los Simpson",
+						"solverCategory": "Personajes de Los Simpson",
+						"solverConfidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Colores",
+						"solverCategory": "Colores",
+						"solverConfidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Servicios de la casa",
+						"solverCategory": "Servicios del hogar",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Cuarto de ___",
+						"solverCategory": "Cuarto de ___",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.98,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 13061,
+				"cacheReadInputTokens": 6267,
+				"cacheCreationInputTokens": 15355
+			},
+			"costUsd": 0.38533,
+			"latencyMs": 114258
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 940,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1046
+					},
+					"costUsd": 0.027665,
+					"latencyMs": 9059,
+					"requestId": "1302027a-d1bd-4e71-858f-de17b1b692d2",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Al abrir una caja de crayones, seguro te los encuentras."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Llevan décadas saliendo en la tele y siguen igualitos."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Si se te olvida pagar, un buen día te los cortan."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Les falta la misma palabra, que a veces es una porción y a veces tiene puerta."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 940,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1046
+		},
+		"costUsd": 0.027665,
+		"latencyMs": 9059
+	}
+}

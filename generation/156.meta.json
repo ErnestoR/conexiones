@@ -1,0 +1,584 @@
+{
+	"id": 156,
+	"createdAt": "2026-12-24T20:15:03.020Z",
+	"runId": "2026-12-24T20-12-52Z-3efr",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "3496486883b483e498301706d559c6a33b3530d6c7f498338d02b3ce2ae250fd"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 10,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 20
+			},
+			"misdirection": {
+				"nearMiss": 1,
+				"falseGroup": 0,
+				"ambiguous": 2,
+				"reinterpretation": 0,
+				"crossGroup": 1
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50,
+					"difficultyProgression": 60,
+					"vocabularyAccessibility": 70
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 89.6,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 15138,
+			"cacheReadInputTokens": 10882,
+			"cacheCreationInputTokens": 23858
+		},
+		"costUsd": 0.495833,
+		"latencyMs": 130687
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T20:12:52.297Z",
+			"finishedAt": "2026-12-24T20:14:51.552Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 11529,
+					"cacheReadInputTokens": 4213,
+					"cacheCreationInputTokens": 17253
+				},
+				"costUsd": 0.369455,
+				"latencyMs": 99500,
+				"requestId": "529afd2e-fd0f-43db-a1ad-8a84c305876f",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Espuma",
+					"Garras",
+					"Coser",
+					"Verso",
+					"Arenero",
+					"Escribir",
+					"Poeta",
+					"Olas",
+					"Rima",
+					"Gaviota",
+					"Bigotes",
+					"Palomitas",
+					"Ronroneo",
+					"Estrofa",
+					"Afeitar",
+					"Marea"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Paisaje de playa",
+						"mechanic": "Categoría semántica: cosas que se ven en un mismo lugar",
+						"words": [
+							"Olas",
+							"Marea",
+							"Gaviota",
+							"Espuma"
+						],
+						"explanation": "Todo esto se ve al mirar el mar desde la arena: las olas, la marea que sube y baja, una gaviota y la espuma que llega a la orilla."
+					},
+					{
+						"difficulty": "green",
+						"category": "Cosas de gatos",
+						"mechanic": "Categoría semántica: características y objetos de un mismo animal",
+						"words": [
+							"Bigotes",
+							"Garras",
+							"Arenero",
+							"Ronroneo"
+						],
+						"explanation": "Un gato tiene bigotes y garras, usa un arenero y muestra que está contento con su ronroneo."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Cosas de poesía",
+						"mechanic": "Contexto compartido: palabras del mundo de la poesía",
+						"words": [
+							"Verso",
+							"Rima",
+							"Estrofa",
+							"Poeta"
+						],
+						"explanation": "El poeta escribe versos, los agrupa en estrofas y muchas veces los une con una rima."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Máquina de ___",
+						"mechanic": "Completar una expresión muy común",
+						"words": [
+							"Coser",
+							"Escribir",
+							"Afeitar",
+							"Palomitas"
+						],
+						"explanation": "Todas completan la expresión: máquina de coser, máquina de escribir, máquina de afeitar y máquina de palomitas."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "En la barbería",
+						"words": [
+							"Afeitar",
+							"Bigotes",
+							"Espuma"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres hacen pensar en una barbería, pero no hay una cuarta palabra. Afeitar completa «máquina de ___», los bigotes son del gato y la espuma es la del mar."
+					},
+					{
+						"apparentCategory": "Paisaje de playa",
+						"words": [
+							"Arenero"
+						],
+						"type": "ambiguous",
+						"explanation": "Su nombre recuerda a la arena de la playa, pero es la caja que usan los gatos."
+					},
+					{
+						"apparentCategory": "Cosas de poesía",
+						"words": [
+							"Escribir"
+						],
+						"type": "ambiguous",
+						"explanation": "Escribir es lo que hace un poeta, pero aquí hace falta para completar «máquina de escribir»."
+					},
+					{
+						"apparentCategory": "Aves",
+						"words": [
+							"Palomitas"
+						],
+						"type": "ambiguous",
+						"explanation": "Junto a la gaviota puede parecer un ave pequeña, pero son las palomitas de maíz que salen de una máquina."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "Rompecabezas de nivel fácil con vocabulario cotidiano. El trío de la barbería toma una palabra de tres grupos distintos y no tiene una cuarta en el tablero. Escribir se acerca a la poesía, pero ni Verso, ni Rima, ni Estrofa, ni Poeta completan «máquina de ___», así que debe ir en el grupo morado. «Máquina de espuma» también existe, pero la playa necesita a Espuma para llegar a cuatro y ninguna palabra del grupo morado puede ocupar su lugar. Arenero solo encaja bien con los gatos. No se encontró otra solución completa. Se repiten dos palabras de rompecabezas anteriores: Espuma y Palomitas."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:155:1",
+			"board": [
+				"Afeitar",
+				"Gaviota",
+				"Arenero",
+				"Verso",
+				"Olas",
+				"Bigotes",
+				"Escribir",
+				"Poeta",
+				"Coser",
+				"Estrofa",
+				"Ronroneo",
+				"Palomitas",
+				"Rima",
+				"Espuma",
+				"Marea",
+				"Garras"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1597,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 740
+				},
+				"costUsd": 0.038279,
+				"latencyMs": 12229,
+				"requestId": "fb39ed5b-269a-4148-88ab-a9212ade7c3a",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"ARENERO",
+							"BIGOTES",
+							"RONRONEO",
+							"GARRAS"
+						],
+						"category": "Cosas de un gato",
+						"explanation": "Rasgos, sonido y accesorio característicos de un gato doméstico.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"VERSO",
+							"POETA",
+							"ESTROFA",
+							"RIMA"
+						],
+						"category": "Poesía",
+						"explanation": "Términos básicos del mundo de la poesía.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"GAVIOTA",
+							"OLAS",
+							"ESPUMA",
+							"MAREA"
+						],
+						"category": "Cosas que se ven en el mar o la playa",
+						"explanation": "Elementos asociados con el mar y la orilla.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"AFEITAR",
+							"ESCRIBIR",
+							"COSER",
+							"PALOMITAS"
+						],
+						"category": "Máquina de ___",
+						"explanation": "Completan la expresión: máquina de afeitar, de escribir, de coser, de palomitas.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"AFEITAR",
+							"ESCRIBIR",
+							"COSER",
+							"ESPUMA"
+						],
+						"apparentCategory": "Máquina de ___",
+						"whyRejected": "\"Máquina de espuma\" existe, pero entonces PALOMITAS tendría que entrar en el grupo del mar, donde no encaja."
+					},
+					{
+						"words": [
+							"AFEITAR",
+							"ESPUMA",
+							"BIGOTES"
+						],
+						"apparentCategory": "Afeitado",
+						"whyRejected": "Solo hay tres entradas; falta una cuarta y cada una es necesaria en otro grupo."
+					},
+					{
+						"words": [
+							"ESCRIBIR",
+							"POETA",
+							"VERSO",
+							"RIMA",
+							"ESTROFA"
+						],
+						"apparentCategory": "Escritura y poesía",
+						"whyRejected": "Hay cinco candidatas; ESCRIBIR es el único verbo y se necesita en \"Máquina de ___\"."
+					},
+					{
+						"words": [
+							"ARENERO",
+							"OLAS",
+							"GAVIOTA",
+							"MAREA"
+						],
+						"apparentCategory": "Playa (por la arena)",
+						"whyRejected": "ARENERO es la caja de arena del gato; sin él, el grupo del gato queda con tres."
+					},
+					{
+						"words": [
+							"GAVIOTA",
+							"PALOMITAS"
+						],
+						"apparentCategory": "Aves",
+						"whyRejected": "Solo hay dos entradas."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"AFEITAR"
+						],
+						"reason": "Observación menor: en México es más común \"rasurar\" y \"rastrillo\" o \"rasuradora\", aunque \"máquina de afeitar\" se entiende en toda Latinoamérica."
+					},
+					{
+						"words": [
+							"PALOMITAS"
+						],
+						"reason": "Observación menor: \"palomitas\" es natural en México, pero en otros países se dice pochoclo, crispetas, canchita, etc."
+					}
+				],
+				"invalidCategories": [],
+				"notes": "Solución única: ESPUMA es la ambigüedad principal (mar, máquina de espuma, espuma de afeitar), pero PALOMITAS solo cabe en \"Máquina de ___\", lo que fija la partición."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "green",
+						"category": "Cosas de gatos",
+						"solverCategory": "Cosas de un gato",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Cosas de poesía",
+						"solverCategory": "Poesía",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Paisaje de playa",
+						"solverCategory": "Cosas que se ven en el mar o la playa",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Máquina de ___",
+						"solverCategory": "Máquina de ___",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "purple",
+						"words": [
+							"AFEITAR"
+						],
+						"reason": "Observación menor: en México es más común \"rasurar\" y \"rastrillo\" o \"rasuradora\", aunque \"máquina de afeitar\" se entiende en toda Latinoamérica."
+					},
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "purple",
+						"words": [
+							"PALOMITAS"
+						],
+						"reason": "Observación menor: \"palomitas\" es natural en México, pero en otros países se dice pochoclo, crispetas, canchita, etc."
+					}
+				],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 851,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 4791
+				},
+				"costUsd": 0.05579,
+				"latencyMs": 7492,
+				"requestId": "9140e539-fe98-429a-9b79-34f35272b15f",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 91,
+					"solutionUniqueness": 95,
+					"misdirectionQuality": 84,
+					"categoryOriginality": 72,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 93
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Strong easy-tier puzzle; all four groups can stay. The blind solver found every group with high confidence and no alternative partition holds.\n\nUniqueness: \"Espuma\" can complete \"máquina de espuma\", but \"Palomitas\" fits only the purple group and cannot replace it on the beach. \"Escribir\" evokes poetry, but purple needs it. \"Arenero\" may suggest sand, but the cat group needs it.\n\nMisdirection: the barbershop trio \"Afeitar\", \"Bigotes\", \"Espuma\" draws on three different groups and has no fourth member, exactly as the tier asks. \"Escribir\", \"Arenero\" and \"Palomitas\" are fair, light ambiguities.\n\nLinguistic flags: both solver flags are minor and do not invalidate purple. \"Máquina de afeitar\" is understood throughout Latin America even though \"rasurar\" is more common in Mexico. \"Máquina de palomitas\" is natural in Mexico and widely understood, although other countries say \"pochoclo\", \"crispetas\" or \"canchita\". It is the least fixed of the four expressions.\n\nOptional polish: if a more region-neutral purple entry is wanted, replace \"Palomitas\" with another common \"máquina de ___\" completion, but recheck uniqueness, because \"Palomitas\" is what currently rules out \"Espuma\" in purple. The poetry group is a familiar textbook set and the least original of the four, but it suits this tier. In the yellow explanation, \"marea\" is more a phenomenon than a visible object, so a name such as \"En el mar\" or \"Cosas del mar\" would fit slightly better than \"Paisaje de playa\"."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 91,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 84,
+					"categoryOriginality": 72,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 93
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 89.6,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 13977,
+				"cacheReadInputTokens": 8435,
+				"cacheCreationInputTokens": 22784
+			},
+			"costUsd": 0.463524,
+			"latencyMs": 119221
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1161,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1074
+					},
+					"costUsd": 0.032309,
+					"latencyMs": 11466,
+					"requestId": "d9b237fd-92f9-4094-ab33-2a3cf65b27b3",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Se disfrutan sin prisa, con los pies descalzos y bloqueador en la nariz."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Vienen incluidos cuando en casa manda alguien que duerme casi todo el día."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Hasta un corazón roto suena bonito cuando andan de por medio."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "A todas les falta el mismo comienzo: un invento para no hacerlo todo a mano."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1161,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1074
+		},
+		"costUsd": 0.032309,
+		"latencyMs": 11466
+	}
+}

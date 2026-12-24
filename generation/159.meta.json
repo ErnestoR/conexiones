@@ -1,0 +1,550 @@
+{
+	"id": 159,
+	"createdAt": "2026-12-24T20:19:00.065Z",
+	"runId": "2026-12-24T20-16-16Z-nt6f",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 18736,
+			"cacheReadInputTokens": 8413,
+			"cacheCreationInputTokens": 19553
+		},
+		"costUsd": 0.53285,
+		"latencyMs": 163217
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T20:16:16.815Z",
+			"finishedAt": "2026-12-24T20:18:49.228Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 16143,
+					"cacheReadInputTokens": 3912,
+					"cacheCreationInputTokens": 17597
+				},
+				"costUsd": 0.464426,
+				"latencyMs": 141001,
+				"requestId": "2522dd42-5014-4314-95a9-538a32f8007d",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"Panamá",
+					"Sal",
+					"Mundo",
+					"Trópico",
+					"Jitomate",
+					"Ingreso",
+					"Riego",
+					"Chile",
+					"Ecuador",
+					"Cilantro",
+					"México",
+					"YouTube",
+					"Rico",
+					"Paralelo",
+					"Noticias",
+					"Meridiano"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Ingredientes del pico de gallo",
+						"mechanic": "Categoría semántica",
+						"words": [
+							"Jitomate",
+							"Cilantro",
+							"Chile",
+							"Sal"
+						],
+						"explanation": "Todos se le ponen al pico de gallo, la clásica salsa mexicana picada, junto con la cebolla y el limón."
+					},
+					{
+						"difficulty": "green",
+						"category": "Líneas imaginarias de la Tierra",
+						"mechanic": "Conjunto cultural (geografía escolar)",
+						"words": [
+							"Ecuador",
+							"Meridiano",
+							"Trópico",
+							"Paralelo"
+						],
+						"explanation": "Son líneas que no existen físicamente, pero se trazan en mapas y globos terráqueos para ubicarnos. Aquí Ecuador no es el país."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Canal de ___",
+						"mechanic": "Completar la expresión",
+						"words": [
+							"Panamá",
+							"YouTube",
+							"Riego",
+							"Noticias"
+						],
+						"explanation": "Canal de Panamá, canal de YouTube, canal de riego y canal de noticias: cuatro canales muy distintos entre sí."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Nuevo ___",
+						"mechanic": "Completar la expresión",
+						"words": [
+							"México",
+							"Mundo",
+							"Rico",
+							"Ingreso"
+						],
+						"explanation": "Nuevo México (el estado de Estados Unidos), Nuevo Mundo (América), nuevo rico (quien acaba de hacer fortuna) y nuevo ingreso (los alumnos que apenas entran)."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Países de Latinoamérica",
+						"words": [
+							"Chile",
+							"Ecuador",
+							"Panamá",
+							"México"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro son países, pero cada uno pertenece a un grupo distinto. Elegirlos juntos deja a los cuatro grupos con solo tres palabras."
+					},
+					{
+						"apparentCategory": "En el huerto",
+						"words": [
+							"Chile",
+							"Cilantro",
+							"Jitomate",
+							"Riego"
+						],
+						"type": "false-group",
+						"explanation": "Tres cultivos y el riego que necesitan parecen un grupo, pero Riego completa «canal de riego», y sin Chile, Cilantro y Jitomate la Sal se queda sola."
+					},
+					{
+						"apparentCategory": "Secciones de un portal informativo",
+						"words": [
+							"Noticias",
+							"México",
+							"Mundo"
+						],
+						"type": "near-miss",
+						"explanation": "Suenan al menú de un periódico en línea, pero falta una cuarta sección, como Deportes u Opinión. Noticias va con «canal de» y las otras dos con «nuevo»."
+					},
+					{
+						"apparentCategory": "Verbos conjugados",
+						"words": [
+							"Sal",
+							"Riego",
+							"Ingreso"
+						],
+						"type": "near-miss",
+						"explanation": "Sal tú, yo riego y yo ingreso son formas verbales de uso común, pero no hay una cuarta clara y cada palabra pertenece a un grupo distinto."
+					},
+					{
+						"apparentCategory": "País o ingrediente",
+						"words": [
+							"Chile"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser el país sudamericano, un cultivo del huerto o el picante de la salsa. Aquí es el ingrediente."
+					},
+					{
+						"apparentCategory": "País o línea geográfica",
+						"words": [
+							"Ecuador"
+						],
+						"type": "ambiguous",
+						"explanation": "Se lee primero como país, pero también es la línea que divide la Tierra en dos hemisferios."
+					},
+					{
+						"apparentCategory": "País o canal",
+						"words": [
+							"Panamá"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece ir con los demás países, pero su canal es el que lo coloca en su grupo."
+					},
+					{
+						"apparentCategory": "Huerto, verbo o canal",
+						"words": [
+							"Riego"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ir con los cultivos, leerse como «yo riego» o completar «canal de riego»."
+					},
+					{
+						"apparentCategory": "Geografía o noticias",
+						"words": [
+							"Mundo"
+						],
+						"type": "ambiguous",
+						"explanation": "Encaja con el globo terráqueo y con las secciones de noticias, pero no es una línea imaginaria: forma «Nuevo Mundo»."
+					},
+					{
+						"apparentCategory": "Elogio para la comida",
+						"words": [
+							"Rico"
+						],
+						"type": "reinterpretation",
+						"explanation": "Entre ingredientes se lee como «sabroso», y entre países recuerda a Puerto Rico. Hay que releerlo como «adinerado» dentro de la expresión «nuevo rico»."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "El eje del engaño son cuatro países repartidos en los cuatro grupos: la primera corazonada del jugador es legítima, pero incorrecta. Al descartarla, Chile vuelve a la cocina, Ecuador al mapa, Panamá a su canal y México a «Nuevo México». Revisé las particiones alternativas: usar los países deja cuatro tríos sin completar, y usar el huerto deja aislada a Sal. Mundo no sustituye a ninguna línea imaginaria, y Rico no es un ingrediente. Solo Mundo aparece en la lista de palabras ya usadas. Ningún grupo depende de juegos estructurales de letras."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:159:1",
+			"board": [
+				"YouTube",
+				"Sal",
+				"México",
+				"Jitomate",
+				"Cilantro",
+				"Mundo",
+				"Paralelo",
+				"Trópico",
+				"Ingreso",
+				"Panamá",
+				"Rico",
+				"Meridiano",
+				"Riego",
+				"Ecuador",
+				"Noticias",
+				"Chile"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1507,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 745
+				},
+				"costUsd": 0.036519,
+				"latencyMs": 11381,
+				"requestId": "799fad86-791b-417c-9068-2eabb2607c5b",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"SAL",
+							"JITOMATE",
+							"CILANTRO",
+							"CHILE"
+						],
+						"category": "Ingredientes del pico de gallo / salsa mexicana",
+						"explanation": "Los cuatro son ingredientes básicos del pico de gallo o de una salsa mexicana.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"PARALELO",
+							"TRÓPICO",
+							"MERIDIANO",
+							"ECUADOR"
+						],
+						"category": "Líneas imaginarias de la Tierra",
+						"explanation": "Los cuatro son líneas imaginarias que se trazan sobre el globo terráqueo.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"YOUTUBE",
+							"PANAMÁ",
+							"RIEGO",
+							"NOTICIAS"
+						],
+						"category": "Canal de ___",
+						"explanation": "Canal de YouTube, canal de Panamá, canal de riego y canal de noticias: cada uno usa un sentido distinto de «canal».",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"MÉXICO",
+							"MUNDO",
+							"INGRESO",
+							"RICO"
+						],
+						"category": "Nuevo ___",
+						"explanation": "Nuevo México, Nuevo Mundo, nuevo ingreso y nuevo rico.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"MÉXICO",
+							"PANAMÁ",
+							"ECUADOR",
+							"CHILE"
+						],
+						"apparentCategory": "Países de Latinoamérica",
+						"whyRejected": "Son exactamente cuatro países, pero cada uno hace falta en otro grupo: sin ellos, los ingredientes, las líneas imaginarias, «Canal de ___» y «Nuevo ___» quedan con solo tres entradas."
+					},
+					{
+						"words": [
+							"MÉXICO",
+							"MUNDO",
+							"NOTICIAS",
+							"YOUTUBE"
+						],
+						"apparentCategory": "Medios de comunicación o periodismo",
+						"whyRejected": "La asociación es vaga y no hay una regla única y precisa que cubra las cuatro entradas."
+					},
+					{
+						"words": [
+							"RICO",
+							"SAL",
+							"CHILE",
+							"JITOMATE"
+						],
+						"apparentCategory": "Comida y sabor",
+						"whyRejected": "RICO es un adjetivo y no un ingrediente; CILANTRO completa el grupo con la misma regla."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Tablero sólido y con solución única. El señuelo de los países toma una entrada de cada grupo. JITOMATE es un término propio de México, y «nuevo ingreso» es muy natural en el ámbito escolar mexicano. TRÓPICO y PARALELO se traslapan, pues los trópicos son paralelos, pero la categoría sigue siendo válida."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Ingredientes del pico de gallo",
+						"solverCategory": "Ingredientes del pico de gallo / salsa mexicana",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Líneas imaginarias de la Tierra",
+						"solverCategory": "Líneas imaginarias de la Tierra",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Canal de ___",
+						"solverCategory": "Canal de ___",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Nuevo ___",
+						"solverCategory": "Nuevo ___",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 17650,
+				"cacheReadInputTokens": 5966,
+				"cacheCreationInputTokens": 18342
+			},
+			"costUsd": 0.500945,
+			"latencyMs": 152382
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1086,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1211
+					},
+					"costUsd": 0.031905,
+					"latencyMs": 10835,
+					"requestId": "22b2d06a-a29e-4491-b447-c1c856a05d4d",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Júntalos en un tazón, exprímeles un limón y acerca los totopos."
+					},
+					{
+						"difficulty": "green",
+						"clue": "En los mapas se ven clarito; por la ventana del avión, jamás."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Les falta algo por donde lo mismo pasa un barco que un video."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Ponles delante lo que un coche deja de ser al salir de la agencia."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1086,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1211
+		},
+		"costUsd": 0.031905,
+		"latencyMs": 10835
+	}
+}

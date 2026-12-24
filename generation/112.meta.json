@@ -1,0 +1,487 @@
+{
+	"id": 112,
+	"createdAt": "2026-12-24T19:27:33.590Z",
+	"runId": "2026-12-24T19-25-56Z-dd9k",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "3496486883b483e498301706d559c6a33b3530d6c7f498338d02b3ce2ae250fd"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 10,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 20
+			},
+			"misdirection": {
+				"nearMiss": 1,
+				"falseGroup": 0,
+				"ambiguous": 2,
+				"reinterpretation": 0,
+				"crossGroup": 1
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50,
+					"difficultyProgression": 60,
+					"vocabularyAccessibility": 70
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 11348,
+			"cacheReadInputTokens": 8714,
+			"cacheCreationInputTokens": 14219
+		},
+		"costUsd": 0.342479,
+		"latencyMs": 96646
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T19:25:56.915Z",
+			"finishedAt": "2026-12-24T19:27:25.271Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 9280,
+					"cacheReadInputTokens": 4213,
+					"cacheCreationInputTokens": 12428
+				},
+				"costUsd": 0.285875,
+				"latencyMs": 78755,
+				"requestId": "55a40ae8-c927-4b49-9ccf-682ec537409f",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Hoja",
+					"Granizo",
+					"Escala",
+					"Cronómetro",
+					"Melodía",
+					"Regla",
+					"Huracán",
+					"Tallo",
+					"Niebla",
+					"Pétalo",
+					"Balanza",
+					"Clave",
+					"Termómetro",
+					"Compás",
+					"Rama",
+					"Tormenta"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Partes de una planta",
+						"mechanic": "Categoría semántica concreta",
+						"words": [
+							"Hoja",
+							"Tallo",
+							"Rama",
+							"Pétalo"
+						],
+						"explanation": "Las cuatro son partes que puedes encontrar en una planta."
+					},
+					{
+						"difficulty": "green",
+						"category": "Fenómenos del clima",
+						"mechanic": "Categoría semántica concreta",
+						"words": [
+							"Granizo",
+							"Huracán",
+							"Niebla",
+							"Tormenta"
+						],
+						"explanation": "Los cuatro son fenómenos que se anuncian en el pronóstico del clima."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Sirven para medir",
+						"mechanic": "Objetos que comparten una función",
+						"words": [
+							"Regla",
+							"Cronómetro",
+							"Balanza",
+							"Termómetro"
+						],
+						"explanation": "La regla mide la longitud; el cronómetro, el tiempo; la balanza, el peso, y el termómetro, la temperatura."
+					},
+					{
+						"difficulty": "purple",
+						"category": "En la clase de música",
+						"mechanic": "Vocabulario musical, con palabras que tienen otro significado común",
+						"words": [
+							"Escala",
+							"Melodía",
+							"Clave",
+							"Compás"
+						],
+						"explanation": "Son palabras básicas de la música: la escala de notas, la melodía que se canta, la clave de sol y el compás que marca el ritmo."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Útiles escolares",
+						"words": [
+							"Hoja",
+							"Regla",
+							"Compás"
+						],
+						"type": "near-miss",
+						"explanation": "Los tres parecen salir de una mochila, pero falta el cuarto útil. La hoja es de una planta, la regla sirve para medir y el compás es el de la música."
+					},
+					{
+						"apparentCategory": "Fenómenos del clima",
+						"words": [
+							"Termómetro"
+						],
+						"type": "ambiguous",
+						"explanation": "Hace pensar en el clima porque indica la temperatura, pero no es un fenómeno como el granizo o la niebla: es un instrumento para medir."
+					},
+					{
+						"apparentCategory": "Sirven para medir",
+						"words": [
+							"Escala"
+						],
+						"type": "ambiguous",
+						"explanation": "Suena a medición, como la escala de un mapa o la de los sismos, pero aquí es la escala musical, que completa el grupo con melodía, clave y compás."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.94,
+					"editorialNotes": "Las cuatro categorías son concretas y usan vocabulario cotidiano. «Melodía» sirve de ancla para el grupo morado y ayuda a releer «escala», «clave» y «compás». El trío de útiles escolares reparte una palabra en tres grupos distintos y no tiene cuarto miembro; se evitó «nota» para no completarlo. También se descartó «viento», porque los instrumentos de viento podían abrir una solución alternativa con el grupo de música. Si «escala» se coloca entre las cosas que sirven para medir, el grupo de música se queda con solo tres palabras, así que la solución es única. Del listado de palabras ya usadas solo se repite «termómetro»."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:111:1",
+			"board": [
+				"Balanza",
+				"Niebla",
+				"Hoja",
+				"Granizo",
+				"Melodía",
+				"Termómetro",
+				"Pétalo",
+				"Clave",
+				"Cronómetro",
+				"Rama",
+				"Compás",
+				"Tallo",
+				"Regla",
+				"Escala",
+				"Huracán",
+				"Tormenta"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1270,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 747
+				},
+				"costUsd": 0.031795,
+				"latencyMs": 9574,
+				"requestId": "36c0c065-4739-4c26-8a26-7d7d745c3a36",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"NIEBLA",
+							"GRANIZO",
+							"HURACÁN",
+							"TORMENTA"
+						],
+						"category": "Fenómenos meteorológicos",
+						"explanation": "Los cuatro son fenómenos del clima o de la atmósfera.",
+						"confidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"HOJA",
+							"PÉTALO",
+							"RAMA",
+							"TALLO"
+						],
+						"category": "Partes de una planta",
+						"explanation": "Las cuatro son partes de una planta.",
+						"confidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"BALANZA",
+							"TERMÓMETRO",
+							"CRONÓMETRO",
+							"REGLA"
+						],
+						"category": "Instrumentos de medición",
+						"explanation": "Miden peso o masa, temperatura, tiempo y longitud, respectivamente.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"MELODÍA",
+							"CLAVE",
+							"COMPÁS",
+							"ESCALA"
+						],
+						"category": "Conceptos de teoría musical",
+						"explanation": "Los cuatro son términos básicos de la música; CLAVE, COMPÁS y ESCALA tienen además otros sentidos que despistan.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.98,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"REGLA",
+							"COMPÁS",
+							"ESCALA"
+						],
+						"apparentCategory": "Útiles de geometría o dibujo técnico",
+						"whyRejected": "No hay una cuarta entrada clara, y COMPÁS y ESCALA son necesarias para completar el grupo musical con MELODÍA y CLAVE."
+					},
+					{
+						"words": [
+							"BALANZA",
+							"TERMÓMETRO",
+							"CRONÓMETRO",
+							"ESCALA"
+						],
+						"apparentCategory": "Instrumentos de medición",
+						"whyRejected": "ESCALA es una graduación o proporción, no propiamente un instrumento; además, REGLA quedaría sin grupo, pues no es un término musical."
+					},
+					{
+						"words": [
+							"BALANZA",
+							"TERMÓMETRO",
+							"CRONÓMETRO",
+							"COMPÁS"
+						],
+						"apparentCategory": "Instrumentos de medición",
+						"whyRejected": "El compás sirve sobre todo para trazar, y REGLA no cabe en el grupo musical."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Tablero de solución única y vocabulario accesible. Las cuatro categorías son semánticas y directas, así que la dificultad es baja; el único cruce real es REGLA / COMPÁS / ESCALA."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "green",
+						"category": "Fenómenos del clima",
+						"solverCategory": "Fenómenos meteorológicos",
+						"solverConfidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Partes de una planta",
+						"solverCategory": "Partes de una planta",
+						"solverConfidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Sirven para medir",
+						"solverCategory": "Instrumentos de medición",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "En la clase de música",
+						"solverCategory": "Conceptos de teoría musical",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.98,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 10550,
+				"cacheReadInputTokens": 6267,
+				"cacheCreationInputTokens": 13175
+			},
+			"costUsd": 0.31767,
+			"latencyMs": 88329
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 798,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1044
+					},
+					"costUsd": 0.024809,
+					"latencyMs": 8317,
+					"requestId": "0308423d-3c2b-49dc-8ade-87b74342f9c8",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Con sol, agua y paciencia, brotan en cualquier jardín."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Si el día viene con algo así, mejor deja el paseo para otra ocasión."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Te sacan de dudas cuando no basta con calcular a ojo."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Quien aprende a tocar el piano se topa muy pronto con estas palabras."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 798,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1044
+		},
+		"costUsd": 0.024809,
+		"latencyMs": 8317
+	}
+}

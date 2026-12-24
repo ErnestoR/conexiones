@@ -1,0 +1,560 @@
+{
+	"id": 148,
+	"createdAt": "2026-12-24T20:06:28.104Z",
+	"runId": "2026-12-24T20-04-18Z-a3xv",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 15118,
+			"cacheReadInputTokens": 8413,
+			"cacheCreationInputTokens": 18189
+		},
+		"costUsd": 0.449578,
+		"latencyMs": 129604
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T20:04:18.469Z",
+			"finishedAt": "2026-12-24T20:06:12.533Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 11908,
+					"cacheReadInputTokens": 3912,
+					"cacheCreationInputTokens": 16309
+				},
+				"costUsd": 0.369422,
+				"latencyMs": 102565,
+				"requestId": "6d1d5bed-78f4-412e-bd41-0cba3914c732",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"Santo",
+					"Falla",
+					"Obra",
+					"Réferi",
+					"Jugada",
+					"Máscara",
+					"Error",
+					"Ida",
+					"Técnico",
+					"Borrón",
+					"Llave",
+					"Descuido",
+					"Mente",
+					"Cuadrilátero",
+					"Tropiezo",
+					"Sano"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Equivocaciones",
+						"mechanic": "Categoría semántica: sinónimos cercanos",
+						"words": [
+							"Error",
+							"Falla",
+							"Descuido",
+							"Tropiezo"
+						],
+						"explanation": "Las cuatro palabras nombran algo que salió mal o que se hizo mal."
+					},
+					{
+						"difficulty": "green",
+						"category": "En la lucha libre",
+						"mechanic": "Contexto cultural compartido",
+						"words": [
+							"Máscara",
+							"Cuadrilátero",
+							"Réferi",
+							"Técnico"
+						],
+						"explanation": "Los técnicos son el bando contrario a los rudos; luchan en el cuadrilátero, muchos con máscara, y el réferi cuenta hasta tres."
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ maestra",
+						"mechanic": "Completar la expresión con la palabra que falta después",
+						"words": [
+							"Obra",
+							"Llave",
+							"Jugada",
+							"Mente"
+						],
+						"explanation": "Obra maestra, llave maestra, jugada maestra y mente maestra."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Les falta su otra mitad: ___ y…",
+						"mechanic": "Primera mitad de una frase hecha unida por «y»",
+						"words": [
+							"Santo",
+							"Sano",
+							"Borrón",
+							"Ida"
+						],
+						"explanation": "Santo y seña, sano y salvo, borrón y cuenta nueva, ida y vuelta."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Lucha libre (con El Santo y sus llaves)",
+						"words": [
+							"Máscara",
+							"Cuadrilátero",
+							"Santo",
+							"Llave"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro son de lucha libre, pero Santo se necesita en «santo y seña» y Llave en «llave maestra»; usarlas aquí deja incompletos los grupos azul y morado."
+					},
+					{
+						"apparentCategory": "En un partido de futbol",
+						"words": [
+							"Técnico",
+							"Réferi",
+							"Jugada"
+						],
+						"type": "near-miss",
+						"explanation": "El director técnico, el réferi y la jugada apuntan al futbol. Ida, por el partido de ida, parece ser la cuarta, pero pertenece a «ida y vuelta»."
+					},
+					{
+						"apparentCategory": "Cuando se descompone un aparato",
+						"words": [
+							"Error",
+							"Falla",
+							"Técnico"
+						],
+						"type": "near-miss",
+						"explanation": "Hay un error o una falla y se llama al técnico, pero no existe una cuarta palabra para completar la idea."
+					},
+					{
+						"apparentCategory": "Lucha libre o frase hecha",
+						"words": [
+							"Santo"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser el luchador más famoso de México, una figura religiosa o el inicio de «santo y seña»."
+					},
+					{
+						"apparentCategory": "Lucha libre o cerradura",
+						"words": [
+							"Llave"
+						],
+						"type": "ambiguous",
+						"explanation": "Es un movimiento para someter al rival en la lucha, pero también el objeto que abre puertas, y ese es el sentido de «llave maestra»."
+					},
+					{
+						"apparentCategory": "Futbol, reparaciones o lucha libre",
+						"words": [
+							"Técnico"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser el entrenador de un equipo, quien repara aparatos o el luchador del bando de los buenos."
+					},
+					{
+						"apparentCategory": "Equivocaciones",
+						"words": [
+							"Borrón"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece un error más, de los que manchan el cuaderno, pero su lugar está en «borrón y cuenta nueva»."
+					},
+					{
+						"apparentCategory": "Deporte o expresión",
+						"words": [
+							"Jugada"
+						],
+						"type": "ambiguous",
+						"explanation": "Sugiere un partido, pero aquí completa «jugada maestra»."
+					},
+					{
+						"apparentCategory": "Un viaje o un partido de ida",
+						"words": [
+							"Ida"
+						],
+						"type": "reinterpretation",
+						"explanation": "Hay que dejar de leerla como una palabra suelta y verla como la primera mitad de «ida y vuelta»."
+					},
+					{
+						"apparentCategory": "Mente sana en cuerpo sano",
+						"words": [
+							"Mente",
+							"Sano"
+						],
+						"type": "red-herring",
+						"explanation": "El dicho invita a juntarlas en un grupo de salud, pero una va con «maestra» y la otra con «y salvo»."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "Hay seis palabras con aire de lucha libre, pero solo cuatro caben en el grupo: Llave es necesaria para «___ maestra» y Santo para «___ y…». Se evitó Rudo porque «Rudo y Cursi» habría abierto una segunda lectura en el grupo morado. Obra podría sugerir «por obra y gracia», pero ninguna otra palabra puede reemplazarla ante «maestra», así que la solución sigue siendo única. Borrón puede parecer una equivocación, pero ninguna de las cuatro palabras amarillas inicia una frase hecha con «y». Todas las expresiones son de uso común en México y Latinoamérica."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:147:1",
+			"board": [
+				"Cuadrilátero",
+				"Técnico",
+				"Ida",
+				"Mente",
+				"Máscara",
+				"Sano",
+				"Réferi",
+				"Jugada",
+				"Borrón",
+				"Descuido",
+				"Tropiezo",
+				"Llave",
+				"Obra",
+				"Santo",
+				"Error",
+				"Falla"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1569,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 742
+				},
+				"costUsd": 0.037735,
+				"latencyMs": 11468,
+				"requestId": "4e341dae-ebd8-4c6f-a32d-ee55d2e852a4",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"DESCUIDO",
+							"TROPIEZO",
+							"ERROR",
+							"FALLA"
+						],
+						"category": "Equivocaciones",
+						"explanation": "Sustantivos que nombran una equivocación o un desacierto.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"CUADRILÁTERO",
+							"TÉCNICO",
+							"MÁSCARA",
+							"RÉFERI"
+						],
+						"category": "Lucha libre",
+						"explanation": "Elementos y figuras de la lucha libre mexicana: el ring, el bando de los técnicos, la máscara y el réferi.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"MENTE",
+							"JUGADA",
+							"LLAVE",
+							"OBRA"
+						],
+						"category": "___ maestra",
+						"explanation": "Todas forman una expresión con «maestra»: mente maestra, jugada maestra, llave maestra, obra maestra.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"IDA",
+							"SANO",
+							"BORRÓN",
+							"SANTO"
+						],
+						"category": "Primera parte de expresiones fijas con «y»",
+						"explanation": "Ida y vuelta, sano y salvo, borrón y cuenta nueva, santo y seña.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"CUADRILÁTERO",
+							"TÉCNICO",
+							"MÁSCARA",
+							"RÉFERI",
+							"LLAVE",
+							"SANTO"
+						],
+						"apparentCategory": "Lucha libre",
+						"whyRejected": "Hay seis candidatas. LLAVE es necesaria para «llave maestra» y SANTO para «santo y seña»; sin ellas esos grupos quedan con tres."
+					},
+					{
+						"words": [
+							"BORRÓN",
+							"DESCUIDO",
+							"TROPIEZO",
+							"ERROR",
+							"FALLA"
+						],
+						"apparentCategory": "Equivocaciones",
+						"whyRejected": "Hay cinco candidatas. BORRÓN es una mancha de tinta y solo por extensión un desacierto; se necesita para «borrón y cuenta nueva»."
+					},
+					{
+						"words": [
+							"MENTE",
+							"SANO",
+							"SANTO"
+						],
+						"apparentCategory": "Mente sana / salud y espíritu",
+						"whyRejected": "No hay una regla precisa ni una cuarta entrada."
+					},
+					{
+						"words": [
+							"TÉCNICO",
+							"RÉFERI",
+							"JUGADA",
+							"FALLA"
+						],
+						"apparentCategory": "Futbol y deportes",
+						"whyRejected": "JUGADA es necesaria para «jugada maestra» y FALLA encaja mejor como equivocación; el resto del tablero no se completa."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Partición única: IDA y SANO obligan a usar BORRÓN y SANTO en las expresiones con «y»; MENTE, OBRA y JUGADA obligan a usar LLAVE con «maestra». «Santo y seña» puede ser algo menos familiar para jugadores jóvenes, pero es una expresión natural. RÉFERI es la forma usual en México y buena parte de Latinoamérica."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Equivocaciones",
+						"solverCategory": "Equivocaciones",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "En la lucha libre",
+						"solverCategory": "Lucha libre",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ maestra",
+						"solverCategory": "___ maestra",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Les falta su otra mitad: ___ y…",
+						"solverCategory": "Primera parte de expresiones fijas con «y»",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 13477,
+				"cacheReadInputTokens": 5966,
+				"cacheCreationInputTokens": 17051
+			},
+			"costUsd": 0.407157,
+			"latencyMs": 114033
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1641,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1138
+					},
+					"costUsd": 0.042421,
+					"latencyMs": 15571,
+					"requestId": "2d982204-787a-4899-9063-b03d2baab772",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "De vez en cuando nos pasan a todos, porque nadie es perfecto."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Todo esto se ve a dos de tres caídas, sin contar leyendas ni movimientos."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "A todas les falta la misma compañera, la del gis y el pizarrón."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Dilas en voz alta: cada una dejó a su pareja a media frase."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1641,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1138
+		},
+		"costUsd": 0.042421,
+		"latencyMs": 15571
+	}
+}

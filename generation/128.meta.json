@@ -1,0 +1,485 @@
+{
+	"id": 128,
+	"createdAt": "2026-12-24T19:43:13.038Z",
+	"runId": "2026-12-24T19-41-47Z-89pd",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "3496486883b483e498301706d559c6a33b3530d6c7f498338d02b3ce2ae250fd"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 10,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 20
+			},
+			"misdirection": {
+				"nearMiss": 1,
+				"falseGroup": 0,
+				"ambiguous": 2,
+				"reinterpretation": 0,
+				"crossGroup": 1
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50,
+					"difficultyProgression": 60,
+					"vocabularyAccessibility": 70
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 10106,
+			"cacheReadInputTokens": 8714,
+			"cacheCreationInputTokens": 15925
+		},
+		"costUsd": 0.331287,
+		"latencyMs": 85800
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T19:41:47.209Z",
+			"finishedAt": "2026-12-24T19:43:00.427Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 7520,
+					"cacheReadInputTokens": 4213,
+					"cacheCreationInputTokens": 14064
+				},
+				"costUsd": 0.263763,
+				"latencyMs": 62698,
+				"requestId": "2ad650ee-6a7d-418c-9b63-dd1fd8cdb03d",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Arpa",
+					"Gracias",
+					"Mediodía",
+					"Respeto",
+					"Por favor",
+					"Interés",
+					"Raqueta",
+					"Tarde",
+					"Ortografía",
+					"Mañana",
+					"Disculpa",
+					"Marioneta",
+					"Madrugada",
+					"Ring",
+					"Apetito",
+					"Provecho"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Partes del día",
+						"mechanic": "Categoría semántica directa",
+						"words": [
+							"Madrugada",
+							"Mañana",
+							"Mediodía",
+							"Tarde"
+						],
+						"explanation": "Son momentos en los que dividimos el día, en orden: madrugada, mañana, mediodía y tarde."
+					},
+					{
+						"difficulty": "green",
+						"category": "Palabras de cortesía",
+						"mechanic": "Conjunto cultural: fórmulas de buena educación",
+						"words": [
+							"Gracias",
+							"Por favor",
+							"Disculpa",
+							"Provecho"
+						],
+						"explanation": "Son expresiones que decimos para ser amables: al agradecer, al pedir algo, al ofrecer una disculpa y cuando alguien está comiendo."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Tienen cuerdas",
+						"mechanic": "Atributo físico compartido por objetos de ámbitos distintos",
+						"words": [
+							"Arpa",
+							"Raqueta",
+							"Marioneta",
+							"Ring"
+						],
+						"explanation": "El arpa suena con sus cuerdas, la raqueta golpea la pelota con ellas, la marioneta se mueve gracias a ellas y el ring de boxeo está rodeado por ellas."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Falta de ___",
+						"mechanic": "Completar una expresión muy común",
+						"words": [
+							"Respeto",
+							"Ortografía",
+							"Interés",
+							"Apetito"
+						],
+						"explanation": "Todas completan una frase cotidiana: falta de respeto, falta de ortografía, falta de interés y falta de apetito."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "A la hora de comer",
+						"words": [
+							"Mediodía",
+							"Provecho",
+							"Apetito"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres hacen pensar en sentarse a la mesa, pero no hay una cuarta: Mediodía es una parte del día, Provecho es una palabra de cortesía y Apetito completa «falta de apetito»."
+					},
+					{
+						"apparentCategory": "Palabras de cortesía",
+						"words": [
+							"Respeto"
+						],
+						"type": "ambiguous",
+						"explanation": "El respeto va de la mano con los buenos modales, pero no es algo que se diga para ser cortés, como «gracias» o «por favor». Su lugar está en «falta de respeto»."
+					},
+					{
+						"apparentCategory": "Palabras de cortesía",
+						"words": [
+							"Mañana"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede recordar la despedida «hasta mañana», pero sola no es una fórmula de cortesía: es una parte del día, junto con Madrugada, Mediodía y Tarde."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.94,
+					"editorialNotes": "Vocabulario cotidiano y sin regionalismos. El trío señuelo de la comida (Mediodía, Provecho, Apetito) toma una palabra de tres grupos distintos y no tiene cuarta integrante. Respeto y Mañana rozan el grupo de cortesía, que ya tiene cuatro fórmulas claras que sí se dicen solas. Solo hay cuatro objetos con cuerdas y solo cuatro partes del día, así que esos grupos quedan fijos y no se encontró otra solución completa. Ninguna entrada aparece en la lista de palabras ya usadas."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:127:1",
+			"board": [
+				"Marioneta",
+				"Respeto",
+				"Interés",
+				"Raqueta",
+				"Tarde",
+				"Gracias",
+				"Arpa",
+				"Mañana",
+				"Mediodía",
+				"Disculpa",
+				"Ring",
+				"Por favor",
+				"Apetito",
+				"Ortografía",
+				"Provecho",
+				"Madrugada"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1362,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 750
+				},
+				"costUsd": 0.033659,
+				"latencyMs": 10492,
+				"requestId": "02ec36eb-3d82-4f99-a6fa-9c256bee5814",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"TARDE",
+							"MAÑANA",
+							"MEDIODÍA",
+							"MADRUGADA"
+						],
+						"category": "Momentos del día",
+						"explanation": "Cada entrada nombra una parte o momento del día.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"GRACIAS",
+							"DISCULPA",
+							"POR FAVOR",
+							"PROVECHO"
+						],
+						"category": "Fórmulas de cortesía",
+						"explanation": "Cada entrada se dice por sí sola como expresión de buena educación.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"MARIONETA",
+							"RAQUETA",
+							"ARPA",
+							"RING"
+						],
+						"category": "Cosas que tienen cuerdas",
+						"explanation": "La marioneta se mueve con cuerdas, la raqueta y el arpa llevan cuerdas tensadas y el ring está rodeado por ellas.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"RESPETO",
+							"INTERÉS",
+							"APETITO",
+							"ORTOGRAFÍA"
+						],
+						"category": "Falta de ___",
+						"explanation": "Todas completan una expresión habitual: falta de respeto, de interés, de apetito y de ortografía.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"PROVECHO",
+							"APETITO",
+							"GRACIAS"
+						],
+						"apparentCategory": "Palabras relacionadas con la mesa (buen provecho, buen apetito, dar gracias)",
+						"whyRejected": "No hay una cuarta entrada clara; APETITO se necesita en «falta de ___» y PROVECHO funciona solo como fórmula de cortesía."
+					},
+					{
+						"words": [
+							"RESPETO",
+							"GRACIAS",
+							"DISCULPA",
+							"POR FAVOR"
+						],
+						"apparentCategory": "Cortesía y buenos modales",
+						"whyRejected": "RESPETO es un valor, no una fórmula que se diga por cortesía, y dejaría a PROVECHO sin grupo."
+					},
+					{
+						"words": [
+							"RAQUETA",
+							"RING"
+						],
+						"apparentCategory": "Deportes",
+						"whyRejected": "Solo hay dos entradas deportivas; ambas encajan en las cosas con cuerdas."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Tablero limpio, con una sola partición defendible. Matiz menor: en «falta de ortografía», «falta» significa error y no carencia, pero la expresión es natural y cumple la regla. En la marioneta también se habla de «hilos», aunque «cuerdas» es válido."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Partes del día",
+						"solverCategory": "Momentos del día",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Palabras de cortesía",
+						"solverCategory": "Fórmulas de cortesía",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Tienen cuerdas",
+						"solverCategory": "Cosas que tienen cuerdas",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Falta de ___",
+						"solverCategory": "Falta de ___",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 8882,
+				"cacheReadInputTokens": 6267,
+				"cacheCreationInputTokens": 14814
+			},
+			"costUsd": 0.297422,
+			"latencyMs": 73190
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1224,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1111
+					},
+					"costUsd": 0.033865,
+					"latencyMs": 12610,
+					"requestId": "5fdf31b3-3169-4e0d-93fc-b5a401b3443d",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Basta ver por dónde anda el sol para saber en cuál estás."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Las abuelas siempre te recuerdan decirlas frente a la gente."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Si se les rompe lo mismo, adiós concierto, partido, función y pelea."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Con dos palabras delante, suenan a queja de maestra o de mamá preocupada."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1224,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1111
+		},
+		"costUsd": 0.033865,
+		"latencyMs": 12610
+	}
+}

@@ -1,0 +1,596 @@
+{
+	"id": 86,
+	"createdAt": "2026-12-24T19:01:21.646Z",
+	"runId": "2026-12-24T18-59-09Z-y1yy",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 15204,
+			"cacheReadInputTokens": 8413,
+			"cacheCreationInputTokens": 11727
+		},
+		"costUsd": 0.399602,
+		"latencyMs": 131886
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T18:59:09.735Z",
+			"finishedAt": "2026-12-24T19:01:04.887Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 11538,
+					"cacheReadInputTokens": 3912,
+					"cacheCreationInputTokens": 9705
+				},
+				"costUsd": 0.30919,
+				"latencyMs": 99693,
+				"requestId": "c223555c-9dd3-40a2-b5b3-8a01bd1ac433",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"Juan",
+					"Santiago",
+					"Judas",
+					"Ramón",
+					"Edipo",
+					"Francisco",
+					"Mateo",
+					"Lima",
+					"Julio",
+					"Marcos",
+					"Asunción",
+					"Pandora",
+					"Quito",
+					"Aquiles",
+					"Omar",
+					"Lucas"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Capitales de Sudamérica",
+						"mechanic": "Categoría semántica con nombres de doble uso",
+						"words": [
+							"Santiago",
+							"Asunción",
+							"Lima",
+							"Quito"
+						],
+						"explanation": "Son las capitales de Chile, Paraguay, Perú y Ecuador. Santiago y Asunción se camuflan entre los nombres de persona y religiosos del tablero."
+					},
+					{
+						"difficulty": "green",
+						"category": "Los cuatro evangelistas",
+						"mechanic": "Conjunto cultural cerrado",
+						"words": [
+							"Mateo",
+							"Marcos",
+							"Lucas",
+							"Juan"
+						],
+						"explanation": "Son los cuatro autores a quienes se atribuyen los Evangelios. El conjunto es cerrado: ningún otro nombre del tablero puede entrar."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Don ___",
+						"mechanic": "Completar la expresión con la palabra anterior",
+						"words": [
+							"Ramón",
+							"Omar",
+							"Francisco",
+							"Julio"
+						],
+						"explanation": "Don Ramón, el vecino del Chavo; Don Omar, el reguetonero; Don Francisco, el conductor de Sábado Gigante; y Don Julio, el tequila."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Tienen algo que se volvió frase hecha: el ___ o la ___ de…",
+						"mechanic": "Nombres propios que completan una expresión común",
+						"words": [
+							"Aquiles",
+							"Pandora",
+							"Edipo",
+							"Judas"
+						],
+						"explanation": "El talón de Aquiles, la caja de Pandora, el complejo de Edipo y el beso de Judas. A cada personaje le pertenece algo que hoy usamos como expresión."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Personajes de la mitología griega",
+						"words": [
+							"Aquiles",
+							"Pandora",
+							"Edipo"
+						],
+						"type": "near-miss",
+						"explanation": "Los tres son griegos, pero no hay un cuarto. El que falta es Judas, que obliga a cambiar la mitología por las frases hechas."
+					},
+					{
+						"apparentCategory": "Nombres de papas",
+						"words": [
+							"Juan",
+							"Francisco",
+							"Julio"
+						],
+						"type": "near-miss",
+						"explanation": "Juan XXIII, Francisco y Julio II sugieren una lista de papas, pero faltan los otros nombres conocidos, como León, Pío o Benedicto. Juan es evangelista y los otros dos llevan «Don»."
+					},
+					{
+						"apparentCategory": "Apóstoles de Jesús",
+						"words": [
+							"Santiago",
+							"Mateo",
+							"Juan",
+							"Judas"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro fueron apóstoles, pero elegirlos deja incompletas las capitales, los evangelistas y las frases hechas."
+					},
+					{
+						"apparentCategory": "Don ___, con Don Juan",
+						"words": [
+							"Juan",
+							"Ramón",
+							"Omar",
+							"Julio"
+						],
+						"type": "false-group",
+						"explanation": "Don Juan es una expresión perfecta, pero sin Juan los evangelistas se quedan en tres y Francisco se queda sin grupo."
+					},
+					{
+						"apparentCategory": "Ciudades y lugares que empiezan con San",
+						"words": [
+							"Juan",
+							"Francisco",
+							"Lucas",
+							"Marcos"
+						],
+						"type": "false-group",
+						"explanation": "San Juan, San Francisco, Cabo San Lucas y San Marcos son lugares conocidos, pero este grupo rompe a los evangelistas y deja incompleto el grupo de «Don»."
+					},
+					{
+						"apparentCategory": "Evangelista, apóstol, papa o Don Juan",
+						"words": [
+							"Juan"
+						],
+						"type": "ambiguous",
+						"explanation": "Es el nombre más versátil del tablero, pero solo él completa a los cuatro evangelistas."
+					},
+					{
+						"apparentCategory": "Apóstol, nombre de hombre o capital",
+						"words": [
+							"Santiago"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece un apóstol más, pero hace falta como capital de Chile."
+					},
+					{
+						"apparentCategory": "Apóstol o dueño de un beso famoso",
+						"words": [
+							"Judas"
+						],
+						"type": "ambiguous",
+						"explanation": "Atrae hacia los personajes bíblicos, pero su lugar está en «el beso de Judas»."
+					},
+					{
+						"apparentCategory": "Mes, papa o marca de tequila",
+						"words": [
+							"Julio"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede leerse como mes del año, nombre de papa o parte de «Don Julio»."
+					},
+					{
+						"apparentCategory": "Fruta, herramienta o capital",
+						"words": [
+							"Lima"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser un cítrico, una herramienta para las uñas o la capital de Perú."
+					},
+					{
+						"apparentCategory": "Personaje bíblico convertido en frase hecha",
+						"words": [
+							"Judas"
+						],
+						"type": "reinterpretation",
+						"explanation": "Hay que dejar de verlo como apóstol y leerlo como el final de una expresión: «el beso de Judas»."
+					},
+					{
+						"apparentCategory": "Forma del verbo quitar",
+						"words": [
+							"Quito"
+						],
+						"type": "red-herring",
+						"explanation": "«Yo quito» sugiere una categoría de verbos, pero aquí es la capital de Ecuador."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.92,
+					"editorialNotes": "Casi todo el tablero parece una lista de nombres propios, y el reto es descubrir qué papel cumple cada uno. La solución se fija así: solo hay cuatro capitales y solo hay cuatro evangelistas, por lo que Santiago y Juan no pueden irse con los apóstoles ni con «Don». De los ocho nombres restantes, solo Aquiles, Pandora, Edipo y Judas son dueños de una frase hecha, y los otros cuatro forman «Don ___» con personajes o marcas muy conocidos. «Don» puede anteponerse por cortesía a cualquier nombre de hombre, pero eso no genera otra solución completa, porque los demás grupos no admiten sustitutos. Marcos también fue nombre de un papa del siglo IV, dato poco conocido que tampoco permite otra partición."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:86:1",
+			"board": [
+				"Pandora",
+				"Judas",
+				"Asunción",
+				"Quito",
+				"Aquiles",
+				"Omar",
+				"Juan",
+				"Ramón",
+				"Francisco",
+				"Lima",
+				"Marcos",
+				"Mateo",
+				"Santiago",
+				"Lucas",
+				"Edipo",
+				"Julio"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2030,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 739
+				},
+				"costUsd": 0.046931,
+				"latencyMs": 15436,
+				"requestId": "ac4bc179-5692-45e6-905f-2a57ba867bab",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"ASUNCIÓN",
+							"QUITO",
+							"LIMA",
+							"SANTIAGO"
+						],
+						"category": "Capitales sudamericanas",
+						"explanation": "Capitales de Paraguay, Ecuador, Perú y Chile.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"JUAN",
+							"MARCOS",
+							"MATEO",
+							"LUCAS"
+						],
+						"category": "Los cuatro evangelistas",
+						"explanation": "Autores tradicionales de los cuatro evangelios canónicos; el conjunto es cerrado y exige a JUAN.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"PANDORA",
+							"JUDAS",
+							"AQUILES",
+							"EDIPO"
+						],
+						"category": "Expresiones con «de ___»: algo que pertenece a un personaje",
+						"explanation": "Caja de Pandora, beso de Judas, talón de Aquiles, complejo de Edipo.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"OMAR",
+							"RAMÓN",
+							"FRANCISCO",
+							"JULIO"
+						],
+						"category": "Don ___",
+						"explanation": "Don Omar (reguetonero), Don Ramón (El Chavo del 8), Don Francisco (Sábado Gigante), Don Julio (tequila).",
+						"confidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"JUDAS",
+							"JUAN",
+							"MATEO",
+							"SANTIAGO"
+						],
+						"apparentCategory": "Apóstoles de Jesús",
+						"whyRejected": "Deja a MARCOS y LUCAS sin grupo, y a las capitales y a las expresiones con «de» con solo tres entradas cada una."
+					},
+					{
+						"words": [
+							"JUAN",
+							"OMAR",
+							"RAMÓN",
+							"FRANCISCO",
+							"JULIO"
+						],
+						"apparentCategory": "Don ___ (con Don Juan)",
+						"whyRejected": "Hay cinco candidatos; JUAN es indispensable para completar a los evangelistas."
+					},
+					{
+						"words": [
+							"PANDORA",
+							"AQUILES",
+							"EDIPO"
+						],
+						"apparentCategory": "Personajes de la mitología griega",
+						"whyRejected": "Solo hay tres; JUDAS no es griego, así que la regla correcta es la de las expresiones."
+					},
+					{
+						"words": [
+							"JUAN",
+							"FRANCISCO",
+							"SANTIAGO",
+							"MARCOS",
+							"MATEO",
+							"LUCAS",
+							"RAMÓN",
+							"JULIO",
+							"OMAR"
+						],
+						"apparentCategory": "Nombres de pila masculinos",
+						"whyRejected": "Demasiado amplia: abarca más de la mitad del tablero y no define un grupo de cuatro."
+					},
+					{
+						"words": [
+							"JUAN",
+							"FRANCISCO",
+							"MARCOS",
+							"MATEO",
+							"LUCAS",
+							"RAMÓN"
+						],
+						"apparentCategory": "San ___ (santos o lugares, como San Juan y San Francisco)",
+						"whyRejected": "Sobran candidatos y, al usarla, se rompen los evangelistas y el grupo de Don ___."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "La partición parece única. JUAN (Don Juan), JUDAS (apóstol) y SANTIAGO (apóstol) son cruces legítimos que se resuelven por eliminación. La categoría de PANDORA, JUDAS, AQUILES y EDIPO no debe formularse como «mitología griega», porque JUDAS es bíblico."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Capitales de Sudamérica",
+						"solverCategory": "Capitales sudamericanas",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Los cuatro evangelistas",
+						"solverCategory": "Los cuatro evangelistas",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Tienen algo que se volvió frase hecha: el ___ o la ___ de…",
+						"solverCategory": "Expresiones con «de ___»: algo que pertenece a un personaje",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Don ___",
+						"solverCategory": "Don ___",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 13568,
+				"cacheReadInputTokens": 5966,
+				"cacheCreationInputTokens": 10444
+			},
+			"costUsd": 0.356121,
+			"latencyMs": 115129
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1636,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1283
+					},
+					"costUsd": 0.043481,
+					"latencyMs": 16757,
+					"requestId": "1826da71-0bd1-4abd-a386-7eda933e610b",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Recorrerlas todas te llenaría el pasaporte de sellos."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Contaron la misma historia, cada quien a su manera."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Háblales con más respeto y te sonarán a tele, a fiesta y a brindis."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "En la plática, mencionar algo que fue suyo casi nunca es buena señal."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1636,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1283
+		},
+		"costUsd": 0.043481,
+		"latencyMs": 16757
+	}
+}

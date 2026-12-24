@@ -1,0 +1,582 @@
+{
+	"id": 90,
+	"createdAt": "2026-12-24T19:05:09.327Z",
+	"runId": "2026-12-24T19-03-27Z-jrjc",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 11976,
+			"cacheReadInputTokens": 8413,
+			"cacheCreationInputTokens": 12063
+		},
+		"costUsd": 0.33773,
+		"latencyMs": 101636
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T19:03:27.665Z",
+			"finishedAt": "2026-12-24T19:04:50.460Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 8223,
+					"cacheReadInputTokens": 3912,
+					"cacheCreationInputTokens": 10116
+				},
+				"costUsd": 0.246178,
+				"latencyMs": 68671,
+				"requestId": "a4cf55f5-1fbf-427f-b13d-0c9d0921d3d0",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"Pereza",
+					"Bostezo",
+					"Sueño",
+					"Miedo",
+					"Comida",
+					"Sed",
+					"Gula",
+					"Entusiasmo",
+					"Vergüenza",
+					"Ira",
+					"Varicela",
+					"Broma",
+					"Piojos",
+					"Maquinaria",
+					"Aburrimiento",
+					"Envidia"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Pecados capitales",
+						"mechanic": "Categoría semántica",
+						"words": [
+							"Ira",
+							"Envidia",
+							"Pereza",
+							"Gula"
+						],
+						"explanation": "Son cuatro de los siete pecados capitales; los otros tres son soberbia, avaricia y lujuria."
+					},
+					{
+						"difficulty": "green",
+						"category": "Se contagian",
+						"mechanic": "Atributo compartido",
+						"words": [
+							"Varicela",
+							"Piojos",
+							"Bostezo",
+							"Entusiasmo"
+						],
+						"explanation": "Todos pasan de una persona a otra: la varicela por enfermedad, los piojos por cercanía, el bostezo por reflejo y el entusiasmo por ánimo."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Morirse de ___",
+						"mechanic": "Expresión coloquial para completar",
+						"words": [
+							"Miedo",
+							"Vergüenza",
+							"Aburrimiento",
+							"Sed"
+						],
+						"explanation": "Exageraciones de todos los días: morirse de miedo, morirse de vergüenza, morirse de aburrimiento y morirse de sed."
+					},
+					{
+						"difficulty": "purple",
+						"category": "___ pesado/a",
+						"mechanic": "Expresión para completar con una palabra después",
+						"words": [
+							"Sueño",
+							"Broma",
+							"Comida",
+							"Maquinaria"
+						],
+						"explanation": "Sueño pesado, broma pesada, comida pesada y maquinaria pesada: el mismo adjetivo cambia de sentido en cada una."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Tarde de flojera",
+						"words": [
+							"Pereza",
+							"Bostezo",
+							"Sueño",
+							"Aburrimiento"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro evocan cansancio o tedio, pero cada una pertenece a un grupo distinto. Elegirlas juntas deja incompletos los cuatro grupos."
+					},
+					{
+						"apparentCategory": "Emociones",
+						"words": [
+							"Ira",
+							"Miedo",
+							"Vergüenza",
+							"Entusiasmo"
+						],
+						"type": "false-group",
+						"explanation": "Son cuatro emociones legítimas, pero Ira hace falta en los pecados, Entusiasmo en lo que se contagia, y Miedo y Vergüenza en «Morirse de ___»."
+					},
+					{
+						"apparentCategory": "Ganas de comer y beber",
+						"words": [
+							"Gula",
+							"Comida",
+							"Sed"
+						],
+						"type": "near-miss",
+						"explanation": "El trío pide a gritos la palabra «hambre», que no está en el tablero. Cada una va a un grupo diferente."
+					},
+					{
+						"apparentCategory": "Recuerdos de la primaria",
+						"words": [
+							"Piojos",
+							"Varicela",
+							"Broma"
+						],
+						"type": "near-miss",
+						"explanation": "Parecen anécdotas de la infancia, pero no hay una cuarta clara y Broma necesita el adjetivo «pesada»."
+					},
+					{
+						"apparentCategory": "Morirse de ___",
+						"words": [
+							"Envidia"
+						],
+						"type": "ambiguous",
+						"explanation": "También se dice «morirse de envidia» y es una emoción, pero sin ella solo quedan tres pecados capitales."
+					},
+					{
+						"apparentCategory": "Morirse de ___",
+						"words": [
+							"Sueño"
+						],
+						"type": "ambiguous",
+						"explanation": "«Morirse de sueño» es muy común, pero sin esta palabra solo quedan tres expresiones con «pesado/a»."
+					},
+					{
+						"apparentCategory": "Se contagian",
+						"words": [
+							"Miedo"
+						],
+						"type": "ambiguous",
+						"explanation": "El miedo es una emoción y también puede contagiarse, pero ese grupo ya tiene cuatro miembros que no caben en ningún otro lugar."
+					},
+					{
+						"apparentCategory": "Emociones",
+						"words": [
+							"Entusiasmo"
+						],
+						"type": "ambiguous",
+						"explanation": "Se lee primero como emoción, junto a Miedo o Ira, pero su lugar está entre las cosas que se contagian."
+					},
+					{
+						"apparentCategory": "Tarde de flojera",
+						"words": [
+							"Pereza"
+						],
+						"type": "ambiguous",
+						"explanation": "Se asocia con Sueño y Bostezo, pero es uno de los cuatro pecados capitales del tablero."
+					},
+					{
+						"apparentCategory": "Necesidades del cuerpo",
+						"words": [
+							"Sueño"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece una necesidad, como la sed, pero hay que leerlo como parte de la expresión «sueño pesado»."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "Los pecados capitales son exactamente cuatro en el tablero, lo que fija Envidia aunque también complete «Morirse de ___». Solo Sueño, Broma, Comida y Maquinaria forman expresiones usuales con «pesado/a», lo que fija Sueño. Miedo y Aburrimiento podrían contagiarse en sentido figurado, pero Varicela, Piojos, Bostezo y Entusiasmo no forman la exageración coloquial «morirse de ___», así que no hay intercambio válido. El señuelo central (Pereza, Bostezo, Sueño, Aburrimiento) toma una palabra de cada grupo. No hay regionalismos ni juegos de letras. De las palabras usadas en puzzles anteriores solo se repite Bostezo."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:90:1",
+			"board": [
+				"Sed",
+				"Entusiasmo",
+				"Gula",
+				"Varicela",
+				"Piojos",
+				"Sueño",
+				"Broma",
+				"Miedo",
+				"Comida",
+				"Bostezo",
+				"Aburrimiento",
+				"Pereza",
+				"Ira",
+				"Maquinaria",
+				"Envidia",
+				"Vergüenza"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1881,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 749
+				},
+				"costUsd": 0.044031,
+				"latencyMs": 14099,
+				"requestId": "a76f7f02-a2a7-4c20-b0c4-6092b8d95b0d",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"GULA",
+							"PEREZA",
+							"IRA",
+							"ENVIDIA"
+						],
+						"category": "Pecados capitales",
+						"explanation": "Cuatro de los siete pecados capitales; no hay otros en el tablero.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"VARICELA",
+							"PIOJOS",
+							"BOSTEZO",
+							"ENTUSIASMO"
+						],
+						"category": "Cosas que se contagian",
+						"explanation": "Todas se contagian o se pegan de una persona a otra, en sentido literal o figurado.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"SED",
+							"MIEDO",
+							"ABURRIMIENTO",
+							"VERGÜENZA"
+						],
+						"category": "Morirse de ___",
+						"explanation": "Completan la expresión hiperbólica «morirse de…» o «estar muerto de…».",
+						"confidence": 0.94,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"BROMA",
+							"COMIDA",
+							"MAQUINARIA",
+							"SUEÑO"
+						],
+						"category": "___ pesado/a",
+						"explanation": "Se combinan con el adjetivo «pesado/a»: broma pesada, comida pesada, maquinaria pesada, sueño pesado.",
+						"confidence": 0.94,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.95,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"SED",
+							"SUEÑO",
+							"MIEDO",
+							"ABURRIMIENTO",
+							"VERGÜENZA",
+							"ENVIDIA"
+						],
+						"apparentCategory": "Morirse de ___",
+						"whyRejected": "Hay seis candidatas: SUEÑO se necesita para completar «pesado/a» y ENVIDIA para completar los pecados capitales."
+					},
+					{
+						"words": [
+							"SED",
+							"SUEÑO",
+							"MIEDO",
+							"PEREZA"
+						],
+						"apparentCategory": "Tener ___ (sensaciones)",
+						"whyRejected": "También admite VERGÜENZA y ENVIDIA, y deja incompletos los pecados capitales y el grupo de «pesado/a»."
+					},
+					{
+						"words": [
+							"SUEÑO",
+							"BOSTEZO",
+							"ABURRIMIENTO",
+							"PEREZA"
+						],
+						"apparentCategory": "Cansancio o flojera",
+						"whyRejected": "Es una asociación temática vaga que rompe los otros grupos."
+					},
+					{
+						"words": [
+							"MIEDO",
+							"ENTUSIASMO",
+							"IRA",
+							"VERGÜENZA",
+							"ENVIDIA"
+						],
+						"apparentCategory": "Emociones",
+						"whyRejected": "Categoría demasiado amplia; sus miembros se reparten entre tres grupos más precisos."
+					},
+					{
+						"words": [
+							"GULA",
+							"COMIDA",
+							"SED"
+						],
+						"apparentCategory": "Comer y beber",
+						"whyRejected": "Solo hay tres entradas y no existe una cuarta clara."
+					},
+					{
+						"words": [
+							"VARICELA",
+							"PIOJOS",
+							"BOSTEZO",
+							"MIEDO"
+						],
+						"apparentCategory": "Cosas que se contagian",
+						"whyRejected": "El miedo también puede contagiarse, pero ENTUSIASMO quedaría fuera, pues «morirse de entusiasmo» no es una expresión habitual."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "BROMA, COMIDA y MAQUINARIA piden «pesada», mientras que SUEÑO pide «pesado»; la diferencia de género es menor si la categoría se formula como «pesado/a». SUEÑO es la única cuarta entrada natural, lo que hace que la partición sea única. Todo el vocabulario es común en México y Latinoamérica."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Pecados capitales",
+						"solverCategory": "Pecados capitales",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Se contagian",
+						"solverCategory": "Cosas que se contagian",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Morirse de ___",
+						"solverCategory": "Morirse de ___",
+						"solverConfidence": 0.94,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "___ pesado/a",
+						"solverCategory": "___ pesado/a",
+						"solverConfidence": 0.94,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.95,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 10104,
+				"cacheReadInputTokens": 5966,
+				"cacheCreationInputTokens": 10865
+			},
+			"costUsd": 0.290209,
+			"latencyMs": 82770
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1872,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1198
+					},
+					"costUsd": 0.047521,
+					"latencyMs": 18866,
+					"requestId": "a0b81ba4-8c67-4acf-86ae-3b58ef40e1d4",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "De todas se ha hablado en voz baja en un confesionario."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Basta con que una persona lo traiga para que al rato lo traigan varias."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Con un susto, un calorón o una junta eterna, ya dices que no sobrevives."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Les falta una palabra que también describe a un piano en plena mudanza."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1872,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1198
+		},
+		"costUsd": 0.047521,
+		"latencyMs": 18866
+	}
+}

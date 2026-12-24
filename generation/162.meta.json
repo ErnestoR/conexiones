@@ -1,0 +1,727 @@
+{
+	"id": 162,
+	"createdAt": "2026-12-24T20:38:07.158Z",
+	"runId": "2026-12-24T20-31-28Z-t6r2",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "fa1a5846b0c718ca8e4cec0bfe7b9cb80ab109f543ffd874c12c46be80b5e3d1"
+		},
+		"subject": {
+			"text": "life outdoors in Mexico and beyond: forest, farm, sea and sky, people who train their bodies in the open air, plants, weather. Start with something recognized at first sight and end with pictures whose everyday names mean a second thing",
+			"theme": null,
+			"promptVersion": "v1",
+			"promptSha256": "89e2e62e7fa1550d5d1eb290d902642c0bef008808934f7358f926ab76ba84be"
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 89.3,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 10,
+			"outputTokens": 43127,
+			"cacheReadInputTokens": 15280,
+			"cacheCreationInputTokens": 23705
+		},
+		"costUsd": 1.055276,
+		"latencyMs": 398618
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T20:31:28.516Z",
+			"finishedAt": "2026-12-24T20:37:42.902Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 36614,
+					"cacheReadInputTokens": 6164,
+					"cacheCreationInputTokens": 11565
+				},
+				"costUsd": 0.826041,
+				"latencyMs": 339325,
+				"requestId": "5182aeab-adc2-4ee0-84f2-7afab9aee32f",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"🥔",
+					"🍐",
+					"🏄",
+					"🌰",
+					"🐓",
+					"🦔",
+					"🪝",
+					"🚴",
+					"🫒",
+					"🚣",
+					"🏐",
+					"🪰",
+					"⛄",
+					"🪵",
+					"🧗",
+					"🍂"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Gente que se ejercita al aire libre",
+						"mechanic": "Categoría visual: personas en plena actividad física",
+						"words": [
+							"🏄",
+							"🚴",
+							"🧗",
+							"🚣"
+						],
+						"explanation": "Las cuatro imágenes muestran a una persona en acción: surfista, ciclista, escalador y remero. El voleibol es un balón, no una persona."
+					},
+					{
+						"difficulty": "green",
+						"category": "Vienen de un árbol",
+						"mechanic": "Origen compartido",
+						"words": [
+							"🪵",
+							"🍂",
+							"🌰",
+							"🫒"
+						],
+						"explanation": "El tronco (o leño), las hojas secas, la castaña y la aceituna vienen de un árbol. La pera también, pero hace falta en otro grupo; la papa crece bajo tierra."
+					},
+					{
+						"difficulty": "blue",
+						"category": "En el cine, uno de ellos es un personaje con nombre propio",
+						"mechanic": "Referencia cultural: cosas que también son un personaje",
+						"words": [
+							"🏐",
+							"🥔",
+							"🦔",
+							"⛄"
+						],
+						"explanation": "El voleibol es Wilson, de «Náufrago»; la papa es el Señor Cara de Papa, de «Toy Story»; el erizo es Sonic, y el muñeco de nieve es Olaf, de «Frozen»."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Su nombre significa otra cosa arriba del ring",
+						"mechanic": "Doble significado del nombre",
+						"words": [
+							"🍐",
+							"🪝",
+							"🪰",
+							"🐓"
+						],
+						"explanation": "Los cuatro nombres tienen un segundo significado en el boxeo: la pera es el aparato que se golpea para entrenar, el gancho es un golpe, y mosca y gallo son categorías de peso."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Animales",
+						"words": [
+							"🦔",
+							"🪰",
+							"🐓"
+						],
+						"type": "near-miss",
+						"explanation": "Erizo, mosca y gallo son los únicos tres animales del tablero: no hay un cuarto. El erizo va con los personajes de cine; la mosca y el gallo, con el boxeo."
+					},
+					{
+						"apparentCategory": "Cosas relacionadas con el agua",
+						"words": [
+							"🏄",
+							"🚣",
+							"🪝"
+						],
+						"type": "near-miss",
+						"explanation": "Surfista, remero y un gancho que parece anzuelo sugieren el mar o la pesca, pero falta un cuarto. El gancho se necesita en el boxeo."
+					},
+					{
+						"apparentCategory": "Alimentos que da el campo",
+						"words": [
+							"🍐",
+							"🥔",
+							"🌰",
+							"🫒"
+						],
+						"type": "false-group",
+						"explanation": "Pera, papa, castaña y aceituna se comen y se cosechan, pero juntarlas deja incompletos tres grupos: el boxeo pierde la pera, el cine pierde la papa, y al tronco y las hojas secas les faltan dos compañeros."
+					},
+					{
+						"apparentCategory": "Vienen de un árbol",
+						"words": [
+							"🍐"
+						],
+						"type": "ambiguous",
+						"explanation": "La pera también viene de un árbol, pero ese grupo ya tiene sus cuatro y ninguno de ellos puede reemplazarla en el boxeo."
+					},
+					{
+						"apparentCategory": "Alimentos que da el campo",
+						"words": [
+							"🥔"
+						],
+						"type": "ambiguous",
+						"explanation": "La papa parece ir con la pera, la castaña y la aceituna, pero no crece en un árbol: aquí es el Señor Cara de Papa."
+					},
+					{
+						"apparentCategory": "Gente que se ejercita al aire libre",
+						"words": [
+							"🏐"
+						],
+						"type": "ambiguous",
+						"explanation": "El voleibol es un deporte, pero la imagen es un balón y el grupo amarillo pide personas. Aquí es Wilson, el compañero del protagonista de «Náufrago»."
+					},
+					{
+						"apparentCategory": "Personaje de cine con nombre propio",
+						"words": [
+							"🐓"
+						],
+						"type": "ambiguous",
+						"explanation": "El gallo podría ser Heihei, de «Moana», pero el grupo azul ya tiene sus cuatro y ninguno de ellos puede ocupar el lugar del gallo en el boxeo."
+					},
+					{
+						"apparentCategory": "Cosas para pescar",
+						"words": [
+							"🪝"
+						],
+						"type": "reinterpretation",
+						"explanation": "El dibujo muestra un objeto, pero hay que leer su nombre de otra manera: un gancho también es un golpe de boxeo."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.88,
+					"editorialNotes": "Se comparó cada imagen con las cuatro categorías. Solo dos cumplen con una segunda: la pera (viene de un árbol) y el gallo (hay gallos con nombre en el cine). Ninguna puede moverse, porque el boxeo solo se completa con pera, gancho, mosca y gallo. El voleibol no entra en el amarillo, que pide personas. Solo el gallo repite un pictograma de juegos anteriores. El grupo morado no es una lista de categorías de peso: combina un aparato, un golpe y dos pesos. No se verificó en la fuente Noto Emoji cómo se dibuja cada imagen; conviene revisar la castaña y el escalador a 36 píxeles."
+				},
+				"labels": [
+					{
+						"glyph": "🥔",
+						"label": "papa"
+					},
+					{
+						"glyph": "🍐",
+						"label": "pera"
+					},
+					{
+						"glyph": "🏄",
+						"label": "surfista"
+					},
+					{
+						"glyph": "🌰",
+						"label": "castaña"
+					},
+					{
+						"glyph": "🐓",
+						"label": "gallo"
+					},
+					{
+						"glyph": "🦔",
+						"label": "erizo"
+					},
+					{
+						"glyph": "🪝",
+						"label": "gancho"
+					},
+					{
+						"glyph": "🚴",
+						"label": "ciclista"
+					},
+					{
+						"glyph": "🫒",
+						"label": "aceituna"
+					},
+					{
+						"glyph": "🚣",
+						"label": "remero"
+					},
+					{
+						"glyph": "🏐",
+						"label": "voleibol"
+					},
+					{
+						"glyph": "🪰",
+						"label": "mosca"
+					},
+					{
+						"glyph": "⛄",
+						"label": "muñeco de nieve"
+					},
+					{
+						"glyph": "🪵",
+						"label": "tronco"
+					},
+					{
+						"glyph": "🧗",
+						"label": "escalador"
+					},
+					{
+						"glyph": "🍂",
+						"label": "hojas secas"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:161:1",
+			"board": [
+				"🐓",
+				"⛄",
+				"🚴",
+				"🌰",
+				"🏄",
+				"🚣",
+				"🪝",
+				"🫒",
+				"🦔",
+				"🍂",
+				"🏐",
+				"🪰",
+				"🪵",
+				"🍐",
+				"🧗",
+				"🥔"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2796,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 767
+				},
+				"costUsd": 0.062475,
+				"latencyMs": 23033,
+				"requestId": "d95f0f49-27f1-47f7-9cc1-391c32843895",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🚴",
+							"🏄",
+							"🚣",
+							"🧗"
+						],
+						"category": "Personas practicando un deporte",
+						"explanation": "Los cuatro pictogramas muestran a una persona en plena actividad deportiva: ciclismo, surf, remo y escalada.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🌰",
+							"🫒",
+							"🍂",
+							"🪵"
+						],
+						"category": "Cosas que vienen de un árbol",
+						"explanation": "Castaña, aceituna, hojas y tronco son frutos o partes de un árbol.",
+						"confidence": 0.8,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🐓",
+							"🪰",
+							"🪝",
+							"🍐"
+						],
+						"category": "Términos de boxeo",
+						"explanation": "Peso gallo, peso mosca, gancho (golpe) y pera (aparato de entrenamiento).",
+						"confidence": 0.93,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"⛄",
+							"🏐",
+							"🥔",
+							"🦔"
+						],
+						"category": "Personajes famosos del cine",
+						"explanation": "Olaf (muñeco de nieve, Frozen), Wilson (balón de voleibol, Náufrago), Sr. Cara de Papa (Toy Story) y Sonic (erizo).",
+						"confidence": 0.82,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.82,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"🚴",
+							"🏄",
+							"🚣",
+							"🧗",
+							"🏐"
+						],
+						"apparentCategory": "Deportes",
+						"whyRejected": "Son cinco. El voleibol es el único que muestra un objeto y no a una persona, y hace falta como Wilson en el grupo de personajes."
+					},
+					{
+						"words": [
+							"🌰",
+							"🍂",
+							"🦔",
+							"🪵"
+						],
+						"apparentCategory": "Otoño / bosque",
+						"whyRejected": "Dejaría ⛄, 🫒, 🏐 y 🥔 juntos. La aceituna no es un personaje tan reconocible como los otros tres; solo cabría forzando a Olivia, de Popeye."
+					},
+					{
+						"words": [
+							"🌰",
+							"🫒",
+							"🍐",
+							"🥔"
+						],
+						"apparentCategory": "Alimentos de origen vegetal",
+						"whyRejected": "La pera hace falta en boxeo y la papa en personajes; sin castaña ni aceituna, las hojas y el tronco quedan sin grupo."
+					},
+					{
+						"words": [
+							"🌰",
+							"🫒",
+							"🍐",
+							"🍂",
+							"🪵"
+						],
+						"apparentCategory": "Cosas que vienen de un árbol",
+						"whyRejected": "Son cinco. La pera es la cuarta entrada necesaria para el grupo de boxeo."
+					},
+					{
+						"words": [
+							"🐓",
+							"🪰",
+							"🦔"
+						],
+						"apparentCategory": "Animales",
+						"whyRejected": "Solo hay tres animales; gallo y mosca son categorías de peso del boxeo."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "🌰",
+						"reason": "La castaña es poco cotidiana en buena parte de Latinoamérica y el glifo puede leerse como avellana o bellota."
+					},
+					{
+						"word": "🍐",
+						"reason": "La fruta es común, pero su sentido de aparato de boxeo exige cierto conocimiento del deporte."
+					}
+				],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "El punto más delicado es el erizo frente a la aceituna: una lectura otoñal (🌰🍂🦔🪵) compite con la de árbol, pero deja un grupo de personajes débil. El tronco también podría sugerir a Groot o Pinocho. 🚣 puede leerse como remo, remero o bote."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Gente que se ejercita al aire libre",
+						"solverCategory": "Personas practicando un deporte",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Vienen de un árbol",
+						"solverCategory": "Cosas que vienen de un árbol",
+						"solverConfidence": 0.8,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Su nombre significa otra cosa arriba del ring",
+						"solverCategory": "Términos de boxeo",
+						"solverConfidence": 0.93,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "blue",
+						"category": "En el cine, uno de ellos es un personaje con nombre propio",
+						"solverCategory": "Personajes famosos del cine",
+						"solverConfidence": 0.82,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "obscure-word",
+						"difficulty": "green",
+						"words": [
+							"🌰"
+						],
+						"reason": "La castaña es poco cotidiana en buena parte de Latinoamérica y el glifo puede leerse como avellana o bellota."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"🍐"
+						],
+						"reason": "La fruta es común, pero su sentido de aparato de boxeo exige cierto conocimiento del deporte."
+					}
+				],
+				"solverConfidence": 0.82,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1326,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 8078
+				},
+				"costUsd": 0.091586,
+				"latencyMs": 12007,
+				"requestId": "14ee94cf-0933-4e1d-89ab-69c65cc6b9e1",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 91,
+					"solutionUniqueness": 88,
+					"misdirectionQuality": 84,
+					"categoryOriginality": 86,
+					"difficultyProgression": 82,
+					"vocabularyAccessibility": 86
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Strong puzzle; all four groups can stay. The blind solver recovered the exact partition and found no second complete solution.\n\nUniqueness: 🍐 also comes from a tree and 🐓 could be a film character (Heihei), but neither can move, because boxing has only 🍐, 🪝, 🪰 and 🐓. The autumn reading 🌰 🍂 🦔 🪵 would leave 🫒 among the film characters, which only works by forcing Olivia from Popeye, so it is a decoy and not a solution.\n\nYellow: clear and accessible. 🏐 is a fair decoy because the category asks for people.\n\nGreen: sound. 🌰 is the weakest tile: castaña is not an everyday food in much of Latin America, and the glyph can be read as avellana or bellota. All of those readings still come from a tree, so the group holds. If you revise, a more familiar tree product would be better, provided it does not fit another group.\n\nBlue: Wilson, Señor Cara de Papa, Sonic and Olaf are widely known. The title 'En el cine, uno de ellos es un personaje con nombre propio' is clumsy and loose, since 🐓 and even 🪵 (Groot) could be argued. Prefer something tighter such as 'También son un personaje famoso del cine'. This group's link to the outdoor subject is the thinnest, through its pictures only.\n\nPurple: the best group. Gancho, mosca, gallo and pera are all genuine boxing senses, and mixing a punch, a piece of equipment and two weights avoids a flat list. Pera is the least known sense, but the other three carry the pattern.\n\nProgression: the solver rated boxing easier (blue) and the film characters harder (purple). Consider swapping those two colors, although the current order respects the brief's preference for a name-based purple.\n\nBefore publishing, check how 🌰, 🧗 and 🪝 render at 36 pixels."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 91,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 84,
+					"categoryOriginality": 86,
+					"difficultyProgression": 82,
+					"vocabularyAccessibility": 86
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 89.3,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 40736,
+				"cacheReadInputTokens": 10386,
+				"cacheCreationInputTokens": 20410
+			},
+			"costUsd": 0.980102,
+			"latencyMs": 374365
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1665,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1460
+					},
+					"costUsd": 0.045477,
+					"latencyMs": 16307,
+					"requestId": "1542c5c8-1900-46dd-a352-5510d082c9ec",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Salen a que les dé el sol y vuelven con los músculos adoloridos."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Vienen de donde cuelgas la hamaca y te echas a la sombra."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "A oscuras y con palomitas, es fácil tomarles cariño."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Di en voz alta lo que ves, como si narraras una noche de guantes y campana."
+					}
+				],
+				"rejected": [
+					{
+						"difficulty": "green",
+						"clue": "Vienen de donde cuelgas la hamaca y te echas a la sombra.",
+						"issues": [
+							"says \"Vienen\", which gives away the category \"Vienen de un árbol\""
+						]
+					}
+				]
+			},
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 3,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 726,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1835
+					},
+					"costUsd": 0.029697,
+					"latencyMs": 7946,
+					"requestId": "b7d1dfbe-3488-498c-a0ca-e9cc8e45e7b4",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "green",
+						"clue": "Crecieron sin dar un solo paso, entre nidos y ardillas."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 4,
+			"outputTokens": 2391,
+			"cacheReadInputTokens": 4894,
+			"cacheCreationInputTokens": 3295
+		},
+		"costUsd": 0.075174,
+		"latencyMs": 24253
+	}
+}

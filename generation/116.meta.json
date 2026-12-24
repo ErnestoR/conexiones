@@ -1,0 +1,486 @@
+{
+	"id": 116,
+	"createdAt": "2026-12-24T19:31:16.311Z",
+	"runId": "2026-12-24T19-29-46Z-lsxq",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "3496486883b483e498301706d559c6a33b3530d6c7f498338d02b3ce2ae250fd"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 10,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 20
+			},
+			"misdirection": {
+				"nearMiss": 1,
+				"falseGroup": 0,
+				"ambiguous": 2,
+				"reinterpretation": 0,
+				"crossGroup": 1
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50,
+					"difficultyProgression": 60,
+					"vocabularyAccessibility": 70
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 99,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 10390,
+			"cacheReadInputTokens": 8714,
+			"cacheCreationInputTokens": 14785
+		},
+		"costUsd": 0.327847,
+		"latencyMs": 89625
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T19:29:46.665Z",
+			"finishedAt": "2026-12-24T19:31:09.449Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 8394,
+					"cacheReadInputTokens": 4213,
+					"cacheCreationInputTokens": 12928
+				},
+				"costUsd": 0.272155,
+				"latencyMs": 72307,
+				"requestId": "b56cc4a6-d879-4758-ac67-724285da630f",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Cartero",
+					"Patito",
+					"Comercial",
+					"Cloro",
+					"Becerro",
+					"Médico",
+					"Trampolín",
+					"Sobre",
+					"Deportivo",
+					"Buzón",
+					"Cachorro",
+					"Salvavidas",
+					"Estampilla",
+					"Histórico",
+					"Tobogán",
+					"Potrillo"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Crías de animales",
+						"mechanic": "Categoría semántica concreta",
+						"words": [
+							"Cachorro",
+							"Becerro",
+							"Potrillo",
+							"Patito"
+						],
+						"explanation": "Son animales pequeños: el cachorro es la cría del perro, el becerro de la vaca, el potrillo de la yegua y el patito de la pata."
+					},
+					{
+						"difficulty": "green",
+						"category": "En la alberca",
+						"mechanic": "Cosas y personas que se encuentran en un mismo lugar",
+						"words": [
+							"Trampolín",
+							"Tobogán",
+							"Cloro",
+							"Salvavidas"
+						],
+						"explanation": "En una alberca saltas del trampolín, te deslizas por el tobogán, el cloro limpia el agua y el salvavidas cuida a todos."
+					},
+					{
+						"difficulty": "blue",
+						"category": "En el correo",
+						"mechanic": "Elementos que comparten un contexto",
+						"words": [
+							"Cartero",
+							"Buzón",
+							"Estampilla",
+							"Sobre"
+						],
+						"explanation": "Para mandar una carta la metes en un sobre, le pegas una estampilla y la dejas en el buzón; el cartero la entrega."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Centro ___",
+						"mechanic": "Completar una expresión muy común",
+						"words": [
+							"Comercial",
+							"Histórico",
+							"Médico",
+							"Deportivo"
+						],
+						"explanation": "Todas completan un lugar conocido de la ciudad: centro comercial, centro histórico, centro médico y centro deportivo."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Profesiones",
+						"words": [
+							"Cartero",
+							"Médico",
+							"Salvavidas"
+						],
+						"type": "near-miss",
+						"explanation": "Los tres son trabajos, pero no hay un cuarto en el tablero. El cartero va en el correo, el salvavidas en la alberca y médico completa «centro médico»."
+					},
+					{
+						"apparentCategory": "En la alberca",
+						"words": [
+							"Patito"
+						],
+						"type": "ambiguous",
+						"explanation": "Hace pensar en el patito de hule o en el inflable que flota en el agua, pero aquí es la cría de la pata: sin él, las crías se quedan en tres."
+					},
+					{
+						"apparentCategory": "En la alberca",
+						"words": [
+							"Deportivo"
+						],
+						"type": "ambiguous",
+						"explanation": "Nadar es un deporte y muchos deportivos tienen alberca, pero la palabra completa la expresión «centro deportivo»."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.95,
+					"editorialNotes": "Tablero de nivel fácil con vocabulario cotidiano. El único trío engañoso es el de las profesiones (Cartero, Médico, Salvavidas), con una palabra en cada uno de tres grupos y sin cuarto miembro posible. Patito y Deportivo coquetean con la alberca, pero sin ellos sus propios grupos quedan incompletos, porque ninguna otra palabra es una cría ni completa de forma natural «Centro ___». Se revisaron particiones alternativas y no se encontró otra solución completa. Solo se repite una palabra de tableros anteriores: Salvavidas."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:116:1",
+			"board": [
+				"Trampolín",
+				"Médico",
+				"Tobogán",
+				"Becerro",
+				"Potrillo",
+				"Buzón",
+				"Sobre",
+				"Cachorro",
+				"Estampilla",
+				"Histórico",
+				"Comercial",
+				"Cloro",
+				"Cartero",
+				"Deportivo",
+				"Patito",
+				"Salvavidas"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1376,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 762
+				},
+				"costUsd": 0.034035,
+				"latencyMs": 10457,
+				"requestId": "3c8c7c26-cc33-41f8-9840-ce7d0d5cf4a9",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"BUZÓN",
+							"SOBRE",
+							"ESTAMPILLA",
+							"CARTERO"
+						],
+						"category": "Correo postal",
+						"explanation": "Elementos y personas relacionados con el envío de cartas.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"BECERRO",
+							"POTRILLO",
+							"CACHORRO",
+							"PATITO"
+						],
+						"category": "Crías de animales",
+						"explanation": "Cada palabra nombra a un animal joven: vaca, caballo, perro (u otros mamíferos) y pato.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"TRAMPOLÍN",
+							"TOBOGÁN",
+							"CLORO",
+							"SALVAVIDAS"
+						],
+						"category": "Cosas que hay en una alberca",
+						"explanation": "Elementos o personas típicos de una alberca o piscina.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"MÉDICO",
+							"HISTÓRICO",
+							"COMERCIAL",
+							"DEPORTIVO"
+						],
+						"category": "Centro ___",
+						"explanation": "Todas completan una expresión común: centro médico, centro histórico, centro comercial, centro deportivo.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"PATITO",
+							"TRAMPOLÍN",
+							"TOBOGÁN",
+							"SALVAVIDAS"
+						],
+						"apparentCategory": "Cosas de alberca (patito inflable o de hule)",
+						"whyRejected": "Sin PATITO, las crías quedan en tres (BECERRO, POTRILLO, CACHORRO) y CLORO no tiene otro grupo."
+					},
+					{
+						"words": [
+							"MÉDICO",
+							"CARTERO",
+							"SALVAVIDAS"
+						],
+						"apparentCategory": "Profesiones u oficios",
+						"whyRejected": "Solo hay tres claras; COMERCIAL como vendedor es uso sobre todo de España, y cada una es necesaria en otro grupo."
+					},
+					{
+						"words": [
+							"TRAMPOLÍN",
+							"TOBOGÁN",
+							"DEPORTIVO"
+						],
+						"apparentCategory": "Juegos, parque o deporte",
+						"whyRejected": "No hay una cuarta entrada con la misma regla, y DEPORTIVO es necesario para «Centro ___»."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Tablero limpio con partición única. PATITO es un diminutivo que funciona como nombre de cría, algo menos léxico que BECERRO o POTRILLO, pero natural. Vocabulario adecuado para México y Latinoamérica."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "blue",
+						"category": "En el correo",
+						"solverCategory": "Correo postal",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Crías de animales",
+						"solverCategory": "Crías de animales",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "En la alberca",
+						"solverCategory": "Cosas que hay en una alberca",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Centro ___",
+						"solverCategory": "Centro ___",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 99,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 9770,
+				"cacheReadInputTokens": 6267,
+				"cacheCreationInputTokens": 13690
+			},
+			"costUsd": 0.30619,
+			"latencyMs": 82764
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 620,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1095
+					},
+					"costUsd": 0.021657,
+					"latencyMs": 6861,
+					"requestId": "4083d63f-cfb1-4412-bbac-1dab1e0addfc",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Todavía les falta crecer, y su mamá no anda lejos."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Te los encuentras donde se antoja pasar un día de mucho calor."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Así llegaban las noticias de lejos cuando nadie tenía celular."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "A todos les falta la misma palabra delante, y está justo en medio de todo."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 620,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1095
+		},
+		"costUsd": 0.021657,
+		"latencyMs": 6861
+	}
+}

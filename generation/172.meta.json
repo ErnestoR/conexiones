@@ -1,0 +1,776 @@
+{
+	"id": 172,
+	"createdAt": "2026-12-24T21:59:27.756Z",
+	"runId": "2026-12-24T21-51-59Z-q0i8",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "fa1a5846b0c718ca8e4cec0bfe7b9cb80ab109f543ffd874c12c46be80b5e3d1"
+		},
+		"subject": {
+			"text": "everyday life in Mexico, in the widest sense. There is no single setting: the four groups may come from anywhere and need nothing else in common, so choose them as freely as for an ordinary puzzle. Three limits. Never use the fill-in \"___ de Pascua\": \"flor de Pascua\" is not said in Mexico, where that plant is a nochebuena. No group of names that hide a short word. Every phrase must be one that people in Mexico say. Keep every category title under 40 characters.",
+			"theme": null,
+			"promptVersion": "v1",
+			"promptSha256": "89e2e62e7fa1550d5d1eb290d902642c0bef008808934f7358f926ab76ba84be"
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 87.3,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 48235,
+			"cacheReadInputTokens": 12833,
+			"cacheCreationInputTokens": 25175
+		},
+		"costUsd": 1.168699,
+		"latencyMs": 448079
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T21:51:59.651Z",
+			"finishedAt": "2026-12-24T21:59:10.796Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 39731,
+					"cacheReadInputTokens": 6164,
+					"cacheCreationInputTokens": 13747
+				},
+				"costUsd": 0.905837,
+				"latencyMs": 367788,
+				"requestId": "4ff663d5-62d4-4b1f-ba33-4a0d815cf268",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"👰",
+					"📐",
+					"🧴",
+					"👶",
+					"🧷",
+					"🎓",
+					"🛤",
+					"📓",
+					"🏝",
+					"🖌",
+					"👸",
+					"🩻",
+					"💍",
+					"🧵",
+					"📎",
+					"🪸"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Se venden en la papelería",
+						"mechanic": "Categoría semántica: artículos que se compran en un mismo negocio",
+						"words": [
+							"📎",
+							"📐",
+							"📓",
+							"🖌"
+						],
+						"explanation": "Clip, escuadra, cuaderno (o libreta) y pincel: las compras de siempre en la papelería de la esquina."
+					},
+					{
+						"difficulty": "green",
+						"category": "Representan una fiesta con padrinos",
+						"mechanic": "Asociación cultural: cada imagen representa una celebración familiar",
+						"words": [
+							"👶",
+							"👸",
+							"💍",
+							"🎓"
+						],
+						"explanation": "El bebé representa el bautizo; la quinceañera (o princesa, por su corona), los XV años; el anillo, la boda; y el birrete, la graduación. En México, las cuatro fiestas llevan padrinos."
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ dental",
+						"mechanic": "Completar la expresión: el nombre de la imagen va antes de «dental»",
+						"words": [
+							"🧷",
+							"🧴",
+							"🩻",
+							"🧵"
+						],
+						"explanation": "Seguro dental, crema dental, radiografía dental e hilo dental. El seguro (también llamado alfiler de seguridad) se vuelve una póliza, y la crema (o loción) se vuelve pasta de dientes."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Son anagramas de otra palabra",
+						"mechanic": "Anagramas: se reordenan todas las letras del nombre, sin contar los acentos",
+						"words": [
+							"👰",
+							"🏝",
+							"🪸",
+							"🛤"
+						],
+						"explanation": "Al reordenar todas sus letras aparece otra palabra: novia es avión, isla es lisa, coral es calor (o claro) y vías (las del tren) es visa."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Protagonistas de una fiesta familiar",
+						"words": [
+							"👶",
+							"👸",
+							"👰",
+							"🎓"
+						],
+						"type": "false-group",
+						"explanation": "Bautizo, XV años, boda y graduación: parece perfecto con la novia. Pero entonces el anillo, que ya representa la boda, se queda sin grupo, y a los anagramas les falta su cuarta palabra."
+					},
+					{
+						"apparentCategory": "Cosas de la escuela",
+						"words": [
+							"📓",
+							"📐",
+							"🖌",
+							"🎓"
+						],
+						"type": "false-group",
+						"explanation": "El birrete parece completar los útiles, pero no se compra en la papelería. Si se va con ellos, el clip queda sin lugar y la graduación desaparece de las fiestas con padrinos."
+					},
+					{
+						"apparentCategory": "Sirven para sujetar o unir",
+						"words": [
+							"📎",
+							"🧷",
+							"🧵"
+						],
+						"type": "near-miss",
+						"explanation": "Clip, seguro e hilo mantienen cosas unidas, pero no hay una cuarta imagen que lo haga. El clip va a la papelería y los otros dos completan «___ dental»."
+					},
+					{
+						"apparentCategory": "Vacaciones en la playa",
+						"words": [
+							"🏝",
+							"🪸",
+							"🧴"
+						],
+						"type": "near-miss",
+						"explanation": "Isla, coral y una botella que parece bloqueador evocan el mar, pero falta la cuarta. La crema va con «dental»; la isla y el coral son anagramas."
+					},
+					{
+						"apparentCategory": "Fiesta con padrinos o anagrama",
+						"words": [
+							"👰"
+						],
+						"type": "ambiguous",
+						"explanation": "La novia también representa una boda con padrinos, pero ese grupo ya tiene sus cuatro con el anillo. Sin ella, los anagramas no se completan."
+					},
+					{
+						"apparentCategory": "Escuela o fiesta",
+						"words": [
+							"🎓"
+						],
+						"type": "ambiguous",
+						"explanation": "El birrete recuerda a la escuela, junto al cuaderno y la escuadra, pero aquí representa la fiesta de graduación."
+					},
+					{
+						"apparentCategory": "Playa, cuidado de la piel o dentista",
+						"words": [
+							"🧴"
+						],
+						"type": "ambiguous",
+						"explanation": "La crema puede pensarse como bloqueador para la isla o como loción, pero su lugar está en «crema dental»."
+					},
+					{
+						"apparentCategory": "Costura o dentista",
+						"words": [
+							"🧵"
+						],
+						"type": "ambiguous",
+						"explanation": "El hilo hace pensar en costura junto al seguro, pero no hay más piezas de costura: ambos completan «___ dental»."
+					},
+					{
+						"apparentCategory": "Objeto para prender ropa",
+						"words": [
+							"🧷"
+						],
+						"type": "reinterpretation",
+						"explanation": "El seguro deja de ser el objeto que prende la ropa y se lee como el contrato que cubre gastos: seguro dental."
+					},
+					{
+						"apparentCategory": "Una boda",
+						"words": [
+							"👰",
+							"💍"
+						],
+						"type": "red-herring",
+						"explanation": "La novia y el anillo parecen inseparables, pero solo uno representa la boda. El anillo se queda en la fiesta y la novia se convierte en avión."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.86,
+					"editorialNotes": "Se comparó cada imagen con las cuatro categorías. Isla, coral y vías solo caben en los anagramas, que necesitan una cuarta palabra. También admiten anagrama cuaderno (educaron) y seguro (ruegos), pero no pueden moverse: la papelería y «___ dental» tienen exactamente cuatro candidatas cada una. La novia también cabe en las fiestas con padrinos, pero si se queda ahí sobra bebé, quinceañera, anillo o birrete, y ninguno cabe en otro grupo. Por eso la solución es única. Se descartó incluir al novio porque es anagrama de ovino y podría intercambiarse con la novia. Solo se repiten dos pictogramas de rompecabezas anteriores: anillo e hilo. Punto por vigilar: conviene revisar a 36 píxeles las tres figuras con rostro, que se distinguen por el velo, la corona y la cabeza de bebé."
+				},
+				"labels": [
+					{
+						"glyph": "👰",
+						"label": "novia"
+					},
+					{
+						"glyph": "📐",
+						"label": "escuadra"
+					},
+					{
+						"glyph": "🧴",
+						"label": "crema"
+					},
+					{
+						"glyph": "👶",
+						"label": "bebé"
+					},
+					{
+						"glyph": "🧷",
+						"label": "seguro"
+					},
+					{
+						"glyph": "🎓",
+						"label": "birrete"
+					},
+					{
+						"glyph": "🛤",
+						"label": "vías"
+					},
+					{
+						"glyph": "📓",
+						"label": "cuaderno"
+					},
+					{
+						"glyph": "🏝",
+						"label": "isla"
+					},
+					{
+						"glyph": "🖌",
+						"label": "pincel"
+					},
+					{
+						"glyph": "👸",
+						"label": "quinceañera"
+					},
+					{
+						"glyph": "🩻",
+						"label": "radiografía"
+					},
+					{
+						"glyph": "💍",
+						"label": "anillo"
+					},
+					{
+						"glyph": "🧵",
+						"label": "hilo"
+					},
+					{
+						"glyph": "📎",
+						"label": "clip"
+					},
+					{
+						"glyph": "🪸",
+						"label": "coral"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:172:1",
+			"board": [
+				"🎓",
+				"🧷",
+				"🛤",
+				"📎",
+				"👰",
+				"🪸",
+				"🩻",
+				"🖌",
+				"🧴",
+				"💍",
+				"📓",
+				"🧵",
+				"📐",
+				"👸",
+				"👶",
+				"🏝"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 4238,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 760
+				},
+				"costUsd": 0.091259,
+				"latencyMs": 38293,
+				"requestId": "8b0bb096-bd8b-4a2a-9a93-368c3607ea42",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"📎",
+							"🖌",
+							"📓",
+							"📐"
+						],
+						"category": "Útiles escolares / artículos de papelería",
+						"explanation": "Clip, pincel, cuaderno y escuadra: todos se compran en una papelería.",
+						"confidence": 0.93,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🎓",
+							"💍",
+							"👸",
+							"👶"
+						],
+						"category": "Celebraciones y eventos de la vida",
+						"explanation": "Cada dibujo evoca un festejo: graduación (birrete), compromiso o boda (anillo), XV años (princesa) y baby shower o bautizo (bebé).",
+						"confidence": 0.68,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🧷",
+							"🩻",
+							"🧴",
+							"🧵"
+						],
+						"category": "___ dental",
+						"explanation": "Seguro dental, radiografía dental, crema dental e hilo dental.",
+						"confidence": 0.94,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"🛤",
+							"🪸",
+							"👰",
+							"🏝"
+						],
+						"category": "Anagramas (el nombre reordenado forma otra palabra)",
+						"explanation": "Vía → IVA; coral → calor/claro; novia → avión; isla → lisa.",
+						"confidence": 0.66,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.66,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"👰",
+							"🎓",
+							"👸",
+							"👶"
+						],
+						"apparentCategory": "Celebraciones (boda, graduación, XV años, bautizo)",
+						"whyRejected": "Es un grupo muy natural, pero deja 🛤, 🪸, 💍 y 🏝 sin una regla común que haya podido encontrar. Novia sí tiene anagrama (avión) y anillo no."
+					},
+					{
+						"words": [
+							"👰",
+							"💍",
+							"👸"
+						],
+						"apparentCategory": "Boda / cuento de hadas",
+						"whyRejected": "No hay un cuarto elemento claro y los tres se necesitan en otros grupos."
+					},
+					{
+						"words": [
+							"🏝",
+							"🪸",
+							"🧴"
+						],
+						"apparentCategory": "Playa y mar (isla, coral, bloqueador)",
+						"whyRejected": "Falta un cuarto elemento; 🧴 se necesita como crema dental."
+					},
+					{
+						"words": [
+							"🧷",
+							"🧵",
+							"📎"
+						],
+						"apparentCategory": "Costura / objetos para sujetar",
+						"whyRejected": "Solo hay tres; seguro e hilo completan «___ dental» y clip va con la papelería."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "🛤",
+						"reason": "El nombre es ambiguo: vía, vías, riel, rieles o ferrocarril. El anagrama solo funciona con «vía»."
+					},
+					{
+						"word": "🧷",
+						"reason": "En México es «seguro», pero en otros países se dice imperdible, gancho o alfiler de gancho, y entonces no funciona «seguro dental»."
+					},
+					{
+						"word": "🧴",
+						"reason": "Puede leerse como loción, crema, bloqueador o champú."
+					},
+					{
+						"word": "👸",
+						"reason": "Puede leerse como princesa, reina o quinceañera."
+					}
+				],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"🧴"
+						],
+						"reason": "«Crema dental» es natural en Latinoamérica, aunque en México es más común «pasta de dientes»; además, el dibujo muestra un frasco de loción y no un tubo."
+					}
+				],
+				"invalidCategories": [
+					{
+						"words": [
+							"🛤",
+							"🪸",
+							"👰",
+							"🏝"
+						],
+						"category": "Anagramas",
+						"reason": "La regla es válida, pero algo débil: vía → IVA da una sigla, y novia → avión y vía → IVA exigen ignorar las tildes."
+					},
+					{
+						"words": [
+							"🎓",
+							"💍",
+							"👸",
+							"👶"
+						],
+						"category": "Celebraciones",
+						"reason": "👰 (boda) cumple la regla igual de bien, así que hay cinco candidatos; solo el grupo de anagramas resuelve la ambigüedad."
+					}
+				],
+				"notes": "Los grupos de papelería y «dental» son firmes. La duda principal es si 👰 o 💍 va en celebraciones; el anagrama novia → avión inclina la solución. El grupo de anagramas es inferido."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Se venden en la papelería",
+						"solverCategory": "Útiles escolares / artículos de papelería",
+						"solverConfidence": 0.93,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Representan una fiesta con padrinos",
+						"solverCategory": "Celebraciones y eventos de la vida",
+						"solverConfidence": 0.68,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ dental",
+						"solverCategory": "___ dental",
+						"solverConfidence": 0.94,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Son anagramas de otra palabra",
+						"solverCategory": "Anagramas (el nombre reordenado forma otra palabra)",
+						"solverConfidence": 0.66,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "invalid-category",
+						"difficulty": "purple",
+						"words": [
+							"🛤",
+							"🪸",
+							"👰",
+							"🏝"
+						],
+						"reason": "Anagramas: La regla es válida, pero algo débil: vía → IVA da una sigla, y novia → avión y vía → IVA exigen ignorar las tildes."
+					},
+					{
+						"kind": "invalid-category",
+						"difficulty": "green",
+						"words": [
+							"🎓",
+							"💍",
+							"👸",
+							"👶"
+						],
+						"reason": "Celebraciones: 👰 (boda) cumple la regla igual de bien, así que hay cinco candidatos; solo el grupo de anagramas resuelve la ambigüedad."
+					},
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "blue",
+						"words": [
+							"🧴"
+						],
+						"reason": "«Crema dental» es natural en Latinoamérica, aunque en México es más común «pasta de dientes»; además, el dibujo muestra un frasco de loción y no un tubo."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"🛤"
+						],
+						"reason": "El nombre es ambiguo: vía, vías, riel, rieles o ferrocarril. El anagrama solo funciona con «vía»."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "blue",
+						"words": [
+							"🧷"
+						],
+						"reason": "En México es «seguro», pero en otros países se dice imperdible, gancho o alfiler de gancho, y entonces no funciona «seguro dental»."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "blue",
+						"words": [
+							"🧴"
+						],
+						"reason": "Puede leerse como loción, crema, bloqueador o champú."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "green",
+						"words": [
+							"👸"
+						],
+						"reason": "Puede leerse como princesa, reina o quinceañera."
+					}
+				],
+				"solverConfidence": 0.66,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2571,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 9201
+				},
+				"costUsd": 0.12547,
+				"latencyMs": 25040,
+				"requestId": "43b8487a-1510-4aa5-96bb-95bc53f1207e",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 85,
+					"solutionUniqueness": 74,
+					"misdirectionQuality": 86,
+					"categoryOriginality": 78,
+					"difficultyProgression": 84,
+					"vocabularyAccessibility": 87
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue"
+				],
+				"feedback": "Solid medium puzzle: the blind solver recovered all four groups. Keep yellow, blue and the green concept.\n\n1. Main risk, 👸 and 👰. 👸 is easily named \"reina\", and \"reina\" is an anagram of \"reían\" under the same accent-free rule. With that reading, 👸 and 👰 can trade places: 👶 👰 💍 🎓 all still represent a party with padrinos, and 👸 🏝 🪸 🛤 are all anagrams. I did not confirm this as a second solution because it represents the wedding twice and leaves out the XV años, while \"novia\"/\"avión\" is far more natural. The green title does not require four different parties, though, so the swap is not strictly excluded. Fix it by replacing 👸 with a XV años image whose name has no anagram, for example 👑 (corona), after retesting it against all four groups. That would also remove one of the three face tiles, which are hard to tell apart at 36 pixels. Alternatively, reword green so that each image must stand for a different party.\n\n2. Purple is valid: \"novia\"/\"avión\", \"isla\"/\"lisa\", \"coral\"/\"calor\" and \"vías\"/\"visa\" all use every letter. Its weak tile is 🛤, which can be named \"vía\", \"vías\", \"rieles\" or \"tren\", and the intended anagram needs the plural. The solver read \"vía\" and reached \"IVA\", an acronym. If you revise, prefer a picture with one obvious name and a common-word anagram. The group is also the least tied to everyday Mexican life, so an expression-based purple would be fresher, but this is optional.\n\n3. Blue is strong. \"Seguro dental\" gives a good change of meaning. 🧴 looks like a lotion bottle and \"pasta de dientes\" is more usual in Mexican speech, but \"crema dental\" is well known and the other three images carry the pattern.\n\n4. Misdirection meets the tier. 👶 👸 👰 🎓 is an excellent false group of four, supported by the fastening trio 📎 🧷 🧵 and the beach trio 🏝 🪸 🧴. Preserve these: if 👸 becomes 👑, the false group still works as 👶 👑 👰 🎓."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 85,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 86,
+					"categoryOriginality": 78,
+					"difficultyProgression": 84,
+					"vocabularyAccessibility": 87
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 87.3,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 46540,
+				"cacheReadInputTokens": 10386,
+				"cacheCreationInputTokens": 23708
+			},
+			"costUsd": 1.122566,
+			"latencyMs": 431121
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1695,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1467
+					},
+					"costUsd": 0.046133,
+					"latencyMs": 16958,
+					"requestId": "cbb66419-7cff-4d01-aa1b-e4603283e833",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "¿Quién no ha salido corriendo a comprar algo así porque la tarea era para mañana?"
+					},
+					{
+						"difficulty": "green",
+						"clue": "Cuatro días de abrazos y compadres, y uno de ellos cabe en un dedo."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "A sus nombres les falta una palabra que hace pensar en abrir bien la boca."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Baraja las letras de cada nombre: hasta la del velo puede salir volando."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1695,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1467
+		},
+		"costUsd": 0.046133,
+		"latencyMs": 16958
+	}
+}

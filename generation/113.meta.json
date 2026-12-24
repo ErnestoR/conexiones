@@ -1,0 +1,1878 @@
+{
+	"id": 113,
+	"createdAt": "2026-12-24T19:28:35.304Z",
+	"runId": "2026-12-24T19-18-20Z-veg5",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "fa1a5846b0c718ca8e4cec0bfe7b9cb80ab109f543ffd874c12c46be80b5e3d1"
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 3,
+		"acceptedAttempt": 3,
+		"finalScore": 89.2,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 16,
+			"outputTokens": 68298,
+			"cacheReadInputTokens": 26773,
+			"cacheCreationInputTokens": 57213
+		},
+		"costUsd": 1.829084,
+		"latencyMs": 614840
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T19:18:20.422Z",
+			"finishedAt": "2026-12-24T19:21:10.781Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 19340,
+					"cacheReadInputTokens": 5294,
+					"cacheCreationInputTokens": 8306
+				},
+				"costUsd": 0.454315,
+				"latencyMs": 170338,
+				"requestId": "8f04b0d5-2843-42c9-b6ad-4e73e3a4ae31",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"🪵",
+					"🥩",
+					"🪶",
+					"✏",
+					"🌽",
+					"🐚",
+					"💄",
+					"🦴",
+					"🎀",
+					"🧼",
+					"🧅",
+					"🍺",
+					"🖍",
+					"🪰",
+					"🥤",
+					"🔩"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Para la carne asada",
+						"mechanic": "Categoría semántica: comida y bebida de una misma reunión",
+						"words": [
+							"🥩",
+							"🌽",
+							"🍺",
+							"🥤"
+						],
+						"explanation": "Bistec (o carne) y elote (o maíz) para el asador; cerveza y refresco (o gaseosa) para acompañar."
+					},
+					{
+						"difficulty": "green",
+						"category": "Se hacen más chicos de tanto usarlos",
+						"mechanic": "Atributo compartido: objetos que se gastan con el uso",
+						"words": [
+							"✏",
+							"🖍",
+							"💄",
+							"🧼"
+						],
+						"explanation": "El lápiz se acorta cada vez que le sacas punta, el crayón (o crayola) se gasta al colorear, el labial (o lápiz labial) baja con cada retoque y el jabón se achica con cada lavada."
+					},
+					{
+						"difficulty": "blue",
+						"category": "También son formas de pasta",
+						"mechanic": "Doble significado: el nombre del dibujo también nombra una pasta",
+						"words": [
+							"🎀",
+							"🐚",
+							"🪶",
+							"🔩"
+						],
+						"explanation": "Moño (también lazo o corbata), concha, pluma y tornillo son nombres de pastas que encuentras en cualquier supermercado."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Con ellos termina un refrán",
+						"mechanic": "Expresión por completar: el nombre del dibujo es la última palabra de un refrán",
+						"words": [
+							"🪰",
+							"🧅",
+							"🦴",
+							"🪵"
+						],
+						"explanation": "Mosca: «En boca cerrada no entran moscas». Cebolla: «Contigo, pan y cebolla». Hueso: «A otro perro con ese hueso». Leña (el dibujo también puede llamarse tronco): «Del árbol caído todos hacen leña»."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Para escribir, dibujar o pintar",
+						"words": [
+							"✏",
+							"🖍",
+							"💄",
+							"🪶"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro dejan trazo o color, y la pluma es un clásico para escribir. Pero sin la pluma, las formas de pasta se quedan con solo tres, y el jabón se queda sin grupo."
+					},
+					{
+						"apparentCategory": "Lo que pones en el asador",
+						"words": [
+							"🥩",
+							"🌽",
+							"🧅",
+							"🪵"
+						],
+						"type": "false-group",
+						"explanation": "Carne, elote, cebolla y leña arman una parrillada, pero la cebolla y la leña hacen falta para cerrar sus refranes, y la cerveza y el refresco no caben en otro grupo."
+					},
+					{
+						"apparentCategory": "Restos de animales que hallas en la naturaleza",
+						"words": [
+							"🦴",
+							"🐚",
+							"🪶"
+						],
+						"type": "near-miss",
+						"explanation": "Hueso, concha y pluma parecen una colección de naturalista, pero no hay un cuarto resto: la concha y la pluma son pastas, y el hueso cierra un refrán."
+					},
+					{
+						"apparentCategory": "En la carpintería",
+						"words": [
+							"🔩",
+							"✏",
+							"🪵"
+						],
+						"type": "near-miss",
+						"explanation": "Tornillo, lápiz y madera sugieren un taller, pero falta la cuarta pieza y cada uno pertenece a un grupo distinto."
+					},
+					{
+						"apparentCategory": "Para arreglarse antes de salir",
+						"words": [
+							"🎀",
+							"💄",
+							"🧼"
+						],
+						"type": "near-miss",
+						"explanation": "Moño, labial y jabón sirven para arreglarse, pero no hay un cuarto artículo y el moño es una forma de pasta."
+					},
+					{
+						"apparentCategory": "Para escribir / restos de animales / formas de pasta",
+						"words": [
+							"🪶"
+						],
+						"type": "ambiguous",
+						"explanation": "La pluma puede ser de ave, instrumento para escribir o pasta."
+					},
+					{
+						"apparentCategory": "Carne asada / se gasta al usarse / refranes",
+						"words": [
+							"🪵"
+						],
+						"type": "ambiguous",
+						"explanation": "La leña sirve para el asador y se consume al usarla, pero su lugar está al final de un refrán."
+					},
+					{
+						"apparentCategory": "Carne asada / refranes",
+						"words": [
+							"🧅"
+						],
+						"type": "ambiguous",
+						"explanation": "La cebolla asada es un clásico de la parrilla, pero aquí completa «Contigo, pan y…»."
+					},
+					{
+						"apparentCategory": "Restos de animales / carne asada / refranes",
+						"words": [
+							"🦴"
+						],
+						"type": "ambiguous",
+						"explanation": "El hueso podría ser un hallazgo en la naturaleza o la sobra de la carne asada, pero es el final de «A otro perro con ese…»."
+					},
+					{
+						"apparentCategory": "Restos de animales / pan dulce / formas de pasta",
+						"words": [
+							"🐚"
+						],
+						"type": "ambiguous",
+						"explanation": "La concha recuerda al mar y también al pan dulce, pero aquí es una pasta."
+					},
+					{
+						"apparentCategory": "Ferretería",
+						"words": [
+							"🔩"
+						],
+						"type": "reinterpretation",
+						"explanation": "El tornillo parece una pieza de ferretería, pero hay que leerlo por su nombre: también es una pasta en espiral."
+					},
+					{
+						"apparentCategory": "La visita incómoda de la carne asada",
+						"words": [
+							"🪰"
+						],
+						"type": "red-herring",
+						"explanation": "La mosca ronda la comida al aire libre, pero su sitio está en «En boca cerrada no entran moscas»."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.86,
+					"editorialNotes": "La leña, la cebolla, el hueso y hasta la mosca caben en la escena de la carne asada, pero son los únicos cuatro dibujos que cierran un refrán conocido; bistec, elote, cerveza y refresco no cierran ninguno de uso común. La leña también se consume al usarse, pero moverla al grupo verde dejaría incompletos los refranes. Solo moño, concha, pluma y tornillo nombran pastas, lo que obliga a sacar la pluma del grupo de los trazos. El único ajuste gramatical es que «mosca» aparece en plural en su refrán. Se repiten dos pictogramas de tableros anteriores: elote y tornillo. No hay juego estructural de letras: el morado se basa en expresiones."
+				},
+				"labels": [
+					{
+						"glyph": "🪵",
+						"label": "leña"
+					},
+					{
+						"glyph": "🥩",
+						"label": "bistec"
+					},
+					{
+						"glyph": "🪶",
+						"label": "pluma"
+					},
+					{
+						"glyph": "✏",
+						"label": "lápiz"
+					},
+					{
+						"glyph": "🌽",
+						"label": "elote"
+					},
+					{
+						"glyph": "🐚",
+						"label": "concha"
+					},
+					{
+						"glyph": "💄",
+						"label": "labial"
+					},
+					{
+						"glyph": "🦴",
+						"label": "hueso"
+					},
+					{
+						"glyph": "🎀",
+						"label": "moño"
+					},
+					{
+						"glyph": "🧼",
+						"label": "jabón"
+					},
+					{
+						"glyph": "🧅",
+						"label": "cebolla"
+					},
+					{
+						"glyph": "🍺",
+						"label": "cerveza"
+					},
+					{
+						"glyph": "🖍",
+						"label": "crayón"
+					},
+					{
+						"glyph": "🪰",
+						"label": "mosca"
+					},
+					{
+						"glyph": "🥤",
+						"label": "refresco"
+					},
+					{
+						"glyph": "🔩",
+						"label": "tornillo"
+					}
+				]
+			},
+			"validation": {
+				"ok": false,
+				"issues": [
+					{
+						"code": "words-reused",
+						"words": [
+							"🌽",
+							"🎀",
+							"🔩"
+						],
+						"message": "3 entries were already used in earlier puzzles, and at most 2 may be: \"🌽 elote\" (#39, #61), \"🎀 moño\" (#36), \"🔩 tornillo\" (#51). Replace at least 1 of them."
+					}
+				]
+			},
+			"boardSeed": null,
+			"board": null,
+			"solver": null,
+			"solverOutput": null,
+			"reconciliation": null,
+			"judge": null,
+			"judgeOutput": null,
+			"score": null,
+			"decision": "rejected-structural",
+			"rejectionReasons": [
+				"[words-reused] 3 entries were already used in earlier puzzles, and at most 2 may be: \"🌽 elote\" (#39, #61), \"🎀 moño\" (#36), \"🔩 tornillo\" (#51). Replace at least 1 of them."
+			],
+			"feedback": "Your previous puzzle failed deterministic validation and was rejected before any editorial review. Fix every problem below.\n\n- [words-reused] 3 entries were already used in earlier puzzles, and at most 2 may be: \"🌽 elote\" (#39, #61), \"🎀 moño\" (#36), \"🔩 tornillo\" (#51). Replace at least 1 of them.\n\nReturn the complete revised puzzle (all 16 entries, four groups, misdirections and validation), not a diff.",
+			"usage": {
+				"inputTokens": 2,
+				"outputTokens": 19340,
+				"cacheReadInputTokens": 5294,
+				"cacheCreationInputTokens": 8306
+			},
+			"costUsd": 0.454315,
+			"latencyMs": 170338
+		},
+		{
+			"attempt": 2,
+			"startedAt": "2026-12-24T19:21:10.781Z",
+			"finishedAt": "2026-12-24T19:23:18.458Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 3,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 4203,
+					"cacheReadInputTokens": 5294,
+					"cacheCreationInputTokens": 11629
+				},
+				"costUsd": 0.178159,
+				"latencyMs": 31687,
+				"requestId": "7657a7b8-ec96-48e2-b082-9f498bfda001",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"🪵",
+					"🥩",
+					"🪶",
+					"✏",
+					"🍢",
+					"🐚",
+					"💄",
+					"🦴",
+					"🎀",
+					"🧼",
+					"🧅",
+					"🍺",
+					"🖍",
+					"🪰",
+					"🥤",
+					"🔩"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Para la carne asada",
+						"mechanic": "Categoría semántica: comida y bebida de una misma reunión",
+						"words": [
+							"🥩",
+							"🍢",
+							"🍺",
+							"🥤"
+						],
+						"explanation": "Bistec (o carne) y brocheta (también alambre o pincho) para el asador; cerveza y refresco (o gaseosa) para acompañar."
+					},
+					{
+						"difficulty": "green",
+						"category": "Se hacen más chicos de tanto usarlos",
+						"mechanic": "Atributo compartido: objetos que se gastan con el uso",
+						"words": [
+							"✏",
+							"🖍",
+							"💄",
+							"🧼"
+						],
+						"explanation": "El lápiz se acorta cada vez que le sacas punta, el crayón (o crayola) se gasta al colorear, el labial (o lápiz labial) baja con cada retoque y el jabón se achica con cada lavada."
+					},
+					{
+						"difficulty": "blue",
+						"category": "También son formas de pasta",
+						"mechanic": "Doble significado: el nombre del dibujo también nombra una pasta",
+						"words": [
+							"🎀",
+							"🐚",
+							"🪶",
+							"🔩"
+						],
+						"explanation": "Moño (también lazo o corbata), concha, pluma y tornillo son nombres de pastas que encuentras en cualquier supermercado."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Con ellos termina un refrán",
+						"mechanic": "Expresión por completar: el nombre del dibujo es la última palabra de un refrán",
+						"words": [
+							"🪰",
+							"🧅",
+							"🦴",
+							"🪵"
+						],
+						"explanation": "Mosca: «En boca cerrada no entran moscas». Cebolla: «Contigo, pan y cebolla». Hueso: «A otro perro con ese hueso». Leña (el dibujo también puede llamarse tronco): «Del árbol caído todos hacen leña»."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Para escribir, dibujar o pintar",
+						"words": [
+							"✏",
+							"🖍",
+							"💄",
+							"🪶"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro dejan trazo o color, y la pluma es un clásico para escribir. Pero sin la pluma, las formas de pasta se quedan con solo tres, y el jabón se queda sin grupo."
+					},
+					{
+						"apparentCategory": "Lo que pones en el asador",
+						"words": [
+							"🥩",
+							"🍢",
+							"🧅",
+							"🪵"
+						],
+						"type": "false-group",
+						"explanation": "Bistec, brocheta, cebolla y leña arman una parrillada, pero la cebolla y la leña hacen falta para cerrar sus refranes, y la cerveza y el refresco no caben en otro grupo."
+					},
+					{
+						"apparentCategory": "Restos de animales que hallas en la naturaleza",
+						"words": [
+							"🦴",
+							"🐚",
+							"🪶"
+						],
+						"type": "near-miss",
+						"explanation": "Hueso, concha y pluma parecen una colección de naturalista, pero no hay un cuarto resto: la concha y la pluma son pastas, y el hueso cierra un refrán."
+					},
+					{
+						"apparentCategory": "En la carpintería",
+						"words": [
+							"🔩",
+							"✏",
+							"🪵"
+						],
+						"type": "near-miss",
+						"explanation": "Tornillo, lápiz y madera sugieren un taller, pero falta la cuarta pieza y cada uno pertenece a un grupo distinto."
+					},
+					{
+						"apparentCategory": "Para arreglarse antes de salir",
+						"words": [
+							"🎀",
+							"💄",
+							"🧼"
+						],
+						"type": "near-miss",
+						"explanation": "Moño, labial y jabón sirven para arreglarse, pero no hay un cuarto artículo y el moño es una forma de pasta."
+					},
+					{
+						"apparentCategory": "Para escribir / restos de animales / formas de pasta",
+						"words": [
+							"🪶"
+						],
+						"type": "ambiguous",
+						"explanation": "La pluma puede ser de ave, instrumento para escribir o pasta."
+					},
+					{
+						"apparentCategory": "Carne asada / se gasta al usarse / refranes",
+						"words": [
+							"🪵"
+						],
+						"type": "ambiguous",
+						"explanation": "La leña sirve para el asador y se consume al usarla, pero su lugar está al final de un refrán."
+					},
+					{
+						"apparentCategory": "Carne asada / refranes",
+						"words": [
+							"🧅"
+						],
+						"type": "ambiguous",
+						"explanation": "La cebolla asada es un clásico de la parrilla, pero aquí completa «Contigo, pan y…»."
+					},
+					{
+						"apparentCategory": "Restos de animales / carne asada / refranes",
+						"words": [
+							"🦴"
+						],
+						"type": "ambiguous",
+						"explanation": "El hueso podría ser un hallazgo en la naturaleza o la sobra de la carne asada, pero es el final de «A otro perro con ese…»."
+					},
+					{
+						"apparentCategory": "Restos de animales / pan dulce / formas de pasta",
+						"words": [
+							"🐚"
+						],
+						"type": "ambiguous",
+						"explanation": "La concha recuerda al mar y también al pan dulce, pero aquí es una pasta."
+					},
+					{
+						"apparentCategory": "Ferretería",
+						"words": [
+							"🔩"
+						],
+						"type": "reinterpretation",
+						"explanation": "El tornillo parece una pieza de ferretería, pero hay que leerlo por su nombre: también es una pasta en espiral."
+					},
+					{
+						"apparentCategory": "La visita incómoda de la carne asada",
+						"words": [
+							"🪰"
+						],
+						"type": "red-herring",
+						"explanation": "La mosca ronda la comida al aire libre, pero su sitio está en «En boca cerrada no entran moscas»."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.86,
+					"editorialNotes": "Se sustituyó el elote por la brocheta, que conserva la escena de la carne asada y el falso grupo del asador. Quedan dos entradas repetidas de tableros anteriores, el máximo permitido: moño y tornillo. La leña, la cebolla, el hueso y hasta la mosca caben en la escena de la carne asada, pero son los únicos cuatro dibujos que cierran un refrán conocido; bistec, brocheta, cerveza y refresco no cierran ninguno de uso común. La leña también se consume al usarse, pero moverla al grupo verde dejaría incompletos los refranes. Solo moño, concha, pluma y tornillo nombran pastas, lo que obliga a sacar la pluma del grupo de los trazos. El único ajuste gramatical es que «mosca» aparece en plural en su refrán. No hay juego estructural de letras: el morado se basa en expresiones."
+				},
+				"labels": [
+					{
+						"glyph": "🪵",
+						"label": "leña"
+					},
+					{
+						"glyph": "🥩",
+						"label": "bistec"
+					},
+					{
+						"glyph": "🪶",
+						"label": "pluma"
+					},
+					{
+						"glyph": "✏",
+						"label": "lápiz"
+					},
+					{
+						"glyph": "🍢",
+						"label": "brocheta"
+					},
+					{
+						"glyph": "🐚",
+						"label": "concha"
+					},
+					{
+						"glyph": "💄",
+						"label": "labial"
+					},
+					{
+						"glyph": "🦴",
+						"label": "hueso"
+					},
+					{
+						"glyph": "🎀",
+						"label": "moño"
+					},
+					{
+						"glyph": "🧼",
+						"label": "jabón"
+					},
+					{
+						"glyph": "🧅",
+						"label": "cebolla"
+					},
+					{
+						"glyph": "🍺",
+						"label": "cerveza"
+					},
+					{
+						"glyph": "🖍",
+						"label": "crayón"
+					},
+					{
+						"glyph": "🪰",
+						"label": "mosca"
+					},
+					{
+						"glyph": "🥤",
+						"label": "refresco"
+					},
+					{
+						"glyph": "🔩",
+						"label": "tornillo"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:104:2",
+			"board": [
+				"🪵",
+				"🥩",
+				"🍺",
+				"🔩",
+				"🪰",
+				"🧼",
+				"🦴",
+				"🐚",
+				"🎀",
+				"🥤",
+				"💄",
+				"🧅",
+				"✏",
+				"🪶",
+				"🖍",
+				"🍢"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 8397,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 765
+				},
+				"costUsd": 0.174479,
+				"latencyMs": 75680,
+				"requestId": "0259eca8-f34b-46df-a472-a678fa91aad9",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🥩",
+							"🥤",
+							"🧅",
+							"🍢"
+						],
+						"category": "En una carne asada (parrillada)",
+						"explanation": "Carne, refresco, cebolla y brocheta: lo que se come y se bebe en una parrillada. La cerveza y la leña también encajan, pero se necesitan en otro grupo.",
+						"confidence": 0.65,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🧼",
+							"💄",
+							"✏",
+							"🖍"
+						],
+						"category": "Se gastan o se acortan con el uso",
+						"explanation": "Jabón, labial, lápiz y crayón se van haciendo más pequeños conforme se usan.",
+						"confidence": 0.7,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🔩",
+							"🐚",
+							"🎀",
+							"🪶"
+						],
+						"category": "Formas de pasta",
+						"explanation": "Tornillos, conchas, moños y plumas son nombres de pastas en México y Latinoamérica.",
+						"confidence": 0.82,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"🪵",
+							"🍺",
+							"🪰",
+							"🦴"
+						],
+						"category": "Si quitas una letra, queda otra palabra",
+						"explanation": "Tronco → trono, cerveza → cereza, mosca → moca, hueso → huso.",
+						"confidence": 0.5,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.55,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"✏",
+							"🪶",
+							"🖍",
+							"💄"
+						],
+						"apparentCategory": "Sirven para escribir, dibujar o pintar",
+						"whyRejected": "Es muy tentador, pero deja al jabón sin grupo claro y a la pasta sin su cuarta forma (pluma)."
+					},
+					{
+						"words": [
+							"🥩",
+							"🍺",
+							"🧅",
+							"🪵"
+						],
+						"apparentCategory": "Carne asada",
+						"whyRejected": "Hay seis candidatos (carne, cerveza, refresco, cebolla, brocheta, leña). La cerveza y el tronco son los que admiten quitar una letra."
+					},
+					{
+						"words": [
+							"🧼",
+							"🦴",
+							"🪰"
+						],
+						"apparentCategory": "Al cambiar una letra resultan en comida (jamón, queso, rosca)",
+						"whyRejected": "Falta un cuarto con la misma regla: cerveza → cereza quita una letra en vez de cambiarla."
+					},
+					{
+						"words": [
+							"🐚",
+							"🎀",
+							"🦴",
+							"🍢"
+						],
+						"apparentCategory": "Pan dulce mexicano (concha, moño, hueso, banderilla)",
+						"whyRejected": "Exige leer 🍢 como banderilla y deja sin conexión clara a tornillo, mosca y pluma."
+					},
+					{
+						"words": [
+							"🪰",
+							"🪶"
+						],
+						"apparentCategory": "Categorías de peso en el boxeo",
+						"whyRejected": "Solo hay dos entradas: peso mosca y peso pluma."
+					},
+					{
+						"words": [
+							"🦴",
+							"🪶",
+							"🐚",
+							"🥩"
+						],
+						"apparentCategory": "Partes o materiales de origen animal",
+						"whyRejected": "Categoría difusa que desarma la pasta y la parrillada."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "🍢",
+						"reason": "El pictograma representa oden japonés; puede leerse como brocheta, banderilla, pincho o alambre."
+					},
+					{
+						"word": "🪵",
+						"reason": "Nombre ambiguo: tronco, leña, leño o madera. La regla de quitar una letra depende de leerlo como tronco."
+					},
+					{
+						"word": "🔩",
+						"reason": "Muestra tornillo y tuerca; puede nombrarse tornillo, tuerca o perno."
+					},
+					{
+						"word": "🐚",
+						"reason": "Puede leerse como concha o caracol; ambos son formas de pasta."
+					},
+					{
+						"word": "🦴",
+						"reason": "El nombre es claro, pero huso, la palabra que resulta al quitar una letra, es poco cotidiana."
+					}
+				],
+				"unnaturalExpressions": [],
+				"invalidCategories": [
+					{
+						"words": [
+							"🪵",
+							"🍺",
+							"🪰",
+							"🦴"
+						],
+						"category": "Si quitas una letra, queda otra palabra",
+						"reason": "La regla es válida pero no exclusiva: pluma → puma y labial → labia también la cumplen. El cierre depende de los otros grupos."
+					},
+					{
+						"words": [
+							"🥩",
+							"🥤",
+							"🧅",
+							"🍢"
+						],
+						"category": "En una carne asada (parrillada)",
+						"reason": "Categoría abierta: cerveza y leña encajan igual de bien, así que solo se resuelve por eliminación."
+					}
+				],
+				"notes": "La pasta es el grupo más firme. El de quitar una letra es el menos seguro, pues se dedujo de las cuatro entradas restantes. No encontré otra partición completa con una regla uniforme en cada grupo."
+			},
+			"reconciliation": {
+				"status": "alternative-complete-solution",
+				"matchedGroups": [
+					{
+						"difficulty": "green",
+						"category": "Se hacen más chicos de tanto usarlos",
+						"solverCategory": "Se gastan o se acortan con el uso",
+						"solverConfidence": 0.7,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "También son formas de pasta",
+						"solverCategory": "Formas de pasta",
+						"solverConfidence": 0.82,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"missedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Para la carne asada",
+						"words": [
+							"🥩",
+							"🍢",
+							"🍺",
+							"🥤"
+						],
+						"solverPlacement": [
+							{
+								"word": "🥩",
+								"solverCategory": "En una carne asada (parrillada)"
+							},
+							{
+								"word": "🍢",
+								"solverCategory": "En una carne asada (parrillada)"
+							},
+							{
+								"word": "🍺",
+								"solverCategory": "Si quitas una letra, queda otra palabra"
+							},
+							{
+								"word": "🥤",
+								"solverCategory": "En una carne asada (parrillada)"
+							}
+						]
+					},
+					{
+						"difficulty": "purple",
+						"category": "Con ellos termina un refrán",
+						"words": [
+							"🪰",
+							"🧅",
+							"🦴",
+							"🪵"
+						],
+						"solverPlacement": [
+							{
+								"word": "🪰",
+								"solverCategory": "Si quitas una letra, queda otra palabra"
+							},
+							{
+								"word": "🧅",
+								"solverCategory": "En una carne asada (parrillada)"
+							},
+							{
+								"word": "🦴",
+								"solverCategory": "Si quitas una letra, queda otra palabra"
+							},
+							{
+								"word": "🪵",
+								"solverCategory": "Si quitas una letra, queda otra palabra"
+							}
+						]
+					}
+				],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": false,
+				"alternativeSolutions": [
+					{
+						"source": "solver-solution",
+						"groups": [
+							{
+								"words": [
+									"🥩",
+									"🥤",
+									"🧅",
+									"🍢"
+								],
+								"category": "En una carne asada (parrillada)"
+							},
+							{
+								"words": [
+									"🧼",
+									"💄",
+									"✏",
+									"🖍"
+								],
+								"category": "Se gastan o se acortan con el uso"
+							},
+							{
+								"words": [
+									"🔩",
+									"🐚",
+									"🎀",
+									"🪶"
+								],
+								"category": "Formas de pasta"
+							},
+							{
+								"words": [
+									"🪵",
+									"🍺",
+									"🪰",
+									"🦴"
+								],
+								"category": "Si quitas una letra, queda otra palabra"
+							}
+						],
+						"explanation": "The solver's own complete solution differs from the intended one.",
+						"partitionKey": "✏\u001f💄\u001f🖍\u001f🧼\u001e🍢\u001f🥤\u001f🥩\u001f🧅\u001e🍺\u001f🦴\u001f🪰\u001f🪵\u001e🎀\u001f🐚\u001f🔩\u001f🪶"
+					}
+				],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "invalid-category",
+						"difficulty": "purple",
+						"words": [
+							"🪵",
+							"🍺",
+							"🪰",
+							"🦴"
+						],
+						"reason": "Si quitas una letra, queda otra palabra: La regla es válida pero no exclusiva: pluma → puma y labial → labia también la cumplen. El cierre depende de los otros grupos."
+					},
+					{
+						"kind": "invalid-category",
+						"difficulty": "yellow",
+						"words": [
+							"🥩",
+							"🥤",
+							"🧅",
+							"🍢"
+						],
+						"reason": "En una carne asada (parrillada): Categoría abierta: cerveza y leña encajan igual de bien, así que solo se resuelve por eliminación."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "yellow",
+						"words": [
+							"🍢"
+						],
+						"reason": "El pictograma representa oden japonés; puede leerse como brocheta, banderilla, pincho o alambre."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"🪵"
+						],
+						"reason": "Nombre ambiguo: tronco, leña, leño o madera. La regla de quitar una letra depende de leerlo como tronco."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "blue",
+						"words": [
+							"🔩"
+						],
+						"reason": "Muestra tornillo y tuerca; puede nombrarse tornillo, tuerca o perno."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "blue",
+						"words": [
+							"🐚"
+						],
+						"reason": "Puede leerse como concha o caracol; ambos son formas de pasta."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"🦴"
+						],
+						"reason": "El nombre es claro, pero huso, la palabra que resulta al quitar una letra, es poco cotidiana."
+					}
+				],
+				"solverConfidence": 0.55,
+				"expectedMisses": [
+					"yellow"
+				],
+				"warnings": [
+					"Tier medium: the blind solver did not find the yellow group \"Para la carne asada\"; a medium puzzle should let a careful player find yellow, green, blue."
+				]
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2324,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 8827
+				},
+				"costUsd": 0.117538,
+				"latencyMs": 20301,
+				"requestId": "cd796994-6304-4e4a-af1e-7e4e413ac931",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": true,
+				"confirmedAlternativeSolutions": [
+					{
+						"groups": [
+							[
+								"🥩",
+								"🥤",
+								"🧅",
+								"🍢"
+							],
+							[
+								"🧼",
+								"💄",
+								"✏",
+								"🖍"
+							],
+							[
+								"🔩",
+								"🐚",
+								"🎀",
+								"🪶"
+							],
+							[
+								"🪵",
+								"🍺",
+								"🪰",
+								"🦴"
+							]
+						],
+						"explanation": "The blind solver reached this complete partition unaided. Carne, refresco, cebolla and brocheta fit a carne asada as well as the intended four, since grilled onion is a staple of it. The remaining four share one precise rule, removing a letter to leave another word: tronco → trono, cerveza → cereza, mosca → moca, hueso → huso. «Tronco» is at least as natural a name for 🪵 as «leña». The rule is not exclusive (pluma → puma, labial → labia), but those glyphs are held by the pasta and wear-down groups, so the partition closes and a careful player could defend it."
+					}
+				],
+				"invalidCategories": [],
+				"inconsistentTransformations": [
+					{
+						"difficulty": "purple",
+						"reason": "Minor: three names close their saying exactly as labelled, but «mosca» must become plural («En boca cerrada no entran moscas»). 🪵 also has to be read as «leña», although the picture is just as naturally «tronco»."
+					}
+				],
+				"scores": {
+					"linguisticValidity": 84,
+					"solutionUniqueness": 42,
+					"misdirectionQuality": 80,
+					"categoryOriginality": 80,
+					"difficultyProgression": 60,
+					"vocabularyAccessibility": 88
+				},
+				"keepGroups": [
+					"green",
+					"blue"
+				],
+				"feedback": "Keep green (✏ 🖍 💄 🧼) and blue (🎀 🐚 🪶 🔩). The solver found both, the rules are precise, and the false writing/drawing group ✏ 🖍 💄 🪶 is excellent because 🪶 is needed for pasta.\n\nMain problem: yellow «Para la carne asada» is too open. 🧅 and 🪵 belong at a carne asada as naturally as 🍺 and 🥤, so six glyphs compete for four places and only elimination settles it. The solver put 🧅 in yellow and 🍺 in the last group, then closed the board with a valid rule: remove a letter (tronco → trono, cerveza → cereza, mosca → moca, hueso → huso). That is a defensible second solution, and it also means yellow was missed, which a medium puzzle should avoid.\n\nFixes:\n1. Replace yellow with a closed, instantly recognizable picture category that cannot admit 🧅, 🪵, 🦴 or 🪰. If you prefer to keep the carne asada theme, remove both 🧅 and 🪵 from purple and use saying endings that do not belong at a grill. In either case drop 🍺, since cerveza → cereza is what completes the letter-removal group.\n2. The saying-ending idea for purple is good and worth keeping, with 🦴 («A otro perro con ese hueso») as its strongest entry. Replace 🪵: many players will name it «tronco», which hides «Del árbol caído todos hacen leña». Prefer glyphs with one obvious name that end the saying in exactly that form. 🪰 is acceptable, but it needs the plural «moscas», so a singular exact match would be cleaner.\n3. 🍢 is a weak tile: it depicts oden and can be read as brocheta, banderilla, pincho or alambre. Replace it with a glyph that has a single clear name.\n4. Before resubmitting, test the names of the four purple glyphs, and any glyph that could swap with them, for accidental letter-removal or letter-change patterns. Confirm that no purple glyph also fits yellow.\n\nYellow and purple need not lose all interference: near-miss trios such as 🦴 🐚 🪶 work well because they never complete a partition."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 84,
+					"solutionUniqueness": 0,
+					"misdirectionQuality": 80,
+					"categoryOriginality": 80,
+					"difficultyProgression": 60,
+					"vocabularyAccessibility": 88
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 63.8,
+				"hardRejects": [
+					{
+						"code": "alternative-complete-solution",
+						"detail": "The solver's own complete solution differs from the intended one.: En una carne asada (parrillada) [🥩, 🥤, 🧅, 🍢] | Se gastan o se acortan con el uso [🧼, 💄, ✏, 🖍] | Formas de pasta [🔩, 🐚, 🎀, 🪶] | Si quitas una letra, queda otra palabra [🪵, 🍺, 🪰, 🦴]"
+					},
+					{
+						"code": "inconsistent-transformation",
+						"detail": "purple: Minor: three names close their saying exactly as labelled, but «mosca» must become plural («En boca cerrada no entran moscas»). 🪵 also has to be read as «leña», although the picture is just as naturally «tronco»."
+					}
+				],
+				"belowThreshold": [
+					"total 63.8 < 70",
+					"solutionUniqueness 0 < 50"
+				],
+				"accepted": false
+			},
+			"decision": "rejected-hard",
+			"rejectionReasons": [
+				"[alternative-complete-solution] The solver's own complete solution differs from the intended one.: En una carne asada (parrillada) [🥩, 🥤, 🧅, 🍢] | Se gastan o se acortan con el uso [🧼, 💄, ✏, 🖍] | Formas de pasta [🔩, 🐚, 🎀, 🪶] | Si quitas una letra, queda otra palabra [🪵, 🍺, 🪰, 🦴]",
+				"[inconsistent-transformation] purple: Minor: three names close their saying exactly as labelled, but «mosca» must become plural («En boca cerrada no entran moscas»). 🪵 also has to be read as «leña», although the picture is just as naturally «tronco».",
+				"total 63.8 < 70",
+				"solutionUniqueness 0 < 50"
+			],
+			"feedback": "Your previous puzzle was rejected by the editorial pipeline. Revise it according to the findings below.\n\n## Blind solver (saw only the 16 words, nothing else)\nOutcome: alternative-complete-solution; solver confidence 0.55.\nMatched intended groups: green, blue.\n- Tier medium: the blind solver did not find the yellow group \"Para la carne asada\"; a medium puzzle should let a careful player find yellow, green, blue.\n- Missed \"Para la carne asada\" (yellow). The solver placed its words as: 🥩 -> En una carne asada (parrillada); 🍢 -> En una carne asada (parrillada); 🍺 -> Si quitas una letra, queda otra palabra; 🥤 -> En una carne asada (parrillada).\n- Missed \"Con ellos termina un refrán\" (purple). The solver placed its words as: 🪰 -> Si quitas una letra, queda otra palabra; 🧅 -> En una carne asada (parrillada); 🦴 -> Si quitas una letra, queda otra palabra; 🪵 -> Si quitas una letra, queda otra palabra.\n\n## Alternative complete solutions proposed by the solver (CONFIRMED by the editorial judge)\n- The solver's own complete solution differs from the intended one.\n  - En una carne asada (parrillada): 🥩, 🥤, 🧅, 🍢\n  - Se gastan o se acortan con el uso: 🧼, 💄, ✏, 🖍\n  - Formas de pasta: 🔩, 🐚, 🎀, 🪶\n  - Si quitas una letra, queda otra palabra: 🪵, 🍺, 🪰, 🦴\nChange at least one word in each alternative grouping so that this partition becomes impossible, without opening a new one.\n\n## Linguistic flags from the solver\n- invalid-category in \"Con ellos termina un refrán\" (purple): 🪵, 🍺, 🪰, 🦴 — Si quitas una letra, queda otra palabra: La regla es válida pero no exclusiva: pluma → puma y labial → labia también la cumplen. El cierre depende de los otros grupos.\n- invalid-category in \"Para la carne asada\" (yellow): 🥩, 🥤, 🧅, 🍢 — En una carne asada (parrillada): Categoría abierta: cerveza y leña encajan igual de bien, así que solo se resuelve por eliminación.\n- obscure-word in \"Para la carne asada\" (yellow): 🍢 — El pictograma representa oden japonés; puede leerse como brocheta, banderilla, pincho o alambre.\n- obscure-word in \"Con ellos termina un refrán\" (purple): 🪵 — Nombre ambiguo: tronco, leña, leño o madera. La regla de quitar una letra depende de leerlo como tronco.\n- obscure-word in \"También son formas de pasta\" (blue): 🔩 — Muestra tornillo y tuerca; puede nombrarse tornillo, tuerca o perno.\n- obscure-word in \"También son formas de pasta\" (blue): 🐚 — Puede leerse como concha o caracol; ambos son formas de pasta.\n- obscure-word in \"Con ellos termina un refrán\" (purple): 🦴 — El nombre es claro, pero huso, la palabra que resulta al quitar una letra, es poco cotidiana.\n\n## Editorial judge\n- Inconsistent transformation in \"Con ellos termina un refrán\" (purple): Minor: three names close their saying exactly as labelled, but «mosca» must become plural («En boca cerrada no entran moscas»). 🪵 also has to be read as «leña», although the picture is just as naturally «tronco».\nKeep green (✏ 🖍 💄 🧼) and blue (🎀 🐚 🪶 🔩). The solver found both, the rules are precise, and the false writing/drawing group ✏ 🖍 💄 🪶 is excellent because 🪶 is needed for pasta.\n\nMain problem: yellow «Para la carne asada» is too open. 🧅 and 🪵 belong at a carne asada as naturally as 🍺 and 🥤, so six glyphs compete for four places and only elimination settles it. The solver put 🧅 in yellow and 🍺 in the last group, then closed the board with a valid rule: remove a letter (tronco → trono, cerveza → cereza, mosca → moca, hueso → huso). That is a defensible second solution, and it also means yellow was missed, which a medium puzzle should avoid.\n\nFixes:\n1. Replace yellow with a closed, instantly recognizable picture category that cannot admit 🧅, 🪵, 🦴 or 🪰. If you prefer to keep the carne asada theme, remove both 🧅 and 🪵 from purple and use saying endings that do not belong at a grill. In either case drop 🍺, since cerveza → cereza is what completes the letter-removal group.\n2. The saying-ending idea for purple is good and worth keeping, with 🦴 («A otro perro con ese hueso») as its strongest entry. Replace 🪵: many players will name it «tronco», which hides «Del árbol caído todos hacen leña». Prefer glyphs with one obvious name that end the saying in exactly that form. 🪰 is acceptable, but it needs the plural «moscas», so a singular exact match would be cleaner.\n3. 🍢 is a weak tile: it depicts oden and can be read as brocheta, banderilla, pincho or alambre. Replace it with a glyph that has a single clear name.\n4. Before resubmitting, test the names of the four purple glyphs, and any glyph that could swap with them, for accidental letter-removal or letter-change patterns. Confirm that no purple glyph also fits yellow.\n\nYellow and purple need not lose all interference: near-miss trios such as 🦴 🐚 🪶 work well because they never complete a partition.\n\n## Editorial scores (0-100)\n- linguisticValidity: 84\n- solutionUniqueness: 0\n- misdirectionQuality: 80\n- categoryOriginality: 80\n- difficultyProgression: 60\n- vocabularyAccessibility: 88\nTotal: 63.8 (minimum 70).\n- HARD REJECT [alternative-complete-solution]: The solver's own complete solution differs from the intended one.: En una carne asada (parrillada) [🥩, 🥤, 🧅, 🍢] | Se gastan o se acortan con el uso [🧼, 💄, ✏, 🖍] | Formas de pasta [🔩, 🐚, 🎀, 🪶] | Si quitas una letra, queda otra palabra [🪵, 🍺, 🪰, 🦴]\n- HARD REJECT [inconsistent-transformation]: purple: Minor: three names close their saying exactly as labelled, but «mosca» must become plural («En boca cerrada no entran moscas»). 🪵 also has to be read as «leña», although the picture is just as naturally «tronco».\n- Below threshold: total 63.8 < 70\n- Below threshold: solutionUniqueness 0 < 50\n\n## Instructions\nKeep these groups (they worked): \"Se hacen más chicos de tanto usarlos\" (green), \"También son formas de pasta\" (blue).\nRework or replace: \"Para la carne asada\" (yellow), \"Con ellos termina un refrán\" (purple).\nKeep the decoy minimums for this tier (at least 2 near-miss, 1 false-group, 4 ambiguous, 1 reinterpretation; at least 2 decoys whose words span two or more intended groups) and re-run your adversarial self-check for alternative complete solutions.\nReturn the complete revised puzzle (all 16 entries, four groups, misdirections and validation), not a diff.",
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 14924,
+				"cacheReadInputTokens": 9516,
+				"cacheCreationInputTokens": 21221
+			},
+			"costUsd": 0.470176,
+			"latencyMs": 127668
+		},
+		{
+			"attempt": 3,
+			"startedAt": "2026-12-24T19:23:18.458Z",
+			"finishedAt": "2026-12-24T19:28:18.701Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 5,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 20071,
+					"cacheReadInputTokens": 5294,
+					"cacheCreationInputTokens": 17474
+				},
+				"costUsd": 0.542279,
+				"latencyMs": 180179,
+				"requestId": "9594ffc7-975d-4535-8552-6c3b63094fb6",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"🪶",
+					"👗",
+					"✏",
+					"🦴",
+					"🩳",
+					"🎀",
+					"🥭",
+					"💄",
+					"🪙",
+					"🧼",
+					"🐚",
+					"👕",
+					"🖍",
+					"🧅",
+					"🩲",
+					"🔩"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "En el cesto de la ropa sucia",
+						"mechanic": "Categoría semántica y visual: prendas de ropa que se lavan",
+						"words": [
+							"👗",
+							"👕",
+							"🩳",
+							"🩲"
+						],
+						"explanation": "Vestido, playera (o camiseta), short (o pantalón corto) y calzón (o trusa) son prendas que terminan en el cesto y luego en la lavadora."
+					},
+					{
+						"difficulty": "green",
+						"category": "Se hacen más chicos de tanto usarlos",
+						"mechanic": "Atributo compartido: objetos que se gastan con el uso",
+						"words": [
+							"✏",
+							"🖍",
+							"💄",
+							"🧼"
+						],
+						"explanation": "El lápiz se acorta cada vez que le sacas punta, el crayón (o crayola) se gasta al colorear, el labial (o lápiz labial) baja con cada retoque y el jabón se achica con cada lavada."
+					},
+					{
+						"difficulty": "blue",
+						"category": "También son formas de pasta",
+						"mechanic": "Doble significado: el nombre del dibujo también nombra una pasta",
+						"words": [
+							"🎀",
+							"🐚",
+							"🪶",
+							"🔩"
+						],
+						"explanation": "Moño (también lazo o corbata), concha, pluma y tornillo son nombres de pastas que encuentras en cualquier supermercado."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Con ellos termina un dicho popular",
+						"mechanic": "Expresión por completar: el nombre del dibujo, tal cual, es la última palabra de un dicho",
+						"words": [
+							"🦴",
+							"🧅",
+							"🥭",
+							"🪙"
+						],
+						"explanation": "Hueso: «A otro perro con ese hueso». Cebolla: «Contigo, pan y cebolla». Mango: «Tener la sartén por el mango». Moneda: «Pagar con la misma moneda»."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Para escribir, dibujar o pintar",
+						"words": [
+							"✏",
+							"🖍",
+							"💄",
+							"🪶"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro dejan trazo o color, y la pluma es un clásico para escribir. Pero sin la pluma, las formas de pasta se quedan con solo tres, y el jabón se queda sin grupo."
+					},
+					{
+						"apparentCategory": "Para arreglarse antes de salir",
+						"words": [
+							"👗",
+							"🎀",
+							"💄",
+							"🧼"
+						],
+						"type": "false-group",
+						"explanation": "Jabón, vestido, labial y moño cuentan una rutina completa, pero elegirlos deja incompletos la ropa sucia, las pastas y los objetos que se gastan."
+					},
+					{
+						"apparentCategory": "Restos de animales que hallas en la naturaleza",
+						"words": [
+							"🦴",
+							"🐚",
+							"🪶"
+						],
+						"type": "near-miss",
+						"explanation": "Hueso, concha y pluma parecen una colección de naturalista, pero no hay un cuarto resto: la concha y la pluma son pastas, y el hueso cierra un dicho."
+					},
+					{
+						"apparentCategory": "Cosas que se comen",
+						"words": [
+							"🧅",
+							"🥭",
+							"🐚"
+						],
+						"type": "near-miss",
+						"explanation": "Cebolla, mango y concha (el pan dulce) abren el apetito, pero no hay un cuarto alimento: dos cierran un dicho y la concha es una pasta."
+					},
+					{
+						"apparentCategory": "Para escribir / restos de animales / formas de pasta",
+						"words": [
+							"🪶"
+						],
+						"type": "ambiguous",
+						"explanation": "La pluma puede ser de ave, instrumento para escribir o pasta."
+					},
+					{
+						"apparentCategory": "Restos de animales / pan dulce / formas de pasta",
+						"words": [
+							"🐚"
+						],
+						"type": "ambiguous",
+						"explanation": "La concha recuerda al mar y también al pan dulce, pero aquí es una pasta."
+					},
+					{
+						"apparentCategory": "Cosas que se gastan / dichos populares",
+						"words": [
+							"🪙"
+						],
+						"type": "ambiguous",
+						"explanation": "La moneda también se gasta, pero no se hace más chica al usarla: su lugar está al final de «Pagar con la misma…»."
+					},
+					{
+						"apparentCategory": "Accesorio para vestirse / formas de pasta",
+						"words": [
+							"🎀"
+						],
+						"type": "ambiguous",
+						"explanation": "El moño se lleva puesto y parece ir con el vestido, pero hace falta para completar las pastas."
+					},
+					{
+						"apparentCategory": "Dichos populares / formas de pasta",
+						"words": [
+							"🔩"
+						],
+						"type": "ambiguous",
+						"explanation": "«Le falta un tornillo» lo acerca a los dichos, pero sin él las pastas se quedan en tres y ningún otro dibujo puede ocupar su lugar."
+					},
+					{
+						"apparentCategory": "Una fruta",
+						"words": [
+							"🥭"
+						],
+						"type": "reinterpretation",
+						"explanation": "El dibujo es la fruta, pero en «Tener la sartén por el mango» la palabra significa la parte por donde se agarra."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.86,
+					"editorialNotes": "Se conservan los grupos verde y azul. El amarillo es ahora una categoría cerrada de ropa que no admite hueso, cebolla, mango ni moneda; salieron la cerveza, el refresco, el bistec y la brocheta. En el morado se retiraron la mosca y la leña: los cuatro nombres cierran su dicho en singular y exactamente como aparecen en la etiqueta. Revisión del patrón de quitar una letra: hueso (huso), mango (mago), pluma (puma) y labial (labia) lo cumplen, pero la pluma y el labial son indispensables en azul y verde, y cebolla y moneda no caben en ningún otro grupo, así que esa partición no cierra. El tornillo también termina la frase «Le falta un tornillo», pero ningún dibujo morado nombra una pasta, por lo que no puede intercambiarse. La moneda se gasta, pero no se achica. Se repiten solo dos pictogramas de tableros anteriores: moño y tornillo. No hay juego estructural de letras."
+				},
+				"labels": [
+					{
+						"glyph": "🪶",
+						"label": "pluma"
+					},
+					{
+						"glyph": "👗",
+						"label": "vestido"
+					},
+					{
+						"glyph": "✏",
+						"label": "lápiz"
+					},
+					{
+						"glyph": "🦴",
+						"label": "hueso"
+					},
+					{
+						"glyph": "🩳",
+						"label": "short"
+					},
+					{
+						"glyph": "🎀",
+						"label": "moño"
+					},
+					{
+						"glyph": "🥭",
+						"label": "mango"
+					},
+					{
+						"glyph": "💄",
+						"label": "labial"
+					},
+					{
+						"glyph": "🪙",
+						"label": "moneda"
+					},
+					{
+						"glyph": "🧼",
+						"label": "jabón"
+					},
+					{
+						"glyph": "🐚",
+						"label": "concha"
+					},
+					{
+						"glyph": "👕",
+						"label": "playera"
+					},
+					{
+						"glyph": "🖍",
+						"label": "crayón"
+					},
+					{
+						"glyph": "🧅",
+						"label": "cebolla"
+					},
+					{
+						"glyph": "🩲",
+						"label": "calzón"
+					},
+					{
+						"glyph": "🔩",
+						"label": "tornillo"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:104:3",
+			"board": [
+				"🎀",
+				"🧼",
+				"🩳",
+				"🩲",
+				"🐚",
+				"✏",
+				"🥭",
+				"🦴",
+				"👗",
+				"💄",
+				"🪙",
+				"🖍",
+				"🪶",
+				"🧅",
+				"🔩",
+				"👕"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 11669,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 763
+				},
+				"costUsd": 0.239903,
+				"latencyMs": 111619,
+				"requestId": "87bd389b-3a84-4184-8f7e-b79e699cdf6f",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🩳",
+							"🩲",
+							"👗",
+							"👕"
+						],
+						"category": "Prendas de vestir",
+						"explanation": "Shorts, calzón/trusa, vestido y playera/camiseta: todas son ropa.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🧼",
+							"✏",
+							"💄",
+							"🖍"
+						],
+						"category": "Se gastan o se acortan con el uso",
+						"explanation": "Jabón, lápiz, labial y crayón se van consumiendo físicamente conforme se usan.",
+						"confidence": 0.9,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🎀",
+							"🐚",
+							"🪶",
+							"🔩"
+						],
+						"category": "Formas de pasta",
+						"explanation": "Moño, concha, pluma y tornillo son nombres comunes de pastas (farfalle, conchiglie, penne y fusilli).",
+						"confidence": 0.94,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"🥭",
+							"🦴",
+							"🪙",
+							"🧅"
+						],
+						"category": "Última palabra de un dicho o frase hecha",
+						"explanation": "Tener la sartén por el MANGO; ser de carne y HUESO; la otra cara de la MONEDA; contigo pan y CEBOLLA.",
+						"confidence": 0.88,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.91,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"✏",
+							"🖍",
+							"🪶",
+							"💄"
+						],
+						"apparentCategory": "Sirven para escribir, dibujar o pintar",
+						"whyRejected": "La pluma hace falta en las pastas (moño, concha, tornillo). Sin ella, el jabón se une a lápiz, crayón y labial como cosas que se gastan."
+					},
+					{
+						"words": [
+							"🎀",
+							"🐚",
+							"🦴",
+							"🩲"
+						],
+						"apparentCategory": "Pan dulce mexicano (moño, concha, hueso, calzón)",
+						"whyRejected": "Hueso y calzón son nombres de pan poco generalizados. Además, el calzón hace falta en la ropa, y la pluma y el tornillo quedarían sin grupo."
+					},
+					{
+						"words": [
+							"🐚",
+							"🦴",
+							"🪶"
+						],
+						"apparentCategory": "Partes o restos de animales",
+						"whyRejected": "Solo hay tres; no aparece una cuarta entrada."
+					},
+					{
+						"words": [
+							"🧼",
+							"🖍",
+							"🩲"
+						],
+						"apparentCategory": "Nombres terminados en -ón (jabón, crayón, calzón)",
+						"whyRejected": "El cuarto sería 🩳 como «pantalón corto», nombre forzado, y se rompería el grupo de ropa."
+					},
+					{
+						"words": [
+							"🧼",
+							"✏",
+							"💄",
+							"🖍",
+							"🪙"
+						],
+						"apparentCategory": "Cosas que se gastan",
+						"whyRejected": "La moneda se gasta en el sentido de dinero, no por consumirse con el uso; encaja mejor en «la otra cara de la moneda»."
+					},
+					{
+						"words": [
+							"🦴",
+							"🧅",
+							"🧼",
+							"✏"
+						],
+						"apparentCategory": "Segundo elemento de una pareja fija (carne y hueso, pan y cebolla, agua y jabón, papel y lápiz)",
+						"whyRejected": "Dejaría mango, moneda, labial y crayón sin una regla común."
+					},
+					{
+						"words": [
+							"🥭",
+							"🧅"
+						],
+						"apparentCategory": "Alimentos que se pelan",
+						"whyRejected": "Solo hay dos alimentos en el tablero."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "🪶",
+						"reason": "El dibujo es claro, pero «pluma» como pasta puede resultar menos inmediato para quien la conoce como penne."
+					},
+					{
+						"word": "🎀",
+						"reason": "El nombre varía por región (moño, lazo, listón); la pasta solo se reconoce si se lee «moño»."
+					},
+					{
+						"word": "🐚",
+						"reason": "Puede leerse como «caracol» o «concha»; ambos nombres existen también como pasta."
+					},
+					{
+						"word": "🔩",
+						"reason": "El dibujo muestra tornillo y tuerca; hay que elegir «tornillo»."
+					}
+				],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"🧅"
+						],
+						"reason": "«Contigo pan y cebolla» es una frase auténtica, pero algo anticuada; jugadores jóvenes podrían no conocerla."
+					}
+				],
+				"invalidCategories": [],
+				"notes": "Partición limpia. La mayor ambigüedad es la pluma (escritura o pasta), que se resuelve porque las pastas solo tienen cuatro candidatas claras. La moneda es una trampa razonable frente a «se gastan»; conviene que la categoría diga «se consumen con el uso»."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "En el cesto de la ropa sucia",
+						"solverCategory": "Prendas de vestir",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Se hacen más chicos de tanto usarlos",
+						"solverCategory": "Se gastan o se acortan con el uso",
+						"solverConfidence": 0.9,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "También son formas de pasta",
+						"solverCategory": "Formas de pasta",
+						"solverConfidence": 0.94,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Con ellos termina un dicho popular",
+						"solverCategory": "Última palabra de un dicho o frase hecha",
+						"solverConfidence": 0.88,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "purple",
+						"words": [
+							"🧅"
+						],
+						"reason": "«Contigo pan y cebolla» es una frase auténtica, pero algo anticuada; jugadores jóvenes podrían no conocerla."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "blue",
+						"words": [
+							"🪶"
+						],
+						"reason": "El dibujo es claro, pero «pluma» como pasta puede resultar menos inmediato para quien la conoce como penne."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "blue",
+						"words": [
+							"🎀"
+						],
+						"reason": "El nombre varía por región (moño, lazo, listón); la pasta solo se reconoce si se lee «moño»."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "blue",
+						"words": [
+							"🐚"
+						],
+						"reason": "Puede leerse como «caracol» o «concha»; ambos nombres existen también como pasta."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "blue",
+						"words": [
+							"🔩"
+						],
+						"reason": "El dibujo muestra tornillo y tuerca; hay que elegir «tornillo»."
+					}
+				],
+				"solverConfidence": 0.91,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 952,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 7987
+				},
+				"costUsd": 0.083378,
+				"latencyMs": 8436,
+				"requestId": "ac2fc954-f490-42dd-9195-0479d2d1c362",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 91,
+					"solutionUniqueness": 94,
+					"misdirectionQuality": 80,
+					"categoryOriginality": 84,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 90
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups. The blind solver recovered the exact partition and found no complete alternative.\n\nYellow: 👗 👕 🩳 🩲 is an accessible, closed clothing set. 🎀 is a fair lure, but it is needed in blue.\n\nGreen: \"Se hacen más chicos de tanto usarlos\" is the best category. The precise wording correctly excludes 🪙, which is spent but does not shrink. Keep that wording.\n\nBlue: moño, concha, pluma and tornillo are all real pasta names in Mexico and much of Latin America. 🎀 depends on reading it as \"moño\" (elsewhere \"lazo\", \"corbata\" or \"corbatita\") and 🔩 on reading it as \"tornillo\". Both are recoverable from the other members, and the explanation already gives the variants for 🎀.\n\nPurple: all four expressions are authentic and end in the exact label. \"Contigo, pan y cebolla\" is slightly old-fashioned but still widely recognized, so it is not a defect. Two of the four (\"Tener la sartén por el mango\", \"Pagar con la misma moneda\") are idioms rather than dichos. Optional polish: retitle the category \"Con ellos termina un dicho o frase hecha\". 🔩 also ends \"Le falta un tornillo\", but no purple glyph names a pasta, so no swap is possible.\n\nMisdirection: the writing/drawing false group ✏ 🖍 💄 🪶 is convincing and links green and blue. 🦴 🐚 🪶 is a good near-miss trio across blue and purple, and mango changes meaning from fruit to handle. The weaker decoys are \"Para arreglarse antes de salir\", which is loose, and the food trio 🧅 🥭 🐚, which needs the pan dulce reading of concha. Yellow has little interference, which is acceptable at medium. If you revise, strengthen those decoys only, without changing the group structure."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 91,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 80,
+					"categoryOriginality": 84,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 90
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 89.2,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 32692,
+				"cacheReadInputTokens": 9516,
+				"cacheCreationInputTokens": 26224
+			},
+			"costUsd": 0.86556,
+			"latencyMs": 300234
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1342,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1462
+					},
+					"costUsd": 0.039033,
+					"latencyMs": 16600,
+					"requestId": "fa662198-6653-4c3e-a363-f7b808e2f03a",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Después de un día de mucho sudor, les toca dar vueltas entre agua y espuma."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Cuando te das cuenta, ya solo queda un cachito y toca estrenar otro."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Sus tocayos esperan en la alacena a que hierva el agua."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Seguro has oído a tu abuela rematar una frase con alguno de ellos."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1342,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1462
+		},
+		"costUsd": 0.039033,
+		"latencyMs": 16600
+	}
+}

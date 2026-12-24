@@ -1,0 +1,637 @@
+{
+	"id": 79,
+	"createdAt": "2026-12-24T18:54:13.710Z",
+	"runId": "2026-12-24T18-51-40Z-54eg",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 88.4,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 17680,
+			"cacheReadInputTokens": 10581,
+			"cacheCreationInputTokens": 16269
+		},
+		"costUsd": 0.4859,
+		"latencyMs": 152898
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T18:51:40.788Z",
+			"finishedAt": "2026-12-24T18:53:58.221Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 13216,
+					"cacheReadInputTokens": 3912,
+					"cacheCreationInputTokens": 8945
+				},
+				"costUsd": 0.33667,
+				"latencyMs": 113763,
+				"requestId": "dc008986-ba41-44c4-baac-09f719381f7f",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"Costura",
+					"Golfo",
+					"Alfa",
+					"Elástica",
+					"Delta",
+					"Magnética",
+					"Tensión",
+					"Omega",
+					"Sonora",
+					"Beta",
+					"Cabo",
+					"Gama",
+					"Pi",
+					"Definición",
+					"Ancha",
+					"Estrecho"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Letras griegas",
+						"mechanic": "Categoría semántica con más candidatas que lugares",
+						"words": [
+							"Alfa",
+							"Beta",
+							"Omega",
+							"Pi"
+						],
+						"explanation": "Las cuatro son letras del alfabeto griego. Gama y Delta también lo son, pero hacen falta en otros grupos."
+					},
+					{
+						"difficulty": "green",
+						"category": "Accidentes geográficos de la costa",
+						"mechanic": "Categoría contextual formada por palabras con otros significados comunes",
+						"words": [
+							"Cabo",
+							"Golfo",
+							"Estrecho",
+							"Delta"
+						],
+						"explanation": "Son formas que toma la costa en un mapa: el cabo de Hornos, el golfo de México, el estrecho de Magallanes y el delta del Orinoco."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Alta ___",
+						"mechanic": "Completar la expresión",
+						"words": [
+							"Costura",
+							"Tensión",
+							"Definición",
+							"Gama"
+						],
+						"explanation": "Alta costura, alta tensión, alta definición y alta gama."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Banda ___",
+						"mechanic": "Completar la expresión con distintos sentidos de «banda»",
+						"words": [
+							"Sonora",
+							"Ancha",
+							"Elástica",
+							"Magnética"
+						],
+						"explanation": "Banda sonora (la música de una película), banda ancha (internet), banda elástica (la liga para hacer ejercicio) y banda magnética (la de las tarjetas)."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Las primeras cuatro letras del alfabeto griego",
+						"words": [
+							"Alfa",
+							"Beta",
+							"Gama",
+							"Delta"
+						],
+						"type": "false-group",
+						"explanation": "Es la secuencia más tentadora del tablero, pero Gama completa «Alta ___» y Delta es indispensable entre los accidentes geográficos. Elegirlas juntas deja incompletos esos dos grupos."
+					},
+					{
+						"apparentCategory": "Palabras de ropa y sastrería",
+						"words": [
+							"Costura",
+							"Estrecho",
+							"Ancha",
+							"Elástica"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro sirven para hablar de cómo está hecha o cómo queda una prenda, pero pertenecen a tres grupos distintos."
+					},
+					{
+						"apparentCategory": "Tipos de radiación",
+						"words": [
+							"Alfa",
+							"Beta",
+							"Gama"
+						],
+						"type": "near-miss",
+						"explanation": "Alfa, beta y gama son las tres radiaciones clásicas de la clase de física. No hay una cuarta en el tablero y Gama va con «Alta ___»."
+					},
+					{
+						"apparentCategory": "Fuerzas de la clase de física",
+						"words": [
+							"Tensión",
+							"Elástica",
+							"Magnética"
+						],
+						"type": "near-miss",
+						"explanation": "La tensión, la fuerza elástica y la fuerza magnética se estudian en física, pero falta una cuarta fuerza y Tensión pertenece a «Alta ___»."
+					},
+					{
+						"apparentCategory": "Geografía del noroeste de México",
+						"words": [
+							"Cabo",
+							"Golfo",
+							"Sonora"
+						],
+						"type": "near-miss",
+						"explanation": "Cabo San Lucas, el golfo de California y Sonora invitan a pensar en el noroeste del país, pero no hay una cuarta referencia clara y Sonora funciona aquí como adjetivo."
+					},
+					{
+						"apparentCategory": "Letra griega o nivel de calidad",
+						"words": [
+							"Gama"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser letra griega, tipo de rayos o serie de productos. La expresión «alta gama» decide su lugar."
+					},
+					{
+						"apparentCategory": "Letra griega o desembocadura de un río",
+						"words": [
+							"Delta"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser letra griega, aerolínea o accidente geográfico. Sin ella, el grupo de la costa se queda con tres palabras."
+					},
+					{
+						"apparentCategory": "Rango militar o punta de tierra",
+						"words": [
+							"Cabo"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser un militar, el extremo de algo o una punta de tierra que entra en el mar."
+					},
+					{
+						"apparentCategory": "Adjetivo de tamaño o paso de mar",
+						"words": [
+							"Estrecho"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece un adjetivo opuesto a Ancha, pero aquí es el paso de mar entre dos costas."
+					},
+					{
+						"apparentCategory": "Emoción, física o electricidad",
+						"words": [
+							"Tensión"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser un estado de ánimo, una fuerza o el voltaje de los cables de alta tensión."
+					},
+					{
+						"apparentCategory": "Estado de México",
+						"words": [
+							"Sonora"
+						],
+						"type": "reinterpretation",
+						"explanation": "A primera vista es un nombre propio, el del estado. Hay que leerla como adjetivo para completar «banda sonora»."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "Hay seis letras griegas para cuatro lugares. Cabo, Golfo y Estrecho solo pueden completarse con Delta, y Costura, Tensión y Definición solo con Gama, así que Alfa, Beta, Omega y Pi quedan fijas. Sonora, Ancha, Elástica y Magnética forman expresiones de uso común con «Banda». El falso grupo de sastrería cruza tres categorías y las trías de física conectan otras tres. No hay juegos estructurales: azul y morado se resuelven con expresiones conocidas. No se encontró otra partición completa defendible."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:78:1",
+			"board": [
+				"Sonora",
+				"Costura",
+				"Magnética",
+				"Pi",
+				"Definición",
+				"Omega",
+				"Delta",
+				"Elástica",
+				"Gama",
+				"Beta",
+				"Estrecho",
+				"Tensión",
+				"Cabo",
+				"Golfo",
+				"Ancha",
+				"Alfa"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1729,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 740
+				},
+				"costUsd": 0.040919,
+				"latencyMs": 13039,
+				"requestId": "db3a6878-6ebf-4726-aec8-ddd5a72fed55",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"ESTRECHO",
+							"CABO",
+							"GOLFO",
+							"DELTA"
+						],
+						"category": "Accidentes geográficos costeros",
+						"explanation": "Los cuatro son formas del relieve ligadas a la costa: estrecho, cabo, golfo y delta (desembocadura de un río).",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"PI",
+							"OMEGA",
+							"BETA",
+							"ALFA"
+						],
+						"category": "Letras griegas",
+						"explanation": "Son nombres de letras del alfabeto griego. DELTA y GAMA también lo parecen, pero hacen falta en otros grupos.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"SONORA",
+							"MAGNÉTICA",
+							"ELÁSTICA",
+							"ANCHA"
+						],
+						"category": "Banda ___",
+						"explanation": "Banda sonora, banda magnética, banda elástica y banda ancha.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"COSTURA",
+							"DEFINICIÓN",
+							"TENSIÓN",
+							"GAMA"
+						],
+						"category": "Alta ___",
+						"explanation": "Alta costura, alta definición, alta tensión y alta gama.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"ALFA",
+							"BETA",
+							"GAMA",
+							"DELTA"
+						],
+						"apparentCategory": "Primeras cuatro letras griegas",
+						"whyRejected": "Hay seis candidatas a letra griega. GAMA es la única que completa 'Alta ___' y DELTA la única que completa los accidentes costeros; además, PI y OMEGA quedarían sin grupo."
+					},
+					{
+						"words": [
+							"SONORA",
+							"GOLFO",
+							"CABO"
+						],
+						"apparentCategory": "Geografía del noroeste de México (Sonora, Golfo de California, Los Cabos)",
+						"whyRejected": "No hay una regla única ni un cuarto elemento claro; SONORA hace falta en 'Banda ___'."
+					},
+					{
+						"words": [
+							"ESTRECHO",
+							"ANCHA"
+						],
+						"apparentCategory": "Adjetivos de anchura (antónimos)",
+						"whyRejected": "Solo hay dos elementos y no concuerdan en género; ESTRECHO es accidente geográfico y ANCHA completa 'Banda ___'."
+					},
+					{
+						"words": [
+							"ELÁSTICA",
+							"TENSIÓN",
+							"MAGNÉTICA",
+							"SONORA"
+						],
+						"apparentCategory": "Términos de física",
+						"whyRejected": "Mezcla adjetivos con un sustantivo y no tiene una regla precisa; TENSIÓN hace falta en 'Alta ___'."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"GAMA"
+						],
+						"reason": "'Alta gama' es válida y se entiende, pero en México y buena parte de Latinoamérica también es muy común el orden 'gama alta'. Problema menor."
+					},
+					{
+						"words": [
+							"ELÁSTICA"
+						],
+						"reason": "'Banda elástica' es natural, aunque en México el objeto cotidiano suele llamarse 'liga'. Problema menor."
+					}
+				],
+				"invalidCategories": [],
+				"notes": "Partición única: 'Alta ___' exige GAMA y los accidentes costeros exigen DELTA, lo que deja exactamente cuatro letras griegas. La letra griega suele escribirse 'gamma', así que GAMA como señuelo funciona sobre todo por el sonido."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "green",
+						"category": "Accidentes geográficos de la costa",
+						"solverCategory": "Accidentes geográficos costeros",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Letras griegas",
+						"solverCategory": "Letras griegas",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Banda ___",
+						"solverCategory": "Banda ___",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Alta ___",
+						"solverCategory": "Alta ___",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "blue",
+						"words": [
+							"GAMA"
+						],
+						"reason": "'Alta gama' es válida y se entiende, pero en México y buena parte de Latinoamérica también es muy común el orden 'gama alta'. Problema menor."
+					},
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "purple",
+						"words": [
+							"ELÁSTICA"
+						],
+						"reason": "'Banda elástica' es natural, aunque en México el objeto cotidiano suele llamarse 'liga'. Problema menor."
+					}
+				],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1193,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 5386
+				},
+				"costUsd": 0.06739,
+				"latencyMs": 10608,
+				"requestId": "650eb566-8f56-4896-bc3b-4c6992f1b71d",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 92,
+					"solutionUniqueness": 97,
+					"misdirectionQuality": 84,
+					"categoryOriginality": 70,
+					"difficultyProgression": 84,
+					"vocabularyAccessibility": 97
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Strong medium puzzle; all four groups can be kept. The partition is unique: GAMA is the only fourth word for \"Alta ___\" and DELTA the only fourth coastal feature, which fixes ALFA, BETA, OMEGA and PI as the Greek letters. The blind solver reached the same solution and found no alternative.\n\nLinguistic flags: neither is disqualifying. \"Alta gama\" is established and widely understood, even though \"gama alta\" is also common in Mexico. \"Banda elástica\" is natural across Latin America and in exercise contexts, even though the everyday Mexican word is \"liga\".\n\nFix in the text: the Greek letter is normally spelled \"gamma\", while \"gama\" is the word for a range. The decoy still works by sound and near-identical spelling, but the yellow explanation should not state flatly that \"Gama\" is a Greek letter. Say instead that it sounds like the letter \"gamma\". Apply the same correction to the radiation near-miss and the GAMA ambiguity note.\n\nMisdirection: ALFA, BETA, GAMA, DELTA is an excellent false group that pulls from three intended groups, and CABO, GOLFO, SONORA is a good near-miss trio that also sets up the reinterpretation of SONORA. The tailoring set (COSTURA, ESTRECHO, ANCHA, ELÁSTICA) is looser because it mixes a noun with adjectives of different gender, so treat it as a secondary decoy.\n\nOptional improvements: blue and purple share the same fill-in mechanic, and \"Letras griegas\" is a familiar category, so originality is the weakest area. Blue and purple are also close in difficulty; the solver ranked them in the opposite order. If you revise, vary the mechanic of only one of them, and keep GAMA and DELTA in their current roles because uniqueness and the main decoy depend on them."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 92,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 84,
+					"categoryOriginality": 70,
+					"difficultyProgression": 84,
+					"vocabularyAccessibility": 97
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 88.4,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 16138,
+				"cacheReadInputTokens": 8134,
+				"cacheCreationInputTokens": 15071
+			},
+			"costUsd": 0.444979,
+			"latencyMs": 137410
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1542,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1198
+					},
+					"costUsd": 0.040921,
+					"latencyMs": 15488,
+					"requestId": "e6343e70-68c2-4be6-a054-fd2e905c9688",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Platón las aprendió de niño, de la primera a la última."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Cualquier capitán de barco sabe reconocerlos por su forma."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Antes de cada una cabe una palabra que describe a cualquier jirafa."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "A todas les falta lo mismo delante, y en las fiestas toca con tuba y tambora."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1542,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1198
+		},
+		"costUsd": 0.040921,
+		"latencyMs": 15488
+	}
+}

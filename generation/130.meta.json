@@ -1,0 +1,585 @@
+{
+	"id": 130,
+	"createdAt": "2026-12-24T19:45:36.783Z",
+	"runId": "2026-12-24T19-43-21Z-5lmr",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "3496486883b483e498301706d559c6a33b3530d6c7f498338d02b3ce2ae250fd"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 10,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 20
+			},
+			"misdirection": {
+				"nearMiss": 1,
+				"falseGroup": 0,
+				"ambiguous": 2,
+				"reinterpretation": 0,
+				"crossGroup": 1
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50,
+					"difficultyProgression": 60,
+					"vocabularyAccessibility": 70
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 90.6,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 15350,
+			"cacheReadInputTokens": 10882,
+			"cacheCreationInputTokens": 20771
+		},
+		"costUsd": 0.475377,
+		"latencyMs": 135722
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T19:43:21.030Z",
+			"finishedAt": "2026-12-24T19:45:23.087Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 10886,
+					"cacheReadInputTokens": 4213,
+					"cacheCreationInputTokens": 14298
+				},
+				"costUsd": 0.332955,
+				"latencyMs": 96416,
+				"requestId": "930f0c6e-17d4-4aad-bb5d-8a52c9450aed",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Toro",
+					"Nariz",
+					"Torre",
+					"Barba",
+					"Alfil",
+					"Yeti",
+					"Taller",
+					"Mejilla",
+					"Juego",
+					"Párpado",
+					"Oso",
+					"Caballo",
+					"Chewbacca",
+					"Peón",
+					"Labio",
+					"Ingeniero"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Partes de la cara",
+						"mechanic": "Categoría semántica concreta",
+						"words": [
+							"Nariz",
+							"Mejilla",
+							"Labio",
+							"Párpado"
+						],
+						"explanation": "Las cuatro son partes de la cara."
+					},
+					{
+						"difficulty": "green",
+						"category": "Piezas de ajedrez",
+						"mechanic": "Miembros de un conjunto conocido",
+						"words": [
+							"Torre",
+							"Alfil",
+							"Caballo",
+							"Peón"
+						],
+						"explanation": "Las cuatro son piezas que se mueven sobre el tablero de ajedrez."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Son muy peludos",
+						"mechanic": "Característica física compartida",
+						"words": [
+							"Oso",
+							"Barba",
+							"Yeti",
+							"Chewbacca"
+						],
+						"explanation": "Un animal, el vello de la cara, un ser legendario y un personaje de Star Wars: todos tienen muchísimo pelo."
+					},
+					{
+						"difficulty": "purple",
+						"category": "___ mecánico",
+						"mechanic": "Completar una expresión común",
+						"words": [
+							"Toro",
+							"Taller",
+							"Ingeniero",
+							"Juego"
+						],
+						"explanation": "Toro mecánico, taller mecánico, ingeniero mecánico y juego mecánico (los de la feria)."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Animales",
+						"words": [
+							"Caballo",
+							"Oso",
+							"Toro"
+						],
+						"type": "near-miss",
+						"explanation": "Los tres son animales, pero no hay un cuarto: el caballo es pieza de ajedrez, el oso es peludo y el toro es mecánico."
+					},
+					{
+						"apparentCategory": "Partes de la cara",
+						"words": [
+							"Barba"
+						],
+						"type": "ambiguous",
+						"explanation": "La barba está en la cara, pero ya hay otras cuatro partes que solo caben ahí; ella hace falta entre los peludos."
+					},
+					{
+						"apparentCategory": "Piezas de ajedrez",
+						"words": [
+							"Juego"
+						],
+						"type": "ambiguous",
+						"explanation": "El ajedrez es un juego, así que parece ir con sus piezas, pero no es una de ellas: completa «juego mecánico»."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "Alfil, Torre, Peón y Caballo son las únicas piezas de ajedrez del tablero. Nariz, Mejilla, Labio y Párpado solo caben en la cara, por lo que Barba queda con Oso, Yeti y Chewbacca. Toro, Taller, Ingeniero y Juego completan la misma expresión sin cambiar de forma. El trío de animales reparte una palabra en cada uno de tres grupos y no tiene cuarto miembro. Solo se repiten dos palabras de puzzles anteriores: Caballo y Peón."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:129:1",
+			"board": [
+				"Peón",
+				"Alfil",
+				"Taller",
+				"Yeti",
+				"Torre",
+				"Oso",
+				"Ingeniero",
+				"Caballo",
+				"Toro",
+				"Labio",
+				"Párpado",
+				"Juego",
+				"Nariz",
+				"Mejilla",
+				"Chewbacca",
+				"Barba"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1947,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 733
+				},
+				"costUsd": 0.045223,
+				"latencyMs": 14903,
+				"requestId": "7dca89d2-5289-458f-9735-eef63212646b",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"PEÓN",
+							"ALFIL",
+							"TORRE",
+							"CABALLO"
+						],
+						"category": "Piezas de ajedrez",
+						"explanation": "Las cuatro son piezas del ajedrez; en el tablero no hay ninguna otra (faltan rey y dama).",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"LABIO",
+							"PÁRPADO",
+							"NARIZ",
+							"MEJILLA"
+						],
+						"category": "Partes de la cara",
+						"explanation": "Las cuatro son partes anatómicas del rostro. BARBA también podría entrar, pero se necesita en el grupo de lo peludo.",
+						"confidence": 0.94,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"YETI",
+							"OSO",
+							"CHEWBACCA",
+							"BARBA"
+						],
+						"category": "Cosas y seres peludos",
+						"explanation": "El yeti, el oso y Chewbacca están cubiertos de pelo; la barba está hecha de pelo.",
+						"confidence": 0.92,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"TALLER",
+							"INGENIERO",
+							"TORO",
+							"JUEGO"
+						],
+						"category": "___ mecánico",
+						"explanation": "Taller mecánico, ingeniero mecánico, toro mecánico y juego mecánico (atracción de feria en México).",
+						"confidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.95,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"BARBA",
+							"LABIO",
+							"NARIZ",
+							"MEJILLA",
+							"PÁRPADO"
+						],
+						"apparentCategory": "Partes de la cara",
+						"whyRejected": "Hay cinco candidatas; BARBA es la única que también encaja con YETI, OSO y CHEWBACCA como algo peludo."
+					},
+					{
+						"words": [
+							"OSO",
+							"CABALLO",
+							"TORO"
+						],
+						"apparentCategory": "Animales",
+						"whyRejected": "Solo hay tres animales reales (YETI es una criatura legendaria), y CABALLO y TORO se necesitan en ajedrez y en «___ mecánico»."
+					},
+					{
+						"words": [
+							"OSO",
+							"CABALLO",
+							"TORO",
+							"YETI"
+						],
+						"apparentCategory": "Animales y criaturas",
+						"whyRejected": "La regla es imprecisa y deja el ajedrez con solo tres piezas."
+					},
+					{
+						"words": [
+							"JUEGO",
+							"TORRE",
+							"ALFIL",
+							"PEÓN"
+						],
+						"apparentCategory": "Ajedrez",
+						"whyRejected": "JUEGO no es una pieza; CABALLO completa el grupo con exactitud."
+					},
+					{
+						"words": [
+							"PEÓN",
+							"INGENIERO",
+							"TALLER"
+						],
+						"apparentCategory": "Trabajo u oficios",
+						"whyRejected": "TALLER es un lugar, no un oficio, y no hay cuatro entradas que cumplan la regla."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"JUEGO"
+						],
+						"reason": "«Juego mecánico» es natural en México, aunque suele usarse en plural («juegos mecánicos»), y en otros países se prefieren otros términos. Es un problema menor."
+					}
+				],
+				"invalidCategories": [
+					{
+						"words": [
+							"YETI",
+							"OSO",
+							"CHEWBACCA",
+							"BARBA"
+						],
+						"category": "Cosas y seres peludos",
+						"reason": "Inconsistencia leve: tres son seres cubiertos de pelo, mientras que la barba es pelo en sí misma. Funciona con una regla amplia como «cosas peludas», pero no con «criaturas peludas»."
+					}
+				],
+				"notes": "La partición parece única: ajedrez y «___ mecánico» tienen exactamente cuatro candidatas claras, y BARBA es el único cruce fuerte entre cara y peludos."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "green",
+						"category": "Piezas de ajedrez",
+						"solverCategory": "Piezas de ajedrez",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Partes de la cara",
+						"solverCategory": "Partes de la cara",
+						"solverConfidence": 0.94,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Son muy peludos",
+						"solverCategory": "Cosas y seres peludos",
+						"solverConfidence": 0.92,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "___ mecánico",
+						"solverCategory": "___ mecánico",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "invalid-category",
+						"difficulty": "blue",
+						"words": [
+							"YETI",
+							"OSO",
+							"CHEWBACCA",
+							"BARBA"
+						],
+						"reason": "Cosas y seres peludos: Inconsistencia leve: tres son seres cubiertos de pelo, mientras que la barba es pelo en sí misma. Funciona con una regla amplia como «cosas peludas», pero no con «criaturas peludas»."
+					},
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "purple",
+						"words": [
+							"JUEGO"
+						],
+						"reason": "«Juego mecánico» es natural en México, aunque suele usarse en plural («juegos mecánicos»), y en otros países se prefieren otros términos. Es un problema menor."
+					}
+				],
+				"solverConfidence": 0.95,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1165,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 4722
+				},
+				"costUsd": 0.061518,
+				"latencyMs": 10709,
+				"requestId": "9e3a5433-5130-4dd1-aacd-03fd5e6a98ff",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 90,
+					"solutionUniqueness": 96,
+					"misdirectionQuality": 86,
+					"categoryOriginality": 77,
+					"difficultyProgression": 91,
+					"vocabularyAccessibility": 94
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Strong easy-tier puzzle; keep all four groups. The blind solver recovered the full intended partition, and I found no defensible alternative.\n\n- Uniqueness: «Barba» could join the face group, but «Oso», «Yeti» and «Chewbacca» have no other fourth member, since «Nariz», «Mejilla», «Labio» and «Párpado» are not hairy things. Chess has exactly four pieces, and «Juego» is not a piece.\n- Blue: the solver noted that a beard is hair rather than a being covered in hair. This is not a defect under the broad label «Son muy peludos», and the mix of animal, legend, film character and facial hair gives the group its charm. Do not narrow the label to «criaturas» or «seres». Optionally, use «Cosas y seres peludos», which covers «Barba» more explicitly.\n- Purple: «Toro», «Taller» and «Ingeniero» are very common with «mecánico». «Juego mecánico» is natural in Mexico and parts of Latin America, though it is more usual in the plural and other countries prefer other terms. It is acceptable because the other three members make the pattern clear. If you revise, «Juego» is the only word worth reconsidering, for example «Lápiz mecánico» or «Brazo mecánico». Either swap has a cost: «Lápiz» loses the light chess decoy, and «Brazo» adds a body-part overlap with the face group.\n- Misdirection: right for the tier. «Caballo», «Oso» and «Toro» form a clean animal trio spread over three groups, and «Barba» and «Juego» are fair ambiguous words. Do not add another real animal.\n- Originality: face parts and chess pieces are familiar sets, which suits an easy puzzle. Blue and purple supply the freshness.\n\nNo mandatory changes."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 90,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 86,
+					"categoryOriginality": 77,
+					"difficultyProgression": 91,
+					"vocabularyAccessibility": 94
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 90.6,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 13998,
+				"cacheReadInputTokens": 8435,
+				"cacheCreationInputTokens": 19753
+			},
+			"costUsd": 0.439696,
+			"latencyMs": 122028
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1352,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1018
+					},
+					"costUsd": 0.035681,
+					"latencyMs": 13694,
+					"requestId": "aab48f27-563f-4a8a-9f50-fdb17f0ad0af",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Salen en todas tus selfies, aunque te acabes de rasurar."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Cada uno avanza a su manera, pero todos cuidan al mismo rey."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Con cualquiera de ellos, el champú se acaba rapidísimo."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Les falta el mismo apellido: el oficio de quien revive tu coche."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1352,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1018
+		},
+		"costUsd": 0.035681,
+		"latencyMs": 13694
+	}
+}

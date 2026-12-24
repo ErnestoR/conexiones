@@ -1,0 +1,110 @@
+{
+	"runId": "2026-12-24T22-07-39Z-7a2c",
+	"pipelineVersion": "1.0.0",
+	"startedAt": "2026-12-24T22:07:39.711Z",
+	"finishedAt": "2026-12-24T22:12:55.979Z",
+	"dryRun": false,
+	"mock": false,
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "fa1a5846b0c718ca8e4cec0bfe7b9cb80ab109f543ffd874c12c46be80b5e3d1"
+		},
+		"subject": {
+			"text": "everyday life in Mexico, in the widest sense. There is no single setting: the four groups may come from anywhere and need nothing else in common, so choose them as freely as for an ordinary puzzle. Three limits. Never use the fill-in \"___ de Pascua\": \"flor de Pascua\" is not said in Mexico, where that plant is a nochebuena. No group of names that hide a short word. Every phrase must be one that people in Mexico say. Keep every category title under 40 characters.",
+			"theme": null,
+			"promptVersion": "v1",
+			"promptSha256": "89e2e62e7fa1550d5d1eb290d902642c0bef008808934f7358f926ab76ba84be"
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"batchSize": 1
+	},
+	"context": {
+		"existingPuzzleCount": 169,
+		"startingId": 174
+	},
+	"results": [
+		{
+			"id": 174,
+			"ok": true,
+			"date": "2027-01-21",
+			"attempts": 1,
+			"score": 80.5,
+			"status": "alternative-complete-solution",
+			"costUsd": 0.915627,
+			"puzzlePath": "puzzles/174.json",
+			"metaPath": "generation/174.meta.json",
+			"rejectionReasons": []
+		}
+	],
+	"failures": [],
+	"totals": {
+		"accepted": 1,
+		"failed": 0,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 35187,
+			"cacheReadInputTokens": 12833,
+			"cacheCreationInputTokens": 26161
+		},
+		"costUsd": 0.915627,
+		"latencyMs": 316186
+	}
+}

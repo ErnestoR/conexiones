@@ -1,0 +1,488 @@
+{
+	"id": 115,
+	"createdAt": "2026-12-24T19:29:36.996Z",
+	"runId": "2026-12-24T19-27-41Z-euqi",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "3496486883b483e498301706d559c6a33b3530d6c7f498338d02b3ce2ae250fd"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 10,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 20
+			},
+			"misdirection": {
+				"nearMiss": 1,
+				"falseGroup": 0,
+				"ambiguous": 2,
+				"reinterpretation": 0,
+				"crossGroup": 1
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50,
+					"difficultyProgression": 60,
+					"vocabularyAccessibility": 70
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 12929,
+			"cacheReadInputTokens": 8714,
+			"cacheCreationInputTokens": 14504
+		},
+		"costUsd": 0.376379,
+		"latencyMs": 115066
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T19:27:41.907Z",
+			"finishedAt": "2026-12-24T19:29:24.776Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 10634,
+					"cacheReadInputTokens": 4213,
+					"cacheCreationInputTokens": 12651
+				},
+				"costUsd": 0.314739,
+				"latencyMs": 94085,
+				"requestId": "be775096-7941-46ea-9bcb-4fc059f23fe0",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Fresa",
+					"Mozzarella",
+					"Hongo",
+					"Londres",
+					"Yoshi",
+					"Control",
+					"Vainilla",
+					"Gouda",
+					"Babel",
+					"Luigi",
+					"Cheddar",
+					"Chocolate",
+					"Manchego",
+					"Menta",
+					"Pisa",
+					"Tubería"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Sabores de helado",
+						"mechanic": "Categoría semántica cotidiana",
+						"words": [
+							"Fresa",
+							"Vainilla",
+							"Chocolate",
+							"Menta"
+						],
+						"explanation": "Son cuatro sabores clásicos que encuentras en cualquier heladería."
+					},
+					{
+						"difficulty": "green",
+						"category": "Tipos de queso",
+						"mechanic": "Categoría semántica concreta",
+						"words": [
+							"Mozzarella",
+							"Gouda",
+							"Cheddar",
+							"Manchego"
+						],
+						"explanation": "Son cuatro variedades de queso muy conocidas."
+					},
+					{
+						"difficulty": "blue",
+						"category": "En el mundo de Super Mario",
+						"mechanic": "Contexto cultural compartido",
+						"words": [
+							"Luigi",
+							"Yoshi",
+							"Hongo",
+							"Tubería"
+						],
+						"explanation": "Luigi es el hermano de Mario, Yoshi es su amigo dinosaurio, el hongo lo hace crecer y por la tubería viaja de un lugar a otro."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Torre de ___",
+						"mechanic": "Completar una expresión común",
+						"words": [
+							"Pisa",
+							"Babel",
+							"Control",
+							"Londres"
+						],
+						"explanation": "Se completan con «Torre de»: Torre de Pisa, Torre de Babel, torre de control y Torre de Londres."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Cosas de Italia",
+						"words": [
+							"Pisa",
+							"Mozzarella",
+							"Luigi"
+						],
+						"type": "near-miss",
+						"explanation": "Una ciudad, un queso y un nombre italianos hacen pensar en Italia, pero no hay una cuarta palabra italiana en el tablero: cada una va en un grupo distinto."
+					},
+					{
+						"apparentCategory": "En el mundo de Super Mario",
+						"words": [
+							"Control",
+							"Luigi",
+							"Yoshi"
+						],
+						"type": "ambiguous",
+						"explanation": "«Control» hace pensar en el control de la consola, pero no es parte del mundo de Mario, y hace falta para completar «Torre de ___»."
+					},
+					{
+						"apparentCategory": "Ingredientes para una pizza",
+						"words": [
+							"Hongo",
+							"Mozzarella"
+						],
+						"type": "ambiguous",
+						"explanation": "«Hongo» parece comida y combina con el queso, pero no es un queso ni un sabor de helado: es el hongo que hace crecer a Mario."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.95,
+					"editorialNotes": "Los cuatro sabores y los cuatro quesos son conjuntos cerrados dentro del tablero. «Control» podría tentar en el grupo de Super Mario, pero ni «Luigi», ni «Yoshi», ni «Hongo», ni «Tubería» completan «Torre de ___», así que la solución es única. El trío italiano (Pisa, Mozzarella, Luigi) no tiene cuarta palabra y se reparte en tres grupos. Se reutilizan solo dos palabras de juegos anteriores: «Chocolate» y «Control»."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:113:1",
+			"board": [
+				"Londres",
+				"Luigi",
+				"Gouda",
+				"Chocolate",
+				"Fresa",
+				"Mozzarella",
+				"Tubería",
+				"Cheddar",
+				"Babel",
+				"Hongo",
+				"Manchego",
+				"Yoshi",
+				"Pisa",
+				"Menta",
+				"Vainilla",
+				"Control"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1139,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 743
+				},
+				"costUsd": 0.029143,
+				"latencyMs": 8762,
+				"requestId": "272dd5c5-53b3-45d1-b181-23d20bafd177",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"GOUDA",
+							"MOZZARELLA",
+							"CHEDDAR",
+							"MANCHEGO"
+						],
+						"category": "Quesos",
+						"explanation": "Los cuatro son tipos de queso muy conocidos.",
+						"confidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"CHOCOLATE",
+							"FRESA",
+							"MENTA",
+							"VAINILLA"
+						],
+						"category": "Sabores de helado",
+						"explanation": "Los cuatro son sabores clásicos de helado.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"LUIGI",
+							"TUBERÍA",
+							"HONGO",
+							"YOSHI"
+						],
+						"category": "Elementos de Super Mario",
+						"explanation": "Personajes y objetos del universo de los videojuegos de Mario Bros.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"LONDRES",
+							"BABEL",
+							"PISA",
+							"CONTROL"
+						],
+						"category": "Torre de ___",
+						"explanation": "Cada palabra completa la expresión: Torre de Londres, Torre de Babel, Torre de Pisa, torre de control.",
+						"confidence": 0.99,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.98,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"LUIGI",
+							"PISA",
+							"MOZZARELLA"
+						],
+						"apparentCategory": "Cosas italianas",
+						"whyRejected": "No hay una cuarta entrada clara, y cada una es necesaria en su propio grupo."
+					},
+					{
+						"words": [
+							"MOZZARELLA",
+							"HONGO",
+							"PISA"
+						],
+						"apparentCategory": "Pizza (ingredientes, y PISA como casi homófono de pizza)",
+						"whyRejected": "No comparten una regla única y falta una cuarta entrada."
+					},
+					{
+						"words": [
+							"LONDRES",
+							"PISA",
+							"BABEL"
+						],
+						"apparentCategory": "Ciudades",
+						"whyRejected": "Solo hay tres; CONTROL no es ciudad, pero las cuatro completan «Torre de ___»."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Tablero limpio, con solución única y poca ambigüedad. MANCHEGO funciona tanto en México como en España. TUBERÍA es la entrada menos directa del grupo de Mario, donde también se dice «tubo», pero se entiende bien."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "green",
+						"category": "Tipos de queso",
+						"solverCategory": "Quesos",
+						"solverConfidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Sabores de helado",
+						"solverCategory": "Sabores de helado",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "En el mundo de Super Mario",
+						"solverCategory": "Elementos de Super Mario",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Torre de ___",
+						"solverCategory": "Torre de ___",
+						"solverConfidence": 0.99,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.98,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 11773,
+				"cacheReadInputTokens": 6267,
+				"cacheCreationInputTokens": 13394
+			},
+			"costUsd": 0.343882,
+			"latencyMs": 102847
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1156,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1110
+					},
+					"costUsd": 0.032497,
+					"latencyMs": 12219,
+					"requestId": "1acfaea0-c903-44f5-9e41-3e578df1e20d",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "En una tarde de calor, lo difícil es escoger solo uno."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Un ratón de caricatura no sabría con cuál empezar."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Te los topas cuando vas a brincos a rescatar a una princesa."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "A todos les falta algo delante: es alto y también juega ajedrez."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1156,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1110
+		},
+		"costUsd": 0.032497,
+		"latencyMs": 12219
+	}
+}

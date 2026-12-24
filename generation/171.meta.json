@@ -1,0 +1,734 @@
+{
+	"id": 171,
+	"createdAt": "2026-12-24T21:45:58.871Z",
+	"runId": "2026-12-24T21-41-46Z-4nkm",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "fa1a5846b0c718ca8e4cec0bfe7b9cb80ab109f543ffd874c12c46be80b5e3d1"
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 87.9,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 28290,
+			"cacheReadInputTokens": 25310,
+			"cacheCreationInputTokens": 9702
+		},
+		"costUsd": 0.64851,
+		"latencyMs": 251856
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T21:41:46.987Z",
+			"finishedAt": "2026-12-24T21:45:44.535Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 23269,
+					"cacheReadInputTokens": 18641,
+					"cacheCreationInputTokens": 0
+				},
+				"costUsd": 0.469116,
+				"latencyMs": 205505,
+				"requestId": "7e06260e-070d-4595-b5d5-03f2aaac56e3",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"🦒",
+					"🚬",
+					"🐋",
+					"🦬",
+					"🧀",
+					"🦧",
+					"🎬",
+					"🥃",
+					"🐩",
+					"🤴",
+					"🎰",
+					"🫛",
+					"👾",
+					"🪭",
+					"🦦",
+					"🩸"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Animales mamíferos",
+						"mechanic": "Categoría semántica visual",
+						"words": [
+							"🦬",
+							"🦧",
+							"🐩",
+							"🦦"
+						],
+						"explanation": "El bisonte, el orangután, el poodle (o caniche) y la nutria son mamíferos. La jirafa y la ballena también lo son, pero hacen falta en otros grupos."
+					},
+					{
+						"difficulty": "green",
+						"category": "Pueden volverse un vicio",
+						"mechanic": "Atributo compartido",
+						"words": [
+							"🚬",
+							"🥃",
+							"🎰",
+							"👾"
+						],
+						"explanation": "El cigarro, el whisky (el alcohol), las tragamonedas (las apuestas) y los videojuegos son gustos que pueden volverse un vicio."
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ azul",
+						"mechanic": "Completar la expresión",
+						"words": [
+							"🤴",
+							"🩸",
+							"🧀",
+							"🐋"
+						],
+						"explanation": "Al nombre de cada dibujo se le agrega AZUL: príncipe azul, sangre azul, queso azul y ballena azul."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Su nombre termina con un apodo",
+						"mechanic": "Palabra escondida al final del nombre",
+						"words": [
+							"🦒",
+							"🪭",
+							"🎬",
+							"🫛"
+						],
+						"explanation": "Las últimas letras de cada nombre forman un apodo: jiRAFA (Rafa), abaNICO (Nico), claQUETA (Queta, de Enriqueta) y chíCHARO (Charo, de Rosario). El chícharo también se conoce como arveja o guisante."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Mamíferos",
+						"words": [
+							"🦒",
+							"🐋",
+							"🦬",
+							"🦧"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro son mamíferos, pero hay seis en el tablero. Si usas la jirafa y la ballena aquí, los grupos del apodo y de «___ azul» se quedan incompletos."
+					},
+					{
+						"apparentCategory": "Película de gánsteres",
+						"words": [
+							"🚬",
+							"🥃",
+							"🩸",
+							"🎬"
+						],
+						"type": "false-group",
+						"explanation": "Cigarro, whisky, sangre y claqueta arman una escena de cine negro, pero pertenecen a tres grupos distintos."
+					},
+					{
+						"apparentCategory": "Animales gigantes",
+						"words": [
+							"🐋",
+							"🦒",
+							"🦬"
+						],
+						"type": "near-miss",
+						"explanation": "Ballena, jirafa y bisonte son enormes, pero no hay un cuarto gigante y cada uno va en un grupo diferente."
+					},
+					{
+						"apparentCategory": "Cosas de comer y beber",
+						"words": [
+							"🧀",
+							"🫛",
+							"🥃"
+						],
+						"type": "near-miss",
+						"explanation": "Queso, chícharo y whisky parecen iniciar un grupo de la despensa, pero falta el cuarto elemento."
+					},
+					{
+						"apparentCategory": "Entretenimiento con pantalla",
+						"words": [
+							"🎬",
+							"👾",
+							"🎰"
+						],
+						"type": "near-miss",
+						"explanation": "El cine, los videojuegos y las tragamonedas entretienen con imágenes, pero no hay un cuarto y la claqueta va en el grupo de los apodos."
+					},
+					{
+						"apparentCategory": "Mamíferos o ___ azul",
+						"words": [
+							"🐋"
+						],
+						"type": "ambiguous",
+						"explanation": "La ballena es un mamífero, pero también completa «ballena azul»."
+					},
+					{
+						"apparentCategory": "Mamíferos o apodo al final",
+						"words": [
+							"🦒"
+						],
+						"type": "ambiguous",
+						"explanation": "La jirafa es un mamífero evidente, pero su nombre termina en RAFA."
+					},
+					{
+						"apparentCategory": "Comida o ___ azul",
+						"words": [
+							"🧀"
+						],
+						"type": "ambiguous",
+						"explanation": "El queso parece parte de un grupo de alimentos, pero completa «queso azul»."
+					},
+					{
+						"apparentCategory": "Comida y bebida, cine negro o vicios",
+						"words": [
+							"🥃"
+						],
+						"type": "ambiguous",
+						"explanation": "El whisky podría ir con la comida o con la escena de gánsteres, pero va con los vicios."
+					},
+					{
+						"apparentCategory": "Cine o apodo al final",
+						"words": [
+							"🎬"
+						],
+						"type": "ambiguous",
+						"explanation": "La claqueta remite al cine, pero lo que importa es que termina en QUETA."
+					},
+					{
+						"apparentCategory": "Un personaje de la realeza",
+						"words": [
+							"🤴"
+						],
+						"type": "reinterpretation",
+						"explanation": "No importa su corona ni su reino: hay que leerlo como la primera mitad de «príncipe azul»."
+					},
+					{
+						"apparentCategory": "Algo para refrescarse",
+						"words": [
+							"🪭"
+						],
+						"type": "reinterpretation",
+						"explanation": "No importa para qué sirve el abanico, sino cómo termina su nombre: NICO."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.88,
+					"editorialNotes": "Hay seis mamíferos animales para cuatro lugares. La ballena es necesaria para completar «___ azul» y la jirafa para completar los apodos, así que la partición queda determinada. Se descartó el jabalí porque su nombre termina en ALÍ y podía competir con la jirafa. El único regionalismo es «chícharo», en morado; Rafa, Nico y Queta sostienen el patrón sin él. Solo se repiten dos nombres de tableros anteriores: queso y ballena."
+				},
+				"labels": [
+					{
+						"glyph": "🦒",
+						"label": "jirafa"
+					},
+					{
+						"glyph": "🚬",
+						"label": "cigarro"
+					},
+					{
+						"glyph": "🐋",
+						"label": "ballena"
+					},
+					{
+						"glyph": "🦬",
+						"label": "bisonte"
+					},
+					{
+						"glyph": "🧀",
+						"label": "queso"
+					},
+					{
+						"glyph": "🦧",
+						"label": "orangután"
+					},
+					{
+						"glyph": "🎬",
+						"label": "claqueta"
+					},
+					{
+						"glyph": "🥃",
+						"label": "whisky"
+					},
+					{
+						"glyph": "🐩",
+						"label": "poodle"
+					},
+					{
+						"glyph": "🤴",
+						"label": "príncipe"
+					},
+					{
+						"glyph": "🎰",
+						"label": "tragamonedas"
+					},
+					{
+						"glyph": "🫛",
+						"label": "chícharo"
+					},
+					{
+						"glyph": "👾",
+						"label": "videojuego"
+					},
+					{
+						"glyph": "🪭",
+						"label": "abanico"
+					},
+					{
+						"glyph": "🦦",
+						"label": "nutria"
+					},
+					{
+						"glyph": "🩸",
+						"label": "sangre"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:171:1",
+			"board": [
+				"🦒",
+				"🧀",
+				"🦦",
+				"🎬",
+				"🩸",
+				"🥃",
+				"🤴",
+				"🐩",
+				"🪭",
+				"👾",
+				"🫛",
+				"🦧",
+				"🎰",
+				"🦬",
+				"🚬",
+				"🐋"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2293,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 766
+				},
+				"costUsd": 0.052407,
+				"latencyMs": 19215,
+				"requestId": "cc86912b-5ac7-449b-b2d6-413816b7bcad",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🧀",
+							"🩸",
+							"🤴",
+							"🐋"
+						],
+						"category": "___ azul",
+						"explanation": "Queso azul, sangre azul, príncipe azul y ballena azul: todas son expresiones establecidas.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🥃",
+							"👾",
+							"🎰",
+							"🚬"
+						],
+						"category": "Vicios",
+						"explanation": "Alcohol, videojuegos, apuestas (tragamonedas) y tabaco: hábitos que pueden generar adicción.",
+						"confidence": 0.93,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🦒",
+							"🎬",
+							"🪭",
+							"🫛"
+						],
+						"category": "Terminan en un nombre familiar (hipocorístico)",
+						"explanation": "jiRAFA (Rafa), claQUETA (Queta), abaNICO (Nico), chíCHARO (Charo).",
+						"confidence": 0.92,
+						"estimatedDifficulty": "purple"
+					},
+					{
+						"words": [
+							"🦦",
+							"🐩",
+							"🦧",
+							"🦬"
+						],
+						"category": "Mamíferos peludos",
+						"explanation": "Nutria, caniche (poodle), orangután y bisonte: mamíferos de pelaje abundante. La regla precisa es menos segura; el grupo queda determinado por eliminación.",
+						"confidence": 0.8,
+						"estimatedDifficulty": "yellow"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.92,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"🦒",
+							"🦦",
+							"🐩",
+							"🦧",
+							"🦬",
+							"🐋"
+						],
+						"apparentCategory": "Animales / mamíferos",
+						"whyRejected": "Hay seis candidatos: la jirafa se necesita para los nombres ocultos (Rafa) y la ballena para «___ azul»."
+					},
+					{
+						"words": [
+							"🎬",
+							"👾",
+							"🎰"
+						],
+						"apparentCategory": "Entretenimiento",
+						"whyRejected": "Solo hay tres candidatos claros; la claqueta oculta «Queta» y los otros dos encajan en vicios."
+					},
+					{
+						"words": [
+							"🧀",
+							"🥃",
+							"🫛"
+						],
+						"apparentCategory": "Alimentos y bebidas",
+						"whyRejected": "Solo hay tres, y cada uno es necesario en otro grupo."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "🎬",
+						"reason": "El nombre «claqueta» es algo técnico; muchos jugadores dirían «cine», «acción» o «pizarra»."
+					},
+					{
+						"word": "🫛",
+						"reason": "El nombre varía por región: chícharo (México), arveja (Sudamérica), guisante (España) o vaina. El grupo solo funciona con «chícharo»."
+					},
+					{
+						"word": "🐩",
+						"reason": "En México se dice más «poodle» o «french poodle» que «caniche»; no afecta si el grupo se basa en la imagen."
+					}
+				],
+				"unnaturalExpressions": [],
+				"invalidCategories": [
+					{
+						"words": [
+							"🦦",
+							"🐩",
+							"🦧",
+							"🦬"
+						],
+						"category": "Mamíferos",
+						"reason": "Si la regla es solo «animales» o «mamíferos», también la cumplen la jirafa y la ballena; el grupo se resuelve únicamente por eliminación. «Peludos» excluye a la ballena, pero a la jirafa solo de forma discutible."
+					}
+				],
+				"notes": "«Queta» (Enriqueta) y «Charo» (Rosario) son hipocorísticos tradicionales, quizá menos conocidos por jugadores jóvenes. 👾 representa los videojuegos, aunque también puede leerse como «marciano» o «alien». 🩸 debe leerse como «sangre», no como «gota»."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "blue",
+						"category": "___ azul",
+						"solverCategory": "___ azul",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "green",
+						"category": "Pueden volverse un vicio",
+						"solverCategory": "Vicios",
+						"solverConfidence": 0.93,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Su nombre termina con un apodo",
+						"solverCategory": "Terminan en un nombre familiar (hipocorístico)",
+						"solverConfidence": 0.92,
+						"estimatedDifficulty": "purple"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Animales mamíferos",
+						"solverCategory": "Mamíferos peludos",
+						"solverConfidence": 0.8,
+						"estimatedDifficulty": "yellow"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "invalid-category",
+						"difficulty": "yellow",
+						"words": [
+							"🦦",
+							"🐩",
+							"🦧",
+							"🦬"
+						],
+						"reason": "Mamíferos: Si la regla es solo «animales» o «mamíferos», también la cumplen la jirafa y la ballena; el grupo se resuelve únicamente por eliminación. «Peludos» excluye a la ballena, pero a la jirafa solo de forma discutible."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"🎬"
+						],
+						"reason": "El nombre «claqueta» es algo técnico; muchos jugadores dirían «cine», «acción» o «pizarra»."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"🫛"
+						],
+						"reason": "El nombre varía por región: chícharo (México), arveja (Sudamérica), guisante (España) o vaina. El grupo solo funciona con «chícharo»."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "yellow",
+						"words": [
+							"🐩"
+						],
+						"reason": "En México se dice más «poodle» o «french poodle» que «caniche»; no afecta si el grupo se basa en la imagen."
+					}
+				],
+				"solverConfidence": 0.92,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1368,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 7412
+				},
+				"costUsd": 0.087098,
+				"latencyMs": 12801,
+				"requestId": "53e525c1-9c85-4e73-a40d-35755c067708",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 91,
+					"solutionUniqueness": 94,
+					"misdirectionQuality": 82,
+					"categoryOriginality": 80,
+					"difficultyProgression": 85,
+					"vocabularyAccessibility": 82
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Strong medium puzzle; all four groups can stay. The blind solver recovered the full intended partition and found no alternative.\n\n- Yellow (🦬 🦧 🐩 🦦): the solver's \"invalid category\" flag is not upheld. All four are mammals. 🦒 and 🐋 also qualify, but they are deliberate overflow, each required by another group, so the partition is forced. The category is plain, which suits yellow.\n- Green (🚬 🥃 🎰 👾): clear and natural. 👾 can be read as \"marciano\", but it is widely recognized as videojuegos and nothing else on the board competes for the slot.\n- Blue (príncipe, sangre, queso, ballena + azul): four established expressions and the best group on the board. Keep it unchanged.\n- Purple (jiRAFA, abaNICO, claQUETA, chíCHARO): a consistent final-letters rule that can be stated in one sentence. \"chícharo\" is the single regionalism the tier allows in purple, and the other three words carry the pattern. The weak points are \"claqueta\", which some players will call \"cine\" or \"pizarra\", and \"Queta\" and \"Charo\", which are traditional nicknames less familiar to younger players. If you revise, replace 🎬 or 🫛 only with a glyph that has one common pan-regional name and a more current nickname.\n- Uniqueness: \"ballena\" also ends in \"Lena\", a possible nickname. This does not create a second solution, because no other tile completes \"___ azul\", but avoid adding any new tile that could.\n- Misdirection: the six-mammal overflow and the food trio (🧀 🫛 🥃) work well. The gangster-film set (🚬 🥃 🩸 🎬) is looser and more thematic, but acceptable as a secondary decoy.\n\nNo mandatory changes."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 91,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 82,
+					"categoryOriginality": 80,
+					"difficultyProgression": 85,
+					"vocabularyAccessibility": 82
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 87.9,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 26930,
+				"cacheReadInputTokens": 22863,
+				"cacheCreationInputTokens": 8178
+			},
+			"costUsd": 0.608621,
+			"latencyMs": 237521
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1360,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1524
+					},
+					"costUsd": 0.039889,
+					"latencyMs": 14335,
+					"requestId": "cc9ace37-b93d-4cde-a9b5-af4cbbe7eb4b",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Con tanto pelo, secarlos después de un baño llevaría toda la tarde."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Es fácil decir que es la última vez, y muy difícil cumplirlo."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "A estos dibujos les falta algo que al cielo despejado le sobra."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Di en voz alta lo que ves y, al final, oirás cómo le dicen a alguien en su casa."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1360,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1524
+		},
+		"costUsd": 0.039889,
+		"latencyMs": 14335
+	}
+}

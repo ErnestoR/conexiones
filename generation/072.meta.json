@@ -1,0 +1,632 @@
+{
+	"id": 72,
+	"createdAt": "2026-12-24T18:47:44.183Z",
+	"runId": "2026-12-24T18-45-50Z-r4ce",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 90.1,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 13221,
+			"cacheReadInputTokens": 10581,
+			"cacheCreationInputTokens": 15437
+		},
+		"costUsd": 0.390064,
+		"latencyMs": 113652
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T18:45:50.507Z",
+			"finishedAt": "2026-12-24T18:47:31.003Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 9344,
+					"cacheReadInputTokens": 3912,
+					"cacheCreationInputTokens": 8208
+				},
+				"costUsd": 0.253334,
+				"latencyMs": 78839,
+				"requestId": "f2bd7dd5-8a17-423f-87a2-e4d7f2806a61",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"Barriga",
+					"Jefe",
+					"Cabeza",
+					"Meta",
+					"Engrapadora",
+					"Sangre",
+					"Plazo",
+					"Godínez",
+					"Frente",
+					"Promesa",
+					"Chilindrina",
+					"Junta",
+					"Condena",
+					"Ñoño",
+					"Impresora",
+					"Guerra"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "En la oficina",
+						"mechanic": "Categoría semántica: lo que encuentras en un día de trabajo de oficina",
+						"words": [
+							"Engrapadora",
+							"Impresora",
+							"Jefe",
+							"Junta"
+						],
+						"explanation": "Aparatos, personas y compromisos típicos de una oficina: la engrapadora, la impresora, el jefe y la junta."
+					},
+					{
+						"difficulty": "green",
+						"category": "Personajes de El Chavo del 8",
+						"mechanic": "Referencia cultural: personajes de una serie conocida en toda Latinoamérica",
+						"words": [
+							"Godínez",
+							"Barriga",
+							"Ñoño",
+							"Chilindrina"
+						],
+						"explanation": "Godínez, el señor Barriga, Ñoño y la Chilindrina son personajes de El Chavo del 8."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Se cumplen",
+						"mechanic": "Distintos sentidos de un mismo verbo: cumplir",
+						"words": [
+							"Promesa",
+							"Condena",
+							"Meta",
+							"Plazo"
+						],
+						"explanation": "Se cumple una promesa, se cumple una condena, se cumple una meta y se cumple un plazo."
+					},
+					{
+						"difficulty": "purple",
+						"category": "___ frío/a",
+						"mechanic": "Completar la expresión con la palabra que falta después",
+						"words": [
+							"Guerra",
+							"Frente",
+							"Sangre",
+							"Cabeza"
+						],
+						"explanation": "La Guerra Fría, un frente frío, actuar a sangre fría y mantener la cabeza fría."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "El cuerpo humano",
+						"words": [
+							"Cabeza",
+							"Frente",
+							"Sangre",
+							"Barriga"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro tienen que ver con el cuerpo, pero Barriga es indispensable para completar a los personajes de El Chavo y las otras tres necesitan a Guerra para formar ___ frío/a."
+					},
+					{
+						"apparentCategory": "Presiones del trabajo",
+						"words": [
+							"Jefe",
+							"Junta",
+							"Meta",
+							"Plazo"
+						],
+						"type": "false-group",
+						"explanation": "Suenan a un lunes en la oficina, pero sin Meta y Plazo el grupo de lo que se cumple queda incompleto, y Engrapadora e Impresora se quedan sin lugar."
+					},
+					{
+						"apparentCategory": "La vida godínez",
+						"words": [
+							"Godínez",
+							"Jefe",
+							"Junta"
+						],
+						"type": "near-miss",
+						"explanation": "En México, un godínez es un oficinista, así que parece encajar con el jefe y la junta. Sin embargo, aquí es el alumno del profesor Jirafales."
+					},
+					{
+						"apparentCategory": "En el campo de batalla",
+						"words": [
+							"Guerra",
+							"Frente",
+							"Sangre"
+						],
+						"type": "near-miss",
+						"explanation": "El trío bélico es evidente, pero no hay una cuarta palabra militar. Lo que las une es el adjetivo que les falta."
+					},
+					{
+						"apparentCategory": "Palabras de la política",
+						"words": [
+							"Promesa",
+							"Junta",
+							"Frente"
+						],
+						"type": "near-miss",
+						"explanation": "Promesa de campaña, junta de gobierno y frente político sugieren un grupo, pero no hay una cuarta palabra clara y cada una pertenece a un grupo distinto."
+					},
+					{
+						"apparentCategory": "En la oficina o personaje de El Chavo",
+						"words": [
+							"Godínez"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser el oficinista del habla mexicana o el alumno distraído de la serie."
+					},
+					{
+						"apparentCategory": "Parte del cuerpo o personaje de El Chavo",
+						"words": [
+							"Barriga"
+						],
+						"type": "ambiguous",
+						"explanation": "Se lee primero como la panza, pero también es el apellido del señor que cobra la renta en la vecindad."
+					},
+					{
+						"apparentCategory": "En la oficina o se cumple",
+						"words": [
+							"Meta"
+						],
+						"type": "ambiguous",
+						"explanation": "Las metas son parte del trabajo de oficina, pero aquí importa que se cumplen."
+					},
+					{
+						"apparentCategory": "En la oficina o se cumple",
+						"words": [
+							"Plazo"
+						],
+						"type": "ambiguous",
+						"explanation": "La fecha límite de un proyecto parece cosa de oficina, pero el plazo se cumple igual que una promesa o una condena."
+					},
+					{
+						"apparentCategory": "Parte del cuerpo, quien dirige o ___ fría",
+						"words": [
+							"Cabeza"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser parte del cuerpo o quien dirige un equipo, como el jefe, pero aquí completa la expresión cabeza fría."
+					},
+					{
+						"apparentCategory": "Parte de la cara",
+						"words": [
+							"Frente"
+						],
+						"type": "reinterpretation",
+						"explanation": "Deja de ser parte de la cara y se convierte en el fenómeno del pronóstico del clima: un frente frío."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "Engrapadora e Impresora solo caben en la oficina, y Ñoño y Chilindrina solo en El Chavo, lo que ancla ambos grupos. Godínez y Barriga son los únicos que completan el grupo de personajes, así que no pueden irse a la oficina ni al cuerpo. Promesa y Condena fijan el verbo cumplir y obligan a rescatar Meta y Plazo de la oficina. Guerra impide resolver el grupo morado como partes del cuerpo y da la pista de la expresión. No se encontró otra partición completa defendible. Solo Guerra se repite de rompecabezas anteriores."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:71:1",
+			"board": [
+				"Guerra",
+				"Engrapadora",
+				"Ñoño",
+				"Junta",
+				"Godínez",
+				"Chilindrina",
+				"Condena",
+				"Impresora",
+				"Plazo",
+				"Frente",
+				"Meta",
+				"Cabeza",
+				"Barriga",
+				"Jefe",
+				"Promesa",
+				"Sangre"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1690,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 746
+				},
+				"costUsd": 0.040187,
+				"latencyMs": 13169,
+				"requestId": "8728dc83-73d5-43a4-97eb-22e31aa3e183",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"ENGRAPADORA",
+							"IMPRESORA",
+							"JUNTA",
+							"JEFE"
+						],
+						"category": "Cosas y personas de la oficina",
+						"explanation": "Elementos típicos de la vida de oficina: aparatos, reuniones y superiores.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"ÑOÑO",
+							"GODÍNEZ",
+							"CHILINDRINA",
+							"BARRIGA"
+						],
+						"category": "Personajes de El Chavo del 8",
+						"explanation": "Ñoño, Godínez, la Chilindrina y el señor Barriga son personajes de la serie.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"CONDENA",
+							"PLAZO",
+							"META",
+							"PROMESA"
+						],
+						"category": "Cosas que se cumplen",
+						"explanation": "Se cumple una condena, un plazo, una meta y una promesa.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"GUERRA",
+							"FRENTE",
+							"CABEZA",
+							"SANGRE"
+						],
+						"category": "___ fría / frío",
+						"explanation": "Guerra fría, frente frío, cabeza fría y sangre fría.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"CABEZA",
+							"FRENTE",
+							"BARRIGA",
+							"SANGRE"
+						],
+						"apparentCategory": "Partes del cuerpo",
+						"whyRejected": "BARRIGA hace falta como cuarto personaje de El Chavo, y GUERRA se quedaría sin grupo. Además, la sangre no es una parte del cuerpo en sentido estricto."
+					},
+					{
+						"words": [
+							"GODÍNEZ",
+							"JEFE",
+							"JUNTA",
+							"ENGRAPADORA",
+							"IMPRESORA"
+						],
+						"apparentCategory": "Mundo de la oficina (\"godínez\" = oficinista en México)",
+						"whyRejected": "Son cinco candidatos. GODÍNEZ debe ir con El Chavo, donde solo hay otros tres personajes."
+					},
+					{
+						"words": [
+							"GUERRA",
+							"FRENTE",
+							"SANGRE"
+						],
+						"apparentCategory": "Vocabulario bélico",
+						"whyRejected": "No hay un cuarto elemento claro; los tres encajan con CABEZA en \"___ fría / frío\"."
+					},
+					{
+						"words": [
+							"JEFE",
+							"CABEZA",
+							"FRENTE"
+						],
+						"apparentCategory": "Liderazgo (estar a la cabeza, al frente)",
+						"whyRejected": "No hay un cuarto elemento y JEFE es necesario en el grupo de oficina."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [
+					{
+						"words": [
+							"GUERRA",
+							"FRENTE",
+							"CABEZA",
+							"SANGRE"
+						],
+						"category": "___ fría",
+						"reason": "Solo sería inconsistente si la regla se enuncia como \"___ fría\": FRENTE pide el masculino (\"frente frío\") en la expresión meteorológica. Se corrige con el título \"___ fría / frío\"."
+					}
+				],
+				"notes": "Partición única según mi análisis. GODÍNEZ y BARRIGA son los cruces principales, y ambos se resuelven porque El Chavo solo tiene cuatro candidatos. ENGRAPADORA y el sentido de \\\"godínez\\\" como oficinista son de registro mexicano o latinoamericano, adecuados para el público."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "En la oficina",
+						"solverCategory": "Cosas y personas de la oficina",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Personajes de El Chavo del 8",
+						"solverCategory": "Personajes de El Chavo del 8",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Se cumplen",
+						"solverCategory": "Cosas que se cumplen",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "___ frío/a",
+						"solverCategory": "___ fría / frío",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "invalid-category",
+						"difficulty": "purple",
+						"words": [
+							"GUERRA",
+							"FRENTE",
+							"CABEZA",
+							"SANGRE"
+						],
+						"reason": "___ fría: Solo sería inconsistente si la regla se enuncia como \"___ fría\": FRENTE pide el masculino (\"frente frío\") en la expresión meteorológica. Se corrige con el título \"___ fría / frío\"."
+					}
+				],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 884,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 5318
+				},
+				"costUsd": 0.060666,
+				"latencyMs": 8464,
+				"requestId": "647de5fa-e352-44ff-b08c-63e7c5f9c8ee",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 95,
+					"solutionUniqueness": 96,
+					"misdirectionQuality": 84,
+					"categoryOriginality": 76,
+					"difficultyProgression": 86,
+					"vocabularyAccessibility": 95
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups; the puzzle is publishable at the medium tier. The partition is unique: ENGRAPADORA and IMPRESORA fit only the office, El Chavo has exactly four candidates (GODÍNEZ, BARRIGA, ÑOÑO, CHILINDRINA), and GUERRA fits only \"___ frío/a\".\n\nThe solver's flag on purple does not apply to the intended category. It objected to a rule stated only as \"___ fría\", but the designer's title is already \"___ frío/a\", which covers \"frente frío\" alongside \"guerra fría\", \"sangre fría\" and \"cabeza fría\". Gender agreement is normal here, not an inconsistent transformation. Keep the title in that form.\n\nStrengths: the false body group (CABEZA, FRENTE, SANGRE, BARRIGA) is convincing and crosses two groups. GODÍNEZ as Mexican slang for an office worker is an excellent bridge between yellow and green, and META and PLAZO pull naturally toward the office. The GUERRA, FRENTE, SANGRE trio reinforces the purple decoy.\n\nOptional polish: (1) The solver finished with very high confidence, so the puzzle sits toward the accessible end of medium. (2) CHILINDRINA and ÑOÑO give El Chavo away quickly; swapping one for a character whose name has another common meaning would add friction, provided no second partition opens up. (3) The \"Palabras de la política\" trio (PROMESA, JUNTA, FRENTE) is the weakest declared decoy and should not be counted on. (4) \"En la oficina\" is a familiar category, though it is appropriate for yellow and needed for the GODÍNEZ decoy."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 95,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 84,
+					"categoryOriginality": 76,
+					"difficultyProgression": 86,
+					"vocabularyAccessibility": 95
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 90.1,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 11918,
+				"cacheReadInputTokens": 8134,
+				"cacheCreationInputTokens": 14272
+			},
+			"costUsd": 0.354187,
+			"latencyMs": 100472
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1303,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1165
+					},
+					"costUsd": 0.035877,
+					"latencyMs": 13180,
+					"requestId": "1e25469e-f9b6-447b-aec7-d563447d75c0",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "El lunes a las nueve te esperan, a unos pasos de la cafetera."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Media Latinoamérica creció riéndose con ellos por la tele."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Con los años haces lo mismo, y hasta te dan pastel."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Les falta una palabra al final, de esas que piden suéter."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1303,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1165
+		},
+		"costUsd": 0.035877,
+		"latencyMs": 13180
+	}
+}

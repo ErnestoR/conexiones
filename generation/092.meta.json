@@ -1,0 +1,596 @@
+{
+	"id": 92,
+	"createdAt": "2026-12-24T19:07:03.461Z",
+	"runId": "2026-12-24T19-05-20Z-fy1t",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 12054,
+			"cacheReadInputTokens": 8413,
+			"cacheCreationInputTokens": 12257
+		},
+		"costUsd": 0.340842,
+		"latencyMs": 103411
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T19:05:20.025Z",
+			"finishedAt": "2026-12-24T19:06:48.466Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 8748,
+					"cacheReadInputTokens": 3912,
+					"cacheCreationInputTokens": 10231
+				},
+				"costUsd": 0.257598,
+				"latencyMs": 74904,
+				"requestId": "6593d280-6547-46c6-b90f-8c8af9c38928",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"Helado",
+					"Rafael",
+					"Americano",
+					"Ariel",
+					"Leonardo",
+					"Corto",
+					"Goya",
+					"Expreso",
+					"Óscar",
+					"Moca",
+					"Plantado",
+					"Miguel Ángel",
+					"Capuchino",
+					"Nobel",
+					"Dalí",
+					"Mudo"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Tipos de café",
+						"mechanic": "Categoría semántica accesible",
+						"words": [
+							"Americano",
+							"Expreso",
+							"Capuchino",
+							"Moca"
+						],
+						"explanation": "Son cuatro bebidas clásicas del menú de cualquier cafetería."
+					},
+					{
+						"difficulty": "green",
+						"category": "Genios de la pintura",
+						"mechanic": "Conjunto cultural",
+						"words": [
+							"Leonardo",
+							"Rafael",
+							"Miguel Ángel",
+							"Dalí"
+						],
+						"explanation": "Leonardo da Vinci, Rafael Sanzio, Miguel Ángel Buonarroti y Salvador Dalí son pintores célebres, conocidos por el nombre con el que aparecen aquí."
+					},
+					{
+						"difficulty": "blue",
+						"category": "También son premios",
+						"mechanic": "Nombres propios que además designan un galardón",
+						"words": [
+							"Óscar",
+							"Ariel",
+							"Goya",
+							"Nobel"
+						],
+						"explanation": "El Óscar, el Ariel y el Goya premian al cine en Estados Unidos, México y España; el Nobel reconoce a la ciencia, la literatura y la paz."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Quedarse ___",
+						"mechanic": "Completar una expresión común",
+						"words": [
+							"Helado",
+							"Corto",
+							"Plantado",
+							"Mudo"
+						],
+						"explanation": "Quedarse helado (de la impresión), quedarse corto (no alcanzar o decir de menos), quedarse plantado (cuando no llega tu cita) y quedarse mudo (sin palabras)."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Tortugas Ninja",
+						"words": [
+							"Leonardo",
+							"Rafael",
+							"Miguel Ángel"
+						],
+						"type": "near-miss",
+						"explanation": "Tres de las cuatro tortugas están en el tablero, pero falta Donatello. La conexión correcta son los pintores, y el cuarto es Dalí."
+					},
+					{
+						"apparentCategory": "Nombres de ángeles",
+						"words": [
+							"Rafael",
+							"Miguel Ángel",
+							"Ariel"
+						],
+						"type": "near-miss",
+						"explanation": "Rafael, Miguel y Ariel evocan ángeles, pero falta Gabriel. Además, Ariel se necesita entre los premios."
+					},
+					{
+						"apparentCategory": "Tipos de café",
+						"words": [
+							"Americano",
+							"Expreso",
+							"Capuchino",
+							"Helado"
+						],
+						"type": "false-group",
+						"explanation": "El café helado existe, pero si Helado se va con los cafés, Moca queda suelto: nadie se queda moca."
+					},
+					{
+						"apparentCategory": "Nombres de hombre",
+						"words": [
+							"Óscar",
+							"Ariel",
+							"Leonardo",
+							"Rafael"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro son nombres de hombre, y Miguel Ángel también lo es. Agruparlos deja incompletos a los pintores y a los premios."
+					},
+					{
+						"apparentCategory": "Pintores",
+						"words": [
+							"Goya",
+							"Dalí",
+							"Leonardo",
+							"Rafael"
+						],
+						"type": "false-group",
+						"explanation": "Hay cinco pintores en el tablero. Goya debe salir del grupo porque sin él solo quedan tres premios."
+					},
+					{
+						"apparentCategory": "En el mundo del cine",
+						"words": [
+							"Corto",
+							"Mudo",
+							"Óscar",
+							"Ariel"
+						],
+						"type": "red-herring",
+						"explanation": "Un corto, el cine mudo y dos premios cinematográficos sugieren un grupo de cine, pero las palabras se reparten entre los premios y la expresión con «quedarse»."
+					},
+					{
+						"apparentCategory": "Pintor o premio",
+						"words": [
+							"Goya"
+						],
+						"type": "ambiguous",
+						"explanation": "Es el apellido de un pintor español y también el nombre del premio del cine de España."
+					},
+					{
+						"apparentCategory": "Café, postre o reacción de sorpresa",
+						"words": [
+							"Helado"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser un postre, una forma de servir el café o la manera de quedarse ante una sorpresa."
+					},
+					{
+						"apparentCategory": "La Sirenita, nombre de hombre o premio",
+						"words": [
+							"Ariel"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser la sirena de Disney, un nombre de hombre o el premio del cine mexicano."
+					},
+					{
+						"apparentCategory": "Cortometraje o expresión",
+						"words": [
+							"Corto"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser una película breve o la palabra que completa «quedarse corto»."
+					},
+					{
+						"apparentCategory": "Nombre de hombre o premio",
+						"words": [
+							"Óscar"
+						],
+						"type": "ambiguous",
+						"explanation": "Es un nombre común de hombre y también la estatuilla más famosa del cine."
+					},
+					{
+						"apparentCategory": "Algo sembrado en la tierra",
+						"words": [
+							"Plantado"
+						],
+						"type": "reinterpretation",
+						"explanation": "No se trata de jardinería: hay que leerlo dentro de «quedarse plantado», cuando la otra persona no llega a la cita."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "Los cruces principales son Goya (pintor o premio) y Helado (café o expresión). Hay cinco pintores posibles, pero los premios solo se completan con Goya. Hay cinco cafés posibles, pero «quedarse» solo se completa con Helado. Se evitó Cortado entre los cafés porque «quedarse cortado» también se usa y habría abierto una segunda solución. Los nombres de hombre, las Tortugas Ninja y el cine conectan varios grupos sin permitir otra partición completa. De las 16 entradas, solo Helado aparece en la lista de palabras ya usadas."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:91:1",
+			"board": [
+				"Óscar",
+				"Dalí",
+				"Moca",
+				"Helado",
+				"Plantado",
+				"Goya",
+				"Corto",
+				"Nobel",
+				"Miguel Ángel",
+				"Mudo",
+				"Expreso",
+				"Rafael",
+				"Capuchino",
+				"Leonardo",
+				"Ariel",
+				"Americano"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1810,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 749
+				},
+				"costUsd": 0.042611,
+				"latencyMs": 13514,
+				"requestId": "396ca232-b9be-4fa1-9446-17f46f57727c",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"MOCA",
+							"EXPRESO",
+							"CAPUCHINO",
+							"AMERICANO"
+						],
+						"category": "Tipos de café",
+						"explanation": "Cuatro preparaciones habituales de café en cualquier cafetería.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"DALÍ",
+							"MIGUEL ÁNGEL",
+							"RAFAEL",
+							"LEONARDO"
+						],
+						"category": "Pintores famosos",
+						"explanation": "Grandes artistas de la pintura, conocidos por un solo nombre o apellido.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"ÓSCAR",
+							"GOYA",
+							"NOBEL",
+							"ARIEL"
+						],
+						"category": "Premios",
+						"explanation": "Nombres de premios: Óscar (cine, EE. UU.), Goya (cine, España), Ariel (cine, México) y Nobel.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"HELADO",
+							"PLANTADO",
+							"CORTO",
+							"MUDO"
+						],
+						"category": "Quedarse ___",
+						"explanation": "Completan expresiones con «quedarse»: quedarse helado, plantado, corto y mudo.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"MIGUEL ÁNGEL",
+							"RAFAEL",
+							"LEONARDO"
+						],
+						"apparentCategory": "Tortugas Ninja",
+						"whyRejected": "Falta Donatello; el cuarto elemento es DALÍ, así que la regla es la de pintores."
+					},
+					{
+						"words": [
+							"GOYA",
+							"DALÍ",
+							"MIGUEL ÁNGEL",
+							"RAFAEL",
+							"LEONARDO"
+						],
+						"apparentCategory": "Pintores",
+						"whyRejected": "Son cinco candidatos; GOYA se necesita en premios, donde solo hay cuatro opciones."
+					},
+					{
+						"words": [
+							"HELADO",
+							"CORTO",
+							"MOCA",
+							"EXPRESO",
+							"CAPUCHINO",
+							"AMERICANO"
+						],
+						"apparentCategory": "Tipos de café",
+						"whyRejected": "HELADO y CORTO también pueden describir un café, pero se necesitan con PLANTADO y MUDO en «quedarse ___»."
+					},
+					{
+						"words": [
+							"ÓSCAR",
+							"GOYA",
+							"ARIEL",
+							"CORTO",
+							"MUDO"
+						],
+						"apparentCategory": "Cine",
+						"whyRejected": "Mezcla premios con formatos de cine y dejaría a NOBEL sin grupo."
+					},
+					{
+						"words": [
+							"ÓSCAR",
+							"ARIEL",
+							"RAFAEL",
+							"LEONARDO",
+							"MIGUEL ÁNGEL"
+						],
+						"apparentCategory": "Nombres de pila masculinos",
+						"whyRejected": "Deja sin grupo completo a DALÍ y a NOBEL."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Solución única: PLANTADO y MUDO obligan a usar HELADO y CORTO; NOBEL, ÓSCAR y ARIEL obligan a usar GOYA. «Quedarse plantado» es natural, aunque «dejar plantado» es más frecuente; con «dejar», CORTO no encaja bien, por lo que la regla correcta es «quedarse». El Premio Goya es español, pero muy conocido en Latinoamérica. NOBEL es el único premio del grupo que no es de cine."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Tipos de café",
+						"solverCategory": "Tipos de café",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Genios de la pintura",
+						"solverCategory": "Pintores famosos",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "También son premios",
+						"solverCategory": "Premios",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Quedarse ___",
+						"solverCategory": "Quedarse ___",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 10558,
+				"cacheReadInputTokens": 5966,
+				"cacheCreationInputTokens": 10980
+			},
+			"costUsd": 0.300209,
+			"latencyMs": 88418
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1496,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1277
+					},
+					"costUsd": 0.040633,
+					"latencyMs": 14993,
+					"requestId": "5bce77bf-faa9-4d28-b96c-81828cd4799e",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Bien calientitos, salvan a cualquiera un lunes por la mañana."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Llenan salas de museo, pero ninguno se entrega en una gala."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Muchos sueñan con recibir uno y ya tienen listo el discurso."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "A todos les falta algo delante: justo lo que hace quien no se va."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1496,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1277
+		},
+		"costUsd": 0.040633,
+		"latencyMs": 14993
+	}
+}

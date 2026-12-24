@@ -1,0 +1,738 @@
+{
+	"id": 164,
+	"createdAt": "2026-12-24T20:50:30.315Z",
+	"runId": "2026-12-24T20-42-32Z-bd0i",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "fa1a5846b0c718ca8e4cec0bfe7b9cb80ab109f543ffd874c12c46be80b5e3d1"
+		},
+		"subject": {
+			"text": "people at work in a city: trades, workshops, building sites, shops and offices, with their tools and machines. Let the last group rest on common Mexican expressions that the names complete. Give every group a simple, crisp rule. Keep every category title under 40 characters. Use only pictures that no earlier puzzle has used, and do not spend the allowance for repeats: other puzzles are being made at the same time.",
+			"theme": null,
+			"promptVersion": "v1",
+			"promptSha256": "89e2e62e7fa1550d5d1eb290d902642c0bef008808934f7358f926ab76ba84be"
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 88.5,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 52459,
+			"cacheReadInputTokens": 12833,
+			"cacheCreationInputTokens": 23079
+		},
+		"costUsd": 1.236411,
+		"latencyMs": 477690
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T20:42:32.600Z",
+			"finishedAt": "2026-12-24T20:50:17.201Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 46589,
+					"cacheReadInputTokens": 6164,
+					"cacheCreationInputTokens": 12010
+				},
+				"costUsd": 1.029101,
+				"latencyMs": 424269,
+				"requestId": "b1ddb7e4-8416-466e-9220-e39cb241933a",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"🪣",
+					"💳",
+					"🚜",
+					"🥄",
+					"🚑",
+					"👂",
+					"💊",
+					"💼",
+					"🧾",
+					"🏺",
+					"🍜",
+					"🚚",
+					"⛏",
+					"🚓",
+					"🧰",
+					"🎫"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Vehículos de trabajo",
+						"mechanic": "Categoría visual directa",
+						"words": [
+							"🚑",
+							"🚓",
+							"🚚",
+							"🚜"
+						],
+						"explanation": "Ambulancia, patrulla, camión y tractor: cada uno es el vehículo con el que alguien hace su trabajo (paramédicos, policías, repartidores y operadores)."
+					},
+					{
+						"difficulty": "green",
+						"category": "Tienen asa",
+						"mechanic": "Atributo visual compartido",
+						"words": [
+							"🪣",
+							"💼",
+							"🧰",
+							"🏺"
+						],
+						"explanation": "La cubeta, el portafolio (o maletín), la caja de herramientas y el jarrón (o ánfora) tienen una o dos asas para agarrarlos. En los cuatro dibujos se ven."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Se vencen (y no en una pelea)",
+						"mechanic": "Segundo significado de un verbo común: vencerse = caducar",
+						"words": [
+							"💳",
+							"🧾",
+							"🎫",
+							"💊"
+						],
+						"explanation": "Vencerse también es caducar o llegar a la fecha límite: se vence la tarjeta, se vence el recibo (o cuenta) de la luz, se vence el boleto y se vence la pastilla (o medicina)."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Completan frases sobre el chisme",
+						"mechanic": "Los nombres completan expresiones mexicanas comunes",
+						"words": [
+							"🍜",
+							"🥄",
+							"👂",
+							"⛏"
+						],
+						"explanation": "El nombre de cada dibujo completa una frase hecha: soltar la SOPA (contarlo todo), meter la CUCHARA (opinar en plática ajena), parar la OREJA (escuchar con atención) y cerrar el PICO (callarse). La sopa del dibujo también puede llamarse ramen o fideos."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "En una construcción",
+						"words": [
+							"⛏",
+							"🪣",
+							"🧰",
+							"🚜"
+						],
+						"type": "false-group",
+						"explanation": "Pico, cubeta, caja de herramientas y tractor parecen el equipo completo de una obra. Si se juntan, las frases del chisme pierden el pico, faltan dos objetos con asa y queda incompleto el grupo de vehículos."
+					},
+					{
+						"apparentCategory": "Con el doctor",
+						"words": [
+							"🚑",
+							"💊",
+							"👂"
+						],
+						"type": "near-miss",
+						"explanation": "Ambulancia, pastilla y oreja sugieren una consulta médica, pero no hay un cuarto elemento: cada una pertenece a un grupo distinto."
+					},
+					{
+						"apparentCategory": "En la mesa",
+						"words": [
+							"🍜",
+							"🥄",
+							"🏺"
+						],
+						"type": "near-miss",
+						"explanation": "Sopa, cuchara y jarrón parecen puestos para la comida, pero falta el cuarto. El jarrón está ahí por sus asas."
+					},
+					{
+						"apparentCategory": "Lo que lleva un oficinista",
+						"words": [
+							"💼",
+							"💳",
+							"🧾"
+						],
+						"type": "near-miss",
+						"explanation": "Portafolio, tarjeta y recibo evocan la oficina, pero el portafolio no se vence: va con los objetos que tienen asa."
+					},
+					{
+						"apparentCategory": "Herramientas o frases hechas",
+						"words": [
+							"⛏"
+						],
+						"type": "ambiguous",
+						"explanation": "El pico encaja con la cubeta y la caja de herramientas, pero tiene mango y no asa. Su lugar está en «cerrar el pico»."
+					},
+					{
+						"apparentCategory": "Cubiertos, cuchara de albañil o frases hechas",
+						"words": [
+							"🥄"
+						],
+						"type": "ambiguous",
+						"explanation": "La cuchara sugiere la mesa o incluso la obra, pero completa «meter la cuchara»."
+					},
+					{
+						"apparentCategory": "Construcción, limpieza u objetos con asa",
+						"words": [
+							"🪣"
+						],
+						"type": "ambiguous",
+						"explanation": "La cubeta sirve para mezclar, pintar o trapear. Lo que comparte con su grupo es el asa."
+					},
+					{
+						"apparentCategory": "Cosas de hospital o cosas que caducan",
+						"words": [
+							"💊"
+						],
+						"type": "ambiguous",
+						"explanation": "La pastilla llama a la ambulancia, pero la ambulancia es indispensable entre los vehículos y la pastilla se vence."
+					},
+					{
+						"apparentCategory": "Equipo de obra o vehículos",
+						"words": [
+							"🚚"
+						],
+						"type": "ambiguous",
+						"explanation": "El camión también podría estar en la construcción, pero sin él solo quedarían tres vehículos."
+					},
+					{
+						"apparentCategory": "Herramienta para picar",
+						"words": [
+							"⛏"
+						],
+						"type": "reinterpretation",
+						"explanation": "Hay que dejar de ver la herramienta y leer su nombre como la boca de quien habla: «cerrar el pico»."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.88,
+					"editorialNotes": "Se probó cada dibujo contra las cuatro categorías. Solo hay cuatro vehículos y solo cuatro objetos con asa; el pico y la cuchara tienen mango, no asa. Tarjeta, recibo, boleto y pastilla son los únicos que se vencen de forma habitual. Sopa, cuchara, oreja y pico son los únicos que completan frases sobre contar, opinar, escuchar o callar. No se encontraron intercambios válidos entre grupos. El tema común aparece en los vehículos de servicio, los objetos de taller y oficina, los papeles de mostrador, taquilla y farmacia, y el chisme entre compañeros. Ningún dibujo ni nombre repite los de la lista de usados."
+				},
+				"labels": [
+					{
+						"glyph": "🪣",
+						"label": "cubeta"
+					},
+					{
+						"glyph": "💳",
+						"label": "tarjeta"
+					},
+					{
+						"glyph": "🚜",
+						"label": "tractor"
+					},
+					{
+						"glyph": "🥄",
+						"label": "cuchara"
+					},
+					{
+						"glyph": "🚑",
+						"label": "ambulancia"
+					},
+					{
+						"glyph": "👂",
+						"label": "oreja"
+					},
+					{
+						"glyph": "💊",
+						"label": "pastilla"
+					},
+					{
+						"glyph": "💼",
+						"label": "portafolio"
+					},
+					{
+						"glyph": "🧾",
+						"label": "recibo"
+					},
+					{
+						"glyph": "🏺",
+						"label": "jarrón"
+					},
+					{
+						"glyph": "🍜",
+						"label": "sopa"
+					},
+					{
+						"glyph": "🚚",
+						"label": "camión"
+					},
+					{
+						"glyph": "⛏",
+						"label": "pico"
+					},
+					{
+						"glyph": "🚓",
+						"label": "patrulla"
+					},
+					{
+						"glyph": "🧰",
+						"label": "caja de herramientas"
+					},
+					{
+						"glyph": "🎫",
+						"label": "boleto"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:163:1",
+			"board": [
+				"🏺",
+				"🚜",
+				"👂",
+				"🧰",
+				"🚚",
+				"🎫",
+				"🍜",
+				"🥄",
+				"🚓",
+				"🚑",
+				"🧾",
+				"⛏",
+				"💊",
+				"💳",
+				"🪣",
+				"💼"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 3334,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 763
+				},
+				"costUsd": 0.073203,
+				"latencyMs": 28539,
+				"requestId": "cd69ebcf-6e06-4095-8c8e-0e6de84410c5",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🚜",
+							"🚚",
+							"🚓",
+							"🚑"
+						],
+						"category": "Vehículos",
+						"explanation": "Tractor, camión, patrulla y ambulancia: vehículos terrestres de motor.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🏺",
+							"🧰",
+							"🪣",
+							"💼"
+						],
+						"category": "Recipientes con asa",
+						"explanation": "Ánfora, caja de herramientas, cubeta y maletín: contienen cosas y se agarran por el asa.",
+						"confidence": 0.88,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"🎫",
+							"🧾",
+							"💳",
+							"💊"
+						],
+						"category": "Cosas pequeñas que se llevan en el bolsillo o la cartera",
+						"explanation": "Boleto, recibo, tarjeta y pastilla: objetos pequeños que se suelen guardar en el bolsillo, la cartera o la bolsa.",
+						"confidence": 0.7,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"👂",
+							"🍜",
+							"🥄",
+							"⛏"
+						],
+						"category": "Expresiones sobre hablar, callar y chismear",
+						"explanation": "Parar la oreja (escuchar con atención), soltar la sopa (confesar), meter la cuchara (entrometerse) y cerrar el pico (callarse).",
+						"confidence": 0.92,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.88,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"🚑",
+							"💊",
+							"👂"
+						],
+						"apparentCategory": "Salud y medicina",
+						"whyRejected": "No hay un cuarto elemento claro; la ambulancia hace falta en los vehículos y la oreja en las expresiones."
+					},
+					{
+						"words": [
+							"⛏",
+							"🥄",
+							"🪣",
+							"🧰"
+						],
+						"apparentCategory": "Herramientas de albañil o de construcción",
+						"whyRejected": "El emoji de cuchara es de mesa, no de albañil, y al usarlos aquí se rompen los grupos de asas y de expresiones."
+					},
+					{
+						"words": [
+							"🚜",
+							"⛏",
+							"🥄",
+							"🪣"
+						],
+						"apparentCategory": "Cosas para excavar o mover tierra",
+						"whyRejected": "Deja solo tres vehículos y ningún cuarto elemento que los complete."
+					},
+					{
+						"words": [
+							"🍜",
+							"🥄",
+							"💊"
+						],
+						"apparentCategory": "Cosas que se llevan a la boca",
+						"whyRejected": "Solo hay tres candidatos claros; la sopa y la cuchara encajan mejor en las expresiones."
+					},
+					{
+						"words": [
+							"🎫",
+							"🧾",
+							"💳",
+							"💼"
+						],
+						"apparentCategory": "Negocios, pagos o viaje de trabajo",
+						"whyRejected": "Dejaría la pastilla sin grupo, pues no es un recipiente con asa."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "🏺",
+						"reason": "Nombre ambiguo: ánfora, jarrón, vasija o jarra. En México, «ánfora» también puede ser una botella plana de licor. El dibujo sí muestra las asas."
+					},
+					{
+						"word": "🍜",
+						"reason": "Puede leerse como ramen, fideos o tazón; la expresión exige leerlo como «sopa»."
+					},
+					{
+						"word": "⛏",
+						"reason": "Se reconoce como «pico», pero la expresión usa otro sentido de la palabra (el pico del ave, la boca)."
+					}
+				],
+				"unnaturalExpressions": [],
+				"invalidCategories": [
+					{
+						"words": [
+							"🎫",
+							"🧾",
+							"💳",
+							"💊"
+						],
+						"category": "Cosas pequeñas que se llevan en el bolsillo o la cartera",
+						"reason": "Regla válida pero laxa: la pastilla suelta no es típica de la cartera y encaja peor que los otros tres. «Bolsillo» o «bolsa» funciona mejor que «cartera»."
+					}
+				],
+				"notes": "El grupo de expresiones es muy natural en México; «soltar la sopa» y «parar la oreja» son sobre todo latinoamericanas. La mayor duda es la formulación exacta del grupo de la pastilla, que queda definido en parte por eliminación."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Vehículos de trabajo",
+						"solverCategory": "Vehículos",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Tienen asa",
+						"solverCategory": "Recipientes con asa",
+						"solverConfidence": 0.88,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Se vencen (y no en una pelea)",
+						"solverCategory": "Cosas pequeñas que se llevan en el bolsillo o la cartera",
+						"solverConfidence": 0.7,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Completan frases sobre el chisme",
+						"solverCategory": "Expresiones sobre hablar, callar y chismear",
+						"solverConfidence": 0.92,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "invalid-category",
+						"difficulty": "blue",
+						"words": [
+							"🎫",
+							"🧾",
+							"💳",
+							"💊"
+						],
+						"reason": "Cosas pequeñas que se llevan en el bolsillo o la cartera: Regla válida pero laxa: la pastilla suelta no es típica de la cartera y encaja peor que los otros tres. «Bolsillo» o «bolsa» funciona mejor que «cartera»."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "green",
+						"words": [
+							"🏺"
+						],
+						"reason": "Nombre ambiguo: ánfora, jarrón, vasija o jarra. En México, «ánfora» también puede ser una botella plana de licor. El dibujo sí muestra las asas."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"🍜"
+						],
+						"reason": "Puede leerse como ramen, fideos o tazón; la expresión exige leerlo como «sopa»."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"⛏"
+						],
+						"reason": "Se reconoce como «pico», pero la expresión usa otro sentido de la palabra (el pico del ave, la boca)."
+					}
+				],
+				"solverConfidence": 0.88,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1241,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 8776
+				},
+				"costUsd": 0.09547,
+				"latencyMs": 11769,
+				"requestId": "2f8b594a-8e0d-43bd-a074-f458c375c4cd",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 90,
+					"solutionUniqueness": 93,
+					"misdirectionQuality": 80,
+					"categoryOriginality": 82,
+					"difficultyProgression": 85,
+					"vocabularyAccessibility": 92
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "The partition is sound: the blind solver recovered all four groups and found no alternative complete solution. The solver's \"invalid category\" flag concerns its own loose label (pocket-sized things), not the intended rule \"Se vencen\", which is valid.\n\nKeep purple: \"soltar la sopa\", \"meter la cuchara\", \"parar la oreja\" and \"cerrar el pico\" are natural Mexican expressions, all about telling, meddling, listening or keeping quiet, and the ⛏ reinterpretation is excellent. Keep yellow, which is clear and accessible. Keep green: the handles are visible, and 🥄 and ⛏ have a \"mango\", not an \"asa\".\n\nBlue is the softest group, though acceptable. The solver matched it partly by elimination and never saw the \"vencer\" rule. 🧾 looks like a shop receipt, which does not expire; it works only as a bill to be paid (\"se venció el recibo de la luz\"). A loose 💊 is also less direct than \"medicina\". Keep the explanation explicit about \"recibo de la luz\" and \"medicina\". If you revise, replace 🧾 first, with something that more plainly expires.\n\nOptional polish: 🏺 has several names (jarrón, ánfora, vasija) and is the entry least tied to people at work, so a handled object from a workshop or shop would fit the subject better. 🍜 may be read as ramen or fideos, but the other three expressions make \"sopa\" easy to recover. The building-site false group (⛏, 🪣, 🧰, 🚜) and the medical trio (🚑, 💊, 👂) are good decoys spread across groups; keep them."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 90,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 80,
+					"categoryOriginality": 82,
+					"difficultyProgression": 85,
+					"vocabularyAccessibility": 92
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 88.5,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 51164,
+				"cacheReadInputTokens": 10386,
+				"cacheCreationInputTokens": 21549
+			},
+			"costUsd": 1.197774,
+			"latencyMs": 464577
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1295,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1530
+					},
+					"costUsd": 0.038637,
+					"latencyMs": 13113,
+					"requestId": "b1d112fd-cdc3-4841-ba79-a1734353e113",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Quien va al volante no anda de paseo."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Aunque los llenes hasta el tope, hay de dónde agarrarlos."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Se te olvida la fecha y ya tienes un problema."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Cuando hay un secreto en el aire, sus nombres significan otra cosa."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1295,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1530
+		},
+		"costUsd": 0.038637,
+		"latencyMs": 13113
+	}
+}

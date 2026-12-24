@@ -1,0 +1,508 @@
+{
+	"id": 93,
+	"createdAt": "2026-12-24T19:07:23.787Z",
+	"runId": "2026-12-24T19-05-30Z-f93k",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "3496486883b483e498301706d559c6a33b3530d6c7f498338d02b3ce2ae250fd"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 10,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 20
+			},
+			"misdirection": {
+				"nearMiss": 1,
+				"falseGroup": 0,
+				"ambiguous": 2,
+				"reinterpretation": 0,
+				"crossGroup": 1
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50,
+					"difficultyProgression": 60,
+					"vocabularyAccessibility": 70
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 13315,
+			"cacheReadInputTokens": 8714,
+			"cacheCreationInputTokens": 12189
+		},
+		"costUsd": 0.365579,
+		"latencyMs": 113618
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T19:05:30.143Z",
+			"finishedAt": "2026-12-24T19:07:12.577Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 10649,
+					"cacheReadInputTokens": 4213,
+					"cacheCreationInputTokens": 10348
+				},
+				"costUsd": 0.296615,
+				"latencyMs": 90761,
+				"requestId": "0b59a4ba-08cd-46ca-98ec-86701d9c7b03",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Crayones",
+					"Cueva",
+					"Vidrio",
+					"Belleza",
+					"Papel",
+					"Talento",
+					"Plastilina",
+					"Mamut",
+					"Canto",
+					"Pegamento",
+					"Piedra",
+					"Aluminio",
+					"Garrote",
+					"Plástico",
+					"Dibujo",
+					"Tijeras"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Para hacer manualidades",
+						"mechanic": "Categoría semántica: objetos con un mismo uso",
+						"words": [
+							"Tijeras",
+							"Pegamento",
+							"Plastilina",
+							"Crayones"
+						],
+						"explanation": "Son cosas que sacas a la mesa cuando vas a hacer manualidades: para cortar, pegar, moldear y colorear."
+					},
+					{
+						"difficulty": "green",
+						"category": "Materiales que se reciclan",
+						"mechanic": "Categoría semántica: característica compartida",
+						"words": [
+							"Papel",
+							"Vidrio",
+							"Plástico",
+							"Aluminio"
+						],
+						"explanation": "Son los materiales que se separan de la basura para reciclarlos."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Cosas de cavernícolas",
+						"mechanic": "Asociación cultural: elementos de un mismo mundo",
+						"words": [
+							"Cueva",
+							"Mamut",
+							"Garrote",
+							"Piedra"
+						],
+						"explanation": "Así imaginamos la vida de los cavernícolas: vivían en una cueva, cazaban mamuts, cargaban un garrote y hacían sus herramientas de piedra."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Concurso de ___",
+						"mechanic": "Completar una expresión común",
+						"words": [
+							"Belleza",
+							"Canto",
+							"Talento",
+							"Dibujo"
+						],
+						"explanation": "Todas completan la expresión: concurso de belleza, concurso de canto, concurso de talento y concurso de dibujo."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Piedra, papel o tijeras",
+						"words": [
+							"Piedra",
+							"Papel",
+							"Tijeras"
+						],
+						"type": "near-miss",
+						"explanation": "El famoso juego de manos salta a la vista, pero solo tiene tres elementos. Cada palabra va en un grupo distinto: cavernícolas, reciclaje y manualidades."
+					},
+					{
+						"apparentCategory": "Para hacer manualidades",
+						"words": [
+							"Papel"
+						],
+						"type": "ambiguous",
+						"explanation": "El papel también se usa en manualidades, pero hace falta con el vidrio, el plástico y el aluminio: sin él, el grupo de reciclaje se queda con tres."
+					},
+					{
+						"apparentCategory": "Para hacer manualidades",
+						"words": [
+							"Dibujo"
+						],
+						"type": "ambiguous",
+						"explanation": "Hace pensar en los crayones, pero un dibujo es el resultado y no algo que se usa para hacer manualidades. Completa «concurso de dibujo»."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "El señuelo central es «piedra, papel o tijeras», un trío que todos conocen y que no tiene cuarto elemento; sus tres palabras están en tres grupos distintos. Papel es el cruce más fuerte, porque también sirve para manualidades, pero solo hay otros tres materiales reciclables en el tablero, así que su lugar es único. Dibujo se acerca a los crayones, pero solo encaja en «concurso de ___». El vocabulario es cotidiano y no hay transformaciones de letras. Solo se repiten dos palabras de rompecabezas anteriores: Piedra y Tijeras."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:92:1",
+			"board": [
+				"Tijeras",
+				"Crayones",
+				"Aluminio",
+				"Mamut",
+				"Talento",
+				"Piedra",
+				"Plástico",
+				"Dibujo",
+				"Canto",
+				"Garrote",
+				"Papel",
+				"Pegamento",
+				"Belleza",
+				"Cueva",
+				"Vidrio",
+				"Plastilina"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1543,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 751
+				},
+				"costUsd": 0.037287,
+				"latencyMs": 11648,
+				"requestId": "1c7f51d7-bb6a-474b-a13f-0a04a4a2d149",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"ALUMINIO",
+							"PLÁSTICO",
+							"VIDRIO",
+							"PAPEL"
+						],
+						"category": "Materiales reciclables",
+						"explanation": "Materiales que se separan habitualmente para reciclar.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"TIJERAS",
+							"CRAYONES",
+							"PEGAMENTO",
+							"PLASTILINA"
+						],
+						"category": "Útiles escolares",
+						"explanation": "Artículos típicos de la lista de útiles de preescolar o primaria, usados en manualidades.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"MAMUT",
+							"PIEDRA",
+							"GARROTE",
+							"CUEVA"
+						],
+						"category": "Cosas asociadas con los cavernícolas",
+						"explanation": "Elementos de la imagen popular del hombre de las cavernas: caza mamuts, usa piedras y garrote, y vive en una cueva.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"TALENTO",
+							"DIBUJO",
+							"CANTO",
+							"BELLEZA"
+						],
+						"category": "Concurso de ___",
+						"explanation": "Cada palabra completa una expresión común: concurso de talento, de dibujo, de canto y de belleza.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"PIEDRA",
+							"PAPEL",
+							"TIJERAS"
+						],
+						"apparentCategory": "Piedra, papel o tijeras",
+						"whyRejected": "Solo hay tres elementos; no existe un cuarto en el tablero y cada uno hace falta en otro grupo."
+					},
+					{
+						"words": [
+							"TIJERAS",
+							"CRAYONES",
+							"PEGAMENTO",
+							"PLASTILINA",
+							"PAPEL"
+						],
+						"apparentCategory": "Útiles escolares",
+						"whyRejected": "Hay cinco candidatos; PAPEL debe ir con los reciclables, que sin él quedarían en tres."
+					},
+					{
+						"words": [
+							"CRAYONES",
+							"DIBUJO",
+							"PAPEL",
+							"PLASTILINA"
+						],
+						"apparentCategory": "Clase de arte",
+						"whyRejected": "DIBUJO es una actividad y no un material, y se necesita para completar «Concurso de ___»."
+					},
+					{
+						"words": [
+							"PIEDRA",
+							"ALUMINIO",
+							"VIDRIO",
+							"PLÁSTICO",
+							"PAPEL"
+						],
+						"apparentCategory": "Materiales",
+						"whyRejected": "PIEDRA no suele reciclarse y es necesaria en el grupo de los cavernícolas."
+					},
+					{
+						"words": [
+							"PIEDRA",
+							"CANTO",
+							"CUEVA"
+						],
+						"apparentCategory": "Piedras y formaciones rocosas (canto rodado)",
+						"whyRejected": "Falta un cuarto elemento claro y CANTO se necesita en «Concurso de ___»."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Partición única: PAPEL es el único cuarto reciclable posible, lo que fija los útiles escolares. «Concurso de talento» también se usa en plural («talentos»), pero el singular es natural. El grupo de los cavernícolas es asociativo, aunque claro."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "green",
+						"category": "Materiales que se reciclan",
+						"solverCategory": "Materiales reciclables",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Para hacer manualidades",
+						"solverCategory": "Útiles escolares",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Cosas de cavernícolas",
+						"solverCategory": "Cosas asociadas con los cavernícolas",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Concurso de ___",
+						"solverCategory": "Concurso de ___",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 12192,
+				"cacheReadInputTokens": 6267,
+				"cacheCreationInputTokens": 11099
+			},
+			"costUsd": 0.333902,
+			"latencyMs": 102409
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1123,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1090
+					},
+					"costUsd": 0.031677,
+					"latencyMs": 11209,
+					"requestId": "480dd419-6436-4486-a6f2-43a61e3a9219",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Tarde de lluvia, niños en casa y una mesa lista para ensuciarse."
+					},
+					{
+						"difficulty": "green",
+						"clue": "No los tires con todo lo demás: les espera una segunda vida."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Imagina un día cualquiera cuando el fuego era la gran novedad."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "A todos les falta algo delante, y ahí hay jurado, nervios y aplausos."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1123,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1090
+		},
+		"costUsd": 0.031677,
+		"latencyMs": 11209
+	}
+}

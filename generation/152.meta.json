@@ -1,0 +1,570 @@
+{
+	"id": 152,
+	"createdAt": "2026-12-24T20:11:16.767Z",
+	"runId": "2026-12-24T20-09-20Z-xd1p",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 97,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 13683,
+			"cacheReadInputTokens": 8413,
+			"cacheCreationInputTokens": 18908
+		},
+		"costUsd": 0.42663,
+		"latencyMs": 116213
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T20:09:20.519Z",
+			"finishedAt": "2026-12-24T20:11:01.599Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 10366,
+					"cacheReadInputTokens": 3912,
+					"cacheCreationInputTokens": 16905
+				},
+				"costUsd": 0.34335,
+				"latencyMs": 87792,
+				"requestId": "b15c2a3f-6315-4c42-aff2-af6a46b07593",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"Alcatraz",
+					"Renta",
+					"Maple",
+					"Herodes",
+					"Cálculo",
+					"Excel",
+					"Murphy",
+					"Cárcel",
+					"Talión",
+					"Propiedades",
+					"Laurel",
+					"Convento",
+					"Ruta",
+					"Más fuerte",
+					"Panal",
+					"Ferrocarril"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "En una partida de Monopoly",
+						"mechanic": "Categoría semántica: elementos de un juego muy conocido",
+						"words": [
+							"Cárcel",
+							"Renta",
+							"Propiedades",
+							"Ferrocarril"
+						],
+						"explanation": "En Monopoly compras propiedades, cobras renta, caes en un ferrocarril y, con mala suerte, te vas directo a la cárcel."
+					},
+					{
+						"difficulty": "green",
+						"category": "Tienen celdas",
+						"mechanic": "Atributo compartido que aprovecha varios sentidos de la palabra «celda»",
+						"words": [
+							"Excel",
+							"Convento",
+							"Panal",
+							"Alcatraz"
+						],
+						"explanation": "Las celdas de Excel guardan datos; las del convento, monjas; las del panal, miel; y las de Alcatraz guardaban presos."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Hoja de ___",
+						"mechanic": "Completar una expresión común",
+						"words": [
+							"Cálculo",
+							"Laurel",
+							"Ruta",
+							"Maple"
+						],
+						"explanation": "Hoja de cálculo, hoja de laurel, hoja de ruta y hoja de maple."
+					},
+					{
+						"difficulty": "purple",
+						"category": "La ley de ___ o la ley del ___",
+						"mechanic": "Completar una frase hecha",
+						"words": [
+							"Murphy",
+							"Herodes",
+							"Talión",
+							"Más fuerte"
+						],
+						"explanation": "La ley de Murphy (si algo puede salir mal, saldrá mal), la ley de Herodes (te aguantas o te aguantas), la ley del talión (ojo por ojo) y la ley del más fuerte."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Lugares y cosas con celdas",
+						"words": [
+							"Cárcel",
+							"Alcatraz",
+							"Convento",
+							"Excel"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro tienen celdas, pero si usas Cárcel aquí, Monopoly se queda con solo tres elementos y Panal se queda sin grupo."
+					},
+					{
+						"apparentCategory": "Plantas",
+						"words": [
+							"Laurel",
+							"Maple",
+							"Alcatraz"
+						],
+						"type": "near-miss",
+						"explanation": "El laurel, el maple y el alcatraz son plantas, pero no hay una cuarta. Alcatraz es aquí la famosa prisión, y los otros dos completan «hoja de ___»."
+					},
+					{
+						"apparentCategory": "Cosas de un contador",
+						"words": [
+							"Excel",
+							"Cálculo",
+							"Renta"
+						],
+						"type": "near-miss",
+						"explanation": "Hacen pensar en impuestos y cuentas, pero falta un cuarto elemento claro y cada palabra pertenece a un grupo distinto."
+					},
+					{
+						"apparentCategory": "Religión y relatos bíblicos",
+						"words": [
+							"Herodes",
+							"Talión",
+							"Convento"
+						],
+						"type": "near-miss",
+						"explanation": "Los tres evocan lo religioso, pero no hay un cuarto. Herodes y Talión van con «la ley», y Convento tiene celdas."
+					},
+					{
+						"apparentCategory": "Tienen celdas o Monopoly",
+						"words": [
+							"Cárcel"
+						],
+						"type": "ambiguous",
+						"explanation": "Una cárcel tiene celdas, pero también es una casilla de Monopoly, y ese grupo la necesita para completarse."
+					},
+					{
+						"apparentCategory": "Flores o prisiones",
+						"words": [
+							"Alcatraz"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser la flor, el ave o la prisión de San Francisco. Aquí cuenta la prisión."
+					},
+					{
+						"apparentCategory": "Cosas de un contador u «hoja de ___»",
+						"words": [
+							"Cálculo"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece ir con Excel, que justamente es una hoja de cálculo, pero la palabra completa la expresión y no tiene celdas por sí misma."
+					},
+					{
+						"apparentCategory": "Plantas u «hoja de ___»",
+						"words": [
+							"Laurel"
+						],
+						"type": "ambiguous",
+						"explanation": "Se lee primero como árbol o condimento, pero su grupo se define por la expresión «hoja de laurel»."
+					},
+					{
+						"apparentCategory": "Viajes y transporte",
+						"words": [
+							"Ferrocarril",
+							"Ruta"
+						],
+						"type": "red-herring",
+						"explanation": "Sugieren un viaje, pero Ferrocarril es una casilla de Monopoly y Ruta completa «hoja de ruta»."
+					},
+					{
+						"apparentCategory": "Nombres propios de personas",
+						"words": [
+							"Murphy",
+							"Herodes"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parecen un actor y un rey, pero hay que leerlos como el final de una frase hecha: «la ley de Murphy» y «la ley de Herodes»."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "La clave está en Cárcel: cabe en «Tienen celdas», pero Monopoly solo reúne cuatro candidatos y la necesita, lo que hace única la solución. Excel y Cálculo se atraen entre sí, aunque pertenecen a grupos distintos. «La ley de Herodes» es el único giro más mexicano; Murphy, Talión y Más fuerte sostienen el patrón por sí solos. Panal y Cálculo son las únicas palabras repetidas de puzzles anteriores."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:152:1",
+			"board": [
+				"Cárcel",
+				"Talión",
+				"Ferrocarril",
+				"Murphy",
+				"Más fuerte",
+				"Laurel",
+				"Herodes",
+				"Convento",
+				"Maple",
+				"Ruta",
+				"Propiedades",
+				"Alcatraz",
+				"Cálculo",
+				"Panal",
+				"Renta",
+				"Excel"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1779,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 751
+				},
+				"costUsd": 0.042007,
+				"latencyMs": 13255,
+				"requestId": "633d76ef-1ce9-44fd-8628-4ed3d7cc279e",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"TALIÓN",
+							"MURPHY",
+							"MÁS FUERTE",
+							"HERODES"
+						],
+						"category": "Ley de(l) ___",
+						"explanation": "Ley del talión, ley de Murphy, ley del más fuerte, ley de Herodes.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"LAUREL",
+							"MAPLE",
+							"RUTA",
+							"CÁLCULO"
+						],
+						"category": "Hoja de ___",
+						"explanation": "Hoja de laurel, hoja de maple, hoja de ruta, hoja de cálculo.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"CÁRCEL",
+							"FERROCARRIL",
+							"PROPIEDADES",
+							"RENTA"
+						],
+						"category": "Elementos del Monopoly",
+						"explanation": "En el tablero hay cárcel, ferrocarriles y propiedades, y se cobra renta.",
+						"confidence": 0.94,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"CONVENTO",
+							"ALCATRAZ",
+							"PANAL",
+							"EXCEL"
+						],
+						"category": "Tienen celdas",
+						"explanation": "Celdas de monjas, de presos, de abejas y de una hoja de cálculo.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.95,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"CÁRCEL",
+							"CONVENTO",
+							"PANAL",
+							"EXCEL",
+							"ALCATRAZ"
+						],
+						"apparentCategory": "Tienen celdas",
+						"whyRejected": "Son cinco candidatos; CÁRCEL es necesaria para completar Monopoly, que sin ella queda con tres."
+					},
+					{
+						"words": [
+							"LAUREL",
+							"MAPLE",
+							"RUTA",
+							"CÁLCULO",
+							"EXCEL"
+						],
+						"apparentCategory": "Hoja de ___",
+						"whyRejected": "Son cinco candidatos; «hoja de Excel» es válida, pero EXCEL es necesario para completar el grupo de celdas."
+					},
+					{
+						"words": [
+							"LAUREL",
+							"MAPLE",
+							"ALCATRAZ"
+						],
+						"apparentCategory": "Plantas",
+						"whyRejected": "En México el alcatraz es una flor, pero no hay una cuarta planta en el tablero."
+					},
+					{
+						"words": [
+							"CÁLCULO",
+							"EXCEL",
+							"RENTA",
+							"PROPIEDADES"
+						],
+						"apparentCategory": "Finanzas o contabilidad",
+						"whyRejected": "Asociación vaga, sin una regla precisa, y rompe los demás grupos."
+					},
+					{
+						"words": [
+							"FERROCARRIL",
+							"RUTA"
+						],
+						"apparentCategory": "Transporte",
+						"whyRejected": "Solo hay dos entradas claras."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Partición única: CÁRCEL y EXCEL encajan en dos grupos cada una, pero el conteo las fija. Detalles menores: «talión» y «más fuerte» piden «del» y no «de»; ALCATRAZ es un caso particular de CÁRCEL. «Ley de Herodes» es una referencia muy mexicana, menos conocida en otros países."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "purple",
+						"category": "La ley de ___ o la ley del ___",
+						"solverCategory": "Ley de(l) ___",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Hoja de ___",
+						"solverCategory": "Hoja de ___",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "En una partida de Monopoly",
+						"solverCategory": "Elementos del Monopoly",
+						"solverConfidence": 0.94,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "green",
+						"category": "Tienen celdas",
+						"solverCategory": "Tienen celdas",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.95,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 70,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 97,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 12145,
+				"cacheReadInputTokens": 5966,
+				"cacheCreationInputTokens": 17656
+			},
+			"costUsd": 0.385357,
+			"latencyMs": 101047
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1538,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1252
+					},
+					"costUsd": 0.041273,
+					"latencyMs": 15166,
+					"requestId": "d34f44bd-005f-4802-817b-378f0055d210",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Una tarde en familia, un par de dados y más de un pleito por dinero."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Por dentro se reparten en espacios chiquitos, y no siempre para personas."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Les falta algo que puede caer de un árbol o salir de una impresora."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Ningún congreso las aprobó, pero la gente las menciona como si mandaran."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1538,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1252
+		},
+		"costUsd": 0.041273,
+		"latencyMs": 15166
+	}
+}

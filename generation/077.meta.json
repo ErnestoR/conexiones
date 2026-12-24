@@ -1,0 +1,606 @@
+{
+	"id": 77,
+	"createdAt": "2026-12-24T18:51:31.467Z",
+	"runId": "2026-12-24T18-50-03Z-rsm6",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 89.3,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 10312,
+			"cacheReadInputTokens": 10581,
+			"cacheCreationInputTokens": 15688
+		},
+		"costUsd": 0.333892,
+		"latencyMs": 87562
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T18:50:03.882Z",
+			"finishedAt": "2026-12-24T18:51:18.661Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 5970,
+					"cacheReadInputTokens": 3912,
+					"cacheCreationInputTokens": 8724
+				},
+				"costUsd": 0.189982,
+				"latencyMs": 49664,
+				"requestId": "4182a895-c790-42ba-aa11-ee8183619a27",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"Portada",
+					"Página",
+					"Índice",
+					"Sección",
+					"Atleta",
+					"Tarjeta",
+					"Entrevista",
+					"Anular",
+					"Prensa",
+					"Foto",
+					"Pulgar",
+					"Horóscopo",
+					"Guerra",
+					"Crucigrama",
+					"Fiebre",
+					"Meñique"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Dedos de la mano",
+						"mechanic": "Categoría semántica con palabras de doble significado",
+						"words": [
+							"Pulgar",
+							"Índice",
+							"Anular",
+							"Meñique"
+						],
+						"explanation": "Son cuatro de los cinco dedos de la mano; solo falta el medio. «Índice» también es parte de un libro y «anular» también es un verbo."
+					},
+					{
+						"difficulty": "green",
+						"category": "En una revista",
+						"mechanic": "Elementos que se encuentran en un mismo contexto",
+						"words": [
+							"Portada",
+							"Entrevista",
+							"Crucigrama",
+							"Horóscopo"
+						],
+						"explanation": "Son contenidos clásicos de una revista: la portada, la entrevista, el crucigrama y el horóscopo."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Pie de ___",
+						"mechanic": "Completar una expresión común",
+						"words": [
+							"Página",
+							"Foto",
+							"Atleta",
+							"Guerra"
+						],
+						"explanation": "Pie de página, pie de foto, pie de atleta y (en) pie de guerra."
+					},
+					{
+						"difficulty": "purple",
+						"category": "___ amarilla",
+						"mechanic": "Palabra que falta después de cada entrada",
+						"words": [
+							"Prensa",
+							"Fiebre",
+							"Tarjeta",
+							"Sección"
+						],
+						"explanation": "Prensa amarilla (sensacionalista), fiebre amarilla, tarjeta amarilla y Sección Amarilla, el directorio telefónico de negocios en México."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Partes de un libro",
+						"words": [
+							"Índice",
+							"Portada",
+							"Página"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres son partes evidentes de un libro, pero no hay un cuarto elemento claro como «capítulo» o «prólogo». Cada una pertenece a un grupo distinto."
+					},
+					{
+						"apparentCategory": "El trabajo de un reportero",
+						"words": [
+							"Prensa",
+							"Entrevista",
+							"Foto"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres remiten al periodismo, pero falta un cuarto elemento como «reportaje» y cada una pertenece a un grupo distinto."
+					},
+					{
+						"apparentCategory": "En una revista",
+						"words": [
+							"Portada",
+							"Página",
+							"Foto",
+							"Sección"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro se encuentran en una revista, pero elegirlas juntas deja sin completar «Pie de ___» y «___ amarilla»."
+					},
+					{
+						"apparentCategory": "Dedo de la mano o parte de un libro",
+						"words": [
+							"Índice"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser la lista de contenidos de una publicación, pero aquí es un dedo."
+					},
+					{
+						"apparentCategory": "Dedo de la mano o verbo que significa cancelar",
+						"words": [
+							"Anular"
+						],
+						"type": "ambiguous",
+						"explanation": "Se puede leer como verbo (anular un gol o un contrato), pero aquí es un dedo."
+					},
+					{
+						"apparentCategory": "Contenido de una revista, «Pie de ___» o «Páginas Amarillas»",
+						"words": [
+							"Página"
+						],
+						"type": "ambiguous",
+						"explanation": "Encaja en una revista y recuerda a las Páginas Amarillas, pero hace falta para completar «Pie de ___»."
+					},
+					{
+						"apparentCategory": "Parte de una revista o «___ amarilla»",
+						"words": [
+							"Sección"
+						],
+						"type": "ambiguous",
+						"explanation": "Una revista se divide en secciones, pero aquí la palabra forma «Sección Amarilla»."
+					},
+					{
+						"apparentCategory": "Contenido de una revista o «Pie de ___»",
+						"words": [
+							"Foto"
+						],
+						"type": "ambiguous",
+						"explanation": "Las revistas están llenas de fotos, pero aquí la palabra completa «pie de foto»."
+					},
+					{
+						"apparentCategory": "Mundo del deporte",
+						"words": [
+							"Atleta"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece una persona que practica un deporte, pero debe leerse dentro de la expresión «pie de atleta», una infección de la piel."
+					},
+					{
+						"apparentCategory": "Mundo del deporte",
+						"words": [
+							"Atleta",
+							"Tarjeta",
+							"Anular"
+						],
+						"type": "red-herring",
+						"explanation": "Un atleta, la tarjeta del árbitro y anular un gol sugieren un tema deportivo, pero las palabras pertenecen a tres grupos distintos."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "El tema editorial atraviesa los cuatro grupos: Índice, Portada, Página, Foto, Sección y Prensa parecen ir juntas, pero se reparten entre todos. Los dedos solo admiten cuatro entradas. «Pie de ___» necesita Página, Foto, Atleta y Guerra, porque ninguna otra palabra forma una expresión habitual. Aunque «Página» recuerda a las Páginas Amarillas, moverla deja incompleto el grupo de «Pie de ___». Con esos grupos fijos, Fiebre, Prensa, Tarjeta y Sección completan «___ amarilla», y las cuatro restantes son contenidos de una revista. «Sección Amarilla» es el único regionalismo mexicano; está en el grupo morado y las otras tres palabras bastan para reconocer el patrón. Se reutiliza una sola palabra de puzzles anteriores: Guerra."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:76:1",
+			"board": [
+				"Sección",
+				"Crucigrama",
+				"Fiebre",
+				"Página",
+				"Foto",
+				"Anular",
+				"Portada",
+				"Prensa",
+				"Entrevista",
+				"Tarjeta",
+				"Índice",
+				"Horóscopo",
+				"Guerra",
+				"Meñique",
+				"Atleta",
+				"Pulgar"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1980,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 756
+				},
+				"costUsd": 0.046067,
+				"latencyMs": 15272,
+				"requestId": "e6bb9cca-4a7e-4e2e-b418-b92a8ec9fa97",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"ANULAR",
+							"ÍNDICE",
+							"MEÑIQUE",
+							"PULGAR"
+						],
+						"category": "Dedos de la mano",
+						"explanation": "Son cuatro de los cinco dedos de la mano; falta el medio.",
+						"confidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"CRUCIGRAMA",
+							"ENTREVISTA",
+							"HORÓSCOPO",
+							"PORTADA"
+						],
+						"category": "Contenidos de un periódico o revista",
+						"explanation": "Son partes o contenidos habituales de un periódico o una revista.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"FIEBRE",
+							"PRENSA",
+							"SECCIÓN",
+							"TARJETA"
+						],
+						"category": "___ amarilla",
+						"explanation": "Fiebre amarilla, prensa amarilla, Sección Amarilla (directorio telefónico mexicano) y tarjeta amarilla.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"ATLETA",
+							"FOTO",
+							"GUERRA",
+							"PÁGINA"
+						],
+						"category": "Pie de ___",
+						"explanation": "Pie de atleta, pie de foto, (en) pie de guerra y pie de página.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"SECCIÓN",
+							"PÁGINA",
+							"FOTO",
+							"ÍNDICE",
+							"PRENSA"
+						],
+						"apparentCategory": "Contenidos o elementos de un periódico",
+						"whyRejected": "Hay demasiados candidatos. ÍNDICE hace falta en los dedos, PÁGINA y FOTO en «Pie de ___», y SECCIÓN y PRENSA en «___ amarilla»."
+					},
+					{
+						"words": [
+							"FIEBRE",
+							"PRENSA",
+							"TARJETA",
+							"PÁGINA"
+						],
+						"apparentCategory": "___ amarilla",
+						"whyRejected": "La expresión habitual es plural («Páginas Amarillas»). Además, sin PÁGINA el grupo «Pie de ___» se queda con solo tres entradas."
+					},
+					{
+						"words": [
+							"PORTADA",
+							"ÍNDICE",
+							"PÁGINA",
+							"SECCIÓN"
+						],
+						"apparentCategory": "Partes de un libro",
+						"whyRejected": "Sin ÍNDICE solo quedan tres dedos, y sin PÁGINA solo tres entradas para «Pie de ___»."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"SECCIÓN"
+						],
+						"reason": "«Sección Amarilla» es una marca muy conocida en México, pero en otros países latinoamericanos se dice «Páginas Amarillas», así que puede resultar menos evidente fuera de México."
+					}
+				],
+				"invalidCategories": [],
+				"notes": "La partición parece única: ATLETA y GUERRA fijan «Pie de ___» con FOTO y PÁGINA, y eso obliga a SECCIÓN a ir con «amarilla». «Pie de guerra» se usa normalmente como «en pie de guerra», pero es natural."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Dedos de la mano",
+						"solverCategory": "Dedos de la mano",
+						"solverConfidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "En una revista",
+						"solverCategory": "Contenidos de un periódico o revista",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "___ amarilla",
+						"solverCategory": "___ amarilla",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Pie de ___",
+						"solverCategory": "Pie de ___",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "purple",
+						"words": [
+							"SECCIÓN"
+						],
+						"reason": "«Sección Amarilla» es una marca muy conocida en México, pero en otros países latinoamericanos se dice «Páginas Amarillas», así que puede resultar menos evidente fuera de México."
+					}
+				],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1168,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 5057
+				},
+				"costUsd": 0.064258,
+				"latencyMs": 9822,
+				"requestId": "ca7796f2-2b79-4346-81b7-7ddb793a35ae",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 94,
+					"solutionUniqueness": 96,
+					"misdirectionQuality": 86,
+					"categoryOriginality": 74,
+					"difficultyProgression": 80,
+					"vocabularyAccessibility": 95
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups; the puzzle is sound and has a single defensible solution.\n\nValidity: The flag on «Sección» is not a defect. «Sección Amarilla» is a real, instantly recognized expression in Mexico. The tier allows one regionalism in purple when the other three words carry the pattern, and «Prensa», «Fiebre» and «Tarjeta» do. «Guerra» is acceptable: the usual form is «en pie de guerra», which the explanation already notes.\n\nUniqueness: «Página» evokes «Páginas Amarillas», but moving it leaves «Pie de ___» with only «Foto», «Atleta» and «Guerra», and no other entry completes that phrase. The fingers have exactly four candidates.\n\nMisdirection: The publishing theme is strong and touches all four groups («Índice», «Portada», «Página», «Foto», «Sección», «Prensa»). The «Índice / Portada / Página» set can also take «Sección» as a fourth book part, so it works as a second false group rather than a near-miss trio. That is harmless because it cannot complete a partition, but the declared explanation should say so. «Atleta / Tarjeta / Anular» is a weaker, optional decoy.\n\nOptional improvements: (1) Blue and purple are both fill-in expressions of similar difficulty, and the blind solver ranked them in the opposite order. «Fiebre» and «Tarjeta» give away «amarilla» quickly, so replacing one with a less immediate but common collocation would sharpen purple. (2) The finger group is familiar and falls quickly because «Meñique» and «Pulgar» are unambiguous; this is fine for yellow but limits originality. Neither change is required."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 94,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 86,
+					"categoryOriginality": 74,
+					"difficultyProgression": 80,
+					"vocabularyAccessibility": 95
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 89.3,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 9118,
+				"cacheReadInputTokens": 8134,
+				"cacheCreationInputTokens": 14537
+			},
+			"costUsd": 0.300307,
+			"latencyMs": 74758
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1194,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1151
+					},
+					"costUsd": 0.033585,
+					"latencyMs": 12804,
+					"requestId": "878adc3a-f767-4d42-a901-15219e3bf09e",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Cuando hace frío, todos caben en un guante."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Hacen más corta la espera en el consultorio del dentista."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Antes de cada palabra falta algo que cabe en un zapato."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Los pollitos y los girasoles tienen justo lo que les falta a estas palabras."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1194,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1151
+		},
+		"costUsd": 0.033585,
+		"latencyMs": 12804
+	}
+}

@@ -1,0 +1,552 @@
+{
+	"id": 151,
+	"createdAt": "2026-12-24T20:09:13.639Z",
+	"runId": "2026-12-24T20-06-47Z-wdai",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "3496486883b483e498301706d559c6a33b3530d6c7f498338d02b3ce2ae250fd"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 10,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 20
+			},
+			"misdirection": {
+				"nearMiss": 1,
+				"falseGroup": 0,
+				"ambiguous": 2,
+				"reinterpretation": 0,
+				"crossGroup": 1
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50,
+					"difficultyProgression": 60,
+					"vocabularyAccessibility": 70
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 89.9,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 16459,
+			"cacheReadInputTokens": 10882,
+			"cacheCreationInputTokens": 22860
+		},
+		"costUsd": 0.514269,
+		"latencyMs": 145717
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T20:06:47.891Z",
+			"finishedAt": "2026-12-24T20:08:59.400Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 12289,
+					"cacheReadInputTokens": 4213,
+					"cacheCreationInputTokens": 16672
+				},
+				"costUsd": 0.380007,
+				"latencyMs": 108633,
+				"requestId": "d3041a10-570d-43b3-bac9-004de035a3d6",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Libro",
+					"Pedal",
+					"Buceo",
+					"Barril",
+					"Cadena",
+					"Cazuela",
+					"Pupitre",
+					"Aumento",
+					"Bate",
+					"Manubrio",
+					"Lectura",
+					"Hielera",
+					"Contacto",
+					"Palillo",
+					"Inodoro",
+					"Sillín"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Partes de una bicicleta",
+						"mechanic": "Categoría semántica concreta",
+						"words": [
+							"Pedal",
+							"Manubrio",
+							"Cadena",
+							"Sillín"
+						],
+						"explanation": "Son cuatro partes de cualquier bicicleta: el pedal, el manubrio, la cadena y el sillín."
+					},
+					{
+						"difficulty": "green",
+						"category": "Cosas de madera",
+						"mechanic": "Atributo físico compartido",
+						"words": [
+							"Pupitre",
+							"Barril",
+							"Palillo",
+							"Bate"
+						],
+						"explanation": "Son objetos que tradicionalmente se hacen de madera."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Tienen tapa",
+						"mechanic": "Característica compartida que pide una segunda mirada",
+						"words": [
+							"Libro",
+							"Inodoro",
+							"Cazuela",
+							"Hielera"
+						],
+						"explanation": "Todos tienen tapa: la del libro protege sus páginas y las del inodoro, la cazuela y la hielera se levantan o se quitan."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Lentes de ___",
+						"mechanic": "Completar una expresión muy común",
+						"words": [
+							"Contacto",
+							"Aumento",
+							"Lectura",
+							"Buceo"
+						],
+						"explanation": "Completan la expresión: lentes de contacto, lentes de aumento, lentes de lectura y lentes de buceo."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "En el salón de clases",
+						"words": [
+							"Libro",
+							"Pupitre",
+							"Lectura"
+						],
+						"type": "near-miss",
+						"explanation": "Los tres hacen pensar en la escuela, pero no hay un cuarto. El libro tiene tapa, el pupitre es de madera y la lectura completa «lentes de lectura»."
+					},
+					{
+						"apparentCategory": "Tienen tapa",
+						"words": [
+							"Barril"
+						],
+						"type": "ambiguous",
+						"explanation": "Un barril también puede tener tapa, pero hace falta entre las cosas de madera: el libro, el inodoro, la cazuela y la hielera no encajan ahí."
+					},
+					{
+						"apparentCategory": "Tienen tapa",
+						"words": [
+							"Pupitre"
+						],
+						"type": "ambiguous",
+						"explanation": "Algunos pupitres antiguos tienen una tapa que se levanta, pero aquí el pupitre va con las cosas de madera, que sin él se quedan en tres."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "La bicicleta ofrece una entrada clara. El trío escolar (Libro, Pupitre, Lectura) reparte una palabra en cada uno de los otros tres grupos y no tiene cuarto miembro. Barril y Pupitre podrían tener tapa, pero solo ellos, Palillo y Bate funcionan como cosas de madera, así que la solución es única. Solo se repiten dos palabras de puzzles anteriores: Cadena y Contacto."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:150:1",
+			"board": [
+				"Sillín",
+				"Aumento",
+				"Bate",
+				"Hielera",
+				"Palillo",
+				"Inodoro",
+				"Barril",
+				"Cadena",
+				"Buceo",
+				"Pupitre",
+				"Lectura",
+				"Cazuela",
+				"Manubrio",
+				"Libro",
+				"Pedal",
+				"Contacto"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1708,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 739
+				},
+				"costUsd": 0.040491,
+				"latencyMs": 13665,
+				"requestId": "4ff8a458-59bb-4c31-b8a4-2a396035bc7f",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"SILLÍN",
+							"CADENA",
+							"MANUBRIO",
+							"PEDAL"
+						],
+						"category": "Partes de una bicicleta",
+						"explanation": "Los cuatro son componentes de una bicicleta.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"AUMENTO",
+							"BUCEO",
+							"LECTURA",
+							"CONTACTO"
+						],
+						"category": "Lentes de ___",
+						"explanation": "Lentes de aumento, de buceo, de lectura y de contacto.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"BATE",
+							"PALILLO",
+							"PUPITRE",
+							"BARRIL"
+						],
+						"category": "Objetos que suelen ser de madera",
+						"explanation": "Bate de béisbol, palillo de dientes, pupitre escolar y barril se fabrican tradicionalmente de madera.",
+						"confidence": 0.9,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"HIELERA",
+							"INODORO",
+							"CAZUELA",
+							"LIBRO"
+						],
+						"category": "Cosas que tienen tapa",
+						"explanation": "La hielera, el inodoro y la cazuela tienen tapa que los cubre; el libro tiene tapas (cubiertas).",
+						"confidence": 0.9,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.93,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"HIELERA",
+							"INODORO",
+							"CAZUELA",
+							"BARRIL",
+							"LIBRO"
+						],
+						"apparentCategory": "Cosas con tapa",
+						"whyRejected": "Son cinco candidatos; BARRIL también puede tener tapa, pero hace falta para completar el grupo de madera, donde LIBRO, HIELERA, INODORO y CAZUELA no encajan bien."
+					},
+					{
+						"words": [
+							"SILLÍN",
+							"PUPITRE",
+							"INODORO"
+						],
+						"apparentCategory": "Lugares donde uno se sienta",
+						"whyRejected": "No hay un cuarto elemento claro y SILLÍN es necesario entre las partes de la bicicleta."
+					},
+					{
+						"words": [
+							"LIBRO",
+							"LECTURA",
+							"PUPITRE"
+						],
+						"apparentCategory": "Escuela o estudio",
+						"whyRejected": "Solo hay tres elementos y LECTURA es necesaria para «lentes de ___»."
+					},
+					{
+						"words": [
+							"HIELERA",
+							"BARRIL",
+							"CAZUELA"
+						],
+						"apparentCategory": "Recipientes",
+						"whyRejected": "No hay un cuarto recipiente claro; INODORO y LIBRO quedarían sin grupo coherente."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"BUCEO"
+						],
+						"reason": "«Lentes de buceo» se entiende, aunque también son muy comunes «visor» (México) y «máscara de buceo». Es un detalle menor."
+					}
+				],
+				"invalidCategories": [],
+				"notes": "La partición parece única. BARRIL es la única ambigüedad real (madera o tapa) y se resuelve porque el grupo de madera solo tiene otros tres candidatos claros. PUPITRE también puede tener tapa en modelos antiguos. En LIBRO, «tapa» significa cubierta, y en México es más común decir «pasta» o «portada», aunque «tapa dura» se entiende bien."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Partes de una bicicleta",
+						"solverCategory": "Partes de una bicicleta",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Lentes de ___",
+						"solverCategory": "Lentes de ___",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "green",
+						"category": "Cosas de madera",
+						"solverCategory": "Objetos que suelen ser de madera",
+						"solverConfidence": 0.9,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Tienen tapa",
+						"solverCategory": "Cosas que tienen tapa",
+						"solverConfidence": 0.9,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "purple",
+						"words": [
+							"BUCEO"
+						],
+						"reason": "«Lentes de buceo» se entiende, aunque también son muy comunes «visor» (México) y «máscara de buceo». Es un detalle menor."
+					}
+				],
+				"solverConfidence": 0.93,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1032,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 4392
+				},
+				"costUsd": 0.056218,
+				"latencyMs": 9181,
+				"requestId": "316920f2-4ce9-41ad-b383-e951bdd7a383",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 88,
+					"solutionUniqueness": 93,
+					"misdirectionQuality": 84,
+					"categoryOriginality": 76,
+					"difficultyProgression": 87,
+					"vocabularyAccessibility": 97
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Solid easy puzzle; all four groups can stay. The blind solver found the full intended partition and no alternative.\n\nUniqueness: \"Barril\" and \"Pupitre\" can both have a tapa, but the wood group needs them, because \"Libro\", \"Inodoro\", \"Cazuela\" and \"Hielera\" are not naturally \"cosas de madera\". This is fair, light ambiguity for the tier.\n\nMisdirection: the school trio \"Libro\", \"Pupitre\", \"Lectura\" works well, with one word in each of three groups and no fourth member. \"Sillín\", \"Pupitre\", \"Inodoro\" (places to sit) is an unlisted second trio. It is harmless, but do not add another seat to the board.\n\nOptional polish:\n1. \"Libro\" is the weakest member of \"Tienen tapa\". Its tapa is a cover, not a lid, and in Mexico \"pasta\" or \"portada\" is more common. \"Tapa dura\" is widely understood, so it is acceptable. Replacing it would make the group more uniform but would break the school trio, so keep it unless you can rebuild the trio.\n2. \"Lentes de buceo\" is understandable and natural enough, although \"visor\" is common in Mexico. It is not a validity problem. \"Lentes de sol\" is a more familiar expression if you want a replacement, so \"Sol\" could take the place of \"Buceo\".\n3. \"Lentes de ___\" may be solved before the wood and tapa groups. That is fine at the easy tier."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 88,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 84,
+					"categoryOriginality": 76,
+					"difficultyProgression": 87,
+					"vocabularyAccessibility": 97
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 89.9,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 15029,
+				"cacheReadInputTokens": 8435,
+				"cacheCreationInputTokens": 21803
+			},
+			"costUsd": 0.476716,
+			"latencyMs": 131479
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1430,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1057
+					},
+					"costUsd": 0.037553,
+					"latencyMs": 14238,
+					"requestId": "eb4867f1-e3ed-41ee-9027-88ab4d66565d",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Juntos te llevan de paseo, pero las piernas las pones tú."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Pásales la mano con cuidado, no te vayas a clavar una astilla."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Ábrelos con confianza, pero no los dejes así cuando termines."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "A cada palabra le falta delante eso que buscas cuando ves borroso."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1430,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1057
+		},
+		"costUsd": 0.037553,
+		"latencyMs": 14238
+	}
+}

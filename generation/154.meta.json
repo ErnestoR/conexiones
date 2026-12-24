@@ -1,0 +1,498 @@
+{
+	"id": 154,
+	"createdAt": "2026-12-24T20:12:42.969Z",
+	"runId": "2026-12-24T20-11-30Z-tmgf",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "3496486883b483e498301706d559c6a33b3530d6c7f498338d02b3ce2ae250fd"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 10,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 20
+			},
+			"misdirection": {
+				"nearMiss": 1,
+				"falseGroup": 0,
+				"ambiguous": 2,
+				"reinterpretation": 0,
+				"crossGroup": 1
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50,
+					"difficultyProgression": 60,
+					"vocabularyAccessibility": 70
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 8607,
+			"cacheReadInputTokens": 8714,
+			"cacheCreationInputTokens": 18932
+		},
+		"costUsd": 0.325363,
+		"latencyMs": 72386
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T20:11:30.548Z",
+			"finishedAt": "2026-12-24T20:12:30.690Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 5910,
+					"cacheReadInputTokens": 4213,
+					"cacheCreationInputTokens": 17132
+				},
+				"costUsd": 0.256107,
+				"latencyMs": 49040,
+				"requestId": "908222d1-eb86-4955-9ec2-1bf08dc719f6",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Infancia",
+					"Título",
+					"Correr",
+					"Caducidad",
+					"Gatear",
+					"Nacimiento",
+					"Vejez",
+					"Visa",
+					"Entrega",
+					"Trotar",
+					"Credencial",
+					"Adolescencia",
+					"Licencia",
+					"Juventud",
+					"Vencimiento",
+					"Brincar"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Formas de moverse",
+						"mechanic": "Categoría semántica directa",
+						"words": [
+							"Gatear",
+							"Correr",
+							"Trotar",
+							"Brincar"
+						],
+						"explanation": "Son cuatro maneras de moverse con el propio cuerpo."
+					},
+					{
+						"difficulty": "green",
+						"category": "Etapas de la vida",
+						"mechanic": "Conjunto cultural conocido",
+						"words": [
+							"Infancia",
+							"Adolescencia",
+							"Juventud",
+							"Vejez"
+						],
+						"explanation": "Son periodos por los que pasamos las personas al ir creciendo."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Documentos oficiales",
+						"mechanic": "Función compartida, con palabras que tienen otros usos comunes",
+						"words": [
+							"Licencia",
+							"Visa",
+							"Título",
+							"Credencial"
+						],
+						"explanation": "Con ellos demuestras que puedes manejar, entrar a un país o ejercer una profesión, o simplemente quién eres."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Fecha de ___",
+						"mechanic": "Completar una expresión muy común",
+						"words": [
+							"Nacimiento",
+							"Caducidad",
+							"Entrega",
+							"Vencimiento"
+						],
+						"explanation": "Fecha de nacimiento, fecha de caducidad, fecha de entrega y fecha de vencimiento."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "La llegada de un bebé",
+						"words": [
+							"Nacimiento",
+							"Infancia",
+							"Gatear"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres hacen pensar en un bebé, pero no hay una cuarta y cada una pertenece a un grupo distinto."
+					},
+					{
+						"apparentCategory": "Etapas de la vida",
+						"words": [
+							"Nacimiento"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece el comienzo de las etapas de la vida, pero es un momento y no un periodo. Además, hace falta para completar «Fecha de ___»."
+					},
+					{
+						"apparentCategory": "Documentos oficiales",
+						"words": [
+							"Vencimiento"
+						],
+						"type": "ambiguous",
+						"explanation": "Recuerda a la licencia o la visa, que tienen vencimiento, pero no es un documento: completa «Fecha de ___»."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "Vocabulario cotidiano y sin regionalismos. El cruce principal es «Nacimiento», que podría pasar por etapa de la vida; sin embargo, «Fecha de ___» solo se completa de forma natural con nacimiento, caducidad, entrega y vencimiento, así que la solución es única. Se evitó «Caminar» para que el trío del bebé no tuviera una cuarta palabra posible. No hay grupos falsos de cuatro."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:154:1",
+			"board": [
+				"Título",
+				"Brincar",
+				"Adolescencia",
+				"Correr",
+				"Nacimiento",
+				"Licencia",
+				"Juventud",
+				"Caducidad",
+				"Credencial",
+				"Infancia",
+				"Entrega",
+				"Visa",
+				"Vencimiento",
+				"Gatear",
+				"Vejez",
+				"Trotar"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1477,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 759
+				},
+				"costUsd": 0.036031,
+				"latencyMs": 11069,
+				"requestId": "2d7059fc-c58e-4433-8e90-d5f9d2328449",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"BRINCAR",
+							"CORRER",
+							"GATEAR",
+							"TROTAR"
+						],
+						"category": "Formas de moverse o desplazarse con el cuerpo",
+						"explanation": "Los cuatro son verbos de movimiento o locomoción corporal.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"INFANCIA",
+							"ADOLESCENCIA",
+							"JUVENTUD",
+							"VEJEZ"
+						],
+						"category": "Etapas de la vida",
+						"explanation": "Los cuatro nombran periodos de la vida humana.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"TÍTULO",
+							"LICENCIA",
+							"CREDENCIAL",
+							"VISA"
+						],
+						"category": "Documentos oficiales",
+						"explanation": "Documentos que acreditan identidad, estudios, permisos o autorización: título profesional, licencia de conducir, credencial y visa.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"NACIMIENTO",
+							"CADUCIDAD",
+							"ENTREGA",
+							"VENCIMIENTO"
+						],
+						"category": "Fecha de ___",
+						"explanation": "Todos completan la expresión: fecha de nacimiento, de caducidad, de entrega y de vencimiento.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"NACIMIENTO",
+							"INFANCIA",
+							"ADOLESCENCIA",
+							"JUVENTUD",
+							"VEJEZ"
+						],
+						"apparentCategory": "Etapas o momentos de la vida",
+						"whyRejected": "NACIMIENTO es un suceso, no una etapa, y se necesita para completar «Fecha de ___»."
+					},
+					{
+						"words": [
+							"LICENCIA",
+							"CREDENCIAL",
+							"VISA",
+							"VENCIMIENTO",
+							"CADUCIDAD"
+						],
+						"apparentCategory": "Documentos y su vigencia",
+						"whyRejected": "VENCIMIENTO y CADUCIDAD son atributos de los documentos, no documentos."
+					},
+					{
+						"words": [
+							"ADOLESCENCIA",
+							"INFANCIA",
+							"LICENCIA"
+						],
+						"apparentCategory": "Palabras que terminan en CIA",
+						"whyRejected": "Solo hay tres; ninguna otra entrada termina así."
+					},
+					{
+						"words": [
+							"GATEAR",
+							"INFANCIA",
+							"NACIMIENTO"
+						],
+						"apparentCategory": "Relacionado con bebés",
+						"whyRejected": "Asociación vaga, sin una cuarta entrada clara; GATEAR encaja con los verbos de movimiento."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Tablero limpio y de solución única. CADUCIDAD y VENCIMIENTO son casi sinónimos, lo que facilita el grupo «Fecha de ___». Tres de los cuatro grupos son categorías semánticas directas, así que la dificultad general es baja. Todo el vocabulario es natural en México y Latinoamérica."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Formas de moverse",
+						"solverCategory": "Formas de moverse o desplazarse con el cuerpo",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Etapas de la vida",
+						"solverCategory": "Etapas de la vida",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Documentos oficiales",
+						"solverCategory": "Documentos oficiales",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Fecha de ___",
+						"solverCategory": "Fecha de ___",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 7387,
+				"cacheReadInputTokens": 6267,
+				"cacheCreationInputTokens": 17891
+			},
+			"costUsd": 0.292138,
+			"latencyMs": 60109
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1220,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1041
+					},
+					"costUsd": 0.033225,
+					"latencyMs": 12277,
+					"requestId": "ca3e89fe-39aa-46b9-b74a-775cc455f686",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Si lo haces un buen rato, tus rodillas te lo van a reclamar."
+					},
+					{
+						"difficulty": "green",
+						"clue": "En ninguna te puedes quedar para siempre, aunque a veces quisieras."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Casi siempre te cuestan filas, paciencia y una foto muy seria."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Les falta algo delante, algo que conviene anotar en el calendario."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1220,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1041
+		},
+		"costUsd": 0.033225,
+		"latencyMs": 12277
+	}
+}

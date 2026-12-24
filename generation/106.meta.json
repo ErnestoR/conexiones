@@ -1,0 +1,587 @@
+{
+	"id": 106,
+	"createdAt": "2026-12-24T19:22:07.416Z",
+	"runId": "2026-12-24T19-19-38Z-k8og",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "3496486883b483e498301706d559c6a33b3530d6c7f498338d02b3ce2ae250fd"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 10,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 20
+			},
+			"misdirection": {
+				"nearMiss": 1,
+				"falseGroup": 0,
+				"ambiguous": 2,
+				"reinterpretation": 0,
+				"crossGroup": 1
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50,
+					"difficultyProgression": 60,
+					"vocabularyAccessibility": 70
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 89.5,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 10,
+			"outputTokens": 16600,
+			"cacheReadInputTokens": 13329,
+			"cacheCreationInputTokens": 19233
+		},
+		"costUsd": 0.48857,
+		"latencyMs": 149262
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T19:19:38.123Z",
+			"finishedAt": "2026-12-24T19:21:53.284Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 12910,
+					"cacheReadInputTokens": 4213,
+					"cacheCreationInputTokens": 11693
+				},
+				"costUsd": 0.352595,
+				"latencyMs": 114720,
+				"requestId": "3ca8f501-ac4a-484c-88a5-1bbcc8bb5193",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Pelota",
+					"Año",
+					"Paramédico",
+					"Techo",
+					"Curso",
+					"Sombrilla",
+					"Moneda",
+					"Superhéroe",
+					"Toldo",
+					"Bombero",
+					"Temporada",
+					"Canica",
+					"Salvavidas",
+					"Albóndiga",
+					"Árbol",
+					"Mes"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Cosas redondas",
+						"mechanic": "Atributo físico compartido",
+						"words": [
+							"Pelota",
+							"Moneda",
+							"Canica",
+							"Albóndiga"
+						],
+						"explanation": "Las cuatro son redondas, ya sea como una esfera o como un disco."
+					},
+					{
+						"difficulty": "green",
+						"category": "Rescatan personas",
+						"mechanic": "Función compartida",
+						"words": [
+							"Bombero",
+							"Paramédico",
+							"Salvavidas",
+							"Superhéroe"
+						],
+						"explanation": "Todos acuden cuando alguien está en peligro, en la vida real o en las historietas."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Dan sombra",
+						"mechanic": "Función compartida en objetos distintos",
+						"words": [
+							"Sombrilla",
+							"Toldo",
+							"Techo",
+							"Árbol"
+						],
+						"explanation": "Debajo de cualquiera de ellos puedes cubrirte del sol."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Fin de ___",
+						"mechanic": "Completar una expresión muy común",
+						"words": [
+							"Año",
+							"Mes",
+							"Curso",
+							"Temporada"
+						],
+						"explanation": "Fin de año, fin de mes, fin de curso y fin de temporada."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Un día en la playa",
+						"words": [
+							"Pelota",
+							"Sombrilla",
+							"Salvavidas"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres hacen pensar en la playa, pero no hay una cuarta. La pelota es redonda, la sombrilla da sombra y el salvavidas rescata personas."
+					},
+					{
+						"apparentCategory": "Cosas redondas",
+						"words": [
+							"Salvavidas"
+						],
+						"type": "ambiguous",
+						"explanation": "El salvavidas que flota es redondo, pero aquí se trata de la persona que cuida a los bañistas: sin ella, el grupo de quienes rescatan se queda con tres."
+					},
+					{
+						"apparentCategory": "Cosas redondas",
+						"words": [
+							"Sombrilla"
+						],
+						"type": "ambiguous",
+						"explanation": "Abierta y vista desde arriba parece redonda, pero sirve para dar sombra, y ese grupo la necesita para llegar a cuatro."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "Los cuatro grupos usan palabras cotidianas y conexiones que se reconocen de inmediato al verlas juntas. El único trío engañoso es el de la playa, con una palabra en cada uno de tres grupos y sin cuarta opción. «Salvavidas» y «Sombrilla» pueden parecer cosas redondas, pero sus grupos quedarían incompletos sin ellas, por lo que la solución es única. Año, Mes, Curso y Temporada también se perciben como periodos de tiempo, lo que ayuda a encontrar el grupo morado sin cambiar sus integrantes."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:105:1",
+			"board": [
+				"Salvavidas",
+				"Canica",
+				"Albóndiga",
+				"Toldo",
+				"Paramédico",
+				"Curso",
+				"Sombrilla",
+				"Mes",
+				"Moneda",
+				"Año",
+				"Bombero",
+				"Pelota",
+				"Árbol",
+				"Techo",
+				"Superhéroe",
+				"Temporada"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1497,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 754
+				},
+				"costUsd": 0.036391,
+				"latencyMs": 12125,
+				"requestId": "b78d64b9-f695-4ca2-aec5-39404745e93b",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"CURSO",
+							"MES",
+							"AÑO",
+							"TEMPORADA"
+						],
+						"category": "Periodos de tiempo",
+						"explanation": "Los cuatro nombran un lapso con inicio y fin; CURSO en el sentido de curso escolar.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"SALVAVIDAS",
+							"PARAMÉDICO",
+							"BOMBERO",
+							"SUPERHÉROE"
+						],
+						"category": "Rescatan o salvan personas",
+						"explanation": "Los cuatro son personas o personajes que acuden a salvar a otros en una emergencia.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"TOLDO",
+							"SOMBRILLA",
+							"ÁRBOL",
+							"TECHO"
+						],
+						"category": "Dan sombra",
+						"explanation": "Los cuatro proyectan sombra y protegen del sol a quien se pone debajo.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"CANICA",
+							"ALBÓNDIGA",
+							"PELOTA",
+							"MONEDA"
+						],
+						"category": "Cosas redondas que pueden rodar",
+						"explanation": "Los cuatro son objetos redondos que ruedan; MONEDA es un disco que rueda de canto, los demás son esféricos.",
+						"confidence": 0.94,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.96,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"SALVAVIDAS",
+							"SOMBRILLA",
+							"PELOTA",
+							"TOLDO"
+						],
+						"apparentCategory": "Cosas de la playa",
+						"whyRejected": "Deja solo tres entradas para rescatistas (PARAMÉDICO, BOMBERO, SUPERHÉROE), dos para sombra y tres para cosas redondas; no se puede completar la partición."
+					},
+					{
+						"words": [
+							"CANICA",
+							"PELOTA",
+							"MONEDA"
+						],
+						"apparentCategory": "Objetos para jugar",
+						"whyRejected": "No hay un cuarto elemento claro, y ALBÓNDIGA solo encaja con ellos por la forma redonda."
+					},
+					{
+						"words": [
+							"TOLDO",
+							"SOMBRILLA",
+							"TECHO"
+						],
+						"apparentCategory": "Protegen de la lluvia",
+						"whyRejected": "El cuarto sería ÁRBOL, que protege mal de la lluvia; dar sombra cubre a los cuatro sin excepción."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [
+					{
+						"words": [
+							"CANICA",
+							"ALBÓNDIGA",
+							"PELOTA",
+							"MONEDA"
+						],
+						"category": "Esferas",
+						"reason": "Si la regla fuera «esferas» o «bolas», MONEDA fallaría porque es un disco plano; la regla debe ser «cosas redondas» o «cosas que ruedan»."
+					}
+				],
+				"notes": "Partición limpia y única. CURSO como periodo (año escolar) es algo más común en España; en México suele entenderse como clase, aunque «curso escolar» es comprensible. SALVAVIDAS también puede ser el flotador, pero aquí funciona como persona."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "purple",
+						"category": "Fin de ___",
+						"solverCategory": "Periodos de tiempo",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "green",
+						"category": "Rescatan personas",
+						"solverCategory": "Rescatan o salvan personas",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Dan sombra",
+						"solverCategory": "Dan sombra",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Cosas redondas",
+						"solverCategory": "Cosas redondas que pueden rodar",
+						"solverConfidence": 0.94,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "invalid-category",
+						"difficulty": "yellow",
+						"words": [
+							"CANICA",
+							"ALBÓNDIGA",
+							"PELOTA",
+							"MONEDA"
+						],
+						"reason": "Esferas: Si la regla fuera «esferas» o «bolas», MONEDA fallaría porque es un disco plano; la regla debe ser «cosas redondas» o «cosas que ruedan»."
+					}
+				],
+				"solverConfidence": 0.96,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 883,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 4386
+				},
+				"costUsd": 0.05319,
+				"latencyMs": 8288,
+				"requestId": "e69e3612-88a7-408b-8b9f-27d696d040ef",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 95,
+					"misdirectionQuality": 76,
+					"categoryOriginality": 72,
+					"difficultyProgression": 84,
+					"vocabularyAccessibility": 97
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Sound easy-tier puzzle: the blind solver found all four groups and no alternative partition holds. All four groups can be kept.\n\n1) Yellow: the flag against it does not apply. It targets the rule \"Esferas\", but the stated category is \"Cosas redondas\", and MONEDA is naturally called redonda in Spanish. Keep that wording and never narrow it to esferas or bolas.\n\n2) Blue (main optional fix): TOLDO is a plausible fourth beach item beside PELOTA, SOMBRILLA and SALVAVIDAS, so the claimed near-miss trio is really a loose false four, which the easy brief asks to avoid. It does not produce a second solution, because taking those four leaves only TECHO and ÁRBOL for shade. To restore a clean trio, replace TOLDO with a shade-giver that does not suggest the beach, is not round and does not rescue anyone. Avoid \"Palmera\" (beach) and \"Sombrero\" (beach, and roundish). \"Carpa\" is also weak, since it can suggest camping or the beach.\n\n3) Purple: \"Fin de año\", \"fin de mes\", \"fin de curso\" and \"fin de temporada\" are all natural. The four words also read directly as \"periodos de tiempo\", which is how the solver found them; this gives the same four words, so uniqueness is unaffected, but the fill-in is never needed. CURSO is the least immediate member in Mexico, where it often means a class, though \"fin de curso\" is well understood. \"Semana\" could replace it and is more universal, but it would make the time-period reading even more obvious. Keeping CURSO is acceptable.\n\n4) SALVAVIDAS works well as the pivot word (person, float, beach) and should stay."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 76,
+					"categoryOriginality": 72,
+					"difficultyProgression": 84,
+					"vocabularyAccessibility": 97
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 89.5,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 15290,
+				"cacheReadInputTokens": 8435,
+				"cacheCreationInputTokens": 16833
+			},
+			"costUsd": 0.442176,
+			"latencyMs": 135133
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 871,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1017
+					},
+					"costUsd": 0.026053,
+					"latencyMs": 9358,
+					"requestId": "892b5ca2-51c5-479b-bb6b-cf29d0fcbcf0",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Suéltalas en una bajada y vas a tener que correr tras ellas."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Ojalá nunca los necesites, pero qué alivio da verlos llegar."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Con el calorón del mediodía, dan ganas de meterse debajo."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Les falta algo delante: la palabra que despide a las películas viejas."
+					}
+				],
+				"rejected": [
+					{
+						"difficulty": "blue",
+						"clue": "Con el calorón del mediodía, dan ganas de meterse debajo.",
+						"issues": [
+							"says \"dan\", which gives away the category \"Dan sombra\""
+						]
+					}
+				]
+			},
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 3,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 439,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1383
+					},
+					"costUsd": 0.020341,
+					"latencyMs": 4771,
+					"requestId": "6a9b8066-5837-45ed-ab21-c5c827838b3d",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "blue",
+						"clue": "Bajo cualquiera de los cuatro, tu helado tarda más en derretirse."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 4,
+			"outputTokens": 1310,
+			"cacheReadInputTokens": 4894,
+			"cacheCreationInputTokens": 2400
+		},
+		"costUsd": 0.046394,
+		"latencyMs": 14129
+	}
+}

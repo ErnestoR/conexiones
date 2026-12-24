@@ -1,0 +1,497 @@
+{
+	"id": 120,
+	"createdAt": "2026-12-24T19:35:31.776Z",
+	"runId": "2026-12-24T19-33-38Z-wcah",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "3496486883b483e498301706d559c6a33b3530d6c7f498338d02b3ce2ae250fd"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 10,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 20
+			},
+			"misdirection": {
+				"nearMiss": 1,
+				"falseGroup": 0,
+				"ambiguous": 2,
+				"reinterpretation": 0,
+				"crossGroup": 1
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50,
+					"difficultyProgression": 60,
+					"vocabularyAccessibility": 70
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 13243,
+			"cacheReadInputTokens": 8714,
+			"cacheCreationInputTokens": 15133
+		},
+		"costUsd": 0.387691,
+		"latencyMs": 113618
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T19:33:38.130Z",
+			"finishedAt": "2026-12-24T19:35:19.874Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 10564,
+					"cacheReadInputTokens": 4213,
+					"cacheCreationInputTokens": 13324
+				},
+				"costUsd": 0.318723,
+				"latencyMs": 90548,
+				"requestId": "faba95fc-8923-45c5-9929-a97b0c293edb",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Huevo",
+					"Vacaciones",
+					"Pikachu",
+					"Zorrillo",
+					"Visita",
+					"Plátano",
+					"Ventana",
+					"Establo",
+					"Pollito",
+					"Alcantarilla",
+					"Acuerdo",
+					"Florero",
+					"Pañal sucio",
+					"Vajilla",
+					"Homero Simpson",
+					"Regreso"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Son amarillos",
+						"mechanic": "Atributo físico compartido: el color",
+						"words": [
+							"Pollito",
+							"Plátano",
+							"Pikachu",
+							"Homero Simpson"
+						],
+						"explanation": "Un animalito, una fruta y dos personajes muy conocidos que comparten el color amarillo."
+					},
+					{
+						"difficulty": "green",
+						"category": "Huelen feo",
+						"mechanic": "Atributo compartido: el mal olor",
+						"words": [
+							"Zorrillo",
+							"Establo",
+							"Alcantarilla",
+							"Pañal sucio"
+						],
+						"explanation": "Todos son famosos por su mal olor: mejor taparse la nariz."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Se rompen fácilmente",
+						"mechanic": "Característica compartida que pide una segunda mirada",
+						"words": [
+							"Huevo",
+							"Florero",
+							"Vajilla",
+							"Ventana"
+						],
+						"explanation": "Todos son frágiles: basta un golpe o un pelotazo para romperlos."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Estoy de ___",
+						"mechanic": "Completar una expresión muy común",
+						"words": [
+							"Vacaciones",
+							"Visita",
+							"Acuerdo",
+							"Regreso"
+						],
+						"explanation": "Estoy de vacaciones, estoy de visita, estoy de acuerdo y estoy de regreso."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "En la granja",
+						"words": [
+							"Pollito",
+							"Huevo",
+							"Establo"
+						],
+						"type": "near-miss",
+						"explanation": "Los tres hacen pensar en una granja, pero no hay un cuarto elemento. Cada uno pertenece a un grupo distinto: el pollito es amarillo, el huevo se rompe fácilmente y el establo huele feo."
+					},
+					{
+						"apparentCategory": "Huelen feo",
+						"words": [
+							"Huevo"
+						],
+						"type": "ambiguous",
+						"explanation": "Un huevo podrido huele muy mal, pero un huevo cualquiera no. Lo que siempre es cierto es que se rompe fácilmente."
+					},
+					{
+						"apparentCategory": "Animales",
+						"words": [
+							"Pollito"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece ir con el zorrillo por ser animal, o con el establo por la granja, pero su lugar está entre las cosas amarillas."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "Vocabulario cotidiano y cuatro categorías que se nombran de inmediato al ver sus palabras juntas. El único trío engañoso es el de la granja (Pollito, Huevo, Establo), repartido en tres grupos y sin cuarto elemento. Huevo podría tentar en «Huelen feo», pero ese grupo ya tiene cuatro miembros claros y sin Huevo «Se rompen fácilmente» queda incompleto. Solo Vacaciones, Visita, Acuerdo y Regreso completan con naturalidad «Estoy de ___». De las palabras usadas en puzzles anteriores solo se repite Plátano."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:120:1",
+			"board": [
+				"Zorrillo",
+				"Vacaciones",
+				"Pikachu",
+				"Florero",
+				"Acuerdo",
+				"Ventana",
+				"Plátano",
+				"Huevo",
+				"Vajilla",
+				"Pollito",
+				"Alcantarilla",
+				"Pañal sucio",
+				"Regreso",
+				"Homero Simpson",
+				"Establo",
+				"Visita"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1462,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 760
+				},
+				"costUsd": 0.035739,
+				"latencyMs": 11169,
+				"requestId": "7d68e51d-bbfc-4a7a-a858-2f2647fc1968",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"PIKACHU",
+							"PLÁTANO",
+							"POLLITO",
+							"HOMERO SIMPSON"
+						],
+						"category": "Son amarillos",
+						"explanation": "Los cuatro se reconocen por su color amarillo.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"ZORRILLO",
+							"ALCANTARILLA",
+							"PAÑAL SUCIO",
+							"ESTABLO"
+						],
+						"category": "Cosas que huelen mal",
+						"explanation": "Los cuatro se asocian con un olor desagradable.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"FLORERO",
+							"VENTANA",
+							"HUEVO",
+							"VAJILLA"
+						],
+						"category": "Cosas frágiles que se rompen",
+						"explanation": "Objetos que se quiebran fácilmente con un golpe o una caída.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"VACACIONES",
+							"ACUERDO",
+							"REGRESO",
+							"VISITA"
+						],
+						"category": "Estar de ___",
+						"explanation": "Completan la expresión \"estar de…\": de vacaciones, de acuerdo, de regreso, de visita.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.96,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"ZORRILLO",
+							"ALCANTARILLA",
+							"PAÑAL SUCIO",
+							"HUEVO"
+						],
+						"apparentCategory": "Cosas que huelen mal",
+						"whyRejected": "El huevo solo huele mal si está podrido, y hace falta en el grupo de cosas que se rompen; ESTABLO no cabe en otro grupo."
+					},
+					{
+						"words": [
+							"FLORERO",
+							"VENTANA",
+							"VAJILLA",
+							"ACUERDO"
+						],
+						"apparentCategory": "Cosas que se rompen",
+						"whyRejected": "Un acuerdo se rompe solo en sentido figurado, y se necesita para completar \"estar de ___\"."
+					},
+					{
+						"words": [
+							"HUEVO",
+							"POLLITO",
+							"ESTABLO",
+							"ZORRILLO"
+						],
+						"apparentCategory": "Granja y animales",
+						"whyRejected": "El zorrillo no es de granja y no hay una regla única y precisa; además deja incompletos los demás grupos."
+					},
+					{
+						"words": [
+							"ZORRILLO",
+							"PIKACHU",
+							"POLLITO"
+						],
+						"apparentCategory": "Animales o criaturas",
+						"whyRejected": "Solo hay tres candidatos, y Pikachu es un personaje ficticio."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Tablero limpio, con solución única. HUEVO (mal olor / frágil) y ACUERDO (se rompe / estar de) son los cruces principales, y ambos se resuelven por conteo. El vocabulario es natural en México y Latinoamérica."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Son amarillos",
+						"solverCategory": "Son amarillos",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Huelen feo",
+						"solverCategory": "Cosas que huelen mal",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Se rompen fácilmente",
+						"solverCategory": "Cosas frágiles que se rompen",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Estoy de ___",
+						"solverCategory": "Estar de ___",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.96,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 12026,
+				"cacheReadInputTokens": 6267,
+				"cacheCreationInputTokens": 14084
+			},
+			"costUsd": 0.354462,
+			"latencyMs": 101717
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1217,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1049
+					},
+					"costUsd": 0.033229,
+					"latencyMs": 11901,
+					"requestId": "3de49aed-7fd9-466d-a55b-cd125cbcf0cd",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Si los dibujas, el mismo crayón se te va a gastar primero."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Al pasar cerca, dan ganas de aguantar la respiración."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Después de un pelotazo, ni con pegamento quedan igual."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Con dos palabritas antes, cuentan algo de ti que mañana puede cambiar."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1217,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1049
+		},
+		"costUsd": 0.033229,
+		"latencyMs": 11901
+	}
+}

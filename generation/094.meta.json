@@ -1,0 +1,731 @@
+{
+	"id": 94,
+	"createdAt": "2026-12-24T19:08:17.528Z",
+	"runId": "2026-12-24T19-03-05Z-ysnb",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "fa1a5846b0c718ca8e4cec0bfe7b9cb80ab109f543ffd874c12c46be80b5e3d1"
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 89.6,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 35216,
+			"cacheReadInputTokens": 11963,
+			"cacheCreationInputTokens": 17146
+		},
+		"costUsd": 0.843913,
+		"latencyMs": 312235
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T19:03:05.273Z",
+			"finishedAt": "2026-12-24T19:08:03.613Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 30213,
+					"cacheReadInputTokens": 5294,
+					"cacheCreationInputTokens": 7449
+				},
+				"costUsd": 0.664919,
+				"latencyMs": 267168,
+				"requestId": "5c47efe0-7438-4e63-a626-71dfac39afba",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"🗽",
+					"🦘",
+					"💡",
+					"🦕",
+					"🍁",
+					"🦣",
+					"🗼",
+					"⌚",
+					"⛓",
+					"📺",
+					"🥖",
+					"🦤",
+					"🧉",
+					"🦖",
+					"🚦",
+					"🛡"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Animales extintos",
+						"mechanic": "Categoría semántica visual",
+						"words": [
+							"🦖",
+							"🦕",
+							"🦣",
+							"🦤"
+						],
+						"explanation": "Tiranosaurio, dinosaurio (de cuello largo), mamut y dodo: ninguno existe ya. El canguro también es un animal, pero sigue saltando."
+					},
+					{
+						"difficulty": "green",
+						"category": "Te hacen pensar en un país",
+						"mechanic": "Asociación cultural",
+						"words": [
+							"🍁",
+							"🦘",
+							"🥖",
+							"🧉"
+						],
+						"explanation": "La hoja de maple es de Canadá; el canguro, de Australia; la baguette, de Francia, y el mate, de Argentina (y de sus vecinos Uruguay y Paraguay)."
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ inteligente",
+						"mechanic": "Completar la expresión con el nombre del dibujo",
+						"words": [
+							"⌚",
+							"💡",
+							"🚦",
+							"📺"
+						],
+						"explanation": "Al nombre de cada dibujo se le agrega INTELIGENTE: reloj inteligente, foco inteligente, semáforo inteligente y televisión inteligente (también tele o pantalla inteligente)."
+					},
+					{
+						"difficulty": "purple",
+						"category": "___ humano/a",
+						"mechanic": "Completar la expresión con el nombre del dibujo",
+						"words": [
+							"🗽",
+							"🗼",
+							"⛓",
+							"🛡"
+						],
+						"explanation": "Al nombre de cada dibujo se le agrega HUMANO o HUMANA: estatua humana (la que posa inmóvil en la calle), torre humana (la que forman los acróbatas), cadena humana y escudo humano."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Símbolos de un país",
+						"words": [
+							"🗽",
+							"🗼",
+							"🍁",
+							"🦘"
+						],
+						"type": "false-group",
+						"explanation": "Estados Unidos, Francia, Canadá y Australia forman un cuarteto defendible, pero sin la estatua y la torre no se puede completar ___ humano/a."
+					},
+					{
+						"apparentCategory": "Cosas gigantescas",
+						"words": [
+							"🗽",
+							"🗼",
+							"🦕",
+							"🦣"
+						],
+						"type": "false-group",
+						"explanation": "La estatua, la torre, el dinosaurio y el mamut son enormes, pero elegirlos rompe el grupo de los extintos y el de ___ humano/a."
+					},
+					{
+						"apparentCategory": "Íconos de Estados Unidos, Francia y Suiza",
+						"words": [
+							"🗽",
+							"🗼",
+							"⌚"
+						],
+						"type": "near-miss",
+						"explanation": "Los tres recuerdan a un país, pero ninguno va en ese grupo: la estatua y la torre son humanas, y el reloj es inteligente."
+					},
+					{
+						"apparentCategory": "Cosas que se encienden",
+						"words": [
+							"💡",
+							"🚦",
+							"📺"
+						],
+						"type": "near-miss",
+						"explanation": "El foco, el semáforo y la televisión se encienden, pero falta un cuarto aparato. El reloj los acompaña por la expresión ___ inteligente."
+					},
+					{
+						"apparentCategory": "En un castillo",
+						"words": [
+							"⛓",
+							"🛡",
+							"🗼"
+						],
+						"type": "near-miss",
+						"explanation": "Cadena, escudo y torre suenan a castillo, pero no hay una espada ni otro cuarto elemento. La pista está en sus nombres."
+					},
+					{
+						"apparentCategory": "Te hacen pensar en un país / ___ humano/a",
+						"words": [
+							"🗽"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece representar a Estados Unidos, pero su nombre, estatua, completa «estatua humana»."
+					},
+					{
+						"apparentCategory": "Te hacen pensar en un país / ___ humano/a",
+						"words": [
+							"🗼"
+						],
+						"type": "ambiguous",
+						"explanation": "Remite a París o a Tokio, pero aquí importa la palabra torre: «torre humana»."
+					},
+					{
+						"apparentCategory": "Te hacen pensar en un país / ___ inteligente",
+						"words": [
+							"⌚"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede evocar a Suiza, pero completa «reloj inteligente»."
+					},
+					{
+						"apparentCategory": "Animales / Te hacen pensar en un país",
+						"words": [
+							"🦘"
+						],
+						"type": "ambiguous",
+						"explanation": "Es el quinto animal del tablero, pero no está extinto: representa a Australia."
+					},
+					{
+						"apparentCategory": "Cosas de Francia",
+						"words": [
+							"🗼",
+							"🥖"
+						],
+						"type": "red-herring",
+						"explanation": "La torre y la baguette hacen pensar en París, pero solo la baguette va en el grupo de los países."
+					},
+					{
+						"apparentCategory": "De monumento famoso a expresión",
+						"words": [
+							"🗽",
+							"🗼"
+						],
+						"type": "reinterpretation",
+						"explanation": "Hay que dejar de verlos como monumentos y leerlos por su nombre común, estatua y torre, para completar ___ humana."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "El cruce principal está entre los países y ___ humano/a: la estatua y la torre parecen símbolos nacionales, pero la cadena y el escudo solo se completan con ellas. El reloj agrega otra tentación (Suiza), pero sin él ___ inteligente se queda con tres. El canguro es el quinto animal y el único que no está extinto. No se encontró otra partición completa. Solo se reutilizan dos pictogramas de tableros anteriores: la cadena y el escudo."
+				},
+				"labels": [
+					{
+						"glyph": "🗽",
+						"label": "estatua"
+					},
+					{
+						"glyph": "🦘",
+						"label": "canguro"
+					},
+					{
+						"glyph": "💡",
+						"label": "foco"
+					},
+					{
+						"glyph": "🦕",
+						"label": "dinosaurio"
+					},
+					{
+						"glyph": "🍁",
+						"label": "maple"
+					},
+					{
+						"glyph": "🦣",
+						"label": "mamut"
+					},
+					{
+						"glyph": "🗼",
+						"label": "torre"
+					},
+					{
+						"glyph": "⌚",
+						"label": "reloj"
+					},
+					{
+						"glyph": "⛓",
+						"label": "cadena"
+					},
+					{
+						"glyph": "📺",
+						"label": "televisión"
+					},
+					{
+						"glyph": "🥖",
+						"label": "baguette"
+					},
+					{
+						"glyph": "🦤",
+						"label": "dodo"
+					},
+					{
+						"glyph": "🧉",
+						"label": "mate"
+					},
+					{
+						"glyph": "🦖",
+						"label": "tiranosaurio"
+					},
+					{
+						"glyph": "🚦",
+						"label": "semáforo"
+					},
+					{
+						"glyph": "🛡",
+						"label": "escudo"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:89:1",
+			"board": [
+				"🗼",
+				"⌚",
+				"🚦",
+				"🧉",
+				"💡",
+				"🗽",
+				"🛡",
+				"🦘",
+				"🦕",
+				"⛓",
+				"🦖",
+				"🥖",
+				"🦤",
+				"🍁",
+				"📺",
+				"🦣"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2584,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 765
+				},
+				"costUsd": 0.058219,
+				"latencyMs": 21139,
+				"requestId": "3b15575d-ed6d-4f61-95e8-8cb2b7c5bd1d",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🦕",
+							"🦖",
+							"🦤",
+							"🦣"
+						],
+						"category": "Animales extintos",
+						"explanation": "Dinosaurio saurópodo, tiranosaurio, dodo y mamut: todos son animales desaparecidos.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🧉",
+							"🦘",
+							"🥖",
+							"🍁"
+						],
+						"category": "Símbolos de países",
+						"explanation": "Mate (Argentina/Uruguay), canguro (Australia), baguette (Francia) y hoja de maple (Canadá): cada uno evoca un país.",
+						"confidence": 0.9,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"⌚",
+							"🚦",
+							"💡",
+							"📺"
+						],
+						"category": "___ inteligente",
+						"explanation": "Reloj inteligente, semáforo inteligente, foco inteligente y televisión inteligente: dispositivos con versión 'smart'.",
+						"confidence": 0.88,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"🗼",
+							"🗽",
+							"🛡",
+							"⛓"
+						],
+						"category": "___ humano/a",
+						"explanation": "Torre humana, estatua humana, escudo humano y cadena humana: formaciones o papeles hechos con personas.",
+						"confidence": 0.9,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.9,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"🗼",
+							"🗽",
+							"🧉",
+							"🦘",
+							"🥖",
+							"🍁"
+						],
+						"apparentCategory": "Símbolos de países",
+						"whyRejected": "Hay seis candidatos. La torre y la estatua se necesitan con escudo y cadena para '___ humano/a'; además, torre y baguette repetirían Francia."
+					},
+					{
+						"words": [
+							"🚦",
+							"💡",
+							"📺",
+							"🗼"
+						],
+						"apparentCategory": "Cosas que se encienden o emiten luz",
+						"whyRejected": "La torre no es propiamente una fuente de luz y el reloj quedaría sin grupo. 'Inteligente' explica mejor los cuatro aparatos."
+					},
+					{
+						"words": [
+							"🦕",
+							"🦖",
+							"🦤",
+							"🦣",
+							"🦘"
+						],
+						"apparentCategory": "Animales",
+						"whyRejected": "Son cinco; el canguro no está extinto y funciona como símbolo de Australia."
+					},
+					{
+						"words": [
+							"🗼",
+							"🧉"
+						],
+						"apparentCategory": "Ajedrez (torre, jaque mate)",
+						"whyRejected": "Solo hay dos candidatos claros."
+					},
+					{
+						"words": [
+							"⛓",
+							"📺",
+							"🛡"
+						],
+						"apparentCategory": "Cadena de televisión / cadena nacional / escudo nacional",
+						"whyRejected": "Son asociaciones sueltas sin una regla única para cuatro entradas."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "🦤",
+						"reason": "El dodo es conocido, pero el pictograma puede ser difícil de identificar a tamaño pequeño."
+					}
+				],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"🗽"
+						],
+						"reason": "'Estatua humana' se entiende, aunque también es muy común 'estatua viviente'. Además, el jugador debe reducir 'Estatua de la Libertad' a 'estatua'."
+					},
+					{
+						"words": [
+							"⛓"
+						],
+						"reason": "El pictograma suele leerse en plural ('cadenas'), mientras que la expresión pide el singular 'cadena humana'."
+					}
+				],
+				"invalidCategories": [],
+				"notes": "El grupo ⌚🚦💡📺 también admite una lectura más floja, como aparatos eléctricos o con luz, pero la partición es la misma. 💡 es 'foco' en México y 'bombillo', 'bombilla' o 'ampolleta' en otros países; todas admiten 'inteligente'. 🗼 representa oficialmente la Torre de Tokio, aunque muchos la leen como la Torre Eiffel; basta con 'torre'."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Animales extintos",
+						"solverCategory": "Animales extintos",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Te hacen pensar en un país",
+						"solverCategory": "Símbolos de países",
+						"solverConfidence": 0.9,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ inteligente",
+						"solverCategory": "___ inteligente",
+						"solverConfidence": 0.88,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "___ humano/a",
+						"solverCategory": "___ humano/a",
+						"solverConfidence": 0.9,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "purple",
+						"words": [
+							"🗽"
+						],
+						"reason": "'Estatua humana' se entiende, aunque también es muy común 'estatua viviente'. Además, el jugador debe reducir 'Estatua de la Libertad' a 'estatua'."
+					},
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "purple",
+						"words": [
+							"⛓"
+						],
+						"reason": "El pictograma suele leerse en plural ('cadenas'), mientras que la expresión pide el singular 'cadena humana'."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "yellow",
+						"words": [
+							"🦤"
+						],
+						"reason": "El dodo es conocido, pero el pictograma puede ser difícil de identificar a tamaño pequeño."
+					}
+				],
+				"solverConfidence": 0.9,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1087,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 7361
+				},
+				"costUsd": 0.08107,
+				"latencyMs": 10015,
+				"requestId": "f43081e2-316f-4d14-9c50-1915c1923908",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 90,
+					"solutionUniqueness": 95,
+					"misdirectionQuality": 85,
+					"categoryOriginality": 80,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 93
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Strong medium puzzle; keep all four groups. The partition is unique: 🛡 and ⛓ have no other home, and only 🗽 and 🗼 complete \"___ humano/a\" with them, which resolves the six-way pull of the country group (🍁 🦘 🥖 🧉 🗽 🗼, plus ⌚ for Switzerland).\n\nThe solver's purple flags are not defects. \"Estatua humana\" is in real use alongside \"estatua viviente\", and \"torre humana\", \"cadena humana\" and \"escudo humano\" are instantly recognizable. Reading ⛓ as \"cadenas\" needs only a trivial shift to the singular, and reducing the monuments to \"estatua\" and \"torre\" is the intended change of interpretation.\n\nOptional polish, none of it blocking:\n1. Mention \"estatua viviente\" as the common variant in the purple explanation.\n2. Label 🦕 more specifically (e.g. \"brontosaurio\"), since a \"tiranosaurio\" is also a \"dinosaurio\" and the two labels overlap.\n3. Mention \"bombillo\", \"bombilla\" and \"ampolleta\" as regional names for 💡 in the blue explanation; all of them work with \"inteligente\".\n4. Blue can be found simply as electrical devices, and blue and purple share the same fill-in mechanic. This is acceptable at medium, but a less obviously electronic member would make blue depend more on the expression.\n5. 🦤 is the least recognizable glyph at small size, but the extinct-animals context supports it."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 90,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 85,
+					"categoryOriginality": 80,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 93
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 89.6,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 33884,
+				"cacheReadInputTokens": 9516,
+				"cacheCreationInputTokens": 15575
+			},
+			"costUsd": 0.804208,
+			"latencyMs": 298322
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1332,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1571
+					},
+					"costUsd": 0.039705,
+					"latencyMs": 13913,
+					"requestId": "88d81029-6961-4dab-826f-1050d217b250",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Ni el mejor zoológico del mundo podría presentártelos."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Ninguno es un monumento, pero enseguida sabes de dónde viene cada uno."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "A sus nombres les falta un elogio que también recibe tu celular."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Con una palabra más en su nombre, ya no son de metal, sino de carne y hueso."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1332,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1571
+		},
+		"costUsd": 0.039705,
+		"latencyMs": 13913
+	}
+}

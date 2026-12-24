@@ -1,0 +1,592 @@
+{
+	"id": 127,
+	"createdAt": "2026-12-24T19:41:51.488Z",
+	"runId": "2026-12-24T19-39-51Z-e1yx",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 13882,
+			"cacheReadInputTokens": 8413,
+			"cacheCreationInputTokens": 15978
+		},
+		"costUsd": 0.40717,
+		"latencyMs": 119807
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T19:39:51.651Z",
+			"finishedAt": "2026-12-24T19:41:36.680Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 10908,
+					"cacheReadInputTokens": 3912,
+					"cacheCreationInputTokens": 13953
+				},
+				"costUsd": 0.330574,
+				"latencyMs": 93290,
+				"requestId": "53dbc8d3-05d2-41af-8d15-990572c26996",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"Estribo",
+					"Batalla",
+					"Riendas",
+					"Marcha",
+					"Herradura",
+					"Costa",
+					"Caracol",
+					"Tiro",
+					"Yunque",
+					"Fuerza",
+					"Espuelas",
+					"Prisa",
+					"Montura",
+					"Madre",
+					"Visión",
+					"Tímpano"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Lo que usan el jinete y su caballo",
+						"mechanic": "Categoría semántica accesible, con un quinto candidato engañoso",
+						"words": [
+							"Riendas",
+							"Montura",
+							"Espuelas",
+							"Herradura"
+						],
+						"explanation": "Todas son piezas del equipo para montar: las riendas para guiar, la montura para sentarse, las espuelas del jinete y la herradura del caballo. El estribo también parece caber, pero hace falta en otro grupo."
+					},
+					{
+						"difficulty": "green",
+						"category": "Partes del oído",
+						"mechanic": "Conjunto anatómico formado por palabras con otro significado más común",
+						"words": [
+							"Yunque",
+							"Estribo",
+							"Caracol",
+							"Tímpano"
+						],
+						"explanation": "El tímpano vibra, el yunque y el estribo son huesecillos del oído medio, y el caracol (o cóclea) está en el oído interno."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Campo de ___",
+						"mechanic": "Completar una expresión con la palabra anterior",
+						"words": [
+							"Batalla",
+							"Tiro",
+							"Fuerza",
+							"Visión"
+						],
+						"explanation": "Campo de batalla, campo de tiro, campo de fuerza y campo de visión."
+					},
+					{
+						"difficulty": "purple",
+						"category": "A toda ___",
+						"mechanic": "Completar una frase hecha",
+						"words": [
+							"Costa",
+							"Prisa",
+							"Marcha",
+							"Madre"
+						],
+						"explanation": "A toda costa (cueste lo que cueste), a toda prisa y a toda marcha (muy rápido), y a toda madre (buenísimo, en el habla coloquial mexicana)."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Caballo de ___",
+						"words": [
+							"Batalla",
+							"Tiro",
+							"Fuerza"
+						],
+						"type": "near-miss",
+						"explanation": "Caballo de batalla, de tiro y de fuerza son expresiones reales, y el equipo de montar refuerza la pista. Falta la cuarta (Troya, por ejemplo): la palabra que une a las tres con Visión es «campo»."
+					},
+					{
+						"apparentCategory": "En el mundo de la música",
+						"words": [
+							"Tímpano",
+							"Caracol",
+							"Marcha"
+						],
+						"type": "near-miss",
+						"explanation": "El tímpano es un instrumento de percusión, el caracol se toca en la música prehispánica y la marcha es un tipo de pieza musical. No hay una cuarta palabra musical clara."
+					},
+					{
+						"apparentCategory": "Equipo para montar a caballo",
+						"words": [
+							"Riendas",
+							"Montura",
+							"Espuelas",
+							"Estribo"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro son del equipo de montar, pero si se elige Estribo, Herradura queda suelta y el oído se queda con solo tres partes."
+					},
+					{
+						"apparentCategory": "En el taller del herrero",
+						"words": [
+							"Yunque",
+							"Herradura",
+							"Espuelas",
+							"Estribo"
+						],
+						"type": "false-group",
+						"explanation": "El yunque y tres piezas que se forjan sobre él forman un grupo defendible, pero elegirlo rompe a la vez el grupo del jinete y el del oído."
+					},
+					{
+						"apparentCategory": "Tener ___",
+						"words": [
+							"Prisa",
+							"Fuerza",
+							"Visión",
+							"Madre"
+						],
+						"type": "false-group",
+						"explanation": "Se puede tener prisa, fuerza, visión y madre, pero esta selección deja incompletos los dos grupos de expresiones."
+					},
+					{
+						"apparentCategory": "Vocabulario militar",
+						"words": [
+							"Batalla",
+							"Tiro",
+							"Marcha",
+							"Fuerza"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro evocan al ejército, pero Marcha se necesita en «a toda marcha» y Visión se quedaría sin grupo."
+					},
+					{
+						"apparentCategory": "Equipo para montar, taller del herrero o partes del oído",
+						"words": [
+							"Estribo"
+						],
+						"type": "ambiguous",
+						"explanation": "Es el apoyo del pie del jinete, una pieza de metal forjado y también un huesecillo del oído."
+					},
+					{
+						"apparentCategory": "Animales, playa, música o partes del oído",
+						"words": [
+							"Caracol"
+						],
+						"type": "ambiguous",
+						"explanation": "Sugiere un animal, una concha de mar o un instrumento prehispánico, pero aquí es la cóclea."
+					},
+					{
+						"apparentCategory": "Milicia, música o frase hecha",
+						"words": [
+							"Marcha"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser un desfile militar, una pieza musical o parte de «a toda marcha»."
+					},
+					{
+						"apparentCategory": "Caballo de ___, campo de ___ o tener ___",
+						"words": [
+							"Fuerza"
+						],
+						"type": "ambiguous",
+						"explanation": "Funciona con «caballo de», con «tener» e incluso con «a toda», pero solo ella puede completar el grupo de «campo de»."
+					},
+					{
+						"apparentCategory": "En la playa",
+						"words": [
+							"Costa",
+							"Caracol"
+						],
+						"type": "red-herring",
+						"explanation": "Juntas invitan a buscar palabras del mar, pero no hay más y pertenecen a grupos distintos."
+					},
+					{
+						"apparentCategory": "Miembro de la familia",
+						"words": [
+							"Madre"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece un sustantivo familiar, pero debe leerse dentro de la expresión coloquial «a toda madre»."
+					},
+					{
+						"apparentCategory": "Orilla del mar",
+						"words": [
+							"Costa"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece un lugar geográfico, pero en «a toda costa» se relaciona con el costo: cueste lo que cueste."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "El grupo del oído fija la solución: solo Yunque, Estribo, Caracol y Tímpano son partes del oído, así que Estribo no puede quedarse con el equipo de montar, que se completa con Herradura. Se usa Riendas en plural para evitar un cruce con la expresión «a toda rienda». Fuerza también podría decirse con «a toda», pero ninguna de las palabras moradas funciona con «campo de», por lo que Batalla, Tiro y Visión la necesitan. Madre es el único mexicanismo; está en el grupo morado y las otras tres palabras sostienen el patrón por sí solas. Solo Fuerza se repite de rompecabezas anteriores."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:126:1",
+			"board": [
+				"Tiro",
+				"Tímpano",
+				"Marcha",
+				"Fuerza",
+				"Espuelas",
+				"Caracol",
+				"Herradura",
+				"Batalla",
+				"Costa",
+				"Montura",
+				"Riendas",
+				"Madre",
+				"Visión",
+				"Estribo",
+				"Yunque",
+				"Prisa"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1526,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 742
+				},
+				"costUsd": 0.036875,
+				"latencyMs": 11710,
+				"requestId": "f4116df3-1a1a-42cd-9205-f48a99ecadd5",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"ESPUELAS",
+							"HERRADURA",
+							"MONTURA",
+							"RIENDAS"
+						],
+						"category": "Equipo para montar a caballo",
+						"explanation": "Objetos que usan el caballo o el jinete en la equitación.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"TÍMPANO",
+							"CARACOL",
+							"YUNQUE",
+							"ESTRIBO"
+						],
+						"category": "Partes del oído",
+						"explanation": "Estructuras anatómicas del oído medio e interno: membrana, cóclea y dos huesecillos.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"TIRO",
+							"FUERZA",
+							"BATALLA",
+							"VISIÓN"
+						],
+						"category": "Campo de ___",
+						"explanation": "Campo de tiro, campo de fuerza, campo de batalla, campo de visión.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"MARCHA",
+							"COSTA",
+							"MADRE",
+							"PRISA"
+						],
+						"category": "A toda ___",
+						"explanation": "A toda marcha, a toda costa, a toda madre (mexicanismo), a toda prisa.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"ESTRIBO",
+							"ESPUELAS",
+							"MONTURA",
+							"RIENDAS",
+							"HERRADURA"
+						],
+						"apparentCategory": "Equipo para montar a caballo",
+						"whyRejected": "Son cinco candidatos; ESTRIBO se necesita en las partes del oído, que solo tiene otras tres entradas (TÍMPANO, CARACOL, YUNQUE)."
+					},
+					{
+						"words": [
+							"YUNQUE",
+							"HERRADURA",
+							"FUERZA"
+						],
+						"apparentCategory": "Herrería",
+						"whyRejected": "No hay una cuarta entrada clara y YUNQUE es indispensable en el grupo del oído."
+					},
+					{
+						"words": [
+							"MARCHA",
+							"BATALLA",
+							"TIRO",
+							"FUERZA"
+						],
+						"apparentCategory": "Ámbito militar",
+						"whyRejected": "Asociación temática vaga; MARCHA es necesaria para completar «A toda ___»."
+					},
+					{
+						"words": [
+							"FUERZA",
+							"MARCHA",
+							"PRISA",
+							"COSTA",
+							"MADRE"
+						],
+						"apparentCategory": "A toda ___",
+						"whyRejected": "«A toda fuerza» es mucho menos idiomático, y FUERZA se necesita en «Campo de ___»."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Partición única. ESTRIBO es el cruce principal entre oído y equitación. «A toda madre» es coloquial y propio sobre todo de México; puede resultar menos familiar o algo vulgar en otros países. HERRADURA es del caballo y no propiamente del equipo del jinete, pero encaja en la categoría amplia."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Lo que usan el jinete y su caballo",
+						"solverCategory": "Equipo para montar a caballo",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Partes del oído",
+						"solverCategory": "Partes del oído",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Campo de ___",
+						"solverCategory": "Campo de ___",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "A toda ___",
+						"solverCategory": "A toda ___",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 12434,
+				"cacheReadInputTokens": 5966,
+				"cacheCreationInputTokens": 14695
+			},
+			"costUsd": 0.367449,
+			"latencyMs": 105000
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1448,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1283
+					},
+					"costUsd": 0.039721,
+					"latencyMs": 14807,
+					"requestId": "c3a5015a-675b-4c5f-a104-33605d2eb858",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Bien puestas, todas ellas salen a galopar por el rancho."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Hasta el chisme contado en voz baja tiene que pasar por ellos."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Delante les falta algo que empieza donde se acaba la ciudad."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Antes de cada una caben dos palabras cortitas que no dejan nada a medias."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1448,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1283
+		},
+		"costUsd": 0.039721,
+		"latencyMs": 14807
+	}
+}

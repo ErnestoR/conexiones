@@ -1,0 +1,744 @@
+{
+	"id": 135,
+	"createdAt": "2026-12-24T19:51:22.630Z",
+	"runId": "2026-12-24T19-45-32Z-ssvk",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "fa1a5846b0c718ca8e4cec0bfe7b9cb80ab109f543ffd874c12c46be80b5e3d1"
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 90.1,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 38837,
+			"cacheReadInputTokens": 11963,
+			"cacheCreationInputTokens": 19596
+		},
+		"costUsd": 0.935933,
+		"latencyMs": 350164
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T19:45:32.440Z",
+			"finishedAt": "2026-12-24T19:51:06.228Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 33406,
+					"cacheReadInputTokens": 5294,
+					"cacheCreationInputTokens": 9739
+				},
+				"costUsd": 0.747099,
+				"latencyMs": 301662,
+				"requestId": "5c887959-17e0-4753-b89c-363943c305ec",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"🚢",
+					"🧢",
+					"🎣",
+					"🥽",
+					"🦶",
+					"⛱",
+					"📻",
+					"🪤",
+					"📀",
+					"🕸",
+					"🎞",
+					"⛑",
+					"🧲",
+					"🦺",
+					"🚕",
+					"❤"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Te protegen",
+						"mechanic": "Categoría visual y semántica: objetos cuya función es proteger a quien los usa",
+						"words": [
+							"⛑",
+							"🥽",
+							"⛱",
+							"🦺"
+						],
+						"explanation": "El casco te protege de los golpes; los goggles, del agua y del polvo; la sombrilla, del sol; y el chaleco de seguridad, de que no te vean y te atropellen."
+					},
+					{
+						"difficulty": "green",
+						"category": "Atrapan cosas, cada uno a su manera",
+						"mechanic": "Atributo compartido: objetos muy distintos con la misma función",
+						"words": [
+							"🕸",
+							"🪤",
+							"🎣",
+							"🧲"
+						],
+						"explanation": "La telaraña atrapa moscas; la ratonera, ratones; la caña de pescar, peces; y el imán, clavos y otros objetos de metal."
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ pirata",
+						"mechanic": "Expresión para completar: el nombre de cada dibujo va antes de «pirata», ya sea de los mares o de los que no tienen permiso",
+						"words": [
+							"🚢",
+							"📻",
+							"🚕",
+							"📀"
+						],
+						"explanation": "Barco pirata, radio pirata (transmite sin permiso), taxi pirata (circula sin permiso) y DVD pirata (copia ilegal; también funciona si lo llamas disco)."
+					},
+					{
+						"difficulty": "purple",
+						"category": "De ___ (frases hechas)",
+						"mechanic": "Expresión para completar: el nombre de cada dibujo va después de «de» y cambia de sentido",
+						"words": [
+							"🧢",
+							"🎞",
+							"🦶",
+							"❤"
+						],
+						"explanation": "De gorra (gratis), de película (increíble), de pie (parado) y de corazón (sinceramente)."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Un día en la playa",
+						"words": [
+							"🧢",
+							"🥽",
+							"⛱",
+							"🚢"
+						],
+						"type": "false-group",
+						"explanation": "Gorra, goggles, sombrilla y barco arman una escena de playa perfecta, pero mezclan tres grupos: los goggles y la sombrilla protegen, el barco es pirata y la gorra completa «de gorra»."
+					},
+					{
+						"apparentCategory": "___ pirata, con la película incluida",
+						"words": [
+							"🎞",
+							"📀",
+							"📻",
+							"🚕"
+						],
+						"type": "false-group",
+						"explanation": "«Película pirata» es una expresión real, así que hay cinco candidatos para «pirata». Si usas la película aquí, el barco se queda sin grupo, porque «de barco» no es una frase hecha."
+					},
+					{
+						"apparentCategory": "Entretenimiento",
+						"words": [
+							"🎞",
+							"📀",
+							"📻"
+						],
+						"type": "near-miss",
+						"explanation": "Película, DVD y radio sirven para entretenerse, pero no hay un cuarto: el DVD y la radio son piratas, y la película completa «de película»."
+					},
+					{
+						"apparentCategory": "Salir de pesca",
+						"words": [
+							"🚢",
+							"🎣",
+							"🧢"
+						],
+						"type": "near-miss",
+						"explanation": "Barco, caña y gorra sugieren un día de pesca, pero no hay carnada, anzuelo ni pez que complete el grupo; cada uno va en un grupo distinto."
+					},
+					{
+						"apparentCategory": "Van en la cabeza",
+						"words": [
+							"🧢",
+							"⛑",
+							"🥽"
+						],
+						"type": "near-miss",
+						"explanation": "Gorra, casco y goggles se ponen en la cabeza, pero falta el cuarto. El casco y los goggles protegen; la gorra va en una frase hecha."
+					},
+					{
+						"apparentCategory": "Te protegen / Van en la cabeza / De ___",
+						"words": [
+							"🧢"
+						],
+						"type": "ambiguous",
+						"explanation": "La gorra también protege del sol y parece la quinta del grupo amarillo, pero hace falta para «de gorra»."
+					},
+					{
+						"apparentCategory": "___ pirata / Entretenimiento / De ___",
+						"words": [
+							"🎞"
+						],
+						"type": "ambiguous",
+						"explanation": "La película puede ser pirata o ir con el DVD y la radio, pero su lugar es «de película»."
+					},
+					{
+						"apparentCategory": "Transporte / Salir de pesca / ___ pirata",
+						"words": [
+							"🚢"
+						],
+						"type": "ambiguous",
+						"explanation": "El barco parece ir con el taxi como transporte, o con la caña para ir de pesca, pero es el pirata más clásico de todos."
+					},
+					{
+						"apparentCategory": "Salir de pesca / Atrapan cosas",
+						"words": [
+							"🎣"
+						],
+						"type": "ambiguous",
+						"explanation": "La caña invita a buscar cosas de pesca o de mar, pero comparte función con la ratonera y la telaraña."
+					},
+					{
+						"apparentCategory": "Un día en la playa / Te protegen",
+						"words": [
+							"⛱"
+						],
+						"type": "ambiguous",
+						"explanation": "La sombrilla evoca la playa junto con los goggles y la gorra, pero aquí cuenta que protege del sol."
+					},
+					{
+						"apparentCategory": "Partes del cuerpo",
+						"words": [
+							"🦶",
+							"❤"
+						],
+						"type": "reinterpretation",
+						"explanation": "El pie y el corazón parecen partes del cuerpo, pero hay que leer sus nombres dentro de una expresión: «de pie» y «de corazón»."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.88,
+					"editorialNotes": "La película y la gorra son las piezas clave. La película también puede ser pirata y la gorra también protege, pero «De ___» solo se completa con gorra, película, pie y corazón, lo que obliga a dejarlas ahí. Probé a mover el barco, la radio, el taxi, el DVD y los objetos de protección a «De ___» y ninguno forma una frase hecha, así que no encontré otra solución completa. El grupo verde queda cerrado por función. No hay juego de letras: azul y morado se resuelven con expresiones de uso común. Se repiten solo dos nombres de tableros anteriores: barco y corazón."
+				},
+				"labels": [
+					{
+						"glyph": "🚢",
+						"label": "barco"
+					},
+					{
+						"glyph": "🧢",
+						"label": "gorra"
+					},
+					{
+						"glyph": "🎣",
+						"label": "caña de pescar"
+					},
+					{
+						"glyph": "🥽",
+						"label": "goggles"
+					},
+					{
+						"glyph": "🦶",
+						"label": "pie"
+					},
+					{
+						"glyph": "⛱",
+						"label": "sombrilla"
+					},
+					{
+						"glyph": "📻",
+						"label": "radio"
+					},
+					{
+						"glyph": "🪤",
+						"label": "ratonera"
+					},
+					{
+						"glyph": "📀",
+						"label": "DVD"
+					},
+					{
+						"glyph": "🕸",
+						"label": "telaraña"
+					},
+					{
+						"glyph": "🎞",
+						"label": "película"
+					},
+					{
+						"glyph": "⛑",
+						"label": "casco"
+					},
+					{
+						"glyph": "🧲",
+						"label": "imán"
+					},
+					{
+						"glyph": "🦺",
+						"label": "chaleco"
+					},
+					{
+						"glyph": "🚕",
+						"label": "taxi"
+					},
+					{
+						"glyph": "❤",
+						"label": "corazón"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:130:1",
+			"board": [
+				"❤",
+				"⛑",
+				"📻",
+				"⛱",
+				"🦺",
+				"🦶",
+				"🎣",
+				"🧢",
+				"🎞",
+				"🥽",
+				"🚕",
+				"🕸",
+				"🪤",
+				"📀",
+				"🧲",
+				"🚢"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2671,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 764
+				},
+				"costUsd": 0.059951,
+				"latencyMs": 22498,
+				"requestId": "c7773046-c0d0-49c3-95bb-2870d9be11e7",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"⛑",
+							"⛱",
+							"🦺",
+							"🥽"
+						],
+						"category": "Cosas que protegen",
+						"explanation": "Casco, sombrilla, chaleco y goggles: objetos que sirven para proteger a la persona (de golpes, sol, accidentes o salpicaduras).",
+						"confidence": 0.88,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🎣",
+							"🕸",
+							"🪤",
+							"🧲"
+						],
+						"category": "Cosas que atraen o atrapan",
+						"explanation": "Anzuelo, telaraña, ratonera e imán: todos sirven para atraer, capturar o retener algo.",
+						"confidence": 0.92,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"📻",
+							"🚕",
+							"📀",
+							"🚢"
+						],
+						"category": "___ pirata",
+						"explanation": "Radio pirata, taxi pirata, disco pirata y barco pirata.",
+						"confidence": 0.92,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"❤",
+							"🦶",
+							"🧢",
+							"🎞"
+						],
+						"category": "Expresiones con «de ___»",
+						"explanation": "De corazón (sinceramente), de pie (parado), de gorra (gratis) y de película (extraordinario).",
+						"confidence": 0.92,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.91,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"📻",
+							"📀",
+							"🎞",
+							"🚕",
+							"🚢"
+						],
+						"apparentCategory": "___ pirata (con «película pirata»)",
+						"whyRejected": "Son cinco candidatos. Película se necesita en «de ___», donde radio, disco, taxi y barco no forman locuciones equivalentes."
+					},
+					{
+						"words": [
+							"⛑",
+							"🧢",
+							"🦺",
+							"🥽"
+						],
+						"apparentCategory": "Prendas o accesorios que se llevan puestos / equipo de protección",
+						"whyRejected": "Deja fuera la sombrilla, que no cabe en ningún otro grupo; la gorra se necesita en «de gorra»."
+					},
+					{
+						"words": [
+							"⛱",
+							"🧢",
+							"🥽"
+						],
+						"apparentCategory": "Cosas para la playa o el sol",
+						"whyRejected": "No hay un cuarto elemento claro, y la gorra se necesita en «de ___»."
+					},
+					{
+						"words": [
+							"📻",
+							"📀",
+							"🎞"
+						],
+						"apparentCategory": "Medios audiovisuales",
+						"whyRejected": "Solo hay tres elementos; radio y disco van con «pirata» y película con «de ___»."
+					},
+					{
+						"words": [
+							"❤",
+							"🦶",
+							"📻"
+						],
+						"apparentCategory": "Partes del cuerpo (radio como hueso)",
+						"whyRejected": "Solo hay tres elementos; no aparece una cuarta parte del cuerpo."
+					},
+					{
+						"words": [
+							"🎣",
+							"🚢",
+							"⛱"
+						],
+						"apparentCategory": "Mar y playa",
+						"whyRejected": "Solo hay tres elementos claros y rompe los otros grupos."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "🎞",
+						"reason": "El pictograma muestra fotogramas y puede leerse como película, cinta, rollo o negativo; el grupo exige «película»."
+					},
+					{
+						"word": "🎣",
+						"reason": "Puede leerse como caña de pescar, pesca o anzuelo; el nombre no es único, aunque la idea de atrapar se conserva."
+					},
+					{
+						"word": "📀",
+						"reason": "Puede leerse como DVD, CD o disco; funciona con «pirata» en cualquiera de los casos."
+					},
+					{
+						"word": "🥽",
+						"reason": "El nombre varía según la región: goggles en México, lentes o gafas de protección, antiparras."
+					}
+				],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "La gorra también protege del sol y «película pirata» es muy común, pero ambas son necesarias para completar «de ___», así que la partición queda única. «Taxi pirata» es natural en México, menos en otros países. El imán atrae más que atrapa, por lo que la categoría debe formularse como «atraer o atrapar»."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Te protegen",
+						"solverCategory": "Cosas que protegen",
+						"solverConfidence": 0.88,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Atrapan cosas, cada uno a su manera",
+						"solverCategory": "Cosas que atraen o atrapan",
+						"solverConfidence": 0.92,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ pirata",
+						"solverCategory": "___ pirata",
+						"solverConfidence": 0.92,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "De ___ (frases hechas)",
+						"solverCategory": "Expresiones con «de ___»",
+						"solverConfidence": 0.92,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"🎞"
+						],
+						"reason": "El pictograma muestra fotogramas y puede leerse como película, cinta, rollo o negativo; el grupo exige «película»."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "green",
+						"words": [
+							"🎣"
+						],
+						"reason": "Puede leerse como caña de pescar, pesca o anzuelo; el nombre no es único, aunque la idea de atrapar se conserva."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "blue",
+						"words": [
+							"📀"
+						],
+						"reason": "Puede leerse como DVD, CD o disco; funciona con «pirata» en cualquiera de los casos."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "yellow",
+						"words": [
+							"🥽"
+						],
+						"reason": "El nombre varía según la región: goggles en México, lentes o gafas de protección, antiparras."
+					}
+				],
+				"solverConfidence": 0.91,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1038,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 7623
+				},
+				"costUsd": 0.082186,
+				"latencyMs": 9604,
+				"requestId": "82759e1f-8373-447d-bf1b-6a9b99776f33",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 92,
+					"solutionUniqueness": 93,
+					"misdirectionQuality": 84,
+					"categoryOriginality": 83,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 90
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Strong medium puzzle; keep all four groups. The partition is unique: 🧢 also protects and 🎞 also works with «pirata», but «de gorra» and «de película» are needed because no other tile forms a set phrase to replace them. «De gorra», «de película», «de pie» and «de corazón» are all natural and change meaning, and 🦶/❤ hide well as body parts. «___ pirata» is well built, with «película pirata» as a real fifth candidate.\n\nOptional polish:\n1) Green: 🧲 attracts more than it traps. Rename the category to «Atraen o atrapan cosas» so the rule fits all four literally.\n2) Yellow: 🧢 literally satisfies «Te protegen» (sun). Uniqueness holds through purple, but the explanation could acknowledge that the gorra also protects and say why it goes elsewhere.\n3) Labels: 🎞 can be read as «rollo» or «cinta», and 🥽 as «lentes de protección» or «antiparras». Mention these names in the explanations. 📀 works as either «DVD» or «disco».\n4) «Taxi pirata» is most natural in Mexico and less common elsewhere; it is acceptable because barco, radio and DVD carry the pattern.\n5) The beach false group (🧢, 🥽, ⛱, 🚢) is good, though 🚢 looks like a large ship and is its weakest member. No change required."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 92,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 84,
+					"categoryOriginality": 83,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 90
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 90.1,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 37115,
+				"cacheReadInputTokens": 9516,
+				"cacheCreationInputTokens": 18126
+			},
+			"costUsd": 0.889236,
+			"latencyMs": 333764
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1722,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1470
+					},
+					"costUsd": 0.046697,
+					"latencyMs": 16400,
+					"requestId": "8e456b1d-0a87-4603-8f14-a9a5b1ce593a",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Quien los usa se ahorra un susto, un golpe o una buena quemada."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Lo que se les acerca demasiado ya no se va tan fácil."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Navegan, suenan, circulan o giran, y les falta alguien con parche en el ojo."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Pon dos letras antes de su nombre y dirán cómo se hace algo: gratis, por ejemplo."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1722,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1470
+		},
+		"costUsd": 0.046697,
+		"latencyMs": 16400
+	}
+}

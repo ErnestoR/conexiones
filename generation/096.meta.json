@@ -1,0 +1,498 @@
+{
+	"id": 96,
+	"createdAt": "2026-12-24T19:11:42.942Z",
+	"runId": "2026-12-24T19-09-33Z-rbpv",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "3496486883b483e498301706d559c6a33b3530d6c7f498338d02b3ce2ae250fd"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 10,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 20
+			},
+			"misdirection": {
+				"nearMiss": 1,
+				"falseGroup": 0,
+				"ambiguous": 2,
+				"reinterpretation": 0,
+				"crossGroup": 1
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50,
+					"difficultyProgression": 60,
+					"vocabularyAccessibility": 70
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 99,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 14759,
+			"cacheReadInputTokens": 8714,
+			"cacheCreationInputTokens": 12551
+		},
+		"costUsd": 0.397355,
+		"latencyMs": 129340
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T19:09:33.576Z",
+			"finishedAt": "2026-12-24T19:11:31.734Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 12187,
+					"cacheReadInputTokens": 4213,
+					"cacheCreationInputTokens": 10714
+				},
+				"costUsd": 0.330303,
+				"latencyMs": 106568,
+				"requestId": "08c25a15-2441-41c6-9146-50556fb2287b",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Teléfono",
+					"Nopal",
+					"Águila",
+					"Iguana",
+					"Erizo",
+					"Examen",
+					"Serpiente",
+					"Plumero",
+					"Mensaje",
+					"Avestruz",
+					"Pescado",
+					"Tortuga",
+					"Rosal",
+					"Pregunta",
+					"Lagartija",
+					"Atrapasueños"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Reptiles",
+						"mechanic": "Categoría semántica directa",
+						"words": [
+							"Serpiente",
+							"Iguana",
+							"Tortuga",
+							"Lagartija"
+						],
+						"explanation": "Los cuatro son reptiles muy conocidos."
+					},
+					{
+						"difficulty": "green",
+						"category": "Tienen espinas",
+						"mechanic": "Característica física compartida",
+						"words": [
+							"Nopal",
+							"Rosal",
+							"Erizo",
+							"Pescado"
+						],
+						"explanation": "El nopal y el rosal pinchan, el erizo se protege con ellas y al pescado hay que quitárselas antes de comerlo."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Tienen plumas",
+						"mechanic": "Característica física compartida entre animales y objetos",
+						"words": [
+							"Águila",
+							"Avestruz",
+							"Plumero",
+							"Atrapasueños"
+						],
+						"explanation": "Dos son aves y dos son objetos: el plumero sacude el polvo con sus plumas y el atrapasueños las lleva colgando."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Se contestan",
+						"mechanic": "Distintos usos comunes de un mismo verbo",
+						"words": [
+							"Teléfono",
+							"Pregunta",
+							"Examen",
+							"Mensaje"
+						],
+						"explanation": "Contestas el teléfono cuando suena, una pregunta cuando te la hacen, un examen en la escuela y un mensaje cuando te escriben."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "En el escudo de México",
+						"words": [
+							"Águila",
+							"Serpiente",
+							"Nopal"
+						],
+						"type": "near-miss",
+						"explanation": "El águila devora a la serpiente sobre el nopal, pero no hay un cuarto elemento del escudo en el tablero. Cada palabra va en un grupo distinto: plumas, reptiles y espinas."
+					},
+					{
+						"apparentCategory": "Reptiles",
+						"words": [
+							"Erizo"
+						],
+						"type": "ambiguous",
+						"explanation": "Es un animal pequeño que a primera vista podría acompañar a la iguana y la lagartija, pero no es reptil: lo suyo son las espinas."
+					},
+					{
+						"apparentCategory": "Animales que ponen huevos",
+						"words": [
+							"Avestruz"
+						],
+						"type": "ambiguous",
+						"explanation": "Pone huevos, igual que la tortuga o la iguana, pero es un ave: su lugar está con las plumas."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "El señuelo principal es el escudo de México, con una palabra en cada uno de tres grupos y sin cuarto miembro. Hay varios animales en el tablero, pero solo cuatro son reptiles; los demás se separan por sus espinas o sus plumas. El nopal, el rosal, el erizo y el pescado son los únicos con espinas, y el plumero y el atrapasueños necesitan a las dos aves para completar su grupo. Solo se repite una palabra de juegos anteriores: Águila."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:96:1",
+			"board": [
+				"Lagartija",
+				"Plumero",
+				"Pregunta",
+				"Rosal",
+				"Mensaje",
+				"Pescado",
+				"Iguana",
+				"Tortuga",
+				"Teléfono",
+				"Examen",
+				"Águila",
+				"Avestruz",
+				"Serpiente",
+				"Nopal",
+				"Erizo",
+				"Atrapasueños"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1523,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 761
+				},
+				"costUsd": 0.036967,
+				"latencyMs": 11566,
+				"requestId": "7c8d3f0d-02d4-4633-8220-401565f227f1",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"LAGARTIJA",
+							"IGUANA",
+							"TORTUGA",
+							"SERPIENTE"
+						],
+						"category": "Reptiles",
+						"explanation": "Los cuatro son animales de la clase de los reptiles.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"PREGUNTA",
+							"MENSAJE",
+							"TELÉFONO",
+							"EXAMEN"
+						],
+						"category": "Cosas que se contestan",
+						"explanation": "Se contesta una pregunta, un mensaje, el teléfono y un examen.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"PLUMERO",
+							"ÁGUILA",
+							"AVESTRUZ",
+							"ATRAPASUEÑOS"
+						],
+						"category": "Tienen plumas",
+						"explanation": "Dos aves y dos objetos que llevan plumas: el plumero y el atrapasueños.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"ROSAL",
+							"PESCADO",
+							"NOPAL",
+							"ERIZO"
+						],
+						"category": "Tienen espinas",
+						"explanation": "El rosal y el nopal tienen espinas vegetales, el pescado tiene espinas como huesos y el erizo está cubierto de espinas o púas.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"ÁGUILA",
+							"SERPIENTE",
+							"NOPAL"
+						],
+						"apparentCategory": "Elementos del escudo nacional de México",
+						"whyRejected": "Solo hay tres elementos claros en el tablero; falta un cuarto, y cada uno se necesita en otro grupo."
+					},
+					{
+						"words": [
+							"ÁGUILA",
+							"AVESTRUZ",
+							"ERIZO",
+							"PESCADO",
+							"IGUANA",
+							"TORTUGA",
+							"LAGARTIJA",
+							"SERPIENTE"
+						],
+						"apparentCategory": "Animales",
+						"whyRejected": "Hay ocho candidatos; la categoría es demasiado amplia y se divide en reptiles, seres con plumas y seres con espinas."
+					},
+					{
+						"words": [
+							"TORTUGA",
+							"PESCADO",
+							"ERIZO"
+						],
+						"apparentCategory": "Animales marinos",
+						"whyRejected": "Solo hay tres candidatos; además, 'pescado' designa el pez ya capturado y no todas las tortugas ni erizos son marinos."
+					},
+					{
+						"words": [
+							"ROSAL",
+							"NOPAL"
+						],
+						"apparentCategory": "Plantas",
+						"whyRejected": "Solo hay dos plantas; su rasgo común útil son las espinas."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Partición limpia y prácticamente única. Observaciones menores: en el erizo también se habla de 'púas', y las espinas del pescado son huesos, lo que aporta un doble sentido válido. No todos los plumeros tienen plumas naturales (los hay sintéticos), pero la asociación es clara. La iguana tiene una cresta de escamas espinosas, pero no compite de forma natural con el grupo de espinas."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Reptiles",
+						"solverCategory": "Reptiles",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Se contestan",
+						"solverCategory": "Cosas que se contestan",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Tienen plumas",
+						"solverCategory": "Tienen plumas",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "green",
+						"category": "Tienen espinas",
+						"solverCategory": "Tienen espinas",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 99,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 13710,
+				"cacheReadInputTokens": 6267,
+				"cacheCreationInputTokens": 11475
+			},
+			"costUsd": 0.36727,
+			"latencyMs": 118134
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1049,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1076
+					},
+					"costUsd": 0.030085,
+					"latencyMs": 11206,
+					"requestId": "44c43053-8e53-4200-ab0c-926710508812",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Sin un buen rato de sol, nomás no entran en calor."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Bonitos o sabrosos, todos piden cuidado con los dedos o la garganta."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Si algo se les cae, baja flotando despacito hasta el suelo."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Todos esperan algo de ti, ya sea de voz o por escrito."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1049,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1076
+		},
+		"costUsd": 0.030085,
+		"latencyMs": 11206
+	}
+}

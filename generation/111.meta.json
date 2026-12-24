@@ -1,0 +1,640 @@
+{
+	"id": 111,
+	"createdAt": "2026-12-24T19:27:00.026Z",
+	"runId": "2026-12-24T19-24-40Z-ijut",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 89.5,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 16264,
+			"cacheReadInputTokens": 10581,
+			"cacheCreationInputTokens": 19256
+		},
+		"costUsd": 0.481476,
+		"latencyMs": 139381
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T19:24:40.616Z",
+			"finishedAt": "2026-12-24T19:26:45.038Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 11943,
+					"cacheReadInputTokens": 3912,
+					"cacheCreationInputTokens": 12316
+				},
+				"costUsd": 0.338178,
+				"latencyMs": 101676,
+				"requestId": "d54d9be8-72b0-4aa8-9113-af6f82fdea2e",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"Huarache",
+					"Botín",
+					"Chancla",
+					"Casco",
+					"Platillo",
+					"Timón",
+					"Flauta",
+					"Tambor",
+					"Chalupa",
+					"Buque",
+					"Popa",
+					"Patada",
+					"Cubierta",
+					"Ardilla",
+					"Grito",
+					"Quesadilla"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Partes de un barco",
+						"mechanic": "Categoría semántica",
+						"words": [
+							"Popa",
+							"Timón",
+							"Cubierta",
+							"Casco"
+						],
+						"explanation": "La popa es la parte trasera, el timón da la dirección, la cubierta es el piso exterior y el casco es la estructura que flota."
+					},
+					{
+						"difficulty": "green",
+						"category": "Antojitos mexicanos",
+						"mechanic": "Conjunto cultural con palabras de doble significado",
+						"words": [
+							"Huarache",
+							"Flauta",
+							"Chalupa",
+							"Quesadilla"
+						],
+						"explanation": "Los cuatro son antojitos de maíz, aunque tres de ellos también nombran un zapato, un instrumento y una embarcación."
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ de guerra",
+						"mechanic": "Completar la expresión",
+						"words": [
+							"Botín",
+							"Buque",
+							"Grito",
+							"Tambor"
+						],
+						"explanation": "Botín de guerra, buque de guerra, grito de guerra y tambor de guerra."
+					},
+					{
+						"difficulty": "purple",
+						"category": "___ volador/a",
+						"mechanic": "Completar la expresión",
+						"words": [
+							"Platillo",
+							"Ardilla",
+							"Patada",
+							"Chancla"
+						],
+						"explanation": "Platillo volador, ardilla voladora, patada voladora y la temida chancla voladora de las mamás."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Calzado",
+						"words": [
+							"Huarache",
+							"Botín",
+							"Chancla"
+						],
+						"type": "near-miss",
+						"explanation": "Los tres se ponen en los pies, pero no hay un cuarto calzado: uno se come, otro es de guerra y el tercero vuela."
+					},
+					{
+						"apparentCategory": "Instrumentos musicales",
+						"words": [
+							"Flauta",
+							"Tambor",
+							"Platillo"
+						],
+						"type": "near-miss",
+						"explanation": "Los tres suenan en una orquesta, pero falta el cuarto instrumento y cada uno pertenece a un grupo distinto."
+					},
+					{
+						"apparentCategory": "Del mundo de la navegación",
+						"words": [
+							"Chalupa",
+							"Buque",
+							"Timón",
+							"Popa"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro son términos náuticos, pero mezclan embarcaciones con partes de un barco. Elegirlos deja incompletos los antojitos y las expresiones de guerra."
+					},
+					{
+						"apparentCategory": "En una batalla",
+						"words": [
+							"Casco",
+							"Buque",
+							"Botín",
+							"Tambor"
+						],
+						"type": "false-group",
+						"explanation": "Todos encajan en una escena militar, pero sin Casco las partes de un barco se quedan en tres."
+					},
+					{
+						"apparentCategory": "Equipo de un soldado o parte de un barco",
+						"words": [
+							"Casco"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede proteger la cabeza, ser la pezuña de un caballo o la estructura de un barco."
+					},
+					{
+						"apparentCategory": "Embarcación o antojito",
+						"words": [
+							"Chalupa"
+						],
+						"type": "ambiguous",
+						"explanation": "Es una embarcación pequeña, lo que la acerca a Buque, pero aquí es un antojito."
+					},
+					{
+						"apparentCategory": "Calzado, tesoro o expresión de guerra",
+						"words": [
+							"Botín"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser un zapato, el tesoro de un pirata o lo que se obtiene en una guerra."
+					},
+					{
+						"apparentCategory": "Comida, instrumento u objeto volador",
+						"words": [
+							"Platillo"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece ir con los antojitos o con los instrumentos, pero completa «platillo volador»."
+					},
+					{
+						"apparentCategory": "Instrumento o antojito",
+						"words": [
+							"Flauta"
+						],
+						"type": "ambiguous",
+						"explanation": "Junto a Tambor suena a música, pero aquí es una tortilla enrollada y frita."
+					},
+					{
+						"apparentCategory": "Calzado para la casa o la playa",
+						"words": [
+							"Chancla"
+						],
+						"type": "reinterpretation",
+						"explanation": "Hay que dejar de verla como calzado y leerla dentro de la expresión humorística «chancla voladora»."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "Las pistas falsas de calzado e instrumentos cruzan los grupos verde, azul y morado, y el mundo náutico enlaza amarillo, verde y azul. Casco podría sugerir la guerra, pero es indispensable como cuarta parte del barco: ninguna otra entrada puede ocupar su lugar. Platillo es un término general para comida, no un antojito específico, y también es necesario para completar «___ volador/a». Popa y Quesadilla sirven como anclas claras de sus grupos. Tambor es la única entrada repetida de forma exacta de puzzles anteriores; Chancla ya apareció en plural."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:110:1",
+			"board": [
+				"Huarache",
+				"Ardilla",
+				"Botín",
+				"Buque",
+				"Flauta",
+				"Chalupa",
+				"Platillo",
+				"Grito",
+				"Tambor",
+				"Timón",
+				"Popa",
+				"Patada",
+				"Quesadilla",
+				"Casco",
+				"Chancla",
+				"Cubierta"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1992,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 744
+				},
+				"costUsd": 0.046211,
+				"latencyMs": 15056,
+				"requestId": "41e9de6a-ab39-4d4e-a6ff-b5f29af0755e",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"HUARACHE",
+							"FLAUTA",
+							"CHALUPA",
+							"QUESADILLA"
+						],
+						"category": "Antojitos mexicanos",
+						"explanation": "Los cuatro son antojitos mexicanos hechos a base de masa o tortilla de maíz.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"TIMÓN",
+							"POPA",
+							"CASCO",
+							"CUBIERTA"
+						],
+						"category": "Partes de un barco",
+						"explanation": "Las cuatro son partes de una embarcación.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"BOTÍN",
+							"BUQUE",
+							"GRITO",
+							"TAMBOR"
+						],
+						"category": "___ de guerra",
+						"explanation": "Botín de guerra, buque de guerra, grito de guerra y tambor de guerra.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"ARDILLA",
+							"PLATILLO",
+							"PATADA",
+							"CHANCLA"
+						],
+						"category": "___ volador / voladora",
+						"explanation": "Ardilla voladora, platillo volador, patada voladora y chancla voladora (la que lanza la mamá en el humor latinoamericano).",
+						"confidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"HUARACHE",
+							"BOTÍN",
+							"CHANCLA"
+						],
+						"apparentCategory": "Calzado",
+						"whyRejected": "Solo hay tres; no existe un cuarto calzado en el tablero, y cada uno hace falta en otro grupo."
+					},
+					{
+						"words": [
+							"FLAUTA",
+							"TAMBOR",
+							"PLATILLO"
+						],
+						"apparentCategory": "Instrumentos musicales",
+						"whyRejected": "Solo hay tres; además, el instrumento suele decirse en plural (platillos)."
+					},
+					{
+						"words": [
+							"BUQUE",
+							"CHALUPA",
+							"TIMÓN",
+							"POPA",
+							"CASCO",
+							"CUBIERTA"
+						],
+						"apparentCategory": "Barcos y navegación",
+						"whyRejected": "BUQUE y CHALUPA son embarcaciones, no partes; solo cuatro entradas son partes de un barco."
+					},
+					{
+						"words": [
+							"ARDILLA",
+							"PLATILLO",
+							"QUESADILLA"
+						],
+						"apparentCategory": "Terminaciones -illa / -illo",
+						"whyRejected": "Solo hay tres y la terminación no es uniforme."
+					},
+					{
+						"words": [
+							"PLATILLO",
+							"HUARACHE",
+							"FLAUTA",
+							"CHALUPA",
+							"QUESADILLA"
+						],
+						"apparentCategory": "Comida",
+						"whyRejected": "PLATILLO es un término genérico para un plato preparado, no un antojito específico."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"CHANCLA"
+						],
+						"reason": "«Chancla voladora» es una referencia humorística popular, menos fija que las otras tres expresiones, pero reconocible en México y Latinoamérica."
+					},
+					{
+						"words": [
+							"TAMBOR"
+						],
+						"reason": "«Tambor de guerra» es natural, aunque se usa más en plural («tambores de guerra»)."
+					}
+				],
+				"invalidCategories": [],
+				"notes": "Partición aparentemente única. Buenos distractores: calzado, instrumentos y embarcaciones. El grupo «volador/voladora» requiere concordancia de género."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "green",
+						"category": "Antojitos mexicanos",
+						"solverCategory": "Antojitos mexicanos",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Partes de un barco",
+						"solverCategory": "Partes de un barco",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ de guerra",
+						"solverCategory": "___ de guerra",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "___ volador/a",
+						"solverCategory": "___ volador / voladora",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "purple",
+						"words": [
+							"CHANCLA"
+						],
+						"reason": "«Chancla voladora» es una referencia humorística popular, menos fija que las otras tres expresiones, pero reconocible en México y Latinoamérica."
+					},
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "blue",
+						"words": [
+							"TAMBOR"
+						],
+						"reason": "«Tambor de guerra» es natural, aunque se usa más en plural («tambores de guerra»)."
+					}
+				],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 884,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 5064
+				},
+				"costUsd": 0.058634,
+				"latencyMs": 7662,
+				"requestId": "abb44871-fdaf-4231-aeca-1123b02a251d",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 90,
+					"solutionUniqueness": 96,
+					"misdirectionQuality": 86,
+					"categoryOriginality": 77,
+					"difficultyProgression": 87,
+					"vocabularyAccessibility": 95
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups; the puzzle is publishable at the medium tier.\n\nUniqueness: the partition is the only defensible one. «Popa», «Timón», «Cubierta» and «Casco» are the only boat parts, since «Buque» and «Chalupa» are vessels. «Platillo» is a generic word for a dish, not a specific antojito, and is needed for «platillo volador». The footwear trio («Huarache», «Botín», «Chancla») and the instrument trio («Flauta», «Tambor», «Platillo») have no fourth member.\n\nLinguistic flags: neither one invalidates a group. «Chancla voladora» is less fixed than the other three expressions, but it is a widely recognized humorous reference in Mexico and Latin America, and the other three carry the pattern. «Tambor de guerra» is natural, though the plural «tambores de guerra» is more common.\n\nMisdirection: the footwear and instrument trios each cross green, blue and purple, and the nautical set links yellow, green and blue. The nautical false group is convincing. The battle set («Casco», «Buque», «Botín», «Tambor») is weaker because three of its words already belong to «___ de guerra», so it works more as a one-away trap than as an independent false group.\n\nOptional polish: (1) If you want a more fixed purple, replace «Chancla» with «Alfombra» (alfombra voladora), but this loses the footwear trio, so keeping «Chancla» is preferable. (2) Two fill-in groups, blue and purple, make the mechanics slightly repetitive; vary one of them in future puzzles. (3) The green explanation says three of the words name a shoe, an instrument and a vessel, which is correct; no change is needed."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 90,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 86,
+					"categoryOriginality": 77,
+					"difficultyProgression": 87,
+					"vocabularyAccessibility": 95
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 89.5,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 14819,
+				"cacheReadInputTokens": 8134,
+				"cacheCreationInputTokens": 18124
+			},
+			"costUsd": 0.443023,
+			"latencyMs": 124394
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1445,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1132
+					},
+					"costUsd": 0.038453,
+					"latencyMs": 14987,
+					"requestId": "1c2f4cfb-85ae-4a9b-90af-2dd56e2e9741",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Si al capitán le falta una sola de estas cosas, mejor que ni zarpe."
+					},
+					{
+						"difficulty": "green",
+						"clue": "En el puesto de la esquina te los preparan y tú les pones la salsa."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "A cada uno le falta algo que ojalá nadie vuelva a declarar."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Con una palabra más, hasta el animalito despega del suelo."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1445,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1132
+		},
+		"costUsd": 0.038453,
+		"latencyMs": 14987
+	}
+}
