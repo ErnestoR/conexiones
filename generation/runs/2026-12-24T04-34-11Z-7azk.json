@@ -1,0 +1,100 @@
+{
+	"runId": "2026-12-24T04-34-11Z-7azk",
+	"pipelineVersion": "1.0.0",
+	"startedAt": "2026-12-24T04:34:11.227Z",
+	"finishedAt": "2026-12-24T04:35:40.402Z",
+	"dryRun": false,
+	"mock": false,
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"batchSize": 1
+	},
+	"context": {
+		"existingPuzzleCount": 9,
+		"startingId": 10
+	},
+	"results": [
+		{
+			"id": 10,
+			"ok": true,
+			"attempts": 1,
+			"score": 100,
+			"status": "exact",
+			"costUsd": 0.258995,
+			"puzzlePath": "/Users/eramirez/conductor/workspaces/conexiones/amarillo/puzzles/010.json",
+			"metaPath": "/Users/eramirez/conductor/workspaces/conexiones/amarillo/generation/010.meta.json",
+			"rejectionReasons": []
+		}
+	],
+	"failures": [],
+	"totals": {
+		"accepted": 1,
+		"failed": 0,
+		"usage": {
+			"inputTokens": 4,
+			"outputTokens": 10613,
+			"cacheReadInputTokens": 3112,
+			"cacheCreationInputTokens": 5762
+		},
+		"costUsd": 0.258995,
+		"latencyMs": 89154
+	}
+}

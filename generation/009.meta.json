@@ -1,0 +1,429 @@
+{
+	"id": 9,
+	"createdAt": "2026-12-24T04:34:01.930Z",
+	"runId": "2026-12-24T04-33-04Z-xext",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "3496486883b483e498301706d559c6a33b3530d6c7f498338d02b3ce2ae250fd"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 10,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 20
+			},
+			"misdirection": {
+				"nearMiss": 1,
+				"falseGroup": 0,
+				"ambiguous": 2,
+				"reinterpretation": 0,
+				"crossGroup": 1
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50,
+					"difficultyProgression": 60,
+					"vocabularyAccessibility": 70
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 4,
+			"outputTokens": 6928,
+			"cacheReadInputTokens": 0,
+			"cacheCreationInputTokens": 9055
+		},
+		"costUsd": 0.211016,
+		"latencyMs": 56925
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T04:33:04.995Z",
+			"finishedAt": "2026-12-24T04:34:01.930Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 5705,
+					"cacheReadInputTokens": 0,
+					"cacheCreationInputTokens": 6251
+				},
+				"costUsd": 0.164116,
+				"latencyMs": 47668,
+				"requestId": "1a2453ac-faeb-4ca0-a256-f7048d5d0df2",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Vela",
+					"Paloma",
+					"Flan",
+					"Memoria",
+					"Esperanza",
+					"Regalo",
+					"Linterna",
+					"Arroz con leche",
+					"Crédito",
+					"Lámpara",
+					"Brownie",
+					"Luz",
+					"Pastel",
+					"Presentación",
+					"Margarita",
+					"Faro"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Postres",
+						"mechanic": "Categoría semántica directa",
+						"words": [
+							"Flan",
+							"Pastel",
+							"Brownie",
+							"Arroz con leche"
+						],
+						"explanation": "Los cuatro son postres dulces muy conocidos."
+					},
+					{
+						"difficulty": "green",
+						"category": "Cosas que alumbran",
+						"mechanic": "Función compartida",
+						"words": [
+							"Vela",
+							"Linterna",
+							"Lámpara",
+							"Faro"
+						],
+						"explanation": "Los cuatro son objetos o construcciones que sirven para iluminar."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Nombres de mujer",
+						"mechanic": "Segundo significado común: palabras que también son nombres de pila",
+						"words": [
+							"Luz",
+							"Margarita",
+							"Esperanza",
+							"Paloma"
+						],
+						"explanation": "Son palabras de todos los días que también son nombres de mujer."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Tarjeta de ___",
+						"mechanic": "Completar una expresión común",
+						"words": [
+							"Crédito",
+							"Regalo",
+							"Memoria",
+							"Presentación"
+						],
+						"explanation": "Tarjeta de crédito, tarjeta de regalo, tarjeta de memoria y tarjeta de presentación."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Fiesta de cumpleaños",
+						"words": [
+							"Pastel",
+							"Vela",
+							"Regalo"
+						],
+						"type": "near-miss",
+						"explanation": "Los tres hacen pensar en un cumpleaños, pero no hay una cuarta palabra clara de fiesta. Cada uno va en un grupo distinto: postres, cosas que alumbran y «Tarjeta de ___»."
+					},
+					{
+						"apparentCategory": "Cosas que alumbran",
+						"words": [
+							"Luz"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece ir con Lámpara y Linterna, pero ese grupo ya se completa con cuatro objetos que iluminan. Luz hace falta entre los nombres de mujer."
+					},
+					{
+						"apparentCategory": "Cosas que van con el pastel",
+						"words": [
+							"Vela"
+						],
+						"type": "ambiguous",
+						"explanation": "A primera vista acompaña a Pastel, pero no es un postre: es algo que alumbra."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.95,
+					"editorialNotes": "Solo Flan, Pastel, Brownie y Arroz con leche son postres, y solo Crédito, Regalo, Memoria y Presentación completan «Tarjeta de ___» de forma natural. Luz es el único cruce real entre dos grupos: si se coloca con las cosas que alumbran, los nombres de mujer se quedan con tres palabras y ninguna otra puede completarlos. El trío de cumpleaños no tiene cuarta palabra; se evitaron Gelatina, Helado y Felicitación para no completarlo. Todo el vocabulario es cotidiano y no hay juegos de letras."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": [],
+				"warnings": []
+			},
+			"boardSeed": "conexiones:9:1",
+			"board": [
+				"Linterna",
+				"Paloma",
+				"Brownie",
+				"Lámpara",
+				"Vela",
+				"Presentación",
+				"Regalo",
+				"Margarita",
+				"Memoria",
+				"Crédito",
+				"Pastel",
+				"Flan",
+				"Faro",
+				"Luz",
+				"Esperanza",
+				"Arroz con leche"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1223,
+					"cacheReadInputTokens": 0,
+					"cacheCreationInputTokens": 2804
+				},
+				"costUsd": 0.0469,
+				"latencyMs": 9257,
+				"requestId": "3eb136e4-45ad-404b-bafc-9eb21ad39f22",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"BROWNIE",
+							"PASTEL",
+							"FLAN",
+							"ARROZ CON LECHE"
+						],
+						"category": "Postres",
+						"explanation": "Los cuatro son postres comunes en México y Latinoamérica.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"LINTERNA",
+							"LÁMPARA",
+							"VELA",
+							"FARO"
+						],
+						"category": "Objetos que iluminan",
+						"explanation": "Los cuatro son objetos o estructuras que emiten luz.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"PRESENTACIÓN",
+							"REGALO",
+							"MEMORIA",
+							"CRÉDITO"
+						],
+						"category": "Tarjeta de ___",
+						"explanation": "Tarjeta de presentación, de regalo, de memoria y de crédito.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"PALOMA",
+							"MARGARITA",
+							"LUZ",
+							"ESPERANZA"
+						],
+						"category": "Nombres de mujer",
+						"explanation": "Los cuatro son nombres propios femeninos que también son sustantivos comunes.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"LINTERNA",
+							"LÁMPARA",
+							"VELA",
+							"FARO",
+							"LUZ"
+						],
+						"apparentCategory": "Iluminación",
+						"whyRejected": "Hay cinco candidatos; LUZ es lo emitido, no un objeto que ilumina, y se necesita como cuarto nombre de mujer."
+					},
+					{
+						"words": [
+							"PASTEL",
+							"VELA",
+							"REGALO"
+						],
+						"apparentCategory": "Fiesta de cumpleaños",
+						"whyRejected": "Solo hay tres entradas claras y cada una hace falta en otro grupo."
+					},
+					{
+						"words": [
+							"PALOMA",
+							"MARGARITA"
+						],
+						"apparentCategory": "Cocteles con tequila",
+						"whyRejected": "Solo hay dos cocteles en el tablero."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Partición única: los nombres de mujer requieren LUZ, lo que resuelve la ambigüedad con los objetos que iluminan. Todo el vocabulario es natural en México y Latinoamérica."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Postres",
+						"solverCategory": "Postres",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Cosas que alumbran",
+						"solverCategory": "Objetos que iluminan",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Tarjeta de ___",
+						"solverCategory": "Tarjeta de ___",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Nombres de mujer",
+						"solverCategory": "Nombres de mujer",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 6928,
+				"cacheReadInputTokens": 0,
+				"cacheCreationInputTokens": 9055
+			},
+			"costUsd": 0.211016,
+			"latencyMs": 56925
+		}
+	]
+}

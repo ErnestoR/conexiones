@@ -1,0 +1,438 @@
+{
+	"id": 16,
+	"createdAt": "2026-12-24T04:45:10.956Z",
+	"runId": "2026-12-24T04-44-21Z-vw78",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "3496486883b483e498301706d559c6a33b3530d6c7f498338d02b3ce2ae250fd"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 10,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 20
+			},
+			"misdirection": {
+				"nearMiss": 1,
+				"falseGroup": 0,
+				"ambiguous": 2,
+				"reinterpretation": 0,
+				"crossGroup": 1
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50,
+					"difficultyProgression": 60,
+					"vocabularyAccessibility": 70
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 4,
+			"outputTokens": 6147,
+			"cacheReadInputTokens": 6267,
+			"cacheCreationInputTokens": 3559
+		},
+		"costUsd": 0.152682,
+		"latencyMs": 49863
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T04:44:21.085Z",
+			"finishedAt": "2026-12-24T04:45:10.956Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 4733,
+					"cacheReadInputTokens": 4213,
+					"cacheCreationInputTokens": 2789
+				},
+				"costUsd": 0.117823,
+				"latencyMs": 39419,
+				"requestId": "ae03ec79-dbe2-4d02-97bc-4ef40a1b97da",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Bruja",
+					"Cobija",
+					"Cumpleaños",
+					"Grillo",
+					"Pijamas",
+					"Luciérnaga",
+					"Príncipe",
+					"Almohada",
+					"Colchón",
+					"Hada",
+					"Murciélago",
+					"Disfraces",
+					"Mapache",
+					"Graduación",
+					"Sábana",
+					"Madrastra"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Cosas de la cama",
+						"mechanic": "Categoría semántica concreta",
+						"words": [
+							"Almohada",
+							"Cobija",
+							"Colchón",
+							"Sábana"
+						],
+						"explanation": "Son las cosas que forman una cama lista para dormir."
+					},
+					{
+						"difficulty": "green",
+						"category": "Personajes de cuentos",
+						"mechanic": "Conjunto cultural conocido",
+						"words": [
+							"Bruja",
+							"Hada",
+							"Príncipe",
+							"Madrastra"
+						],
+						"explanation": "Son personajes típicos de los cuentos clásicos, como Cenicienta o Blancanieves."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Animales nocturnos",
+						"mechanic": "Característica compartida",
+						"words": [
+							"Murciélago",
+							"Mapache",
+							"Luciérnaga",
+							"Grillo"
+						],
+						"explanation": "Son animales que suelen estar activos de noche: unos vuelan, otros buscan comida, brillan o cantan."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Fiesta de ___",
+						"mechanic": "Completar una expresión muy común",
+						"words": [
+							"Disfraces",
+							"Pijamas",
+							"Cumpleaños",
+							"Graduación"
+						],
+						"explanation": "Todas completan un tipo de fiesta: fiesta de disfraces, de pijamas, de cumpleaños y de graduación."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Halloween",
+						"words": [
+							"Bruja",
+							"Murciélago",
+							"Disfraces"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres hacen pensar en Halloween, pero no hay una cuarta palabra clara. Cada una pertenece a un grupo distinto: cuentos, animales nocturnos y fiestas."
+					},
+					{
+						"apparentCategory": "Cosas de la cama",
+						"words": [
+							"Pijamas"
+						],
+						"type": "ambiguous",
+						"explanation": "Las pijamas se usan para dormir y parecen ir con la almohada y la cobija, pero son ropa y no parte de la cama. Aquí completan «fiesta de pijamas»."
+					},
+					{
+						"apparentCategory": "Personajes de cuentos",
+						"words": [
+							"Grillo"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede recordar al grillo parlante del cuento de Pinocho, pero hace falta para completar los cuatro animales nocturnos."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.95,
+					"editorialNotes": "Solo hay cuatro animales en el tablero, así que Grillo no puede irse con los cuentos sin dejar incompleto ese grupo. Pijamas es necesaria para completar «Fiesta de ___», porque ninguna otra palabra restante forma una expresión igual de común. El trío de Halloween se reparte en tres grupos y no tiene una cuarta palabra clara; se evitaron Búho, Ogro y Fantasma para no reforzarlo. Todo el vocabulario es cotidiano y no se repiten palabras ni categorías de la lista de puzzles anteriores."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": [],
+				"warnings": []
+			},
+			"boardSeed": "conexiones:16:1",
+			"board": [
+				"Luciérnaga",
+				"Hada",
+				"Príncipe",
+				"Colchón",
+				"Grillo",
+				"Pijamas",
+				"Cumpleaños",
+				"Murciélago",
+				"Disfraces",
+				"Mapache",
+				"Graduación",
+				"Almohada",
+				"Sábana",
+				"Madrastra",
+				"Cobija",
+				"Bruja"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1414,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 770
+				},
+				"costUsd": 0.034859,
+				"latencyMs": 10444,
+				"requestId": "bcb84371-8c0f-41e2-bf15-41fc7f91e492",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"COLCHÓN",
+							"ALMOHADA",
+							"SÁBANA",
+							"COBIJA"
+						],
+						"category": "Cosas que hay en una cama",
+						"explanation": "Los cuatro son elementos con los que se arma o se viste una cama.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"HADA",
+							"PRÍNCIPE",
+							"MADRASTRA",
+							"BRUJA"
+						],
+						"category": "Personajes de cuentos de hadas",
+						"explanation": "Los cuatro son personajes arquetípicos de los cuentos clásicos.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"LUCIÉRNAGA",
+							"GRILLO",
+							"MURCIÉLAGO",
+							"MAPACHE"
+						],
+						"category": "Animales nocturnos",
+						"explanation": "Los cuatro son animales activos principalmente de noche.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"PIJAMAS",
+							"CUMPLEAÑOS",
+							"DISFRACES",
+							"GRADUACIÓN"
+						],
+						"category": "Fiesta de ___",
+						"explanation": "Todos completan la expresión «fiesta de ___»: de pijamas, de cumpleaños, de disfraces, de graduación.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.98,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"PIJAMAS",
+							"COLCHÓN",
+							"ALMOHADA",
+							"SÁBANA",
+							"COBIJA"
+						],
+						"apparentCategory": "Cosas para dormir",
+						"whyRejected": "Son cinco candidatos; PIJAMAS es ropa, no parte de la cama, y hace falta para completar «Fiesta de ___»."
+					},
+					{
+						"words": [
+							"BRUJA",
+							"MURCIÉLAGO",
+							"DISFRACES"
+						],
+						"apparentCategory": "Halloween",
+						"whyRejected": "Solo hay tres entradas claras; no aparece una cuarta igual de sólida."
+					},
+					{
+						"words": [
+							"HADA",
+							"GRILLO",
+							"PRÍNCIPE"
+						],
+						"apparentCategory": "Personajes de Pinocho u otros cuentos",
+						"whyRejected": "GRILLO remite a Pepe Grillo, pero no es un arquetipo de cuento y hace falta entre los animales nocturnos."
+					},
+					{
+						"words": [
+							"HADA",
+							"ALMOHADA"
+						],
+						"apparentCategory": "Palabras que contienen HADA",
+						"whyRejected": "Solo dos entradas contienen esa secuencia."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Tablero limpio y de solución única. PIJAMAS es la trampa principal. «Cobija» es vocabulario natural en México y buena parte de Latinoamérica. «Fiesta de pijamas» convive con «pijamada», pero se entiende sin problema."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Cosas de la cama",
+						"solverCategory": "Cosas que hay en una cama",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Personajes de cuentos",
+						"solverCategory": "Personajes de cuentos de hadas",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Animales nocturnos",
+						"solverCategory": "Animales nocturnos",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Fiesta de ___",
+						"solverCategory": "Fiesta de ___",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.98,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 6147,
+				"cacheReadInputTokens": 6267,
+				"cacheCreationInputTokens": 3559
+			},
+			"costUsd": 0.152682,
+			"latencyMs": 49863
+		}
+	]
+}

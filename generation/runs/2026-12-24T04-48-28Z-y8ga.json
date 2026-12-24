@@ -1,0 +1,102 @@
+{
+	"runId": "2026-12-24T04-48-28Z-y8ga",
+	"pipelineVersion": "1.0.0",
+	"startedAt": "2026-12-24T04:48:28.589Z",
+	"finishedAt": "2026-12-24T04:49:12.908Z",
+	"dryRun": false,
+	"mock": false,
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "3496486883b483e498301706d559c6a33b3530d6c7f498338d02b3ce2ae250fd"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 10,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 20
+			},
+			"misdirection": {
+				"nearMiss": 1,
+				"falseGroup": 0,
+				"ambiguous": 2,
+				"reinterpretation": 0,
+				"crossGroup": 1
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50,
+					"difficultyProgression": 60,
+					"vocabularyAccessibility": 70
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"batchSize": 1
+	},
+	"context": {
+		"existingPuzzleCount": 18,
+		"startingId": 19
+	},
+	"results": [
+		{
+			"id": 19,
+			"ok": true,
+			"attempts": 1,
+			"score": 99,
+			"status": "exact",
+			"costUsd": 0.138622,
+			"puzzlePath": "/Users/eramirez/conductor/workspaces/conexiones/amarillo/puzzles/019.json",
+			"metaPath": "/Users/eramirez/conductor/workspaces/conexiones/amarillo/generation/019.meta.json",
+			"rejectionReasons": []
+		}
+	],
+	"failures": [],
+	"totals": {
+		"accepted": 1,
+		"failed": 0,
+		"usage": {
+			"inputTokens": 4,
+			"outputTokens": 5334,
+			"cacheReadInputTokens": 6267,
+			"cacheCreationInputTokens": 3834
+		},
+		"costUsd": 0.138622,
+		"latencyMs": 44296
+	}
+}

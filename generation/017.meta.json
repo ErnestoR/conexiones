@@ -1,0 +1,512 @@
+{
+	"id": 17,
+	"createdAt": "2026-12-24T04:46:24.431Z",
+	"runId": "2026-12-24T04-45-14Z-hguy",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 4,
+			"outputTokens": 8851,
+			"cacheReadInputTokens": 5966,
+			"cacheCreationInputTokens": 3676
+		},
+		"costUsd": 0.207637,
+		"latencyMs": 69912
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T04:45:14.507Z",
+			"finishedAt": "2026-12-24T04:46:24.431Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 7316,
+					"cacheReadInputTokens": 3912,
+					"cacheCreationInputTokens": 2924
+				},
+				"costUsd": 0.170502,
+				"latencyMs": 58704,
+				"requestId": "f7040e5f-bc9a-4012-81b0-bd6934804f3c",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"Muñeca",
+					"Árbol",
+					"Dominó",
+					"Codo",
+					"Lechuga",
+					"Rodilla",
+					"Montaña",
+					"Invernadero",
+					"Hombro",
+					"Mariposa",
+					"Cuchillo",
+					"Ruleta",
+					"Placebo",
+					"Ensalada",
+					"Tobillo",
+					"Cuaderno"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Articulaciones del cuerpo",
+						"mechanic": "Categoría semántica directa con un quinto candidato que pertenece a otro grupo",
+						"words": [
+							"Codo",
+							"Rodilla",
+							"Hombro",
+							"Tobillo"
+						],
+						"explanation": "Las cuatro son articulaciones del cuerpo. La muñeca también lo es, pero hace falta en otro grupo."
+					},
+					{
+						"difficulty": "green",
+						"category": "Tienen hojas",
+						"mechanic": "Atributo compartido a partir de distintos sentidos de la palabra «hoja»",
+						"words": [
+							"Árbol",
+							"Lechuga",
+							"Cuaderno",
+							"Cuchillo"
+						],
+						"explanation": "El árbol y la lechuga tienen hojas vegetales; el cuaderno, hojas de papel; y el cuchillo, una hoja de metal."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Efecto ___",
+						"mechanic": "Completar una expresión común con la palabra que va después",
+						"words": [
+							"Mariposa",
+							"Dominó",
+							"Invernadero",
+							"Placebo"
+						],
+						"explanation": "Efecto mariposa, efecto dominó, efecto invernadero y efecto placebo."
+					},
+					{
+						"difficulty": "purple",
+						"category": "___ rusa",
+						"mechanic": "Completar una expresión común con la palabra que va antes",
+						"words": [
+							"Montaña",
+							"Ruleta",
+							"Ensalada",
+							"Muñeca"
+						],
+						"explanation": "Montaña rusa, ruleta rusa, ensalada rusa y muñeca rusa."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Articulaciones del cuerpo (con la muñeca)",
+						"words": [
+							"Muñeca",
+							"Codo",
+							"Rodilla",
+							"Tobillo"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro son articulaciones, pero si se usa Muñeca aquí, Hombro queda suelto y «___ rusa» se queda sin su cuarta palabra."
+					},
+					{
+						"apparentCategory": "En el huerto o jardín",
+						"words": [
+							"Invernadero",
+							"Árbol",
+							"Mariposa",
+							"Lechuga"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro encajan en un huerto o jardín, pero elegirlas desarma a la vez «Efecto ___» y «Tienen hojas»."
+					},
+					{
+						"apparentCategory": "Juegos y juguetes",
+						"words": [
+							"Dominó",
+							"Ruleta",
+							"Muñeca"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres sirven para jugar, pero no hay un cuarto juego o juguete en el tablero."
+					},
+					{
+						"apparentCategory": "Posturas de yoga",
+						"words": [
+							"Mariposa",
+							"Montaña",
+							"Árbol"
+						],
+						"type": "near-miss",
+						"explanation": "Son tres posturas de yoga muy conocidas, y también sugieren un paseo por la naturaleza. Falta la cuarta y cada una pertenece a un grupo distinto."
+					},
+					{
+						"apparentCategory": "Preparar la comida",
+						"words": [
+							"Ensalada",
+							"Lechuga",
+							"Cuchillo"
+						],
+						"type": "near-miss",
+						"explanation": "Hacen pensar en la cocina, pero no hay un cuarto elemento claro y Ensalada pertenece a «___ rusa»."
+					},
+					{
+						"apparentCategory": "Articulación, juguete o «___ rusa»",
+						"words": [
+							"Muñeca"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser una parte del brazo, un juguete o la famosa muñeca rusa."
+					},
+					{
+						"apparentCategory": "Jardín, yoga o «Efecto ___»",
+						"words": [
+							"Mariposa"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser un insecto del jardín, una postura de yoga o parte de «efecto mariposa»."
+					},
+					{
+						"apparentCategory": "Juego de mesa o «Efecto ___»",
+						"words": [
+							"Dominó"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece un juego que va con Ruleta, pero aquí completa «efecto dominó»."
+					},
+					{
+						"apparentCategory": "Comida, algo con hojas o «___ rusa»",
+						"words": [
+							"Ensalada"
+						],
+						"type": "ambiguous",
+						"explanation": "Se asocia con Lechuga y con las hojas verdes, pero aquí completa «ensalada rusa»."
+					},
+					{
+						"apparentCategory": "Naturaleza, yoga o «Tienen hojas»",
+						"words": [
+							"Árbol"
+						],
+						"type": "ambiguous",
+						"explanation": "Combina con Montaña y Mariposa, pero su grupo es el de las cosas con hojas."
+					},
+					{
+						"apparentCategory": "Paisaje natural",
+						"words": [
+							"Montaña"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece un elemento del paisaje, pero hay que leerla dentro de una expresión: la montaña rusa es un juego mecánico."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "Hay cinco articulaciones posibles, pero solo Muñeca completa «___ rusa»: ni Codo, ni Rodilla, ni Hombro, ni Tobillo forman una expresión conocida con «rusa». Ensalada podría asociarse con las hojas, pero ninguna de las cuatro palabras del grupo verde puede reemplazarla en «___ rusa». Los cuatro efectos son expresiones de uso común y ninguna otra palabra del tablero completa esa frase con naturalidad. No se usan regionalismos ni juegos estructurales con letras. Placebo es la entrada más clara al grupo azul, y Muñeca es la clave para separar el amarillo del morado."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": [],
+				"warnings": []
+			},
+			"boardSeed": "conexiones:17:1",
+			"board": [
+				"Dominó",
+				"Rodilla",
+				"Lechuga",
+				"Muñeca",
+				"Hombro",
+				"Mariposa",
+				"Ensalada",
+				"Placebo",
+				"Montaña",
+				"Cuchillo",
+				"Tobillo",
+				"Árbol",
+				"Ruleta",
+				"Codo",
+				"Cuaderno",
+				"Invernadero"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1535,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 752
+				},
+				"costUsd": 0.037135,
+				"latencyMs": 11208,
+				"requestId": "a6a3f920-cb95-4560-8b1c-07f02af593a6",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"RODILLA",
+							"HOMBRO",
+							"TOBILLO",
+							"CODO"
+						],
+						"category": "Articulaciones del cuerpo",
+						"explanation": "Las cuatro son articulaciones del cuerpo humano. MUÑECA también lo es, pero se necesita en el grupo de «rusa».",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"LECHUGA",
+							"CUCHILLO",
+							"ÁRBOL",
+							"CUADERNO"
+						],
+						"category": "Tienen hojas",
+						"explanation": "Todos tienen hoja u hojas, en distintos sentidos: vegetal (lechuga, árbol), de papel (cuaderno) y de metal (cuchillo).",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"DOMINÓ",
+							"MARIPOSA",
+							"PLACEBO",
+							"INVERNADERO"
+						],
+						"category": "Efecto ___",
+						"explanation": "Efecto dominó, efecto mariposa, efecto placebo y efecto invernadero.",
+						"confidence": 0.99,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"MUÑECA",
+							"ENSALADA",
+							"MONTAÑA",
+							"RULETA"
+						],
+						"category": "___ rusa",
+						"explanation": "Muñeca rusa, ensalada rusa, montaña rusa y ruleta rusa.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.98,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"RODILLA",
+							"MUÑECA",
+							"HOMBRO",
+							"TOBILLO",
+							"CODO"
+						],
+						"apparentCategory": "Articulaciones del cuerpo",
+						"whyRejected": "Hay cinco candidatas. MUÑECA es la única que también forma «___ rusa», grupo que sin ella solo tendría tres entradas."
+					},
+					{
+						"words": [
+							"LECHUGA",
+							"ENSALADA",
+							"ÁRBOL",
+							"INVERNADERO"
+						],
+						"apparentCategory": "Plantas, verduras y cultivo",
+						"whyRejected": "No hay una regla única y precisa; ENSALADA se necesita en «rusa» e INVERNADERO en «efecto»."
+					},
+					{
+						"words": [
+							"DOMINÓ",
+							"RULETA",
+							"MUÑECA"
+						],
+						"apparentCategory": "Juegos y juguetes",
+						"whyRejected": "Solo hay tres candidatas y mezcla juegos con un juguete; no aparece una cuarta entrada clara."
+					},
+					{
+						"words": [
+							"MARIPOSA",
+							"MONTAÑA",
+							"ÁRBOL"
+						],
+						"apparentCategory": "Naturaleza",
+						"whyRejected": "Categoría demasiado vaga y sin una cuarta entrada sólida."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Solución única: «efecto» y «rusa» quedan fijados, y MUÑECA resuelve el cruce con las articulaciones. Detalle menor: el cuchillo tiene una sola hoja, así que conviene titular el grupo «Tienen hoja(s)». «Muñeca rusa» es natural, aunque también se dice «matrioska»."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Articulaciones del cuerpo",
+						"solverCategory": "Articulaciones del cuerpo",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Tienen hojas",
+						"solverCategory": "Tienen hojas",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Efecto ___",
+						"solverCategory": "Efecto ___",
+						"solverConfidence": 0.99,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "___ rusa",
+						"solverCategory": "___ rusa",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.98,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 8851,
+				"cacheReadInputTokens": 5966,
+				"cacheCreationInputTokens": 3676
+			},
+			"costUsd": 0.207637,
+			"latencyMs": 69912
+		}
+	]
+}

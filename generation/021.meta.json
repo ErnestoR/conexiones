@@ -1,0 +1,440 @@
+{
+	"id": 21,
+	"createdAt": "2026-12-24T04:51:41.149Z",
+	"runId": "2026-12-24T04-50-44Z-6xi4",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "3496486883b483e498301706d559c6a33b3530d6c7f498338d02b3ce2ae250fd"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 10,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 20
+			},
+			"misdirection": {
+				"nearMiss": 1,
+				"falseGroup": 0,
+				"ambiguous": 2,
+				"reinterpretation": 0,
+				"crossGroup": 1
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50,
+					"difficultyProgression": 60,
+					"vocabularyAccessibility": 70
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 4,
+			"outputTokens": 6775,
+			"cacheReadInputTokens": 6267,
+			"cacheCreationInputTokens": 4050
+		},
+		"costUsd": 0.16917,
+		"latencyMs": 56228
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T04:50:44.910Z",
+			"finishedAt": "2026-12-24T04:51:41.148Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 5226,
+					"cacheReadInputTokens": 4213,
+					"cacheCreationInputTokens": 3306
+				},
+				"costUsd": 0.131819,
+				"latencyMs": 44145,
+				"requestId": "dc08070e-2290-4cbd-8a77-83f16ee69376",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Camilla",
+					"Astronauta",
+					"Tarea",
+					"Patines",
+					"Noche",
+					"Maestra",
+					"Calcetines",
+					"Jeringa",
+					"Mochila",
+					"Muletas",
+					"Termómetro",
+					"Baño",
+					"Aretes",
+					"Enfermera",
+					"Gala",
+					"Recreo"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "En la escuela",
+						"mechanic": "Categoría semántica: lo que hay en un lugar",
+						"words": [
+							"Maestra",
+							"Mochila",
+							"Recreo",
+							"Tarea"
+						],
+						"explanation": "Las cuatro son parte del día a día de cualquier escuela."
+					},
+					{
+						"difficulty": "green",
+						"category": "En el hospital",
+						"mechanic": "Categoría semántica: lo que hay en un lugar",
+						"words": [
+							"Enfermera",
+							"Camilla",
+							"Jeringa",
+							"Termómetro"
+						],
+						"explanation": "Son personas y objetos que encuentras en un hospital."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Vienen en pares",
+						"mechanic": "Característica compartida",
+						"words": [
+							"Calcetines",
+							"Aretes",
+							"Patines",
+							"Muletas"
+						],
+						"explanation": "Normalmente se venden y se usan de dos en dos: un par de calcetines, de aretes, de patines o de muletas."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Traje de ___",
+						"mechanic": "Completar una expresión común",
+						"words": [
+							"Baño",
+							"Noche",
+							"Gala",
+							"Astronauta"
+						],
+						"explanation": "Traje de baño, traje de noche, traje de gala y traje de astronauta."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Profesiones",
+						"words": [
+							"Maestra",
+							"Enfermera",
+							"Astronauta"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres son profesiones, pero no hay una cuarta en el tablero: la maestra está en la escuela, la enfermera en el hospital y el astronauta completa «Traje de ___»."
+					},
+					{
+						"apparentCategory": "En el hospital",
+						"words": [
+							"Muletas"
+						],
+						"type": "ambiguous",
+						"explanation": "Las muletas hacen pensar en el hospital, pero ese grupo ya tiene sus cuatro miembros; aquí cuentan porque vienen en pares."
+					},
+					{
+						"apparentCategory": "En la escuela",
+						"words": [
+							"Baño"
+						],
+						"type": "ambiguous",
+						"explanation": "En la escuela y en el hospital hay baños, pero la palabra hace falta para formar «traje de baño»."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "Solo Calcetines, Aretes, Patines y Muletas vienen en pares, así que ese grupo queda fijo y Muletas no puede irse al hospital. Noche, Gala y Astronauta no encajan en ningún otro grupo y necesitan a Baño para completar «Traje de ___». «Traje de enfermera» podría sonar posible como disfraz, pero dejaría incompleto el grupo del hospital. El trío de profesiones reparte sus palabras entre tres grupos y no tiene una cuarta. Todo el vocabulario es cotidiano y no se repite ninguna palabra ni categoría de los puzzles anteriores."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": [],
+				"warnings": []
+			},
+			"boardSeed": "conexiones:21:1",
+			"board": [
+				"Aretes",
+				"Jeringa",
+				"Gala",
+				"Mochila",
+				"Termómetro",
+				"Enfermera",
+				"Noche",
+				"Patines",
+				"Tarea",
+				"Baño",
+				"Recreo",
+				"Muletas",
+				"Calcetines",
+				"Camilla",
+				"Maestra",
+				"Astronauta"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1549,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 744
+				},
+				"costUsd": 0.037351,
+				"latencyMs": 12083,
+				"requestId": "152f4d08-81cc-41a1-bf7d-9fd6382d8c76",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"MOCHILA",
+							"TAREA",
+							"RECREO",
+							"MAESTRA"
+						],
+						"category": "Cosas de la escuela",
+						"explanation": "Elementos típicos de la vida escolar: lo que se carga, lo que se hace, el descanso y quien enseña.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"JERINGA",
+							"TERMÓMETRO",
+							"ENFERMERA",
+							"CAMILLA"
+						],
+						"category": "En un hospital",
+						"explanation": "Objetos y personal que se encuentran en un hospital.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"ARETES",
+							"PATINES",
+							"MULETAS",
+							"CALCETINES"
+						],
+						"category": "Se usan en pares",
+						"explanation": "Objetos que normalmente se usan o se venden de dos en dos; todos aparecen en plural.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"GALA",
+							"NOCHE",
+							"BAÑO",
+							"ASTRONAUTA"
+						],
+						"category": "Traje de ___",
+						"explanation": "Completan la expresión: traje de gala, traje de noche, traje de baño, traje de astronauta.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"JERINGA",
+							"TERMÓMETRO",
+							"CAMILLA",
+							"MULETAS"
+						],
+						"apparentCategory": "Objetos de hospital",
+						"whyRejected": "MULETAS encaja en hospital, pero es necesaria para completar los pares con ARETES, PATINES y CALCETINES; además, ENFERMERA quedaría sin grupo."
+					},
+					{
+						"words": [
+							"ENFERMERA",
+							"MAESTRA",
+							"ASTRONAUTA"
+						],
+						"apparentCategory": "Profesiones",
+						"whyRejected": "Solo hay tres profesiones en el tablero; cada una pertenece a otro grupo."
+					},
+					{
+						"words": [
+							"MOCHILA",
+							"RECREO",
+							"TAREA",
+							"BAÑO"
+						],
+						"apparentCategory": "Escuela",
+						"whyRejected": "El baño existe en la escuela, pero no es propio de ella; se necesita para «traje de baño», y MAESTRA quedaría sin grupo."
+					},
+					{
+						"words": [
+							"GALA",
+							"NOCHE",
+							"BAÑO",
+							"ENFERMERA"
+						],
+						"apparentCategory": "Traje de ___",
+						"whyRejected": "«Traje de enfermera» es posible como disfraz, pero lo habitual es «uniforme de enfermera»; además, ASTRONAUTA no tendría otro grupo."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Partición única. MULETAS es el cruce principal (hospital/pares) y se resuelve porque solo hay otros tres objetos pares. «Traje de astronauta» es natural, aunque algo menos fijo que las otras tres expresiones. Vocabulario accesible en México y Latinoamérica; ARETES es más mexicano/regional, pero ampliamente comprendido."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "En la escuela",
+						"solverCategory": "Cosas de la escuela",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "En el hospital",
+						"solverCategory": "En un hospital",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Vienen en pares",
+						"solverCategory": "Se usan en pares",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Traje de ___",
+						"solverCategory": "Traje de ___",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 6775,
+				"cacheReadInputTokens": 6267,
+				"cacheCreationInputTokens": 4050
+			},
+			"costUsd": 0.16917,
+			"latencyMs": 56228
+		}
+	]
+}

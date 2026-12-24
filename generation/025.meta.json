@@ -1,0 +1,524 @@
+{
+	"id": 25,
+	"createdAt": "2026-12-24T05:00:54.133Z",
+	"runId": "2026-12-24T04-59-03Z-f2it",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 4,
+			"outputTokens": 13079,
+			"cacheReadInputTokens": 5966,
+			"cacheCreationInputTokens": 4442
+		},
+		"costUsd": 0.298325,
+		"latencyMs": 110412
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T04:59:03.705Z",
+			"finishedAt": "2026-12-24T05:00:54.132Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 11494,
+					"cacheReadInputTokens": 3912,
+					"cacheCreationInputTokens": 3698
+				},
+				"costUsd": 0.260254,
+				"latencyMs": 98770,
+				"requestId": "462b734d-f26a-4af7-a728-f9dd7b090bee",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"Polo",
+					"Suerte",
+					"Gasolina",
+					"Tenis",
+					"Calor",
+					"Macarena",
+					"Boxeo",
+					"Golf",
+					"La camisa negra",
+					"Natación",
+					"Fiesta",
+					"Estado",
+					"Esgrima",
+					"Bronco",
+					"Gracia",
+					"Despacito"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Deportes",
+						"mechanic": "Categoría semántica directa con más candidatos que lugares",
+						"words": [
+							"Tenis",
+							"Boxeo",
+							"Natación",
+							"Esgrima"
+						],
+						"explanation": "Los cuatro son deportes. Golf y Polo también lo son, pero hacen falta en otro grupo."
+					},
+					{
+						"difficulty": "green",
+						"category": "Éxitos de la música latina",
+						"mechanic": "Referencia cultural: títulos de canciones",
+						"words": [
+							"Gasolina",
+							"Despacito",
+							"Macarena",
+							"La camisa negra"
+						],
+						"explanation": "Son títulos de canciones famosísimas: Gasolina (Daddy Yankee), Despacito (Luis Fonsi), Macarena (Los del Río) y La camisa negra (Juanes)."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Modelos de auto",
+						"mechanic": "Palabras comunes que también son nombres de producto",
+						"words": [
+							"Golf",
+							"Polo",
+							"Fiesta",
+							"Bronco"
+						],
+						"explanation": "Volkswagen Golf, Volkswagen Polo, Ford Fiesta y Ford Bronco."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Golpe de ___",
+						"mechanic": "Completar una expresión común",
+						"words": [
+							"Estado",
+							"Suerte",
+							"Calor",
+							"Gracia"
+						],
+						"explanation": "Golpe de Estado, golpe de suerte, golpe de calor y golpe de gracia."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Ropa y calzado",
+						"words": [
+							"Polo",
+							"Tenis",
+							"La camisa negra"
+						],
+						"type": "near-miss",
+						"explanation": "Una playera polo, unos tenis y una camisa parecen armar un clóset, pero no hay cuarta prenda: cada palabra pertenece a un grupo distinto."
+					},
+					{
+						"apparentCategory": "Deportes con pelota",
+						"words": [
+							"Tenis",
+							"Golf",
+							"Polo"
+						],
+						"type": "near-miss",
+						"explanation": "Los tres se juegan con pelota, pero no hay un cuarto: Boxeo, Natación y Esgrima no la usan, y Golf y Polo son modelos de auto."
+					},
+					{
+						"apparentCategory": "Deportes",
+						"words": [
+							"Golf",
+							"Polo",
+							"Tenis",
+							"Boxeo"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro son deportes, pero elegirlos deja a Fiesta y Bronco sin compañeros y a Natación y Esgrima sin grupo."
+					},
+					{
+						"apparentCategory": "Éxitos de la música latina",
+						"words": [
+							"Suerte",
+							"Gasolina",
+							"Macarena",
+							"Despacito"
+						],
+						"type": "false-group",
+						"explanation": "Suerte es un éxito de Shakira, pero si se usa como canción, «Golpe de ___» se queda con tres palabras y La camisa negra no tiene a dónde ir."
+					},
+					{
+						"apparentCategory": "Deportes, ropa o autos",
+						"words": [
+							"Polo"
+						],
+						"type": "ambiguous",
+						"explanation": "Es un deporte a caballo, un tipo de playera y un modelo de Volkswagen."
+					},
+					{
+						"apparentCategory": "Deportes o autos",
+						"words": [
+							"Golf"
+						],
+						"type": "ambiguous",
+						"explanation": "Se reconoce primero como deporte, pero aquí funciona como modelo de Volkswagen."
+					},
+					{
+						"apparentCategory": "Deportes o calzado",
+						"words": [
+							"Tenis"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser el deporte o los zapatos deportivos."
+					},
+					{
+						"apparentCategory": "Canciones o expresiones",
+						"words": [
+							"Suerte"
+						],
+						"type": "ambiguous",
+						"explanation": "Es una canción de Shakira y también completa «golpe de suerte»."
+					},
+					{
+						"apparentCategory": "Música, caballos o autos",
+						"words": [
+							"Bronco"
+						],
+						"type": "ambiguous",
+						"explanation": "Es un grupo de música norteña, un caballo sin domar y una camioneta de Ford."
+					},
+					{
+						"apparentCategory": "Un territorio o una condición",
+						"words": [
+							"Estado"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece un término de geografía o de política, pero hay que leerlo como el final de la expresión «golpe de Estado»."
+					},
+					{
+						"apparentCategory": "Noche de baile",
+						"words": [
+							"Fiesta",
+							"Macarena",
+							"Calor"
+						],
+						"type": "red-herring",
+						"explanation": "Evocan una pista de baile, pero son un auto, una canción y el final de una expresión."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.92,
+					"editorialNotes": "Hay seis deportes posibles para cuatro lugares. Fiesta y Bronco solo completan un grupo de cuatro con Golf y Polo, lo que fija los deportes en Tenis, Boxeo, Natación y Esgrima. Suerte también podría ser canción, pero ninguno de los cuatro títulos restantes completa «Golpe de ___», así que el intercambio no funciona. Aunque se puede decir «golpe de tenis» o «golpe de golf», Estado, Calor y Gracia necesitan a Suerte, que no cabe en Deportes ni en Modelos de auto. No se encontró otra partición completa. Ninguna entrada aparece en la lista de palabras usadas."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": [],
+				"warnings": []
+			},
+			"boardSeed": "conexiones:25:1",
+			"board": [
+				"Macarena",
+				"Tenis",
+				"Boxeo",
+				"Calor",
+				"Bronco",
+				"Despacito",
+				"Golf",
+				"Suerte",
+				"Estado",
+				"Gasolina",
+				"Fiesta",
+				"Esgrima",
+				"La camisa negra",
+				"Polo",
+				"Natación",
+				"Gracia"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1585,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 744
+				},
+				"costUsd": 0.038071,
+				"latencyMs": 11642,
+				"requestId": "5af30b9a-0497-4b8a-a6aa-b84447e67098",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"TENIS",
+							"BOXEO",
+							"ESGRIMA",
+							"NATACIÓN"
+						],
+						"category": "Deportes",
+						"explanation": "Los cuatro son disciplinas deportivas. GOLF y POLO también lo son, pero hacen falta en el grupo de autos.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"MACARENA",
+							"DESPACITO",
+							"GASOLINA",
+							"LA CAMISA NEGRA"
+						],
+						"category": "Éxitos de la música latina",
+						"explanation": "Canciones de fama mundial en español: Los del Río, Luis Fonsi, Daddy Yankee y Juanes.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"CALOR",
+							"SUERTE",
+							"ESTADO",
+							"GRACIA"
+						],
+						"category": "Golpe de ___",
+						"explanation": "Completan expresiones fijas: golpe de calor, golpe de suerte, golpe de Estado, golpe de gracia.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"BRONCO",
+							"GOLF",
+							"FIESTA",
+							"POLO"
+						],
+						"category": "Modelos de autos",
+						"explanation": "Ford Bronco, Ford Fiesta, Volkswagen Golf y Volkswagen Polo.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.98,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"TENIS",
+							"BOXEO",
+							"GOLF",
+							"POLO",
+							"ESGRIMA",
+							"NATACIÓN"
+						],
+						"apparentCategory": "Deportes",
+						"whyRejected": "Hay seis candidatos; GOLF y POLO son los únicos que pueden completar el grupo de autos con BRONCO y FIESTA."
+					},
+					{
+						"words": [
+							"MACARENA",
+							"DESPACITO",
+							"GASOLINA",
+							"FIESTA"
+						],
+						"apparentCategory": "Canciones",
+						"whyRejected": "FIESTA también es título de canciones, pero LA CAMISA NEGRA solo cabe en canciones y FIESTA se necesita en autos."
+					},
+					{
+						"words": [
+							"TENIS",
+							"POLO",
+							"LA CAMISA NEGRA"
+						],
+						"apparentCategory": "Ropa y calzado",
+						"whyRejected": "Solo hay tres candidatos y LA CAMISA NEGRA es un título, no una prenda genérica."
+					},
+					{
+						"words": [
+							"GASOLINA",
+							"GOLF",
+							"POLO",
+							"BRONCO"
+						],
+						"apparentCategory": "Mundo del automóvil",
+						"whyRejected": "GASOLINA es un combustible, no un modelo de auto."
+					},
+					{
+						"words": [
+							"BRONCO",
+							"MACARENA",
+							"GASOLINA",
+							"DESPACITO"
+						],
+						"apparentCategory": "Música",
+						"whyRejected": "Bronco es un grupo musical mexicano, no una canción."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "La partición parece única: BRONCO solo encaja en autos, lo que obliga a usar GOLF, POLO y FIESTA. Detalle menor: el título oficial de la canción de Los del Río es «Macarena», y así aparece en el tablero."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Deportes",
+						"solverCategory": "Deportes",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Éxitos de la música latina",
+						"solverCategory": "Éxitos de la música latina",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Golpe de ___",
+						"solverCategory": "Golpe de ___",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Modelos de auto",
+						"solverCategory": "Modelos de autos",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.98,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 13079,
+				"cacheReadInputTokens": 5966,
+				"cacheCreationInputTokens": 4442
+			},
+			"costUsd": 0.298325,
+			"latencyMs": 110412
+		}
+	]
+}

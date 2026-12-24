@@ -1,0 +1,570 @@
+{
+	"id": 12,
+	"createdAt": "2026-12-24T04:38:52.154Z",
+	"runId": "2026-12-24T04-37-10Z-l0kp",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 89.3,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 12050,
+			"cacheReadInputTokens": 5966,
+			"cacheCreationInputTokens": 10358
+		},
+		"costUsd": 0.325081,
+		"latencyMs": 102093
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T04:37:10.051Z",
+			"finishedAt": "2026-12-24T04:38:52.154Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 9615,
+					"cacheReadInputTokens": 3912,
+					"cacheCreationInputTokens": 2400
+				},
+				"costUsd": 0.21229,
+				"latencyMs": 82526,
+				"requestId": "07369ed0-a460-40af-b078-1a3283aae194",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"Quetzal",
+					"Hielo",
+					"Flamenco",
+					"Vida",
+					"Colibrí",
+					"Pavo",
+					"Corazón",
+					"Colón",
+					"Récord",
+					"Bolívar",
+					"Jalea",
+					"Cardenal",
+					"Tiempo",
+					"Lechuza",
+					"Balboa",
+					"Silencio"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Aves",
+						"mechanic": "Categoría semántica directa con más candidatos que lugares",
+						"words": [
+							"Flamenco",
+							"Colibrí",
+							"Cardenal",
+							"Lechuza"
+						],
+						"explanation": "Las cuatro son aves. Quetzal y Pavo también lo son, pero hacen falta en otros grupos."
+					},
+					{
+						"difficulty": "green",
+						"category": "Monedas oficiales de Latinoamérica",
+						"mechanic": "Conjunto cultural: nombres de personajes y de un ave que también son monedas",
+						"words": [
+							"Quetzal",
+							"Colón",
+							"Bolívar",
+							"Balboa"
+						],
+						"explanation": "El quetzal es la moneda de Guatemala; el colón, de Costa Rica; el bolívar, de Venezuela, y el balboa, de Panamá."
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ real",
+						"mechanic": "Completar la expresión con una palabra después",
+						"words": [
+							"Pavo",
+							"Jalea",
+							"Tiempo",
+							"Vida"
+						],
+						"explanation": "Pavo real, jalea real, tiempo real y vida real."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Romper el ___",
+						"mechanic": "Completar la expresión con un verbo antes, en sentido figurado",
+						"words": [
+							"Hielo",
+							"Corazón",
+							"Récord",
+							"Silencio"
+						],
+						"explanation": "Romper el hielo, romper el corazón, romper el récord y romper el silencio: todo se rompe sin que quede un solo pedazo en el suelo."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Aves",
+						"words": [
+							"Quetzal",
+							"Pavo",
+							"Flamenco",
+							"Colibrí"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro son aves, pero sin Quetzal quedan solo tres monedas y sin Pavo quedan solo tres expresiones con «real»."
+					},
+					{
+						"apparentCategory": "En el refrigerador",
+						"words": [
+							"Jalea",
+							"Hielo",
+							"Pavo"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres cosas se guardan en el refrigerador o el congelador, pero no hay una cuarta. Jalea y Pavo van con «real»; Hielo va con «romper»."
+					},
+					{
+						"apparentCategory": "Personajes históricos",
+						"words": [
+							"Colón",
+							"Bolívar",
+							"Balboa"
+						],
+						"type": "near-miss",
+						"explanation": "Un navegante, un libertador y un explorador, pero falta el cuarto personaje. Lo que los une con Quetzal es que son monedas."
+					},
+					{
+						"apparentCategory": "Lo que le entregas a quien amas",
+						"words": [
+							"Corazón",
+							"Vida",
+							"Tiempo"
+						],
+						"type": "near-miss",
+						"explanation": "Suenan a letra de bolero, pero no hay una cuarta entrega. Corazón se rompe, mientras que Vida y Tiempo se completan con «real»."
+					},
+					{
+						"apparentCategory": "Órganos del cuerpo",
+						"words": [
+							"Colón",
+							"Corazón"
+						],
+						"type": "red-herring",
+						"explanation": "Ambos son órganos y además se parecen al escribirse, pero uno es moneda y el otro se rompe."
+					},
+					{
+						"apparentCategory": "Aves o monedas",
+						"words": [
+							"Quetzal"
+						],
+						"type": "ambiguous",
+						"explanation": "Es un ave emblemática y también la moneda de Guatemala."
+					},
+					{
+						"apparentCategory": "Aves, comida o expresiones con «real»",
+						"words": [
+							"Pavo"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser un ave, un platillo navideño o la primera mitad de «pavo real»."
+					},
+					{
+						"apparentCategory": "Órganos, personajes históricos o monedas",
+						"words": [
+							"Colón"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser parte del intestino, el navegante o la moneda de Costa Rica."
+					},
+					{
+						"apparentCategory": "Órganos, palabras de cariño o cosas que se rompen",
+						"words": [
+							"Corazón"
+						],
+						"type": "ambiguous",
+						"explanation": "Es un órgano y una forma cariñosa de llamar a alguien, pero aquí completa «romper el corazón»."
+					},
+					{
+						"apparentCategory": "Aves o cargos de la Iglesia",
+						"words": [
+							"Cardenal"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede leerse como el religioso que elige al papa, pero aquí es el pájaro rojo."
+					},
+					{
+						"apparentCategory": "Aves o bailes",
+						"words": [
+							"Flamenco"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede sugerir el baile andaluz, pero aquí es el ave rosada."
+					},
+					{
+						"apparentCategory": "Aves",
+						"words": [
+							"Pavo"
+						],
+						"type": "reinterpretation",
+						"explanation": "Hay que dejar de verlo como animal y leerlo como parte de una expresión: al agregar «real» se vuelve «pavo real»."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.92,
+					"editorialNotes": "Hay seis aves para cuatro lugares. Quetzal es indispensable porque solo hay cuatro monedas en el tablero, y Pavo porque solo cuatro palabras forman una expresión establecida con «real». Una vez ubicadas ambas, las aves quedan definidas. «Romper el ___» usa cuatro expresiones figuradas de uso general y ninguna otra entrada la completa de forma natural. Se evitaron aves como pingüino, cóndor y tucán porque «real» puede aparecer en nombres de algunas especies y abriría una solución alternativa. No hay juegos estructurales de letras ni regionalismos, y ninguna entrada repite palabras de los puzzles anteriores."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": [],
+				"warnings": []
+			},
+			"boardSeed": "conexiones:12:1",
+			"board": [
+				"Silencio",
+				"Vida",
+				"Corazón",
+				"Colibrí",
+				"Cardenal",
+				"Hielo",
+				"Récord",
+				"Balboa",
+				"Colón",
+				"Pavo",
+				"Lechuza",
+				"Flamenco",
+				"Quetzal",
+				"Tiempo",
+				"Jalea",
+				"Bolívar"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1436,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 748
+				},
+				"costUsd": 0.035123,
+				"latencyMs": 10794,
+				"requestId": "78aa3948-97a2-4706-96c7-4d0fde9a87fb",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"COLIBRÍ",
+							"CARDENAL",
+							"LECHUZA",
+							"FLAMENCO"
+						],
+						"category": "Aves",
+						"explanation": "Los cuatro son nombres comunes de aves.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"BALBOA",
+							"COLÓN",
+							"QUETZAL",
+							"BOLÍVAR"
+						],
+						"category": "Monedas latinoamericanas",
+						"explanation": "Monedas de Panamá, Costa Rica, Guatemala y Venezuela, respectivamente.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"SILENCIO",
+							"CORAZÓN",
+							"HIELO",
+							"RÉCORD"
+						],
+						"category": "Cosas que se rompen (romper el/un ___)",
+						"explanation": "Romper el silencio, romper el corazón, romper el hielo, romper un récord.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"VIDA",
+							"PAVO",
+							"TIEMPO",
+							"JALEA"
+						],
+						"category": "___ real",
+						"explanation": "Vida real, pavo real, tiempo real, jalea real.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"COLIBRÍ",
+							"CARDENAL",
+							"PAVO",
+							"LECHUZA",
+							"FLAMENCO",
+							"QUETZAL"
+						],
+						"apparentCategory": "Aves",
+						"whyRejected": "Hay seis aves: QUETZAL es necesario para completar las monedas y PAVO para completar «___ real»."
+					},
+					{
+						"words": [
+							"BALBOA",
+							"COLÓN",
+							"BOLÍVAR"
+						],
+						"apparentCategory": "Personajes históricos de América (exploradores y libertadores)",
+						"whyRejected": "Solo hay tres; la cuarta entrada, QUETZAL, comparte con ellas el ser moneda, no el ser personaje."
+					},
+					{
+						"words": [
+							"COLIBRÍ",
+							"COLÓN"
+						],
+						"apparentCategory": "Empiezan con COL",
+						"whyRejected": "Solo dos entradas cumplen la regla."
+					},
+					{
+						"words": [
+							"CORAZÓN",
+							"COLÓN"
+						],
+						"apparentCategory": "Partes u órganos del cuerpo",
+						"whyRejected": "No hay otros órganos en el tablero."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "BALBOA",
+						"reason": "Moneda de Panamá; menos conocida que las otras, pero accesible para un adulto culto latinoamericano."
+					}
+				],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Partición única: las monedas exigen QUETZAL y «___ real» exige PAVO, lo que deja exactamente cuatro aves. Todas las expresiones son naturales en español latinoamericano. El colón también fue moneda de El Salvador."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Aves",
+						"solverCategory": "Aves",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Monedas oficiales de Latinoamérica",
+						"solverCategory": "Monedas latinoamericanas",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Romper el ___",
+						"solverCategory": "Cosas que se rompen (romper el/un ___)",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ real",
+						"solverCategory": "___ real",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "obscure-word",
+						"difficulty": "green",
+						"words": [
+							"BALBOA"
+						],
+						"reason": "Moneda de Panamá; menos conocida que las otras, pero accesible para un adulto culto latinoamericano."
+					}
+				],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 999,
+					"cacheReadInputTokens": 0,
+					"cacheCreationInputTokens": 7210
+				},
+				"costUsd": 0.077668,
+				"latencyMs": 8773,
+				"requestId": "e25618e5-0275-4b11-83ae-084cd28bcd17",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 97,
+					"solutionUniqueness": 96,
+					"misdirectionQuality": 82,
+					"categoryOriginality": 72,
+					"difficultyProgression": 83,
+					"vocabularyAccessibility": 95
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Strong medium puzzle; all four groups can be kept. The partition is unique: the currencies require QUETZAL and '___ real' requires PAVO, which leaves exactly four birds. All expressions ('pavo real', 'jalea real', 'tiempo real', 'vida real', 'romper el hielo/corazón/récord/silencio') are natural across Latin America, and BALBOA is the only slightly less familiar entry, well supported by the other three currencies.\n\nMisdirection meets the tier: six birds for four places create a convincing false group, COLÓN/BOLÍVAR/BALBOA is an excellent historical-figures trio, and PAVO requires a real change of interpretation. The weaker decoys are 'En el refrigerador' (JALEA, HIELO, PAVO) and 'Lo que le entregas a quien amas' (CORAZÓN, VIDA, TIEMPO), which few players will notice. Interference centers on the birds, and 'Romper el ___' is barely contested.\n\nOptional polish, not required:\n1) Purple is no harder than blue; the blind solver ranked them in reverse order. Consider swapping the two colors, since '___ real' hides PAVO and has the less transparent link, or replace one 'romper' entry with a word that also tempts another group.\n2) 'Aves' and Latin American currencies are familiar themes, and blue and purple are both fill-in expressions. A fresher green or a different blue mechanic would raise originality, but only change these if uniqueness and the QUETZAL/PAVO overlap are preserved."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 97,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 82,
+					"categoryOriginality": 72,
+					"difficultyProgression": 83,
+					"vocabularyAccessibility": 95
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 89.3,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 12050,
+				"cacheReadInputTokens": 5966,
+				"cacheCreationInputTokens": 10358
+			},
+			"costUsd": 0.325081,
+			"latencyMs": 102093
+		}
+	]
+}

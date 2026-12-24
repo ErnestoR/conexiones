@@ -1,0 +1,684 @@
+{
+	"id": 18,
+	"createdAt": "2026-12-24T04:48:21.657Z",
+	"runId": "2026-12-24T04-46-28Z-t83o",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "fa1a5846b0c718ca8e4cec0bfe7b9cb80ab109f543ffd874c12c46be80b5e3d1"
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 88.2,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 13312,
+			"cacheReadInputTokens": 9516,
+			"cacheCreationInputTokens": 10621
+		},
+		"costUsd": 0.353136,
+		"latencyMs": 113574
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T04:46:28.073Z",
+			"finishedAt": "2026-12-24T04:48:21.656Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 10002,
+					"cacheReadInputTokens": 5294,
+					"cacheCreationInputTokens": 2238
+				},
+				"costUsd": 0.219011,
+				"latencyMs": 86654,
+				"requestId": "6512e57d-01d6-4d18-abe9-9dff8167c0e1",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"🐂",
+					"👜",
+					"🤿",
+					"🐄",
+					"🏠",
+					"🥥",
+					"🦀",
+					"👙",
+					"🐐",
+					"🕶",
+					"🚢",
+					"🐟",
+					"🩴",
+					"⚖",
+					"🐅",
+					"✈"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Lo que te pones para ir a la playa",
+						"mechanic": "Categoría visual y semántica",
+						"words": [
+							"👙",
+							"🕶",
+							"🩴",
+							"🤿"
+						],
+						"explanation": "Bikini, lentes oscuros (o gafas de sol), chancla (o sandalia) y esnórquel (o visor): todo se lleva puesto en la playa. La bolsa también puede ir a la playa, pero no te la pones para nadar ni asolearte, y hace falta en otro grupo."
+					},
+					{
+						"difficulty": "green",
+						"category": "Representan un signo del zodiaco",
+						"mechanic": "Conjunto cultural de símbolos",
+						"words": [
+							"🦀",
+							"⚖",
+							"🐟",
+							"🐂"
+						],
+						"explanation": "El cangrejo es Cáncer, la balanza es Libra, el pez es Piscis y el toro es Tauro. La cabra podría ser Capricornio, pero es indispensable en otro grupo."
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ de papel",
+						"mechanic": "Nombres que completan una expresión",
+						"words": [
+							"✈",
+							"🚢",
+							"👜",
+							"🏠"
+						],
+						"explanation": "Avión de papel, barco de papel, bolsa de papel y casa de papel, como en la serie «La casa de papel». La imagen de la bolsa muestra una de mano (también llamada bolso o cartera), pero lo que cuenta es el nombre «bolsa»."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Leche de ___",
+						"mechanic": "Nombres que completan una expresión",
+						"words": [
+							"🐄",
+							"🐐",
+							"🥥",
+							"🐅"
+						],
+						"explanation": "Leche de vaca, leche de cabra, leche de coco y leche de tigre, el jugo cítrico del ceviche peruano. Tres se ordeñan o se exprimen; la del tigre se pesca."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Animales de granja",
+						"words": [
+							"🐄",
+							"🐂",
+							"🐐"
+						],
+						"type": "near-miss",
+						"explanation": "Vaca, toro y cabra forman un trío evidente, pero no hay un cuarto animal de granja: el toro es Tauro y las otras dos dan leche."
+					},
+					{
+						"apparentCategory": "Animales del horóscopo chino",
+						"words": [
+							"🐅",
+							"🐂",
+							"🐐"
+						],
+						"type": "near-miss",
+						"explanation": "El tigre, el buey y la cabra aparecen en el horóscopo chino, pero falta un cuarto animal. El zodiaco del tablero es el occidental."
+					},
+					{
+						"apparentCategory": "Cosas del mar",
+						"words": [
+							"🦀",
+							"🐟",
+							"🚢",
+							"🤿"
+						],
+						"type": "false-group",
+						"explanation": "Cangrejo, pez, barco y esnórquel se relacionan con el mar, pero elegirlos juntos rompe el zodiaco, ___ de papel y el grupo de la playa."
+					},
+					{
+						"apparentCategory": "Signos del zodiaco con puros animales",
+						"words": [
+							"🦀",
+							"🐟",
+							"🐂",
+							"🐐"
+						],
+						"type": "false-group",
+						"explanation": "Cáncer, Piscis, Tauro y Capricornio son una combinación defendible, pero deja sola a la balanza y le quita la cabra a «Leche de ___»."
+					},
+					{
+						"apparentCategory": "Signos del zodiaco o leche de ___",
+						"words": [
+							"🐐"
+						],
+						"type": "ambiguous",
+						"explanation": "La cabra sirve como Capricornio y como animal de granja, pero se necesita para «leche de cabra»."
+					},
+					{
+						"apparentCategory": "Cosas para la playa o ___ de papel",
+						"words": [
+							"👜"
+						],
+						"type": "ambiguous",
+						"explanation": "La bolsa parece parte del equipaje playero, pero completa «bolsa de papel»."
+					},
+					{
+						"apparentCategory": "___ de papel o leche de ___",
+						"words": [
+							"🐅"
+						],
+						"type": "ambiguous",
+						"explanation": "«Tigre de papel» también existe, como amenaza que solo aparenta fuerza, pero sin el tigre «Leche de ___» se queda con tres."
+					},
+					{
+						"apparentCategory": "La playa o el zodiaco",
+						"words": [
+							"🦀"
+						],
+						"type": "ambiguous",
+						"explanation": "El cangrejo se encuentra en la playa y en el mar, pero aquí representa a Cáncer."
+					},
+					{
+						"apparentCategory": "La playa o leche de ___",
+						"words": [
+							"🥥"
+						],
+						"type": "ambiguous",
+						"explanation": "El coco evoca la playa tropical, pero completa «leche de coco»."
+					},
+					{
+						"apparentCategory": "Una bolsa de mano",
+						"words": [
+							"👜"
+						],
+						"type": "reinterpretation",
+						"explanation": "Hay que dejar de ver un accesorio de moda y leer solo su nombre: «bolsa», que seguido de «de papel» es otro objeto."
+					},
+					{
+						"apparentCategory": "Medios de transporte para viajar",
+						"words": [
+							"✈",
+							"🚢"
+						],
+						"type": "red-herring",
+						"explanation": "El avión y el barco hacen buscar más vehículos, pero los une que ambos se hacen doblando una hoja de papel."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "«Leche de ___» solo admite vaca, cabra, coco y tigre, así que fija las demás piezas: la cabra sale del zodiaco y el tigre sale de «___ de papel». Sin el tigre, «___ de papel» necesita la bolsa, y eso cierra el grupo de la playa. Se descartó la sombrilla porque «sombrilla de papel» permitía una segunda solución. El único regionalismo es «leche de tigre», en el grupo morado, y las otras tres piezas revelan el patrón por sí solas. La vaca y el toro son siluetas parecidas a propósito: las distinguen la ubre y los cuernos."
+				},
+				"labels": [
+					{
+						"glyph": "🐂",
+						"label": "toro"
+					},
+					{
+						"glyph": "👜",
+						"label": "bolsa"
+					},
+					{
+						"glyph": "🤿",
+						"label": "esnórquel"
+					},
+					{
+						"glyph": "🐄",
+						"label": "vaca"
+					},
+					{
+						"glyph": "🏠",
+						"label": "casa"
+					},
+					{
+						"glyph": "🥥",
+						"label": "coco"
+					},
+					{
+						"glyph": "🦀",
+						"label": "cangrejo"
+					},
+					{
+						"glyph": "👙",
+						"label": "bikini"
+					},
+					{
+						"glyph": "🐐",
+						"label": "cabra"
+					},
+					{
+						"glyph": "🕶",
+						"label": "lentes oscuros"
+					},
+					{
+						"glyph": "🚢",
+						"label": "barco"
+					},
+					{
+						"glyph": "🐟",
+						"label": "pez"
+					},
+					{
+						"glyph": "🩴",
+						"label": "chancla"
+					},
+					{
+						"glyph": "⚖",
+						"label": "balanza"
+					},
+					{
+						"glyph": "🐅",
+						"label": "tigre"
+					},
+					{
+						"glyph": "✈",
+						"label": "avión"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": [],
+				"warnings": []
+			},
+			"boardSeed": "conexiones:18:1",
+			"board": [
+				"🏠",
+				"🐐",
+				"👜",
+				"🦀",
+				"✈",
+				"🤿",
+				"🐄",
+				"🕶",
+				"🚢",
+				"🐅",
+				"🐟",
+				"👙",
+				"⚖",
+				"🩴",
+				"🥥",
+				"🐂"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2115,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 764
+				},
+				"costUsd": 0.048831,
+				"latencyMs": 16322,
+				"requestId": "7f178cea-ea9a-49f7-aee3-5dc582c0cd29",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🤿",
+							"🕶",
+							"👙",
+							"🩴"
+						],
+						"category": "Cosas que te pones para ir a la playa",
+						"explanation": "Visor o esnórquel, lentes de sol, bikini y chancla: prendas y accesorios que se llevan puestos en la playa.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🦀",
+							"🐟",
+							"⚖",
+							"🐂"
+						],
+						"category": "Signos del zodiaco",
+						"explanation": "Cangrejo (Cáncer), pez (Piscis), balanza (Libra) y toro (Tauro).",
+						"confidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🏠",
+							"👜",
+							"✈",
+							"🚢"
+						],
+						"category": "___ de papel",
+						"explanation": "La casa de papel (serie), bolsa de papel, avión de papel y barco de papel.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"🐐",
+							"🐄",
+							"🐅",
+							"🥥"
+						],
+						"category": "Leche de ___",
+						"explanation": "Leche de cabra, leche de vaca, leche de tigre (jugo del ceviche peruano) y leche de coco.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.96,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"🐐",
+							"🦀",
+							"🐟",
+							"⚖",
+							"🐂"
+						],
+						"apparentCategory": "Signos del zodiaco",
+						"whyRejected": "Son cinco candidatos: la cabra (Capricornio) también encaja, pero se necesita en 'Leche de ___', que solo tiene cuatro candidatos."
+					},
+					{
+						"words": [
+							"🐅",
+							"🏠",
+							"👜",
+							"✈",
+							"🚢"
+						],
+						"apparentCategory": "___ de papel",
+						"whyRejected": "'Tigre de papel' es una expresión real, pero el tigre se necesita para 'leche de tigre'."
+					},
+					{
+						"words": [
+							"👜",
+							"🥥",
+							"🤿",
+							"🕶",
+							"👙",
+							"🩴"
+						],
+						"apparentCategory": "Cosas de playa",
+						"whyRejected": "La bolsa y el coco evocan la playa, pero se necesitan en 'de papel' y 'leche de'; además, no son cosas que se lleven puestas como las otras cuatro."
+					},
+					{
+						"words": [
+							"🐐",
+							"🐄",
+							"🐅",
+							"🐂",
+							"🐟",
+							"🦀"
+						],
+						"apparentCategory": "Animales",
+						"whyRejected": "Son seis y se reparten entre zodiaco y leche; dejarlos juntos rompe los otros grupos."
+					},
+					{
+						"words": [
+							"🐐",
+							"🐅",
+							"🐂"
+						],
+						"apparentCategory": "Horóscopo chino",
+						"whyRejected": "Solo hay tres candidatos claros (cabra, tigre, buey); la vaca duplicaría al buey."
+					},
+					{
+						"words": [
+							"🦀",
+							"🐟",
+							"🤿",
+							"🚢"
+						],
+						"apparentCategory": "Cosas del mar",
+						"whyRejected": "Deja incompletos el zodiaco, la playa y 'de papel'."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "🤿",
+						"reason": "El nombre varía (visor, máscara de buceo, esnórquel, careta), aunque el grupo depende de la imagen y no del nombre."
+					},
+					{
+						"word": "🐅",
+						"reason": "'Leche de tigre' es muy conocida en Perú y entre aficionados al ceviche, pero puede ser menos familiar para algunos jugadores mexicanos."
+					}
+				],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"🏠"
+						],
+						"reason": "'Casa de papel' no es una expresión de uso común por sí sola; funciona por la serie española 'La casa de papel', muy conocida en Latinoamérica."
+					}
+				],
+				"invalidCategories": [],
+				"notes": "La partición parece única: 'Leche de ___' solo admite cabra, vaca, tigre y coco, lo que obliga a la cabra a salir del zodiaco y al tigre a salir de 'de papel'. Posible confusión visual: 🐂 puede leerse como buey en vez de toro, y 👜 como bolso o cartera; en México 'bolsa' es natural. 🐟 es un solo pez, mientras que Piscis se representa con dos."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Lo que te pones para ir a la playa",
+						"solverCategory": "Cosas que te pones para ir a la playa",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Representan un signo del zodiaco",
+						"solverCategory": "Signos del zodiaco",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ de papel",
+						"solverCategory": "___ de papel",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Leche de ___",
+						"solverCategory": "Leche de ___",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "blue",
+						"words": [
+							"🏠"
+						],
+						"reason": "'Casa de papel' no es una expresión de uso común por sí sola; funciona por la serie española 'La casa de papel', muy conocida en Latinoamérica."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "yellow",
+						"words": [
+							"🤿"
+						],
+						"reason": "El nombre varía (visor, máscara de buceo, esnórquel, careta), aunque el grupo depende de la imagen y no del nombre."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"🐅"
+						],
+						"reason": "'Leche de tigre' es muy conocida en Perú y entre aficionados al ceviche, pero puede ser menos familiar para algunos jugadores mexicanos."
+					}
+				],
+				"solverConfidence": 0.96,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1195,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 7619
+				},
+				"costUsd": 0.085294,
+				"latencyMs": 10598,
+				"requestId": "1c37edfc-757e-4fa5-bcf1-de28e91a688e",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 88,
+					"solutionUniqueness": 95,
+					"misdirectionQuality": 85,
+					"categoryOriginality": 77,
+					"difficultyProgression": 86,
+					"vocabularyAccessibility": 90
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Strong medium puzzle; keep all four groups.\n\nUniqueness: «Leche de ___» admits only 🐄, 🐐, 🥥 and 🐅. That takes 🐐 out of the zodiac and 🐅 out of «___ de papel», which then needs 👜 and leaves exactly four beach wearables. No other complete partition is defensible.\n\nMisdirection: the decoys are real and spread across groups. The zodiac has five candidates, «tigre de papel» is a genuine expression, 👜 and 🥥 suggest the beach, and 🐄/🐂/🐐 make a farm trio.\n\nOptional improvements, none blocking:\n1. 🏠 is the weakest member. «Casa de papel» is not an everyday phrase and works through the series «La casa de papel». The series is very well known in Latin America, so it is acceptable, and the explanation should keep naming it. If you revise, look for a more literal paper object, but recheck uniqueness.\n2. Blue and purple share the same fill-in mechanic. A different name-based mechanic in one of them (for example, a double meaning) would add variety.\n3. 👜 reads as «bolsa» in Mexico but «bolso» or «cartera» elsewhere. The explanation already covers this; keep that note.\n4. «Leche de tigre» is less familiar outside Peru and ceviche fans, but it is the single regionalism allowed in purple, and vaca, cabra and coco carry the pattern.\n5. 🤿 has several names (visor, esnórquel, careta), which is harmless because yellow works from the picture. 🐂 and 🐄 are similar at small size, so confirm that the horns and udder are legible at 36 pixels."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 88,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 85,
+					"categoryOriginality": 77,
+					"difficultyProgression": 86,
+					"vocabularyAccessibility": 90
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 88.2,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 13312,
+				"cacheReadInputTokens": 9516,
+				"cacheCreationInputTokens": 10621
+			},
+			"costUsd": 0.353136,
+			"latencyMs": 113574
+		}
+	]
+}

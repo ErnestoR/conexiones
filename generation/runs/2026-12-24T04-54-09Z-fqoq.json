@@ -1,0 +1,100 @@
+{
+	"runId": "2026-12-24T04-54-09Z-fqoq",
+	"pipelineVersion": "1.0.0",
+	"startedAt": "2026-12-24T04:54:09.743Z",
+	"finishedAt": "2026-12-24T04:55:50.104Z",
+	"dryRun": false,
+	"mock": false,
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"batchSize": 1
+	},
+	"context": {
+		"existingPuzzleCount": 21,
+		"startingId": 22
+	},
+	"results": [
+		{
+			"id": 22,
+			"ok": true,
+			"attempts": 1,
+			"score": 90.4,
+			"status": "linguistically-invalid",
+			"costUsd": 0.29912,
+			"puzzlePath": "/Users/eramirez/conductor/workspaces/conexiones/amarillo/puzzles/022.json",
+			"metaPath": "/Users/eramirez/conductor/workspaces/conexiones/amarillo/generation/022.meta.json",
+			"rejectionReasons": []
+		}
+	],
+	"failures": [],
+	"totals": {
+		"accepted": 1,
+		"failed": 0,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 12388,
+			"cacheReadInputTokens": 11556,
+			"cacheCreationInputTokens": 6128
+		},
+		"costUsd": 0.29912,
+		"latencyMs": 100339
+	}
+}

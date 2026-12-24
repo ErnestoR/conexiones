@@ -1,0 +1,591 @@
+{
+	"id": 22,
+	"createdAt": "2026-12-24T04:55:50.102Z",
+	"runId": "2026-12-24T04-54-09Z-fqoq",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 90.4,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 12388,
+			"cacheReadInputTokens": 11556,
+			"cacheCreationInputTokens": 6128
+		},
+		"costUsd": 0.29912,
+		"latencyMs": 100339
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T04:54:09.752Z",
+			"finishedAt": "2026-12-24T04:55:50.102Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 9691,
+					"cacheReadInputTokens": 7334,
+					"cacheCreationInputTokens": 0
+				},
+				"costUsd": 0.195295,
+				"latencyMs": 78896,
+				"requestId": "74eb5d29-e048-4fe2-a592-13889d0bfa60",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"Zorro",
+					"Salsa",
+					"Pato",
+					"Lobo",
+					"Humo",
+					"Orquesta",
+					"Torero",
+					"Merengue",
+					"Mago",
+					"Bolero",
+					"Cargo",
+					"Rana",
+					"Ilusiones",
+					"Vampiro",
+					"Bala",
+					"Tango"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Ritmos para bailar en pareja",
+						"mechanic": "Categoría semántica",
+						"words": [
+							"Salsa",
+							"Merengue",
+							"Tango",
+							"Bolero"
+						],
+						"explanation": "Los cuatro son géneros musicales latinoamericanos que se bailan en pareja."
+					},
+					{
+						"difficulty": "green",
+						"category": "Usan capa",
+						"mechanic": "Atributo compartido",
+						"words": [
+							"Zorro",
+							"Vampiro",
+							"Torero",
+							"Mago"
+						],
+						"explanation": "La capa es parte de su imagen clásica: la del Zorro enmascarado, la del vampiro al estilo Drácula, la del torero en el ruedo y la del mago en el escenario."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Hombre ___",
+						"mechanic": "Completar la expresión",
+						"words": [
+							"Lobo",
+							"Rana",
+							"Bala",
+							"Orquesta"
+						],
+						"explanation": "Hombre lobo (el de la luna llena), hombre rana (el buzo), hombre bala (el que sale disparado de un cañón en el circo) y hombre orquesta (el que toca o hace todo a la vez)."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Hacerse ___",
+						"mechanic": "Completar la expresión idiomática",
+						"words": [
+							"Pato",
+							"Humo",
+							"Cargo",
+							"Ilusiones"
+						],
+						"explanation": "Hacerse pato (fingir que uno no se da cuenta, muy usado en México), hacerse humo (desaparecer), hacerse cargo (asumir la responsabilidad) y hacerse ilusiones (esperanzarse de más)."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Animales",
+						"words": [
+							"Zorro",
+							"Lobo",
+							"Rana",
+							"Pato"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro son animales, pero agruparlos rompe tres grupos: Zorro usa capa, Lobo y Rana completan «Hombre ___» y Pato completa «Hacerse ___»."
+					},
+					{
+						"apparentCategory": "En un acto de magia",
+						"words": [
+							"Mago",
+							"Humo",
+							"Ilusiones"
+						],
+						"type": "near-miss",
+						"explanation": "El trío sugiere un espectáculo de magia, pero falta un cuarto elemento claro. Mago va con los que usan capa; Humo e Ilusiones completan «Hacerse ___»."
+					},
+					{
+						"apparentCategory": "Cosas que se comen",
+						"words": [
+							"Salsa",
+							"Merengue",
+							"Pato"
+						],
+						"type": "near-miss",
+						"explanation": "Los tres pueden aparecer en un menú, pero no hay un cuarto platillo claro. Salsa y Merengue son ritmos; Pato pertenece a una expresión."
+					},
+					{
+						"apparentCategory": "Oficios",
+						"words": [
+							"Torero",
+							"Mago",
+							"Bolero"
+						],
+						"type": "near-miss",
+						"explanation": "En México, el bolero también es quien lustra zapatos, así que parece haber un grupo de oficios, pero falta el cuarto. Aquí Bolero es un ritmo."
+					},
+					{
+						"apparentCategory": "Música",
+						"words": [
+							"Orquesta",
+							"Salsa",
+							"Tango",
+							"Bolero"
+						],
+						"type": "red-herring",
+						"explanation": "Orquesta parece encajar con los géneros musicales, pero no es un ritmo: completa «Hombre orquesta»."
+					},
+					{
+						"apparentCategory": "Animal o personaje con capa",
+						"words": [
+							"Zorro"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser el animal o el justiciero enmascarado."
+					},
+					{
+						"apparentCategory": "Animal, monstruo o personaje con capa",
+						"words": [
+							"Vampiro"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser un tipo de murciélago, un monstruo que hace pareja con el hombre lobo o alguien que usa capa."
+					},
+					{
+						"apparentCategory": "Dulce o ritmo",
+						"words": [
+							"Merengue"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser el dulce de claras de huevo o el baile caribeño."
+					},
+					{
+						"apparentCategory": "Oficio o ritmo",
+						"words": [
+							"Bolero"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser quien lustra zapatos o el género romántico."
+					},
+					{
+						"apparentCategory": "Animal, comida o expresión",
+						"words": [
+							"Pato"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser un animal, un platillo o parte de «hacerse pato»."
+					},
+					{
+						"apparentCategory": "Puesto de trabajo o cobro en la tarjeta",
+						"words": [
+							"Cargo"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece un puesto o un cobro, pero debe leerse dentro de la expresión «hacerse cargo»."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.92,
+					"editorialNotes": "Los animales están repartidos en tres grupos, y la magia y la comida cruzan dos cada una. Orquesta no es un ritmo, así que el grupo amarillo queda cerrado con Salsa, Merengue, Tango y Bolero. Lobo, Rana, Bala y Orquesta solo comparten «Hombre ___». Aunque alguien puede «hacerse mago» o «hacerse torero», esas palabras hacen falta en «Usan capa», donde no hay reemplazo; además, Humo, Cargo, Ilusiones y Pato no encajan en otro grupo. El único regionalismo del grupo morado es «hacerse pato»; las otras tres expresiones se entienden en toda Latinoamérica y bastan para revelar el patrón. No se usan transformaciones de letras."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": [],
+				"warnings": []
+			},
+			"boardSeed": "conexiones:22:1",
+			"board": [
+				"Salsa",
+				"Ilusiones",
+				"Rana",
+				"Bolero",
+				"Torero",
+				"Orquesta",
+				"Lobo",
+				"Zorro",
+				"Mago",
+				"Pato",
+				"Humo",
+				"Bala",
+				"Merengue",
+				"Tango",
+				"Vampiro",
+				"Cargo"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1903,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 730
+				},
+				"costUsd": 0.044319,
+				"latencyMs": 14779,
+				"requestId": "6a427b72-a033-4e97-8ff4-a5490e7ef861",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"SALSA",
+							"BOLERO",
+							"MERENGUE",
+							"TANGO"
+						],
+						"category": "Géneros musicales y bailes latinos",
+						"explanation": "Los cuatro son géneros musicales latinoamericanos que también se bailan.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"TORERO",
+							"ZORRO",
+							"MAGO",
+							"VAMPIRO"
+						],
+						"category": "Usan capa",
+						"explanation": "Personajes u oficios asociados de forma icónica con una capa: el torero (capote), el Zorro, el mago y el vampiro.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"RANA",
+							"LOBO",
+							"BALA",
+							"ORQUESTA"
+						],
+						"category": "Hombre ___",
+						"explanation": "Completan expresiones fijas: hombre rana, hombre lobo, hombre bala y hombre orquesta.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"ILUSIONES",
+							"PATO",
+							"HUMO",
+							"CARGO"
+						],
+						"category": "Hacerse ___",
+						"explanation": "Completan expresiones con 'hacerse': hacerse ilusiones, hacerse pato (hacerse el desentendido), hacerse humo (desaparecer) y hacerse cargo.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"RANA",
+							"LOBO",
+							"ZORRO",
+							"PATO"
+						],
+						"apparentCategory": "Animales",
+						"whyRejected": "Son exactamente cuatro animales, pero al agruparlos 'Hombre ___' queda solo con BALA y ORQUESTA, y 'Hacerse ___' y 'Usan capa' quedan con tres cada uno, sin sustitutos válidos."
+					},
+					{
+						"words": [
+							"ORQUESTA",
+							"SALSA",
+							"BOLERO",
+							"MERENGUE",
+							"TANGO"
+						],
+						"apparentCategory": "Música",
+						"whyRejected": "ORQUESTA es una agrupación, no un género, y hace falta para 'Hombre orquesta'."
+					},
+					{
+						"words": [
+							"MAGO",
+							"ILUSIONES",
+							"HUMO"
+						],
+						"apparentCategory": "Espectáculo de magia",
+						"whyRejected": "Solo hay tres entradas claras; ILUSIONES y HUMO funcionan con 'hacerse'."
+					},
+					{
+						"words": [
+							"TORERO",
+							"MAGO",
+							"BOLERO"
+						],
+						"apparentCategory": "Oficios (bolero = lustrabotas en México)",
+						"whyRejected": "No hay un cuarto oficio claro y BOLERO es necesario entre los géneros musicales."
+					},
+					{
+						"words": [
+							"LOBO",
+							"VAMPIRO",
+							"RANA"
+						],
+						"apparentCategory": "Monstruos o transformaciones",
+						"whyRejected": "No forma un grupo de cuatro con una regla precisa; LOBO solo es monstruo como 'hombre lobo'."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"PATO"
+						],
+						"reason": "'Hacerse pato' es natural en México, pero poco conocida en otras regiones de Latinoamérica."
+					},
+					{
+						"words": [
+							"HUMO"
+						],
+						"reason": "'Hacerse humo' es muy común en Sudamérica y algo menos frecuente en México, aunque se entiende."
+					}
+				],
+				"invalidCategories": [],
+				"notes": "Tablero sólido, con solución aparentemente única. El torero usa técnicamente 'capote' o 'capa', lo cual es aceptable. ZORRO se refiere al personaje enmascarado, no al animal."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Ritmos para bailar en pareja",
+						"solverCategory": "Géneros musicales y bailes latinos",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Usan capa",
+						"solverCategory": "Usan capa",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Hombre ___",
+						"solverCategory": "Hombre ___",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Hacerse ___",
+						"solverCategory": "Hacerse ___",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "purple",
+						"words": [
+							"PATO"
+						],
+						"reason": "'Hacerse pato' es natural en México, pero poco conocida en otras regiones de Latinoamérica."
+					},
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "purple",
+						"words": [
+							"HUMO"
+						],
+						"reason": "'Hacerse humo' es muy común en Sudamérica y algo menos frecuente en México, aunque se entiende."
+					}
+				],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 794,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 5398
+				},
+				"costUsd": 0.059506,
+				"latencyMs": 6664,
+				"requestId": "75334cd5-8f2c-449c-b61a-03610cceb886",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 96,
+					"misdirectionQuality": 85,
+					"categoryOriginality": 80,
+					"difficultyProgression": 87,
+					"vocabularyAccessibility": 94
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Strong medium puzzle; keep all four groups. The partition is unique: the blind solver matched it fully and found no alternative.\n\nPurple: the flags on «hacerse pato» and «hacerse humo» do not invalidate the group. «Hacerse pato» is the one regionalism the tier allows in purple, and it is natural in Mexico. «Hacerse humo» is widely used in South America and transparent elsewhere. «Hacerse cargo» and «hacerse ilusiones» are universal, so the pattern is clear without PATO.\n\nGreen: TORERO is acceptable, since «capa» and «capote» are both used in bullfighting. ZORRO needs the masked-hero reading, which is a good change of interpretation.\n\nMisdirection: the false group of four animals (ZORRO, LOBO, RANA, PATO) is convincing and spreads across three groups. The magic trio (MAGO, HUMO, ILUSIONES) and the trades trio (TORERO, MAGO, BOLERO) meet the near-miss requirement, and ORQUESTA is a good fifth music decoy. The food trio (SALSA, MERENGUE, PATO) is weaker, but it is not needed to meet the brief.\n\nOptional polish only: blue and purple are both fill-in expressions, so the mechanics are slightly repetitive. A future puzzle could vary one of them. Yellow is a very familiar category, which suits its role. No word replacements are required."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 85,
+					"categoryOriginality": 80,
+					"difficultyProgression": 87,
+					"vocabularyAccessibility": 94
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 90.4,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 12388,
+				"cacheReadInputTokens": 11556,
+				"cacheCreationInputTokens": 6128
+			},
+			"costUsd": 0.29912,
+			"latencyMs": 100339
+		}
+	]
+}
