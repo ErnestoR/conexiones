@@ -1,6 +1,7 @@
 // End-to-end smoke test against the production build, served the way GitHub
 // Pages serves it: files under /conexiones/, 404.html for unknown paths.
 // Usage: pnpm build && pnpm smoke [part ...]   (needs `pnpm exec playwright install chromium-headless-shell` once)
+// Whatever fails is logged without spoilers, since CI logs are public.
 // Screenshots land in EVIDENCE_DIR (default .context/tmp). Set VIDEO_DIR to also
 // record a short clip of a solve and a shuffle as WebM.
 import { spawnSync } from "node:child_process";
@@ -50,6 +51,7 @@ import {
 import { tipPair } from "../src/game/tips.ts";
 import { BASE, HOST, type PagesServer, servePages } from "./pages-server.ts";
 import { PUZZLES_DIR, puzzleFileNames } from "./puzzle-files.ts";
+import { spoilerFilter } from "./spoilers.ts";
 
 const ROOT = join(import.meta.dirname, "..", "dist", "client");
 const PORT = Number(process.env.PORT ?? 4173);
@@ -207,11 +209,6 @@ const chipFor = (filter: ArchiveFilter) =>
 		"i",
 	);
 const meterName = (tier: DifficultyTier) => `Dificultad: ${TIER_NAMES[tier]}`;
-console.log(
-	`Using puzzle #${puzzle.id} (${playable.length} playable of ${allPuzzles.length} files; ${DIFFICULTY_TIERS.map(
-		(t) => `${t}: ${byTier[t].map((p) => p.id).join(",") || "none"}`,
-	).join(", ")})`,
-);
 
 /** What the mark next to a puzzle's number is called: its tier, or `Pictogramas`. */
 const markName = (p: Puzzle) =>
@@ -355,6 +352,12 @@ const parts = PART_NAMES.filter(
 	(name) => asked.length === 0 || asked.includes(name),
 );
 
+console.log(
+	`Using puzzle #${puzzle.id} (${playable.length} playable of ${allPuzzles.length} files; ${DIFFICULTY_TIERS.map(
+		(t) => `${t}: ${byTier[t].map((p) => p.id).join(",") || "none"}`,
+	).join(", ")})`,
+);
+
 const server = await servePages(ROOT, PORT);
 const browser = await chromium.launch({
 	// As strict as a phone: no audio until the player taps.
@@ -364,18 +367,62 @@ const browser = await chromium.launch({
 const newContext = browser.newContext.bind(browser);
 browser.newContext = (options) =>
 	newContext({ serviceWorkers: "block", ...options });
+console.log(
+	`Chromium ${browser.version()}, ${new Date().toISOString()}, time zone ${Intl.DateTimeFormat().resolvedOptions().timeZone}`,
+);
+let running = "";
+// An error on the page is thrown from its event, outside the journey.
+process.on("uncaughtException", async (error) => {
+	await reportFailure(error);
+	process.exit(1);
+});
 try {
 	for (const part of parts)
-		for (const journey of PARTS[part]) await journey(browser);
+		for (const journey of PARTS[part]) {
+			running = `${part}: ${journey.name}`;
+			await journey(browser);
+		}
 	if (VIDEO_DIR) await recordClip(browser);
 	console.log(
 		parts.length === PART_NAMES.length
 			? "✔ smoke passed"
 			: `✔ smoke passed (only ${parts.join(", ")})`,
 	);
+} catch (error) {
+	await reportFailure(error);
+	process.exitCode = 1;
 } finally {
 	await browser.close();
 	server.close();
+}
+
+/** Logs what every open page showed, as its accessibility tree, and then what failed, with the puzzles' texts replaced by their place in the file. */
+async function reportFailure(error: unknown) {
+	const MAX_LINES = 80;
+	const pages = browser.contexts().flatMap((context) => context.pages());
+	// A word that several puzzles share is named after the one on the screen.
+	const open = pages.map((page) => Number(page.url().match(/\d+$/)?.[0]));
+	const redact = spoilerFilter([
+		...playable.filter((p) => open.includes(p.id)),
+		...playable,
+	]);
+	for (const page of pages) {
+		const tree = await page
+			.locator("body")
+			.ariaSnapshot({ timeout: 2000 })
+			.catch(() => "(the page did not answer)");
+		const lines = tree.split("\n");
+		if (lines.length > MAX_LINES)
+			lines.splice(MAX_LINES, Infinity, `(${lines.length - MAX_LINES} more)`);
+		const { width, height } = page.viewportSize() ?? PHONE;
+		console.error(
+			redact(
+				`\n${page.url()} at ${width}x${height} showed:\n${lines.join("\n")}`,
+			),
+		);
+	}
+	const what = error instanceof Error ? error.stack : String(error);
+	console.error(redact(`\n✖ ${running} failed\n${what}`));
 }
 
 /** What the page has done with audio since it loaded. A headless browser cannot be heard, so the journeys assert on this. */
