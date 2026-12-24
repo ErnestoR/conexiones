@@ -1,6 +1,8 @@
-@import "tailwindcss";
+/* Only the app's own code: a doc or a puzzle that happens to hold a class name must not change the styles, and with them every file a phone has to download again. */
+@import "tailwindcss" source(none);
 /* The pictogram tiles' font: a Noto Emoji subset built by scripts/build-pictogram-font.ts. */
 @import "./assets/pictograms/font.css";
+@source "./**/*.{ts,tsx}";
 
 @theme {
 	--font-sans:
