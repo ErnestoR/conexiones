@@ -1,0 +1,624 @@
+{
+	"id": 63,
+	"createdAt": "2026-12-24T18:33:06.901Z",
+	"runId": "2026-12-24T18-31-27Z-z9ee",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 90,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 11609,
+			"cacheReadInputTokens": 10581,
+			"cacheCreationInputTokens": 14562
+		},
+		"costUsd": 0.350824,
+		"latencyMs": 99729
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T18:31:27.150Z",
+			"finishedAt": "2026-12-24T18:32:54.130Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 7978,
+					"cacheReadInputTokens": 3912,
+					"cacheCreationInputTokens": 7578
+				},
+				"costUsd": 0.220974,
+				"latencyMs": 67978,
+				"requestId": "9f756240-2811-4152-aeae-7704bb15aadb",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"Canela",
+					"Pepino",
+					"Jengibre",
+					"Ancla",
+					"Comino",
+					"Espinaca",
+					"Negra",
+					"Azafrán",
+					"Pipa",
+					"Anís",
+					"Cacahuate",
+					"Métrica",
+					"Pimienta",
+					"Adhesiva",
+					"Marinero",
+					"Rábano"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Especias",
+						"mechanic": "Categoría semántica directa",
+						"words": [
+							"Pimienta",
+							"Azafrán",
+							"Jengibre",
+							"Anís"
+						],
+						"explanation": "Las cuatro son especias de cocina. Hay seis en el tablero, pero Comino y Canela hacen falta en otros grupos."
+					},
+					{
+						"difficulty": "green",
+						"category": "En el mundo de Popeye",
+						"mechanic": "Referencia cultural",
+						"words": [
+							"Espinaca",
+							"Pipa",
+							"Ancla",
+							"Marinero"
+						],
+						"explanation": "Popeye es un marinero que fuma pipa, lleva anclas tatuadas en los brazos y saca su fuerza de la espinaca."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Me importa un ___",
+						"mechanic": "Expresión coloquial para completar",
+						"words": [
+							"Comino",
+							"Pepino",
+							"Rábano",
+							"Cacahuate"
+						],
+						"explanation": "Me importa un comino, un pepino, un rábano o un cacahuate: cuatro maneras de decir que algo no nos importa nada."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Cinta ___",
+						"mechanic": "Expresión para completar con una palabra anterior",
+						"words": [
+							"Métrica",
+							"Negra",
+							"Canela",
+							"Adhesiva"
+						],
+						"explanation": "Cinta métrica (para medir), cinta negra (en artes marciales), cinta canela (para cerrar cajas) y cinta adhesiva (para pegar)."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Verduras",
+						"words": [
+							"Pepino",
+							"Rábano",
+							"Espinaca"
+						],
+						"type": "near-miss",
+						"explanation": "Son tres verduras claras, pero no hay una cuarta: Pepino y Rábano completan «Me importa un ___» y Espinaca es de Popeye."
+					},
+					{
+						"apparentCategory": "Colores",
+						"words": [
+							"Canela",
+							"Azafrán",
+							"Negra"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres nombran un color o tono, pero falta la cuarta: Canela y Negra van con «Cinta» y Azafrán es una especia."
+					},
+					{
+						"apparentCategory": "Sabores de té",
+						"words": [
+							"Jengibre",
+							"Canela",
+							"Anís"
+						],
+						"type": "near-miss",
+						"explanation": "Son tres infusiones muy conocidas, pero no hay una cuarta clara y Canela pertenece a «Cinta ___»."
+					},
+					{
+						"apparentCategory": "Especias",
+						"words": [
+							"Comino",
+							"Canela",
+							"Pimienta",
+							"Azafrán"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro son especias, pero elegirlas deja incompletos los grupos «Me importa un ___» y «Cinta ___»."
+					},
+					{
+						"apparentCategory": "Especias o «Me importa un ___»",
+						"words": [
+							"Comino"
+						],
+						"type": "ambiguous",
+						"explanation": "Es una especia, pero sin ella la expresión se queda con solo tres opciones."
+					},
+					{
+						"apparentCategory": "Especias, colores, sabores de té o «Cinta ___»",
+						"words": [
+							"Canela"
+						],
+						"type": "ambiguous",
+						"explanation": "Encaja en varias ideas del tablero, pero solo ella puede completar el grupo de «Cinta»."
+					},
+					{
+						"apparentCategory": "Verduras o el mundo de Popeye",
+						"words": [
+							"Espinaca"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece una verdura más junto a Pepino y Rábano, pero es la fuente de fuerza de Popeye."
+					},
+					{
+						"apparentCategory": "Verduras o «Me importa un ___»",
+						"words": [
+							"Pepino"
+						],
+						"type": "ambiguous",
+						"explanation": "Invita a buscar verduras, pero su lugar está en la expresión coloquial."
+					},
+					{
+						"apparentCategory": "Colores o «Cinta ___»",
+						"words": [
+							"Negra"
+						],
+						"type": "ambiguous",
+						"explanation": "Se lee primero como color, pero aquí es la cinta de las artes marciales."
+					},
+					{
+						"apparentCategory": "Especias",
+						"words": [
+							"Canela"
+						],
+						"type": "reinterpretation",
+						"explanation": "Hay que dejar de leerla como especia y verla como parte de «cinta canela», la cinta café para cerrar cajas."
+					},
+					{
+						"apparentCategory": "Pimienta negra",
+						"words": [
+							"Pimienta",
+							"Negra"
+						],
+						"type": "red-herring",
+						"explanation": "Juntas forman un condimento muy común, pero cada una pertenece a un grupo distinto."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "El tablero tiene seis especias, y la clave es descubrir cuáles dos sobran. «Me importa un ___» solo admite Comino, Pepino, Rábano y Cacahuate, y «Cinta ___» solo admite Métrica, Negra, Canela y Adhesiva; con eso la solución queda fija. Se descartó Clavo porque «me importa un clavo» también se usa y habría abierto una segunda solución. «Cinta canela» es el único regionalismo; las otras tres cintas sostienen el patrón por sí solas. Canela es la única palabra repetida de puzzles anteriores."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:63:1",
+			"board": [
+				"Rábano",
+				"Azafrán",
+				"Pepino",
+				"Marinero",
+				"Pimienta",
+				"Métrica",
+				"Canela",
+				"Pipa",
+				"Espinaca",
+				"Adhesiva",
+				"Ancla",
+				"Cacahuate",
+				"Anís",
+				"Jengibre",
+				"Comino",
+				"Negra"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1536,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 748
+				},
+				"costUsd": 0.037123,
+				"latencyMs": 11312,
+				"requestId": "689a49cb-0305-4882-afb2-957d2aa887a9",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"AZAFRÁN",
+							"PIMIENTA",
+							"ANÍS",
+							"JENGIBRE"
+						],
+						"category": "Especias",
+						"explanation": "Las cuatro son especias usadas en cocina y repostería. CANELA y COMINO también lo son, pero se necesitan en otros grupos.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"MARINERO",
+							"PIPA",
+							"ESPINACA",
+							"ANCLA"
+						],
+						"category": "Popeye",
+						"explanation": "Elementos asociados con Popeye: es marinero, fuma pipa, come espinaca y lleva anclas tatuadas.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"RÁBANO",
+							"PEPINO",
+							"CACAHUATE",
+							"COMINO"
+						],
+						"category": "Me importa un ___",
+						"explanation": "Completan la expresión coloquial de indiferencia: me importa un rábano, un pepino, un cacahuate, un comino.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"MÉTRICA",
+							"ADHESIVA",
+							"NEGRA",
+							"CANELA"
+						],
+						"category": "Cinta ___",
+						"explanation": "Cinta métrica, cinta adhesiva, cinta negra (artes marciales) y cinta canela (la de empaque, en México).",
+						"confidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"CANELA",
+							"COMINO",
+							"AZAFRÁN",
+							"PIMIENTA",
+							"ANÍS",
+							"JENGIBRE"
+						],
+						"apparentCategory": "Especias",
+						"whyRejected": "Hay seis candidatas. CANELA es la única que puede completar «Cinta ___» y COMINO la única que puede completar «Me importa un ___»."
+					},
+					{
+						"words": [
+							"RÁBANO",
+							"PEPINO",
+							"ESPINACA",
+							"JENGIBRE"
+						],
+						"apparentCategory": "Verduras y hortalizas",
+						"whyRejected": "ESPINACA es indispensable para Popeye, RÁBANO y PEPINO para la expresión de indiferencia, y JENGIBRE es más bien especia."
+					},
+					{
+						"words": [
+							"PIMIENTA",
+							"NEGRA",
+							"CANELA"
+						],
+						"apparentCategory": "Pimienta negra / colores o tonos de piel",
+						"whyRejected": "No hay un cuarto elemento claro, y NEGRA y CANELA se necesitan en «Cinta ___»."
+					},
+					{
+						"words": [
+							"MARINERO",
+							"ANCLA",
+							"PIPA"
+						],
+						"apparentCategory": "Mundo náutico",
+						"whyRejected": "Solo dos o tres encajan; ESPINACA revela que el vínculo es Popeye."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"CANELA"
+						],
+						"reason": "«Cinta canela» es natural y muy común en México, pero puede ser desconocida en otros países de Latinoamérica, donde se dice cinta de embalaje o de empaque."
+					}
+				],
+				"invalidCategories": [],
+				"notes": "Partición única: «Cinta ___» solo tiene cuatro candidatas naturales, igual que «Me importa un ___», lo que resuelve el exceso de especias. CACAHUATE y «cinta canela» marcan un registro mexicano."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Especias",
+						"solverCategory": "Especias",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "En el mundo de Popeye",
+						"solverCategory": "Popeye",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Me importa un ___",
+						"solverCategory": "Me importa un ___",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Cinta ___",
+						"solverCategory": "Cinta ___",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "purple",
+						"words": [
+							"CANELA"
+						],
+						"reason": "«Cinta canela» es natural y muy común en México, pero puede ser desconocida en otros países de Latinoamérica, donde se dice cinta de embalaje o de empaque."
+					}
+				],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 836,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 5050
+				},
+				"costUsd": 0.057562,
+				"latencyMs": 7670,
+				"requestId": "53c03625-013d-46db-b52c-2293e4ef8aab",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 94,
+					"solutionUniqueness": 97,
+					"misdirectionQuality": 82,
+					"categoryOriginality": 80,
+					"difficultyProgression": 86,
+					"vocabularyAccessibility": 95
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Strong medium-tier puzzle; all four groups can be kept. The partition is unique: «Me importa un ___» admits only COMINO, PEPINO, RÁBANO and CACAHUATE, and «Cinta ___» admits only MÉTRICA, NEGRA, CANELA and ADHESIVA, which fixes the remaining four spices and the Popeye set. The blind solver's flag on CANELA does not invalidate purple: «cinta canela» is natural and very common in Mexico, it is the single regionalism the tier allows, it sits in purple, and «cinta métrica», «cinta negra» and «cinta adhesiva» carry the pattern on their own. Misdirection is good: six spices compete for four places, PEPINO / RÁBANO / ESPINACA form a clean vegetable trio, and CANELA requires a real change of reading. Weaker points, all optional to fix: (1) the interference relies heavily on the spice overlap, and the Popeye group is lightly contested, since MARINERO, ANCLA and PIPA point to it almost directly; (2) MÉTRICA and ADHESIVA strongly suggest «cinta», so purple may fall early. If revising, replace at most one of those two with a «Cinta ___» completion that has another plausible home on the board, and recheck uniqueness. (3) The «Sabores de té» near-miss is loose, because other entries could also be infusions; describe it as part of the spice decoy instead of as a separate trio. Do not add CLAVO, since «me importa un clavo» would open an ambiguity."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 94,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 82,
+					"categoryOriginality": 80,
+					"difficultyProgression": 86,
+					"vocabularyAccessibility": 95
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 90,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 10350,
+				"cacheReadInputTokens": 8134,
+				"cacheCreationInputTokens": 13376
+			},
+			"costUsd": 0.315659,
+			"latencyMs": 86960
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1259,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1186
+					},
+					"costUsd": 0.035165,
+					"latencyMs": 12769,
+					"requestId": "5e4e3c2e-c1d1-4dc6-8bda-6083a998bbd7",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Basta una pizca para que toda la cocina huela a gloria."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Aparecen en una caricatura viejita, entre golpes y antebrazos enormes."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Los mencionas al encogerte de hombros, aunque no tengas hambre."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "A todas les falta por delante algo largo, angosto y fácil de enrollar."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1259,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1186
+		},
+		"costUsd": 0.035165,
+		"latencyMs": 12769
+	}
+}

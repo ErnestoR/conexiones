@@ -1,0 +1,739 @@
+{
+	"id": 42,
+	"createdAt": "2026-12-24T17:30:50.307Z",
+	"runId": "2026-12-24T17-28-20Z-unnj",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "fa1a5846b0c718ca8e4cec0bfe7b9cb80ab109f543ffd874c12c46be80b5e3d1"
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 90.8,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 17370,
+			"cacheReadInputTokens": 11963,
+			"cacheCreationInputTokens": 13755
+		},
+		"costUsd": 0.459865,
+		"latencyMs": 149945
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T17:28:20.342Z",
+			"finishedAt": "2026-12-24T17:30:36.338Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 12134,
+					"cacheReadInputTokens": 5294,
+					"cacheCreationInputTokens": 4132
+				},
+				"costUsd": 0.276803,
+				"latencyMs": 102890,
+				"requestId": "6e5b74d5-be51-432e-ba0f-f4f6b05e4058",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"🧶",
+					"🪨",
+					"✂",
+					"🐟",
+					"🪓",
+					"🐈",
+					"🧻",
+					"🦁",
+					"🪡",
+					"🔪",
+					"🍗",
+					"🧵",
+					"🧊",
+					"📜",
+					"🦅",
+					"🪚"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Sirven para cortar",
+						"mechanic": "Categoría visual: objetos con la misma función",
+						"words": [
+							"✂",
+							"🪓",
+							"🔪",
+							"🪚"
+						],
+						"explanation": "Tijeras, hacha, cuchillo y serrucho (o sierra) tienen filo y sirven para cortar."
+					},
+					{
+						"difficulty": "green",
+						"category": "Se enrollan",
+						"mechanic": "Atributo compartido que se ve en el dibujo",
+						"words": [
+							"🧻",
+							"🧶",
+							"🧵",
+							"📜"
+						],
+						"explanation": "El papel higiénico (o papel de baño), el estambre (o lana), el hilo y el pergamino se guardan enrollados."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Ojo de ___",
+						"mechanic": "Nombres que completan una expresión",
+						"words": [
+							"🪡",
+							"🐈",
+							"🐟",
+							"🦅"
+						],
+						"explanation": "Ojo de aguja (por donde pasa el hilo), ojo de gato (el reflejante de la carretera), ojo de pez (el lente de cámara) y ojo de águila (el de quien no pierde detalle)."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Corazón de ___",
+						"mechanic": "Nombres que completan expresiones sobre la forma de ser",
+						"words": [
+							"🪨",
+							"🧊",
+							"🦁",
+							"🍗"
+						],
+						"explanation": "Corazón de piedra (insensible), corazón de hielo (frío), corazón de león (valiente) y corazón de pollo (muy sentimental)."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Piedra, papel o tijera",
+						"words": [
+							"🪨",
+							"🧻",
+							"✂"
+						],
+						"type": "near-miss",
+						"explanation": "El juego completo está en el tablero, pero solo tiene tres elementos: no hay cuarto, y cada uno pertenece a un grupo distinto."
+					},
+					{
+						"apparentCategory": "Lo que le encanta a un gato",
+						"words": [
+							"🧶",
+							"🍗",
+							"🐟"
+						],
+						"type": "near-miss",
+						"explanation": "Estambre, pollo y pescado tentarían a cualquier gato, y el gato también está en el tablero, pero falta un cuarto antojo y los tres van en grupos diferentes."
+					},
+					{
+						"apparentCategory": "Cosas para coser y tejer",
+						"words": [
+							"✂",
+							"🧶",
+							"🧵",
+							"🪡"
+						],
+						"type": "false-group",
+						"explanation": "Tijeras, estambre, hilo y aguja parecen un grupo perfecto, pero al juntarlos quedan incompletos los que cortan, los que se enrollan y «Ojo de ___»."
+					},
+					{
+						"apparentCategory": "Animales",
+						"words": [
+							"🦁",
+							"🐈",
+							"🐟",
+							"🦅"
+						],
+						"type": "false-group",
+						"explanation": "Son los cuatro animales completos del tablero, pero el león va con «Corazón de ___»; si se agrupan, la aguja se queda sola."
+					},
+					{
+						"apparentCategory": "En la cocina",
+						"words": [
+							"🔪",
+							"🍗",
+							"🧊"
+						],
+						"type": "red-herring",
+						"explanation": "Cuchillo, pollo y hielo sugieren una cocina, pero el cuchillo corta y los otros dos completan «Corazón de ___»."
+					},
+					{
+						"apparentCategory": "Costura, piedra papel o tijera, o cosas que cortan",
+						"words": [
+							"✂"
+						],
+						"type": "ambiguous",
+						"explanation": "Las tijeras encajan en el costurero y en el juego de manos, pero hacen falta entre las cosas que cortan."
+					},
+					{
+						"apparentCategory": "Costura, juguetes de gato o cosas que se enrollan",
+						"words": [
+							"🧶"
+						],
+						"type": "ambiguous",
+						"explanation": "El estambre apunta al tejido y al gato, pero su grupo es el de lo que se enrolla."
+					},
+					{
+						"apparentCategory": "Animales, comida u «Ojo de ___»",
+						"words": [
+							"🐟"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede verse como animal o como alimento, pero completa «ojo de pez»."
+					},
+					{
+						"apparentCategory": "Animales, felinos o «Corazón de ___»",
+						"words": [
+							"🦁"
+						],
+						"type": "ambiguous",
+						"explanation": "Hace pareja natural con el gato y con los demás animales, pero completa «corazón de león»."
+					},
+					{
+						"apparentCategory": "Objeto de costura",
+						"words": [
+							"🪡"
+						],
+						"type": "reinterpretation",
+						"explanation": "No importa para qué sirve la aguja, sino que tiene ojo: hay que leer su nombre dentro de la expresión «ojo de aguja»."
+					},
+					{
+						"apparentCategory": "Comida",
+						"words": [
+							"🍗"
+						],
+						"type": "reinterpretation",
+						"explanation": "El pollo deja de ser un platillo y se vuelve parte de «corazón de pollo», como se le dice a quien se conmueve con todo."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "La trampa principal es el costurero (tijeras, estambre, hilo y aguja), que rompe tres grupos a la vez. Los cuatro animales tampoco funcionan juntos porque dejan sola a la aguja. En algunos países existe «ojo de pollo» (un callo), pero moverlo dejaría «Corazón de ___» sin cuarta pieza, así que no genera otra solución. «Corazón de pollo» es la expresión más regional; las otras tres sostienen el patrón. Solo se repiten dos pictogramas de tableros anteriores: el león y el pez."
+				},
+				"labels": [
+					{
+						"glyph": "🧶",
+						"label": "estambre"
+					},
+					{
+						"glyph": "🪨",
+						"label": "piedra"
+					},
+					{
+						"glyph": "✂",
+						"label": "tijeras"
+					},
+					{
+						"glyph": "🐟",
+						"label": "pez"
+					},
+					{
+						"glyph": "🪓",
+						"label": "hacha"
+					},
+					{
+						"glyph": "🐈",
+						"label": "gato"
+					},
+					{
+						"glyph": "🧻",
+						"label": "papel higiénico"
+					},
+					{
+						"glyph": "🦁",
+						"label": "león"
+					},
+					{
+						"glyph": "🪡",
+						"label": "aguja"
+					},
+					{
+						"glyph": "🔪",
+						"label": "cuchillo"
+					},
+					{
+						"glyph": "🍗",
+						"label": "pollo"
+					},
+					{
+						"glyph": "🧵",
+						"label": "hilo"
+					},
+					{
+						"glyph": "🧊",
+						"label": "hielo"
+					},
+					{
+						"glyph": "📜",
+						"label": "pergamino"
+					},
+					{
+						"glyph": "🦅",
+						"label": "águila"
+					},
+					{
+						"glyph": "🪚",
+						"label": "serrucho"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:42:1",
+			"board": [
+				"🪚",
+				"🐈",
+				"🧻",
+				"✂",
+				"🪓",
+				"🪨",
+				"🐟",
+				"🦅",
+				"🔪",
+				"🧊",
+				"🪡",
+				"🧶",
+				"🧵",
+				"🦁",
+				"📜",
+				"🍗"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2736,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 765
+				},
+				"costUsd": 0.061259,
+				"latencyMs": 23164,
+				"requestId": "afc52489-1701-4d01-bf89-a0a41263fbac",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🪚",
+							"✂",
+							"🪓",
+							"🔪"
+						],
+						"category": "Herramientas para cortar",
+						"explanation": "Sierra, tijeras, hacha y cuchillo: utensilios con filo cuya función es cortar.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🧻",
+							"🧶",
+							"🧵",
+							"📜"
+						],
+						"category": "Cosas que se enrollan",
+						"explanation": "Papel higiénico, estambre, hilo y pergamino: se presentan o guardan enrollados.",
+						"confidence": 0.94,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🐈",
+							"🐟",
+							"🦅",
+							"🪡"
+						],
+						"category": "Ojo de ___",
+						"explanation": "Ojo de gato, ojo de pez, ojo de águila y ojo de (la) aguja.",
+						"confidence": 0.94,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"🪨",
+							"🧊",
+							"🦁",
+							"🍗"
+						],
+						"category": "Corazón de ___",
+						"explanation": "Corazón de piedra, corazón de hielo, corazón de león y corazón de pollo (persona sensible o compasiva).",
+						"confidence": 0.95,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.95,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"🐈",
+							"🐟",
+							"🦅",
+							"🦁"
+						],
+						"apparentCategory": "Animales",
+						"whyRejected": "Deja a aguja, piedra, hielo y pollo sin una regla común; león hace falta en 'Corazón de ___' y aguja completa 'Ojo de ___'."
+					},
+					{
+						"words": [
+							"🪡",
+							"🧵",
+							"🧶",
+							"✂"
+						],
+						"apparentCategory": "Costura y tejido",
+						"whyRejected": "Deja solo tres herramientas de corte (sierra, hacha, cuchillo) y solo dos objetos enrollados (papel, pergamino)."
+					},
+					{
+						"words": [
+							"🪨",
+							"🧻",
+							"✂"
+						],
+						"apparentCategory": "Piedra, papel o tijera",
+						"whyRejected": "Solo hay tres elementos; no existe un cuarto en el tablero."
+					},
+					{
+						"words": [
+							"🪚",
+							"🪨",
+							"🧊",
+							"🍗"
+						],
+						"apparentCategory": "Nombres con el diptongo 'ie' (sierra, piedra, hielo, pierna)",
+						"whyRejected": "Depende de leer 🍗 como 'pierna' y deja a león sin grupo y al grupo de corte con solo tres herramientas claras."
+					},
+					{
+						"words": [
+							"🐈",
+							"🐟",
+							"🍗"
+						],
+						"apparentCategory": "El gato y su comida",
+						"whyRejected": "Asociación vaga, sin un cuarto elemento claro (el estambre sería juguete, no comida)."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "🍗",
+						"reason": "Nombre ambiguo: puede leerse como pollo, pierna, muslo o pata; el grupo exige 'pollo'."
+					},
+					{
+						"word": "🧶",
+						"reason": "El nombre varía por región: estambre (México), lana u ovillo en otros países; no afecta la regla de enrollarse."
+					}
+				],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"🪡"
+						],
+						"reason": "Lo más natural es 'ojo de la aguja' u 'ojo de una aguja'; 'ojo de aguja' también se usa, así que es un detalle menor."
+					},
+					{
+						"words": [
+							"🍗"
+						],
+						"reason": "'Corazón de pollo' es muy natural en México, pero puede ser menos conocido en otros países de Latinoamérica."
+					}
+				],
+				"invalidCategories": [],
+				"notes": "Partición limpia. Los señuelos de animales, costura y piedra-papel-tijera se resuelven al ver 'Ojo de ___' y 'Corazón de ___'. No encontré otra partición completa defendible."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Sirven para cortar",
+						"solverCategory": "Herramientas para cortar",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Se enrollan",
+						"solverCategory": "Cosas que se enrollan",
+						"solverConfidence": 0.94,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Ojo de ___",
+						"solverCategory": "Ojo de ___",
+						"solverConfidence": 0.94,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Corazón de ___",
+						"solverCategory": "Corazón de ___",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "blue",
+						"words": [
+							"🪡"
+						],
+						"reason": "Lo más natural es 'ojo de la aguja' u 'ojo de una aguja'; 'ojo de aguja' también se usa, así que es un detalle menor."
+					},
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "purple",
+						"words": [
+							"🍗"
+						],
+						"reason": "'Corazón de pollo' es muy natural en México, pero puede ser menos conocido en otros países de Latinoamérica."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"🍗"
+						],
+						"reason": "Nombre ambiguo: puede leerse como pollo, pierna, muslo o pata; el grupo exige 'pollo'."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "green",
+						"words": [
+							"🧶"
+						],
+						"reason": "El nombre varía por región: estambre (México), lana u ovillo en otros países; no afecta la regla de enrollarse."
+					}
+				],
+				"solverConfidence": 0.95,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1150,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 7420
+				},
+				"costUsd": 0.082802,
+				"latencyMs": 9924,
+				"requestId": "f6d3dffe-1785-491c-9c2d-71b2c0c2d52b",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 96,
+					"misdirectionQuality": 88,
+					"categoryOriginality": 80,
+					"difficultyProgression": 87,
+					"vocabularyAccessibility": 92
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Strong medium pictogram puzzle; keep all four groups. The blind solver recovered the exact partition, and I found no defensible alternative.\n\n- Yellow (✂ 🪓 🔪 🪚): clear and accessible. It works whether 🪚 is read as \"serrucho\" or \"sierra\".\n- Green (🧻 🧶 🧵 📜): a good shared visual attribute. The regional names for 🧶 (\"estambre\", \"lana\", \"ovillo\") do not affect the rule.\n- Blue (\"Ojo de ___\"): all four expressions are valid. \"Ojo de aguja\" is established usage alongside \"ojo de la aguja\", so the solver's flag is not a defect.\n- Purple (\"Corazón de ___\"): \"corazón de piedra\", \"corazón de hielo\" and \"corazón de león\" carry the pattern across Latin America. \"Corazón de pollo\" is the one more regional expression, which the tier allows in purple.\n\nMisdirection meets the tier: the sewing set (✂ 🧶 🧵 🪡) breaks three groups, the four animals (🦁 🐈 🐟 🦅) form a second false group, and 🪨 🧻 ✂ is an elegant near-miss trio. \"Ojo de pollo\" (a callus) exists, but moving 🍗 to blue leaves \"Corazón de ___\" without a natural fourth member, so uniqueness holds.\n\nOptional polish only:\n1. 🍗 can be read as \"pierna\" or \"muslo\". Mention this in the purple explanation, or use 🐔 if it stays legible, though that would add a fifth animal and change the animal decoy.\n2. Blue and purple share the same \"body part + de ___\" mechanic, so finding one hints at the other. This is acceptable at medium, but vary the mechanics in future boards."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 88,
+					"categoryOriginality": 80,
+					"difficultyProgression": 87,
+					"vocabularyAccessibility": 92
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 90.8,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 16020,
+				"cacheReadInputTokens": 9516,
+				"cacheCreationInputTokens": 12317
+			},
+			"costUsd": 0.420864,
+			"latencyMs": 135978
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1350,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1438
+					},
+					"costUsd": 0.039001,
+					"latencyMs": 13967,
+					"requestId": "99dfd3bc-cd40-4b36-865d-f7b7f5204bf7",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Con su ayuda, lo que era uno termina siendo dos."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Guardados ocupan poquito, pero al usarlos se van haciendo largos."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Antes de su nombre va algo que se te cierra cuando tienes sueño."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Según cómo sea alguien, uno de estos le late en el pecho."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1350,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1438
+		},
+		"costUsd": 0.039001,
+		"latencyMs": 13967
+	}
+}

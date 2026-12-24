@@ -1,0 +1,554 @@
+{
+	"id": 55,
+	"createdAt": "2026-12-24T18:09:14.790Z",
+	"runId": "2026-12-24T18-07-29Z-4jp5",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "3496486883b483e498301706d559c6a33b3530d6c7f498338d02b3ce2ae250fd"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": {
+			"text": "New Year's Eve and New Year's Day as they are lived in Mexico: the countdown, midnight rituals and superstitions, resolutions, the dinner and the toast, parties, the calendar and the passing of time, and the songs and sayings that see the old year out.\nWithin it, this puzzle is specifically about: January 1, the first day of the year: a slow, quiet morning after the party, tidying the house, brand-new things for a new year (a diary, a calendar, a page), the months and the seasons, things that begin or that you do for the first time. Leave out rituals, resolutions, party clothes, noise makers, money, wishes and fill-ins with Año or Primera: other puzzles have them.",
+			"theme": "ano-nuevo",
+			"date": null,
+			"promptVersion": "v1",
+			"promptSha256": "89e2e62e7fa1550d5d1eb290d902642c0bef008808934f7358f926ab76ba84be"
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 10,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 20
+			},
+			"misdirection": {
+				"nearMiss": 1,
+				"falseGroup": 0,
+				"ambiguous": 2,
+				"reinterpretation": 0,
+				"crossGroup": 1
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50,
+					"difficultyProgression": 60,
+					"vocabularyAccessibility": 70
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 91.9,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 11835,
+			"cacheReadInputTokens": 11752,
+			"cacheCreationInputTokens": 14751
+		},
+		"costUsd": 0.357091,
+		"latencyMs": 105155
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T18:07:29.613Z",
+			"finishedAt": "2026-12-24T18:09:01.976Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 8277,
+					"cacheReadInputTokens": 5083,
+					"cacheCreationInputTokens": 7063
+				},
+				"costUsd": 0.223069,
+				"latencyMs": 73371,
+				"requestId": "1838575c-4a92-4d09-a91a-d36219ee2109",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Pantuflas",
+					"Enero",
+					"Cubeta",
+					"Otoño",
+					"Prólogo",
+					"Verano",
+					"Bata",
+					"Escoba",
+					"Invierno",
+					"Trapeador",
+					"Lunes",
+					"Chanclas",
+					"Recogedor",
+					"Pijama",
+					"Primavera",
+					"Aperitivo"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Estaciones del año",
+						"mechanic": "Conjunto cerrado de cuatro elementos",
+						"words": [
+							"Primavera",
+							"Verano",
+							"Otoño",
+							"Invierno"
+						],
+						"explanation": "Son las cuatro estaciones que nos esperan en el calendario recién estrenado."
+					},
+					{
+						"difficulty": "green",
+						"category": "Para limpiar el piso",
+						"mechanic": "Objetos con la misma función",
+						"words": [
+							"Escoba",
+							"Recogedor",
+							"Trapeador",
+							"Cubeta"
+						],
+						"explanation": "Lo que sale del clóset de limpieza el 1 de enero: se barre con la escoba y el recogedor, y se trapea con el trapeador y la cubeta."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Para andar cómodo en casa",
+						"mechanic": "Prendas y calzado que comparten un contexto",
+						"words": [
+							"Pijama",
+							"Bata",
+							"Pantuflas",
+							"Chanclas"
+						],
+						"explanation": "Lo que muchos traen puesto toda la mañana del día 1, sin prisa y sin salir de casa."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Con ellos empieza algo",
+						"mechanic": "Atributo compartido: cada uno va al principio de algo distinto",
+						"words": [
+							"Enero",
+							"Lunes",
+							"Prólogo",
+							"Aperitivo"
+						],
+						"explanation": "Enero abre el año; el lunes, la semana; el prólogo, el libro; y el aperitivo, la comida."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Un día de playa",
+						"words": [
+							"Verano",
+							"Cubeta",
+							"Chanclas"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres hacen pensar en la playa, pero no hay una cuarta palabra playera en el tablero. Cada una pertenece a un grupo distinto: estaciones, limpieza y ropa cómoda."
+					},
+					{
+						"apparentCategory": "Con ellos empieza algo",
+						"words": [
+							"Primavera"
+						],
+						"type": "ambiguous",
+						"explanation": "Suele nombrarse como la primera estación, así que parece un comienzo. No puede moverse: solo existen cuatro estaciones y sin ella ese grupo no se completa."
+					},
+					{
+						"apparentCategory": "Palabras del calendario, junto a las estaciones",
+						"words": [
+							"Enero"
+						],
+						"type": "ambiguous",
+						"explanation": "Es una parte del año, como las estaciones, pero es un mes y no una estación. Las cuatro estaciones ya están completas; Enero va con lo que empieza algo."
+					},
+					{
+						"apparentCategory": "Palabras del calendario, junto a las estaciones",
+						"words": [
+							"Lunes"
+						],
+						"type": "ambiguous",
+						"explanation": "También habla del paso del tiempo, pero es un día y no una estación. Su lugar está entre los comienzos, porque abre la semana."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "Se comparó cada palabra con las cuatro categorías. Las estaciones forman un conjunto cerrado de cuatro, lo que fija a Primavera y Verano en su grupo y deja a Enero y Lunes fuera de él. Los cuatro objetos de limpieza y las cuatro prendas no se pueden intercambiar entre sí. Prólogo y Aperitivo no caben en ningún otro grupo y ayudan a descubrir la idea de comienzo. Se evitó Amanecer para no dar una cuarta palabra al señuelo de la playa. Solo Pijama se parece a una entrada ya usada (Pijamas), dentro del límite permitido."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:55:1",
+			"board": [
+				"Primavera",
+				"Bata",
+				"Escoba",
+				"Enero",
+				"Invierno",
+				"Pantuflas",
+				"Chanclas",
+				"Otoño",
+				"Trapeador",
+				"Lunes",
+				"Verano",
+				"Recogedor",
+				"Prólogo",
+				"Cubeta",
+				"Aperitivo",
+				"Pijama"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1517,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 777
+				},
+				"costUsd": 0.036975,
+				"latencyMs": 11917,
+				"requestId": "b1fbe00f-b816-46af-b197-dc59162e575f",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"PRIMAVERA",
+							"INVIERNO",
+							"OTOÑO",
+							"VERANO"
+						],
+						"category": "Estaciones del año",
+						"explanation": "Son las cuatro estaciones del año; conjunto cerrado y completo.",
+						"confidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"ESCOBA",
+							"TRAPEADOR",
+							"RECOGEDOR",
+							"CUBETA"
+						],
+						"category": "Utensilios de limpieza",
+						"explanation": "Objetos que se usan para barrer y trapear la casa.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"BATA",
+							"PANTUFLAS",
+							"CHANCLAS",
+							"PIJAMA"
+						],
+						"category": "Ropa y calzado para estar en casa",
+						"explanation": "Prendas y calzado cómodos que se usan en casa, al levantarse o al acostarse.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"ENERO",
+							"LUNES",
+							"PRÓLOGO",
+							"APERITIVO"
+						],
+						"category": "Lo que va al principio (inicios)",
+						"explanation": "Cada uno abre una secuencia: enero el año, lunes la semana, el prólogo un libro y el aperitivo una comida.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.98,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"ENERO",
+							"LUNES",
+							"PRIMAVERA",
+							"INVIERNO",
+							"OTOÑO",
+							"VERANO"
+						],
+						"apparentCategory": "Calendario / periodos de tiempo",
+						"whyRejected": "Hay seis candidatos; las cuatro estaciones forman un conjunto cerrado, y ENERO y LUNES se necesitan con PRÓLOGO y APERITIVO."
+					},
+					{
+						"words": [
+							"PRIMAVERA",
+							"ENERO",
+							"LUNES",
+							"PRÓLOGO",
+							"APERITIVO"
+						],
+						"apparentCategory": "Lo que va primero",
+						"whyRejected": "PRIMAVERA suele considerarse la primera estación, pero sin ella quedarían solo tres estaciones y ninguna otra entrada puede sustituirla."
+					},
+					{
+						"words": [
+							"ESCOBA",
+							"TRAPEADOR",
+							"RECOGEDOR",
+							"CHANCLAS"
+						],
+						"apparentCategory": "Cosas de la casa / objetos con que regaña mamá",
+						"whyRejected": "La asociación es vaga; CUBETA completa con exactitud los utensilios de limpieza y CHANCLAS hace falta en la ropa de casa."
+					},
+					{
+						"words": [
+							"ENERO",
+							"INVIERNO",
+							"ESCOBA"
+						],
+						"apparentCategory": "Año Nuevo (fecha y ritual de barrer la casa)",
+						"whyRejected": "Es solo afinidad con el tema del tablero; no hay un cuarto elemento claro ni una regla precisa."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Partición única y limpia. Detalles menores: CHANCLAS también se usa fuera de casa (playa), y en algunos calendarios la semana empieza en domingo, pero ninguno crea ambigüedad. El vocabulario es natural en México (TRAPEADOR, CUBETA, RECOGEDOR). El vínculo con Año Nuevo recae sobre todo en el grupo de inicios."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Estaciones del año",
+						"solverCategory": "Estaciones del año",
+						"solverConfidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Para limpiar el piso",
+						"solverCategory": "Utensilios de limpieza",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Para andar cómodo en casa",
+						"solverCategory": "Ropa y calzado para estar en casa",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Con ellos empieza algo",
+						"solverCategory": "Lo que va al principio (inicios)",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.98,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 757,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 5807
+				},
+				"costUsd": 0.062038,
+				"latencyMs": 7055,
+				"requestId": "41b0fc48-8f55-4f38-8a17-74e554460e8d",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 96,
+					"solutionUniqueness": 97,
+					"misdirectionQuality": 84,
+					"categoryOriginality": 74,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 97
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Strong easy-tier puzzle; all four groups can stay. The partition is unique: the seasons are a closed set, which locks PRIMAVERA and VERANO, and the blind solver found all four groups.\n\nPurple is the best group. ENERO, LUNES, PRÓLOGO and APERITIVO each open something different (the year, the week, a book, a meal), and it ties most closely to January 1. Some calendars start the week on Sunday, but LUNES is the usual first day in Mexican speech, so this causes no real doubt.\n\nThe beach trio VERANO / CUBETA / CHANCLAS is a fair near-miss across three groups with no fourth beach word. ENERO and LUNES beside the seasons, and PRIMAVERA as the 'first' season, give light, solvable overlap.\n\nOptional polish:\n1. Yellow (the four seasons) and green (cleaning tools) are very familiar sets, and their link to January 1 is looser than purple's. If you revise, freshen one of them with a more specific angle, but do not lose the closed set that secures uniqueness.\n2. CHANCLAS is the loosest member of blue because it is also worn outdoors. Keep it, since the beach decoy depends on it and the category still holds.\n3. Do not add any other beach or calendar word, as it could turn a decoy into a real fourth member."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 96,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 84,
+					"categoryOriginality": 74,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 97
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 91.9,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 10551,
+				"cacheReadInputTokens": 9305,
+				"cacheCreationInputTokens": 13647
+			},
+			"costUsd": 0.322082,
+			"latencyMs": 92343
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1284,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1104
+					},
+					"costUsd": 0.035009,
+					"latencyMs": 12812,
+					"requestId": "6c7ece17-a458-4f8c-bb97-47f823799292",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Se turnan para cambiarles el color a los árboles."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Hacen falta cuando la fiesta dejó confeti y refresco por todos lados."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Es lo que traes puesto un domingo sin planes ni visitas."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Después de cada uno queda casi todo por delante: páginas, platos o días."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1284,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1104
+		},
+		"costUsd": 0.035009,
+		"latencyMs": 12812
+	}
+}

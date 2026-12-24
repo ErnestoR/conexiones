@@ -1,0 +1,740 @@
+{
+	"id": 88,
+	"createdAt": "2026-12-24T19:02:47.683Z",
+	"runId": "2026-12-24T18-58-53Z-ludm",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "fa1a5846b0c718ca8e4cec0bfe7b9cb80ab109f543ffd874c12c46be80b5e3d1"
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 89.2,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 26708,
+			"cacheReadInputTokens": 11963,
+			"cacheCreationInputTokens": 17013
+		},
+		"costUsd": 0.672689,
+		"latencyMs": 234575
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T18:58:53.086Z",
+			"finishedAt": "2026-12-24T19:02:31.654Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 21160,
+					"cacheReadInputTokens": 5294,
+					"cacheCreationInputTokens": 7169
+				},
+				"costUsd": 0.481619,
+				"latencyMs": 186094,
+				"requestId": "68896d17-48ac-484e-9782-c0675e1109a6",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"🥜",
+					"👘",
+					"🍞",
+					"🛼",
+					"🐢",
+					"👠",
+					"🥷",
+					"🔧",
+					"🍣",
+					"🥗",
+					"🎿",
+					"🍯",
+					"🪱",
+					"🥋",
+					"💋",
+					"🩰"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Se ponen en los pies",
+						"mechanic": "Categoría visual y semántica directa",
+						"words": [
+							"👠",
+							"🩰",
+							"🛼",
+							"🎿"
+						],
+						"explanation": "El tacón, las zapatillas de ballet, el patín y los esquís se usan en los pies, ya sea para vestir, bailar, rodar o deslizarse."
+					},
+					{
+						"difficulty": "green",
+						"category": "Vienen de Japón",
+						"mechanic": "Conjunto cultural",
+						"words": [
+							"👘",
+							"🍣",
+							"🥷",
+							"🥋"
+						],
+						"explanation": "El kimono, el sushi, el ninja y el karate son parte de la cultura japonesa, y hasta sus nombres llegaron del japonés. ¿Y los cacahuates japoneses? Esos nacieron en México."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Más ___ que... (comparaciones populares)",
+						"mechanic": "Frases hechas de comparación que se completan con el nombre del dibujo",
+						"words": [
+							"🪱",
+							"🍞",
+							"🐢",
+							"🍯"
+						],
+						"explanation": "Más feliz que una LOMBRIZ, más bueno que el PAN, más lento que una TORTUGA y más dulce que la MIEL."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Se completan con una nacionalidad",
+						"mechanic": "Nombres que forman una expresión común al agregarles un gentilicio",
+						"words": [
+							"🥜",
+							"🥗",
+							"🔧",
+							"💋"
+						],
+						"explanation": "Agrega una nacionalidad después del nombre: CACAHUATES japoneses (o maní japonés), ENSALADA rusa, LLAVE inglesa y BESO francés."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Comida",
+						"words": [
+							"🍞",
+							"🍯",
+							"🥜",
+							"🥗"
+						],
+						"type": "false-group",
+						"explanation": "Pan, miel, cacahuates y ensalada son alimentos, y el sushi también. Si se juntan, se quedan sin piezas las comparaciones populares y las nacionalidades."
+					},
+					{
+						"apparentCategory": "Disciplinas y deportes que se practican",
+						"words": [
+							"🥋",
+							"🩰",
+							"🛼",
+							"🎿"
+						],
+						"type": "false-group",
+						"explanation": "Karate, ballet, patinaje y esquí parecen un grupo perfecto, pero el karate no va en los pies: hace falta entre las cosas de Japón."
+					},
+					{
+						"apparentCategory": "Para preparar un sándwich dulce",
+						"words": [
+							"🍞",
+							"🍯",
+							"🥜"
+						],
+						"type": "near-miss",
+						"explanation": "Pan, miel y cacahuates sugieren un sándwich, pero no hay mermelada, plátano ni mantequilla que complete el cuarto lugar."
+					},
+					{
+						"apparentCategory": "Artes marciales y lucha",
+						"words": [
+							"🥋",
+							"🥷",
+							"🔧"
+						],
+						"type": "near-miss",
+						"explanation": "Karate, ninja y llave (la que se aplica en la lucha) forman un trío, pero no hay una cuarta pieza de combate."
+					},
+					{
+						"apparentCategory": "Prendas del clóset",
+						"words": [
+							"👘",
+							"🥋",
+							"👠"
+						],
+						"type": "near-miss",
+						"explanation": "El kimono, el traje de karate y el tacón parecen iniciar un grupo de ropa, pero no hay otra prenda de vestir: lo demás es calzado especial o equipo deportivo."
+					},
+					{
+						"apparentCategory": "Vienen de Japón",
+						"words": [
+							"🥜"
+						],
+						"type": "ambiguous",
+						"explanation": "Los cacahuates pueden ser comida o hacer pensar en Japón por los cacahuates japoneses, pero justamente ese apellido los lleva al grupo de las nacionalidades."
+					},
+					{
+						"apparentCategory": "Se completan con una nacionalidad",
+						"words": [
+							"🍞"
+						],
+						"type": "ambiguous",
+						"explanation": "El pan puede ser francés o árabe y también es comida, pero se necesita para «más bueno que el pan»."
+					},
+					{
+						"apparentCategory": "Tortugas ninja o tortuga japonesa",
+						"words": [
+							"🐢"
+						],
+						"type": "ambiguous",
+						"explanation": "La tortuga coquetea con el ninja y con la tortuga japonesa, pero se necesita para «más lento que una tortuga»."
+					},
+					{
+						"apparentCategory": "Deportes o ropa",
+						"words": [
+							"🥋"
+						],
+						"type": "ambiguous",
+						"explanation": "El karate encaja como deporte y su traje como prenda, pero su lugar está entre las cosas de Japón."
+					},
+					{
+						"apparentCategory": "Comida",
+						"words": [
+							"🍣"
+						],
+						"type": "ambiguous",
+						"explanation": "El sushi cabe entre los alimentos, pero lo que importa aquí es su origen japonés."
+					},
+					{
+						"apparentCategory": "Herramienta suelta y muestra de cariño",
+						"words": [
+							"🔧",
+							"💋"
+						],
+						"type": "reinterpretation",
+						"explanation": "La herramienta y el beso no tienen compañeros por lo que muestran. Hay que leer sus nombres como el inicio de una expresión: llave inglesa y beso francés."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.87,
+					"editorialNotes": "El tablero tiene cinco alimentos repartidos en tres grupos, y Japón interfiere con las nacionalidades a través de los cacahuates. Pan y tortuga también aceptan una nacionalidad (pan francés, tortuga japonesa), pero son indispensables en las comparaciones, donde solo hay cuatro candidatos con frase hecha: lombriz, pan, tortuga y miel. Ningún elemento de otro grupo se pone en los pies, así que el amarillo queda fijo. La herramienta se conoce como llave inglesa o llave española según el tipo y la región; en ambos casos cumple la regla. Se reutilizan solo dos nombres o dibujos de puzzles anteriores: beso y llave (esta última con un dibujo distinto)."
+				},
+				"labels": [
+					{
+						"glyph": "🥜",
+						"label": "cacahuates"
+					},
+					{
+						"glyph": "👘",
+						"label": "kimono"
+					},
+					{
+						"glyph": "🍞",
+						"label": "pan"
+					},
+					{
+						"glyph": "🛼",
+						"label": "patín"
+					},
+					{
+						"glyph": "🐢",
+						"label": "tortuga"
+					},
+					{
+						"glyph": "👠",
+						"label": "tacón"
+					},
+					{
+						"glyph": "🥷",
+						"label": "ninja"
+					},
+					{
+						"glyph": "🔧",
+						"label": "llave"
+					},
+					{
+						"glyph": "🍣",
+						"label": "sushi"
+					},
+					{
+						"glyph": "🥗",
+						"label": "ensalada"
+					},
+					{
+						"glyph": "🎿",
+						"label": "esquís"
+					},
+					{
+						"glyph": "🍯",
+						"label": "miel"
+					},
+					{
+						"glyph": "🪱",
+						"label": "lombriz"
+					},
+					{
+						"glyph": "🥋",
+						"label": "karate"
+					},
+					{
+						"glyph": "💋",
+						"label": "beso"
+					},
+					{
+						"glyph": "🩰",
+						"label": "zapatillas"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:86:1",
+			"board": [
+				"🥗",
+				"💋",
+				"🩰",
+				"🎿",
+				"🥜",
+				"🍞",
+				"🥋",
+				"🪱",
+				"🐢",
+				"🛼",
+				"🍣",
+				"👘",
+				"👠",
+				"🥷",
+				"🔧",
+				"🍯"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2587,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 764
+				},
+				"costUsd": 0.058271,
+				"latencyMs": 20939,
+				"requestId": "7988f74f-09d9-460f-aa3b-8ad376618f84",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🩰",
+							"🎿",
+							"🛼",
+							"👠"
+						],
+						"category": "Cosas que se llevan en los pies",
+						"explanation": "Zapatillas de ballet, esquís, patín y zapato de tacón: todo se calza o se sujeta a los pies.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🥋",
+							"🍣",
+							"👘",
+							"🥷"
+						],
+						"category": "Cosas de Japón",
+						"explanation": "Karategi (uniforme de artes marciales), sushi, kimono y ninja son elementos de la cultura japonesa.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🥗",
+							"💋",
+							"🥜",
+							"🔧"
+						],
+						"category": "Se completan con un gentilicio",
+						"explanation": "Ensalada rusa, beso francés, cacahuate japonés y llave inglesa.",
+						"confidence": 0.92,
+						"estimatedDifficulty": "purple"
+					},
+					{
+						"words": [
+							"🍞",
+							"🪱",
+							"🐢",
+							"🍯"
+						],
+						"category": "Comparaciones populares (más... que...)",
+						"explanation": "Más bueno que el pan, más flaco que una lombriz, más lento que una tortuga, más dulce que la miel.",
+						"confidence": 0.8,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.88,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"🥗",
+							"🥜",
+							"🍞",
+							"🍣",
+							"🍯"
+						],
+						"apparentCategory": "Alimentos",
+						"whyRejected": "Son cinco candidatos; el sushi hace falta en Japón, y la ensalada y el cacahuate en los gentilicios. Sin ellos, el resto del tablero no se cierra."
+					},
+					{
+						"words": [
+							"🥜",
+							"🍣",
+							"👘",
+							"🥷",
+							"🥋"
+						],
+						"apparentCategory": "Japón / japonés",
+						"whyRejected": "El cacahuate japonés encaja por la expresión, no por la imagen; se necesita con ensalada rusa, beso francés y llave inglesa."
+					},
+					{
+						"words": [
+							"🍞",
+							"💋",
+							"🥗",
+							"🔧"
+						],
+						"apparentCategory": "Se completan con un gentilicio",
+						"whyRejected": "Pan francés también es válido, pero entonces el cacahuate quedaría en las comparaciones, donde no tiene una expresión establecida."
+					},
+					{
+						"words": [
+							"🐢",
+							"🥷"
+						],
+						"apparentCategory": "Tortugas ninja",
+						"whyRejected": "Es solo una pareja; no hay otras dos entradas que la completen."
+					},
+					{
+						"words": [
+							"🥋",
+							"👘",
+							"🩰",
+							"👠"
+						],
+						"apparentCategory": "Ropa y vestuario",
+						"whyRejected": "Rompe los grupos de Japón y de los pies, que son más precisos."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "🥋",
+						"reason": "El nombre exacto (karategi) es poco conocido; se dice kimono, traje de karate o de judo, y se confunde con 👘. El grupo funciona por la imagen."
+					},
+					{
+						"word": "🪱",
+						"reason": "Puede leerse como gusano o lombriz; la comparación depende de leer lombriz."
+					},
+					{
+						"word": "🥜",
+						"reason": "Se llama maní en gran parte de Latinoamérica; cacahuate japonés es una expresión sobre todo mexicana."
+					}
+				],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"🪱"
+						],
+						"reason": "Más flaco que una lombriz se entiende, pero es menos fija que las otras tres comparaciones."
+					}
+				],
+				"invalidCategories": [],
+				"notes": "Pan (pan francés) es la ambigüedad principal, pero el tablero se resuelve por eliminación. La llave inglesa es natural, aunque en México también se dice llave perica o perico. Las artes marciales no son exclusivas de Japón, pero el uniforme mostrado es de origen japonés."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Se ponen en los pies",
+						"solverCategory": "Cosas que se llevan en los pies",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Vienen de Japón",
+						"solverCategory": "Cosas de Japón",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Se completan con una nacionalidad",
+						"solverCategory": "Se completan con un gentilicio",
+						"solverConfidence": 0.92,
+						"estimatedDifficulty": "purple"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Más ___ que... (comparaciones populares)",
+						"solverCategory": "Comparaciones populares (más... que...)",
+						"solverConfidence": 0.8,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "blue",
+						"words": [
+							"🪱"
+						],
+						"reason": "Más flaco que una lombriz se entiende, pero es menos fija que las otras tres comparaciones."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "green",
+						"words": [
+							"🥋"
+						],
+						"reason": "El nombre exacto (karategi) es poco conocido; se dice kimono, traje de karate o de judo, y se confunde con 👘. El grupo funciona por la imagen."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "blue",
+						"words": [
+							"🪱"
+						],
+						"reason": "Puede leerse como gusano o lombriz; la comparación depende de leer lombriz."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"🥜"
+						],
+						"reason": "Se llama maní en gran parte de Latinoamérica; cacahuate japonés es una expresión sobre todo mexicana."
+					}
+				],
+				"solverConfidence": 0.88,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1311,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 7560
+				},
+				"costUsd": 0.087142,
+				"latencyMs": 11514,
+				"requestId": "10f6658d-b50e-4871-8759-54cc42da086f",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 87,
+					"solutionUniqueness": 93,
+					"misdirectionQuality": 86,
+					"categoryOriginality": 82,
+					"difficultyProgression": 89,
+					"vocabularyAccessibility": 90
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Strong medium puzzle; all four groups can be kept.\n\nUniqueness: 🍞 also fits purple («pan francés»), but swapping it out would leave 🥜 in the comparisons, where it has no set phrase. 🥜 also leans toward Japan («cacahuates japoneses»), but no Japan tile can then move to another group. The partition is therefore unique.\n\nMisdirection: the five foods across three groups, the 🥋🩰🛼🎿 sports set and the pull between Japan and the nationalities are fair, convincing decoys. The declared trio 🥋🥷🔧 (wrestling «llave») is weaker but harmless.\n\nOptional polish:\n1) Blue, 🪱: the most fixed form is «feliz como una lombriz»; «más feliz que una lombriz» is understandable and natural enough, but it is the loosest of the four. The picture can also be read as «gusano». If you revise, a tile with a firmer «más ___ que» phrase would tighten the group, for example 🫏-type «más terco que una mula», but only if the glyph is available in the font and reads clearly.\n2) Green, 🥋: the picture shows the uniform, so «traje de karate» is a more natural label than «karate». Many players will also call it «kimono», which does no harm because both tiles belong to the same group.\n3) Purple, 🥜 and 🔧: keep the «maní japonés» note, and mention in the explanation that 🔧 is also called «llave española» or «llave perica» depending on region and type. «Ensalada rusa», «beso francés» and «llave inglesa» carry the pattern on their own, so the regional flavor of «cacahuates japoneses» is within the tier rules."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 87,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 86,
+					"categoryOriginality": 82,
+					"difficultyProgression": 89,
+					"vocabularyAccessibility": 90
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 89.2,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 25058,
+				"cacheReadInputTokens": 9516,
+				"cacheCreationInputTokens": 15493
+			},
+			"costUsd": 0.627032,
+			"latencyMs": 218547
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1650,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1520
+					},
+					"costUsd": 0.045657,
+					"latencyMs": 16028,
+					"requestId": "0fbb57a3-8a26-42c5-ba78-71eebc0471cd",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "La primera vez que los usas, lo difícil es mantener el equilibrio."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Nacieron al otro lado del Pacífico, donde saludan con una reverencia."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Tu abuela seguro los menciona para exagerar cómo es alguien."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "A sus nombres les falta un apellido, y ese apellido tiene pasaporte."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1650,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1520
+		},
+		"costUsd": 0.045657,
+		"latencyMs": 16028
+	}
+}

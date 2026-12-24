@@ -1,0 +1,619 @@
+{
+	"id": 60,
+	"createdAt": "2026-12-24T18:27:19.826Z",
+	"runId": "2026-12-24T18-25-16Z-u99r",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 90.8,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 14242,
+			"cacheReadInputTokens": 10581,
+			"cacheCreationInputTokens": 14213
+		},
+		"costUsd": 0.400692,
+		"latencyMs": 123132
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T18:25:16.676Z",
+			"finishedAt": "2026-12-24T18:27:03.577Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 10057,
+					"cacheReadInputTokens": 3912,
+					"cacheCreationInputTokens": 7311
+				},
+				"costUsd": 0.260418,
+				"latencyMs": 85915,
+				"requestId": "b36f8329-944d-4c4e-880e-c427875c1241",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"Pesas",
+					"Cantina",
+					"Aire",
+					"Manada",
+					"Karaoke",
+					"Barra",
+					"Banco",
+					"Vuelo",
+					"Caída",
+					"Enjambre",
+					"Sospechas",
+					"Disco",
+					"Rebaño",
+					"Polvo",
+					"Casino",
+					"Lucha"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Lugares para salir de noche",
+						"mechanic": "Categoría semántica accesible, con una palabra de doble significado",
+						"words": [
+							"Cantina",
+							"Karaoke",
+							"Casino",
+							"Disco"
+						],
+						"explanation": "Son lugares clásicos de la vida nocturna. Disco no es aquí el de música ni el de las pesas, sino la discoteca."
+					},
+					{
+						"difficulty": "green",
+						"category": "Grupos de animales",
+						"mechanic": "Sustantivos colectivos, con un significado secundario",
+						"words": [
+							"Manada",
+							"Rebaño",
+							"Enjambre",
+							"Banco"
+						],
+						"explanation": "Manada de lobos, rebaño de ovejas, enjambre de abejas y banco de peces."
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ libre",
+						"mechanic": "Completar una expresión común con la palabra que falta después",
+						"words": [
+							"Barra",
+							"Lucha",
+							"Caída",
+							"Aire"
+						],
+						"explanation": "Barra libre, lucha libre, caída libre y aire libre."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Levantar ___",
+						"mechanic": "Completar una expresión con el verbo que falta antes, en sentido literal y figurado",
+						"words": [
+							"Pesas",
+							"Sospechas",
+							"Vuelo",
+							"Polvo"
+						],
+						"explanation": "Levantar pesas, levantar sospechas, levantar vuelo y levantar polvo: el mismo verbo, cuatro maneras distintas de levantar."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "En el gimnasio",
+						"words": [
+							"Pesas",
+							"Barra",
+							"Disco",
+							"Banco"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro son equipo de gimnasio, pero cada uno pertenece a un grupo distinto. Elegirlos juntos deja los cuatro grupos incompletos."
+					},
+					{
+						"apparentCategory": "___ libre, con Vuelo",
+						"words": [
+							"Vuelo",
+							"Caída",
+							"Lucha",
+							"Aire"
+						],
+						"type": "false-group",
+						"explanation": "También existe el vuelo libre, pero si Vuelo se usa aquí, Barra se queda sin grupo y a Levantar ___ le falta una palabra."
+					},
+					{
+						"apparentCategory": "Paracaidismo y aviación",
+						"words": [
+							"Aire",
+							"Vuelo",
+							"Caída"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres hacen pensar en volar o en lanzarse de un avión, pero no hay una cuarta palabra clara. Vuelo va con Levantar ___ y las otras dos con ___ libre."
+					},
+					{
+						"apparentCategory": "Una noche en el bar",
+						"words": [
+							"Barra",
+							"Cantina",
+							"Karaoke"
+						],
+						"type": "near-miss",
+						"explanation": "La barra encaja en el ambiente de cantina y karaoke, pero es parte de un bar y no un lugar para salir. Su sitio está en barra libre."
+					},
+					{
+						"apparentCategory": "Bar, gimnasio o expresión con libre",
+						"words": [
+							"Barra"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser la del bar, la del gimnasio o la barra libre de una fiesta."
+					},
+					{
+						"apparentCategory": "Dinero, asiento, gimnasio o peces",
+						"words": [
+							"Banco"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser la institución financiera, un asiento, el banco para hacer ejercicio o un grupo de peces."
+					},
+					{
+						"apparentCategory": "Música, gimnasio o discoteca",
+						"words": [
+							"Disco"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser un álbum, el peso que se pone en la barra o el lugar para ir a bailar."
+					},
+					{
+						"apparentCategory": "Avión, ___ libre o Levantar ___",
+						"words": [
+							"Vuelo"
+						],
+						"type": "ambiguous",
+						"explanation": "Sugiere un viaje en avión y también funciona con libre, pero hace falta para completar levantar vuelo."
+					},
+					{
+						"apparentCategory": "Establecimientos",
+						"words": [
+							"Banco",
+							"Casino",
+							"Cantina"
+						],
+						"type": "red-herring",
+						"explanation": "Los tres pueden ser locales a los que entra el público, pero nadie sale de noche al banco: aquí es un grupo de peces."
+					},
+					{
+						"apparentCategory": "Banco como institución financiera",
+						"words": [
+							"Banco"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece un lugar para guardar dinero, pero hay que leerlo como sustantivo colectivo: banco de peces."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.92,
+					"editorialNotes": "El señuelo principal es el gimnasio: Pesas, Barra, Disco y Banco forman un conjunto convincente, pero cada palabra pertenece a un grupo distinto. El cruce más delicado es Vuelo, que también admite libre. La solución sigue siendo única porque Barra, Lucha, Caída y Aire no forman una expresión natural directamente después de levantar, así que Vuelo es indispensable en el grupo morado. Banco no es un lugar para salir de noche y Barra no es un establecimiento, por lo que ninguno puede entrar en el amarillo. No se usan regionalismos ni transformaciones de letras."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:60:1",
+			"board": [
+				"Polvo",
+				"Casino",
+				"Aire",
+				"Banco",
+				"Cantina",
+				"Enjambre",
+				"Sospechas",
+				"Disco",
+				"Caída",
+				"Manada",
+				"Rebaño",
+				"Barra",
+				"Vuelo",
+				"Lucha",
+				"Karaoke",
+				"Pesas"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1634,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 736
+				},
+				"costUsd": 0.038987,
+				"latencyMs": 12691,
+				"requestId": "65a0a019-3edd-4a7f-b483-6991542b742e",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"CASINO",
+							"CANTINA",
+							"DISCO",
+							"KARAOKE"
+						],
+						"category": "Lugares para salir de noche",
+						"explanation": "Establecimientos de entretenimiento nocturno; DISCO es la forma corta de discoteca.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"BANCO",
+							"ENJAMBRE",
+							"MANADA",
+							"REBAÑO"
+						],
+						"category": "Grupos de animales",
+						"explanation": "Sustantivos colectivos: banco de peces, enjambre de abejas, manada de lobos, rebaño de ovejas.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"AIRE",
+							"CAÍDA",
+							"LUCHA",
+							"BARRA"
+						],
+						"category": "___ libre",
+						"explanation": "Aire libre, caída libre, lucha libre, barra libre.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"POLVO",
+							"SOSPECHAS",
+							"VUELO",
+							"PESAS"
+						],
+						"category": "Levantar ___",
+						"explanation": "Levantar polvo, levantar sospechas, levantar (el) vuelo, levantar pesas.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.96,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"BANCO",
+							"DISCO",
+							"BARRA",
+							"PESAS"
+						],
+						"apparentCategory": "Equipo de gimnasio",
+						"whyRejected": "Deja solo tres colectivos animales, tres lugares nocturnos, tres entradas con «libre» y tres con «levantar»; no hay partición completa."
+					},
+					{
+						"words": [
+							"CASINO",
+							"CANTINA",
+							"DISCO",
+							"KARAOKE",
+							"BARRA"
+						],
+						"apparentCategory": "Lugares nocturnos o de copas",
+						"whyRejected": "BARRA es parte de un bar más que un establecimiento, y se necesita para «barra libre»."
+					},
+					{
+						"words": [
+							"AIRE",
+							"CAÍDA",
+							"LUCHA",
+							"VUELO"
+						],
+						"apparentCategory": "___ libre",
+						"whyRejected": "«Vuelo libre» existe, pero «levantar» necesita VUELO: BARRA no encaja naturalmente con polvo, sospechas y pesas."
+					},
+					{
+						"words": [
+							"AIRE",
+							"VUELO",
+							"CAÍDA",
+							"POLVO"
+						],
+						"apparentCategory": "Cosas relacionadas con el aire o volar",
+						"whyRejected": "Asociación vaga, sin una regla precisa, y rompe los grupos de «libre» y «levantar»."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"VUELO"
+						],
+						"reason": "Detalle menor: se dice tanto «levantar vuelo» como «levantar el vuelo»; en México también es muy común «alzar el vuelo». Sigue siendo natural."
+					}
+				],
+				"invalidCategories": [],
+				"notes": "VUELO admite «libre» y «levantar», pero la partición es única porque BARRA solo encaja bien con «libre». BANCO como grupo de peces es estándar, aunque también se usa «cardumen» en Latinoamérica. KARAOKE designa tanto la actividad como el local."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Lugares para salir de noche",
+						"solverCategory": "Lugares para salir de noche",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Grupos de animales",
+						"solverCategory": "Grupos de animales",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ libre",
+						"solverCategory": "___ libre",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Levantar ___",
+						"solverCategory": "Levantar ___",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "purple",
+						"words": [
+							"VUELO"
+						],
+						"reason": "Detalle menor: se dice tanto «levantar vuelo» como «levantar el vuelo»; en México también es muy común «alzar el vuelo». Sigue siendo natural."
+					}
+				],
+				"solverConfidence": 0.96,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 948,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 5006
+				},
+				"costUsd": 0.05945,
+				"latencyMs": 8279,
+				"requestId": "a1143531-a9db-443f-95e8-9af1863bb923",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 91,
+					"misdirectionQuality": 88,
+					"categoryOriginality": 76,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 97
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups; no replacement is required. The gym decoy (PESAS, BARRA, DISCO, BANCO) is excellent: a natural false group of four that takes one word from each intended group. VUELO adds a fair second trap through \"vuelo libre\".\n\nUniqueness: the closest alternative swaps VUELO into \"___ libre\" and BARRA into \"Levantar ___\". It fails because \"levantar barra\" is not a set phrase alongside \"levantar polvo\", \"levantar sospechas\" and \"levantar pesas\". BARRA is also part of a bar, not a night-out venue, so it does not belong in yellow.\n\nLinguistic flag on VUELO: minor and not disqualifying. \"Levantar vuelo\" is natural and widely recognized, even though \"levantar el vuelo\" and \"alzar el vuelo\" are also common.\n\nOptional polish only:\n1. BANCO as a group of fish is standard, though \"cardumen\" is common in Latin America. Keep \"banco de peces\" explicit in the explanation.\n2. Collective animal nouns and \"___ libre\" are familiar Connections-style categories, and blue and purple are both fill-in expressions. In future puzzles, vary one of them with a secondary-meaning or \"also something else\" group.\n3. The \"Paracaidismo y aviación\" trio (AIRE, VUELO, CAÍDA) is weaker than the other decoys, but it does no harm."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 88,
+					"categoryOriginality": 76,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 97
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 90.8,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 12639,
+				"cacheReadInputTokens": 8134,
+				"cacheCreationInputTokens": 13053
+			},
+			"costUsd": 0.358855,
+			"latencyMs": 106885
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1603,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1160
+					},
+					"costUsd": 0.041837,
+					"latencyMs": 16247,
+					"requestId": "5957da2c-1d27-4b04-8747-f034d888e36c",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Llegas con amigos un viernes y, cuando ves la hora, ya amaneció."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Del campo al fondo del mar, hay quienes nunca andan por su cuenta."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Les falta la palabra que esperas ver en un taxi cuando tienes prisa."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Van con el mismo verbo que la mano cuando quieres hablar en clase."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1603,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1160
+		},
+		"costUsd": 0.041837,
+		"latencyMs": 16247
+	}
+}

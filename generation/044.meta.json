@@ -1,0 +1,543 @@
+{
+	"id": 44,
+	"createdAt": "2026-12-24T17:35:04.110Z",
+	"runId": "2026-12-24T17-32-40Z-uj01",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 16273,
+			"cacheReadInputTokens": 8413,
+			"cacheCreationInputTokens": 7629
+		},
+		"costUsd": 0.388198,
+		"latencyMs": 143101
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T17:32:40.989Z",
+			"finishedAt": "2026-12-24T17:34:51.689Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 13606,
+					"cacheReadInputTokens": 3912,
+					"cacheCreationInputTokens": 5691
+				},
+				"costUsd": 0.318438,
+				"latencyMs": 119995,
+				"requestId": "c1c0c9a6-ed45-4c85-a7ca-3697011ff574",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"Vista",
+					"Director",
+					"Olfato",
+					"Extra",
+					"Tacto",
+					"Reunión",
+					"Pico",
+					"Claqueta",
+					"Libre",
+					"Oído",
+					"Guion",
+					"Venta",
+					"Camarógrafo",
+					"Feliz",
+					"Partida",
+					"Gusto"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Sentidos",
+						"mechanic": "Categoría semántica con un quinto miembro que pertenece a otro grupo",
+						"words": [
+							"Tacto",
+							"Olfato",
+							"Gusto",
+							"Oído"
+						],
+						"explanation": "Son cuatro de los cinco sentidos. El quinto, la vista, está en el tablero, pero hace falta en otro grupo."
+					},
+					{
+						"difficulty": "green",
+						"category": "En el rodaje de una película",
+						"mechanic": "Personas y objetos que comparten un mismo contexto",
+						"words": [
+							"Director",
+							"Claqueta",
+							"Camarógrafo",
+							"Guion"
+						],
+						"explanation": "Todos se encuentran en un set de filmación: quien dirige, quien graba, la claqueta que marca cada toma y el guion que se sigue."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Hora ___",
+						"mechanic": "Completar una expresión común",
+						"words": [
+							"Pico",
+							"Feliz",
+							"Libre",
+							"Extra"
+						],
+						"explanation": "Hora pico (la del tráfico), hora feliz (la de las promociones en el bar), hora libre (la que queda sin clase) y hora extra (la que se trabaja de más)."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Punto de ___",
+						"mechanic": "Completar una expresión común que cambia el sentido de cada palabra",
+						"words": [
+							"Vista",
+							"Partida",
+							"Venta",
+							"Reunión"
+						],
+						"explanation": "Punto de vista (opinión), punto de partida (inicio), punto de venta (donde se cobra) y punto de reunión (el del letrero verde en los simulacros)."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Los cinco sentidos",
+						"words": [
+							"Vista",
+							"Tacto",
+							"Olfato",
+							"Oído"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro son sentidos, pero hay cinco en el tablero. Si se usa Vista aquí, Gusto queda suelto y «Punto de ___» se queda sin su cuarta palabra."
+					},
+					{
+						"apparentCategory": "En el rodaje de una película",
+						"words": [
+							"Extra",
+							"Director",
+							"Camarógrafo",
+							"Claqueta"
+						],
+						"type": "false-group",
+						"explanation": "Un extra también está en un rodaje, pero sin esa palabra «Hora ___» se queda con solo tres miembros, y Guion no tiene otro lugar."
+					},
+					{
+						"apparentCategory": "Personas que participan en una película",
+						"words": [
+							"Director",
+							"Camarógrafo",
+							"Extra"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres pueden ser personas de un rodaje, pero falta una cuarta, como actor o productor. El grupo verde mezcla personas y objetos, y Extra va con «Hora ___»."
+					},
+					{
+						"apparentCategory": "En una empresa",
+						"words": [
+							"Director",
+							"Reunión",
+							"Venta"
+						],
+						"type": "near-miss",
+						"explanation": "Suenan a mundo de los negocios, pero no hay una cuarta palabra clara, como gerente u oficina. Director va al rodaje; Reunión y Venta completan «Punto de ___»."
+					},
+					{
+						"apparentCategory": "Sentidos o «Punto de ___»",
+						"words": [
+							"Vista"
+						],
+						"type": "ambiguous",
+						"explanation": "Es uno de los cinco sentidos, pero también completa «punto de vista»."
+					},
+					{
+						"apparentCategory": "Rodaje, trabajo u «Hora ___»",
+						"words": [
+							"Extra"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser una persona que aparece al fondo de una escena, algo adicional o el complemento de «hora extra»."
+					},
+					{
+						"apparentCategory": "Cine o empresa",
+						"words": [
+							"Director"
+						],
+						"type": "ambiguous",
+						"explanation": "Hay directores de cine, de empresa, de escuela y de orquesta. Aquí se trata del que dirige la película."
+					},
+					{
+						"apparentCategory": "Juego, despedida o «Punto de ___»",
+						"words": [
+							"Partida"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser una partida de ajedrez o el momento de irse, pero aquí completa «punto de partida»."
+					},
+					{
+						"apparentCategory": "Parte de un ave, cima o herramienta",
+						"words": [
+							"Pico"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece un sustantivo concreto, pero debe leerse como parte de la expresión «hora pico»."
+					},
+					{
+						"apparentCategory": "Tiempo ___",
+						"words": [
+							"Libre",
+							"Extra"
+						],
+						"type": "red-herring",
+						"explanation": "«Tiempo libre» y «tiempo extra» son expresiones comunes que acercan a la idea correcta, pero Pico y Feliz solo funcionan con «Hora»."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "Hay cinco candidatos para los sentidos y cinco para el rodaje. Vista y Extra son las palabras clave: solo Vista puede completar «Punto de ___» y solo Extra puede completar «Hora ___», así que la solución queda fija. Se descartó Doble para el grupo del rodaje porque «horas dobles» podía abrir una solución alternativa. Las dos expresiones no se confunden entre sí, pues una lleva «de» y la otra no. No hay regionalismos difíciles ni juegos de letras, y no se reutiliza ninguna palabra de la lista de entradas anteriores."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:44:1",
+			"board": [
+				"Vista",
+				"Tacto",
+				"Feliz",
+				"Libre",
+				"Reunión",
+				"Guion",
+				"Venta",
+				"Olfato",
+				"Pico",
+				"Claqueta",
+				"Partida",
+				"Director",
+				"Oído",
+				"Extra",
+				"Gusto",
+				"Camarógrafo"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1393,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 742
+				},
+				"costUsd": 0.034215,
+				"latencyMs": 10686,
+				"requestId": "feb7c3aa-ca3f-4d37-b801-2808f91a43fa",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"TACTO",
+							"OLFATO",
+							"OÍDO",
+							"GUSTO"
+						],
+						"category": "Sentidos del cuerpo",
+						"explanation": "Son cuatro de los cinco sentidos; el quinto, VISTA, se necesita en «Punto de ___».",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"GUION",
+							"CLAQUETA",
+							"DIRECTOR",
+							"CAMARÓGRAFO"
+						],
+						"category": "Elementos de un rodaje de cine",
+						"explanation": "Personas y objetos presentes en una filmación.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"FELIZ",
+							"LIBRE",
+							"PICO",
+							"EXTRA"
+						],
+						"category": "Hora ___",
+						"explanation": "Hora feliz, hora libre, hora pico y hora extra.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"VISTA",
+							"REUNIÓN",
+							"VENTA",
+							"PARTIDA"
+						],
+						"category": "Punto de ___",
+						"explanation": "Punto de vista, punto de reunión, punto de venta y punto de partida.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.98,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"VISTA",
+							"TACTO",
+							"OLFATO",
+							"OÍDO",
+							"GUSTO"
+						],
+						"apparentCategory": "Los cinco sentidos",
+						"whyRejected": "Hay cinco candidatos; VISTA es la única que completa «Punto de ___» junto con REUNIÓN, VENTA y PARTIDA."
+					},
+					{
+						"words": [
+							"GUION",
+							"CLAQUETA",
+							"DIRECTOR",
+							"CAMARÓGRAFO",
+							"EXTRA"
+						],
+						"apparentCategory": "Cine / rodaje",
+						"whyRejected": "Hay cinco candidatos; EXTRA es necesaria para completar «Hora ___» con FELIZ, LIBRE y PICO."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Partición única: VISTA y EXTRA son las palabras puente y ambas quedan forzadas. «Hora libre» es algo menos fija que las demás, pero natural. «Hora pico» es propia de Latinoamérica (en España, «hora punta»), adecuada al registro. El grupo de cine mezcla personas y objetos, pero la regla se sostiene."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Sentidos",
+						"solverCategory": "Sentidos del cuerpo",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "En el rodaje de una película",
+						"solverCategory": "Elementos de un rodaje de cine",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Hora ___",
+						"solverCategory": "Hora ___",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Punto de ___",
+						"solverCategory": "Punto de ___",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.98,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 14999,
+				"cacheReadInputTokens": 5966,
+				"cacheCreationInputTokens": 6433
+			},
+			"costUsd": 0.352653,
+			"latencyMs": 130681
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1274,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1196
+					},
+					"costUsd": 0.035545,
+					"latencyMs": 12420,
+					"requestId": "32ef7c5a-4c12-48bc-ac38-bc6c0b0237ea",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Siguen funcionando aunque cierres los ojos."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Hacen posible lo que disfrutas con palomitas, pero no salen en pantalla."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "A todas les falta algo que cabe veinticuatro veces en un día."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Delante les faltan dos palabras, y la primera flota sobre la i."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1274,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1196
+		},
+		"costUsd": 0.035545,
+		"latencyMs": 12420
+	}
+}

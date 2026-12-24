@@ -1,0 +1,497 @@
+{
+	"id": 43,
+	"createdAt": "2026-12-24T17:32:37.587Z",
+	"runId": "2026-12-24T17-30-55Z-zfu5",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "3496486883b483e498301706d559c6a33b3530d6c7f498338d02b3ce2ae250fd"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 10,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 20
+			},
+			"misdirection": {
+				"nearMiss": 1,
+				"falseGroup": 0,
+				"ambiguous": 2,
+				"reinterpretation": 0,
+				"crossGroup": 1
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50,
+					"difficultyProgression": 60,
+					"vocabularyAccessibility": 70
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 11796,
+			"cacheReadInputTokens": 8714,
+			"cacheCreationInputTokens": 7391
+		},
+		"costUsd": 0.296815,
+		"latencyMs": 101859
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T17:30:55.707Z",
+			"finishedAt": "2026-12-24T17:32:27.679Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 9271,
+					"cacheReadInputTokens": 4213,
+					"cacheCreationInputTokens": 5563
+				},
+				"costUsd": 0.230775,
+				"latencyMs": 80572,
+				"requestId": "2c473037-4d4b-4cfd-99e4-0f0791777cfe",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Trompo",
+					"Nube",
+					"Baile",
+					"Manguera",
+					"Aterrizaje",
+					"Tornado",
+					"Fuente",
+					"Constelación",
+					"Avión",
+					"Regadera",
+					"Carreras",
+					"Ventilador",
+					"Lluvia",
+					"Carrusel",
+					"Fuegos artificiales",
+					"Patinaje"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Se ven en el cielo",
+						"mechanic": "Categoría semántica: cosas que miramos hacia arriba",
+						"words": [
+							"Nube",
+							"Avión",
+							"Constelación",
+							"Fuegos artificiales"
+						],
+						"explanation": "Para ver cualquiera de estas cosas hay que levantar la mirada al cielo, de día o de noche."
+					},
+					{
+						"difficulty": "green",
+						"category": "Cosas que te mojan",
+						"mechanic": "Característica compartida: su agua te puede mojar",
+						"words": [
+							"Lluvia",
+							"Manguera",
+							"Regadera",
+							"Fuente"
+						],
+						"explanation": "De las cuatro sale o cae agua: si te acercas o te pones debajo, terminas mojado."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Cosas que giran",
+						"mechanic": "Característica compartida: el movimiento",
+						"words": [
+							"Trompo",
+							"Ventilador",
+							"Carrusel",
+							"Tornado"
+						],
+						"explanation": "Un juguete, un aparato, un juego de feria y un fenómeno del clima que funcionan o se mueven dando vueltas."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Pista de ___",
+						"mechanic": "Completar una expresión muy común",
+						"words": [
+							"Baile",
+							"Aterrizaje",
+							"Carreras",
+							"Patinaje"
+						],
+						"explanation": "Pista de baile, pista de aterrizaje, pista de carreras y pista de patinaje."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "El clima",
+						"words": [
+							"Nube",
+							"Lluvia",
+							"Tornado"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres recuerdan el pronóstico del tiempo, pero no hay una cuarta: la nube se ve en el cielo, la lluvia moja y el tornado gira."
+					},
+					{
+						"apparentCategory": "Se ven en el cielo",
+						"words": [
+							"Lluvia"
+						],
+						"type": "ambiguous",
+						"explanation": "La lluvia cae del cielo y parece ir con la nube, pero hace falta junto a la manguera, la regadera y la fuente para completar las cosas que te mojan."
+					},
+					{
+						"apparentCategory": "Cosas de aviones",
+						"words": [
+							"Aterrizaje"
+						],
+						"type": "ambiguous",
+						"explanation": "Hace pensar de inmediato en el avión, pero es una acción y no algo que se mira en el cielo; completa la expresión «pista de aterrizaje»."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "Vocabulario cotidiano y cuatro grupos fáciles de nombrar. El único trío engañoso, el del clima, reparte una palabra en cada uno de tres grupos y no tiene cuarta. «Regadera» funciona en sus dos sentidos, el de la ducha y el de regar plantas, porque ambos mojan. Se descartó «Helicóptero» porque sus hélices giran y permitía intercambiarlo con «Tornado»; con «Avión» no ocurre. También se descartaron «Ola» y «Eclipse» para no ofrecer un cuarto fenómeno natural. Si «Lluvia» o «Tornado» se mueven al grupo del cielo, su grupo original se queda con tres palabras y ninguna otra lo completa. Solo «Avión» aparece en la lista de palabras ya usadas."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:43:1",
+			"board": [
+				"Patinaje",
+				"Lluvia",
+				"Aterrizaje",
+				"Tornado",
+				"Constelación",
+				"Baile",
+				"Ventilador",
+				"Nube",
+				"Fuente",
+				"Trompo",
+				"Manguera",
+				"Carreras",
+				"Avión",
+				"Carrusel",
+				"Fuegos artificiales",
+				"Regadera"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1514,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 762
+				},
+				"costUsd": 0.036795,
+				"latencyMs": 11380,
+				"requestId": "2efce527-d870-4b4b-8b83-059b60655b63",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"PATINAJE",
+							"ATERRIZAJE",
+							"BAILE",
+							"CARRERAS"
+						],
+						"category": "Pista de ___",
+						"explanation": "Todas completan una expresión común: pista de patinaje, de aterrizaje, de baile, de carreras.",
+						"confidence": 0.99,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"TORNADO",
+							"VENTILADOR",
+							"TROMPO",
+							"CARRUSEL"
+						],
+						"category": "Cosas que giran",
+						"explanation": "El giro sobre un eje es característico de las cuatro.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"LLUVIA",
+							"FUENTE",
+							"MANGUERA",
+							"REGADERA"
+						],
+						"category": "Cosas de las que cae o sale agua",
+						"explanation": "En todas el agua cae o sale en chorros o gotas.",
+						"confidence": 0.93,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"CONSTELACIÓN",
+							"NUBE",
+							"AVIÓN",
+							"FUEGOS ARTIFICIALES"
+						],
+						"category": "Cosas que se ven en el cielo",
+						"explanation": "Las cuatro se observan al mirar hacia el cielo.",
+						"confidence": 0.94,
+						"estimatedDifficulty": "yellow"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.95,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"LLUVIA",
+							"TORNADO",
+							"NUBE"
+						],
+						"apparentCategory": "Fenómenos meteorológicos",
+						"whyRejected": "Solo hay tres entradas claras; TORNADO se necesita entre las cosas que giran."
+					},
+					{
+						"words": [
+							"AVIÓN",
+							"ATERRIZAJE",
+							"NUBE"
+						],
+						"apparentCategory": "Aviación o vuelo",
+						"whyRejected": "No hay una cuarta entrada clara y ATERRIZAJE se necesita para «pista de ___»."
+					},
+					{
+						"words": [
+							"CARRUSEL",
+							"FUEGOS ARTIFICIALES",
+							"BAILE",
+							"TROMPO"
+						],
+						"apparentCategory": "Feria o fiesta",
+						"whyRejected": "Asociación vaga; deja incompletos los grupos de pista, giro y cielo."
+					},
+					{
+						"words": [
+							"NUBE",
+							"LLUVIA",
+							"FUENTE",
+							"MANGUERA",
+							"REGADERA"
+						],
+						"apparentCategory": "Cosas que sueltan agua",
+						"whyRejected": "Son cinco candidatas; NUBE encaja mejor en el cielo, y LLUVIA es agua que cae más que un objeto visible en el cielo."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Tablero limpio y vocabulario natural en México. Única ambigüedad leve: intercambiar LLUVIA y NUBE entre agua y cielo, pero la partición resultante es claramente menos defendible. LLUVIA es algo distinta de las otras tres del grupo de agua, pues es el agua misma y no una fuente u objeto que la expulsa; conviene una redacción amplia de la categoría."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "purple",
+						"category": "Pista de ___",
+						"solverCategory": "Pista de ___",
+						"solverConfidence": 0.99,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Cosas que giran",
+						"solverCategory": "Cosas que giran",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "green",
+						"category": "Cosas que te mojan",
+						"solverCategory": "Cosas de las que cae o sale agua",
+						"solverConfidence": 0.93,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Se ven en el cielo",
+						"solverCategory": "Cosas que se ven en el cielo",
+						"solverConfidence": 0.94,
+						"estimatedDifficulty": "yellow"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.95,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 10785,
+				"cacheReadInputTokens": 6267,
+				"cacheCreationInputTokens": 6325
+			},
+			"costUsd": 0.26757,
+			"latencyMs": 91952
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1011,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1066
+					},
+					"costUsd": 0.029245,
+					"latencyMs": 9907,
+					"requestId": "afdd0775-0ac9-4b20-9959-7344626cc59d",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Alguien los señala con el dedo y todos levantan la cabeza."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Si te acercas de más, vas a necesitar una toalla."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Imagínate encima de uno: al bajar, caminarías en zigzag."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Les falta una palabra que cualquier detective anda buscando."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1011,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1066
+		},
+		"costUsd": 0.029245,
+		"latencyMs": 9907
+	}
+}

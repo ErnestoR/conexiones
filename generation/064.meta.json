@@ -1,0 +1,486 @@
+{
+	"id": 64,
+	"createdAt": "2026-12-24T18:41:14.404Z",
+	"runId": "2026-12-24T18-39-38Z-466b",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "3496486883b483e498301706d559c6a33b3530d6c7f498338d02b3ce2ae250fd"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 10,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 20
+			},
+			"misdirection": {
+				"nearMiss": 1,
+				"falseGroup": 0,
+				"ambiguous": 2,
+				"reinterpretation": 0,
+				"crossGroup": 1
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50,
+					"difficultyProgression": 60,
+					"vocabularyAccessibility": 70
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 11183,
+			"cacheReadInputTokens": 8714,
+			"cacheCreationInputTokens": 9460
+		},
+		"costUsd": 0.301107,
+		"latencyMs": 95909
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T18:39:38.470Z",
+			"finishedAt": "2026-12-24T18:41:03.482Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 8685,
+					"cacheReadInputTokens": 4213,
+					"cacheCreationInputTokens": 7688
+				},
+				"costUsd": 0.236055,
+				"latencyMs": 73730,
+				"requestId": "87b7a151-5791-4604-bb96-09d7fd5c8309",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Castillo",
+					"Espera",
+					"Pino",
+					"Hamaca",
+					"Compras",
+					"Palmera",
+					"Cuna",
+					"Iglú",
+					"Roble",
+					"Columpio",
+					"Mansión",
+					"Invitados",
+					"Mecedora",
+					"Deseos",
+					"Eucalipto",
+					"Palacio"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Árboles",
+						"mechanic": "Categoría semántica concreta",
+						"words": [
+							"Pino",
+							"Roble",
+							"Palmera",
+							"Eucalipto"
+						],
+						"explanation": "Pino, roble, palmera y eucalipto son árboles muy conocidos."
+					},
+					{
+						"difficulty": "green",
+						"category": "Tipos de vivienda",
+						"mechanic": "Categoría semántica concreta",
+						"words": [
+							"Castillo",
+							"Iglú",
+							"Mansión",
+							"Palacio"
+						],
+						"explanation": "Todos son construcciones donde vive gente, desde un iglú de hielo hasta el palacio de un rey."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Se mecen",
+						"mechanic": "Característica compartida",
+						"words": [
+							"Hamaca",
+							"Columpio",
+							"Mecedora",
+							"Cuna"
+						],
+						"explanation": "Los cuatro son objetos que van y vienen contigo encima: para descansar, jugar o dormir a un bebé."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Lista de ___",
+						"mechanic": "Completar una expresión común",
+						"words": [
+							"Espera",
+							"Compras",
+							"Invitados",
+							"Deseos"
+						],
+						"explanation": "Lista de espera, lista de compras, lista de invitados y lista de deseos."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "En la playa",
+						"words": [
+							"Palmera",
+							"Hamaca",
+							"Castillo"
+						],
+						"type": "near-miss",
+						"explanation": "La palmera, la hamaca y el castillo de arena hacen pensar en la playa, pero no hay una cuarta palabra playera. Cada una pertenece a un grupo distinto."
+					},
+					{
+						"apparentCategory": "Se mecen",
+						"words": [
+							"Palmera"
+						],
+						"type": "ambiguous",
+						"explanation": "Una palmera se mece con el viento, pero el grupo de cosas que se mecen ya tiene cuatro objetos hechos para eso, y sin ella los árboles se quedan en tres."
+					},
+					{
+						"apparentCategory": "Árboles",
+						"words": [
+							"Hamaca"
+						],
+						"type": "ambiguous",
+						"explanation": "La hamaca suele colgarse entre dos árboles y combina con la palmera, pero no es un árbol: es algo que se mece."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.95,
+					"editorialNotes": "Vocabulario cotidiano y conocido en toda Latinoamérica. El único señuelo fuerte es la playa (palmera, hamaca, castillo), repartido entre tres grupos y sin cuarta palabra. Palmera también podría mecerse con el viento, pero Árboles la necesita para llegar a cuatro. Las cuatro palabras de «Lista de ___» no encajan en ningún otro grupo, así que la solución es única. No se detectaron palabras ni categorías repetidas de puzzles anteriores."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:64:1",
+			"board": [
+				"Eucalipto",
+				"Hamaca",
+				"Palacio",
+				"Columpio",
+				"Deseos",
+				"Iglú",
+				"Pino",
+				"Mansión",
+				"Cuna",
+				"Roble",
+				"Espera",
+				"Castillo",
+				"Compras",
+				"Palmera",
+				"Mecedora",
+				"Invitados"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1379,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 745
+				},
+				"costUsd": 0.033959,
+				"latencyMs": 11258,
+				"requestId": "c35a32a9-9593-4bc1-8766-35bd995dca27",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"EUCALIPTO",
+							"PINO",
+							"ROBLE",
+							"PALMERA"
+						],
+						"category": "Árboles",
+						"explanation": "Los cuatro son nombres comunes de árboles (la palmera, en el uso cotidiano).",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"PALACIO",
+							"IGLÚ",
+							"MANSIÓN",
+							"CASTILLO"
+						],
+						"category": "Tipos de vivienda",
+						"explanation": "Los cuatro son construcciones que sirven como residencia.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"HAMACA",
+							"COLUMPIO",
+							"CUNA",
+							"MECEDORA"
+						],
+						"category": "Cosas que se mecen",
+						"explanation": "Objetos en los que alguien se mece o es mecido.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"DESEOS",
+							"ESPERA",
+							"COMPRAS",
+							"INVITADOS"
+						],
+						"category": "Lista de ___",
+						"explanation": "Completan expresiones usuales: lista de deseos, lista de espera, lista de compras, lista de invitados.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.98,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"CASTILLO",
+							"PALACIO",
+							"PINO",
+							"ROBLE"
+						],
+						"apparentCategory": "Apellidos",
+						"whyRejected": "Castillo, Palacio y Pino funcionan como apellidos, pero Roble es menos común que Robles; además, deja incompletos los grupos de árboles y viviendas."
+					},
+					{
+						"words": [
+							"HAMACA",
+							"PALMERA",
+							"CASTILLO"
+						],
+						"apparentCategory": "Cosas de la playa (castillo de arena)",
+						"whyRejected": "Solo hay tres entradas claras y Castillo requiere el complemento 'de arena'."
+					},
+					{
+						"words": [
+							"HAMACA",
+							"CUNA",
+							"MECEDORA"
+						],
+						"apparentCategory": "Muebles u objetos para descansar o dormir",
+						"whyRejected": "Falta una cuarta entrada: Columpio no sirve para dormir, mientras que 'se mecen' abarca a los cuatro."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Tablero limpio, con una sola partición defendible y muy poco cruce entre grupos. Detalle menor: botánicamente la palmera no es un árbol en sentido estricto, pero el uso común lo admite. En México también se dice 'lista del súper', aunque 'lista de compras' es natural."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Árboles",
+						"solverCategory": "Árboles",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Tipos de vivienda",
+						"solverCategory": "Tipos de vivienda",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Se mecen",
+						"solverCategory": "Cosas que se mecen",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Lista de ___",
+						"solverCategory": "Lista de ___",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.98,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 10064,
+				"cacheReadInputTokens": 6267,
+				"cacheCreationInputTokens": 8433
+			},
+			"costUsd": 0.270014,
+			"latencyMs": 84988
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1119,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1027
+					},
+					"costUsd": 0.031093,
+					"latencyMs": 10921,
+					"requestId": "ba2440a1-b137-4ed4-975c-e09320a604cf",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Pasan la vida de pie, y los pájaros lo agradecen."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Toca antes de entrar: puede abrirte un rey o alguien muy abrigado."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Contigo encima van y vienen, y nunca llegan a ningún lado."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "A estas palabras les falta algo delante, y se escribe renglón por renglón."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1119,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1027
+		},
+		"costUsd": 0.031093,
+		"latencyMs": 10921
+	}
+}

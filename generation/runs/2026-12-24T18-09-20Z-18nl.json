@@ -1,0 +1,110 @@
+{
+	"runId": "2026-12-24T18-09-20Z-18nl",
+	"pipelineVersion": "1.0.0",
+	"startedAt": "2026-12-24T18:09:20.870Z",
+	"finishedAt": "2026-12-24T18:17:38.690Z",
+	"dryRun": false,
+	"mock": false,
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "fa1a5846b0c718ca8e4cec0bfe7b9cb80ab109f543ffd874c12c46be80b5e3d1"
+		},
+		"subject": {
+			"text": "New Year's Eve and New Year's Day as they are lived in Mexico: the countdown, midnight rituals and superstitions, resolutions, the dinner and the toast, parties, the calendar and the passing of time, and the songs and sayings that see the old year out.\nWithin it, this puzzle is specifically about: a new year seen as a journey of twelve months: the first sunrise, fresh starts, what people take up in January (sport, study, trips, saving), and the feasts and symbols that mark each month in Mexico. Every category needs a crisp rule that can be checked picture by picture. Leave out the party at midnight, things that come in twelves, things you throw, the word copa, cleaning tools and nightwear: other puzzles have them.",
+			"theme": "ano-nuevo",
+			"date": null,
+			"promptVersion": "v1",
+			"promptSha256": "89e2e62e7fa1550d5d1eb290d902642c0bef008808934f7358f926ab76ba84be"
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"batchSize": 1
+	},
+	"context": {
+		"existingPuzzleCount": 55,
+		"startingId": 56
+	},
+	"results": [
+		{
+			"id": 56,
+			"ok": true,
+			"attempts": 3,
+			"score": 82.9,
+			"status": "alternative-complete-solution",
+			"costUsd": 1.673447,
+			"puzzlePath": "puzzles/056.json",
+			"metaPath": "generation/056.meta.json",
+			"rejectionReasons": []
+		}
+	],
+	"failures": [],
+	"totals": {
+		"accepted": 1,
+		"failed": 0,
+		"usage": {
+			"inputTokens": 20,
+			"outputTokens": 56137,
+			"cacheReadInputTokens": 33605,
+			"cacheCreationInputTokens": 67988
+		},
+		"costUsd": 1.673447,
+		"latencyMs": 497771
+	}
+}

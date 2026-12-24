@@ -1,0 +1,723 @@
+{
+	"id": 73,
+	"createdAt": "2026-12-24T18:49:03.115Z",
+	"runId": "2026-12-24T18-45-37Z-0ilc",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "fa1a5846b0c718ca8e4cec0bfe7b9cb80ab109f543ffd874c12c46be80b5e3d1"
+		},
+		"subject": {
+			"text": "New Year's Eve and New Year's Day as they are lived in Mexico: the countdown, midnight rituals and superstitions, resolutions, the dinner and the toast, parties, the calendar and the passing of time, and the songs and sayings that see the old year out.\nWithin it, this puzzle is specifically about: a fresh start: the first sunrise and the quiet city on January 1, habits people take up (exercise, reading, saving, travelling), and things that open, begin or are brand new. Give every group a simple, crisp rule and a short title. Leave out the party at midnight, things that come in twelves, things you throw, the word copa, cleaning tools, nightwear, months and their feasts: other puzzles have them.",
+			"theme": "ano-nuevo",
+			"promptVersion": "v1",
+			"promptSha256": "89e2e62e7fa1550d5d1eb290d902642c0bef008808934f7358f926ab76ba84be"
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 89.1,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 22750,
+			"cacheReadInputTokens": 12833,
+			"cacheCreationInputTokens": 17269
+		},
+		"costUsd": 0.595751,
+		"latencyMs": 205788
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T18:45:37.305Z",
+			"finishedAt": "2026-12-24T18:48:47.783Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 16046,
+					"cacheReadInputTokens": 6164,
+					"cacheCreationInputTokens": 6437
+				},
+				"costUsd": 0.373657,
+				"latencyMs": 142835,
+				"requestId": "48eb5eef-9007-413e-b85a-92bd8a382c71",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"🔑",
+					"☕",
+					"🐖",
+					"🥐",
+					"📖",
+					"🛏",
+					"🧇",
+					"🔥",
+					"🏦",
+					"🥞",
+					"🚪",
+					"👄",
+					"🍳",
+					"🔒",
+					"🗺",
+					"👛"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Para el desayuno",
+						"mechanic": "Semántica visual: comida de la mañana",
+						"words": [
+							"🥐",
+							"🧇",
+							"🥞",
+							"🍳"
+						],
+						"explanation": "El primer desayuno del año, sin prisa: cuernito (o croissant), waffle, hot cakes (o panqueques) y huevo estrellado (o frito)."
+					},
+					{
+						"difficulty": "green",
+						"category": "Donde se guardan los ahorros",
+						"mechanic": "Contexto compartido: escondites y lugares para el dinero",
+						"words": [
+							"🐖",
+							"🏦",
+							"👛",
+							"🛏"
+						],
+						"explanation": "Para el propósito de ahorrar: el cochinito (la alcancía clásica, aunque también lo llames puerco o cerdo), el banco, el monedero y la cama, porque hay quien guarda el dinero debajo del colchón."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Abrir ___",
+						"mechanic": "Completar la expresión, con sentidos literales y figurados",
+						"words": [
+							"🔑",
+							"🔥",
+							"🚪",
+							"🔒"
+						],
+						"explanation": "Abrir la puerta, abrir el candado, abrir la llave (la del agua) y abrir fuego (empezar a disparar). La llave no está aquí por lo que abre, sino porque también se abre."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Se leen, con o sin letras",
+						"mechanic": "Nombres que completan una expresión: leer ___",
+						"words": [
+							"☕",
+							"📖",
+							"👄",
+							"🗺"
+						],
+						"explanation": "El hábito de leer va más allá de las páginas: se lee un libro, se lee un mapa, se leen los labios (el dibujo también puede llamarse boca) y se lee el café, para adivinar la suerte en lo que queda en la taza."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Cosas de cerrajero",
+						"words": [
+							"🔑",
+							"🚪",
+							"🔒"
+						],
+						"type": "near-miss",
+						"explanation": "Llave, puerta y candado piden una cuarta pieza de cerrajería que no existe en el tablero. El cuarto es el fuego, y solo aparece al pensar en el verbo abrir."
+					},
+					{
+						"apparentCategory": "En un cuarto de hotel",
+						"words": [
+							"🛏",
+							"🚪",
+							"🔑"
+						],
+						"type": "near-miss",
+						"explanation": "Cama, puerta y llave sugieren una habitación, pero no hay un cuarto elemento claro. La cama va con los ahorros, por el dinero bajo el colchón."
+					},
+					{
+						"apparentCategory": "Cosas que se abren",
+						"words": [
+							"🚪",
+							"🔒",
+							"📖",
+							"👄"
+						],
+						"type": "false-group",
+						"explanation": "Puerta, candado, libro y boca se abren, pero elegirlos deja sin grupo a la llave y al fuego, que no se leen, no se desayunan ni guardan ahorros."
+					},
+					{
+						"apparentCategory": "Café con algo de desayunar",
+						"words": [
+							"☕",
+							"🥐",
+							"🥞",
+							"🧇"
+						],
+						"type": "false-group",
+						"explanation": "Es un desayuno perfecto, pero deja fuera al huevo estrellado, que no cabe en ningún otro grupo. El café es el que debe salir, porque también se lee."
+					},
+					{
+						"apparentCategory": "Para el desayuno",
+						"words": [
+							"☕"
+						],
+						"type": "ambiguous",
+						"explanation": "El café parece del desayuno, pero ese grupo ya tiene cuatro alimentos que no pueden ir a otro lado."
+					},
+					{
+						"apparentCategory": "Abrir ___",
+						"words": [
+							"📖"
+						],
+						"type": "ambiguous",
+						"explanation": "El libro se dibuja abierto y se puede abrir, pero ese grupo ya tiene sus cuatro y ninguno de ellos se lee."
+					},
+					{
+						"apparentCategory": "Abrir ___",
+						"words": [
+							"👄"
+						],
+						"type": "ambiguous",
+						"explanation": "Abrir la boca es una frase común, pero si la boca sale de su grupo, nada puede ocupar su lugar entre lo que se lee."
+					},
+					{
+						"apparentCategory": "Abrir ___",
+						"words": [
+							"👛"
+						],
+						"type": "ambiguous",
+						"explanation": "El monedero también se abre, pero sin él solo quedan tres lugares para guardar los ahorros."
+					},
+					{
+						"apparentCategory": "Mañana tranquila en casa",
+						"words": [
+							"☕",
+							"📖",
+							"🛏"
+						],
+						"type": "red-herring",
+						"explanation": "Café, libro y cama pintan un primero de enero perezoso, pero la cama guarda ahorros y los otros dos se leen."
+					},
+					{
+						"apparentCategory": "Herramienta para abrir puertas",
+						"words": [
+							"🔑"
+						],
+						"type": "reinterpretation",
+						"explanation": "La llave hay que releerla como la llave del agua: no es lo que abre, sino lo que se abre."
+					},
+					{
+						"apparentCategory": "Algo para cocinar o calentarse",
+						"words": [
+							"🔥"
+						],
+						"type": "reinterpretation",
+						"explanation": "Junto al desayuno, el fuego parece de cocina, pero funciona por la expresión abrir fuego."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "Se probó cada pictograma contra las cuatro categorías. Puerta, candado, llave y fuego solo caben en Abrir ___, y los cuatro alimentos solo caben en el desayuno, así que esos dos grupos quedan fijos. Libro, boca, mapa y monedero también podrían abrirse, y el café podría desayunarse, pero esos grupos ya están completos y ninguno de sus miembros puede ocupar el lugar que quedaría vacío. Ningún intercambio entre dos grupos funciona. El único pictograma repetido de juegos anteriores es la boca, aquí llamada labios. El recorrido va del primer desayuno del año al ahorro, a lo que se abre y al hábito de leer."
+				},
+				"labels": [
+					{
+						"glyph": "🔑",
+						"label": "llave"
+					},
+					{
+						"glyph": "☕",
+						"label": "café"
+					},
+					{
+						"glyph": "🐖",
+						"label": "cochinito"
+					},
+					{
+						"glyph": "🥐",
+						"label": "cuernito"
+					},
+					{
+						"glyph": "📖",
+						"label": "libro"
+					},
+					{
+						"glyph": "🛏",
+						"label": "cama"
+					},
+					{
+						"glyph": "🧇",
+						"label": "waffle"
+					},
+					{
+						"glyph": "🔥",
+						"label": "fuego"
+					},
+					{
+						"glyph": "🏦",
+						"label": "banco"
+					},
+					{
+						"glyph": "🥞",
+						"label": "hot cakes"
+					},
+					{
+						"glyph": "🚪",
+						"label": "puerta"
+					},
+					{
+						"glyph": "👄",
+						"label": "labios"
+					},
+					{
+						"glyph": "🍳",
+						"label": "huevo estrellado"
+					},
+					{
+						"glyph": "🔒",
+						"label": "candado"
+					},
+					{
+						"glyph": "🗺",
+						"label": "mapa"
+					},
+					{
+						"glyph": "👛",
+						"label": "monedero"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:70:1",
+			"board": [
+				"☕",
+				"🔒",
+				"🚪",
+				"🗺",
+				"🧇",
+				"📖",
+				"🍳",
+				"🐖",
+				"🔑",
+				"👛",
+				"🔥",
+				"🏦",
+				"🥞",
+				"🛏",
+				"👄",
+				"🥐"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 3867,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 787
+				},
+				"costUsd": 0.084055,
+				"latencyMs": 35013,
+				"requestId": "cdc04d55-1767-41b4-8740-984e64f12678",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🧇",
+							"🍳",
+							"🥞",
+							"🥐"
+						],
+						"category": "Comida de desayuno",
+						"explanation": "Waffle, huevo estrellado, hot cakes y croissant (cuernito): platillos típicos del desayuno.",
+						"confidence": 0.93,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🐖",
+							"👛",
+							"🏦",
+							"🛏"
+						],
+						"category": "Lugares donde se guarda el dinero",
+						"explanation": "El cochinito (alcancía), el monedero, el banco y la cama (debajo del colchón). Encaja con el propósito de ahorrar en Año Nuevo.",
+						"confidence": 0.92,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🗺",
+							"📖",
+							"☕",
+							"👄"
+						],
+						"category": "Cosas que se leen",
+						"explanation": "Se lee un mapa, un libro, el café (los asientos de la taza, para adivinar el futuro) y los labios.",
+						"confidence": 0.87,
+						"estimatedDifficulty": "purple"
+					},
+					{
+						"words": [
+							"🔒",
+							"🚪",
+							"🔑",
+							"🔥"
+						],
+						"category": "Abrir ___",
+						"explanation": "Abrir el candado, abrir la puerta, abrir la llave (del agua) y abrir fuego.",
+						"confidence": 0.83,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.87,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"☕",
+							"🧇",
+							"🍳",
+							"🥞",
+							"🥐"
+						],
+						"apparentCategory": "Desayuno",
+						"whyRejected": "Son cinco candidatos; el café sobra porque es el único que también se lee (los asientos de la taza)."
+					},
+					{
+						"words": [
+							"🔒",
+							"🚪",
+							"📖",
+							"👄",
+							"🗺"
+						],
+						"apparentCategory": "Cosas que se abren y se cierran",
+						"whyRejected": "Son cinco candidatos, y usar aquí el libro, la boca o el mapa deja sin cuarteto a 'cosas que se leen' y sin grupo a la llave o al fuego."
+					},
+					{
+						"words": [
+							"🔒",
+							"🚪",
+							"🔑",
+							"🏦"
+						],
+						"apparentCategory": "Seguridad y cerraduras",
+						"whyRejected": "El banco hace falta en el grupo del dinero, y el fuego queda sin lugar."
+					},
+					{
+						"words": [
+							"🗺",
+							"🔑",
+							"🔒",
+							"📖"
+						],
+						"apparentCategory": "Búsqueda del tesoro o cuarto de escape",
+						"whyRejected": "Es una asociación vaga, y los elementos restantes no forman grupos válidos."
+					},
+					{
+						"words": [
+							"☕",
+							"🔥",
+							"🍳",
+							"🥞"
+						],
+						"apparentCategory": "Cosas calientes o de cocina",
+						"whyRejected": "La regla es imprecisa y rompe los grupos de desayuno y de lectura."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"👄"
+						],
+						"reason": "El pictograma se suele nombrar 'boca', pero el grupo de lectura exige interpretarlo como 'labios'."
+					},
+					{
+						"words": [
+							"☕"
+						],
+						"reason": "'Leer el café' es una expresión real, aunque lo que se lee son los asientos de la taza; puede ser menos inmediata para algunos jugadores."
+					}
+				],
+				"invalidCategories": [],
+				"notes": "'Abrir ___' también admite libro, boca, mapa e incluso banco, pero la partición se resuelve porque solo mapa, libro, café y labios se leen. La llave funciona como objeto de 'abrir' en el sentido de llave del agua; si se entiende como instrumento que abre, el grupo pierde consistencia. La cama depende de la idea de guardar dinero bajo el colchón."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Para el desayuno",
+						"solverCategory": "Comida de desayuno",
+						"solverConfidence": 0.93,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Donde se guardan los ahorros",
+						"solverCategory": "Lugares donde se guarda el dinero",
+						"solverConfidence": 0.92,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Se leen, con o sin letras",
+						"solverCategory": "Cosas que se leen",
+						"solverConfidence": 0.87,
+						"estimatedDifficulty": "purple"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Abrir ___",
+						"solverCategory": "Abrir ___",
+						"solverConfidence": 0.83,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "purple",
+						"words": [
+							"👄"
+						],
+						"reason": "El pictograma se suele nombrar 'boca', pero el grupo de lectura exige interpretarlo como 'labios'."
+					},
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "purple",
+						"words": [
+							"☕"
+						],
+						"reason": "'Leer el café' es una expresión real, aunque lo que se lee son los asientos de la taza; puede ser menos inmediata para algunos jugadores."
+					}
+				],
+				"solverConfidence": 0.87,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1243,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 8519
+				},
+				"costUsd": 0.093454,
+				"latencyMs": 12610,
+				"requestId": "57c061f6-8d82-4f8c-b796-29eec413aa77",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 88,
+					"solutionUniqueness": 92,
+					"misdirectionQuality": 84,
+					"categoryOriginality": 80,
+					"difficultyProgression": 87,
+					"vocabularyAccessibility": 96
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups; the blind solver found the exact intended partition and no alternative complete solution holds.\n\nUniqueness: 📖, 👄, 🗺, 👛 and even 🏦 can also be opened, but only ☕, 📖, 👄 and 🗺 can be read, so purple is forced. 🔑, 🔥, 🚪 and 🔒 then have no other home, and ☕ is the only breakfast candidate that can leave yellow.\n\nThe two flags on purple are not defects. \"Leer los labios\" is a fixed expression and 👄 shows lips plainly, even if many players first say \"boca\". \"Leer el café\" is the usual Mexican phrase for reading the grounds, and the explanation covers it.\n\nMisdirection is good for the tier: the locksmith trio 🔑 🚪 🔒, the false four 🚪 🔒 📖 👄, ☕ pulling toward breakfast, and 🔑 needing the reading \"abrir la llave (del agua)\".\n\nOptional polish, none of it blocking:\n1. Blue: \"abrir fuego\" is idiomatic but means to start shooting, which sits a little awkwardly with a warm fresh-start theme. If you revise, a gentler figurative object of \"abrir\" would be better, provided it cannot be read, eaten or used to store savings.\n2. Green: 👛 is more for everyday cash than for savings. A title such as \"Donde se guarda el dinero\" would fit all four members more exactly.\n3. The New Year link is carried mostly by the explanations (first breakfast, saving, reading, opening). A more evocative picture would help only if it does not disturb the unique solution."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 88,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 84,
+					"categoryOriginality": 80,
+					"difficultyProgression": 87,
+					"vocabularyAccessibility": 96
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 89.1,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 21156,
+				"cacheReadInputTokens": 10386,
+				"cacheCreationInputTokens": 15743
+			},
+			"costUsd": 0.551166,
+			"latencyMs": 190458
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1594,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1526
+					},
+					"costUsd": 0.044585,
+					"latencyMs": 15330,
+					"requestId": "00029a9a-c05f-478b-a8fd-4a071cf4cb1e",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "¡Qué rico darles la primera mordida del día, todavía en pijama!"
+					},
+					{
+						"difficulty": "green",
+						"clue": "¿Dónde pondrías tu aguinaldo para que llegue vivo a febrero?"
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Con un mismo verbo corre el agua, entra la visita y empiezan los balazos."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Te cuentan cosas sin hacer ruido, a veces hasta tu futuro, si sabes mirarlos."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1594,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1526
+		},
+		"costUsd": 0.044585,
+		"latencyMs": 15330
+	}
+}

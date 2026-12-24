@@ -1,0 +1,569 @@
+{
+	"id": 50,
+	"createdAt": "2026-12-24T17:56:44.512Z",
+	"runId": "2026-12-24T17-55-12Z-gxau",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 10957,
+			"cacheReadInputTokens": 8413,
+			"cacheCreationInputTokens": 8228
+		},
+		"costUsd": 0.28667,
+		"latencyMs": 91988
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T17:55:12.502Z",
+			"finishedAt": "2026-12-24T17:56:28.821Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 8070,
+					"cacheReadInputTokens": 3912,
+					"cacheCreationInputTokens": 6272
+				},
+				"costUsd": 0.212366,
+				"latencyMs": 65817,
+				"requestId": "f5756755-d5ae-41fc-baf3-752e635b506d",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"Coma",
+					"Testigo",
+					"Paréntesis",
+					"Cheque",
+					"Jurado",
+					"Comillas",
+					"Yeso",
+					"Corte",
+					"Semana",
+					"Capital",
+					"Juez",
+					"Testamento",
+					"Cura",
+					"Acusado",
+					"Contrato",
+					"Líneas"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Participan en un juicio",
+						"mechanic": "Categoría semántica",
+						"words": [
+							"Juez",
+							"Testigo",
+							"Jurado",
+							"Acusado"
+						],
+						"explanation": "Son las personas que intervienen en un juicio: quien lo dirige, quien declara, quienes deliberan y quien es juzgado."
+					},
+					{
+						"difficulty": "green",
+						"category": "Se firman",
+						"mechanic": "Atributo compartido en contextos distintos",
+						"words": [
+							"Contrato",
+							"Cheque",
+							"Testamento",
+							"Yeso"
+						],
+						"explanation": "Todos llevan firma: el contrato, el cheque y el testamento para ser válidos, y el yeso porque los amigos lo llenan de firmas y dibujos."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Entre ___",
+						"mechanic": "Completar una expresión común",
+						"words": [
+							"Comillas",
+							"Paréntesis",
+							"Líneas",
+							"Semana"
+						],
+						"explanation": "Decir algo entre comillas, ponerlo entre paréntesis, leer entre líneas y salir entre semana."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Cambian de significado con EL o LA",
+						"mechanic": "Ambigüedad gramatical: el género cambia el sentido",
+						"words": [
+							"Coma",
+							"Cura",
+							"Corte",
+							"Capital"
+						],
+						"explanation": "El coma (estado médico) y la coma (signo); el cura (sacerdote) y la cura (remedio); el corte (de pelo) y la corte (tribunal); el capital (dinero) y la capital (ciudad)."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Signos de puntuación",
+						"words": [
+							"Coma",
+							"Comillas",
+							"Paréntesis"
+						],
+						"type": "near-miss",
+						"explanation": "Son tres signos evidentes, pero no hay un cuarto en el tablero. Coma pertenece al grupo de EL o LA, y los otros dos completan «Entre ___»."
+					},
+					{
+						"apparentCategory": "En el hospital",
+						"words": [
+							"Yeso",
+							"Coma",
+							"Cura"
+						],
+						"type": "near-miss",
+						"explanation": "Los tres evocan un hospital, pero falta el cuarto. Yeso va con lo que se firma; Coma y Cura cambian de significado según el artículo."
+					},
+					{
+						"apparentCategory": "En el mundo de los negocios",
+						"words": [
+							"Capital",
+							"Cheque",
+							"Contrato"
+						],
+						"type": "near-miss",
+						"explanation": "Sugieren dinero y empresas, pero no hay un cuarto término claro. Capital debe leerse también como ciudad."
+					},
+					{
+						"apparentCategory": "En un tribunal",
+						"words": [
+							"Juez",
+							"Testigo",
+							"Jurado",
+							"Corte"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro encajan en un tribunal, pero elegirlos deja fuera a Acusado, que no cabe en ningún otro grupo, y deja incompleto el grupo de EL o LA."
+					},
+					{
+						"apparentCategory": "En un texto escrito",
+						"words": [
+							"Coma",
+							"Comillas",
+							"Paréntesis",
+							"Líneas"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro aparecen en un texto, pero elegirlos deja sola a Semana, que solo funciona en «Entre semana»."
+					},
+					{
+						"apparentCategory": "Puntuación, hospital o palabra con dos géneros",
+						"words": [
+							"Coma"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser un signo de puntuación o un estado médico, y esa doble lectura es justamente la clave de su grupo."
+					},
+					{
+						"apparentCategory": "Hospital, iglesia o palabra con dos géneros",
+						"words": [
+							"Cura"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser un remedio o un sacerdote, según lleve LA o EL."
+					},
+					{
+						"apparentCategory": "Tribunal, peluquería o palabra con dos géneros",
+						"words": [
+							"Corte"
+						],
+						"type": "ambiguous",
+						"explanation": "Junto a Juez y Jurado parece un tribunal, pero también es un corte de pelo."
+					},
+					{
+						"apparentCategory": "Dinero, ciudad o palabra con dos géneros",
+						"words": [
+							"Capital"
+						],
+						"type": "ambiguous",
+						"explanation": "Junto a Cheque parece dinero, pero también es la ciudad principal de un país."
+					},
+					{
+						"apparentCategory": "Asuntos legales o cosas que se firman",
+						"words": [
+							"Testamento"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece ir con Juez y Testigo por su carácter legal, pero no es una persona que participe en un juicio: es un documento que se firma."
+					},
+					{
+						"apparentCategory": "Unidad de tiempo",
+						"words": [
+							"Semana"
+						],
+						"type": "reinterpretation",
+						"explanation": "No hay otras unidades de tiempo. Debe leerse como parte de la expresión «entre semana»."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "Las decisiones clave son Corte y Coma. Corte parece completar el grupo del juicio, pero Acusado solo cabe ahí. Coma parece completar los signos o el texto escrito, pero Semana exige a Comillas, Paréntesis y Líneas para formar «Entre ___». Solo Coma, Cura, Corte y Capital cambian de significado con el artículo; «el testigo» y «la testigo», por ejemplo, conservan el mismo sentido. Yeso amplía el grupo de las firmas más allá de los documentos y tiende un puente falso hacia el hospital. No se encontró otra partición completa defendible. Todo el vocabulario es común en Latinoamérica y no se usan regionalismos."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:50:1",
+			"board": [
+				"Testamento",
+				"Yeso",
+				"Juez",
+				"Coma",
+				"Contrato",
+				"Semana",
+				"Jurado",
+				"Corte",
+				"Acusado",
+				"Comillas",
+				"Testigo",
+				"Líneas",
+				"Capital",
+				"Cura",
+				"Cheque",
+				"Paréntesis"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1396,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 743
+				},
+				"costUsd": 0.034283,
+				"latencyMs": 10481,
+				"requestId": "3a208fbc-9c65-425e-bad5-16d9f50ac1f0",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"JUEZ",
+							"JURADO",
+							"ACUSADO",
+							"TESTIGO"
+						],
+						"category": "Participantes en un juicio",
+						"explanation": "Personas o grupos de personas que intervienen en un juicio.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"TESTAMENTO",
+							"CONTRATO",
+							"CHEQUE",
+							"YESO"
+						],
+						"category": "Cosas que se firman",
+						"explanation": "Se firman un testamento, un contrato y un cheque; también el yeso de una fractura, que firman los amigos.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"SEMANA",
+							"COMILLAS",
+							"LÍNEAS",
+							"PARÉNTESIS"
+						],
+						"category": "Entre ___",
+						"explanation": "Completan expresiones hechas: entre semana, entre comillas, (leer) entre líneas, entre paréntesis.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"COMA",
+							"CORTE",
+							"CAPITAL",
+							"CURA"
+						],
+						"category": "Cambian de significado según el género (el/la)",
+						"explanation": "El coma/la coma, el corte/la corte, el capital/la capital, el cura/la cura.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"COMA",
+							"COMILLAS",
+							"PARÉNTESIS"
+						],
+						"apparentCategory": "Signos de puntuación",
+						"whyRejected": "Solo hay tres signos claros; LÍNEAS no es un signo de puntuación. COMA se necesita en el grupo el/la, y COMILLAS y PARÉNTESIS en «entre ___»."
+					},
+					{
+						"words": [
+							"CORTE",
+							"JUEZ",
+							"JURADO",
+							"TESTIGO",
+							"ACUSADO"
+						],
+						"apparentCategory": "Ámbito judicial",
+						"whyRejected": "Son cinco candidatos; CORTE es el tribunal, no un participante, y es necesaria en el grupo de palabras que cambian de significado con el género."
+					},
+					{
+						"words": [
+							"TESTAMENTO",
+							"CONTRATO",
+							"JUEZ",
+							"TESTIGO"
+						],
+						"apparentCategory": "Términos legales o notariales",
+						"whyRejected": "Es una categoría demasiado amplia y dejaría YESO y CHEQUE sin grupo completo."
+					},
+					{
+						"words": [
+							"CAPITAL",
+							"CHEQUE",
+							"CONTRATO"
+						],
+						"apparentCategory": "Finanzas y negocios",
+						"whyRejected": "Solo hay tres entradas y no aparece una cuarta clara."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "TESTIGO admite el/la, pero sin cambiar de significado, así que no compite en el grupo de género. YESO por férula es de uso normal en México y Latinoamérica. No encontré otra partición completa defendible."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Participan en un juicio",
+						"solverCategory": "Participantes en un juicio",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Se firman",
+						"solverCategory": "Cosas que se firman",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Entre ___",
+						"solverCategory": "Entre ___",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Cambian de significado con EL o LA",
+						"solverCategory": "Cambian de significado según el género (el/la)",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 9466,
+				"cacheReadInputTokens": 5966,
+				"cacheCreationInputTokens": 7015
+			},
+			"costUsd": 0.246649,
+			"latencyMs": 76298
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1491,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1213
+					},
+					"costUsd": 0.040021,
+					"latencyMs": 15690,
+					"requestId": "71a4d9b2-b5a3-41c3-b7f5-acfd86c60a70",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Cada quien tiene su lugar el día en que alguien se juega la libertad."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Por trámite o por cariño, alguien les deja su nombre a mano."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Les falta algo delante: lo que le dices de usted a quien toca la puerta."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Llevan una doble vida: en masculino nadie sospecha lo que son en femenino."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1491,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1213
+		},
+		"costUsd": 0.040021,
+		"latencyMs": 15690
+	}
+}

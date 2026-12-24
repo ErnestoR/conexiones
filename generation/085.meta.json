@@ -1,0 +1,656 @@
+{
+	"id": 85,
+	"createdAt": "2026-12-24T18:58:41.910Z",
+	"runId": "2026-12-24T18-56-02Z-zzkf",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "fa1a5846b0c718ca8e4cec0bfe7b9cb80ab109f543ffd874c12c46be80b5e3d1"
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 18625,
+			"cacheReadInputTokens": 9795,
+			"cacheCreationInputTokens": 9288
+		},
+		"costUsd": 0.448787,
+		"latencyMs": 159680
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T18:56:02.206Z",
+			"finishedAt": "2026-12-24T18:58:29.258Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 15101,
+					"cacheReadInputTokens": 5294,
+					"cacheCreationInputTokens": 6916
+				},
+				"costUsd": 0.358415,
+				"latencyMs": 129431,
+				"requestId": "65a77f60-a1fc-4614-b61d-619a58dfaf66",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"🍑",
+					"🚲",
+					"🥬",
+					"🐞",
+					"🥒",
+					"🐊",
+					"🚒",
+					"🦎",
+					"🍒",
+					"🦋",
+					"🐔",
+					"🍅",
+					"✂",
+					"🥑",
+					"🧯",
+					"🐆"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Van en una ensalada",
+						"mechanic": "Categoría semántica visual",
+						"words": [
+							"🥬",
+							"🍅",
+							"🥒",
+							"🥑"
+						],
+						"explanation": "Lechuga, jitomate (o tomate), pepino y aguacate (o palta) son ingredientes clásicos de una ensalada fresca."
+					},
+					{
+						"difficulty": "green",
+						"category": "Son de color rojo (aunque aquí no se vea)",
+						"mechanic": "Atributo compartido que el dibujo en un solo color no muestra",
+						"words": [
+							"🍒",
+							"🐞",
+							"🧯",
+							"🚒"
+						],
+						"explanation": "Cerezas, catarina (o mariquita), extintor (o extinguidor) y camión de bomberos: a todos los imaginamos rojos, aunque el tablero no tenga color."
+					},
+					{
+						"difficulty": "blue",
+						"category": "También son ejercicios",
+						"mechanic": "Segundo significado del nombre",
+						"words": [
+							"🦎",
+							"🚲",
+							"🦋",
+							"✂"
+						],
+						"explanation": "Al entrenar se hacen lagartijas (o flexiones) para los brazos, bicicleta y tijeras para el abdomen, y mariposa para abrir el pecho o estirar las piernas."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Piel de ___",
+						"mechanic": "Completar la expresión con el nombre del dibujo",
+						"words": [
+							"🐔",
+							"🍑",
+							"🐊",
+							"🐆"
+						],
+						"explanation": "El nombre de cada dibujo completa «piel de ___»: piel de gallina (la que se te pone con un escalofrío), piel de durazno (muy suave; también piel de melocotón), piel de cocodrilo (la de botas y bolsas) y piel de leopardo (la del estampado)."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Frutos con un hueso grande en el centro",
+						"words": [
+							"🥑",
+							"🍒",
+							"🍑"
+						],
+						"type": "near-miss",
+						"explanation": "Aguacate, cerezas y durazno tienen hueso, pero no hay un cuarto: cada uno pertenece a un grupo distinto."
+					},
+					{
+						"apparentCategory": "Bichitos del jardín",
+						"words": [
+							"🦎",
+							"🦋",
+							"🐞"
+						],
+						"type": "near-miss",
+						"explanation": "Lagartija, mariposa y catarina viven en el jardín, pero falta el cuarto. La catarina va con lo rojo y las otras dos son ejercicios."
+					},
+					{
+						"apparentCategory": "Son verdes",
+						"words": [
+							"🥬",
+							"🥒",
+							"🥑",
+							"🐊"
+						],
+						"type": "false-group",
+						"explanation": "Lechuga, pepino, aguacate y cocodrilo son verdes, pero elegirlos deja sin completar la ensalada y «piel de ___»."
+					},
+					{
+						"apparentCategory": "Animales que ponen huevos",
+						"words": [
+							"🦎",
+							"🦋",
+							"🐔",
+							"🐊"
+						],
+						"type": "false-group",
+						"explanation": "Lagartija, mariposa, gallina y cocodrilo ponen huevos, pero juntarlos rompe los ejercicios y «piel de ___»."
+					},
+					{
+						"apparentCategory": "Son de color rojo",
+						"words": [
+							"🍅"
+						],
+						"type": "ambiguous",
+						"explanation": "El jitomate es tan rojo como las cerezas, pero la ensalada lo necesita para llegar a cuatro."
+					},
+					{
+						"apparentCategory": "Frutos con hueso o cosas verdes",
+						"words": [
+							"🥑"
+						],
+						"type": "ambiguous",
+						"explanation": "El aguacate tiene hueso como el durazno y es verde como el cocodrilo, pero va en la ensalada."
+					},
+					{
+						"apparentCategory": "Frutas",
+						"words": [
+							"🍑"
+						],
+						"type": "ambiguous",
+						"explanation": "El durazno parece hacer pareja con las cerezas, pero aquí lo que importa es su piel."
+					},
+					{
+						"apparentCategory": "Reptiles",
+						"words": [
+							"🦎"
+						],
+						"type": "ambiguous",
+						"explanation": "La lagartija parece ir con el cocodrilo por ser reptil y verde, pero su nombre también es un ejercicio."
+					},
+					{
+						"apparentCategory": "Insectos o animales con manchas",
+						"words": [
+							"🐞"
+						],
+						"type": "ambiguous",
+						"explanation": "La catarina es insecto como la mariposa y tiene manchas como el leopardo, pero va en el grupo por su color rojo."
+					},
+					{
+						"apparentCategory": "Objetos sueltos: un vehículo y una herramienta",
+						"words": [
+							"🚲",
+							"✂"
+						],
+						"type": "reinterpretation",
+						"explanation": "La bicicleta y las tijeras no deben leerse como objetos, sino como movimientos que se hacen al entrenar."
+					},
+					{
+						"apparentCategory": "Vehículos",
+						"words": [
+							"🚲",
+							"🚒"
+						],
+						"type": "red-herring",
+						"explanation": "La bicicleta y el camión de bomberos tienen ruedas, pero no hay más vehículos: una es ejercicio y el otro destaca por ser rojo."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "El jitomate cabe en lo rojo, pero la ensalada solo tiene tres ingredientes más (lechuga, pepino y aguacate) y lo necesita. Bicicleta, tijeras y mariposa solo encajan entre sí como ejercicios, y la lagartija es la única que las completa. Quedan gallina, durazno, cocodrilo y leopardo, que forman expresiones reconocibles con «piel de ___». Los colores verde y rojo funcionan como señuelos porque el tablero es monocromático. No se encontró otra partición completa defendible. Solo se repiten dos pictogramas de tableros anteriores: tijeras y cocodrilo."
+				},
+				"labels": [
+					{
+						"glyph": "🍑",
+						"label": "durazno"
+					},
+					{
+						"glyph": "🚲",
+						"label": "bicicleta"
+					},
+					{
+						"glyph": "🥬",
+						"label": "lechuga"
+					},
+					{
+						"glyph": "🐞",
+						"label": "catarina"
+					},
+					{
+						"glyph": "🥒",
+						"label": "pepino"
+					},
+					{
+						"glyph": "🐊",
+						"label": "cocodrilo"
+					},
+					{
+						"glyph": "🚒",
+						"label": "camión de bomberos"
+					},
+					{
+						"glyph": "🦎",
+						"label": "lagartija"
+					},
+					{
+						"glyph": "🍒",
+						"label": "cerezas"
+					},
+					{
+						"glyph": "🦋",
+						"label": "mariposa"
+					},
+					{
+						"glyph": "🐔",
+						"label": "gallina"
+					},
+					{
+						"glyph": "🍅",
+						"label": "jitomate"
+					},
+					{
+						"glyph": "✂",
+						"label": "tijeras"
+					},
+					{
+						"glyph": "🥑",
+						"label": "aguacate"
+					},
+					{
+						"glyph": "🧯",
+						"label": "extintor"
+					},
+					{
+						"glyph": "🐆",
+						"label": "leopardo"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:83:1",
+			"board": [
+				"🍒",
+				"🐊",
+				"🥒",
+				"🧯",
+				"🦎",
+				"🍅",
+				"🐞",
+				"🐔",
+				"🦋",
+				"🍑",
+				"🚲",
+				"🐆",
+				"✂",
+				"🥑",
+				"🥬",
+				"🚒"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2330,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 766
+				},
+				"costUsd": 0.053147,
+				"latencyMs": 17598,
+				"requestId": "9dd2a3c3-88fb-4f7c-8188-394ccc447096",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🥒",
+							"🍅",
+							"🥑",
+							"🥬"
+						],
+						"category": "Ingredientes de una ensalada",
+						"explanation": "Pepino, jitomate/tomate, aguacate y lechuga son ingredientes clásicos de una ensalada.",
+						"confidence": 0.94,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🍒",
+							"🧯",
+							"🐞",
+							"🚒"
+						],
+						"category": "Cosas rojas",
+						"explanation": "Cereza, extintor, catarina y camión de bomberos se muestran en rojo.",
+						"confidence": 0.94,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🦎",
+							"🦋",
+							"🚲",
+							"✂"
+						],
+						"category": "Ejercicios físicos",
+						"explanation": "Lagartijas, mariposa, bicicleta y tijeras son nombres de ejercicios de acondicionamiento.",
+						"confidence": 0.92,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"🐊",
+							"🐔",
+							"🍑",
+							"🐆"
+						],
+						"category": "Piel de ___",
+						"explanation": "Piel de cocodrilo, piel de gallina, piel de durazno y piel de leopardo.",
+						"confidence": 0.94,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.94,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"🐊",
+							"🥒",
+							"🦎",
+							"🥑",
+							"🥬"
+						],
+						"apparentCategory": "Cosas verdes",
+						"whyRejected": "Son cinco candidatos; el cocodrilo hace falta en 'Piel de ___' y la lagartija en los ejercicios, y sin ellos quedan solo tres verdes."
+					},
+					{
+						"words": [
+							"🍒",
+							"🍅",
+							"🧯",
+							"🐞",
+							"🚒"
+						],
+						"apparentCategory": "Cosas rojas (con el jitomate)",
+						"whyRejected": "Son cinco candidatos; el jitomate se necesita para completar la ensalada."
+					},
+					{
+						"words": [
+							"🐊",
+							"🦎",
+							"🐔",
+							"🦋",
+							"🐞",
+							"🐆"
+						],
+						"apparentCategory": "Animales (o animales ovíparos)",
+						"whyRejected": "Hay demasiados candidatos y, al agruparlos, los ejercicios y 'Piel de ___' quedan incompletos."
+					},
+					{
+						"words": [
+							"🍒",
+							"🍑",
+							"🥑",
+							"🍅"
+						],
+						"apparentCategory": "Frutas",
+						"whyRejected": "El durazno es necesario en 'Piel de ___' y el aguacate y el jitomate en la ensalada. Como 'frutas con hueso' solo hay tres."
+					},
+					{
+						"words": [
+							"🧯",
+							"🚒"
+						],
+						"apparentCategory": "Bomberos e incendios",
+						"whyRejected": "Solo hay dos entradas claras; ambas encajan en el grupo rojo."
+					},
+					{
+						"words": [
+							"🐞",
+							"🐆"
+						],
+						"apparentCategory": "Animales con manchas",
+						"whyRejected": "Solo hay dos entradas claras."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Puntos menores: 🦎 debe leerse como 'lagartija', y ese nombre para el ejercicio es sobre todo mexicano (en otros países se dice 'flexiones' o 'planchas'). 'Mariposa' es el ejercicio menos inmediato, pues también es un estilo de natación. 🐔 debe leerse como 'gallina', no 'pollo', y 🐆 podría leerse como 'jaguar' o 'guepardo'. El grupo rojo depende del color con que se dibuja cada emoji."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Van en una ensalada",
+						"solverCategory": "Ingredientes de una ensalada",
+						"solverConfidence": 0.94,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Son de color rojo (aunque aquí no se vea)",
+						"solverCategory": "Cosas rojas",
+						"solverConfidence": 0.94,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "También son ejercicios",
+						"solverCategory": "Ejercicios físicos",
+						"solverConfidence": 0.92,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Piel de ___",
+						"solverCategory": "Piel de ___",
+						"solverConfidence": 0.94,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.94,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 17431,
+				"cacheReadInputTokens": 7348,
+				"cacheCreationInputTokens": 7682
+			},
+			"costUsd": 0.411562,
+			"latencyMs": 147029
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1194,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1606
+					},
+					"costUsd": 0.037225,
+					"latencyMs": 12651,
+					"requestId": "b015b414-33d2-4cca-ba93-e0b2d42f2357",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Con limón, sal y un chorrito de aceite ya están para servirse."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Píntalos en tu mente con el mismo crayón que usarías para un corazón."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Sus nombres cambian de sentido cuando hay tapete, sudor y repeticiones."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Antes de cada nombre cabe algo que llevas puesto desde que naciste."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1194,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1606
+		},
+		"costUsd": 0.037225,
+		"latencyMs": 12651
+	}
+}
