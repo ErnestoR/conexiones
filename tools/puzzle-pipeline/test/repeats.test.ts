@@ -13,15 +13,20 @@ import { repeatIssues, usedContent } from "../src/validation/repeats.js";
 import { validateStructure } from "../src/validation/structural.js";
 import { groupAt } from "./helpers.js";
 
-/** An earlier puzzle: only its groups and labels matter here. */
+/** The day of the puzzle being made, and of the earlier ones unless a test says otherwise. */
+const DAY = "2027-01-15";
+
+/** An earlier puzzle: only its groups, labels and day matter here. */
 function earlier(
 	id: number,
 	groups: Record<string, string[]>,
 	labels?: Record<string, string>,
+	date: string | undefined = DAY,
 ): Puzzle {
 	return {
 		...SAMPLE_ARCHITECT_OUTPUT,
 		id,
+		date,
 		difficulty: "medium",
 		tiles: labels ? "pictogram" : "text",
 		labels,
@@ -38,7 +43,7 @@ function check(
 	candidate: ArchitectOutput = SAMPLE_ARCHITECT_OUTPUT,
 	{ max = 2, tiles = "text" as TileKind } = {},
 ) {
-	return repeatIssues(candidate, usedContent(puzzles, tiles), max);
+	return repeatIssues(candidate, usedContent(puzzles, tiles, DAY), max);
 }
 
 describe("categoryKey", () => {
@@ -116,7 +121,36 @@ describe("repeatIssues", () => {
 			'3 entries were already used in earlier puzzles, and at most 2 may be: "🍎 manzana" (#8), "🐭 ratón" (#8), "🚀 cohete" (#8).',
 		);
 		// Nor do pictures count against a text puzzle.
-		expect(usedContent([words, pictures], "text").entries).toHaveLength(4);
+		expect(usedContent([words, pictures], "text", DAY).entries).toHaveLength(4);
+	});
+
+	it("counts words whatever their month", () => {
+		const words = { Uno: ["Piano", "Récord", "Molde"] };
+		const december = earlier(3, words, undefined, "2026-12-15");
+		expect(check([december]).map(({ code }) => code)).toEqual(["words-reused"]);
+	});
+
+	it("refuses four pictures that were one group in any month, by glyph or by name, and lets three come back", () => {
+		const labels = { "🐁": "ratón", "🐶": "perro", "🐱": "gato" };
+		const group = (last: string) =>
+			earlier(
+				8,
+				{ "Cuatro patas": ["🐁", "🐶", "🐱", last] },
+				{ ...labels, [last]: last === "🐰" ? "conejo" : "oso" },
+				"2026-12-15",
+			);
+		const pictures = { tiles: "pictogram" as const };
+		const candidate = SAMPLE_PICTOGRAM_ARCHITECT_OUTPUT;
+		expect(check([group("🐰")], candidate, pictures)).toEqual([
+			{
+				code: "group-reused",
+				difficulty: "green",
+				words: ["🐶", "🐱", "🐭", "🐰"],
+				message:
+					'The four entries of "Mascotas" (green) were already one group in puzzle #8, "Cuatro patas". Build this group with others.',
+			},
+		]);
+		expect(check([group("🐻")], candidate, pictures)).toEqual([]);
 	});
 
 	it("reports repeats next to structural problems, so one retry can fix both", () => {
@@ -124,7 +158,11 @@ describe("repeatIssues", () => {
 		groupAt(broken, 0).words.pop();
 		const { ok, issues } = validateStructure(broken, {
 			repeats: {
-				used: usedContent([earlier(4, { "tienen teclas": ["x"] })], "text"),
+				used: usedContent(
+					[earlier(4, { "tienen teclas": ["x"] })],
+					"text",
+					DAY,
+				),
 				maxReusedWords: 2,
 			},
 		});

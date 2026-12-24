@@ -25,8 +25,8 @@ import {
 } from "../src/provider/types.js";
 import { type SolverOutput, SolverOutputSchema } from "../src/schema/solver.js";
 import {
+	anyDay,
 	createTempDirs,
-	NOTHING_USED,
 	sampleClues,
 	testConfig,
 	testDeps,
@@ -459,7 +459,7 @@ describe("claude-code provider inside the pipeline", () => {
 			testDeps(provider(runner.run), config),
 			{
 				id: 1,
-				used: NOTHING_USED,
+				plan: anyDay,
 				runId: "run-cc",
 			},
 		);

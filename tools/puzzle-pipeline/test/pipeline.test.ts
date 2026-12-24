@@ -20,11 +20,11 @@ import { createMockProvider, type MockResponse } from "../src/provider/mock.js";
 import { ProviderRequestError } from "../src/provider/types.js";
 import { type ArchitectOutput, PuzzleSchema } from "../src/schema/puzzle.js";
 import {
+	anyDay,
 	cloneCandidate,
 	createTempDirs,
 	groupAt,
 	groupWords,
-	NOTHING_USED,
 	pick,
 	publishedPuzzle,
 	seedMeta,
@@ -58,15 +58,13 @@ function mock(options: {
 	});
 }
 
-const used = NOTHING_USED;
-
 describe("generatePuzzle", () => {
 	it("accepts a clean candidate on the first attempt and never shows the solver the solution", async () => {
 		const dirs = await createTempDirs();
 		const provider = mock({});
 		const result = await generatePuzzle(testDeps(provider, testConfig(dirs)), {
 			id: 7,
-			used,
+			plan: anyDay,
 			runId: "run-1",
 		});
 		expect(result.ok).toBe(true);
@@ -114,7 +112,7 @@ describe("generatePuzzle", () => {
 		});
 		const result = await generatePuzzle(testDeps(provider, config), {
 			id: 7,
-			used,
+			plan: anyDay,
 			runId: "run-tier",
 		});
 		expect(result.ok).toBe(true);
@@ -174,7 +172,7 @@ describe("generatePuzzle", () => {
 		});
 		const result = await generatePuzzle(testDeps(provider, config), {
 			id: 1,
-			used,
+			plan: anyDay,
 			runId: "run",
 		});
 		expect(result.ok).toBe(true);
@@ -207,7 +205,7 @@ describe("generatePuzzle", () => {
 		});
 		const result = await generatePuzzle(testDeps(provider, config), {
 			id: 1,
-			used,
+			plan: anyDay,
 			runId: "run",
 		});
 		expect(result.ok).toBe(false);
@@ -241,7 +239,7 @@ describe("generatePuzzle", () => {
 			});
 			const result = await generatePuzzle(
 				testDeps(provider, testConfig(dirs)),
-				{ id: 1, used: NOTHING_USED, runId: "run-decoys" },
+				{ id: 1, plan: anyDay, runId: "run-decoys" },
 			);
 			if (!result.ok) throw new Error(result.failure.reason);
 			return result;
@@ -282,7 +280,7 @@ describe("generatePuzzle", () => {
 		});
 		const result = await generatePuzzle(testDeps(provider, testConfig(dirs)), {
 			id: 1,
-			used,
+			plan: anyDay,
 			runId: "run",
 		});
 		expect(result.ok).toBe(true);
@@ -314,7 +312,7 @@ describe("generatePuzzle", () => {
 		});
 		const result = await generatePuzzle(testDeps(provider, testConfig(dirs)), {
 			id: 1,
-			used,
+			plan: anyDay,
 			runId: "run",
 		});
 		expect(result.ok).toBe(true);
@@ -342,7 +340,7 @@ describe("generatePuzzle", () => {
 		});
 		const result = await generatePuzzle(testDeps(provider, testConfig(dirs)), {
 			id: 1,
-			used,
+			plan: anyDay,
 			runId: "run",
 		});
 		expect(result.ok).toBe(false);
@@ -379,7 +377,7 @@ describe("generatePuzzle", () => {
 		});
 		const result = await generatePuzzle(testDeps(provider, config), {
 			id: 1,
-			used,
+			plan: anyDay,
 			runId: "run",
 		});
 		expect(result.ok).toBe(true);
@@ -425,7 +423,7 @@ describe("generatePuzzle", () => {
 		const provider = mock({ solver: [{ output: partial }] });
 		const result = await generatePuzzle(testDeps(provider, testConfig(dirs)), {
 			id: 1,
-			used,
+			plan: anyDay,
 			runId: "run",
 		});
 		expect(provider.callsFor("judge")).toHaveLength(1);
@@ -797,7 +795,7 @@ describe("pictogram puzzles", () => {
 		});
 		const result = await generatePuzzle(
 			testDeps(provider, pictogramConfig(dirs)),
-			{ id: 9, used, runId: "picto-retry" },
+			{ id: 9, plan: anyDay, runId: "picto-retry" },
 		);
 		expect(result.ok).toBe(true);
 		if (!result.ok) return;

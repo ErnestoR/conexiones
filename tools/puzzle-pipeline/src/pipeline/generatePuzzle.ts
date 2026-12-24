@@ -35,8 +35,16 @@ import {
 } from "../schema/puzzle.js";
 import { shuffleBoard } from "../shuffle.js";
 import { canonicalizeCandidate } from "../validation/canonicalize.js";
-import type { UsedContent } from "../validation/repeats.js";
-import { validateStructure } from "../validation/structural.js";
+import {
+	repeatIssues,
+	reuseLimit,
+	type UsedContent,
+} from "../validation/repeats.js";
+import {
+	type ValidationIssue,
+	type ValidationResult,
+	validateStructure,
+} from "../validation/structural.js";
 import { callProvider } from "./callProvider.js";
 import type {
 	AttemptRecord,
@@ -181,16 +189,28 @@ function createAttempt(attempt: number, startedAt: Date): AttemptRecord {
 	};
 }
 
-function recordCall(record: AttemptRecord, meta: CallMeta): void {
+function recordCall(
+	record: AttemptRecord,
+	meta: Pick<CallMeta, "usage" | "costUsd" | "latencyMs">,
+): void {
 	record.usage = addUsage(record.usage, meta.usage);
 	record.costUsd = addCost(record.costUsd, meta.costUsd);
 	record.latencyMs += meta.latencyMs;
 }
 
+/** The day a puzzle is made for, and what earlier puzzles use that it must not repeat. */
+export interface PuzzlePlan {
+	date: string;
+	used: UsedContent;
+}
+
 export interface GeneratePuzzleInput {
 	id: number;
-	/** What earlier puzzles use, for the architect and the repeat check. */
-	used: UsedContent;
+	/**
+	 * The plan as things are now, asked for again during the work: another run
+	 * may save a puzzle at any time. Null when the only day allowed is taken.
+	 */
+	plan: () => Promise<PuzzlePlan | null>;
 	runId: string;
 }
 
@@ -198,8 +218,10 @@ export interface GeneratePuzzleInput {
  * Runs the architect -> validation -> blind solver -> reconciliation ->
  * (judge) -> scoring loop for one puzzle id, with feedback-driven retries up
  * to `config.maxAttempts`, then writes the accepted puzzle's clues: only then,
- * so the solver and the judge never see one. Never returns a puzzle that was
- * not accepted or has no clues.
+ * so the solver and the judge never see one. The day is known before the first
+ * call; when another run took it meanwhile, the puzzle gets the next one, or
+ * goes back to the architect if it repeats what is used there. Never returns a
+ * puzzle that was not accepted or has no clues.
  */
 export async function generatePuzzle(
 	deps: PipelineDeps,
@@ -210,15 +232,22 @@ export async function generatePuzzle(
 	const attempts: AttemptRecord[] = [];
 	const priorAttempts: PriorAttempt[] = [];
 	const label = `[${String(input.id).padStart(3, "0")}]`;
+	const maxReusedWords = reuseLimit(config);
 	let fatal = false;
+	let dayTaken = false;
 	let clues: ClueWriting | null = null;
 	let clueReasons: string[] = [];
 
 	for (
 		let attemptNumber = 1;
-		attemptNumber <= config.maxAttempts && !fatal;
+		attemptNumber <= config.maxAttempts && !fatal && !dayTaken;
 		attemptNumber += 1
 	) {
+		const plan = await input.plan();
+		if (!plan) {
+			dayTaken = true;
+			break;
+		}
 		const record = createAttempt(attemptNumber, now());
 		attempts.push(record);
 		const finish = (): void => {
@@ -234,8 +263,8 @@ export async function generatePuzzle(
 				tilesPrompt: prompts.tiles,
 				subjectPrompt: prompts.subject,
 				commission: config.commission,
-				used: input.used,
-				maxReusedWords: config.validation.maxReusedWords,
+				used: plan.used,
+				maxReusedWords,
 				priorAttempts,
 				output: config.output,
 				misdirection: config.scoring.misdirection,
@@ -266,15 +295,8 @@ export async function generatePuzzle(
 			config.scoring.misdirection,
 		);
 		record.candidate = candidate;
-		const validation = validateStructure(candidate, {
-			tiles: config.output.tiles,
-			repeats: {
-				used: input.used,
-				maxReusedWords: config.validation.maxReusedWords,
-			},
-		});
-		record.validation = validation;
-		if (!validation.ok) {
+		const rejectByRule = (validation: ValidationResult): void => {
+			record.validation = validation;
 			record.decision = "rejected-structural";
 			record.rejectionReasons = validation.issues.map(
 				(issue) => `[${issue.code}] ${issue.message}`,
@@ -285,6 +307,15 @@ export async function generatePuzzle(
 				`${label} attempt ${attemptNumber}: rejected by validation\n  ${record.rejectionReasons.join("\n  ")}`,
 			);
 			finish();
+		};
+		const { used } = (await input.plan()) ?? plan;
+		const validation = validateStructure(candidate, {
+			tiles: config.output.tiles,
+			repeats: { used, maxReusedWords },
+		});
+		record.validation = validation;
+		if (!validation.ok) {
+			rejectByRule(validation);
 			continue;
 		}
 
@@ -421,6 +452,24 @@ export async function generatePuzzle(
 				clueReasons = written.reasons.map((reason) => `clues: ${reason}`);
 				break;
 			}
+			const final = await input.plan();
+			const late: ValidationIssue[] = final
+				? repeatIssues(candidate, final.used, maxReusedWords)
+				: [
+						{
+							code: "day-taken",
+							message: `Another run filled ${plan.date} meanwhile.`,
+						},
+					];
+			if (!final || late.length > 0) {
+				// These clues go with the attempt; the next one writes its own.
+				recordCall(record, clues);
+				clues = null;
+				dayTaken = !final;
+				rejectByRule({ ok: false, issues: late });
+				continue;
+			}
+			puzzle.date = final.date;
 			puzzle.groups = groups.map((group) =>
 				withClue(group, written.clues.get(group.difficulty) as string),
 			);
@@ -463,9 +512,11 @@ export async function generatePuzzle(
 		id: input.id,
 		reason: fatal
 			? "fatal-provider-error"
-			: clues
-				? "clues-not-written"
-				: "max-attempts-exhausted",
+			: dayTaken
+				? "day-taken"
+				: clues
+					? "clues-not-written"
+					: "max-attempts-exhausted",
 		fatal,
 		rejectionReasons: [
 			...attempts.flatMap((attempt) =>

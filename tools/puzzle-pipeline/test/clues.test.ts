@@ -15,8 +15,8 @@ import { createMockProvider, type MockResponse } from "../src/provider/mock.js";
 import { ProviderRequestError } from "../src/provider/types.js";
 import { type Puzzle, PuzzleSchema } from "../src/schema/puzzle.js";
 import {
+	anyDay,
 	createTempDirs,
-	NOTHING_USED,
 	publishedPuzzle,
 	sampleClues,
 	seedPuzzle,
@@ -44,7 +44,7 @@ function provider(...clues: MockResponse[]) {
 const run = (dirs: TempDirs, mock: ReturnType<typeof provider>) =>
 	generatePuzzle(testDeps(mock, testConfig(dirs)), {
 		id: 1,
-		used: NOTHING_USED,
+		plan: anyDay,
 		runId: "run",
 	});
 

@@ -1,5 +1,11 @@
+import type { ResolvedConfig } from "../config.js";
 import { normalizeWord } from "../game.js";
-import type { ArchitectOutput, Puzzle, TileKind } from "../schema/puzzle.js";
+import {
+	type ArchitectOutput,
+	GROUP_SIZE,
+	type Puzzle,
+	type TileKind,
+} from "../schema/puzzle.js";
 import { canonicalText, categoryKey } from "./normalize.js";
 import type { ValidationIssue } from "./structural.js";
 
@@ -18,30 +24,64 @@ export interface UsedEntry {
 export interface UsedContent {
 	/** Of every puzzle: a category repeats whether words or pictures filled it. */
 	categories: { category: string; puzzleId: number }[];
-	/** Of the puzzles whose tiles are the run's kind: finding 🦁 is not finding LEÓN. */
+	/**
+	 * Of the puzzles whose tiles are the run's kind: finding 🦁 is not finding
+	 * LEÓN. Pictures count only in the month of the puzzle being made, because
+	 * the good ones run out.
+	 */
 	entries: UsedEntry[];
+	/** Of every pictogram puzzle, on a pictogram run: pictures may come back, but not the same four as one group. */
+	groups: { category: string; puzzleId: number; entries: UsedEntry[] }[];
 }
 
+/** What a puzzle that opens on `date` must not repeat. A puzzle without a date is in no month. */
 export function usedContent(
 	puzzles: readonly Puzzle[],
 	tiles: TileKind,
+	date: string,
 ): UsedContent {
+	const pictures = tiles === "pictogram";
+	const sameKind = puzzles.filter((puzzle) => puzzle.tiles === tiles);
+	const month = date.slice(0, 7);
+	const entriesOf = (puzzle: Puzzle, words: readonly string[]) =>
+		words.map((entry) => ({
+			entry,
+			label: puzzle.labels?.[entry] ?? null,
+			puzzleId: puzzle.id,
+		}));
 	return {
 		categories: puzzles.flatMap((puzzle) =>
 			puzzle.groups.map(({ category }) => ({ category, puzzleId: puzzle.id })),
 		),
-		entries: puzzles
-			.filter((puzzle) => puzzle.tiles === tiles)
+		entries: sameKind
+			.filter(({ date }) => !pictures || date?.slice(0, 7) === month)
 			.flatMap((puzzle) =>
-				puzzle.groups.flatMap((group) =>
-					group.words.map((entry) => ({
-						entry,
-						label: puzzle.labels?.[entry] ?? null,
-						puzzleId: puzzle.id,
-					})),
-				),
+				puzzle.groups.flatMap(({ words }) => entriesOf(puzzle, words)),
 			),
+		groups: pictures
+			? sameKind.flatMap((puzzle) =>
+					puzzle.groups.map(({ category, words }) => ({
+						category,
+						puzzleId: puzzle.id,
+						entries: entriesOf(puzzle, words),
+					})),
+				)
+			: [],
 	};
+}
+
+/**
+ * How many used entries a puzzle may bring back. A themed pictogram puzzle has
+ * no limit: a holiday has only so many pictures.
+ */
+export function reuseLimit({
+	output,
+	commission,
+	validation,
+}: Pick<ResolvedConfig, "output" | "commission" | "validation">): number {
+	return output.tiles === "pictogram" && commission?.theme
+		? Number.POSITIVE_INFINITY
+		: validation.maxReusedWords;
 }
 
 /** The spellings that make two entries the same, whatever their spaces: the word, or the glyph and its name (🐭 and 🐁 are both «ratón»). */
@@ -62,8 +102,9 @@ function describeEntry(
 }
 
 /**
- * A candidate may not bring back a category of an earlier puzzle, nor more
- * than `maxReusedWords` of their entries. Each message names what to change.
+ * A candidate may not bring back a category of an earlier puzzle, a group of
+ * four pictures under a new name, nor more than `maxReusedWords` of the used
+ * entries. Each message names what to change.
  */
 export function repeatIssues(
 	candidate: ArchitectOutput,
@@ -88,13 +129,32 @@ export function repeatIssues(
 	const labels = new Map(
 		candidate.labels?.map(({ glyph, label }) => [glyph, label]),
 	);
+	const matching = (entry: string, others: readonly UsedEntry[]) => {
+		const keys = entryKeys(entry, labels.get(entry));
+		return others.filter((other) =>
+			entryKeys(other.entry, other.label).some((key) => keys.includes(key)),
+		);
+	};
+	for (const { category, difficulty, words } of candidate.groups) {
+		const earlier = used.groups.find(
+			({ entries }) =>
+				words.length === GROUP_SIZE &&
+				words.every((entry) => matching(entry, entries).length > 0),
+		);
+		if (earlier) {
+			issues.push({
+				code: "group-reused",
+				difficulty,
+				words,
+				message: `The four entries of "${category}" (${difficulty}) were already one group in puzzle #${earlier.puzzleId}, "${earlier.category}". Build this group with others.`,
+			});
+		}
+	}
+
 	const reused = new Map<string, string>();
 	for (const entry of candidate.groups.flatMap((group) => group.words)) {
 		const label = labels.get(entry);
-		const keys = entryKeys(entry, label);
-		const earlier = used.entries.filter((other) =>
-			entryKeys(other.entry, other.label).some((key) => keys.includes(key)),
-		);
+		const earlier = matching(entry, used.entries);
 		if (earlier.length > 0) {
 			reused.set(
 				entry,

@@ -81,7 +81,7 @@ A program cannot tell whether a clue helps. Read them with the board in front of
 
 Every puzzle has a `date`: the day it opens, at midnight where each player is ([why](../../docs/adr/0014-each-puzzle-has-its-date-and-opens-at-midnight.md)). A day has at most one puzzle of each type: `easy`, `medium`, `hard` and `pictogram`. A pictogram puzzle counts as `pictogram`, not as medium. Easy, medium and pictogram make a day complete; a hard one is extra.
 
-**New puzzles get theirs from `pnpm generate`,** once they are accepted:
+**New puzzles get theirs from `pnpm generate`,** before the first model call:
 
 | Flags          | The day                                                                                                                                                 |
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -101,7 +101,9 @@ pnpm schedule:puzzles --write --from 2026-12-26      # gives every puzzle withou
 
 It writes all the days or, when one of them is taken, impossible or belongs to a puzzle that has already opened, none. It never guesses the day of a themed puzzle. `pnpm validate:puzzles`, in `pnpm check`, fails while a puzzle has no date or a day has two of one type.
 
-Two runs of the same type at the same time see each other's puzzles in the same folder, but not in another branch. If both branches used a day, the check fails after the second one is rebased: take the new `date` out of its files and run `pnpm schedule:puzzles --write`.
+Two runs of the same type can work in the same folder at once. Each looks at the folder again before every attempt, before the solver and right before saving. If the other run took the day, the puzzle moves to the next free one, and goes back to the architect when it repeats something [used there](#no-repeats). If it was the day of `--date`, nothing is saved and the run says `day-taken`.
+
+Runs do not see the puzzles of another branch. If both branches used a day, the check fails after the second one is rebased: take the new `date` out of its files and run `pnpm schedule:puzzles --write`.
 
 A day without puzzles shows the latest one before it, so a gap never leaves the site without a board.
 
@@ -173,7 +175,7 @@ Players keep their progress only on puzzles whose 16 words did not change; a rep
 
 ## No repeats
 
-The architect receives every category and every word that earlier puzzles use, including the ones accepted earlier in the same batch. The deterministic validation then rejects a candidate that:
+The architect receives every category and every word that earlier puzzles use, including the ones accepted earlier in the same batch. For a pictogram puzzle it receives the pictures of [its month](#pictures-by-month) instead. The deterministic validation then rejects a candidate that:
 
 - **repeats a category**, compared without case, accents, punctuation or spacing; or
 - **reuses more than `validation.maxReusedWords` words** (2) of all earlier puzzles together, compared without case or accents.
@@ -185,9 +187,20 @@ The rejection names what to change and goes back to the architect, before any so
 [words-reused] 3 entries were already used in earlier puzzles, and at most 2 may be: "Corona" (#1), "Indio" (#1), "sierra" (#5, #7). Replace at least 1 of them.
 ```
 
-Pictogram puzzles take part like this: categories count across both kinds, because the idea is the same whether words or pictures fill it. Entries count only within a kind, because finding 🦁 is not finding LEÓN. A pictogram repeats by glyph or by name, so 🐁 repeats 🐭 when both are «ratón».
+Categories count across both kinds of puzzle, because the idea is the same whether words or pictures fill it. Entries count only within a kind, because finding 🦁 is not finding LEÓN.
 
 Only new candidates are checked; the committed puzzles stay valid. The blind solver sees none of this.
+
+### Pictures by month
+
+Good pictures run out, so they may come back in another month ([why](../../docs/adr/0015-pictures-may-come-back-in-another-month.md)):
+
+- **An ordinary pictogram puzzle** reuses at most `validation.maxReusedWords` pictures (2) of the other pictogram puzzles dated in its month, themed ones included. A picture of December is free in January, and one of January in a December puzzle made later.
+- **A themed one** (`--theme`) may reuse any number. The architect still gets the month's list and is asked to prefer others.
+- **The same four pictures never make a group again,** in any month and on themed puzzles too: under a new category it would still be the old group. The rejection is `[group-reused]`.
+- **A picture repeats by glyph or by name,** so 🐁 repeats 🐭 when both are «ratón».
+
+A puzzle without a date is in no month: only its categories and its groups count. `pnpm schedule:puzzles` and `pnpm validate:puzzles` do not compare pictures, so a puzzle moved by hand to another month is not checked again.
 
 ## Difficulty tiers
 
@@ -229,7 +242,7 @@ A text run rejects any entry that contains a pictogram (`pictogram-in-text`): pu
 | `scoring.misdirection`                        | Decoys of each kind (`nearMiss`, `falseGroup`, `ambiguous`, `reinterpretation`, `crossGroup`) that earn full misdirection marks; zero drops a kind; also the minimums told to the architect |
 | `scoring.acceptance`                          | `minTotal` and optional `minPerDimension` floors                                                                                                                                            |
 | `scoring.hardReject`                          | Which criteria reject regardless of score; `trustSolverFlagsWithoutJudge` decides what happens when the judge is off                                                                        |
-| `validation.maxReusedWords`                   | How many words of earlier puzzles a new one may reuse (2); a repeated category is always rejected                                                                                           |
+| `validation.maxReusedWords`                   | How many words of earlier puzzles, or pictures of its month, a new one may reuse (2); a repeated category is always rejected                                                                |
 | `pricing`                                     | USD per million tokens per model, used for the cost estimate when the provider reports none                                                                                                 |
 | `output.language`, `shuffleSeedSalt`, `paths` | Fixed `language` value, seed for the reproducible board shuffle, output and staging folders                                                                                                 |
 
