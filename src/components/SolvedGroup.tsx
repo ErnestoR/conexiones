@@ -20,7 +20,7 @@ export function SolvedGroup({
 				entering ? "animate-grow motion-reduce:animate-none" : ""
 			}`}
 		>
-			<p className="text-sm font-bold uppercase sm:text-base">
+			<p className="text-sm leading-[1.2] font-bold uppercase sm:text-base">
 				{group.category}
 			</p>
 			{labels ? (
@@ -38,7 +38,9 @@ export function SolvedGroup({
 					</span>
 				</p>
 			) : (
-				<p className="text-xs uppercase sm:text-sm">{group.words.join(", ")}</p>
+				<p className="text-xs leading-[1.2] uppercase sm:text-sm">
+					{group.words.join(", ")}
+				</p>
 			)}
 		</div>
 	);

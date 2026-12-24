@@ -42,6 +42,8 @@ export function Board({
 	const positions = useRef(new Map<string, Point>());
 	const reduced = useReducedMotion();
 	const pictogram = labels !== null;
+	// Under 390px a board of words takes more of the screen, so long words stay readable.
+	const gap = pictogram ? "gap-2" : "gap-2 max-[390px]:gap-1";
 
 	// FLIP: after every commit, compare each tile's layout slot with the one it
 	// had and play the difference as a transform, so reorders (Mezclar, a group
@@ -81,7 +83,7 @@ export function Board({
 	return (
 		<section
 			aria-label="Tablero"
-			className="relative grid grid-cols-4 gap-2"
+			className={`relative grid grid-cols-4 ${gap} ${pictogram ? "" : "max-[390px]:-mx-2"}`}
 			ref={section}
 		>
 			{solved.map((group) => (
@@ -94,11 +96,11 @@ export function Board({
 					<SolvedGroup entering group={merging.group} labels={labels} />
 					<div
 						aria-hidden="true"
-						className="pointer-events-none absolute inset-0 grid grid-cols-4 gap-2"
+						className={`pointer-events-none absolute inset-0 grid grid-cols-4 ${gap}`}
 					>
 						{merging.words.map((word) => (
 							<div
-								className={`${tileClasses(word, true, pictogram)} animate-merge motion-reduce:hidden`}
+								className={`${tileClasses(true, pictogram)} animate-merge motion-reduce:hidden`}
 								key={word}
 							>
 								<TileFace pictogram={pictogram} word={word} />

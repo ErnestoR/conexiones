@@ -1,6 +1,7 @@
-import { useEffect, useRef } from "react";
+import { type CSSProperties, useEffect, useRef } from "react";
 import { MOTION } from "./motion";
 import { useReducedMotion } from "./useReducedMotion";
+import { measureEntry } from "./wordWidth";
 
 interface TileProps {
 	word: string;
@@ -14,29 +15,22 @@ interface TileProps {
 	onToggle: (word: string) => void;
 }
 
-function sizeClass(word: string): string {
-	if (word.length >= 13) return "text-[9px] tracking-tight";
-	if (word.length >= 10) return "text-[11px] tracking-tight";
-	if (word.length >= 8) return "text-xs";
-	return "text-sm";
-}
-
 /** Look of a tile; shared with the ghosts that fade into a solved bar. */
-export function tileClasses(
-	word: string,
-	selected: boolean,
-	pictogram: boolean,
-): string {
+export function tileClasses(selected: boolean, pictogram: boolean): string {
 	return [
 		"flex h-16 select-none items-center justify-center rounded-lg px-1 font-bold leading-tight sm:h-20",
-		pictogram ? "" : `uppercase sm:text-base ${sizeClass(word)}`,
+		pictogram ? "" : "@container uppercase",
 		selected
 			? "bg-stone-700 text-stone-50 dark:bg-stone-200 dark:text-stone-900"
 			: "bg-stone-200 text-stone-900 dark:bg-stone-700 dark:text-stone-50",
 	].join(" ");
 }
 
-/** What a tile shows: its word, or its glyph drawn large in the pictogram font, in the tile's text color. */
+/**
+ * What a tile shows: its glyph drawn large in the pictogram font, in the tile's
+ * text color, or its word at the usual size, or at the largest one that fits the
+ * tile (`100cqw`, its width inside the padding) when the word is too long for it.
+ */
 export function TileFace({
 	word,
 	pictogram,
@@ -44,12 +38,20 @@ export function TileFace({
 	word: string;
 	pictogram: boolean;
 }) {
-	return pictogram ? (
-		<span className="font-emoji font-synthesis-none text-[2.25rem] leading-none sm:text-[2.75rem]">
+	if (pictogram)
+		return (
+			<span className="font-emoji font-synthesis-none text-[2.25rem] leading-none sm:text-[2.75rem]">
+				{word}
+			</span>
+		);
+	const { ems, tight } = measureEntry(word);
+	return (
+		<span
+			className={`text-center text-[length:min(0.875rem,100cqw/var(--ems))] sm:text-[length:min(1rem,100cqw/var(--ems))] ${tight ? "tracking-tight" : ""}`}
+			style={{ "--ems": ems } as CSSProperties}
+		>
 			{word}
 		</span>
-	) : (
-		<span className="text-center break-words">{word}</span>
 	);
 }
 
@@ -115,7 +117,7 @@ export function Tile({
 		<button
 			aria-label={label ?? undefined}
 			aria-pressed={selected}
-			className={`${tileClasses(word, selected, pictogram)} transition-transform duration-150 active:scale-95 motion-reduce:transition-none motion-reduce:active:scale-100 ${
+			className={`${tileClasses(selected, pictogram)} transition-transform duration-150 active:scale-95 motion-reduce:transition-none motion-reduce:active:scale-100 ${
 				selected ? "" : "hover:bg-stone-300 dark:hover:bg-stone-600"
 			}`}
 			data-word={word}
