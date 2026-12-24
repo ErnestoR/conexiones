@@ -34,6 +34,7 @@ import {
 	saveStats,
 } from "~/game/storage";
 import { askTip, shownTips, tipsLeft } from "~/game/tips";
+import { holdReload, keepProgress } from "~/offline/page";
 import { Board } from "./Board";
 import { Confetti } from "./Confetti";
 import { Controls } from "./Controls";
@@ -156,6 +157,10 @@ export function Game({ puzzle, heading }: GameProps) {
 		if (loaded) save({ order, guesses, tips });
 	}, [loaded, save, order, guesses, tips]);
 
+	// The one thing on the board that is not saved: a new release waits for it.
+	const selecting = state.selected.length > 0;
+	useEffect(() => (selecting ? holdReload() : undefined), [selecting]);
+
 	const finish = useCallback(
 		(final: GameState) => {
 			if (!recorded.current) {
@@ -248,6 +253,7 @@ export function Game({ puzzle, heading }: GameProps) {
 			return;
 		}
 		if (playsWinSound(outcome, soundOn)) readyWinSound();
+		void keepProgress();
 		const guess = state.selected;
 		setBusy(true);
 		const bounceMs = reduced ? 0 : BOUNCE_TOTAL_MS;

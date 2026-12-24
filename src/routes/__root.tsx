@@ -3,9 +3,12 @@ import {
 	HeadContent,
 	Outlet,
 	Scripts,
+	useHydrated,
+	useRouter,
 } from "@tanstack/react-router";
-import type { ReactNode } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 import { Header } from "~/components/Header";
+import { startOffline } from "~/offline/page";
 import appCss from "../styles.css?url";
 
 export const Route = createRootRoute({
@@ -52,18 +55,43 @@ export const Route = createRootRoute({
 	),
 });
 
+/**
+ * True while the document is still the shell: the page built for no URL in
+ * particular, which 404.html and the service worker answer with. What it shows
+ * has to be what was built, whatever the URL, until React has taken it over.
+ */
+function useShell(): boolean {
+	const router = useRouter();
+	const hydrated = useHydrated();
+	const [shell] = useState(() =>
+		typeof document === "undefined"
+			? router.isShell()
+			: document.documentElement.dataset.shell !== undefined,
+	);
+	return shell && !hydrated;
+}
+
 function RootComponent() {
+	const shell = useShell();
+	useEffect(startOffline, []);
 	return (
-		<RootDocument>
-			<Header />
-			<Outlet />
+		<RootDocument shell={shell}>
+			{/* The shell's header marks `Hoy`. A new key draws it again, because hydration does not correct attributes. */}
+			<Header key={shell ? "shell" : "page"} />
+			{shell ? null : <Outlet />}
 		</RootDocument>
 	);
 }
 
-function RootDocument({ children }: { children: ReactNode }) {
+function RootDocument({
+	children,
+	shell,
+}: {
+	children: ReactNode;
+	shell: boolean;
+}) {
 	return (
-		<html lang="es">
+		<html data-shell={shell ? "" : undefined} lang="es">
 			<head>
 				<HeadContent />
 				{/* Not in `head()`, which keeps only one tag per name. */}
