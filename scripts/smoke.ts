@@ -48,12 +48,12 @@ import {
 	rotationPuzzleId,
 } from "../src/game/daily.ts";
 import { tipPair } from "../src/game/tips.ts";
-import { BASE, type PagesServer, servePages } from "./pages-server.ts";
+import { BASE, HOST, type PagesServer, servePages } from "./pages-server.ts";
 import { PUZZLES_DIR, puzzleFileNames } from "./puzzle-files.ts";
 
 const ROOT = join(import.meta.dirname, "..", "dist", "client");
 const PORT = Number(process.env.PORT ?? 4173);
-const ORIGIN = `http://localhost:${PORT}`;
+const ORIGIN = `http://${HOST}:${PORT}`;
 const EVIDENCE_DIR =
 	process.env.EVIDENCE_DIR ??
 	join(import.meta.dirname, "..", ".context", "tmp");
