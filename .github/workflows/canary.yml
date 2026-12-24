@@ -1,0 +1,11 @@
+name: Scratch canary
+on:
+  pull_request:
+  push:
+    branches: [scratch-ruleset/none]
+permissions: {}
+jobs:
+  canary:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "${{ github.event_name }}"
