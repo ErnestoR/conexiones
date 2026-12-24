@@ -1,5 +1,6 @@
 import { ClientOnly, createFileRoute } from "@tanstack/react-router";
 import { Game } from "~/components/Game";
+import { useToday } from "~/components/useToday";
 import { events, puzzles, rotation } from "~/data/puzzles";
 import { dailyPuzzleId } from "~/game/daily";
 
@@ -20,7 +21,7 @@ function Home() {
 
 /** The daily puzzle depends on the player's local date, so it only renders on the client. */
 function DailyGame() {
-	const todayId = dailyPuzzleId(rotation, events);
+	const todayId = dailyPuzzleId(rotation, events, useToday());
 	const puzzle = puzzles.find((p) => p.id === todayId);
 	if (!puzzle)
 		return <p className="text-center">No hay rompecabezas disponibles.</p>;
