@@ -1,0 +1,616 @@
+{
+	"id": 138,
+	"createdAt": "2026-12-24T19:55:15.488Z",
+	"runId": "2026-12-24T19-53-16Z-3mjn",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 90.6,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 13768,
+			"cacheReadInputTokens": 10581,
+			"cacheCreationInputTokens": 22226
+		},
+		"costUsd": 0.455316,
+		"latencyMs": 118929
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T19:53:16.526Z",
+			"finishedAt": "2026-12-24T19:54:59.490Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 9197,
+					"cacheReadInputTokens": 3912,
+					"cacheCreationInputTokens": 15291
+				},
+				"costUsd": 0.307058,
+				"latencyMs": 77910,
+				"requestId": "c42bebe9-f169-491d-839a-97e4bfb041f8",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"Sujeto",
+					"Familia",
+					"Predicado",
+					"Clase",
+					"Género",
+					"Razón",
+					"Tipo",
+					"Artículo",
+					"Justicia",
+					"Pronombre",
+					"Especie",
+					"Individuo",
+					"Adjetivo",
+					"Fulano",
+					"Seguridad",
+					"Reino"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Términos de gramática",
+						"mechanic": "Categoría semántica",
+						"words": [
+							"Artículo",
+							"Adjetivo",
+							"Predicado",
+							"Pronombre"
+						],
+						"explanation": "Los cuatro son conceptos que se aprenden al analizar oraciones en la escuela."
+					},
+					{
+						"difficulty": "green",
+						"category": "Clasificación de los seres vivos",
+						"mechanic": "Conjunto cultural: niveles de la taxonomía biológica",
+						"words": [
+							"Reino",
+							"Familia",
+							"Género",
+							"Especie"
+						],
+						"explanation": "Son niveles con los que la biología clasifica a los seres vivos, del más amplio al más específico."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Para hablar de alguien sin decir su nombre",
+						"mechanic": "Significados secundarios y uso coloquial",
+						"words": [
+							"Fulano",
+							"Individuo",
+							"Sujeto",
+							"Tipo"
+						],
+						"explanation": "«Un fulano», «un individuo», «un sujeto» o «un tipo»: cuatro maneras de referirse a un hombre cualquiera."
+					},
+					{
+						"difficulty": "purple",
+						"category": "___ social",
+						"mechanic": "Completar la expresión",
+						"words": [
+							"Clase",
+							"Razón",
+							"Justicia",
+							"Seguridad"
+						],
+						"explanation": "Clase social, razón social (el nombre legal de una empresa), justicia social y seguridad social."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Sinónimos de «variedad»: un ___ de cosa",
+						"words": [
+							"Tipo",
+							"Clase",
+							"Género",
+							"Especie"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro sirven para decir «una variedad de algo», pero pertenecen a tres grupos distintos. Si se eligen juntas, ningún otro grupo de esos tres puede completarse."
+					},
+					{
+						"apparentCategory": "Términos de gramática",
+						"words": [
+							"Sujeto",
+							"Predicado",
+							"Artículo",
+							"Adjetivo"
+						],
+						"type": "false-group",
+						"explanation": "Sujeto y predicado son la pareja clásica de la oración, pero Sujeto hace falta para nombrar a un desconocido, y Pronombre quedaría sin grupo."
+					},
+					{
+						"apparentCategory": "Promesas de un discurso político",
+						"words": [
+							"Justicia",
+							"Seguridad",
+							"Familia"
+						],
+						"type": "near-miss",
+						"explanation": "Suenan a promesas de campaña, pero falta la cuarta (por ejemplo, «libertad»). Familia pertenece a la biología."
+					},
+					{
+						"apparentCategory": "Concordancia gramatical",
+						"words": [
+							"Género",
+							"Artículo",
+							"Adjetivo"
+						],
+						"type": "near-miss",
+						"explanation": "El artículo y el adjetivo concuerdan en género y… número, que no está en el tablero. Género va con los seres vivos."
+					},
+					{
+						"apparentCategory": "Términos de gramática o una persona cualquiera",
+						"words": [
+							"Sujeto"
+						],
+						"type": "ambiguous",
+						"explanation": "Es parte de la oración y también una manera de llamar a un desconocido."
+					},
+					{
+						"apparentCategory": "Una variedad o una persona cualquiera",
+						"words": [
+							"Tipo"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece sinónimo de clase, pero aquí es «un tipo», un hombre cualquiera."
+					},
+					{
+						"apparentCategory": "Gramática, biología o sinónimo de variedad",
+						"words": [
+							"Género"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser masculino o femenino en gramática, una variedad de algo o un nivel de la clasificación biológica."
+					},
+					{
+						"apparentCategory": "Clasificación de los seres vivos o ___ social",
+						"words": [
+							"Clase"
+						],
+						"type": "ambiguous",
+						"explanation": "También es un nivel de la taxonomía, pero hace falta para completar «clase social»."
+					},
+					{
+						"apparentCategory": "Biología o una persona cualquiera",
+						"words": [
+							"Individuo"
+						],
+						"type": "ambiguous",
+						"explanation": "En biología es un ejemplar de una especie, pero no es un nivel de clasificación; aquí es alguien cuyo nombre no se dice."
+					},
+					{
+						"apparentCategory": "Pensamiento, argumento o motivo",
+						"words": [
+							"Razón"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece un concepto abstracto, pero hay que leerla dentro de la expresión «razón social», el nombre legal de una empresa."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "La solución se fija por necesidad: Fulano, Individuo y Tipo solo se completan con Sujeto, así que gramática debe quedarse con Artículo, Adjetivo, Predicado y Pronombre. Razón, Justicia y Seguridad necesitan a Clase, lo que deja a Reino, Familia, Género y Especie en la clasificación biológica. Se descartó Orden porque «orden social» también es una expresión válida y habría creado una segunda solución. Solo Clase aparece en puzzles anteriores."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:138:1",
+			"board": [
+				"Seguridad",
+				"Género",
+				"Fulano",
+				"Artículo",
+				"Pronombre",
+				"Sujeto",
+				"Reino",
+				"Individuo",
+				"Adjetivo",
+				"Justicia",
+				"Tipo",
+				"Especie",
+				"Clase",
+				"Familia",
+				"Razón",
+				"Predicado"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1755,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 752
+				},
+				"costUsd": 0.041535,
+				"latencyMs": 13489,
+				"requestId": "80cd5443-f2cb-4df3-b8aa-68a9d1e982d9",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"FULANO",
+							"SUJETO",
+							"INDIVIDUO",
+							"TIPO"
+						],
+						"category": "Formas de referirse a una persona cualquiera",
+						"explanation": "Sustantivos coloquiales o genéricos para una persona indeterminada: un fulano, un sujeto, un individuo, un tipo.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"ARTÍCULO",
+							"PRONOMBRE",
+							"ADJETIVO",
+							"PREDICADO"
+						],
+						"category": "Términos de gramática",
+						"explanation": "Conceptos del análisis gramatical de la oración. Los tres primeros son clases de palabras y PREDICADO es una función sintáctica, así que la regla debe ser amplia.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"REINO",
+							"FAMILIA",
+							"GÉNERO",
+							"ESPECIE"
+						],
+						"category": "Categorías de la clasificación biológica",
+						"explanation": "Rangos taxonómicos de los seres vivos: reino, familia, género, especie.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"SEGURIDAD",
+							"JUSTICIA",
+							"RAZÓN",
+							"CLASE"
+						],
+						"category": "___ social",
+						"explanation": "Se completan con «social»: seguridad social, justicia social, razón social, clase social.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"REINO",
+							"CLASE",
+							"FAMILIA",
+							"GÉNERO",
+							"ESPECIE"
+						],
+						"apparentCategory": "Rangos taxonómicos",
+						"whyRejected": "Son cinco candidatos; CLASE se necesita para completar «___ social» junto a SEGURIDAD, JUSTICIA y RAZÓN."
+					},
+					{
+						"words": [
+							"SUJETO",
+							"PREDICADO",
+							"ARTÍCULO",
+							"PRONOMBRE",
+							"ADJETIVO",
+							"GÉNERO"
+						],
+						"apparentCategory": "Términos de gramática",
+						"whyRejected": "Sobran candidatos; SUJETO es necesario para el grupo de personas y GÉNERO para el de taxonomía."
+					},
+					{
+						"words": [
+							"TIPO",
+							"CLASE",
+							"GÉNERO",
+							"ESPECIE"
+						],
+						"apparentCategory": "Sinónimos de «clase» o «variedad»",
+						"whyRejected": "Es un grupo válido por sí solo, pero deja incompletos los de personas, taxonomía y «___ social»."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [
+					{
+						"words": [
+							"ARTÍCULO",
+							"PRONOMBRE",
+							"ADJETIVO",
+							"PREDICADO"
+						],
+						"category": "Clases de palabras (categorías gramaticales)",
+						"reason": "Con esa formulación estricta la regla falla, porque PREDICADO es una función sintáctica y no una clase de palabra. Funciona si se formula como «Términos de gramática»."
+					}
+				],
+				"notes": "Partición única: SEGURIDAD, JUSTICIA y RAZÓN solo admiten a CLASE con «social»; FULANO exige a SUJETO, INDIVIDUO y TIPO; el resto queda determinado. Vocabulario natural en México y Latinoamérica."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "blue",
+						"category": "Para hablar de alguien sin decir su nombre",
+						"solverCategory": "Formas de referirse a una persona cualquiera",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Términos de gramática",
+						"solverCategory": "Términos de gramática",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "green",
+						"category": "Clasificación de los seres vivos",
+						"solverCategory": "Categorías de la clasificación biológica",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "___ social",
+						"solverCategory": "___ social",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "invalid-category",
+						"difficulty": "yellow",
+						"words": [
+							"ARTÍCULO",
+							"PRONOMBRE",
+							"ADJETIVO",
+							"PREDICADO"
+						],
+						"reason": "Clases de palabras (categorías gramaticales): Con esa formulación estricta la regla falla, porque PREDICADO es una función sintáctica y no una clase de palabra. Funciona si se formula como «Términos de gramática»."
+					}
+				],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1254,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 5028
+				},
+				"costUsd": 0.065746,
+				"latencyMs": 11534,
+				"requestId": "f683c9b8-a38f-4cb1-80e3-c7e7ecaebdd5",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 95,
+					"solutionUniqueness": 95,
+					"misdirectionQuality": 88,
+					"categoryOriginality": 74,
+					"difficultyProgression": 84,
+					"vocabularyAccessibility": 97
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Strong medium puzzle; keep all four groups.\n\nUniqueness: «Fulano» needs «Sujeto», «Individuo» and «Tipo», which fixes grammar as «Artículo», «Adjetivo», «Predicado», «Pronombre». «Razón», «Justicia» and «Seguridad» need «Clase», because «género social» and «especie social» are not set phrases of the same kind. Biology is then determined.\n\nLinguistic flag: the solver's objection to yellow applies only to the narrower label \"clases de palabras\". The designer's label, «Términos de gramática», correctly covers «Predicado», so the category is valid. Do not narrow that label.\n\nMisdirection: the false group «Tipo / Clase / Género / Especie» is excellent and draws on three intended groups. «Clase» as a fifth taxonomic rank and «Sujeto» beside «Predicado» add real interference. The «Justicia / Seguridad / Familia» and «Género / Artículo / Adjetivo» trios are weaker but acceptable.\n\nProgression: «___ social» is instantly recognizable once seen, and «Razón» supplies the change of interpretation. The solver rated the people group easiest, so blue may play slightly easier than its color. This does not require a change.\n\nOptional polish: grammar terms and biological ranks are familiar category choices, so originality is moderate. If the puzzle is revised for other reasons, freshen only the yellow angle and keep «Sujeto» ambiguous. Do not add «Orden», since «orden social» would open a second solution."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 95,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 88,
+					"categoryOriginality": 74,
+					"difficultyProgression": 84,
+					"vocabularyAccessibility": 97
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 90.6,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 12206,
+				"cacheReadInputTokens": 8134,
+				"cacheCreationInputTokens": 21071
+			},
+			"costUsd": 0.414339,
+			"latencyMs": 102933
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1562,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1155
+					},
+					"costUsd": 0.040977,
+					"latencyMs": 15996,
+					"requestId": "0dbe493c-39d6-439c-9bc2-8d9ee0315246",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Los subrayabas en la tarea de Español, y ninguno podría ser un señor."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Tu perro tiene los suyos y el nopal del patio también, aunque no lo sepan."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Así llamarías a ese que tocó a tu puerta y no supiste quién era."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "A las cuatro les falta algo que también llevan las redes donde subes fotos."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1562,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1155
+		},
+		"costUsd": 0.040977,
+		"latencyMs": 15996
+	}
+}

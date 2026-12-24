@@ -1,0 +1,630 @@
+{
+	"id": 137,
+	"createdAt": "2026-12-24T19:53:03.341Z",
+	"runId": "2026-12-24T19-51-00Z-zax7",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 90.3,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 14328,
+			"cacheReadInputTokens": 10581,
+			"cacheCreationInputTokens": 22142
+		},
+		"costUsd": 0.465844,
+		"latencyMs": 122933
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T19:51:00.376Z",
+			"finishedAt": "2026-12-24T19:52:49.231Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 8603,
+					"cacheReadInputTokens": 3912,
+					"cacheCreationInputTokens": 14997
+				},
+				"costUsd": 0.292826,
+				"latencyMs": 72757,
+				"requestId": "edba5e88-fb65-49cb-96e1-f6186312b6f1",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"Sopa",
+					"Pozole",
+					"Cuchara",
+					"Escándalo",
+					"Miedo",
+					"Furia",
+					"Pleito",
+					"Ramen",
+					"Rompecabezas",
+					"Consomé",
+					"Pata",
+					"Lío",
+					"Reversa",
+					"Maqueta",
+					"Asco",
+					"Gazpacho"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Tipos de sopa",
+						"mechanic": "Categoría semántica",
+						"words": [
+							"Pozole",
+							"Ramen",
+							"Consomé",
+							"Gazpacho"
+						],
+						"explanation": "Son cuatro sopas de distintos lugares. SOPA no es un tipo de sopa: es el nombre de la categoría, y por eso va en otro grupo."
+					},
+					{
+						"difficulty": "green",
+						"category": "Se arman (y no siempre con piezas)",
+						"mechanic": "Atributo compartido con sentido literal y figurado",
+						"words": [
+							"Rompecabezas",
+							"Maqueta",
+							"Escándalo",
+							"Pleito"
+						],
+						"explanation": "Un rompecabezas y una maqueta se arman pieza por pieza; un escándalo y un pleito se arman cuando las cosas se salen de control."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Estar hecho un/una ___",
+						"mechanic": "Expresiones coloquiales para completar",
+						"words": [
+							"Furia",
+							"Sopa",
+							"Lío",
+							"Asco"
+						],
+						"explanation": "Estar hecho una furia (muy enojado), una sopa (empapado), un lío (confundido) o un asco (muy sucio)."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Meter (la) ___",
+						"mechanic": "Expresiones que se completan con el mismo verbo",
+						"words": [
+							"Pata",
+							"Cuchara",
+							"Miedo",
+							"Reversa"
+						],
+						"explanation": "Meter la pata (equivocarse), meter la cuchara (opinar sin que te pregunten), meter miedo (asustar) y meter reversa (ir hacia atrás)."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Emociones",
+						"words": [
+							"Furia",
+							"Asco",
+							"Miedo"
+						],
+						"type": "near-miss",
+						"explanation": "Parecen personajes de una película sobre emociones, pero no hay una cuarta emoción. Furia y Asco completan «estar hecho un/una ___», y Miedo completa «meter ___»."
+					},
+					{
+						"apparentCategory": "Conflictos",
+						"words": [
+							"Lío",
+							"Escándalo",
+							"Pleito"
+						],
+						"type": "near-miss",
+						"explanation": "Los tres son problemas entre personas, pero falta un cuarto. Escándalo y Pleito se arman junto con objetos, y Lío hace falta en «estar hecho un lío»."
+					},
+					{
+						"apparentCategory": "Sopas",
+						"words": [
+							"Sopa",
+							"Pozole",
+							"Ramen",
+							"Consomé"
+						],
+						"type": "false-group",
+						"explanation": "Parece un grupo de comida perfecto, pero deja fuera a Gazpacho, que no cabe en ningún otro grupo, y deja incompleto «estar hecho una sopa»."
+					},
+					{
+						"apparentCategory": "Se arman",
+						"words": [
+							"Lío",
+							"Escándalo",
+							"Pleito",
+							"Rompecabezas"
+						],
+						"type": "false-group",
+						"explanation": "También se arma un lío, pero esta selección deja sola a Maqueta y sin cuarta palabra a «estar hecho un/una ___»."
+					},
+					{
+						"apparentCategory": "Comida o expresión",
+						"words": [
+							"Sopa"
+						],
+						"type": "ambiguous",
+						"explanation": "Encaja con los platillos, pero también en «estar hecho una sopa», es decir, empapado."
+					},
+					{
+						"apparentCategory": "Se arma o se está hecho",
+						"words": [
+							"Lío"
+						],
+						"type": "ambiguous",
+						"explanation": "Un lío se arma, pero también se puede estar hecho un lío."
+					},
+					{
+						"apparentCategory": "En la mesa o en una expresión",
+						"words": [
+							"Cuchara"
+						],
+						"type": "ambiguous",
+						"explanation": "Se asocia de inmediato con las sopas, pero aquí se mete en conversaciones ajenas."
+					},
+					{
+						"apparentCategory": "Emoción o expresión",
+						"words": [
+							"Miedo"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece acompañar a Furia y Asco como emoción, pero aquí completa «meter miedo»."
+					},
+					{
+						"apparentCategory": "Parte de un animal o de un mueble",
+						"words": [
+							"Pata"
+						],
+						"type": "reinterpretation",
+						"explanation": "No importa como extremidad: hay que leerla dentro de la frase «meter la pata»."
+					},
+					{
+						"apparentCategory": "A la hora de comer",
+						"words": [
+							"Cuchara",
+							"Sopa",
+							"Consomé"
+						],
+						"type": "red-herring",
+						"explanation": "La cuchara invita a buscar cosas de la mesa, pero las tres palabras pertenecen a grupos distintos."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.92,
+					"editorialNotes": "Sopa podría entrar en el grupo amarillo y Lío en el verde, pero ambas son indispensables en el azul: ninguna otra entrada completa con naturalidad «estar hecho un/una ___». Pata, Cuchara, Miedo y Reversa solo se unen mediante «meter», con o sin artículo. Gazpacho y Maqueta sirven de ancla para sus grupos. No se identificó otra partición completa defendible. Solo Miedo aparece en la lista de palabras ya usadas."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:135:1",
+			"board": [
+				"Lío",
+				"Furia",
+				"Pleito",
+				"Pozole",
+				"Rompecabezas",
+				"Maqueta",
+				"Asco",
+				"Gazpacho",
+				"Pata",
+				"Ramen",
+				"Cuchara",
+				"Sopa",
+				"Miedo",
+				"Consomé",
+				"Escándalo",
+				"Reversa"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 3142,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 746
+				},
+				"costUsd": 0.069227,
+				"latencyMs": 25682,
+				"requestId": "7b8c835d-4bfb-498a-8054-93b72224b449",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"POZOLE",
+							"GAZPACHO",
+							"RAMEN",
+							"CONSOMÉ"
+						],
+						"category": "Platillos caldosos o tipos de sopa",
+						"explanation": "Los cuatro son sopas o caldos específicos de distintas cocinas; SOPA es el término genérico y se necesita en otro grupo.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"PLEITO",
+							"ESCÁNDALO",
+							"ROMPECABEZAS",
+							"MAQUETA"
+						],
+						"category": "Cosas que se arman",
+						"explanation": "Armar un pleito, un escándalo, un rompecabezas o una maqueta: mezcla el sentido literal y el figurado de «armar».",
+						"confidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"PATA",
+							"CUCHARA",
+							"REVERSA",
+							"MIEDO"
+						],
+						"category": "Meter ___",
+						"explanation": "Meter la pata, meter la cuchara, meter reversa y meter miedo.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"LÍO",
+							"FURIA",
+							"ASCO",
+							"SOPA"
+						],
+						"category": "Estar hecho un/una ___",
+						"explanation": "Hecho un lío (confundido), hecho una furia (enojadísimo), hecho un asco (sucio) y hecho una sopa (empapado).",
+						"confidence": 0.95,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.95,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"POZOLE",
+							"GAZPACHO",
+							"RAMEN",
+							"CONSOMÉ",
+							"SOPA"
+						],
+						"apparentCategory": "Sopas",
+						"whyRejected": "Hay cinco candidatas; SOPA es el término genérico y completa «hecho una sopa»."
+					},
+					{
+						"words": [
+							"LÍO",
+							"PLEITO",
+							"ESCÁNDALO"
+						],
+						"apparentCategory": "Conflictos o alborotos",
+						"whyRejected": "No hay una cuarta entrada con ese sentido; LÍO se necesita en «hecho un lío»."
+					},
+					{
+						"words": [
+							"LÍO",
+							"PLEITO",
+							"ESCÁNDALO",
+							"ROMPECABEZAS",
+							"MAQUETA"
+						],
+						"apparentCategory": "Cosas que se arman",
+						"whyRejected": "Hay cinco candidatas; LÍO es la única que también funciona con «hecho un ___»."
+					},
+					{
+						"words": [
+							"FURIA",
+							"ASCO",
+							"MIEDO"
+						],
+						"apparentCategory": "Emociones (o «dar ___»)",
+						"whyRejected": "Falta una cuarta emoción; MIEDO se necesita en «meter miedo»."
+					},
+					{
+						"words": [
+							"CUCHARA",
+							"SOPA",
+							"CONSOMÉ",
+							"POZOLE"
+						],
+						"apparentCategory": "Comer sopa",
+						"whyRejected": "Asociación temática vaga: CUCHARA es un utensilio y no comparte regla con los platillos."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"SOPA",
+							"LÍO"
+						],
+						"reason": "«Hecho una sopa» y «hecho un lío» son naturales y se entienden, aunque en México pueden ser menos frecuentes que «empapado» o «hecho bolas». Objeción menor."
+					}
+				],
+				"invalidCategories": [],
+				"notes": "Partición única encontrada: SOPA y LÍO resuelven los dos grupos con cinco candidatas. En «Meter ___», PATA y CUCHARA llevan artículo («la»), pero REVERSA y MIEDO no; es una inconsistencia menor que conviene cubrir en el título. GAZPACHO es un platillo español, pero ampliamente conocido."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Tipos de sopa",
+						"solverCategory": "Platillos caldosos o tipos de sopa",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Se arman (y no siempre con piezas)",
+						"solverCategory": "Cosas que se arman",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Meter (la) ___",
+						"solverCategory": "Meter ___",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Estar hecho un/una ___",
+						"solverCategory": "Estar hecho un/una ___",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "blue",
+						"words": [
+							"SOPA",
+							"LÍO"
+						],
+						"reason": "«Hecho una sopa» y «hecho un lío» son naturales y se entienden, aunque en México pueden ser menos frecuentes que «empapado» o «hecho bolas». Objeción menor."
+					}
+				],
+				"solverConfidence": 0.95,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1135,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 5169
+				},
+				"costUsd": 0.064494,
+				"latencyMs": 10386,
+				"requestId": "9af54e5d-e51d-4797-bcc2-8f555f72e607",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 95,
+					"misdirectionQuality": 85,
+					"categoryOriginality": 80,
+					"difficultyProgression": 84,
+					"vocabularyAccessibility": 96
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Strong medium puzzle; keep all four groups.\n\nUniqueness: SOPA and LÍO are the only cross-fits that matter (soups, and things that \"se arman\"). Both are needed in \"Estar hecho un/una ___\", because no other entry completes that phrase naturally. The blind solver found the same partition and no alternative.\n\nLanguage: the solver's note on \"hecho una sopa\" and \"hecho un lío\" is minor. Both are natural and widely recognized in Mexico and Latin America, so no replacement is needed. \"Meter la pata\", \"meter la cuchara\", \"meter miedo\" and \"meter reversa\" are all idiomatic. The mixed article is covered by the title \"Meter (la) ___\", so keep that wording.\n\nMisdirection: the interference is well spread. FURIA/ASCO/MIEDO and LÍO/ESCÁNDALO/PLEITO are convincing near-miss trios, and SOPA and LÍO each create a five-candidate group. CUCHARA adds a light food decoy.\n\nOptional polish:\n1. Blue and purple are both fill-in expressions, so their mechanics feel similar. If you revise, vary one of them, but this is not required.\n2. The solver ranked \"Meter ___\" easier than \"Estar hecho un/una ___\". Consider swapping blue and purple, since the blue group holds the two most contested words (SOPA, LÍO).\n3. The yellow explanation says SOPA \"no es un tipo de sopa\"; add that it is needed for \"hecho una sopa\", which is the stronger reason for excluding it."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 85,
+					"categoryOriginality": 80,
+					"difficultyProgression": 84,
+					"vocabularyAccessibility": 96
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 90.3,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 12880,
+				"cacheReadInputTokens": 8134,
+				"cacheCreationInputTokens": 20912
+			},
+			"costUsd": 0.426547,
+			"latencyMs": 108825
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1448,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1230
+					},
+					"costUsd": 0.039297,
+					"latencyMs": 14108,
+					"requestId": "adb8950b-1356-4ac6-bd30-31c9f2db3ac2",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Piden plato hondo, y cada uno tiene su propia receta."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Comparten verbo: dos piden paciencia y dos hacen que se asomen los vecinos."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Por un coraje, un aguacero, mil dudas o puro lodo, cualquiera acaba así."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Les falta el verbo que sirve igual para un gol que para la ropa en el cajón."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1448,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1230
+		},
+		"costUsd": 0.039297,
+		"latencyMs": 14108
+	}
+}
