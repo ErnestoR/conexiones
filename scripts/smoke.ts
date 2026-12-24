@@ -325,7 +325,7 @@ type ArchiveState = keyof typeof ARCHIVE_STATES;
 
 /** The journeys by part. `pnpm smoke` runs them all; `pnpm smoke sound looks` only those, so parts can run side by side on different ports. */
 const PARTS = {
-	play: [mainJourneys],
+	play: [mainJourneys, wordFitJourney],
 	looks: [
 		tierHeaderShots,
 		pictogramJourneys,
@@ -1563,6 +1563,98 @@ async function archiveLayoutJourney(browser: Browser) {
 	);
 	console.log(
 		`✔ no archive row or filter chip overflows from 320px up (${states.length} states x ${samples.length} kinds of puzzle, with and without Hoy, three-digit numbers)`,
+	);
+}
+
+/** Everything that does not fit its box right now, by place and length: the words themselves would spoil the puzzle. */
+function wordFitProblems(): string[] {
+	/** The least room between a word and the edge of its tile. */
+	const ROOM = 2;
+	const problems: string[] = [];
+	const board = document.querySelector('[aria-label="Tablero"]') as HTMLElement;
+	for (const [i, tile] of board.querySelectorAll("[data-word]").entries()) {
+		const box = tile.getBoundingClientRect();
+		const text = tile.firstElementChild?.firstChild as Text;
+		for (const { 0: word, index } of text.data.matchAll(/\S+/g)) {
+			const range = document.createRange();
+			range.setStart(text, index);
+			range.setEnd(text, index + word.length);
+			const lines = range.getClientRects().length;
+			const at = range.getBoundingClientRect();
+			const room = Math.min(
+				at.left - box.left,
+				box.right - at.right,
+				at.top - box.top,
+				box.bottom - at.bottom,
+			);
+			const what = `tile ${i + 1} (${word.length} letters)`;
+			if (lines > 1) problems.push(`${what} breaks over ${lines} lines`);
+			if (room < ROOM)
+				problems.push(`${what} is ${room.toFixed(1)}px from its edge`);
+		}
+	}
+	for (const [i, bar] of board
+		.querySelectorAll(":scope > div > div")
+		.entries()) {
+		const box = bar.getBoundingClientRect();
+		for (const line of bar.children) {
+			const at = line.getBoundingClientRect();
+			if (at.top < box.top || at.bottom > box.bottom)
+				problems.push(`solved bar ${i + 1} is too short for its text`);
+		}
+		if (bar.scrollWidth > bar.clientWidth)
+			problems.push(`solved bar ${i + 1} is too narrow for its text`);
+	}
+	for (const box of document.querySelectorAll(
+		'[role="dialog"], [role="dialog"] li',
+	))
+		if (box.scrollWidth > box.clientWidth)
+			problems.push(`the end screen's ${box.tagName} is too narrow`);
+	return problems;
+}
+
+/** Every word of every puzzle stays in its tile, on one line, and so do the solved bars and the end screen. */
+async function wordFitJourney(browser: Browser) {
+	const widths = [320, 360, PHONE.width, 640];
+	const problems: string[] = [];
+	await Promise.all(
+		(["none", "won"] as const).map(async (state) => {
+			const context = await browser.newContext({ reducedMotion: "reduce" });
+			await context.addInitScript(
+				(entries) => {
+					for (const [key, value] of entries) localStorage.setItem(key, value);
+				},
+				playable.flatMap((p) => savedGame(p, state)),
+			);
+			const queue = [...playable];
+			const visitAll = async () => {
+				const page = await context.newPage();
+				for (let p = queue.shift(); p; p = queue.shift()) {
+					await page.goto(`${ORIGIN}${BASE}/rompecabezas/${p.id}`);
+					const board = page.getByLabel("Tablero");
+					if (state === "won") await page.getByRole("dialog").waitFor();
+					await untilCount(
+						board.locator(state === "won" ? "> div" : "[data-word]"),
+						state === "won" ? 4 : 16,
+						`the board of #${p.id}`,
+					);
+					for (const width of widths) {
+						await page.setViewportSize({ width, height: PHONE.height });
+						for (const problem of await page.evaluate(wordFitProblems))
+							problems.push(`#${p.id} at ${width}px: ${problem}`);
+					}
+				}
+			};
+			await Promise.all([visitAll(), visitAll(), visitAll()]);
+			await context.close();
+		}),
+	);
+	expect(
+		problems.length === 0,
+		`every word should fit, got ${problems.length} problem(s):\n  ${problems.join("\n  ")}`,
+	);
+	console.log(
+		`✔ every word fits its tile, its solved bar and the end screen (${playable.length} puzzles at ${widths.join(", ")}px)`,
 	);
 }
 
