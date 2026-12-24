@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { clueIssues } from "./clues.ts";
 import { pictogramIssue, stripVariationSelectors } from "./pictograms.ts";
 import { THEME_IDS } from "./themes.ts";
 
@@ -59,6 +60,13 @@ const difficultySchema = z.enum(DIFFICULTIES);
 export const groupSchema = z.object({
 	difficulty: difficultySchema,
 	category: text,
+	/** The first tip: a sentence that points at the group's idea without naming it (see `clues.ts`). */
+	clue: z
+		.string({
+			error:
+				"no clue; `pnpm -C tools/puzzle-pipeline write-clues` writes the missing ones",
+		})
+		.min(1),
 	mechanic: text,
 	words: z.tuple([text, text, text, text]),
 	explanation: text,
@@ -217,8 +225,9 @@ function tileIssues(puzzle: Puzzle): string[] {
 /**
  * Checks one puzzle file against the data rules in CLAUDE.md: schema shape,
  * id matching the file name, 16 unique words that the grid permutes exactly,
- * the four difficulties in order, NFC text without stray whitespace, and the
- * pictogram rules when the tiles are pictograms.
+ * the four difficulties in order, NFC text without stray whitespace, clues that
+ * do not give their group away, and the pictogram rules when the tiles are
+ * pictograms.
  */
 export function validatePuzzleFile(
 	file: string,
@@ -256,7 +265,12 @@ export function validatePuzzleFile(
 
 	const strings = [
 		...puzzle.words,
-		...puzzle.groups.flatMap((g) => [g.category, g.explanation, ...g.words]),
+		...puzzle.groups.flatMap((g) => [
+			g.category,
+			g.clue,
+			g.explanation,
+			...g.words,
+		]),
 		...(puzzle.tiles === "pictogram" ? Object.values(puzzle.labels) : []),
 	];
 	for (const value of strings) {
@@ -289,6 +303,13 @@ export function validatePuzzleFile(
 	}
 
 	for (const message of tileIssues(puzzle)) fail(message);
+
+	const labels = pictogramLabels(puzzle);
+	for (const { difficulty, category, clue, words } of puzzle.groups) {
+		const entries = words.map((word) => labels?.[word] ?? word);
+		for (const issue of clueIssues(clue, { category, entries }))
+			fail(`the ${difficulty} group's clue ${issue}`);
+	}
 
 	if (puzzle.date !== undefined && puzzle.theme === undefined)
 		fail(`date ${puzzle.date} needs a theme: only event puzzles have a day`);
