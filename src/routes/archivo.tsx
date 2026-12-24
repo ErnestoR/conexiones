@@ -4,34 +4,26 @@ import {
 	useHydrated,
 	useNavigate,
 } from "@tanstack/react-router";
-import { z } from "zod";
 import { DifficultyIndicator } from "~/components/DifficultyIndicator";
+import { PICTOGRAM_CLASS, PICTOGRAM_NAME } from "~/components/difficulty";
+import { PictogramIcon } from "~/components/PictogramIcon";
 import { puzzles, rotation } from "~/data/puzzles";
+import { ARCHIVE_FILTERS, type ArchiveFilter, TIER_NAMES } from "~/data/schema";
 import {
-	DIFFICULTY_TIERS,
-	type DifficultyTier,
-	TIER_NAMES,
-	TIER_SLUG_VALUES,
-	TIER_SLUGS,
-	type TierSlug,
-} from "~/data/schema";
-import { filterByTier, randomPuzzle, tierFromSlug } from "~/game/archive";
+	type ArchiveSearch,
+	archiveFilter,
+	archiveSearch,
+	filterPuzzles,
+	randomPuzzle,
+} from "~/game/archive";
 import { dailyPuzzleId } from "~/game/daily";
 import { type GameStatus, restoreGame, status } from "~/game/engine";
 import { loadGame } from "~/game/storage";
 
-/** `?dificultad=facil|media|dificil`; anything else means every puzzle. */
-const searchSchema = z.object({
-	dificultad: z.enum(TIER_SLUG_VALUES).optional().catch(undefined),
-});
-type ArchiveSearch = { dificultad?: TierSlug };
-
 export const Route = createFileRoute("/archivo")({
 	// An unknown value validates to no key at all, so the `Todos` chip's empty search matches exactly.
-	validateSearch: (search): ArchiveSearch => {
-		const { dificultad } = searchSchema.parse(search);
-		return dificultad ? { dificultad } : {};
-	},
+	validateSearch: (search): ArchiveSearch =>
+		archiveSearch(archiveFilter(search)),
 	head: () => ({ meta: [{ title: "Conexiones · Archivo" }] }),
 	component: Archive,
 });
@@ -45,16 +37,19 @@ const LABELS: Record<Progress, { text: string; icon: string }> = {
 	lost: { text: "Fallido", icon: "❌" },
 };
 
-const FILTERS: { label: string; tier: DifficultyTier | null }[] = [
-	{ label: "Todos", tier: null },
-	...DIFFICULTY_TIERS.map((tier) => ({
-		label: capitalize(TIER_NAMES[tier]),
-		tier,
-	})),
-];
+const CHIPS = [null, ...ARCHIVE_FILTERS] as const;
 
-function capitalize(word: string): string {
-	return word.charAt(0).toLocaleUpperCase("es") + word.slice(1);
+function chipLabel(filter: ArchiveFilter | null): string {
+	if (filter === null) return "Todos";
+	if (filter === "pictogram") return PICTOGRAM_NAME;
+	const name = TIER_NAMES[filter];
+	return name.charAt(0).toLocaleUpperCase("es") + name.slice(1);
+}
+
+function emptyText(filter: ArchiveFilter): string {
+	return filter === "pictogram"
+		? "Todavía no hay rompecabezas de pictogramas."
+		: `Todavía no hay rompecabezas de dificultad ${TIER_NAMES[filter]}.`;
 }
 
 function progressOf(puzzleId: number): Progress {
@@ -67,16 +62,16 @@ function progressOf(puzzleId: number): Progress {
 }
 
 const chip =
-	"rounded-full border border-stone-300 px-3 py-1 font-medium text-sm hover:bg-stone-200 aria-pressed:border-stone-900 aria-pressed:bg-stone-900 aria-pressed:text-stone-50 aria-pressed:hover:bg-stone-700 dark:border-stone-700 dark:hover:bg-stone-800 dark:aria-pressed:border-stone-100 dark:aria-pressed:bg-stone-100 dark:aria-pressed:text-stone-900 dark:aria-pressed:hover:bg-stone-300";
+	"inline-flex min-h-10 items-center gap-1.5 whitespace-nowrap rounded-full border border-stone-300 px-3.5 font-medium text-sm hover:bg-stone-200 aria-pressed:border-stone-900 aria-pressed:bg-stone-900 aria-pressed:text-stone-50 aria-pressed:hover:bg-stone-700 dark:border-stone-700 dark:hover:bg-stone-800 dark:aria-pressed:border-stone-100 dark:aria-pressed:bg-stone-100 dark:aria-pressed:text-stone-900 dark:aria-pressed:hover:bg-stone-300";
 
 function Archive() {
 	const hydrated = useHydrated();
 	const navigate = useNavigate();
-	const { dificultad } = Route.useSearch();
+	const search = Route.useSearch();
 	// The prerendered page knows no filter, saved progress or local date, and
 	// the crawler needs every puzzle link in it: all three wait for hydration.
-	const selected = hydrated ? tierFromSlug(dificultad) : null;
-	const shown = filterByTier(puzzles, selected);
+	const selected = hydrated ? archiveFilter(search) : null;
+	const shown = filterPuzzles(puzzles, selected);
 	const todayId = hydrated ? dailyPuzzleId(rotation) : undefined;
 	const progress = new Map(
 		hydrated ? puzzles.map((p) => [p.id, progressOf(p.id)] as const) : [],
@@ -106,27 +101,29 @@ function Archive() {
 			</div>
 			{/* A segmented control over the URL: `?dificultad=<slug>`, nothing for `Todos`. */}
 			<fieldset className="mb-4 flex flex-wrap gap-2">
-				<legend className="sr-only">Filtrar por dificultad</legend>
-				{FILTERS.map(({ label, tier }) => (
+				<legend className="sr-only">Filtrar rompecabezas</legend>
+				{CHIPS.map((filter) => (
 					<button
-						aria-pressed={tier === selected}
+						aria-pressed={filter === selected}
 						className={chip}
-						key={label}
+						key={filter ?? "all"}
 						onClick={() =>
-							navigate({
-								to: "/archivo",
-								search: tier === null ? {} : { dificultad: TIER_SLUGS[tier] },
-							})
+							navigate({ to: "/archivo", search: archiveSearch(filter) })
 						}
 						type="button"
 					>
-						{label}
+						{filter === "pictogram" ? (
+							<PictogramIcon
+								className={`size-[18px] ${filter === selected ? "" : PICTOGRAM_CLASS}`}
+							/>
+						) : null}
+						{chipLabel(filter)}
 					</button>
 				))}
 			</fieldset>
 			{shown.length === 0 && selected !== null ? (
 				<p className="rounded-lg border border-dashed border-stone-300 px-4 py-8 text-center text-stone-600 dark:border-stone-700 dark:text-stone-400">
-					Todavía no hay rompecabezas de dificultad {TIER_NAMES[selected]}.
+					{emptyText(selected)}
 				</p>
 			) : (
 				<ol

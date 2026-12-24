@@ -14,15 +14,17 @@ import {
 	rotationSchema,
 } from "../src/data/rotation.ts";
 import {
+	ARCHIVE_FILTERS,
+	type ArchiveFilter,
 	DIFFICULTY_TIERS,
 	type DifficultyTier,
+	FILTER_SLUGS,
 	type PictogramPuzzle,
 	type Puzzle,
 	pictogramLabels,
 	playablePuzzles,
 	puzzleSchema,
 	TIER_NAMES,
-	TIER_SLUGS,
 } from "../src/data/schema.ts";
 import { dailyPuzzleId, dateOf, dayOf } from "../src/game/daily.ts";
 import { PUZZLES_DIR, puzzleFileNames } from "./puzzle-files.ts";
@@ -207,7 +209,7 @@ const puzzle = firstPlayable;
 const other = playable[1] ?? puzzle;
 const missingId = Math.max(...allPuzzles.map((p) => p.id)) + 1;
 const [yellow, green, blue, purple] = puzzle.groups;
-/** Playable puzzles per tier; a tier may be empty, and the archive journey asserts that too. */
+/** Playable puzzles per tier; a tier may be empty. */
 const byTier: Record<DifficultyTier, Puzzle[]> = {
 	easy: [],
 	medium: [],
@@ -215,13 +217,20 @@ const byTier: Record<DifficultyTier, Puzzle[]> = {
 };
 for (const p of playable) byTier[p.difficulty].push(p);
 const populatedTiers = DIFFICULTY_TIERS.filter((t) => byTier[t].length > 0);
-const emptyTiers = DIFFICULTY_TIERS.filter((t) => byTier[t].length === 0);
+/** What each archive filter should list. A pictogram puzzle is listed twice: under its tier and under `Pictogramas`. */
+const listedUnder: Record<ArchiveFilter, Puzzle[]> = {
+	...byTier,
+	pictogram: playable.filter((p) => p.tiles === "pictogram"),
+};
 /** The first pictogram special, if any: every tile a glyph named by its label. */
 const pictogram =
 	playable.find((p): p is PictogramPuzzle => p.tiles === "pictogram") ?? null;
-/** The chip for a tier reads `Fácil`, `Media`, `Difícil`. */
-const chipFor = (tier: DifficultyTier) =>
-	new RegExp(`^${TIER_NAMES[tier]}$`, "i");
+/** The chip for a filter reads `Fácil`, `Media`, `Difícil`, `Pictogramas`. */
+const chipFor = (filter: ArchiveFilter) =>
+	new RegExp(
+		`^${filter === "pictogram" ? "Pictogramas" : TIER_NAMES[filter]}$`,
+		"i",
+	);
 const meterName = (tier: DifficultyTier) => `Dificultad: ${TIER_NAMES[tier]}`;
 console.log(
 	`Using puzzle #${puzzle.id} (${playable.length} playable of ${allPuzzles.length} files; ${DIFFICULTY_TIERS.map(
@@ -689,19 +698,23 @@ async function mainJourneys(browser: Browser) {
 		await page.getByText(group.category, { exact: true }).first().waitFor();
 	console.log("✔ loss reveals every group without confetti");
 
-	// Archive filter: chips drive ?dificultad=…, the list, the meters and Aleatorio follow it, and the URL survives a reload.
+	// Archive filter: chips drive ?dificultad=…, the list, the marks and Aleatorio follow it, and the URL survives a reload.
 	await page.goto(`${ORIGIN}${BASE}/archivo`);
 	const archiveRows = page
 		.getByRole("list", { name: "Rompecabezas" })
 		.getByRole("listitem");
-	const filters = page.getByRole("group", { name: "Filtrar por dificultad" });
-	const chipTodos = filters.getByRole("button", { name: "Todos", exact: true });
+	const filters = page.getByRole("group", { name: "Filtrar rompecabezas" });
 	await archiveRows.first().waitFor();
 	expect(
 		(await archiveRows.count()) === playable.length,
 		"Todos should list every playable puzzle",
 	);
 	await filters.getByRole("button", { name: "Todos", pressed: true }).waitFor();
+	expect(
+		(await filters.getByRole("button").allTextContents()).join(" ") ===
+			"Todos Fácil Media Difícil Pictogramas",
+		"the filter chips should read Todos, Fácil, Media, Difícil, Pictogramas",
+	);
 	for (const p of playable)
 		await expectMark(
 			page.getByRole("link", {
@@ -709,75 +722,74 @@ async function mainJourneys(browser: Browser) {
 			}),
 			p,
 		);
-	let shot: string | null = null;
-	for (const tier of populatedTiers) {
-		await filters.getByRole("button", { name: chipFor(tier) }).click();
-		await page.waitForURL(
-			(url) => url.searchParams.get("dificultad") === TIER_SLUGS[tier],
-		);
-		await untilCount(archiveRows, byTier[tier].length, `the ${tier} list`);
-		expect(
-			(await archiveRows.count()) === byTier[tier].length,
-			`${tier} should list ${byTier[tier].length} puzzle(s)`,
+	/** The list, the marks and the one pressed chip all match `filter`. */
+	const expectFiltered = async (filter: ArchiveFilter, when: string) => {
+		const expected = listedUnder[filter];
+		// The prerendered list is unfiltered; the filter applies once the client hydrates.
+		await untilCount(
+			archiveRows,
+			expected.length,
+			`the ${filter} list ${when}`,
 		);
 		// Pictogram puzzles are medium: they stay under `Media`, marked by their icon.
-		for (const name of new Set(byTier[tier].map(markName)))
+		for (const name of new Set(playable.map(markName)))
 			expect(
 				(await archiveRows.getByRole("img", { name, exact: true }).count()) ===
-					byTier[tier].filter((p) => markName(p) === name).length,
-				`the ${tier} rows should carry the right number of ${name} marks`,
+					expected.filter((p) => markName(p) === name).length,
+				`the ${filter} rows should carry the right number of ${name} marks ${when}`,
 			);
+		const active = await filters
+			.getByRole("button", { pressed: true })
+			.allTextContents();
 		expect(
-			(await filters
-				.getByRole("button", { name: chipFor(tier) })
-				.getAttribute("aria-pressed")) === "true",
-			`${tier} should be the pressed chip`,
+			active.length === 1 && chipFor(filter).test(active[0] ?? ""),
+			`${filter} should be the only pressed chip ${when}, got ${active.join(", ")}`,
 		);
+	};
+	let shot = "";
+	for (const filter of ARCHIVE_FILTERS) {
+		if (listedUnder[filter].length === 0) continue;
+		await page.goto(`${ORIGIN}${BASE}/archivo`);
+		await filters.getByRole("button", { name: chipFor(filter) }).click();
+		await page.waitForURL(
+			(url) => url.searchParams.get("dificultad") === FILTER_SLUGS[filter],
+		);
+		await expectFiltered(filter, "after a tap");
+		await page.reload();
+		await expectFiltered(filter, "after a reload");
+		shot = await snap(page, "archive-filter.png", "screen");
+		await page.getByRole("button", { name: "Aleatorio" }).click();
+		await page.waitForURL(/\/rompecabezas\/\d+$/);
+		const openedId = Number(page.url().split("/").pop());
 		expect(
-			(await chipTodos.getAttribute("aria-pressed")) === "false",
-			"Todos should not stay pressed under a filter",
+			listedUnder[filter].some((p) => p.id === openedId),
+			`Aleatorio under ${filter} should open one of its puzzles, opened #${openedId}`,
 		);
-		if (shot === null && byTier[tier].length < playable.length)
-			shot = await snap(page, "archive-filter.png", "screen");
 	}
-	if (shot === null) shot = await snap(page, "archive-filter.png", "screen");
-	// Reload keeps the filter from the URL.
-	const lastTier = populatedTiers[populatedTiers.length - 1] as DifficultyTier;
-	await page.reload();
-	// The prerendered list is unfiltered; the filter applies once the client hydrates.
-	await untilCount(
-		archiveRows,
-		byTier[lastTier].length,
-		"the filtered list after a reload",
+	// A filter with no puzzles yet says so, and Aleatorio has nothing to pick.
+	const emptyFilters = ARCHIVE_FILTERS.filter(
+		(f) => listedUnder[f].length === 0,
 	);
-	// Aleatorio opens a puzzle of the filtered tier.
-	await page.getByRole("button", { name: "Aleatorio" }).click();
-	await page.waitForURL(/\/rompecabezas\/\d+$/);
-	const openedId = Number(page.url().split("/").pop());
-	expect(
-		byTier[lastTier].some((p) => p.id === openedId),
-		`Aleatorio under ${lastTier} should open a ${lastTier} puzzle, opened #${openedId}`,
-	);
-	// A tier with no puzzles yet says so, and Aleatorio has nothing to pick.
-	const emptyTier = emptyTiers[0];
-	if (emptyTier) {
+	for (const filter of emptyFilters) {
 		await page.goto(
-			`${ORIGIN}${BASE}/archivo?dificultad=${TIER_SLUGS[emptyTier]}`,
+			`${ORIGIN}${BASE}/archivo?dificultad=${FILTER_SLUGS[filter]}`,
 		);
 		await page
 			.getByText(
-				`Todavía no hay rompecabezas de dificultad ${TIER_NAMES[emptyTier]}.`,
+				filter === "pictogram"
+					? "Todavía no hay rompecabezas de pictogramas."
+					: `Todavía no hay rompecabezas de dificultad ${TIER_NAMES[filter]}.`,
 				{ exact: true },
 			)
 			.waitFor();
 		expect(
 			await page.getByRole("button", { name: "Aleatorio" }).isDisabled(),
-			"Aleatorio should be disabled on an empty tier",
+			`Aleatorio should be disabled when ${filter} is empty`,
 		);
-		console.log(`✔ archive explains an empty tier (${emptyTier})`);
-	} else {
-		console.log("· every tier has puzzles; empty-tier copy not exercised");
+		console.log(`✔ archive explains an empty filter (${filter})`);
 	}
+	if (emptyFilters.length === 0)
+		console.log("· every filter has puzzles; empty copy not exercised");
 	// An unknown value means no filter.
 	await page.goto(`${ORIGIN}${BASE}/archivo?dificultad=brutal`);
 	await filters.getByRole("button", { name: "Todos", pressed: true }).waitFor();
@@ -785,7 +797,9 @@ async function mainJourneys(browser: Browser) {
 		(await archiveRows.count()) === playable.length,
 		"an unknown dificultad value should list every puzzle",
 	);
-	console.log(`✔ archive filters by tier through the URL (${shot})`);
+	console.log(
+		`✔ archive filters by tier and by pictograms through the URL (${shot})`,
+	);
 	await context.close();
 }
 
@@ -1046,9 +1060,50 @@ function savedGame(p: Puzzle, state: ArchiveState): [string, string][] {
 	];
 }
 
-/** Everything wrong with the archive's layout right now: text broken over two lines, parts outside their row or on top of each other. */
+/** Everything wrong with the archive's layout right now: text broken over two lines, parts outside their row or on top of each other, filter chips cut off or too small to tap. */
 function archiveLayoutProblems(): string[] {
 	const problems: string[] = [];
+	const filters = document.querySelector("fieldset") as HTMLElement;
+	// The list's width, not the fieldset's: a fieldset grows with chips that do not wrap.
+	const area = (
+		document.querySelector('ol[aria-label="Rompecabezas"]') as HTMLElement
+	).getBoundingClientRect();
+	const chips = [...filters.querySelectorAll("button")].map((el) => {
+		const text = document.createRange();
+		text.selectNodeContents(el);
+		return {
+			el,
+			name: el.textContent,
+			box: el.getBoundingClientRect(),
+			text: text.getBoundingClientRect(),
+			line: Number.parseFloat(getComputedStyle(el).lineHeight),
+		};
+	});
+	if (chips.length !== 5)
+		problems.push(`expected 5 filter chips, found ${chips.length}`);
+	chips.forEach(({ el, name, box, text, line }, i) => {
+		const report = (what: string) =>
+			problems.push(`filter chip "${name}" ${what}`);
+		if (text.height > line * 1.5) report("breaks over two lines");
+		if (
+			el.scrollWidth > el.clientWidth ||
+			text.left < box.left ||
+			text.right > box.right
+		)
+			report("cuts its text");
+		if (box.left < area.left - 0.5 || box.right > area.right + 0.5)
+			report("leaves the filter row");
+		if (box.height < 40 || box.width < 40)
+			report(`is small to tap: ${box.width} x ${box.height}`);
+		for (const other of chips.slice(i + 1))
+			if (
+				box.right > other.box.left &&
+				other.box.right > box.left &&
+				box.bottom > other.box.top &&
+				other.box.bottom > box.top
+			)
+				report(`runs into "${other.name}"`);
+	});
 	for (const link of document.querySelectorAll<HTMLElement>(
 		'ol[aria-label="Rompecabezas"] a',
 	)) {
@@ -1133,8 +1188,9 @@ async function dailyRotationJourney(browser: Browser) {
 }
 
 /**
- * No archive row overflows on a narrow phone: every status, on every kind of
- * puzzle, with and without `Hoy`, with its own number and a three-digit one.
+ * Nothing in the archive overflows, from a narrow phone to a desktop: the
+ * filter chips, and the rows in every status, on every kind of puzzle, with and
+ * without `Hoy`, with their own number and a three-digit one.
  */
 async function archiveLayoutJourney(browser: Browser) {
 	// One puzzle per kind of mark takes its turn as today's.
@@ -1186,12 +1242,12 @@ async function archiveLayoutJourney(browser: Browser) {
 								if (number) number.textContent = "Rompecabezas #888";
 							}
 						});
-					for (const width of [320, 360, PHONE.width]) {
+					for (const width of [320, 360, PHONE.width, 768, 1280]) {
 						await page.setViewportSize({ width, height: 700 });
 						const problems = await page.evaluate(archiveLayoutProblems);
 						expect(
 							problems.length === 0,
-							`archive rows should fit at ${width}px with #${sample.id} as today's, got:\n  ${problems.join("\n  ")}`,
+							`the archive should fit at ${width}px with #${sample.id} as today's, got:\n  ${problems.join("\n  ")}`,
 						);
 					}
 				}
@@ -1200,7 +1256,7 @@ async function archiveLayoutJourney(browser: Browser) {
 		}),
 	);
 	console.log(
-		`✔ no archive row overflows from 320px up (${states.length} states x ${samples.length} kinds of puzzle, with and without Hoy, three-digit numbers)`,
+		`✔ no archive row or filter chip overflows from 320px up (${states.length} states x ${samples.length} kinds of puzzle, with and without Hoy, three-digit numbers)`,
 	);
 }
 

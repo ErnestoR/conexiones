@@ -1,37 +1,66 @@
 import { describe, expect, it } from "vitest";
-import { DIFFICULTY_TIERS, TIER_SLUG_VALUES, TIER_SLUGS } from "~/data/schema";
-import { filterByTier, randomPuzzle, tierFromSlug } from "./archive";
+import { ARCHIVE_FILTERS } from "~/data/schema";
+import {
+	archiveFilter,
+	archiveSearch,
+	filterPuzzles,
+	randomPuzzle,
+} from "./archive";
 
 const puzzles = [
-	{ id: 1, difficulty: "hard" },
-	{ id: 2, difficulty: "easy" },
-	{ id: 3, difficulty: "hard" },
-	{ id: 4, difficulty: "medium" },
+	{ id: 1, difficulty: "hard", tiles: "text" },
+	{ id: 2, difficulty: "easy", tiles: "text" },
+	{ id: 3, difficulty: "hard", tiles: "text" },
+	{ id: 4, difficulty: "medium", tiles: "text" },
+	{ id: 5, difficulty: "medium", tiles: "pictogram" },
 ] as const;
 
-describe("tier slugs", () => {
-	it("map every tier to a distinct URL value and back", () => {
-		expect(DIFFICULTY_TIERS.map((tier) => TIER_SLUGS[tier])).toEqual([
-			...TIER_SLUG_VALUES,
-		]);
-		for (const tier of DIFFICULTY_TIERS)
-			expect(tierFromSlug(TIER_SLUGS[tier])).toBe(tier);
+describe("the archive URL", () => {
+	// Shared links carry these values: changing one breaks them.
+	it("names each filter with a fixed value", () => {
+		expect(archiveSearch(null)).toEqual({});
+		expect(archiveSearch("easy")).toEqual({ dificultad: "facil" });
+		expect(archiveSearch("medium")).toEqual({ dificultad: "media" });
+		expect(archiveSearch("hard")).toEqual({ dificultad: "dificil" });
+		expect(archiveSearch("pictogram")).toEqual({ dificultad: "pictogramas" });
 	});
 
-	it("treat a missing or unknown value as no filter", () => {
-		expect(tierFromSlug(undefined)).toBeNull();
-		expect(tierFromSlug("")).toBeNull();
-		expect(tierFromSlug("brutal")).toBeNull();
-		expect(tierFromSlug("Fácil")).toBeNull();
+	it("reads back the filter it names", () => {
+		for (const filter of [null, ...ARCHIVE_FILTERS])
+			expect(archiveFilter(archiveSearch(filter))).toBe(filter);
+	});
+
+	it("treats a missing or unknown value as no filter", () => {
+		expect(archiveFilter({})).toBeNull();
+		for (const dificultad of [
+			"",
+			"brutal",
+			"Fácil",
+			"pictogram",
+			"Pictogramas",
+			1,
+			null,
+			["facil", "pictogramas"],
+		])
+			expect(archiveFilter({ dificultad })).toBeNull();
 	});
 });
 
-describe("filterByTier", () => {
-	it("keeps every puzzle without a tier and one tier's puzzles with it", () => {
-		expect(filterByTier(puzzles, null)).toBe(puzzles);
-		expect(filterByTier(puzzles, "hard").map((p) => p.id)).toEqual([1, 3]);
-		expect(filterByTier(puzzles, "easy").map((p) => p.id)).toEqual([2]);
-		expect(filterByTier([puzzles[0]], "medium")).toEqual([]);
+describe("filterPuzzles", () => {
+	const ids = (filter: Parameters<typeof filterPuzzles>[1]) =>
+		filterPuzzles(puzzles, filter).map((p) => p.id);
+
+	it("keeps every puzzle without a filter and one tier's puzzles under it", () => {
+		expect(filterPuzzles(puzzles, null)).toBe(puzzles);
+		expect(ids("hard")).toEqual([1, 3]);
+		expect(ids("easy")).toEqual([2]);
+		expect(filterPuzzles([puzzles[0]], "medium")).toEqual([]);
+	});
+
+	it("lists a pictogram puzzle under its own filter and under its tier", () => {
+		expect(ids("pictogram")).toEqual([5]);
+		expect(ids("medium")).toEqual([4, 5]);
+		expect(filterPuzzles(puzzles.slice(0, 4), "pictogram")).toEqual([]);
 	});
 });
 
@@ -40,7 +69,7 @@ describe("randomPuzzle", () => {
 	const unplayed = (p: { id: number }) => !played.has(p.id);
 
 	it("prefers an unplayed puzzle from the pool", () => {
-		const pool = filterByTier(puzzles, "hard");
+		const pool = filterPuzzles(puzzles, "hard");
 		expect(randomPuzzle(pool, unplayed, () => 0)?.id).toBe(3);
 		expect(randomPuzzle(pool, unplayed, () => 0.99)?.id).toBe(3);
 	});

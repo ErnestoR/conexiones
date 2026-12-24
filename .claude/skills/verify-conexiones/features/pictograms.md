@@ -10,7 +10,7 @@ A pictogram special (`tiles: "pictogram"` in `puzzles/NNN.json`) shows a picture
 - Icon: an inline SVG (`src/components/PictogramIcon.tsx`), so it needs no font. The puzzle page and the end screen print `Pictogramas` beside it, where the tier's name goes on a text puzzle; archive rows show it alone. `Pictogramas` is its accessible name and tooltip.
 - End screen: each group lists `glyph NAME` pairs (uppercase by CSS) above its explanation.
 - Font: `src/assets/pictograms/font.css` plus one small woff2 per source file, written by `scripts/build-pictogram-font.ts` (which `pnpm dev` and `pnpm build` run first) from the glyphs in `puzzles/`; `font-display: block`, instanced at weight 600; the puzzle page preloads the files with `<link rel="preload" as="font">`. While the font loads the glyphs are blank, never color emoji; with no font at all (offline before the first visit) the system color emoji stand in.
-- Archive: the icon in the meter's place, on pictogram rows only; the page loads no font. The tier filter has no pictogram chip: these puzzles list under `Media`.
+- Archive: the icon in the meter's place, on pictogram rows only; the page loads no font. The `Pictogramas` filter chip carries the same icon and lists these puzzles alone (`?dificultad=pictogramas`); they are under `Media` and `Todos` too. See [difficulty.md](./difficulty.md).
 
 ## How to get to it (user POV)
 
