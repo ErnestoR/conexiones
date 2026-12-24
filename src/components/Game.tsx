@@ -24,10 +24,12 @@ import {
 import { share, shareText } from "~/game/share";
 import {
 	loadGame,
+	loadSoundOn,
 	loadStats,
 	recordResult,
 	type Stats,
 	saveGame,
+	saveSoundOn,
 	saveStats,
 } from "~/game/storage";
 import { Board } from "./Board";
@@ -38,8 +40,10 @@ import { EndScreen } from "./EndScreen";
 import { HelpPanel } from "./HelpPanel";
 import { Mistakes } from "./Mistakes";
 import { BOUNCE_TOTAL_MS, MOTION } from "./motion";
+import { SoundSwitch } from "./SoundSwitch";
 import { Toast } from "./Toast";
 import { useReducedMotion } from "./useReducedMotion";
+import { openWinSound, playsWinSound, type WinSound } from "./winSound";
 
 interface GameProps {
 	puzzle: Puzzle;
@@ -78,11 +82,13 @@ export function Game({ puzzle, heading }: GameProps) {
 	const [celebrating, setCelebrating] = useState(false);
 	const [showEnd, setShowEnd] = useState(false);
 	const [stats, setStats] = useState<Stats | null>(null);
+	const [soundOn, setSoundOn] = useState(true);
 	const reduced = useReducedMotion();
 	const labels = pictogramLabels(puzzle);
 	const recorded = useRef(false);
 	const dailyDay = useRef<number | null>(null);
 	const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
+	const winSound = useRef<WinSound | null>(null);
 
 	/** Runs `fn` after `ms`, or right away when there is nothing to wait for. */
 	const later = useCallback((fn: () => void, ms: number) => {
@@ -102,7 +108,8 @@ export function Game({ puzzle, heading }: GameProps) {
 	);
 
 	// Everything that reads the browser happens after hydration: saved progress,
-	// stats, and whether this is today's puzzle (which depends on the local date).
+	// stats, the sound switch, and whether this is today's puzzle (which depends
+	// on the local date).
 	useEffect(() => {
 		dailyDay.current =
 			puzzle.id === dailyPuzzleId(rotation) ? dayNumber() : null;
@@ -118,9 +125,11 @@ export function Game({ puzzle, heading }: GameProps) {
 			}
 		}
 		setStats(loadStats());
+		setSoundOn(loadSoundOn());
 		setLoaded(true);
 		return () => {
 			for (const t of timers.current) clearTimeout(t);
+			winSound.current?.stop();
 		};
 	}, [puzzle]);
 
@@ -154,6 +163,25 @@ export function Game({ puzzle, heading }: GameProps) {
 		},
 		[puzzle.id],
 	);
+
+	/** Readies a fresh win sound, silencing the one before. Only inside a tap (see `openWinSound`). */
+	const readyWinSound = () => {
+		winSound.current?.stop();
+		winSound.current = openWinSound();
+	};
+
+	/** Turning the sound on plays it, so the player hears what they get. */
+	const toggleSound = () => {
+		const on = !soundOn;
+		setSoundOn(on);
+		saveSoundOn(on);
+		if (!on) {
+			winSound.current?.stop();
+			return;
+		}
+		readyWinSound();
+		winSound.current?.play();
+	};
 
 	/** Opens the end screen and gives the board back (only `Ver resultado` is left to press). */
 	const openEnd = () => {
@@ -211,6 +239,7 @@ export function Game({ puzzle, heading }: GameProps) {
 			showToast("Ya lo intentaste");
 			return;
 		}
+		if (playsWinSound(outcome, soundOn)) readyWinSound();
 		const guess = state.selected;
 		setBusy(true);
 		const bounceMs = reduced ? 0 : BOUNCE_TOTAL_MS;
@@ -231,6 +260,7 @@ export function Game({ puzzle, heading }: GameProps) {
 							setBusy(false);
 							return;
 						}
+						winSound.current?.play();
 						if (!reduced) setCelebrating(true);
 						later(openEnd, reduced ? 0 : MOTION.endScreenDelay);
 					},
@@ -329,7 +359,14 @@ export function Game({ puzzle, heading }: GameProps) {
 					Ver resultado
 				</button>
 			) : null}
-			<HelpPanel />
+			<div className="flex items-start gap-2">
+				<HelpPanel />
+				<SoundSwitch
+					className="border border-stone-200 dark:border-stone-800"
+					on={soundOn}
+					onToggle={toggleSound}
+				/>
+			</div>
 			<Toast message={toast} />
 			{celebrating ? <Confetti onDone={() => setCelebrating(false)} /> : null}
 			{showEnd ? (
@@ -339,8 +376,10 @@ export function Game({ puzzle, heading }: GameProps) {
 					mistakes={mistakesMade(state)}
 					onClose={() => setShowEnd(false)}
 					onShare={onShare}
+					onToggleSound={toggleSound}
 					puzzle={puzzle}
 					rows={guessDifficulties(state)}
+					soundOn={soundOn}
 					stats={stats}
 					won={gameStatus === "won"}
 				/>

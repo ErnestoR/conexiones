@@ -1,6 +1,6 @@
 # End screen and share
 
-After a win or loss a dialog shows a title, the puzzle number with its tier meter (see [difficulty.md](./difficulty.md)), the result grid (one row of flat colored squares per guess, in the solved bars' colors), stats (played, won, streak, best streak), `Compartir`, and every group with its explanation. On a win, a confetti burst plays over the board first; the dialog opens about 1.1 s later and the confetti keeps falling over it for another second or so. A loss opens the dialog about 0.65 s after the last revealed group, with no confetti. Opening an already finished puzzle shows the dialog at once, without confetti.
+After a win or loss a dialog shows a title, the puzzle number with its tier meter (see [difficulty.md](./difficulty.md)), the result grid (one row of flat colored squares per guess, in the solved bars' colors), stats (played, won, streak, best streak), `Compartir`, and every group with its explanation. On a win, a confetti burst plays over the board first; the dialog opens about 1.1 s later and the confetti keeps falling over it for another second or so. A loss opens the dialog about 0.65 s after the last revealed group, with no confetti. Opening an already finished puzzle shows the dialog at once, without confetti. The win sound starts with the confetti and its switch sits in the dialog's top right corner (see [win-sound.md](./win-sound.md)).
 
 ## Sub-features
 

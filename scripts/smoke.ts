@@ -1,9 +1,9 @@
 // End-to-end smoke test against the production build, served the way GitHub
 // Pages serves it: files under /conexiones/, 404.html for unknown paths.
-// Usage: pnpm build && pnpm smoke   (needs `pnpm exec playwright install chromium-headless-shell` once)
+// Usage: pnpm build && pnpm smoke [part ...]   (needs `pnpm exec playwright install chromium-headless-shell` once)
 // Screenshots land in EVIDENCE_DIR (default .context/tmp). Set VIDEO_DIR to also
 // record a short clip of a solve and a shuffle as WebM.
-import { mkdir, readFile, stat } from "node:fs/promises";
+import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { extname, join, normalize } from "node:path";
 import { type Browser, chromium, type Locator, type Page } from "playwright";
@@ -292,21 +292,132 @@ const ARCHIVE_STATES = {
 } as const;
 type ArchiveState = keyof typeof ARCHIVE_STATES;
 
+/** The journeys by part. `pnpm smoke` runs them all; `pnpm smoke sound looks` only those, so parts can run side by side on different ports. */
+const PARTS = {
+	play: [mainJourneys],
+	looks: [
+		tierHeaderShots,
+		pictogramJourneys,
+		archiveLayoutJourney,
+		reducedMotionJourney,
+	],
+	days: [dailyRotationJourney, replacedPuzzleJourney],
+	sound: [
+		winSoundJourney,
+		brokenAudioJourney,
+		soundSwitchLayoutJourney,
+		winSoundRender,
+	],
+};
+const PART_NAMES = Object.keys(PARTS) as (keyof typeof PARTS)[];
+const asked = process.argv.slice(2);
+const unknown = asked.filter((name) => !(name in PARTS));
+if (unknown.length > 0) {
+	console.error(
+		`✖ no smoke part called ${unknown.join(", ")}; there are ${PART_NAMES.join(", ")}.`,
+	);
+	process.exit(1);
+}
+const parts = PART_NAMES.filter(
+	(name) => asked.length === 0 || asked.includes(name),
+);
+
 await new Promise<void>((resolve) => server.listen(PORT, resolve));
-const browser = await chromium.launch();
+const browser = await chromium.launch({
+	// As strict as a phone: no audio until the player taps.
+	args: ["--autoplay-policy=user-gesture-required"],
+});
 try {
-	await mainJourneys(browser);
-	await tierHeaderShots(browser);
-	await pictogramJourneys(browser);
-	await dailyRotationJourney(browser);
-	await archiveLayoutJourney(browser);
-	await replacedPuzzleJourney(browser);
-	await reducedMotionJourney(browser);
+	for (const part of parts)
+		for (const journey of PARTS[part]) await journey(browser);
 	if (VIDEO_DIR) await recordClip(browser);
-	console.log("✔ smoke passed");
+	console.log(
+		parts.length === PART_NAMES.length
+			? "✔ smoke passed"
+			: `✔ smoke passed (only ${parts.join(", ")})`,
+	);
 } finally {
 	await browser.close();
 	server.close();
+}
+
+/** What the page has done with audio since it loaded. A headless browser cannot be heard, so the journeys assert on this. */
+interface AudioLog {
+	/** Per `AudioContext`: the event being handled when it was opened. */
+	opened: string[];
+	/** Per sound played: the state of its context. */
+	played: string[];
+	contexts: AudioContext[];
+}
+type AudioWindow = Window & { audioLog: AudioLog };
+
+/** Init script: records into `window.audioLog` while the real audio runs. */
+function recordAudio() {
+	const log: AudioLog = { opened: [], played: [], contexts: [] };
+	(window as unknown as AudioWindow).audioLog = log;
+	window.AudioContext = class extends AudioContext {
+		constructor() {
+			super();
+			log.opened.push(window.event?.type ?? "no event");
+			log.contexts.push(this);
+		}
+	};
+	// One sound starts all of its tones in one go, so a batch of starts counts once.
+	let batch = false;
+	const start = AudioScheduledSourceNode.prototype.start;
+	AudioScheduledSourceNode.prototype.start = function (when) {
+		if (!batch) {
+			batch = true;
+			log.played.push(this.context.state);
+			queueMicrotask(() => {
+				batch = false;
+			});
+		}
+		start.call(this, when);
+	};
+}
+
+/** Asserts how many times audio was opened and played since the page loaded: always inside a tap, never while locked. */
+async function expectSounds(page: Page, expected: number, when: string) {
+	const { opened, played } = await page.evaluate(() => {
+		const { opened, played } = (window as unknown as AudioWindow).audioLog;
+		return { opened, played };
+	});
+	const tapped = opened.filter((event) => event === "click").length;
+	const running = played.filter((state) => state === "running").length;
+	expect(
+		opened.length === expected &&
+			played.length === expected &&
+			tapped === expected &&
+			running === expected,
+		`${when} should play the win sound ${expected} time(s), opened by a tap; got opened [${opened}], played [${played}]`,
+	);
+}
+
+/** The sound needs a moment to unlock before it plays. */
+function untilPlayed(page: Page): Promise<void> {
+	return until(
+		page,
+		() => (window as unknown as AudioWindow).audioLog.played.length > 0,
+		"the win sound to play",
+	);
+}
+
+function soundSwitch(scope: Page | Locator): Locator {
+	return scope.getByRole("switch", { name: "Sonido al ganar", exact: true });
+}
+
+/** Submits every group of `p`, in order, as fast as the board allows. */
+async function solveAll(page: Page, p: Puzzle) {
+	const board = page.getByLabel("Tablero");
+	const labels = pictogramLabels(p);
+	for (const group of p.groups) {
+		for (const word of group.words)
+			await board
+				.getByRole("button", { name: labels?.[word] ?? word, exact: true })
+				.click();
+		await page.getByRole("button", { name: "Enviar" }).click();
+	}
 }
 
 async function mainJourneys(browser: Browser) {
@@ -316,6 +427,7 @@ async function mainJourneys(browser: Browser) {
 		// Headless Chromium has no Web Share API, so Compartir takes the clipboard path.
 		permissions: ["clipboard-read", "clipboard-write"],
 	});
+	await context.addInitScript(recordAudio);
 	const page = await context.newPage();
 	// A controllable clock: time flows normally until a capture pauses it, which
 	// freezes the game's timers (not the browser's animations) so a move or a
@@ -562,6 +674,11 @@ async function mainJourneys(browser: Browser) {
 		"the solved bar should stay in the first row after a shuffle",
 	);
 	console.log("✔ Mezclar animates and keeps the words");
+	await expectSounds(
+		page,
+		0,
+		"tapping, solving a group, failing and shuffling",
+	);
 
 	// Progress survives a reload.
 	await page.reload();
@@ -596,16 +713,29 @@ async function mainJourneys(browser: Browser) {
 		await page.getByText(group.category, { exact: true }).first().waitFor();
 	}
 	for (const word of purple.words) await tile(word).click();
+	await expectSounds(page, 0, "the third group");
 	await pauseClock();
 	await enviar.click();
-	// Past the bounce and the collapse, then let the confetti draw a few frames.
-	await page.clock.runFor(BOUNCE_TOTAL_MS + MOTION.move + MOTION.merge + 10);
+	// Up to the end of the collapse: audio is unlocked by the tap, and silent until the confetti.
+	const burst = BOUNCE_TOTAL_MS + MOTION.move + MOTION.merge;
+	await page.clock.runFor(burst - 20);
+	const early = await page.evaluate(() => {
+		const { opened, played } = (window as unknown as AudioWindow).audioLog;
+		return `${opened} ${played.length} ${document.querySelectorAll("[data-confetti]").length}`;
+	});
+	expect(
+		early === "click 0 0",
+		`the winning tap should open audio and play nothing yet, got ${early}`,
+	);
+	// Past the collapse, then let the confetti draw a few frames.
+	await page.clock.runFor(30);
 	await page.getByText(purple.category, { exact: true }).first().waitFor();
 	await until(
 		page,
 		() => document.querySelector("[data-confetti]") !== null,
 		"the confetti to appear",
 	);
+	await untilPlayed(page);
 	await page.clock.runFor(450);
 	expect(
 		(await page.getByRole("dialog").count()) === 0,
@@ -665,7 +795,10 @@ async function mainJourneys(browser: Browser) {
 	console.log(
 		`✔ end screen shows the tier meter and flat squares, share text names the tier and keeps emoji (${endScreen})`,
 	);
-	console.log(`✔ win celebrates before the end screen (${win})`);
+	await expectSounds(page, 1, "a win");
+	console.log(
+		`✔ win celebrates with confetti and sound before the end screen (${win})`,
+	);
 
 	// A loss reveals the remaining groups one by one, with no confetti.
 	await page.goto(`${ORIGIN}${BASE}/rompecabezas/${other.id}`);
@@ -693,10 +826,11 @@ async function mainJourneys(browser: Browser) {
 		(await page.locator("[data-confetti]").count()) === 0,
 		"a loss should not celebrate",
 	);
+	await expectSounds(page, 0, "a loss");
 	expect((await tiles.count()) === 0, "every group should be revealed");
 	for (const group of groups)
 		await page.getByText(group.category, { exact: true }).first().waitFor();
-	console.log("✔ loss reveals every group without confetti");
+	console.log("✔ loss reveals every group without confetti or sound");
 
 	// Archive filter: chips drive ?dificultad=…, the list, the marks and Aleatorio follow it, and the URL survives a reload.
 	await page.goto(`${ORIGIN}${BASE}/archivo`);
@@ -1296,16 +1430,7 @@ async function replacedPuzzleJourney(browser: Browser) {
 		16,
 		"the replaced puzzle's board",
 	);
-	for (const group of puzzle.groups) {
-		for (const word of group.words)
-			await board
-				.getByRole("button", {
-					name: pictogramLabels(puzzle)?.[word] ?? word,
-					exact: true,
-				})
-				.click();
-		await page.getByRole("button", { name: "Enviar" }).click();
-	}
+	await solveAll(page, puzzle);
 	const played = page
 		.getByRole("dialog")
 		.locator("div", { has: page.getByText("Jugados", { exact: true }) })
@@ -1354,6 +1479,348 @@ async function reducedMotionJourney(browser: Browser) {
 	);
 	console.log("✔ reduced motion skips the choreography");
 	await context.close();
+}
+
+/** One switch for the win sound: when it plays, when it does not, and that the choice is kept. Reduced motion does not mute it. */
+async function winSoundJourney(browser: Browser) {
+	const context = await browser.newContext({
+		viewport: PHONE,
+		reducedMotion: "reduce",
+	});
+	await context.addInitScript(recordAudio);
+	const page = await context.newPage();
+	page.on("pageerror", (error) => {
+		throw error;
+	});
+	const dialog = page.getByRole("dialog");
+	const open = async (p: Puzzle) => {
+		await page.goto(`${ORIGIN}${BASE}/rompecabezas/${p.id}`);
+		await soundSwitch(page).first().waitFor();
+	};
+	const expectSwitch = async (on: boolean, when: string) => {
+		for (const each of await soundSwitch(page).all())
+			expect(
+				(await each.getAttribute("aria-checked")) === String(on),
+				`the switch should be ${on ? "on" : "off"} ${when}`,
+			);
+	};
+	/** Long enough for a sound that should not play to give itself away. */
+	const listen = () => sleep(400);
+
+	await open(puzzle);
+	await expectSwitch(true, "on a first visit");
+	await solveAll(page, puzzle);
+	await dialog.waitFor();
+	await untilPlayed(page);
+	await listen();
+	await expectSounds(page, 1, "a win under reduced motion");
+	await until(
+		page,
+		() =>
+			(window as unknown as AudioWindow).audioLog.contexts.every(
+				(c) => c.state === "closed",
+			),
+		"the audio device to be given back after the sound",
+	);
+
+	await page.reload();
+	await dialog.waitFor();
+	await listen();
+	await expectSounds(page, 0, "reloading a solved puzzle");
+
+	// Off from the end screen; it stays off after a reload and on another puzzle.
+	await soundSwitch(dialog).click();
+	await expectSwitch(false, "after turning it off");
+	await page.reload();
+	await dialog.waitFor();
+	await until(
+		page,
+		() =>
+			document
+				.querySelector('[role="dialog"] [role="switch"]')
+				?.getAttribute("aria-checked") === "false",
+		"the switch to stay off after a reload",
+	);
+	await listen();
+	await expectSounds(page, 0, "turning the sound off");
+	if (other !== puzzle) {
+		await open(other);
+		await solveAll(page, other);
+		await dialog.waitFor();
+		await listen();
+		await expectSounds(page, 0, "a win with the sound off");
+	}
+
+	// On again, from the board and with the keyboard: it plays as a sample, once.
+	await dialog.getByRole("button", { name: "Ver tablero" }).click();
+	await soundSwitch(page).focus();
+	await page.keyboard.press("Space");
+	await expectSwitch(true, "after pressing Space on it");
+	await untilPlayed(page);
+	await listen();
+	await expectSounds(page, 1, "turning the sound on");
+	await page.reload();
+	await dialog.waitFor();
+	await listen();
+	await expectSwitch(true, "after a reload");
+	await expectSounds(page, 0, "reloading with the sound on");
+	await dialog
+		.getByRole("list", { name: "Intentos" })
+		.getByRole("listitem")
+		.first()
+		.waitFor();
+	console.log(
+		"✔ the win sound plays once on a win and as the switch's sample, never on a reload or with the switch off",
+	);
+	await context.close();
+}
+
+/** A browser without audio, or that refuses it, plays the whole game with a clean console. */
+async function brokenAudioJourney(browser: Browser) {
+	const breakages: [string, () => void][] = [
+		[
+			"no Web Audio",
+			() => {
+				Reflect.deleteProperty(window, "AudioContext");
+			},
+		],
+		[
+			"no audio device",
+			() => {
+				window.AudioContext = class extends AudioContext {
+					constructor() {
+						super();
+						throw new DOMException("no device", "NotSupportedError");
+					}
+				};
+			},
+		],
+		[
+			"audio refused",
+			() => {
+				AudioContext.prototype.resume = () =>
+					Promise.reject(new DOMException("refused", "NotAllowedError"));
+			},
+		],
+	];
+	for (const [what, breakAudio] of breakages) {
+		const context = await browser.newContext({
+			viewport: PHONE,
+			reducedMotion: "reduce",
+		});
+		await context.addInitScript(breakAudio);
+		const page = await context.newPage();
+		const errors: string[] = [];
+		page.on("pageerror", (error) => errors.push(error.message));
+		page.on("console", (message) => {
+			if (["error", "warning"].includes(message.type()))
+				errors.push(message.text());
+		});
+		await page.goto(`${ORIGIN}${BASE}/rompecabezas/${puzzle.id}`);
+		await soundSwitch(page).click();
+		await soundSwitch(page).click();
+		await solveAll(page, puzzle);
+		await page
+			.getByRole("dialog")
+			.getByRole("heading", { name: "¡Perfecto!" })
+			.waitFor();
+		await sleep(200);
+		expect(
+			errors.length === 0,
+			`a win with ${what} should leave the console clean, got ${errors.join(" / ")}`,
+		);
+		await context.close();
+	}
+	console.log(
+		`✔ the game plays on without audio (${breakages.map(([what]) => what).join(", ")})`,
+	);
+}
+
+/** At 320 px the switch is easy to tap, on the screen, and clear of everything around it, on the board and on the end screen. */
+async function soundSwitchLayoutJourney(browser: Browser) {
+	const context = await browser.newContext({
+		viewport: { width: 320, height: 640 },
+		deviceScaleFactor: 2,
+	});
+	const page = await context.newPage();
+	const check = async (scope: Page | Locator, neighbor: Locator) => {
+		const own = await boxOf(soundSwitch(scope));
+		expect(
+			own.width >= 44 && own.height >= 44,
+			`the switch should be at least 44px, got ${own.width}x${own.height}`,
+		);
+		// The text itself, not its box: a heading's box spans the whole dialog.
+		const text = await neighbor.evaluate((el) => {
+			const range = document.createRange();
+			range.selectNodeContents(el);
+			return range.getBoundingClientRect().right;
+		});
+		expect(
+			own.x >= text && own.x + own.width <= 320,
+			`the switch should sit right of its neighbor and on the screen, got ${text} | ${own.x}-${own.x + own.width}`,
+		);
+		expect(
+			await page.evaluate(
+				() => document.documentElement.scrollWidth <= window.innerWidth,
+			),
+			"the switch should not make the page scroll sideways",
+		);
+	};
+	await page.goto(`${ORIGIN}${BASE}/rompecabezas/${puzzle.id}`);
+	await page.getByLabel("Tablero").waitFor();
+	await check(page, page.getByText("¿Cómo se juega?"));
+	const path = join(EVIDENCE_DIR, "sound-switch-320.png");
+	await page.screenshot({ path });
+	// The longest title, on a lost game.
+	const [lost] = savedGame(puzzle, "lost") as [[string, string]];
+	await page.evaluate(([key, value]) => localStorage.setItem(key, value), lost);
+	await page.reload();
+	const dialog = page.getByRole("dialog");
+	await dialog.waitFor();
+	await check(dialog, dialog.getByRole("heading", { level: 2 }));
+	console.log(`✔ the sound switch fits at 320px (${path})`);
+	await context.close();
+}
+
+/** Renders the sound the build ships, with its own code, into samples: it must not clip, startle or drag on. Also saves it as a WAV. */
+async function winSoundRender(browser: Browser) {
+	const RATE = 48_000;
+	const context = await browser.newContext({ viewport: PHONE });
+	await context.addInitScript((rate) => {
+		// The page schedules into an offline context instead of the speakers.
+		const offline = new OfflineAudioContext(1, rate * 3, rate);
+		offline.resume = () => Promise.resolve();
+		Object.assign(offline, { close: () => Promise.resolve() });
+		Object.assign(window, {
+			offline,
+			AudioContext: function OfflineStandIn() {
+				return offline;
+			},
+		});
+	}, RATE);
+	const page = await context.newPage();
+	await page.goto(`${ORIGIN}${BASE}/rompecabezas/${puzzle.id}`);
+	const encoded = await page.evaluate(async () => {
+		const { offline } = window as unknown as { offline: OfflineAudioContext };
+		// Every source must be scheduled before rendering starts.
+		const scheduled = new Promise<void>((resolve) => {
+			const start = OscillatorNode.prototype.start;
+			OscillatorNode.prototype.start = function (when) {
+				start.call(this, when);
+				setTimeout(resolve, 50);
+			};
+		});
+		const button = document.querySelector<HTMLElement>('[role="switch"]');
+		while (button?.getAttribute("aria-checked") !== "false") {
+			button?.click();
+			await new Promise((resolve) => setTimeout(resolve, 50));
+		}
+		button.click();
+		await scheduled;
+		const samples = (await offline.startRendering()).getChannelData(0);
+		let binary = "";
+		for (const byte of new Uint8Array(samples.buffer))
+			binary += String.fromCharCode(byte);
+		return btoa(binary);
+	});
+	await context.close();
+	const bytes = new Uint8Array(Buffer.from(encoded, "base64"));
+	const samples = new Float32Array(bytes.buffer);
+
+	const peakIn = (from: number, to: number) =>
+		samples
+			.subarray(Math.round(from * RATE), Math.round(to * RATE))
+			.reduce((peak, v) => Math.max(peak, Math.abs(v)), 0);
+	const seconds = samples.findLastIndex((v) => Math.abs(v) > 0.001) / RATE;
+	const loudness = momentaryLoudness(samples);
+	const pop = peakIn(0, 0.15);
+	const jingle = peakIn(0.2, 3);
+	const summary = `${seconds.toFixed(2)} s, peak ${decibels(Math.max(pop, jingle))} dBFS (pop ${decibels(pop)}, jingle ${decibels(jingle)}), loudest 400 ms ${loudness.toFixed(1)} LUFS`;
+	expect(Math.max(pop, jingle) < 0.7, `the sound should not clip: ${summary}`);
+	expect(
+		pop > 0.2 && jingle > 0.2,
+		`pop and jingle should both be heard: ${summary}`,
+	);
+	expect(
+		pop < jingle * 2,
+		`the pop should not tower over the jingle: ${summary}`,
+	);
+	expect(
+		seconds > 1.2 && seconds < 2,
+		`the sound should last a second and a half or so: ${summary}`,
+	);
+	expect(
+		loudness > -24 && loudness < -16,
+		`the sound should be moderate: ${summary}`,
+	);
+	expect(
+		peakIn(0, 0.005) < 0.001 && peakIn(2.5, 3) < 0.0001,
+		"the sound should start from silence and fade back into it",
+	);
+	const path = join(EVIDENCE_DIR, "win-sound.wav");
+	await writeFile(path, wav(samples, RATE));
+	console.log(`✔ win sound rendered: ${summary} (${path})`);
+}
+
+function decibels(level: number): string {
+	return (20 * Math.log10(level)).toFixed(1);
+}
+
+/** Loudest 400 ms in LUFS, K-weighted as in ITU-R BS.1770 with its 48 kHz coefficients. */
+function momentaryLoudness(samples: Float32Array): number {
+	const filter = (
+		input: Float64Array,
+		[b0, b1, b2]: readonly [number, number, number],
+		[a1, a2]: readonly [number, number],
+	) => {
+		let [x1, x2, y1, y2] = [0, 0, 0, 0];
+		return input.map((x) => {
+			const y = b0 * x + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2;
+			[x2, x1, y2, y1] = [x1, x, y1, y];
+			return y;
+		});
+	};
+	const shelved = filter(
+		Float64Array.from(samples),
+		[1.53512485958697, -2.69169618940638, 1.19839281085285],
+		[-1.69065929318241, 0.73248077421585],
+	);
+	const weighted = filter(
+		shelved,
+		[1, -2, 1],
+		[-1.99004745483398, 0.99007225036621],
+	);
+	const size = 19_200;
+	let loudest = 0;
+	for (let from = 0; from + size <= weighted.length; from += 480) {
+		const power = weighted
+			.subarray(from, from + size)
+			.reduce((sum, v) => sum + v * v, 0);
+		loudest = Math.max(loudest, power / size);
+	}
+	return -0.691 + 10 * Math.log10(loudest);
+}
+
+/** 16-bit mono WAV. */
+function wav(samples: Float32Array, rate: number): Buffer {
+	const data = Buffer.alloc(samples.length * 2);
+	samples.forEach((v, i) => {
+		data.writeInt16LE(Math.round(Math.max(-1, Math.min(1, v)) * 32_767), i * 2);
+	});
+	const header = Buffer.alloc(44);
+	header.write("RIFF", 0);
+	header.writeUInt32LE(36 + data.length, 4);
+	header.write("WAVEfmt ", 8);
+	header.writeUInt32LE(16, 16);
+	header.writeUInt16LE(1, 20);
+	header.writeUInt16LE(1, 22);
+	header.writeUInt32LE(rate, 24);
+	header.writeUInt32LE(rate * 2, 28);
+	header.writeUInt16LE(2, 32);
+	header.writeUInt16LE(16, 34);
+	header.write("data", 36);
+	header.writeUInt32LE(data.length, 40);
+	return Buffer.concat([header, data]);
 }
 
 /** Records a solve and a shuffle to VIDEO_DIR as WebM. */

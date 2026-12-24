@@ -74,6 +74,15 @@ export function saveStats(stats: Stats): void {
 	write("stats", stats);
 }
 
+/** The sound switch: on until the player turns it off. */
+export function loadSoundOn(): boolean {
+	return read("sound", z.boolean()) ?? true;
+}
+
+export function saveSoundOn(on: boolean): void {
+	write("sound", on);
+}
+
 /**
  * Counts a finished game. Streaks only follow daily puzzles: a win on day N
  * extends a streak whose last win was day N-1, any loss resets it.

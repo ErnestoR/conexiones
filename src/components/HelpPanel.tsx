@@ -1,6 +1,6 @@
 export function HelpPanel() {
 	return (
-		<details className="rounded-lg border border-stone-200 px-4 py-3 text-sm dark:border-stone-800">
+		<details className="flex-1 rounded-lg border border-stone-200 px-4 py-3 text-sm dark:border-stone-800">
 			<summary className="cursor-pointer font-semibold">
 				¿Cómo se juega?
 			</summary>
