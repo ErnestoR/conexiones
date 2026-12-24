@@ -1,0 +1,532 @@
+{
+	"id": 57,
+	"createdAt": "2026-12-24T18:19:52.379Z",
+	"runId": "2026-12-24T18-17-51Z-dv9g",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "3496486883b483e498301706d559c6a33b3530d6c7f498338d02b3ce2ae250fd"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": {
+			"text": "Día de Reyes (January 6) as it is lived in Mexico: the three kings and their journey, the letter and the presents, toys, the rosca and what it commits you to on Candelaria, the star, royalty, and the sayings of the day.\nWithin it, this puzzle is specifically about: the night of January 5 and the morning of January 6 for a child in Mexico: the letter and the shoe, what the kings' animals eat, cutting the rosca with the family and what is on it, inside it and beside it, toys without wheels, games to play together that day. Leave out names of kings, the word estrella and things with a screw thread: another Reyes puzzle has them.",
+			"theme": "dia-de-reyes",
+			"date": null,
+			"promptVersion": "v1",
+			"promptSha256": "89e2e62e7fa1550d5d1eb290d902642c0bef008808934f7358f926ab76ba84be"
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 10,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 20
+			},
+			"misdirection": {
+				"nearMiss": 1,
+				"falseGroup": 0,
+				"ambiguous": 2,
+				"reinterpretation": 0,
+				"crossGroup": 1
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50,
+					"difficultyProgression": 60,
+					"vocabularyAccessibility": 70
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 90.2,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 13913,
+			"cacheReadInputTokens": 11752,
+			"cacheCreationInputTokens": 14712
+		},
+		"costUsd": 0.398339,
+		"latencyMs": 120845
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T18:17:51.507Z",
+			"finishedAt": "2026-12-24T18:19:42.128Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 10778,
+					"cacheReadInputTokens": 5083,
+					"cacheCreationInputTokens": 7263
+				},
+				"costUsd": 0.274689,
+				"latencyMs": 93303,
+				"requestId": "68eb4956-6887-41b1-8bdd-bf5cb0de07f2",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Heno",
+					"Lotería",
+					"Trozo",
+					"Firma",
+					"Rebanada",
+					"Saludo",
+					"Jenga",
+					"Zanahoria",
+					"Memorama",
+					"Pasto",
+					"Despedida",
+					"Cachito",
+					"Fecha",
+					"Pedazo",
+					"Alfalfa",
+					"Damas chinas"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Comida para el camello, el caballo y el elefante",
+						"mechanic": "Categoría semántica concreta",
+						"words": [
+							"Heno",
+							"Zanahoria",
+							"Pasto",
+							"Alfalfa"
+						],
+						"explanation": "Los animales de los Reyes llegan con hambre después de tanto viaje. Muchos niños les dejan algo de comer junto al zapato: heno, pasto, alfalfa o una zanahoria."
+					},
+					{
+						"difficulty": "green",
+						"category": "Juegos de mesa",
+						"mechanic": "Conjunto cultural conocido",
+						"words": [
+							"Lotería",
+							"Jenga",
+							"Memorama",
+							"Damas chinas"
+						],
+						"explanation": "Cuatro juegos para sacar a la mesa y jugar en familia la tarde del 6 de enero."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Palabras para pedir tu parte de rosca",
+						"mechanic": "Sinónimos en un mismo contexto",
+						"words": [
+							"Trozo",
+							"Rebanada",
+							"Cachito",
+							"Pedazo"
+						],
+						"explanation": "«¿Me das un cachito?» Trozo, rebanada, cachito y pedazo nombran la parte que te toca al partir la rosca."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Partes de una carta",
+						"mechanic": "Palabras cotidianas que se unen en un contexto común",
+						"words": [
+							"Fecha",
+							"Saludo",
+							"Despedida",
+							"Firma"
+						],
+						"explanation": "Así se arma una carta, como la que se escribe a los Reyes: primero la fecha, luego el saludo y, después de los deseos, la despedida y la firma."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Un sorteo de la Lotería Nacional",
+						"words": [
+							"Lotería",
+							"Cachito",
+							"Fecha"
+						],
+						"type": "near-miss",
+						"explanation": "En México, el boleto de la Lotería Nacional se compra por «cachitos» y cada sorteo tiene su fecha. Falta la cuarta palabra: no hay premio, boleto ni número en el tablero. Cada una pertenece a un grupo distinto."
+					},
+					{
+						"apparentCategory": "Partes de una carta",
+						"words": [
+							"Lotería"
+						],
+						"type": "ambiguous",
+						"explanation": "La lotería se juega con cartas, y eso puede acercarla a fecha, saludo y firma. Pero no es parte de una carta escrita, ese grupo ya tiene sus cuatro palabras y sin ella los juegos de mesa quedarían en tres."
+					},
+					{
+						"apparentCategory": "Juegos de mesa",
+						"words": [
+							"Cachito"
+						],
+						"type": "ambiguous",
+						"explanation": "Por el «cachito de lotería» parece ir junto a Lotería, pero no es un juego. Es otra forma de decir pedazo, y sin ella ese grupo quedaría en tres."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.95,
+					"editorialNotes": "Se revisó cada una de las 16 palabras contra las cuatro categorías y no se encontró ningún intercambio válido entre grupos. Solo hay un grupo de alimentos, el de los animales; el de la rosca reúne palabras para una porción, no ingredientes. El señuelo principal es el sorteo (Lotería, Cachito, Fecha), que se queda sin cuarta palabra. Se dejaron fuera los nombres de los Reyes, la palabra «estrella» y los objetos con rosca de tornillo. También se evitó «posdata», porque delataría demasiado pronto el grupo de la carta."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:57:1",
+			"board": [
+				"Firma",
+				"Cachito",
+				"Jenga",
+				"Pasto",
+				"Despedida",
+				"Trozo",
+				"Saludo",
+				"Heno",
+				"Pedazo",
+				"Damas chinas",
+				"Rebanada",
+				"Lotería",
+				"Alfalfa",
+				"Fecha",
+				"Memorama",
+				"Zanahoria"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1296,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 771
+				},
+				"costUsd": 0.032507,
+				"latencyMs": 10175,
+				"requestId": "ee048ff0-5d4e-48e7-8614-355ea06e8fcb",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"FIRMA",
+							"DESPEDIDA",
+							"SALUDO",
+							"FECHA"
+						],
+						"category": "Partes de una carta (a los Reyes Magos)",
+						"explanation": "Son elementos formales de una carta: fecha, saludo, despedida y firma.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"CACHITO",
+							"TROZO",
+							"PEDAZO",
+							"REBANADA"
+						],
+						"category": "Porciones (de rosca)",
+						"explanation": "Son formas de nombrar una porción de algo, como la rosca de Reyes.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"JENGA",
+							"DAMAS CHINAS",
+							"LOTERÍA",
+							"MEMORAMA"
+						],
+						"category": "Juegos de mesa",
+						"explanation": "Son juegos de mesa conocidos en México, típicos regalos de Reyes.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"PASTO",
+							"HENO",
+							"ALFALFA",
+							"ZANAHORIA"
+						],
+						"category": "Comida para los animales de los Reyes (camello, caballo y elefante)",
+						"explanation": "Son alimentos para animales herbívoros, que los niños dejan para los animales de los Reyes Magos.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.98,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"LOTERÍA",
+							"CACHITO",
+							"FECHA"
+						],
+						"apparentCategory": "Lotería Nacional (el cachito es la fracción de un billete)",
+						"whyRejected": "No hay una cuarta entrada clara, y LOTERÍA y CACHITO hacen falta en juegos de mesa y porciones."
+					},
+					{
+						"words": [
+							"PASTO",
+							"HENO",
+							"ZANAHORIA"
+						],
+						"apparentCategory": "Elementos del nacimiento o de la decoración navideña",
+						"whyRejected": "ZANAHORIA encaja mal, falta una cuarta entrada y las tres pertenecen al grupo de alimento para animales."
+					},
+					{
+						"words": [
+							"SALUDO",
+							"DESPEDIDA",
+							"FIRMA",
+							"FECHA"
+						],
+						"apparentCategory": "Partes de un correo electrónico",
+						"whyRejected": "Es el mismo grupo con otra lectura; por el tema, la carta a los Reyes es más precisa."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Tablero limpio, con solución única y vocabulario natural en México. Las cuatro categorías son semánticas directas y casi sin cruces (solo CACHITO/LOTERÍA), por lo que resulta fácil y carece de un grupo morado auténtico. MEMORAMA es un término sobre todo mexicano."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "purple",
+						"category": "Partes de una carta",
+						"solverCategory": "Partes de una carta (a los Reyes Magos)",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Palabras para pedir tu parte de rosca",
+						"solverCategory": "Porciones (de rosca)",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Juegos de mesa",
+						"solverCategory": "Juegos de mesa",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Comida para el camello, el caballo y el elefante",
+						"solverCategory": "Comida para los animales de los Reyes (camello, caballo y elefante)",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.98,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 795,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 5509
+				},
+				"costUsd": 0.060414,
+				"latencyMs": 7118,
+				"requestId": "01a243a4-f15a-4462-82ba-ce9fad2d08ea",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 96,
+					"solutionUniqueness": 97,
+					"misdirectionQuality": 72,
+					"categoryOriginality": 80,
+					"difficultyProgression": 80,
+					"vocabularyAccessibility": 95
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Sound easy-tier puzzle: the blind solver found all four groups, the partition is unique, and no word can trade places with one from another group. Keep all four groups; no replacement is required.\n\nStrengths: each group takes a different angle on the night of January 5 and the morning of January 6 (animal feed, games, portions of rosca, parts of a letter). The near-miss trio LOTERÍA / CACHITO / FECHA is authentically Mexican, spreads across three groups and has no fourth member on the board.\n\nOptional polish:\n1) Overlap is thin. CACHITO/LOTERÍA is the only real crossing, and the claimed ambiguity of LOTERÍA with \"Partes de una carta\" is weak, since it depends on a second sense of \"carta\" that players do not see on the board. If revising, add one more mild ambiguous word without creating a false group of four.\n2) Purple is not clearly harder than the rest: FECHA, SALUDO, DESPEDIDA, FIRMA is a transparent set, and the solver rated it green. This is acceptable at the easy tier; do not add wordplay to fix it.\n3) Blue is a plain synonym set (TROZO, PEDAZO, REBANADA, CACHITO), the least fresh of the four. The rosca framing justifies it, and CACHITO should stay because it carries the main decoy.\n4) MEMORAMA is mainly Mexican usage, which suits this Mexico-specific subject."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 96,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 72,
+					"categoryOriginality": 80,
+					"difficultyProgression": 80,
+					"vocabularyAccessibility": 95
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 90.2,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 12869,
+				"cacheReadInputTokens": 9305,
+				"cacheCreationInputTokens": 13543
+			},
+			"costUsd": 0.36761,
+			"latencyMs": 110596
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1044,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1169
+					},
+					"costUsd": 0.030729,
+					"latencyMs": 10249,
+					"requestId": "4845c7de-3633-4a77-ba48-0dcf9f033995",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Se dejan junto al zapato, pero no son para los Reyes."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Sácalos cuando haya visitas y verás quién no sabe perder."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Se oyen cuando alguien toma el cuchillo y todos acercan el plato."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Cuando les escribes a los Reyes, no todo es pedir regalos."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1044,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1169
+		},
+		"costUsd": 0.030729,
+		"latencyMs": 10249
+	}
+}
