@@ -1,0 +1,104 @@
+{
+	"runId": "2026-12-24T17-20-26Z-t3in",
+	"pipelineVersion": "1.0.0",
+	"startedAt": "2026-12-24T17:20:26.269Z",
+	"finishedAt": "2026-12-24T17:24:19.081Z",
+	"dryRun": false,
+	"mock": false,
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "fa1a5846b0c718ca8e4cec0bfe7b9cb80ab109f543ffd874c12c46be80b5e3d1"
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"batchSize": 1
+	},
+	"context": {
+		"existingPuzzleCount": 38,
+		"startingId": 39
+	},
+	"results": [
+		{
+			"id": 39,
+			"ok": true,
+			"attempts": 1,
+			"score": 89.6,
+			"status": "exact",
+			"costUsd": 0.667839,
+			"puzzlePath": "puzzles/039.json",
+			"metaPath": "generation/039.meta.json",
+			"rejectionReasons": []
+		}
+	],
+	"failures": [],
+	"totals": {
+		"accepted": 1,
+		"failed": 0,
+		"usage": {
+			"inputTokens": 10,
+			"outputTokens": 25451,
+			"cacheReadInputTokens": 10258,
+			"cacheCreationInputTokens": 19591
+		},
+		"costUsd": 0.667839,
+		"latencyMs": 232775
+	}
+}

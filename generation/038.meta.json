@@ -1,0 +1,623 @@
+{
+	"id": 38,
+	"createdAt": "2026-12-24T17:20:19.577Z",
+	"runId": "2026-12-24T17-17-52Z-iqwz",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 90,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 17275,
+			"cacheReadInputTokens": 7727,
+			"cacheCreationInputTokens": 15087
+		},
+		"costUsd": 0.467774,
+		"latencyMs": 146762
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T17:17:52.795Z",
+			"finishedAt": "2026-12-24T17:20:04.991Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 13409,
+					"cacheReadInputTokens": 1058,
+					"cacheCreationInputTokens": 8005
+				},
+				"costUsd": 0.33244,
+				"latencyMs": 113231,
+				"requestId": "7c03d308-606d-40e3-94f4-7dd1d126a594",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"Suspenso",
+					"Camila",
+					"Acción",
+					"Dale",
+					"Terror",
+					"Simón",
+					"Menudo",
+					"Claro",
+					"Aventura",
+					"Bancarrota",
+					"Obvio",
+					"Romance",
+					"Visto",
+					"Comedia",
+					"Zoé",
+					"Seguro"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Géneros de cine",
+						"mechanic": "Categoría semántica directa",
+						"words": [
+							"Terror",
+							"Comedia",
+							"Acción",
+							"Romance"
+						],
+						"explanation": "Son géneros con los que se clasifican las películas. Suspenso y Aventura también lo son, pero hacen falta en otros grupos."
+					},
+					{
+						"difficulty": "green",
+						"category": "Grupos musicales latinos",
+						"mechanic": "Conjunto cultural: nombres de grupos que también son palabras comunes o nombres de pila",
+						"words": [
+							"Menudo",
+							"Aventura",
+							"Camila",
+							"Zoé"
+						],
+						"explanation": "Menudo (Puerto Rico), Aventura (la bachata de Romeo Santos), Camila (pop mexicano) y Zoé (rock mexicano) son grupos musicales."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Formas de decir que sí",
+						"mechanic": "Significado secundario y uso coloquial",
+						"words": [
+							"Obvio",
+							"Seguro",
+							"Simón",
+							"Dale"
+						],
+						"explanation": "Las cuatro sirven para responder que sí o aceptar una propuesta: «¿Vienes?» «¡Obvio!», «¡Seguro!», «¡Simón!», «¡Dale!»."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Dejar en ___",
+						"mechanic": "Completar la expresión",
+						"words": [
+							"Visto",
+							"Suspenso",
+							"Claro",
+							"Bancarrota"
+						],
+						"explanation": "Dejar en visto (no contestar un mensaje), dejar en suspenso, dejar en claro y dejar en bancarrota."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Géneros de cine",
+						"words": [
+							"Terror",
+							"Comedia",
+							"Suspenso",
+							"Aventura"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro son géneros de cine, pero al juntarlos «Dejar en ___» se queda sin Suspenso y los grupos musicales se quedan sin Aventura."
+					},
+					{
+						"apparentCategory": "Formas de decir que sí",
+						"words": [
+							"Claro",
+							"Obvio",
+							"Seguro",
+							"Simón"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro sirven para afirmar, pero Claro es indispensable para completar «Dejar en ___» y Dale no cabe en ningún otro grupo."
+					},
+					{
+						"apparentCategory": "Nombres de pila",
+						"words": [
+							"Camila",
+							"Zoé",
+							"Simón"
+						],
+						"type": "near-miss",
+						"explanation": "Parecen tres nombres de persona en busca de un cuarto que no existe: dos son grupos musicales y Simón es una forma de decir que sí."
+					},
+					{
+						"apparentCategory": "Mundo de las finanzas",
+						"words": [
+							"Acción",
+							"Seguro",
+							"Bancarrota"
+						],
+						"type": "near-miss",
+						"explanation": "Los tres remiten al dinero y los negocios, pero falta un cuarto término claro y cada uno pertenece a un grupo distinto."
+					},
+					{
+						"apparentCategory": "Amoríos",
+						"words": [
+							"Romance",
+							"Aventura"
+						],
+						"type": "red-herring",
+						"explanation": "Ambas palabras pueden nombrar una relación amorosa, pero una es un género de cine y la otra, un grupo de bachata."
+					},
+					{
+						"apparentCategory": "Géneros de cine o Dejar en ___",
+						"words": [
+							"Suspenso"
+						],
+						"type": "ambiguous",
+						"explanation": "Es un género de cine muy conocido, pero también completa «dejar en suspenso»."
+					},
+					{
+						"apparentCategory": "Géneros de cine o Grupos musicales latinos",
+						"words": [
+							"Aventura"
+						],
+						"type": "ambiguous",
+						"explanation": "Encaja de inmediato con el cine, pero también es el grupo de Romeo Santos."
+					},
+					{
+						"apparentCategory": "Formas de decir que sí o Dejar en ___",
+						"words": [
+							"Claro"
+						],
+						"type": "ambiguous",
+						"explanation": "Es una respuesta afirmativa muy común, pero también completa «dejar en claro»."
+					},
+					{
+						"apparentCategory": "Finanzas o Formas de decir que sí",
+						"words": [
+							"Seguro"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser la póliza que se contrata o la respuesta afirmativa «¡Seguro!»."
+					},
+					{
+						"apparentCategory": "Nombres de pila o Formas de decir que sí",
+						"words": [
+							"Simón"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece un nombre de persona, pero coloquialmente significa «sí»."
+					},
+					{
+						"apparentCategory": "Participio del verbo ver",
+						"words": [
+							"Visto"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece una simple forma verbal hasta que se lee dentro de la expresión «dejar en visto»."
+					},
+					{
+						"apparentCategory": "Platillo o adjetivo de tamaño",
+						"words": [
+							"Menudo"
+						],
+						"type": "reinterpretation",
+						"explanation": "Hace pensar en el caldo mexicano o en algo pequeño, pero debe leerse como el nombre del grupo puertorriqueño."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "Hay seis candidatos a género de cine y cinco a forma de decir que sí. La solución queda fija porque Visto y Bancarrota solo encajan en «Dejar en ___», que necesita a Suspenso y Claro para completarse. Del mismo modo, Menudo, Camila y Zoé necesitan a Aventura como cuarto grupo musical. Sin esas palabras, el cine y las afirmaciones quedan con exactamente cuatro miembros cada uno. Simón es coloquial, pero se entiende en México y en buena parte de Latinoamérica, y las otras tres afirmaciones sostienen el patrón. Solo se reutiliza una palabra de rompecabezas anteriores: Dale."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:38:1",
+			"board": [
+				"Visto",
+				"Acción",
+				"Aventura",
+				"Zoé",
+				"Simón",
+				"Comedia",
+				"Bancarrota",
+				"Romance",
+				"Menudo",
+				"Seguro",
+				"Camila",
+				"Terror",
+				"Suspenso",
+				"Obvio",
+				"Claro",
+				"Dale"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1640,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 742
+				},
+				"costUsd": 0.039155,
+				"latencyMs": 12065,
+				"requestId": "ab7a47f4-b800-455a-b51f-4bfcf6c507f3",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"ACCIÓN",
+							"COMEDIA",
+							"ROMANCE",
+							"TERROR"
+						],
+						"category": "Géneros de cine",
+						"explanation": "Cuatro géneros cinematográficos habituales. AVENTURA y SUSPENSO también encajan, pero se necesitan en otros grupos.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"SIMÓN",
+							"SEGURO",
+							"OBVIO",
+							"DALE"
+						],
+						"category": "Formas informales de decir que sí",
+						"explanation": "Todas sirven como respuesta afirmativa; SIMÓN es 'sí' en el habla coloquial mexicana.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"ZOÉ",
+							"CAMILA",
+							"MENUDO",
+							"AVENTURA"
+						],
+						"category": "Grupos musicales latinos",
+						"explanation": "Zoé y Camila (México), Menudo (Puerto Rico) y Aventura (bachata, Nueva York).",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"VISTO",
+							"BANCARROTA",
+							"SUSPENSO",
+							"CLARO"
+						],
+						"category": "Dejar en ___",
+						"explanation": "Dejar en visto, dejar en bancarrota, dejar en suspenso, dejar en claro.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.96,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"ACCIÓN",
+							"AVENTURA",
+							"COMEDIA",
+							"ROMANCE",
+							"TERROR",
+							"SUSPENSO"
+						],
+						"apparentCategory": "Géneros de cine",
+						"whyRejected": "Hay seis candidatos: AVENTURA es necesaria como cuarto grupo musical y SUSPENSO completa 'dejar en ___'."
+					},
+					{
+						"words": [
+							"CLARO",
+							"SEGURO",
+							"OBVIO",
+							"DALE",
+							"SIMÓN"
+						],
+						"apparentCategory": "Formas de decir que sí",
+						"whyRejected": "Hay cinco candidatos: CLARO es el único que completa 'dejar en ___' con naturalidad."
+					},
+					{
+						"words": [
+							"CAMILA",
+							"SIMÓN",
+							"ZOÉ"
+						],
+						"apparentCategory": "Nombres de pila",
+						"whyRejected": "Solo hay tres nombres claros; SIMÓN funciona como afirmación y los otros dos como grupos musicales."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "SIMÓN",
+						"reason": "Como 'sí' es coloquial y sobre todo mexicano; puede ser poco conocido en otras partes de Latinoamérica."
+					}
+				],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "VISTO y BANCARROTA fijan 'dejar en ___', que exige SUSPENSO y CLARO. MENUDO, ZOÉ y CAMILA exigen AVENTURA. La partición parece única."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Géneros de cine",
+						"solverCategory": "Géneros de cine",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Formas de decir que sí",
+						"solverCategory": "Formas informales de decir que sí",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "green",
+						"category": "Grupos musicales latinos",
+						"solverCategory": "Grupos musicales latinos",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Dejar en ___",
+						"solverCategory": "Dejar en ___",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "obscure-word",
+						"difficulty": "blue",
+						"words": [
+							"SIMÓN"
+						],
+						"reason": "Como 'sí' es coloquial y sobre todo mexicano; puede ser poco conocido en otras partes de Latinoamérica."
+					}
+				],
+				"solverConfidence": 0.96,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 836,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 5121
+				},
+				"costUsd": 0.05813,
+				"latencyMs": 6881,
+				"requestId": "a65aeeb0-425a-4840-9da6-9197d44191fe",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 96,
+					"misdirectionQuality": 87,
+					"categoryOriginality": 77,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 90
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Strong medium puzzle; all four groups can be kept. The partition is unique: VISTO and BANCARROTA only fit \"Dejar en ___\", which forces SUSPENSO and CLARO, while MENUDO, CAMILA and ZOÉ force AVENTURA. That leaves exactly four film genres and four affirmations.\n\nMisdirection meets the tier: six film-genre candidates, five affirmation candidates, and near-miss trios in first names (CAMILA, ZOÉ, SIMÓN) and finance (ACCIÓN, SEGURO, BANCARROTA), with interference spread across all groups. \"Dejar en visto\" gives purple a contemporary change of interpretation.\n\nMinor points, optional to address:\n1. SIMÓN as \"sí\" is mainly Mexican slang and sits in blue, whereas the medium brief allows a regionalism only in purple. OBVIO, SEGURO and DALE carry the pattern and elimination resolves it, so it is tolerable. A pan-regional replacement such as \"Por supuesto\" would comply strictly, but would lose the first-name trio.\n2. \"Dejar en bancarrota\" is correct but more literal than \"dejar en visto\", \"dejar en suspenso\" and \"dejar en claro\". \"Ridículo\" (\"dejar en ridículo\") would be a more idiomatic fit, but would lose the finance trio.\n3. \"Géneros de cine\" and \"Formas de decir que sí\" are familiar categories. The freshness comes from the band names and the fill-in expression, so preserve those in any revision."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 87,
+					"categoryOriginality": 77,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 90
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 90,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 15885,
+				"cacheReadInputTokens": 5280,
+				"cacheCreationInputTokens": 13868
+			},
+			"costUsd": 0.429725,
+			"latencyMs": 132177
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1390,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1219
+					},
+					"costUsd": 0.038049,
+					"latencyMs": 14585,
+					"requestId": "86ee7a9f-929b-46e8-a09f-fa5398a32c3c",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Un grito, una carcajada, un beso o un balazo: todo va bien con palomitas."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Hay quien se ha quedado sin voz por corearlos toda la noche."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Si te invitan unos tacos, contestas así sin pensarlo dos veces."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "A quien ignoran en el chat le suenan las dos palabras que faltan delante."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1390,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1219
+		},
+		"costUsd": 0.038049,
+		"latencyMs": 14585
+	}
+}
