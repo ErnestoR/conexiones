@@ -1,0 +1,767 @@
+{
+	"id": 143,
+	"createdAt": "2026-12-24T20:00:15.824Z",
+	"runId": "2026-12-24T19-51-33Z-hx3y",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "fa1a5846b0c718ca8e4cec0bfe7b9cb80ab109f543ffd874c12c46be80b5e3d1"
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 89.5,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 56116,
+			"cacheReadInputTokens": 11963,
+			"cacheCreationInputTokens": 20234
+		},
+		"costUsd": 1.286617,
+		"latencyMs": 521869
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T19:51:33.928Z",
+			"finishedAt": "2026-12-24T19:59:57.808Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 50060,
+					"cacheReadInputTokens": 5294,
+					"cacheCreationInputTokens": 10136
+				},
+				"costUsd": 1.083355,
+				"latencyMs": 467423,
+				"requestId": "a086df6e-ad16-42e4-8e42-c37b49d55d15",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"🎪",
+					"🦭",
+					"🍺",
+					"🌮",
+					"🦢",
+					"🌯",
+					"🥫",
+					"🦩",
+					"🥟",
+					"🐈",
+					"🦫",
+					"🤡",
+					"🦛",
+					"🐻",
+					"🥪",
+					"📦"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Comida con relleno",
+						"mechanic": "Categoría semántica visual",
+						"words": [
+							"🌮",
+							"🌯",
+							"🥪",
+							"🥟"
+						],
+						"explanation": "Taco, burrito, sándwich y empanada: los cuatro envuelven o encierran un relleno."
+					},
+					{
+						"difficulty": "green",
+						"category": "Animales que viven a la orilla del agua",
+						"mechanic": "Atributo compartido (hábitat)",
+						"words": [
+							"🦭",
+							"🦛",
+							"🦫",
+							"🦩"
+						],
+						"explanation": "La foca, el hipopótamo, el castor y el flamenco (o flamingo) pasan la vida entre el agua y la tierra: costas, ríos y lagunas. El cisne también podría estar aquí, pero hace falta en otro grupo."
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ negro/a",
+						"mechanic": "Completar la expresión con el nombre del dibujo",
+						"words": [
+							"🦢",
+							"🐈",
+							"📦",
+							"🍺"
+						],
+						"explanation": "Cisne negro (la película y el suceso imprevisible), gato negro (el de la mala suerte), caja negra (la del avión) y cerveza negra (la oscura)."
+					},
+					{
+						"difficulty": "purple",
+						"category": "¡Qué ___!",
+						"mechanic": "Exclamaciones coloquiales: el nombre del dibujo cambia de sentido",
+						"words": [
+							"🐻",
+							"🥫",
+							"🎪",
+							"🤡"
+						],
+						"explanation": "¡Qué oso! (qué vergüenza), ¡qué lata! (qué fastidio), ¡qué circo! (qué relajo) y ¡qué payaso! (qué ridículo o bromista). El dibujo de la carpa se lee como circo."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "En el circo",
+						"words": [
+							"🎪",
+							"🤡",
+							"🐻",
+							"🦭"
+						],
+						"type": "false-group",
+						"explanation": "La carpa, el payaso, el oso y la foca equilibrista forman un circo clásico, pero la foca hace falta entre los animales de la orilla y, sin ella, «¡Qué ___!» se queda sin su cuarta pieza."
+					},
+					{
+						"apparentCategory": "Animales de la orilla, con el cisne",
+						"words": [
+							"🦢",
+							"🦩",
+							"🦭",
+							"🦛"
+						],
+						"type": "false-group",
+						"explanation": "El cisne vive en lagos y encaja perfectamente, pero elegirlo deja fuera al castor, que no tiene otro grupo, y rompe «___ negro/a»."
+					},
+					{
+						"apparentCategory": "En la bodega de la tienda",
+						"words": [
+							"🥫",
+							"📦",
+							"🍺"
+						],
+						"type": "near-miss",
+						"explanation": "Lata, caja y cerveza parecen mercancía de una tienda, pero falta la cuarta: la lata es una queja y las otras dos se completan con un color."
+					},
+					{
+						"apparentCategory": "Mamíferos de pelaje suave",
+						"words": [
+							"🐻",
+							"🐈",
+							"🦫"
+						],
+						"type": "near-miss",
+						"explanation": "Oso, gato y castor comparten el pelaje, pero no hay un cuarto que complete el grupo y cada uno pertenece a uno distinto."
+					},
+					{
+						"apparentCategory": "Para ver el partido",
+						"words": [
+							"🌮",
+							"🌯",
+							"🍺"
+						],
+						"type": "near-miss",
+						"explanation": "Tacos, burritos y cerveza van juntos en la mesa, pero la cerveza no lleva relleno: se completa con «negra»."
+					},
+					{
+						"apparentCategory": "Animal de la orilla o expresión con color",
+						"words": [
+							"🦢"
+						],
+						"type": "ambiguous",
+						"explanation": "Vive en el agua como la foca o el flamenco, pero también existe el cisne negro."
+					},
+					{
+						"apparentCategory": "Circo, animales, oso negro o exclamación",
+						"words": [
+							"🐻"
+						],
+						"type": "ambiguous",
+						"explanation": "Cabe en el circo, entre los animales y hasta en «oso negro», pero es indispensable en «¡Qué oso!»."
+					},
+					{
+						"apparentCategory": "Circo o animal de la orilla",
+						"words": [
+							"🦭"
+						],
+						"type": "ambiguous",
+						"explanation": "Es un número típico del circo, pero su lugar está en la orilla del agua."
+					},
+					{
+						"apparentCategory": "Comida, tienda o queja",
+						"words": [
+							"🥫"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece comida o mercancía, pero también es un fastidio."
+					},
+					{
+						"apparentCategory": "Comida y bebida o expresión con color",
+						"words": [
+							"🍺"
+						],
+						"type": "ambiguous",
+						"explanation": "Acompaña a los tacos y se vende en la tienda, pero aquí es cerveza negra."
+					},
+					{
+						"apparentCategory": "Lata de conservas",
+						"words": [
+							"🥫"
+						],
+						"type": "reinterpretation",
+						"explanation": "Hay que dejar de verla como un envase y oírla en la exclamación «¡Qué lata!», donde significa molestia."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.88,
+					"editorialNotes": "Se probaron los cruces más peligrosos. Si el cisne pasa a la orilla, solo «oso negro» podría ocupar su lugar, y entonces «¡Qué ___!» se queda con tres. Si se arma el circo con la foca, la lata queda sin grupo. La cerveza y la caja no llevan relleno en el sentido de la categoría amarilla. «¡Qué oso!» es el único regionalismo (México y Colombia, entre otros) y está en morado, donde lata, circo y payaso sostienen el patrón. El payaso es la única cara humana del tablero; se conserva porque el pelo y la nariz lo distinguen. Solo se repiten dos pictogramas de tableros anteriores: gato y caja."
+				},
+				"labels": [
+					{
+						"glyph": "🎪",
+						"label": "circo"
+					},
+					{
+						"glyph": "🦭",
+						"label": "foca"
+					},
+					{
+						"glyph": "🍺",
+						"label": "cerveza"
+					},
+					{
+						"glyph": "🌮",
+						"label": "taco"
+					},
+					{
+						"glyph": "🦢",
+						"label": "cisne"
+					},
+					{
+						"glyph": "🌯",
+						"label": "burrito"
+					},
+					{
+						"glyph": "🥫",
+						"label": "lata"
+					},
+					{
+						"glyph": "🦩",
+						"label": "flamenco"
+					},
+					{
+						"glyph": "🥟",
+						"label": "empanada"
+					},
+					{
+						"glyph": "🐈",
+						"label": "gato"
+					},
+					{
+						"glyph": "🦫",
+						"label": "castor"
+					},
+					{
+						"glyph": "🤡",
+						"label": "payaso"
+					},
+					{
+						"glyph": "🦛",
+						"label": "hipopótamo"
+					},
+					{
+						"glyph": "🐻",
+						"label": "oso"
+					},
+					{
+						"glyph": "🥪",
+						"label": "sándwich"
+					},
+					{
+						"glyph": "📦",
+						"label": "caja"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:136:1",
+			"board": [
+				"🦭",
+				"🥟",
+				"🥫",
+				"🐈",
+				"🦫",
+				"🍺",
+				"🌮",
+				"🤡",
+				"📦",
+				"🦩",
+				"🥪",
+				"🌯",
+				"🦛",
+				"🦢",
+				"🐻",
+				"🎪"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 3170,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 766
+				},
+				"costUsd": 0.069947,
+				"latencyMs": 26777,
+				"requestId": "cdb10312-f635-440f-bfaa-14541f3705d4",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🥟",
+							"🌮",
+							"🥪",
+							"🌯"
+						],
+						"category": "Comida con relleno envuelto o entre masa, tortilla o pan",
+						"explanation": "Empanada, taco, sándwich y burrito: todos llevan un relleno dentro de masa, tortilla o pan.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🦭",
+							"🦫",
+							"🦩",
+							"🦛"
+						],
+						"category": "Animales que viven en el agua o junto a ella",
+						"explanation": "Foca, castor, flamenco e hipopótamo son animales de hábitat acuático o semiacuático.",
+						"confidence": 0.88,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🐈",
+							"🍺",
+							"📦",
+							"🦢"
+						],
+						"category": "___ negro / negra",
+						"explanation": "Gato negro, cerveza negra, caja negra y cisne negro son expresiones establecidas.",
+						"confidence": 0.88,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"🥫",
+							"🤡",
+							"🐻",
+							"🎪"
+						],
+						"category": "¡Qué ___! (exclamaciones de fastidio, pena o burla)",
+						"explanation": "¡Qué lata! (fastidio), ¡qué payaso! (ridículo), ¡qué oso! (vergüenza) y ¡qué circo! (desorden).",
+						"confidence": 0.85,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.87,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"🎪",
+							"🤡",
+							"🦭",
+							"🐻"
+						],
+						"apparentCategory": "El circo",
+						"whyRejected": "Deja a la lata sin grupo: no es animal acuático, no forma una expresión establecida con «negro/a» y sobra como quinta entrada en comida."
+					},
+					{
+						"words": [
+							"🦢",
+							"🦩",
+							"🦫",
+							"🦛",
+							"🦭"
+						],
+						"apparentCategory": "Animales acuáticos",
+						"whyRejected": "Son cinco candidatos; el cisne se necesita para «cisne negro»."
+					},
+					{
+						"words": [
+							"🐻",
+							"🐈",
+							"📦",
+							"🍺",
+							"🦢"
+						],
+						"apparentCategory": "___ negro / negra",
+						"whyRejected": "«Oso negro» también funciona, pero el oso se necesita para «¡Qué oso!», donde no hay otro sustituto."
+					},
+					{
+						"words": [
+							"🥫",
+							"🥟",
+							"🌮",
+							"🥪",
+							"🌯"
+						],
+						"apparentCategory": "Comida",
+						"whyRejected": "Son cinco candidatos; la lata es un envase, no una comida rellena, y encaja en «¡Qué lata!»."
+					},
+					{
+						"words": [
+							"🥫",
+							"📦",
+							"🍺"
+						],
+						"apparentCategory": "Envases o recipientes",
+						"whyRejected": "No hay un cuarto elemento claro."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "🥟",
+						"reason": "El glifo es un dumpling; puede leerse como empanada, gyoza o dumpling, aunque el grupo funciona con cualquiera de esas lecturas."
+					},
+					{
+						"word": "🥫",
+						"reason": "Puede leerse como «lata», «conserva» o «comida enlatada»; el grupo exige «lata»."
+					},
+					{
+						"word": "🎪",
+						"reason": "El glifo es una carpa; puede leerse como «carpa» en lugar de «circo», que es lo que exige el grupo."
+					},
+					{
+						"word": "🦫",
+						"reason": "Puede confundirse con una marmota u otro roedor en tamaño pequeño."
+					}
+				],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"🎪"
+						],
+						"reason": "«¡Qué circo!» se entiende y se usa, pero es menos fija que «¡Qué lata!» o «¡Qué oso!»."
+					},
+					{
+						"words": [
+							"🐻"
+						],
+						"reason": "«¡Qué oso!» con el sentido de vergüenza es propia de México y Colombia, y puede no entenderse en otros países."
+					}
+				],
+				"invalidCategories": [],
+				"notes": "La lata es la clave: descarta el grupo del circo y obliga a leer «¡Qué ___!». Con ello, el cisne pasa a «negro» y la foca a los animales acuáticos. No encontré otra partición completa defendible."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Comida con relleno",
+						"solverCategory": "Comida con relleno envuelto o entre masa, tortilla o pan",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Animales que viven a la orilla del agua",
+						"solverCategory": "Animales que viven en el agua o junto a ella",
+						"solverConfidence": 0.88,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ negro/a",
+						"solverCategory": "___ negro / negra",
+						"solverConfidence": 0.88,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "¡Qué ___!",
+						"solverCategory": "¡Qué ___! (exclamaciones de fastidio, pena o burla)",
+						"solverConfidence": 0.85,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "purple",
+						"words": [
+							"🎪"
+						],
+						"reason": "«¡Qué circo!» se entiende y se usa, pero es menos fija que «¡Qué lata!» o «¡Qué oso!»."
+					},
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "purple",
+						"words": [
+							"🐻"
+						],
+						"reason": "«¡Qué oso!» con el sentido de vergüenza es propia de México y Colombia, y puede no entenderse en otros países."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "yellow",
+						"words": [
+							"🥟"
+						],
+						"reason": "El glifo es un dumpling; puede leerse como empanada, gyoza o dumpling, aunque el grupo funciona con cualquiera de esas lecturas."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"🥫"
+						],
+						"reason": "Puede leerse como «lata», «conserva» o «comida enlatada»; el grupo exige «lata»."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"🎪"
+						],
+						"reason": "El glifo es una carpa; puede leerse como «carpa» en lugar de «circo», que es lo que exige el grupo."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "green",
+						"words": [
+							"🦫"
+						],
+						"reason": "Puede confundirse con una marmota u otro roedor en tamaño pequeño."
+					}
+				],
+				"solverConfidence": 0.87,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1125,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 7836
+				},
+				"costUsd": 0.08563,
+				"latencyMs": 9655,
+				"requestId": "562696bc-3bad-481b-a16e-089cab74550d",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 88,
+					"solutionUniqueness": 93,
+					"misdirectionQuality": 88,
+					"categoryOriginality": 80,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 89
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Strong medium puzzle; keep all four groups. The blind solver recovered the exact partition and found no alternative.\n\nUniqueness: 🐻 also fits «oso negro» and 🦢 also fits the waterside animals, but moving both leaves «¡Qué ___!» with only 🥫, 🎪 and 🤡, and no waterside animal completes it naturally. The circus group (🎪, 🤡, 🐻, 🦭) strands 🥫. Both are fair decoys, not second solutions.\n\nPurple: «¡Qué lata!», «¡Qué oso!» and «¡Qué payaso!» are natural. «¡Qué circo!» is less fixed but understood and used, so it is acceptable. «¡Qué oso!» is the single regionalism the tier allows in purple, and the other three carry the pattern.\n\nOptional polish, not blocking:\n(1) 🎪 may first be read as «carpa»; the explanation already addresses this, and 🤡 beside it nudges players toward «circo».\n(2) 🤡 is technically a face, which the pictogram brief discourages, but its hair and nose keep it recognizable and it is essential to the circus decoy.\n(3) 🥟 looks more like a dumpling than an empanada; the yellow rule works either way.\n(4) 🦫 could be mistaken for another rodent at small size. If the green group is ever revised, a clearer waterside animal would help, provided it does not fit «___ negro/a» or «¡Qué ___!».\n(5) The green explanation's remark that the swan \"hace falta en otro grupo\" could be reworded to say that it completes «cisne negro»."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 88,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 88,
+					"categoryOriginality": 80,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 89
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 89.5,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 54355,
+				"cacheReadInputTokens": 9516,
+				"cacheCreationInputTokens": 18738
+			},
+			"costUsd": 1.238932,
+			"latencyMs": 503855
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1761,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1496
+					},
+					"costUsd": 0.047685,
+					"latencyMs": 18014,
+					"requestId": "1c3781c9-70aa-4528-867d-7973b3d72789",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Con la primera mordida descubres lo que llevan adentro."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Siempre andan cerca de un chapuzón, y ninguno fue patito feo."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "A los cuatro les falta lo mismo: lo que ves al apagar la luz."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Exclama sus nombres con los ojos en blanco, como quien ya no puede más."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1761,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1496
+		},
+		"costUsd": 0.047685,
+		"latencyMs": 18014
+	}
+}
