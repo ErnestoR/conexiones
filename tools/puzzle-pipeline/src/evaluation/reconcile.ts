@@ -1,3 +1,4 @@
+import { normalizeEntry } from "../game.js";
 import {
 	BOARD_SIZE,
 	type Difficulty,
@@ -7,7 +8,6 @@ import {
 	type Group,
 } from "../schema/puzzle.js";
 import type { SolverOutput } from "../schema/solver.js";
-import { normalizeEntry } from "../validation/normalize.js";
 
 export type ReconciliationStatus =
 	| "exact"

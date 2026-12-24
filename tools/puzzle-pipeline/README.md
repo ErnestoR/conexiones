@@ -5,9 +5,12 @@ Generates Conexiones puzzles with Claude in two independent passes and publishes
 ## Setup
 
 ```sh
+pnpm install                               # at the repo root: the generator uses the game's puzzle rules
+pnpm -C tools/puzzle-pipeline install
 cd tools/puzzle-pipeline
-pnpm install
 ```
+
+Without the first one every command stops with `Cannot find package 'zod' imported from .../src/data/schema.ts`.
 
 No API key is needed when Claude Code is signed in on this machine (`claude auth login`, once): the default provider `auto` runs every model call through the local Claude Code login. To bill an Anthropic API key instead, put `ANTHROPIC_API_KEY` in the shell or in a gitignored `.env` (here or at the repo root, see `.env.example`); `auto` then picks the SDK. Default model for every role is `claude-opus-5-6` (needs 30-day data retention); change per role in `config.json`.
 
@@ -37,6 +40,17 @@ pnpm publish-puzzles                       # git add puzzles/ generation/, commi
 3. **Publish.** `pnpm publish-puzzles` stages only `puzzles/` and `generation/`, commits with the puzzle numbers and pushes the current branch (never force). It refuses on `main`, which takes changes only through a pull request: `git switch -c <name>` takes your new files along. It lists every file as `added`, `changed` or `deleted` first; `--dry-run` stops there. Open a pull request and merge it to deploy; the deploy gives the new puzzles their days (see [The daily rotation](#the-daily-rotation)).
 
 Other flags: `--difficulty easy|medium|hard` (one tier per batch, default `output.difficulty`); `--tiles text|pictogram` (default `output.tiles`; `pictogram` forces the medium tier and rejects any other `--difficulty`); `--theme`, `--date` and `--subject` (see [Event puzzles](#event-puzzles)); `--provider anthropic-sdk|claude-code|auto`; `--replace-all` and `--yes` (see [Adding and replacing](#adding-and-replacing)); `--dry-run` runs everything and writes nothing; `--mock` replays fixture responses with no API calls (implies `--dry-run`; fixtures are checked for repeats against each other, not against `puzzles/`); `--model`, `--architect-model`, `--solver-model`, `--judge-model` (the clue writer's model is in `config.json`, or `write-clues --model`), `--judge-mode always|on-uncertainty|never`; `--config <path>`.
+
+## The game's rules
+
+What makes a puzzle valid is written once, in `src/data/` at the repo root. The game's `pnpm validate:puzzles` runs those rules on the files in `puzzles/`, and the generator runs the same functions on every candidate, before the solver is paid for. It takes them through `src/game.ts`; nothing else here reaches into the app, and a test fails when the generator declares a rule of its own that the game has (`test/game.test.ts`). Why: [record 0012](../../docs/adr/0012-the-generator-imports-the-games-rules.md).
+
+- `contentIssues` says what is wrong with the words, categories, decoys and labels. Its messages are written for both readers: they go back to the architect as they are.
+- `validatePuzzleFile` then judges the file the candidate would become. What only it objects to comes back as `[game-rule]`, so no accepted candidate fails `pnpm validate:puzzles`.
+- Everything that is wrong goes back in one answer, because each attempt is paid for. A decoy without words is left out instead, unless the tier's decoy minimums need it.
+- `clueIssues` checks the [clues](#clues).
+
+**To change a rule,** change it there, then run `pnpm check` at the root and here. What stays here is what a puzzle file cannot get wrong or the game does not care about: the shape of a model's answer (`src/validation/structural.ts`), [repeats](#no-repeats), scoring and the retry feedback.
 
 ## Clues
 
@@ -183,13 +197,13 @@ A group the tier expects the solver to find that the solver misses (`EXPECTED_SO
 
 `--tiles pictogram` commissions a picture special: all 16 entries are emoji glyphs that the app draws in its monochrome Noto Emoji subset, and the file carries `tiles: "pictogram"` plus `labels`, the Spanish name of every glyph (shown only on the end screen). The tier is always `medium` (`PICTOGRAM_TIER`); the run fails at startup with any other `--difficulty`. What changes:
 
-| Stage      | Pictogram run                                                                                                                                                                                                                                                                                                                                                          |
-| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Architect  | System prompt = brief + `difficulty.medium.vN.md` + `prompts/tiles.pictogram.vN.md` (`tiles.pictogram.promptVersion`); the task asks for bare single-code-point glyphs and a `labels` list (`{ "glyph": "🦒", "label": "jirafa" }`); the response schema requires `labels`.                                                                                            |
-| Validation | Besides the structural rules: every entry is one grapheme cluster and one code point once presentation selectors are stripped (no joiner sequences, flags, keycaps or skin tones), pictographic, and in the app's font coverage (`paths.pictogramCoverage`, the committed `src/data/pictogram-coverage.json`); every glyph has one non-empty label, labels are unique. |
-| Solver     | Receives the 16 glyphs and one sentence saying they are pictograms known by their Spanish names: no labels, categories or tier.                                                                                                                                                                                                                                        |
-| Judge      | Receives the tiles addendum and the labels with the intended solution.                                                                                                                                                                                                                                                                                                 |
-| Output     | `puzzles/NNN.json` with `tiles` after `difficulty` and `labels` after `groups` (text puzzles keep their shape); `config.tiles` in the meta file records the kind, addendum version and SHA-256. Then run `pnpm build:pictogram-font` at the repo root, or just `pnpm build`, so the font subset includes the new glyphs.                                               |
+| Stage      | Pictogram run                                                                                                                                                                                                                                                                                                                               |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Architect  | System prompt = brief + `difficulty.medium.vN.md` + `prompts/tiles.pictogram.vN.md` (`tiles.pictogram.promptVersion`); the task asks for bare single-code-point glyphs and a `labels` list (`{ "glyph": "🦒", "label": "jirafa" }`); the response schema requires `labels`.                                                                 |
+| Validation | Besides the structural rules: every entry is one grapheme cluster and one code point once presentation selectors are stripped (no joiner sequences, flags, keycaps or skin tones), pictographic, and in the app's font coverage (the committed `src/data/pictogram-coverage.json`); every glyph has one non-empty label, labels are unique. |
+| Solver     | Receives the 16 glyphs and one sentence saying they are pictograms known by their Spanish names: no labels, categories or tier.                                                                                                                                                                                                             |
+| Judge      | Receives the tiles addendum and the labels with the intended solution.                                                                                                                                                                                                                                                                      |
+| Output     | `puzzles/NNN.json` with `tiles` after `difficulty` and `labels` after `groups` (text puzzles keep their shape); `config.tiles` in the meta file records the kind, addendum version and SHA-256. Then run `pnpm build:pictogram-font` at the repo root, or just `pnpm build`, so the font subset includes the new glyphs.                    |
 
 A text run rejects any entry that contains a pictogram (`pictogram-in-text`): puzzles never mix words and pictures.
 
@@ -202,13 +216,11 @@ A text run rejects any entry that contains a pictogram (`pictogram-in-text`): pu
 | `roles.<architect\|solver\|judge\|clues>`     | `model`, `effort`, `maxTokens`, `promptVersion` (file `prompts/<role>.<version>.md`); judge also has `mode`                                                                                 |
 | `output.difficulty`, `tiers.<tier>`           | Default tier for `--difficulty`; per tier, `promptVersion` of the addendum and an optional partial `scoring` merged over the base                                                           |
 | `output.tiles`, `tiles.pictogram`             | Default kind for `--tiles` (`text`); `promptVersion` of the pictogram addendum `prompts/tiles.pictogram.<version>.md`                                                                       |
-| `subject.promptVersion`, `paths.themes`       | Version of `prompts/subject.<version>.md`; the app's theme list (`src/data/themes.json`), where `--theme` finds a theme's name and subject                                                  |
-| `paths.pictogramCoverage`                     | The app's committed list of code points its pictogram font draws (`src/data/pictogram-coverage.json`), used by the pictogram validation                                                     |
+| `subject.promptVersion`                       | Version of `prompts/subject.<version>.md`, used on a run with `--theme` or `--subject`                                                                                                      |
 | `scoring.weights`                             | Percent weights per dimension (linguistic validity, solution uniqueness, misdirection quality, category originality, difficulty progression, vocabulary accessibility)                      |
 | `scoring.misdirection`                        | Decoys of each kind (`nearMiss`, `falseGroup`, `ambiguous`, `reinterpretation`, `crossGroup`) that earn full misdirection marks; zero drops a kind; also the minimums told to the architect |
 | `scoring.acceptance`                          | `minTotal` and optional `minPerDimension` floors                                                                                                                                            |
 | `scoring.hardReject`                          | Which criteria reject regardless of score; `trustSolverFlagsWithoutJudge` decides what happens when the judge is off                                                                        |
-| `validation.accentVariants`                   | `reject` (default, matches the app validator) or `warn` for SI/SÍ-style pairs                                                                                                               |
 | `validation.maxReusedWords`                   | How many words of earlier puzzles a new one may reuse (2); a repeated category is always rejected                                                                                           |
 | `pricing`                                     | USD per million tokens per model, used for the cost estimate when the provider reports none                                                                                                 |
 | `output.language`, `shuffleSeedSalt`, `paths` | Fixed `language` value, seed for the reproducible board shuffle, output and staging folders                                                                                                 |
@@ -221,4 +233,4 @@ pnpm typecheck   # tsc --noEmit
 pnpm lint:fix    # biome check --write
 ```
 
-Layout: `src/commission.ts` (`--theme`, `--date`, `--subject`), `src/schema` (zod schemas and types), `src/validation` (normalization, structural checks, repeats), `src/generation` (architect and clue requests, feedback), `src/evaluation` (solver request, reconciliation, judge, scoring), `src/provider` (provider interface, Anthropic SDK and Claude Code implementations, provider selection, mock, pricing), `src/persistence`, `src/pipeline`, `src/cli`.
+Layout: `src/game.ts` (the only door to [the game's rules](#the-games-rules)), `src/commission.ts` (`--theme`, `--date`, `--subject`), `src/schema` (zod schemas and types), `src/validation` (text cleanup, structural checks, repeats), `src/generation` (architect and clue requests, feedback), `src/evaluation` (solver request, reconciliation, judge, scoring), `src/provider` (provider interface, Anthropic SDK and Claude Code implementations, provider selection, mock, pricing), `src/persistence`, `src/pipeline`, `src/cli`.

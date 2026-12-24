@@ -3,7 +3,6 @@ import { createInterface } from "node:readline";
 import { parseArgs } from "node:util";
 import {
 	assertDateIsFree,
-	loadThemes,
 	localDate,
 	resolveCommission,
 } from "../commission.js";
@@ -17,6 +16,7 @@ import {
 	ProviderNameSchema,
 } from "../config.js";
 import { loadDotEnv } from "../env.js";
+import { PICTOGRAM_COVERAGE, PICTOGRAM_FONT, THEMES } from "../game.js";
 import { consoleLogger } from "../logger.js";
 import { createRunId } from "../persistence/metadata.js";
 import { readExistingPuzzles } from "../persistence/puzzles.js";
@@ -43,7 +43,6 @@ import {
 	TILE_KINDS,
 	TileKindSchema,
 } from "../schema/puzzle.js";
-import { loadPictogramCoverage } from "../validation/pictograms.js";
 
 const USAGE = `Usage: pnpm generate [options]
 
@@ -257,7 +256,7 @@ async function main(): Promise<number> {
 			date: values.date,
 			count: config.batchSize,
 		},
-		loadThemes(config.themesPath),
+		THEMES,
 		localDate(new Date()),
 	);
 	config = { ...config, commission };
@@ -269,13 +268,9 @@ async function main(): Promise<number> {
 	console.log(
 		`Difficulty tier: ${config.output.difficulty} (prompt ${prompts.difficulty.name}.${prompts.difficulty.version})`,
 	);
-	const pictogramCoverage =
-		config.output.tiles === "pictogram"
-			? loadPictogramCoverage(config.pictogramCoveragePath)
-			: null;
-	if (prompts.tiles && pictogramCoverage) {
+	if (prompts.tiles) {
 		console.log(
-			`Tiles: pictogram (prompt ${prompts.tiles.name}.${prompts.tiles.version}; ${pictogramCoverage.codePoints.size} glyphs in ${pictogramCoverage.font})`,
+			`Tiles: pictogram (prompt ${prompts.tiles.name}.${prompts.tiles.version}; ${PICTOGRAM_COVERAGE.size} glyphs in ${PICTOGRAM_FONT.name})`,
 		);
 	}
 	if (commission && prompts.subject) {
@@ -322,7 +317,6 @@ async function main(): Promise<number> {
 		config,
 		prompts,
 		logger: consoleLogger,
-		pictogramCoverage,
 	};
 	const startedAt = performance.now();
 	const options = { count: config.batchSize, dryRun, mock };

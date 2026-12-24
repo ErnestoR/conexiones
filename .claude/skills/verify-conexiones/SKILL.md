@@ -80,7 +80,7 @@ Add a journey by extending `scripts/smoke.ts`; keep each step asserting on what 
 - `scripts/smoke.ts` (run with `pnpm smoke`): server + journeys + screenshots, plus an optional clip.
 - `scripts/spoilers.ts`: replaces puzzle texts by their place in what the smoke test logs about a failure.
 - `scripts/pages-server.ts`: a local GitHub Pages that can go down, get stuck or deploy another build.
-- `scripts/validate-puzzles.ts` (run with `pnpm validate:puzzles`): data rules for `puzzles/*.json` and the daily schedule `puzzles/rotation.json`.
+- `scripts/validate-puzzles.ts` (run with `pnpm validate:puzzles`): data rules for `puzzles/*.json` (`src/data/schema.ts`, the same ones the generator holds its candidates to) and the daily schedule `puzzles/rotation.json`.
 - `scripts/schedule-puzzles.ts` (run with `pnpm schedule:puzzles`): prints which puzzle each coming day shows, events included; read-only outside the deploy workflow.
 
 See [features/README.md](./features/README.md) for the feature map.

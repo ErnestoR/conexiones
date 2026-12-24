@@ -8,15 +8,12 @@ import {
 	writeFileSync,
 } from "node:fs";
 import path from "node:path";
+import { REPO_ROOT } from "../config.js";
+import { filenameForId } from "../game.js";
 import type { RunLog } from "../pipeline/types.js";
 import { listMetaFiles, puzzleMetaPath, runLogPath } from "./metadata.js";
-import type { OutputDirs } from "./output.js";
-import {
-	createJsonFile,
-	listPuzzleFiles,
-	puzzleFileName,
-	toJsonText,
-} from "./puzzles.js";
+import { type OutputDirs, repoPath } from "./output.js";
+import { createJsonFile, listPuzzleFiles, toJsonText } from "./puzzles.js";
 
 /** The app's daily schedule. The deploy writes it (`scripts/schedule-puzzles.ts` at the repo root); a replacement only empties it. */
 function rotationPath(puzzlesDir: string): string {
@@ -116,12 +113,19 @@ export function swapPublishedSet(
 		path.join(staged.root, "replaced", path.basename(file)),
 	]);
 	const results = staged.runLog.results.map((line) => {
-		const puzzlePath = path.join(dirs.puzzlesDir, puzzleFileName(line.id));
+		const puzzlePath = path.join(dirs.puzzlesDir, filenameForId(line.id));
 		const metaPath = puzzleMetaPath(dirs.generationDir, line.id);
 		if (line.puzzlePath && line.metaPath) {
-			moves.push([line.puzzlePath, puzzlePath], [line.metaPath, metaPath]);
+			moves.push(
+				[path.resolve(REPO_ROOT, line.puzzlePath), puzzlePath],
+				[path.resolve(REPO_ROOT, line.metaPath), metaPath],
+			);
 		}
-		return { ...line, puzzlePath, metaPath };
+		return {
+			...line,
+			puzzlePath: repoPath(puzzlePath),
+			metaPath: repoPath(metaPath),
+		};
 	});
 	moves.push([
 		rotationPath(path.join(staged.root, "puzzles")),

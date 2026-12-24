@@ -47,17 +47,17 @@ export function pictogramIssue(entry: string): string | null {
 	graphemes ??= new Intl.Segmenter("es", { granularity: "grapheme" });
 	const clusters = [...graphemes.segment(entry)].length;
 	if (clusters !== 1)
-		return `"${entry}" is ${clusters} characters; a pictogram is one glyph`;
+		return `"${entry}" is ${clusters} characters; a pictogram is one glyph.`;
 	const codePoints = [...stripVariationSelectors(entry)].map(
 		(char) => char.codePointAt(0) as number,
 	);
 	if (codePoints.length !== 1)
-		return `"${entry}" is an emoji sequence (joiner, flag, keycap or skin tone); use a single code point`;
+		return `"${entry}" is an emoji sequence (joiner, flag, keycap or skin tone); use a single code point.`;
 	const codePoint = codePoints[0] as number;
 	if (!/^\p{Extended_Pictographic}$/u.test(String.fromCodePoint(codePoint)))
-		return `"${entry}" is not a pictogram`;
+		return `"${entry}" is not a pictogram.`;
 	if (!PICTOGRAM_COVERAGE.has(codePoint))
-		return `"${entry}" (U+${codePoint.toString(16).toUpperCase()}) is not in ${coverage.font}`;
+		return `"${entry}" (U+${codePoint.toString(16).toUpperCase()}) is not in ${coverage.font}; pick another emoji.`;
 	return null;
 }
 

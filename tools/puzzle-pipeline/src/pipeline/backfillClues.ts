@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
-import { loadThemes } from "../commission.js";
+import type { ThemeList } from "../commission.js";
+import { THEMES } from "../game.js";
 import type { ClueOrder } from "../generation/clues.js";
 import { createRunId, writeRunLog } from "../persistence/metadata.js";
 import {
@@ -47,7 +48,7 @@ export async function backfillClues(
 			);
 		}
 	}
-	const themes = loadThemes(config.themesPath);
+	const themes: ThemeList = THEMES;
 	const log: ClueRunLog = {
 		runId: `${createRunId(startedAt)}-clues`,
 		startedAt: startedAt.toISOString(),

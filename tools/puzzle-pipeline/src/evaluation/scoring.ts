@@ -1,18 +1,14 @@
 import type { MisdirectionExpectations, ScoringConfig } from "../config.js";
+import { difficultyIndex, normalizeEntry } from "../game.js";
 import {
 	type DimensionScores,
 	type JudgeOutput,
 	SCORE_DIMENSIONS,
 	type ScoreDimension,
 } from "../schema/judge.js";
-import {
-	type ArchitectOutput,
-	DIFFICULTY_RANK,
-	type Difficulty,
-	GROUP_COUNT,
-} from "../schema/puzzle.js";
+import { type ArchitectOutput, GROUP_COUNT } from "../schema/puzzle.js";
 import type { SolverOutput } from "../schema/solver.js";
-import { normalizeEntry } from "../validation/normalize.js";
+import { countDecoys } from "./decoys.js";
 import type { ReconciliationResult } from "./reconcile.js";
 
 export type HardRejectCode =
@@ -59,18 +55,6 @@ const EXAMPLE_CATEGORY_MARKERS = [
 
 function clamp(value: number): number {
 	return Math.max(0, Math.min(100, Math.round(value)));
-}
-
-function wordDifficultyLookup(
-	candidate: ArchitectOutput,
-): Map<string, Difficulty> {
-	const map = new Map<string, Difficulty>();
-	for (const group of candidate.groups) {
-		for (const word of group.words) {
-			map.set(normalizeEntry(word), group.difficulty);
-		}
-	}
-	return map;
 }
 
 export function isAlternativeConfirmed(
@@ -149,26 +133,7 @@ export function scoreMisdirectionQuality(
 	candidate: ArchitectOutput,
 	expectations: MisdirectionExpectations,
 ): number {
-	const lookup = wordDifficultyLookup(candidate);
-	const count = (type: string): number =>
-		candidate.misdirections.filter((entry) => entry.type === type).length;
-	const counts: Record<keyof MisdirectionExpectations, number> = {
-		nearMiss: count("near-miss"),
-		falseGroup: count("false-group"),
-		ambiguous: count("ambiguous"),
-		reinterpretation: count("reinterpretation"),
-		crossGroup: candidate.misdirections.filter((entry) => {
-			if (entry.type === "ambiguous" || entry.type === "reinterpretation") {
-				return false;
-			}
-			const difficulties = new Set(
-				entry.words
-					.map((word) => lookup.get(normalizeEntry(word)))
-					.filter((value): value is Difficulty => value !== undefined),
-			);
-			return difficulties.size >= 2;
-		}).length,
-	};
+	const counts = countDecoys(candidate);
 	let earned = 0;
 	let available = 0;
 	for (const kind of Object.keys(
@@ -226,8 +191,8 @@ export function scoreDifficultyProgression(
 	score -= 15 * reconciliation.expectedMisses.length;
 	for (const group of reconciliation.matchedGroups) {
 		const drift = Math.abs(
-			DIFFICULTY_RANK[group.difficulty] -
-				DIFFICULTY_RANK[group.estimatedDifficulty],
+			difficultyIndex(group.difficulty) -
+				difficultyIndex(group.estimatedDifficulty),
 		);
 		if (drift >= 2) {
 			score -= 10;

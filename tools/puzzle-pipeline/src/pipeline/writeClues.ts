@@ -1,5 +1,5 @@
-import { clueIssues } from "../../../../src/data/clues.ts";
 import type { ResolvedConfig } from "../config.js";
+import { clueIssues } from "../game.js";
 import {
 	buildClueFeedback,
 	buildCluesRequest,

@@ -23,7 +23,6 @@ import {
 	type Puzzle,
 } from "../src/schema/puzzle.js";
 import type { SolverGroup, SolverOutput } from "../src/schema/solver.js";
-import { loadPictogramCoverage } from "../src/validation/pictograms.js";
 import type { UsedContent } from "../src/validation/repeats.js";
 
 export interface TempDirs {
@@ -132,10 +131,6 @@ export function testDeps(
 		config,
 		prompts: loadPrompts(config),
 		logger: silentLogger,
-		pictogramCoverage:
-			config.output.tiles === "pictogram"
-				? loadPictogramCoverage(config.pictogramCoveragePath)
-				: null,
 	};
 }
 

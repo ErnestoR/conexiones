@@ -8,6 +8,7 @@ import {
 	writeFile,
 } from "node:fs/promises";
 import path from "node:path";
+import { filenameForId, isPlaceholderId, PLACEHOLDER_IDS } from "../game.js";
 import {
 	type Difficulty,
 	type Puzzle,
@@ -15,15 +16,8 @@ import {
 	PuzzleSchema,
 } from "../schema/puzzle.js";
 
-/** Ids 900-999 are the app's development placeholders: never read as published, never generated. */
-export const PLACEHOLDER_ID_MIN = 900;
-export const PLACEHOLDER_ID_MAX = 999;
-
+/** Every numbered file, even past the three digits the game reads, so that no number in use is ever given again. */
 const PUZZLE_FILE = /^(\d{3,})\.json$/;
-
-export function isPlaceholderId(id: number): boolean {
-	return id >= PLACEHOLDER_ID_MIN && id <= PLACEHOLDER_ID_MAX;
-}
 
 export function formatPuzzleId(id: number): string {
 	return String(id).padStart(3, "0");
@@ -42,16 +36,12 @@ export function formatIdList(ids: readonly number[]): string {
 		: sorted.map(formatPuzzleId).join(", ");
 }
 
-export function puzzleFileName(id: number): string {
-	return `${formatPuzzleId(id)}.json`;
-}
-
 export interface NumberedFile {
 	id: number;
 	path: string;
 }
 
-/** Files of `dir` whose name matches `pattern` (first group: the id), by id, excluding the reserved range. */
+/** Files of `dir` whose name matches `pattern` (first group: the id), by id, without the placeholders (900-999). */
 export async function listNumberedFiles(
 	dir: string,
 	pattern: RegExp,
@@ -95,7 +85,7 @@ export function nextPuzzleId(ids: readonly number[]): number {
 		0,
 	);
 	const next = max + 1;
-	return isPlaceholderId(next) ? PLACEHOLDER_ID_MAX + 1 : next;
+	return isPlaceholderId(next) ? PLACEHOLDER_IDS.max + 1 : next;
 }
 
 export interface ExistingPuzzles {
@@ -110,7 +100,7 @@ export async function readExistingPuzzles(
 	const puzzles: Puzzle[] = [];
 	const warnings: string[] = [];
 	for (const id of ids) {
-		const filePath = path.join(puzzlesDir, puzzleFileName(id));
+		const filePath = path.join(puzzlesDir, filenameForId(id));
 		try {
 			const parsed = PuzzleSchema.safeParse(
 				JSON.parse(await readFile(filePath, "utf8")),
@@ -206,7 +196,7 @@ export async function writePuzzleFile(
 	puzzlesDir: string,
 	puzzle: Puzzle,
 ): Promise<string> {
-	const filePath = path.join(puzzlesDir, puzzleFileName(puzzle.id));
+	const filePath = path.join(puzzlesDir, filenameForId(puzzle.id));
 	const ordered: Record<string, unknown> = {
 		id: puzzle.id,
 		language: puzzle.language,

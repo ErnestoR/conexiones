@@ -1,4 +1,5 @@
 import type { ResolvedConfig } from "../config.js";
+import { dropEmptyDecoys } from "../evaluation/decoys.js";
 import { buildJudgeRequest, shouldInvokeJudge } from "../evaluation/judge.js";
 import {
 	type ReconciliationStatus,
@@ -28,14 +29,12 @@ import {
 import {
 	type ArchitectOutput,
 	BOARD_SIZE,
-	DIFFICULTY_RANK,
-	type Group,
-	type Label,
+	labelMap,
 	type Puzzle,
+	sortGroups,
 } from "../schema/puzzle.js";
 import { shuffleBoard } from "../shuffle.js";
 import { canonicalizeCandidate } from "../validation/canonicalize.js";
-import type { PictogramCoverage } from "../validation/pictograms.js";
 import type { UsedContent } from "../validation/repeats.js";
 import { validateStructure } from "../validation/structural.js";
 import { callProvider } from "./callProvider.js";
@@ -58,20 +57,7 @@ export interface PipelineDeps {
 	config: ResolvedConfig;
 	prompts: PromptSet;
 	logger: Logger;
-	/** The app's font coverage, required on a pictogram run (see `loadPictogramCoverage`). */
-	pictogramCoverage?: PictogramCoverage | null;
 	now?: () => Date;
-}
-
-/** The architect's label list as the map the puzzle file keeps, keyed by glyph. */
-function labelMap(labels: readonly Label[]): Record<string, string> {
-	return Object.fromEntries(labels.map(({ glyph, label }) => [glyph, label]));
-}
-
-function sortGroups(groups: readonly Group[]): Group[] {
-	return [...groups].sort(
-		(a, b) => DIFFICULTY_RANK[a.difficulty] - DIFFICULTY_RANK[b.difficulty],
-	);
 }
 
 export function snapshotConfig(
@@ -276,21 +262,17 @@ export async function generatePuzzle(
 			continue;
 		}
 
-		const candidate: ArchitectOutput = canonicalizeCandidate(
-			architectCall.output,
-			config.output.tiles,
+		const candidate: ArchitectOutput = dropEmptyDecoys(
+			canonicalizeCandidate(architectCall.output, config.output.tiles),
+			config.scoring.misdirection,
 		);
 		record.candidate = candidate;
 		const validation = validateStructure(candidate, {
-			accentVariants: config.validation.accentVariants,
 			tiles: config.output.tiles,
 			repeats: {
 				used: input.used,
 				maxReusedWords: config.validation.maxReusedWords,
 			},
-			...(deps.pictogramCoverage
-				? { pictogramCoverage: deps.pictogramCoverage }
-				: {}),
 		});
 		record.validation = validation;
 		if (!validation.ok) {

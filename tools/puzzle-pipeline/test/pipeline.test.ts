@@ -3,6 +3,8 @@ import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { PACKAGE_DIR } from "../src/config.js";
+import { normalizeEntry } from "../src/game.js";
+import { repoPath } from "../src/persistence/output.js";
 import { generatePuzzle } from "../src/pipeline/generatePuzzle.js";
 import { runBatch } from "../src/pipeline/runBatch.js";
 import { loadDifficultyPrompt, loadTilesPrompt } from "../src/prompts.js";
@@ -16,8 +18,7 @@ import {
 } from "../src/provider/fixtures.js";
 import { createMockProvider, type MockResponse } from "../src/provider/mock.js";
 import { ProviderRequestError } from "../src/provider/types.js";
-import { PuzzleSchema } from "../src/schema/puzzle.js";
-import { normalizeEntry } from "../src/validation/normalize.js";
+import { type ArchitectOutput, PuzzleSchema } from "../src/schema/puzzle.js";
 import {
 	cloneCandidate,
 	createTempDirs,
@@ -229,6 +230,46 @@ describe("generatePuzzle", () => {
 			"user",
 		]);
 		expect(secondRequest?.messages[2]?.content).toContain("[group-size]");
+	});
+
+	it("leaves out a decoy without words, unless the tier's minimums need it", async () => {
+		const dirs = await createTempDirs();
+		const { misdirection } = testConfig(dirs).scoring;
+		const generate = async (candidate: ArchitectOutput) => {
+			const provider = mock({
+				architect: [{ output: candidate }, { output: SAMPLE_ARCHITECT_OUTPUT }],
+			});
+			const result = await generatePuzzle(
+				testDeps(provider, testConfig(dirs)),
+				{ id: 1, used: NOTHING_USED, runId: "run-decoys" },
+			);
+			if (!result.ok) throw new Error(result.failure.reason);
+			return result;
+		};
+
+		const extra = cloneCandidate();
+		extra.misdirections.splice(1, 0, {
+			...pick(extra.misdirections, 0),
+			words: [" "],
+		});
+		const accepted = await generate(extra);
+		expect(accepted.meta.attempts).toHaveLength(1);
+		expect(accepted.puzzle.misdirections).toEqual(
+			SAMPLE_ARCHITECT_OUTPUT.misdirections,
+		);
+
+		// Emptied instead of added: the hard tier wants every ambiguous word.
+		const needed = cloneCandidate();
+		const ambiguous = needed.misdirections.filter(
+			({ type }) => type === "ambiguous",
+		);
+		for (const decoy of ambiguous.slice(misdirection.ambiguous - 1))
+			decoy.words = [];
+		const retried = await generate(needed);
+		expect(retried.meta.attempts).toHaveLength(2);
+		expect(retried.meta.attempts[0]?.feedback).toMatch(
+			/misdirections\.\d+\.words: /,
+		);
 	});
 
 	it("treats an unparseable model reply as a failed attempt and recovers on the next one", async () => {
@@ -450,8 +491,13 @@ describe("runBatch", () => {
 			await readFile(batch.runLogPath ?? "", "utf8"),
 		) as {
 			context: { existingPuzzleCount: number };
+			results: { puzzlePath: string; metaPath: string }[];
 		};
 		expect(runLog.context.existingPuzzleCount).toBe(2);
+		expect(runLog.results[0]).toMatchObject({
+			puzzlePath: repoPath(path.join(dirs.puzzlesDir, "003.json")),
+			metaPath: repoPath(path.join(dirs.generationDir, "003.meta.json")),
+		});
 
 		// The architect knows every category and word in use, the first puzzle of the batch included.
 		const [first, second] = provider

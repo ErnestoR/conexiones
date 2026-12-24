@@ -19,20 +19,13 @@ const RESUBMIT =
 	"Return the complete revised puzzle (all 16 entries, four groups, misdirections and validation), not a diff.";
 
 export function buildStructuralFeedback(validation: ValidationResult): string {
-	const lines = [
+	return [
 		"Your previous puzzle failed deterministic validation and was rejected before any editorial review. Fix every problem below.",
 		"",
 		formatIssues(validation.issues),
-	];
-	if (validation.warnings.length > 0) {
-		lines.push(
-			"",
-			"Warnings (fix if possible):",
-			formatIssues(validation.warnings),
-		);
-	}
-	lines.push("", RESUBMIT);
-	return lines.join("\n");
+		"",
+		RESUBMIT,
+	].join("\n");
 }
 
 export function buildOutputErrorFeedback(error: ProviderOutputError): string {

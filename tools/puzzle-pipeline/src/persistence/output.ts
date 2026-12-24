@@ -1,4 +1,6 @@
 import { rm } from "node:fs/promises";
+import path from "node:path";
+import { REPO_ROOT } from "../config.js";
 import type { PuzzleGenerationMeta } from "../pipeline/types.js";
 import type { Puzzle } from "../schema/puzzle.js";
 import { listMetaFiles, writePuzzleMeta } from "./metadata.js";
@@ -17,6 +19,11 @@ export async function nextFreeId(dirs: OutputDirs): Promise<number> {
 		...(await listPuzzleIds(dirs.puzzlesDir)),
 		...metaFiles.map((file) => file.id),
 	]);
+}
+
+/** A file's path from the repo root, for what is saved: `generation/` is public, and a full path has the user's name in it. */
+export function repoPath(filePath: string): string {
+	return path.relative(REPO_ROOT, filePath);
 }
 
 export interface SavedPuzzle {

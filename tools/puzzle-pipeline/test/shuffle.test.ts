@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
+import { normalizeEntry } from "../src/game.js";
 import { SAMPLE_ARCHITECT_OUTPUT } from "../src/provider/fixtures.js";
 import {
 	createSeededRandom,
 	isWellMixed,
 	shuffleBoard,
 } from "../src/shuffle.js";
-import { normalizeEntry } from "../src/validation/normalize.js";
 
 describe("shuffleBoard", () => {
 	const groups = SAMPLE_ARCHITECT_OUTPUT.groups;

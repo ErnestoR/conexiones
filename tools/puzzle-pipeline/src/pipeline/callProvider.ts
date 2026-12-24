@@ -1,3 +1,4 @@
+import os from "node:os";
 import type { ResolvedConfig } from "../config.js";
 import type { LoadedPrompt } from "../prompts.js";
 import { estimateCostUsd } from "../provider/pricing.js";
@@ -25,12 +26,15 @@ export type CallOutcome<T> =
 			outputError: ProviderOutputError | null;
 	  };
 
+/** What is saved of a failed call. The run log is public, and an error can quote a path of this computer: the home folder, which has the user's name in it, becomes `~`. */
 function describeError(error: unknown): ErrorInfo {
+	const text = error instanceof Error ? error.message : String(error);
+	const message = text.replaceAll(os.homedir(), "~");
 	if (error instanceof ProviderRequestError) {
 		return {
 			name: error.name,
 			kind: "provider-request",
-			message: error.message,
+			message,
 			status: error.status,
 			retryable: error.retryable,
 			outputErrorKind: null,
@@ -40,7 +44,7 @@ function describeError(error: unknown): ErrorInfo {
 		return {
 			name: error.name,
 			kind: "provider-output",
-			message: error.message,
+			message,
 			status: null,
 			retryable: true,
 			outputErrorKind: error.kind,
@@ -49,7 +53,7 @@ function describeError(error: unknown): ErrorInfo {
 	return {
 		name: error instanceof Error ? error.name : "Error",
 		kind: "unknown",
-		message: error instanceof Error ? error.message : String(error),
+		message,
 		status: null,
 		retryable: false,
 		outputErrorKind: null,
