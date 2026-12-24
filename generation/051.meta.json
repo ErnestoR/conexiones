@@ -1,0 +1,650 @@
+{
+	"id": 51,
+	"createdAt": "2026-12-24T17:59:48.693Z",
+	"runId": "2026-12-24T17-56-49Z-araf",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "fa1a5846b0c718ca8e4cec0bfe7b9cb80ab109f543ffd874c12c46be80b5e3d1"
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 20440,
+			"cacheReadInputTokens": 9795,
+			"cacheCreationInputTokens": 7122
+		},
+		"costUsd": 0.467759,
+		"latencyMs": 179297
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T17:56:49.374Z",
+			"finishedAt": "2026-12-24T17:59:34.201Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 17378,
+					"cacheReadInputTokens": 5294,
+					"cacheCreationInputTokens": 4888
+				},
+				"costUsd": 0.387731,
+				"latencyMs": 151235,
+				"requestId": "63305c75-ce2c-472c-b22a-ec8090dd9f06",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"🛶",
+					"🧠",
+					"💍",
+					"🔎",
+					"🚗",
+					"🦆",
+					"👣",
+					"🔨",
+					"🧬",
+					"🪥",
+					"⛵",
+					"💰",
+					"🔩",
+					"📷",
+					"🦷",
+					"🚤"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Van sobre el agua",
+						"mechanic": "Categoría visual y semántica",
+						"words": [
+							"🛶",
+							"⛵",
+							"🚤",
+							"🦆"
+						],
+						"explanation": "La canoa, el velero (o barco de vela), la lancha y el pato avanzan flotando sobre el agua. Tres son embarcaciones; el cuarto lo hace nadando."
+					},
+					{
+						"difficulty": "green",
+						"category": "En la investigación de un crimen",
+						"mechanic": "Contexto compartido: el trabajo de detectives y peritos",
+						"words": [
+							"🔎",
+							"👣",
+							"🧬",
+							"📷"
+						],
+						"explanation": "La lupa para buscar pistas, las huellas (o pisadas) del sospechoso, el ADN para identificarlo y la cámara para fotografiar la escena."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Lavado de ___ (en singular o plural)",
+						"mechanic": "Completar una expresión con el nombre de la imagen",
+						"words": [
+							"🧠",
+							"💰",
+							"🚗",
+							"🦷"
+						],
+						"explanation": "Lavado de cerebro, lavado de dinero, lavado de coches (también carros o autos) y lavado de dientes. Unos se lavan con agua; otros, solo en sentido figurado."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Sus nombres riman: terminan en -ILLO",
+						"mechanic": "Rima entre los nombres de las imágenes",
+						"words": [
+							"💍",
+							"🔨",
+							"🪥",
+							"🔩"
+						],
+						"explanation": "An-ILLO, mart-ILLO, cep-ILLO y torn-ILLO: los cuatro nombres terminan en -ILLO y por eso riman."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Vehículos",
+						"words": [
+							"🚗",
+							"🛶",
+							"⛵",
+							"🚤"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro son vehículos, pero si se agrupan, el pato se queda sin lugar y a «Lavado de ___» le falta el coche."
+					},
+					{
+						"apparentCategory": "Cosas de valor que se llevaría un ladrón",
+						"words": [
+							"💰",
+							"💍",
+							"🚗",
+							"📷"
+						],
+						"type": "false-group",
+						"explanation": "Dinero, anillo, coche y cámara forman un botín creíble, pero pertenecen a tres grupos distintos y juntarlos rompe la solución."
+					},
+					{
+						"apparentCategory": "En el taller mecánico",
+						"words": [
+							"🔨",
+							"🔩",
+							"🚗"
+						],
+						"type": "near-miss",
+						"explanation": "Martillo, tornillo y coche sugieren un taller, pero no hay una cuarta pieza, como una llave inglesa o una llanta."
+					},
+					{
+						"apparentCategory": "Del cuerpo humano",
+						"words": [
+							"🧠",
+							"🦷",
+							"🧬"
+						],
+						"type": "near-miss",
+						"explanation": "Cerebro, diente y ADN apuntan al cuerpo humano, pero falta un cuarto órgano o parte del cuerpo; las huellas solo son la marca que deja el pie."
+					},
+					{
+						"apparentCategory": "Higiene dental",
+						"words": [
+							"🪥",
+							"🦷"
+						],
+						"type": "red-herring",
+						"explanation": "El cepillo y el diente parecen inseparables, pero uno está por su rima y el otro por la expresión «lavado de dientes»."
+					},
+					{
+						"apparentCategory": "Vehículos o Lavado de ___",
+						"words": [
+							"🚗"
+						],
+						"type": "ambiguous",
+						"explanation": "El coche parece ir con las embarcaciones por ser vehículo, pero no va sobre el agua: completa «lavado de coches»."
+					},
+					{
+						"apparentCategory": "Cosas de valor, pista de un crimen o Lavado de ___",
+						"words": [
+							"💰"
+						],
+						"type": "ambiguous",
+						"explanation": "El dinero podría ser el botín o el móvil de un crimen, pero completa «lavado de dinero»."
+					},
+					{
+						"apparentCategory": "Arma de un crimen, taller o rima",
+						"words": [
+							"🔨"
+						],
+						"type": "ambiguous",
+						"explanation": "El martillo podría ser el arma del crimen o una herramienta del taller, pero lo que cuenta es que su nombre termina en -ILLO."
+					},
+					{
+						"apparentCategory": "Cosas de valor o investigación de un crimen",
+						"words": [
+							"📷"
+						],
+						"type": "ambiguous",
+						"explanation": "La cámara es un objeto valioso, como el anillo, pero aquí sirve para documentar la escena del crimen."
+					},
+					{
+						"apparentCategory": "Cuerpo humano, higiene dental o Lavado de ___",
+						"words": [
+							"🦷"
+						],
+						"type": "ambiguous",
+						"explanation": "El diente se asocia con el cerebro por el cuerpo y con el cepillo por la higiene, pero completa «lavado de dientes»."
+					},
+					{
+						"apparentCategory": "Órgano del cuerpo",
+						"words": [
+							"🧠"
+						],
+						"type": "reinterpretation",
+						"explanation": "El cerebro deja de ser un órgano y se lee dentro de una frase hecha: «lavado de cerebro»."
+					},
+					{
+						"apparentCategory": "Joya",
+						"words": [
+							"💍"
+						],
+						"type": "reinterpretation",
+						"explanation": "El anillo parece estar por su valor, pero hay que decir su nombre en voz alta y fijarse en cómo termina: -ILLO."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "El pato fija el grupo amarillo: no encaja en ningún otro, así que las tres embarcaciones deben acompañarlo y el coche queda fuera porque no va sobre el agua. Solo cuatro nombres terminan en -ILLO, lo que cierra el grupo morado. Dinero, martillo o diente podrían aparecer en un caso policiaco, pero ni lupa, ni huellas, ni ADN, ni cámara completan «Lavado de ___» o riman en -ILLO, de modo que no hay intercambio posible. El morado es el único grupo basado en la forma de las palabras. Ningún pictograma repite los de rompecabezas anteriores y ninguno depende del color para reconocerse."
+				},
+				"labels": [
+					{
+						"glyph": "🛶",
+						"label": "canoa"
+					},
+					{
+						"glyph": "🧠",
+						"label": "cerebro"
+					},
+					{
+						"glyph": "💍",
+						"label": "anillo"
+					},
+					{
+						"glyph": "🔎",
+						"label": "lupa"
+					},
+					{
+						"glyph": "🚗",
+						"label": "coche"
+					},
+					{
+						"glyph": "🦆",
+						"label": "pato"
+					},
+					{
+						"glyph": "👣",
+						"label": "huellas"
+					},
+					{
+						"glyph": "🔨",
+						"label": "martillo"
+					},
+					{
+						"glyph": "🧬",
+						"label": "ADN"
+					},
+					{
+						"glyph": "🪥",
+						"label": "cepillo"
+					},
+					{
+						"glyph": "⛵",
+						"label": "velero"
+					},
+					{
+						"glyph": "💰",
+						"label": "dinero"
+					},
+					{
+						"glyph": "🔩",
+						"label": "tornillo"
+					},
+					{
+						"glyph": "📷",
+						"label": "cámara"
+					},
+					{
+						"glyph": "🦷",
+						"label": "diente"
+					},
+					{
+						"glyph": "🚤",
+						"label": "lancha"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:51:1",
+			"board": [
+				"🛶",
+				"🧬",
+				"🔩",
+				"💰",
+				"🦷",
+				"📷",
+				"🪥",
+				"👣",
+				"🔨",
+				"🧠",
+				"🚤",
+				"🔎",
+				"💍",
+				"🦆",
+				"🚗",
+				"⛵"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1672,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 763
+				},
+				"costUsd": 0.039963,
+				"latencyMs": 13573,
+				"requestId": "3cb29a3a-4da5-44eb-a8b7-c7babbeb69ed",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🛶",
+							"🚤",
+							"⛵",
+							"🦆"
+						],
+						"category": "Flotan en el agua",
+						"explanation": "Canoa, lancha, velero y pato: todos se desplazan flotando sobre el agua.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🧬",
+							"📷",
+							"👣",
+							"🔎"
+						],
+						"category": "Investigación forense / escena del crimen",
+						"explanation": "ADN, cámara, huellas y lupa: pruebas y herramientas de un detective o perito.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"💰",
+							"🦷",
+							"🧠",
+							"🚗"
+						],
+						"category": "Cosas que se lavan (literal o figuradamente)",
+						"explanation": "Lavar dinero, lavarse los dientes, lavar el cerebro y lavar el carro.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"🔩",
+							"🪥",
+							"🔨",
+							"💍"
+						],
+						"category": "Sus nombres terminan en -illo",
+						"explanation": "Tornillo, cepillo, martillo y anillo.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.95,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"🛶",
+							"🚤",
+							"⛵",
+							"🚗"
+						],
+						"apparentCategory": "Medios de transporte",
+						"whyRejected": "Deja al pato sin grupo; el carro se necesita en «cosas que se lavan»."
+					},
+					{
+						"words": [
+							"🔩",
+							"🔨",
+							"🔎"
+						],
+						"apparentCategory": "Herramientas",
+						"whyRejected": "No hay un cuarto elemento claro; tornillo y martillo van con -illo y la lupa con la investigación."
+					},
+					{
+						"words": [
+							"🦷",
+							"🪥"
+						],
+						"apparentCategory": "Higiene dental / dentista",
+						"whyRejected": "Solo hay dos elementos claros."
+					},
+					{
+						"words": [
+							"🦷",
+							"🧠",
+							"👣",
+							"🧬"
+						],
+						"apparentCategory": "Cuerpo humano / biología",
+						"whyRejected": "Las huellas no son una parte del cuerpo y el ADN tampoco en sentido estricto; además, deja incompletos los grupos de investigación y de lavar."
+					},
+					{
+						"words": [
+							"💰",
+							"💍",
+							"🚗",
+							"⛵"
+						],
+						"apparentCategory": "Lujo / riqueza",
+						"whyRejected": "Es una asociación vaga y rompe los grupos de -illo, lavar y flotar."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Ambigüedades menores: 🔩 puede leerse como «tuerca» o «tuerca y tornillo», y el grupo -illo exige «tornillo». 👣 podría leerse como «pies» (que también se lavan) y 🦷 podría ser evidencia forense, pero ese intercambio es claramente más débil. 💍 debe leerse «anillo», no «sortija»."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Van sobre el agua",
+						"solverCategory": "Flotan en el agua",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "En la investigación de un crimen",
+						"solverCategory": "Investigación forense / escena del crimen",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Lavado de ___ (en singular o plural)",
+						"solverCategory": "Cosas que se lavan (literal o figuradamente)",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Sus nombres riman: terminan en -ILLO",
+						"solverCategory": "Sus nombres terminan en -illo",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.95,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 19050,
+				"cacheReadInputTokens": 7348,
+				"cacheCreationInputTokens": 5651
+			},
+			"costUsd": 0.427694,
+			"latencyMs": 164808
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1390,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1471
+					},
+					"costUsd": 0.040065,
+					"latencyMs": 14489,
+					"requestId": "e85b95a1-3341-4c1b-96b7-7c4b4b85e490",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Desde la orilla de un lago los verías pasar muy tranquilos."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Ayudan a saber quién fue, aunque el culpable lo niegue todo."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Les falta la misma palabra: a veces hace espuma y a veces es pura trampa."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Di en voz alta lo que ves y escucha qué eco queda al final."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1390,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1471
+		},
+		"costUsd": 0.040065,
+		"latencyMs": 14489
+	}
+}
