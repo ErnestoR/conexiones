@@ -80,6 +80,15 @@ describe("repeatIssues", () => {
 		);
 	});
 
+	it("does not take a no-break space for another word", () => {
+		const candidate = structuredClone(SAMPLE_ARCHITECT_OUTPUT);
+		groupAt(candidate, 0).words[0] = "Arpa de boca";
+		const puzzles = [earlier(3, { Uno: ["arpa\u00a0de\u00a0boca"] })];
+		expect(check(puzzles, candidate, { max: 0 })[0]?.words).toEqual([
+			"Arpa de boca",
+		]);
+	});
+
 	it("takes the limit from its caller", () => {
 		const one = [earlier(3, { Uno: ["Piano"] })];
 		expect(check(one, undefined, { max: 0 })).toHaveLength(1);
