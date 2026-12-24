@@ -1,5 +1,5 @@
+import { normalizeEntry } from "./game.js";
 import type { Group } from "./schema/puzzle.js";
-import { normalizeEntry } from "./validation/normalize.js";
 
 function hashSeed(seed: string): number {
 	let hash = 0x811c9dc5;

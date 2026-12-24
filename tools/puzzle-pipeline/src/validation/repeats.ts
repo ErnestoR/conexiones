@@ -1,5 +1,6 @@
+import { normalizeWord } from "../game.js";
 import type { ArchitectOutput, Puzzle, TileKind } from "../schema/puzzle.js";
-import { accentInsensitiveKey, categoryKey } from "./normalize.js";
+import { categoryKey } from "./normalize.js";
 import type { ValidationIssue } from "./structural.js";
 
 /** One entry of an earlier puzzle; `label` is a glyph's Spanish name. */
@@ -45,7 +46,7 @@ export function usedContent(
 
 /** The spellings that make two entries the same: the word, or the glyph and its name (🐭 and 🐁 are both «ratón»). */
 function entryKeys(entry: string, label: string | null | undefined): string[] {
-	return [entry, label ?? ""].map(accentInsensitiveKey).filter(Boolean);
+	return [entry, label ?? ""].map(normalizeWord).filter(Boolean);
 }
 
 /** `"sierra" (#5, #7)`, or `"🐭 ratón" (#8)` on a pictogram puzzle. */

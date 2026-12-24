@@ -1,4 +1,5 @@
 import type { MisdirectionExpectations, ScoringConfig } from "../config.js";
+import { difficultyIndex, normalizeEntry } from "../game.js";
 import {
 	type DimensionScores,
 	type JudgeOutput,
@@ -7,12 +8,10 @@ import {
 } from "../schema/judge.js";
 import {
 	type ArchitectOutput,
-	DIFFICULTY_RANK,
 	type Difficulty,
 	GROUP_COUNT,
 } from "../schema/puzzle.js";
 import type { SolverOutput } from "../schema/solver.js";
-import { normalizeEntry } from "../validation/normalize.js";
 import type { ReconciliationResult } from "./reconcile.js";
 
 export type HardRejectCode =
@@ -226,8 +225,8 @@ export function scoreDifficultyProgression(
 	score -= 15 * reconciliation.expectedMisses.length;
 	for (const group of reconciliation.matchedGroups) {
 		const drift = Math.abs(
-			DIFFICULTY_RANK[group.difficulty] -
-				DIFFICULTY_RANK[group.estimatedDifficulty],
+			difficultyIndex(group.difficulty) -
+				difficultyIndex(group.estimatedDifficulty),
 		);
 		if (drift >= 2) {
 			score -= 10;

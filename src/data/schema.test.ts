@@ -3,6 +3,7 @@ import { pictogramPuzzle, testPuzzle } from "~/game/fixtures";
 import {
 	filenameForId,
 	idFromFilename,
+	normalizeEntry,
 	normalizeWord,
 	type PictogramPuzzle,
 	puzzleSchema,
@@ -43,16 +44,28 @@ describe("validatePuzzleFile", () => {
 	it("rejects duplicate words, including accent and case variants", () => {
 		const dup = withGroup(1, { words: ["Rojo", "Verde", "Azul", "PERA"] });
 		expect(messages("001.json", dup)).toEqual([
-			expect.stringContaining('"PERA" duplicates "Pera"'),
-			expect.stringContaining("`words` must contain exactly"),
+			'"Pera" appears in more than one group (yellow, green).',
+			"Entries in groups but missing from the board: PERA.",
+			"Entries on the board that belong to no group: Negro.",
 		]);
+		const twice = withGroup(0, { words: ["Manzana", "Pera", "Uva", "Uva"] });
+		expect(messages("001.json", twice)).toContainEqual(
+			'Duplicate entries after normalization: "Uva", "Uva".',
+		);
 		const accent = withGroup(1, {
 			words: ["Rojo", "Verde", "Azul", "Jupiter"],
 		});
 		expect(messages("001.json", accent)).toContainEqual(
-			expect.stringContaining("duplicates"),
+			expect.stringContaining("differ only by accents: Jupiter, Júpiter."),
 		);
+	});
+
+	it("compares words without accents, and spellings with them", () => {
 		expect(normalizeWord("Júpiter")).toBe("jupiter");
+		expect(normalizeEntry("  Media   LUNA ")).toBe("media luna");
+		expect(normalizeEntry("Júpiter".normalize("NFD"))).toBe("júpiter");
+		expect(normalizeEntry("SI")).not.toBe(normalizeEntry("SÍ"));
+		expect(normalizeEntry("☎️")).toBe("☎");
 	});
 
 	it("requires the grid to be a permutation of the group words", () => {
@@ -61,7 +74,8 @@ describe("validatePuzzleFile", () => {
 			words: [...testPuzzle.words.slice(0, 15), "Banana"],
 		};
 		expect(messages("001.json", grid)).toEqual([
-			"`words` must contain exactly the 16 group words in any order",
+			"Entries in groups but missing from the board: Hierro.",
+			"Entries on the board that belong to no group: Banana.",
 		]);
 		const shuffled = { ...testPuzzle, words: [...testPuzzle.words].reverse() };
 		expect(messages("001.json", shuffled)).toEqual([]);
@@ -88,7 +102,7 @@ describe("validatePuzzleFile", () => {
 		);
 		const categories = withGroup(1, { category: "frutas" });
 		expect(messages("001.json", categories)).toEqual([
-			"group categories must be distinct",
+			'Category "Frutas" is used by more than one group.',
 		]);
 	});
 
@@ -122,7 +136,7 @@ describe("validatePuzzleFile", () => {
 			],
 		};
 		expect(messages("001.json", stray)).toEqual([
-			'misdirection word "Banana" is not in the puzzle',
+			'Misdirection "X" references entries that are not on the board: Banana.',
 		]);
 	});
 
@@ -301,26 +315,26 @@ describe("pictogram puzzles", () => {
 				})) as unknown as PictogramPuzzle["groups"],
 				labels: { ...replaceGlyph("🍎", "☎️").labels, "☎": "teléfono" },
 			}),
-		).toContainEqual(expect.stringContaining('"☎" duplicates "☎️"'));
+		).toContainEqual('Duplicate entries after normalization: "☎️", "☎".');
 	});
 
 	it("require a non-empty, unique label for every glyph and nothing else", () => {
 		const { "🍎": _apple, ...missing } = pictogramPuzzle.labels;
 		expect(
 			messages("002.json", { ...pictogramPuzzle, labels: missing }),
-		).toEqual(['"🍎" has no label']);
+		).toEqual(['"🍎" has no label; every glyph needs its Spanish name.']);
 		expect(
 			messages("002.json", {
 				...pictogramPuzzle,
 				labels: { ...pictogramPuzzle.labels, "🦒": "jirafa" },
 			}),
-		).toEqual(['label "jirafa" names "🦒", which is not in the puzzle']);
+		).toEqual(['Label "jirafa" names "🦒", which is not on the board.']);
 		expect(
 			messages("002.json", {
 				...pictogramPuzzle,
 				labels: { ...pictogramPuzzle.labels, "🍌": "Manzana" },
 			}),
-		).toEqual(['label "Manzana" (🍌) duplicates "manzana"']);
+		).toEqual(['Two glyphs share the label "manzana"; names must be unique.']);
 		expect(
 			messages("002.json", {
 				...pictogramPuzzle,

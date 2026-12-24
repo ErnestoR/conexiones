@@ -1,5 +1,6 @@
 import type { Commission } from "../commission.js";
 import type { MisdirectionExpectations, RoleConfig } from "../config.js";
+import { normalizeWord } from "../game.js";
 import type { LoadedPrompt } from "../prompts.js";
 import type { ProviderMessage, StructuredRequest } from "../provider/types.js";
 import {
@@ -8,7 +9,6 @@ import {
 	type DifficultyTier,
 	type TileKind,
 } from "../schema/puzzle.js";
-import { accentInsensitiveKey } from "../validation/normalize.js";
 import type { UsedContent } from "../validation/repeats.js";
 
 /** One earlier attempt in the same conversation: the candidate (if any) and the feedback it earned. */
@@ -96,7 +96,7 @@ export function describeMisdirectionMinimums(
 function formatUsedEntries({ entries }: UsedContent): string {
 	const byKey = new Map(
 		entries.map(({ entry, label }) => [
-			accentInsensitiveKey(entry),
+			normalizeWord(entry),
 			label ? `${entry} ${label}` : entry,
 		]),
 	);

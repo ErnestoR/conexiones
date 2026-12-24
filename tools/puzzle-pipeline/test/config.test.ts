@@ -170,9 +170,6 @@ describe("tiles", () => {
 		expect(config.output.tiles).toBe("text");
 		expect(config.output.difficulty).toBe("hard");
 		expect(config.tiles.pictogram.promptVersion).toBe("v1");
-		expect(config.pictogramCoveragePath).toBe(
-			path.resolve(PACKAGE_DIR, "../../src/data/pictogram-coverage.json"),
-		);
 	});
 
 	it("make a pictogram run medium, whether the tier is omitted, medium, or configured as hard", () => {

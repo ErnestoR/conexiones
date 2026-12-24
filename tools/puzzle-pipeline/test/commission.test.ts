@@ -7,7 +7,6 @@ import {
 	assertDateIsFree,
 	type Commission,
 	type CommissionFlags,
-	loadThemes,
 	localDate,
 	resolveCommission,
 } from "../src/commission.js";
@@ -16,6 +15,7 @@ import {
 	PACKAGE_DIR,
 	type ResolvedConfig,
 } from "../src/config.js";
+import { THEMES as APP_THEMES } from "../src/game.js";
 import { silentLogger } from "../src/logger.js";
 import { confirmReplacement } from "../src/pipeline/replaceAll.js";
 import { runBatch } from "../src/pipeline/runBatch.js";
@@ -116,12 +116,11 @@ describe("resolveCommission", () => {
 		expect(localDate(new Date(2026, 11, 5, 23, 59))).toBe("2026-12-05");
 	});
 
-	it("finds the app's three themes where config.json points", async () => {
-		const config = testConfig(await createTempDirs());
-		const themes = loadThemes(config.themesPath);
-		expect(Object.keys(themes)).toEqual(
-			expect.arrayContaining(["navidad", "ano-nuevo", "dia-de-reyes"]),
-		);
+	it("knows the app's themes", () => {
+		for (const [id, { name, subject }] of Object.entries(APP_THEMES))
+			expect(
+				resolveCommission({ theme: id, count: 1 }, APP_THEMES, TODAY),
+			).toEqual({ subject, theme: { id, name }, date: null });
 	});
 });
 

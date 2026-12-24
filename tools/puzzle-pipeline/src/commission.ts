@@ -1,14 +1,12 @@
-import { readFileSync } from "node:fs";
 import { z } from "zod";
 import { ConfigError } from "./config.js";
+import type { Theme } from "./game.js";
 import type { Puzzle } from "./schema/puzzle.js";
 
-/** What the pipeline needs of an entry of the app's theme list (`src/data/themes.json`); its look stays with the app. */
-const ThemeListSchema = z.record(
-	z.string(),
-	z.object({ name: z.string().min(1), subject: z.string().min(1) }),
-);
-export type ThemeList = z.infer<typeof ThemeListSchema>;
+/** What the pipeline needs of the app's theme list (`src/data/themes.json`); a theme's look stays with the app. */
+export type ThemeList = Readonly<
+	Record<string, Pick<Theme, "name" | "subject">>
+>;
 
 /** What a puzzle is asked to be about, from `--theme`, `--subject` and `--date`. */
 export interface Commission {
@@ -26,17 +24,6 @@ export interface CommissionFlags {
 	date?: string | undefined;
 	/** Puzzles in the batch: a date belongs to one. */
 	count: number;
-}
-
-export function loadThemes(path: string): ThemeList {
-	try {
-		return ThemeListSchema.parse(JSON.parse(readFileSync(path, "utf8")));
-	} catch (error) {
-		const message = error instanceof Error ? error.message : String(error);
-		throw new ConfigError(
-			`Could not read the theme list at ${path}: ${message}`,
-		);
-	}
 }
 
 /** Today in this machine's calendar, written `2026-12-25`. */

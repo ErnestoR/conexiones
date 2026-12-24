@@ -148,6 +148,15 @@ export function normalizeWord(word: string): string {
 		.trim();
 }
 
+/** The same entry however it is typed: case, stray whitespace and presentation selectors do not count. Accents do, so SI is not SÍ. */
+export function normalizeEntry(entry: string): string {
+	return stripVariationSelectors(entry)
+		.normalize("NFC")
+		.trim()
+		.replace(/\s+/g, " ")
+		.toLowerCase();
+}
+
 export interface ValidationIssue {
 	file: string;
 	message: string;
@@ -182,43 +191,175 @@ export function filenameForId(id: number): string {
 	return `${String(id).padStart(3, "0")}.json`;
 }
 
-/** The rules that depend on what the tiles show (see "Puzzle format" in CLAUDE.md). */
-function tileIssues(puzzle: Puzzle): string[] {
-	const issues: string[] = [];
-	const groupWords = puzzle.groups.flatMap((g) => g.words);
+/** What the content rules read: a puzzle file, or a candidate of the generator, which can have any number of groups, words and labels. */
+export interface PuzzleContent {
+	tiles: TileKind;
+	words: readonly string[];
+	groups: readonly {
+		difficulty: Difficulty;
+		category: string;
+		words: readonly string[];
+	}[];
+	misdirections: readonly {
+		apparentCategory: string;
+		words: readonly string[];
+	}[];
+	/** Glyph and name; empty on a text puzzle. */
+	labels: readonly (readonly [glyph: string, label: string])[];
+}
+
+export interface ContentIssue {
+	code:
+		| "category-repeated"
+		| "word-in-multiple-groups"
+		| "duplicate-word"
+		| "accent-variant"
+		| "board-missing-word"
+		| "board-extra-word"
+		| "misdirection-unknown-word"
+		| "pictogram-in-text"
+		| "pictogram-invalid"
+		| "label-missing"
+		| "label-unknown-glyph"
+		| "label-repeated";
+	/** Names what to change: people read it, and so does the model that wrote the candidate. */
+	message: string;
+	words?: string[];
+	difficulty?: Difficulty;
+}
+
+/** The texts that `key` makes equal, one list for each that appears more than once. */
+function repeated(
+	texts: readonly string[],
+	key: (text: string) => string,
+): string[][] {
+	const byKey = new Map<string, string[]>();
+	for (const text of texts) {
+		const same = byKey.get(key(text));
+		if (same) same.push(text);
+		else byKey.set(key(text), [text]);
+	}
+	return [...byKey.values()].filter((same) => same.length > 1);
+}
+
+/**
+ * The rules about a puzzle's words, categories, decoys and labels. The only
+ * copy: `pnpm validate:puzzles` runs it on files, and the generator in
+ * tools/puzzle-pipeline on each candidate, whose issues go back to the model.
+ */
+export function contentIssues(puzzle: PuzzleContent): ContentIssue[] {
+	const issues: ContentIssue[] = [];
+	const entries = puzzle.groups.flatMap(({ difficulty, words }) =>
+		words.map((word) => ({ word, difficulty })),
+	);
+	const groupWords = entries.map(({ word }) => word);
+
+	const categories = puzzle.groups.map(({ category }) => category);
+	for (const [category] of repeated(categories, normalizeWord))
+		issues.push({
+			code: "category-repeated",
+			message: `Category "${category}" is used by more than one group.`,
+		});
+
+	for (const words of repeated(groupWords, normalizeWord)) {
+		const owners = new Set(
+			entries
+				.filter(({ word }) => words.includes(word))
+				.map(({ difficulty }) => difficulty),
+		);
+		if (new Set(words.map(normalizeEntry)).size > 1)
+			issues.push({
+				code: "accent-variant",
+				words,
+				message: `Entries differ only by accents: ${words.join(", ")}. The game compares words ignoring accents, so one of them must change.`,
+			});
+		else if (owners.size > 1)
+			issues.push({
+				code: "word-in-multiple-groups",
+				words,
+				message: `"${words[0]}" appears in more than one group (${[...owners].join(", ")}).`,
+			});
+		else
+			issues.push({
+				code: "duplicate-word",
+				words,
+				message: `Duplicate entries after normalization: ${words.map((word) => `"${word}"`).join(", ")}.`,
+			});
+	}
+
+	for (const words of repeated(puzzle.words, normalizeEntry))
+		issues.push({
+			code: "duplicate-word",
+			words,
+			message: `The board lists "${words[0]}" more than once.`,
+		});
+	const missing = groupWords.filter((word) => !puzzle.words.includes(word));
+	if (missing.length > 0)
+		issues.push({
+			code: "board-missing-word",
+			words: missing,
+			message: `Entries in groups but missing from the board: ${missing.join(", ")}.`,
+		});
+	const extra = puzzle.words.filter((word) => !groupWords.includes(word));
+	if (extra.length > 0)
+		issues.push({
+			code: "board-extra-word",
+			words: extra,
+			message: `Entries on the board that belong to no group: ${extra.join(", ")}.`,
+		});
+
+	for (const { apparentCategory, words } of puzzle.misdirections) {
+		const unknown = words.filter((word) => !groupWords.includes(word));
+		if (unknown.length > 0)
+			issues.push({
+				code: "misdirection-unknown-word",
+				words: unknown,
+				message: `Misdirection "${apparentCategory}" references entries that are not on the board: ${unknown.join(", ")}.`,
+			});
+	}
+
 	if (puzzle.tiles === "text") {
-		for (const word of groupWords) {
+		for (const { word, difficulty } of entries)
 			if (/\p{Extended_Pictographic}/u.test(word))
-				issues.push(
-					`"${word}" is a pictogram; a text puzzle never mixes words and pictograms`,
-				);
-		}
+				issues.push({
+					code: "pictogram-in-text",
+					difficulty,
+					words: [word],
+					message: `"${word}" is a pictogram; a text puzzle never mixes words and pictograms.`,
+				});
 		return issues;
 	}
-	if (puzzle.difficulty !== PICTOGRAM_TIER)
-		issues.push(
-			`pictogram puzzles are always ${PICTOGRAM_TIER}; got ${puzzle.difficulty}`,
-		);
-	for (const glyph of groupWords) {
-		const issue = pictogramIssue(glyph);
-		if (issue) issues.push(issue);
-		if (puzzle.labels[glyph] === undefined)
-			issues.push(`"${glyph}" has no label`);
+	const labelled = new Set(puzzle.labels.map(([glyph]) => glyph));
+	for (const { word, difficulty } of entries) {
+		const issue = pictogramIssue(word);
+		if (issue)
+			issues.push({
+				code: "pictogram-invalid",
+				difficulty,
+				words: [word],
+				message: issue,
+			});
+		if (!labelled.has(word))
+			issues.push({
+				code: "label-missing",
+				difficulty,
+				words: [word],
+				message: `"${word}" has no label; every glyph needs its Spanish name.`,
+			});
 	}
-	for (const [glyph, label] of Object.entries(puzzle.labels)) {
+	for (const [glyph, label] of puzzle.labels)
 		if (!groupWords.includes(glyph))
-			issues.push(
-				`label "${label}" names "${glyph}", which is not in the puzzle`,
-			);
-	}
-	const seen = new Map<string, string>();
-	for (const [glyph, label] of Object.entries(puzzle.labels)) {
-		const key = normalizeWord(label);
-		const previous = seen.get(key);
-		if (previous !== undefined)
-			issues.push(`label "${label}" (${glyph}) duplicates "${previous}"`);
-		seen.set(key, label);
-	}
+			issues.push({
+				code: "label-unknown-glyph",
+				words: [glyph],
+				message: `Label "${label}" names "${glyph}", which is not on the board.`,
+			});
+	const labels = puzzle.labels.map(([, label]) => label);
+	for (const [label] of repeated(labels, normalizeWord))
+		issues.push({
+			code: "label-repeated",
+			message: `Two glyphs share the label "${label}"; names must be unique.`,
+		});
 	return issues;
 }
 
@@ -257,12 +398,6 @@ export function validatePuzzleFile(
 		);
 	}
 
-	const categories = new Set(
-		puzzle.groups.map((g) => normalizeWord(g.category)),
-	);
-	if (categories.size !== puzzle.groups.length)
-		fail("group categories must be distinct");
-
 	const strings = [
 		...puzzle.words,
 		...puzzle.groups.flatMap((g) => [
@@ -280,31 +415,18 @@ export function validatePuzzleFile(
 		if (/\s{2,}/.test(value)) fail(`"${value}" has repeated whitespace`);
 	}
 
-	const groupWords = puzzle.groups.flatMap((g) => g.words);
-	const seen = new Map<string, string>();
-	for (const word of groupWords) {
-		const key = normalizeWord(word);
-		const previous = seen.get(key);
-		if (previous !== undefined) fail(`"${word}" duplicates "${previous}"`);
-		seen.set(key, word);
-	}
-
-	const sortedGroupWords = [...groupWords].sort();
-	const sortedGridWords = [...puzzle.words].sort();
-	if (sortedGroupWords.join("\u0000") !== sortedGridWords.join("\u0000")) {
-		fail("`words` must contain exactly the 16 group words in any order");
-	}
-
-	for (const misdirection of puzzle.misdirections) {
-		for (const word of misdirection.words) {
-			if (!groupWords.includes(word))
-				fail(`misdirection word "${word}" is not in the puzzle`);
-		}
-	}
-
-	for (const message of tileIssues(puzzle)) fail(message);
-
 	const labels = pictogramLabels(puzzle);
+	for (const { message } of contentIssues({
+		...puzzle,
+		labels: Object.entries(labels ?? {}),
+	}))
+		fail(message);
+
+	if (puzzle.tiles === "pictogram" && puzzle.difficulty !== PICTOGRAM_TIER)
+		fail(
+			`pictogram puzzles are always ${PICTOGRAM_TIER}; got ${puzzle.difficulty}`,
+		);
+
 	for (const { difficulty, category, clue, words } of puzzle.groups) {
 		const entries = words.map((word) => labels?.[word] ?? word);
 		for (const issue of clueIssues(clue, { category, entries }))

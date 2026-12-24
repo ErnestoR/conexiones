@@ -3,6 +3,7 @@ import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { PACKAGE_DIR } from "../src/config.js";
+import { normalizeEntry } from "../src/game.js";
 import { generatePuzzle } from "../src/pipeline/generatePuzzle.js";
 import { runBatch } from "../src/pipeline/runBatch.js";
 import { loadDifficultyPrompt, loadTilesPrompt } from "../src/prompts.js";
@@ -17,7 +18,6 @@ import {
 import { createMockProvider, type MockResponse } from "../src/provider/mock.js";
 import { ProviderRequestError } from "../src/provider/types.js";
 import { PuzzleSchema } from "../src/schema/puzzle.js";
-import { normalizeEntry } from "../src/validation/normalize.js";
 import {
 	cloneCandidate,
 	createTempDirs,

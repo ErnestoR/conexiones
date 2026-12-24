@@ -110,10 +110,6 @@ export const PipelineConfigSchema = z.object({
 	paths: z.object({
 		puzzles: z.string().min(1),
 		generation: z.string().min(1),
-		/** The app's committed list of code points its pictogram font draws. */
-		pictogramCoverage: z.string().min(1),
-		/** The app's theme list, where `--theme` finds its name and subject. */
-		themes: z.string().min(1),
 		/** Where `--replace-all` keeps a batch until it is complete; same disk as the two above, gitignored. */
 		staging: z.string().min(1).default(".staging"),
 	}),
@@ -134,7 +130,6 @@ export const PipelineConfigSchema = z.object({
 	/** The addendum appended to the architect's system prompt on a run with `--theme` or `--subject`. */
 	subject: z.object({ promptVersion: z.string().min(1) }),
 	validation: z.object({
-		accentVariants: z.enum(["reject", "warn"]),
 		/** Entries a new puzzle may share with all earlier ones; a repeated category is always rejected. */
 		maxReusedWords: z.number().int().nonnegative().default(2),
 	}),
@@ -159,8 +154,6 @@ export interface ResolvedConfig extends PipelineConfig {
 	configPath: string;
 	puzzlesDir: string;
 	generationDir: string;
-	pictogramCoveragePath: string;
-	themesPath: string;
 	stagingDir: string;
 	/** What the batch is about; the CLI sets it once the theme list is loaded (see `resolveCommission`). */
 	commission: Commission | null;
@@ -307,11 +300,6 @@ export function resolveConfig(
 		configPath: options.configPath,
 		puzzlesDir: path.resolve(options.packageDir, config.paths.puzzles),
 		generationDir: path.resolve(options.packageDir, config.paths.generation),
-		pictogramCoveragePath: path.resolve(
-			options.packageDir,
-			config.paths.pictogramCoverage,
-		),
-		themesPath: path.resolve(options.packageDir, config.paths.themes),
 		stagingDir: path.resolve(options.packageDir, config.paths.staging),
 		commission: null,
 	};

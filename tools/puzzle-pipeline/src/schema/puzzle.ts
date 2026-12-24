@@ -1,29 +1,27 @@
 import { z } from "zod";
+import {
+	DIFFICULTIES,
+	DIFFICULTY_TIERS,
+	difficultyIndex,
+	TILE_KINDS,
+	type TileKind,
+} from "../game.js";
 
-export const DIFFICULTIES = ["yellow", "green", "blue", "purple"] as const;
+export {
+	DIFFICULTIES,
+	DIFFICULTY_TIERS,
+	type Difficulty,
+	type DifficultyTier,
+	PICTOGRAM_TIER,
+	TILE_KINDS,
+	type TileKind,
+} from "../game.js";
+
 export const DifficultySchema = z.enum(DIFFICULTIES);
-export type Difficulty = z.infer<typeof DifficultySchema>;
-
-export const DIFFICULTY_RANK: Record<Difficulty, number> = {
-	yellow: 0,
-	green: 1,
-	blue: 2,
-	purple: 3,
-};
-
-/** Puzzle-level difficulty tier, stamped by the pipeline from `--difficulty`; the app shows it as a one-to-three-bar meter. */
-export const DIFFICULTY_TIERS = ["easy", "medium", "hard"] as const;
 export const DifficultyTierSchema = z.enum(DIFFICULTY_TIERS);
-export type DifficultyTier = z.infer<typeof DifficultyTierSchema>;
-
-/** What the 16 tiles show: each entry as a word, or each entry as one emoji glyph drawn in the app's pictogram font. */
-export const TILE_KINDS = ["text", "pictogram"] as const;
 export const TileKindSchema = z.enum(TILE_KINDS);
-export type TileKind = z.infer<typeof TileKindSchema>;
 
-/** Pictogram puzzles are always commissioned at this tier; `--tiles pictogram` sets it and rejects any other. */
-export const PICTOGRAM_TIER: DifficultyTier = "medium";
-
+/** Kinds of decoy the architect may name, which the score counts. The game takes any text. */
 export const MISDIRECTION_TYPES = [
 	"near-miss",
 	"false-group",
@@ -93,6 +91,18 @@ export function architectOutputSchema(
 		: ArchitectOutputSchema;
 }
 
+/** The groups in the order of the puzzle file. */
+export function sortGroups(groups: readonly Group[]): Group[] {
+	return [...groups].sort(
+		(a, b) => difficultyIndex(a.difficulty) - difficultyIndex(b.difficulty),
+	);
+}
+
+/** The architect's label list as the map the puzzle file keeps, keyed by glyph. */
+export function labelMap(labels: readonly Label[]): Record<string, string> {
+	return Object.fromEntries(labels.map(({ glyph, label }) => [glyph, label]));
+}
+
 /** A group of a puzzle file. The clue comes after the puzzle is accepted (see `writeClues`), so a candidate has none, and neither do old files until `pnpm write-clues`. */
 export const PuzzleGroupSchema = GroupSchema.extend({
 	clue: z.string().optional(),
@@ -100,16 +110,19 @@ export const PuzzleGroupSchema = GroupSchema.extend({
 export type PuzzleGroup = z.infer<typeof PuzzleGroupSchema>;
 
 /**
- * The persisted, player-facing puzzle file (`puzzles/NNN.json`); `difficulty`
- * is the tier the pipeline stamped, whatever the architect echoed. A file
- * without `tiles` is a text puzzle; a pictogram puzzle maps every glyph to its
- * Spanish name in `labels`. An event puzzle carries its `theme` and, when it is
- * the daily puzzle of a day, that `date`.
+ * What the generator reads of a puzzle file (`puzzles/NNN.json`), also while
+ * its clues are missing. It judges nothing: whether a puzzle is valid is up to
+ * the game's `validatePuzzleFile`. `difficulty` is the tier the pipeline
+ * stamped, whatever the architect echoed. A file without `tiles` is a text
+ * puzzle; a pictogram puzzle maps every glyph to its Spanish name in `labels`.
+ * An event puzzle carries its `theme` and, when it is the daily puzzle of a
+ * day, that `date`.
  */
 export const PuzzleSchema = ArchitectOutputSchema.extend({
 	id: z.number().int().nonnegative(),
 	difficulty: DifficultyTierSchema,
 	groups: z.array(PuzzleGroupSchema),
+	misdirections: z.array(MisdirectionSchema.extend({ type: z.string() })),
 	tiles: TileKindSchema.default("text"),
 	theme: z.string().optional(),
 	date: z.string().optional(),
