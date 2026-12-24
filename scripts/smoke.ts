@@ -399,6 +399,8 @@ try {
 } finally {
 	await browser.close();
 	server.close();
+	// A journey that failed left its own server running, and that would keep Node alive.
+	if (process.exitCode) process.exit();
 }
 
 /** Logs what every open page showed, as its accessibility tree, and then what failed, with the puzzles' texts replaced by their place in the file. */
