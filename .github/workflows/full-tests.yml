@@ -33,15 +33,19 @@ on:
 permissions:
   contents: read
 
-# A push to a pull request replaces the run before it. Nothing replaces a deploy's.
+# A newer push cancels the run before it, on the same pull request or on main. On main that goes for a deploy
+# until its tests end, except one that skips them: that is for emergencies, and nothing cancels it.
 concurrency:
-  group: full-tests-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  group: full-tests-${{ inputs.skip_tests && github.run_id || github.ref }}
   cancel-in-progress: true
 
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: ${{ inputs.release && 30 || 10 }}
+    permissions:
+      actions: read
+      contents: read
     outputs:
       commit: ${{ steps.schedule.outputs.commit }}
       rotation: ${{ steps.schedule.outputs.rotation }}
@@ -49,6 +53,25 @@ jobs:
       parts: ${{ steps.smoke.outputs.parts }}
       playwright: ${{ steps.smoke.outputs.playwright }}
     steps:
+      # An earlier deploy that is past its tests still publishes, and records the days of its new puzzles
+      # on main. A build made before that would give those puzzles other days.
+      - name: Wait for the earlier deploys to finish
+        if: inputs.release
+        env:
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          export STARTED
+          until
+            STARTED=$(gh run view "$GITHUB_RUN_ID" --json startedAt --jq .startedAt) &&
+            earlier=$(gh run list --workflow deploy.yml --limit 100 --json databaseId,headBranch,startedAt,status --jq '
+              .[] | select(.status != "completed" and .headBranch == env.GITHUB_REF_NAME)
+              | select([.startedAt, .databaseId] < [env.STARTED, (env.GITHUB_RUN_ID | tonumber)]) | .databaseId') &&
+              [ -z "$earlier" ]
+          do
+            echo "Waiting for ${earlier:-an answer from GitHub}"
+            sleep 5
+          done
       - uses: actions/checkout@v7
         with:
           # For a deploy the branch, not the commit that started it: the run before may have recorded a schedule since.
