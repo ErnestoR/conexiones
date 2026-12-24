@@ -1,0 +1,657 @@
+{
+	"id": 129,
+	"createdAt": "2026-12-24T19:44:19.745Z",
+	"runId": "2026-12-24T19-42-00Z-llo9",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 89.2,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 16242,
+			"cacheReadInputTokens": 10581,
+			"cacheCreationInputTokens": 21911
+		},
+		"costUsd": 0.502276,
+		"latencyMs": 139013
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T19:42:00.699Z",
+			"finishedAt": "2026-12-24T19:44:07.073Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 11836,
+					"cacheReadInputTokens": 3912,
+					"cacheCreationInputTokens": 14181
+				},
+				"costUsd": 0.350958,
+				"latencyMs": 101487,
+				"requestId": "42b77581-84b1-4083-997e-61cf4178a039",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"Magdalena",
+					"Aros",
+					"Mujeres",
+					"Invitado",
+					"Caimán",
+					"Medalla",
+					"Amazonas",
+					"Jabalina",
+					"Jordán",
+					"Villa",
+					"Marías",
+					"Dama",
+					"Bermudas",
+					"Código",
+					"Antorcha",
+					"Danubio"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Ríos",
+						"mechanic": "Categoría semántica con nombres que también evocan otras cosas",
+						"words": [
+							"Amazonas",
+							"Danubio",
+							"Jordán",
+							"Magdalena"
+						],
+						"explanation": "Los cuatro son ríos famosos: el Amazonas en Sudamérica, el Danubio en Europa, el Jordán en Medio Oriente y el Magdalena en Colombia."
+					},
+					{
+						"difficulty": "green",
+						"category": "En los Juegos Olímpicos",
+						"mechanic": "Contexto compartido",
+						"words": [
+							"Antorcha",
+							"Aros",
+							"Jabalina",
+							"Villa"
+						],
+						"explanation": "La antorcha enciende el pebetero, los aros son el símbolo olímpico, la jabalina se lanza en atletismo y en la villa se hospedan los atletas."
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ de honor",
+						"mechanic": "Completar una expresión común",
+						"words": [
+							"Código",
+							"Dama",
+							"Invitado",
+							"Medalla"
+						],
+						"explanation": "Código de honor, dama de honor, invitado de honor y medalla de honor."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Isla(s) ___",
+						"mechanic": "Completar un nombre propio: palabras comunes que se vuelven lugares",
+						"words": [
+							"Bermudas",
+							"Caimán",
+							"Marías",
+							"Mujeres"
+						],
+						"explanation": "Islas Bermudas, Islas Caimán, Islas Marías e Isla Mujeres."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Hablan de mujeres",
+						"words": [
+							"Mujeres",
+							"Dama",
+							"Amazonas",
+							"Magdalena"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro remiten a figuras femeninas (las amazonas eran guerreras y Magdalena es nombre de mujer), pero juntarlas deja incompletos los ríos, las islas y «de honor»."
+					},
+					{
+						"apparentCategory": "En los Juegos Olímpicos, con medalla",
+						"words": [
+							"Medalla",
+							"Antorcha",
+							"Aros",
+							"Jabalina"
+						],
+						"type": "false-group",
+						"explanation": "Medalla parece indispensable en este grupo, pero sin ella «___ de honor» se queda con tres palabras y Villa no tiene otro lugar."
+					},
+					{
+						"apparentCategory": "De la Biblia",
+						"words": [
+							"Magdalena",
+							"Marías",
+							"Jordán"
+						],
+						"type": "near-miss",
+						"explanation": "María Magdalena, las Marías y el río Jordán suenan a Evangelio, pero no hay una cuarta palabra bíblica."
+					},
+					{
+						"apparentCategory": "Cosas que llevas puestas",
+						"words": [
+							"Medalla",
+							"Aros",
+							"Bermudas"
+						],
+						"type": "near-miss",
+						"explanation": "Una medalla al cuello, unos aros en las orejas y unas bermudas forman un trío convincente, pero falta la cuarta prenda o accesorio."
+					},
+					{
+						"apparentCategory": "Para acompañar el café",
+						"words": [
+							"Magdalena",
+							"Marías"
+						],
+						"type": "red-herring",
+						"explanation": "La magdalena es un panecillo y las Marías son galletas, pero aquí una es río y las otras son islas."
+					},
+					{
+						"apparentCategory": "Animales",
+						"words": [
+							"Caimán",
+							"Jabalina"
+						],
+						"type": "red-herring",
+						"explanation": "El caimán es un reptil y la jabalina es también la hembra del jabalí, pero no hay más animales en el tablero."
+					},
+					{
+						"apparentCategory": "Nombre de mujer, personaje bíblico, pan o río",
+						"words": [
+							"Magdalena"
+						],
+						"type": "ambiguous",
+						"explanation": "Encaja con las mujeres, con la Biblia y con la panadería, pero completa los ríos."
+					},
+					{
+						"apparentCategory": "Guerreras o río",
+						"words": [
+							"Amazonas"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede leerse como las guerreras de la mitología o como el río sudamericano."
+					},
+					{
+						"apparentCategory": "Premio olímpico, joya o distinción",
+						"words": [
+							"Medalla"
+						],
+						"type": "ambiguous",
+						"explanation": "Encaja en los Juegos Olímpicos y entre los accesorios, pero hace falta en «___ de honor»."
+					},
+					{
+						"apparentCategory": "Galletas, nombres o islas",
+						"words": [
+							"Marías"
+						],
+						"type": "ambiguous",
+						"explanation": "Sugiere galletas, nombres de mujer o figuras bíblicas antes que el archipiélago mexicano."
+					},
+					{
+						"apparentCategory": "Joyería o símbolo olímpico",
+						"words": [
+							"Aros"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede pensarse en aretes o en los cinco aros olímpicos."
+					},
+					{
+						"apparentCategory": "Prenda de vestir",
+						"words": [
+							"Bermudas"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece ropa, pero debe leerse como nombre propio: Islas Bermudas."
+					},
+					{
+						"apparentCategory": "Sustantivo común en plural",
+						"words": [
+							"Mujeres"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece el título de una categoría, pero es la segunda mitad de un destino turístico: Isla Mujeres."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "Medalla es la quinta candidata olímpica, pero solo Código, Dama, Invitado y Medalla completan con naturalidad «___ de honor», así que el grupo olímpico queda en Antorcha, Aros, Jabalina y Villa. Se descartó Podio porque «podio de honor» habría permitido una segunda solución. Existen islas llamadas Magdalena, pero sin esa palabra los ríos se quedan en tres y ninguna de las islas puede reemplazarla. Las palabras asociadas con mujeres están repartidas entre ríos, islas y «de honor», de modo que agruparlas rompe tres categorías. Solo se reutiliza Dama de puzzles anteriores, además de Invitado, que antes apareció en plural."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:128:1",
+			"board": [
+				"Jordán",
+				"Mujeres",
+				"Invitado",
+				"Jabalina",
+				"Código",
+				"Marías",
+				"Magdalena",
+				"Dama",
+				"Amazonas",
+				"Medalla",
+				"Caimán",
+				"Villa",
+				"Aros",
+				"Danubio",
+				"Bermudas",
+				"Antorcha"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2035,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 748
+				},
+				"costUsd": 0.047103,
+				"latencyMs": 15337,
+				"requestId": "39d6519a-a5a1-4246-9189-3c5df9934a02",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"JORDÁN",
+							"MAGDALENA",
+							"AMAZONAS",
+							"DANUBIO"
+						],
+						"category": "Ríos",
+						"explanation": "Los cuatro son nombres de ríos: Jordán (Medio Oriente), Magdalena (Colombia), Amazonas (Sudamérica) y Danubio (Europa).",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"JABALINA",
+							"VILLA",
+							"AROS",
+							"ANTORCHA"
+						],
+						"category": "Juegos Olímpicos",
+						"explanation": "Elementos asociados con los Juegos Olímpicos: lanzamiento de jabalina, villa olímpica, aros olímpicos y antorcha olímpica.",
+						"confidence": 0.94,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"MUJERES",
+							"MARÍAS",
+							"CAIMÁN",
+							"BERMUDAS"
+						],
+						"category": "Isla(s) ___",
+						"explanation": "Completan el nombre de una isla o archipiélago: Isla Mujeres, Islas Marías, Islas Caimán e Islas Bermudas.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"INVITADO",
+							"CÓDIGO",
+							"DAMA",
+							"MEDALLA"
+						],
+						"category": "___ de honor",
+						"explanation": "Se completan con «de honor»: invitado de honor, código de honor, dama de honor y medalla de honor.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.96,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"MEDALLA",
+							"VILLA",
+							"AROS",
+							"ANTORCHA"
+						],
+						"apparentCategory": "___ olímpica / olímpicos",
+						"whyRejected": "Es el grupo olímpico más natural, pero «de honor» solo tiene cuatro candidatos (INVITADO, CÓDIGO, DAMA, MEDALLA) y JABALINA quedaría sin grupo."
+					},
+					{
+						"words": [
+							"MUJERES",
+							"MARÍAS",
+							"MAGDALENA",
+							"DAMA"
+						],
+						"apparentCategory": "Mujeres / figuras femeninas bíblicas",
+						"whyRejected": "No hay una regla única y precisa; MUJERES y MARÍAS se necesitan en islas, MAGDALENA en ríos y DAMA en «de honor»."
+					},
+					{
+						"words": [
+							"MAGDALENA",
+							"MUJERES",
+							"MARÍAS",
+							"CAIMÁN",
+							"BERMUDAS"
+						],
+						"apparentCategory": "Isla(s) ___",
+						"whyRejected": "Isla Magdalena existe (Baja California Sur, Chile), pero MAGDALENA se necesita para completar los cuatro ríos."
+					},
+					{
+						"words": [
+							"AMAZONAS",
+							"MUJERES",
+							"DAMA"
+						],
+						"apparentCategory": "Mujeres (guerreras, damas)",
+						"whyRejected": "Solo llega a tres entradas claras y rompe los grupos de ríos, islas y «de honor»."
+					},
+					{
+						"words": [
+							"CAIMÁN",
+							"JABALINA"
+						],
+						"apparentCategory": "Animales",
+						"whyRejected": "Jabalina es también la hembra del jabalí, pero solo hay dos animales en el tablero."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [
+					{
+						"words": [
+							"JABALINA",
+							"VILLA",
+							"AROS",
+							"ANTORCHA"
+						],
+						"category": "Juegos Olímpicos",
+						"reason": "Inconsistencia leve, no invalidante: JABALINA es una disciplina deportiva, mientras que las otras tres forman expresiones con «olímpico/a». La regla solo funciona como asociación temática amplia, no como «___ olímpico/a»."
+					}
+				],
+				"notes": "Solución única. MEDALLA es el cruce principal (olímpica / de honor) y MAGDALENA el secundario (río / isla). En el grupo de islas varía el número: Isla Mujeres es singular y las demás son plurales, por lo que conviene rotularlo «Isla(s) ___». Las Islas Marías y la Isla Mujeres son referencias mexicanas, quizá menos conocidas en el resto de Latinoamérica."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Ríos",
+						"solverCategory": "Ríos",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "En los Juegos Olímpicos",
+						"solverCategory": "Juegos Olímpicos",
+						"solverConfidence": 0.94,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Isla(s) ___",
+						"solverCategory": "Isla(s) ___",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ de honor",
+						"solverCategory": "___ de honor",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "invalid-category",
+						"difficulty": "green",
+						"words": [
+							"JABALINA",
+							"VILLA",
+							"AROS",
+							"ANTORCHA"
+						],
+						"reason": "Juegos Olímpicos: Inconsistencia leve, no invalidante: JABALINA es una disciplina deportiva, mientras que las otras tres forman expresiones con «olímpico/a». La regla solo funciona como asociación temática amplia, no como «___ olímpico/a»."
+					}
+				],
+				"solverConfidence": 0.96,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1124,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 5763
+				},
+				"costUsd": 0.069026,
+				"latencyMs": 9519,
+				"requestId": "de98555a-d531-45a2-bfc8-dc7a7b28dcee",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 94,
+					"solutionUniqueness": 96,
+					"misdirectionQuality": 84,
+					"categoryOriginality": 76,
+					"difficultyProgression": 83,
+					"vocabularyAccessibility": 92
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Strong medium puzzle; all four groups can be kept. The partition is unique: only JORDÁN, MAGDALENA, AMAZONAS and DANUBIO are rivers, and only CÓDIGO, DAMA, INVITADO and MEDALLA naturally complete «___ de honor». Isla Magdalena exists, but moving MAGDALENA leaves only three rivers, so it is a fair decoy and not a second solution.\n\nThe blind solver's flag on green is not disqualifying. The category is «En los Juegos Olímpicos», a shared context, and JABALINA is an Olympic event. Do not relabel it «___ olímpico/a», because JABALINA would not fit that rule as cleanly.\n\nMisdirection meets the tier brief. MEDALLA is an excellent fifth Olympic candidate, MUJERES / DAMA / AMAZONAS / MAGDALENA is a plausible false four that touches three groups, and the biblical trio (MAGDALENA, MARÍAS, JORDÁN) and the wearable trio (MEDALLA, AROS, BERMUDAS) work. BERMUDAS and MUJERES supply the change of interpretation.\n\nOptional polish only:\n1. The rivers and the Olympics are familiar categories. If you revise, a fresher angle on green would raise originality.\n2. MARÍAS and MUJERES are both Mexican references, less familiar elsewhere in Latin America. CAIMÁN and BERMUDAS carry the pattern, but replacing MARÍAS with a more widely known island would help non-Mexican players, at the cost of the biblical trio.\n3. Blue and purple are both fill-in groups of similar difficulty, and the solver ranked them in reverse order. This is acceptable at medium. Keep the label «Isla(s) ___» because Isla Mujeres is singular and the others are plural."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 94,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 84,
+					"categoryOriginality": 76,
+					"difficultyProgression": 83,
+					"vocabularyAccessibility": 92
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 89.2,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 14995,
+				"cacheReadInputTokens": 8134,
+				"cacheCreationInputTokens": 20692
+			},
+			"costUsd": 0.467087,
+			"latencyMs": 126343
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1247,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1219
+					},
+					"costUsd": 0.035189,
+					"latencyMs": 12670,
+					"requestId": "e393ec90-0576-4706-8c3f-c0b39d649723",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Corren día y noche sin cansarse, siempre cuesta abajo."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Cada cuatro años los ves por la tele, y ninguno se cuelga al cuello."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Les falta eso por lo que antes la gente se batía en duelo."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Con una palabra delante, son lugares a los que no llegas por carretera."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1247,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1219
+		},
+		"costUsd": 0.035189,
+		"latencyMs": 12670
+	}
+}

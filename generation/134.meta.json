@@ -1,0 +1,580 @@
+{
+	"id": 134,
+	"createdAt": "2026-12-24T19:50:51.002Z",
+	"runId": "2026-12-24T19-48-28Z-21uz",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 16464,
+			"cacheReadInputTokens": 8413,
+			"cacheCreationInputTokens": 16725
+		},
+		"costUsd": 0.464786,
+		"latencyMs": 141963
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T19:48:29.008Z",
+			"finishedAt": "2026-12-24T19:50:34.216Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 12720,
+					"cacheReadInputTokens": 3912,
+					"cacheCreationInputTokens": 14764
+				},
+				"costUsd": 0.373302,
+				"latencyMs": 109982,
+				"requestId": "7cfa07b9-0192-49f2-8c82-2915dcb70abb",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"Derecho",
+					"Veneno",
+					"Arquitectura",
+					"Balcón",
+					"Economía",
+					"Daga",
+					"Cuenta",
+					"Golpe",
+					"Verona",
+					"Ánimo",
+					"Bajo",
+					"Psicología",
+					"Oferta",
+					"Filosofía",
+					"Montesco",
+					"Sitio"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Carreras universitarias",
+						"mechanic": "Categoría semántica accesible",
+						"words": [
+							"Arquitectura",
+							"Economía",
+							"Psicología",
+							"Filosofía"
+						],
+						"explanation": "Las cuatro son licenciaturas que se estudian en la universidad. Derecho también lo es, pero hace falta en otro grupo."
+					},
+					{
+						"difficulty": "green",
+						"category": "En la historia de Romeo y Julieta",
+						"mechanic": "Conjunto cultural",
+						"words": [
+							"Balcón",
+							"Verona",
+							"Daga",
+							"Montesco"
+						],
+						"explanation": "El balcón de la escena más famosa, la ciudad de Verona, la daga con la que muere Julieta y Montesco, el apellido de Romeo."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Estado de ___",
+						"mechanic": "Completar una expresión común",
+						"words": [
+							"Ánimo",
+							"Cuenta",
+							"Sitio",
+							"Derecho"
+						],
+						"explanation": "Estado de ánimo, estado de cuenta, estado de sitio y estado de derecho."
+					},
+					{
+						"difficulty": "purple",
+						"category": "CONTRA___: forman otra palabra",
+						"mechanic": "Agregar CONTRA al inicio para formar una sola palabra",
+						"words": [
+							"Bajo",
+							"Oferta",
+							"Veneno",
+							"Golpe"
+						],
+						"explanation": "Contrabajo, contraoferta, contraveneno y contragolpe."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Formas de atacar a alguien",
+						"words": [
+							"Daga",
+							"Veneno",
+							"Golpe"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres sugieren un ataque, pero no hay una cuarta clara. Daga pertenece a Romeo y Julieta; Veneno y Golpe se completan con CONTRA."
+					},
+					{
+						"apparentCategory": "Dinero y comercio",
+						"words": [
+							"Economía",
+							"Oferta",
+							"Cuenta"
+						],
+						"type": "near-miss",
+						"explanation": "Parecen formar un grupo de finanzas, pero falta la cuarta y cada una pertenece a un grupo distinto."
+					},
+					{
+						"apparentCategory": "Carreras universitarias",
+						"words": [
+							"Derecho",
+							"Arquitectura",
+							"Psicología",
+							"Economía"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro son carreras, pero si se usa Derecho aquí, Filosofía queda sin grupo y «Estado de ___» se queda con solo tres palabras."
+					},
+					{
+						"apparentCategory": "En la historia de Romeo y Julieta",
+						"words": [
+							"Veneno",
+							"Balcón",
+							"Verona",
+							"Montesco"
+						],
+						"type": "false-group",
+						"explanation": "Romeo muere por un veneno, así que el grupo es defendible, pero entonces Daga queda sin lugar y CONTRA___ se queda con solo tres palabras."
+					},
+					{
+						"apparentCategory": "Carrera universitaria, dirección o expresión con «Estado de»",
+						"words": [
+							"Derecho"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser una carrera, lo contrario de izquierdo o chueco, o parte de «estado de derecho»."
+					},
+					{
+						"apparentCategory": "Romeo y Julieta, arma o CONTRA___",
+						"words": [
+							"Veneno"
+						],
+						"type": "ambiguous",
+						"explanation": "Encaja en la tragedia de Shakespeare y entre las formas de atacar, pero se necesita para formar «contraveneno»."
+					},
+					{
+						"apparentCategory": "Dinero o expresión con «Estado de»",
+						"words": [
+							"Cuenta"
+						],
+						"type": "ambiguous",
+						"explanation": "Sugiere bancos, restaurantes o el verbo contar, pero aquí completa «estado de cuenta»."
+					},
+					{
+						"apparentCategory": "Ataque, golpe de Estado o CONTRA___",
+						"words": [
+							"Golpe"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece un ataque y, al descubrir la palabra «Estado», recuerda a «golpe de Estado», pero la expresión del grupo es «Estado de ___» y no funciona al revés."
+					},
+					{
+						"apparentCategory": "Instrumento, estatura o posición",
+						"words": [
+							"Bajo"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece un instrumento musical, un adjetivo o una preposición, pero hay que leerlo como la parte final de «contrabajo»."
+					},
+					{
+						"apparentCategory": "Partes de un edificio",
+						"words": [
+							"Arquitectura",
+							"Balcón"
+						],
+						"type": "red-herring",
+						"explanation": "El balcón parece pedir un grupo de construcción junto a Arquitectura, pero aquí es el de Julieta."
+					},
+					{
+						"apparentCategory": "Cosas de la mente",
+						"words": [
+							"Psicología",
+							"Ánimo"
+						],
+						"type": "red-herring",
+						"explanation": "Ambas remiten a las emociones, pero una es carrera y la otra completa «estado de ánimo»."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "Derecho y Veneno son las bisagras del tablero: hay cinco carreras posibles y cinco elementos posibles de Romeo y Julieta. «Estado de ___» solo se completa con Ánimo, Cuenta, Sitio y Derecho, y CONTRA___ necesita Bajo, Oferta, Veneno y Golpe, lo que fija la solución. El único grupo estructural es el morado, con una regla uniforme: agregar CONTRA al inicio, sin cambiar ninguna letra. Solo Cuenta se repite de rompecabezas anteriores."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:133:1",
+			"board": [
+				"Arquitectura",
+				"Oferta",
+				"Cuenta",
+				"Daga",
+				"Bajo",
+				"Economía",
+				"Montesco",
+				"Golpe",
+				"Ánimo",
+				"Balcón",
+				"Derecho",
+				"Psicología",
+				"Sitio",
+				"Verona",
+				"Filosofía",
+				"Veneno"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2051,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 751
+				},
+				"costUsd": 0.047447,
+				"latencyMs": 15197,
+				"requestId": "8aac2b16-8d3b-4231-a358-338998eb5a20",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"ARQUITECTURA",
+							"ECONOMÍA",
+							"PSICOLOGÍA",
+							"FILOSOFÍA"
+						],
+						"category": "Carreras universitarias",
+						"explanation": "Las cuatro son licenciaturas comunes. DERECHO también lo es, pero se necesita en «Estado de ___».",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"DAGA",
+							"MONTESCO",
+							"BALCÓN",
+							"VERONA"
+						],
+						"category": "Romeo y Julieta",
+						"explanation": "Elementos de la tragedia de Shakespeare: la daga de Julieta, la familia de Romeo, la escena del balcón y la ciudad.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"CUENTA",
+							"ÁNIMO",
+							"SITIO",
+							"DERECHO"
+						],
+						"category": "Estado de ___",
+						"explanation": "Estado de cuenta, estado de ánimo, estado de sitio y estado de derecho.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"OFERTA",
+							"BAJO",
+							"GOLPE",
+							"VENENO"
+						],
+						"category": "Forman otra palabra con el prefijo CONTRA-",
+						"explanation": "Contraoferta, contrabajo, contragolpe y contraveneno.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"ARQUITECTURA",
+							"ECONOMÍA",
+							"PSICOLOGÍA",
+							"FILOSOFÍA",
+							"DERECHO"
+						],
+						"apparentCategory": "Carreras universitarias",
+						"whyRejected": "Hay cinco candidatas; DERECHO es la única que completa «Estado de ___» junto con CUENTA, ÁNIMO y SITIO."
+					},
+					{
+						"words": [
+							"DAGA",
+							"MONTESCO",
+							"BALCÓN",
+							"VERONA",
+							"VENENO"
+						],
+						"apparentCategory": "Romeo y Julieta",
+						"whyRejected": "Hay cinco candidatas; VENENO es la única que admite CONTRA- (contraveneno)."
+					},
+					{
+						"words": [
+							"GOLPE",
+							"CUENTA",
+							"ÁNIMO",
+							"SITIO"
+						],
+						"apparentCategory": "Expresiones con «Estado»",
+						"whyRejected": "«Golpe de Estado» invierte el orden; las otras son «estado de ___»."
+					},
+					{
+						"words": [
+							"OFERTA",
+							"ECONOMÍA",
+							"CUENTA",
+							"BAJO"
+						],
+						"apparentCategory": "Economía y finanzas",
+						"whyRejected": "BAJO no es un término propio del campo y el grupo dejaría incompletos «Estado de ___» y CONTRA-."
+					},
+					{
+						"words": [
+							"GOLPE",
+							"BAJO"
+						],
+						"apparentCategory": "Expresión «golpe bajo»",
+						"whyRejected": "Es solo una pareja; ambas pertenecen al grupo de CONTRA-."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "La partición parece única: DERECHO y VENENO son los dos cruces y ambos se resuelven sin ambigüedad. «Contracuenta» existe en contabilidad, pero mover CUENTA dejaría «Estado de ___» con solo tres entradas. En contrabajo, «contra» no expresa oposición como en las demás, pero la regla formal se cumple."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Carreras universitarias",
+						"solverCategory": "Carreras universitarias",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "En la historia de Romeo y Julieta",
+						"solverCategory": "Romeo y Julieta",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Estado de ___",
+						"solverCategory": "Estado de ___",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "CONTRA___: forman otra palabra",
+						"solverCategory": "Forman otra palabra con el prefijo CONTRA-",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 14771,
+				"cacheReadInputTokens": 5966,
+				"cacheCreationInputTokens": 15515
+			},
+			"costUsd": 0.420749,
+			"latencyMs": 125179
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1693,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1210
+					},
+					"costUsd": 0.044037,
+					"latencyMs": 16784,
+					"requestId": "62254563-7db8-4986-af2a-3884a94aa3be",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Con cambiarles el final, ya tienes a alguien con título en la pared."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Detrás de todas hay un amor a escondidas y dos familias peleadas."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Antes de cada una cabe algo que Jalisco es y Guadalajara no."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Dales un comienzo que no esté a favor y se convertirán en otra cosa."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1693,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1210
+		},
+		"costUsd": 0.044037,
+		"latencyMs": 16784
+	}
+}

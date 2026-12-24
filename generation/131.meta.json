@@ -1,0 +1,517 @@
+{
+	"id": 131,
+	"createdAt": "2026-12-24T19:47:53.773Z",
+	"runId": "2026-12-24T19-45-45Z-4z9k",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "3496486883b483e498301706d559c6a33b3530d6c7f498338d02b3ce2ae250fd"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 10,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 20
+			},
+			"misdirection": {
+				"nearMiss": 1,
+				"falseGroup": 0,
+				"ambiguous": 2,
+				"reinterpretation": 0,
+				"crossGroup": 1
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50,
+					"difficultyProgression": 60,
+					"vocabularyAccessibility": 70
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 14963,
+			"cacheReadInputTokens": 8714,
+			"cacheCreationInputTokens": 16302
+		},
+		"costUsd": 0.431443,
+		"latencyMs": 128015
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T19:45:45.727Z",
+			"finishedAt": "2026-12-24T19:47:43.339Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 12261,
+					"cacheReadInputTokens": 4213,
+					"cacheCreationInputTokens": 14519
+				},
+				"costUsd": 0.362223,
+				"latencyMs": 105008,
+				"requestId": "8b321868-cf9f-49f4-94c8-564338971efa",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Rex",
+					"Equipaje",
+					"Relincho",
+					"Duelo",
+					"Ladrido",
+					"Lazo",
+					"Buzz",
+					"Freno",
+					"Andy",
+					"Bolsa",
+					"Maullido",
+					"Bandido",
+					"Rugido",
+					"Rodeo",
+					"Espejo",
+					"Woody"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Sonidos de animales",
+						"mechanic": "Categoría semántica concreta",
+						"words": [
+							"Ladrido",
+							"Maullido",
+							"Rugido",
+							"Relincho"
+						],
+						"explanation": "Son los sonidos que hacen el perro, el gato, el león y el caballo."
+					},
+					{
+						"difficulty": "green",
+						"category": "Personajes de Toy Story",
+						"mechanic": "Referencia cultural",
+						"words": [
+							"Woody",
+							"Buzz",
+							"Rex",
+							"Andy"
+						],
+						"explanation": "El vaquero, el guardián espacial, el dinosaurio y el niño dueño de los juguetes."
+					},
+					{
+						"difficulty": "blue",
+						"category": "En una película de vaqueros",
+						"mechanic": "Contexto compartido",
+						"words": [
+							"Duelo",
+							"Bandido",
+							"Lazo",
+							"Rodeo"
+						],
+						"explanation": "Todo esto aparece en las historias de vaqueros: el duelo al atardecer, el bandido que huye, el lazo y el rodeo."
+					},
+					{
+						"difficulty": "purple",
+						"category": "___ de mano",
+						"mechanic": "Completar una expresión común",
+						"words": [
+							"Equipaje",
+							"Bolsa",
+							"Freno",
+							"Espejo"
+						],
+						"explanation": "Equipaje de mano, bolsa de mano, freno de mano y espejo de mano."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Cosas de perros",
+						"words": [
+							"Ladrido",
+							"Rex",
+							"Bandido"
+						],
+						"type": "near-miss",
+						"explanation": "Rex y Bandido son nombres típicos de perro y el ladrido es su sonido, pero no hay una cuarta palabra perruna. Cada una pertenece a un grupo distinto."
+					},
+					{
+						"apparentCategory": "En una película de vaqueros",
+						"words": [
+							"Woody"
+						],
+						"type": "ambiguous",
+						"explanation": "Woody es un vaquero, pero hace falta para completar a los personajes de Toy Story junto a Buzz, Rex y Andy."
+					},
+					{
+						"apparentCategory": "En una película de vaqueros",
+						"words": [
+							"Relincho"
+						],
+						"type": "ambiguous",
+						"explanation": "El relincho del caballo suena a película de vaqueros, pero va con los demás sonidos de animales."
+					},
+					{
+						"apparentCategory": "En una película de vaqueros",
+						"words": [
+							"Freno"
+						],
+						"type": "ambiguous",
+						"explanation": "El freno también es una pieza que lleva el caballo, pero aquí completa la expresión «freno de mano»."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "El cruce principal es el tema vaquero: Woody, Relincho y Freno parecen encajar ahí, pero cada uno hace falta en su propio grupo. Solo hay cuatro sonidos de animales, cuatro personajes de Toy Story y cuatro palabras que completan «___ de mano», así que Duelo, Bandido, Lazo y Rodeo quedan como el único grupo vaquero posible. Se evitó «Sheriff» porque podía confundirse con Woody, y «Jessie» porque reforzaba demasiado el tema vaquero. Solo dos palabras ya habían aparecido en puzzles anteriores: Freno y Espejo."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:131:1",
+			"board": [
+				"Freno",
+				"Bolsa",
+				"Woody",
+				"Rugido",
+				"Equipaje",
+				"Duelo",
+				"Andy",
+				"Rodeo",
+				"Espejo",
+				"Maullido",
+				"Relincho",
+				"Buzz",
+				"Rex",
+				"Lazo",
+				"Bandido",
+				"Ladrido"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1665,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 737
+				},
+				"costUsd": 0.039615,
+				"latencyMs": 12575,
+				"requestId": "cbf0aa08-327d-4b08-829a-9f5a898616cb",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"WOODY",
+							"ANDY",
+							"BUZZ",
+							"REX"
+						],
+						"category": "Personajes de Toy Story",
+						"explanation": "Los cuatro son personajes de la saga Toy Story: el vaquero, el niño dueño de los juguetes, el guardián espacial y el dinosaurio.",
+						"confidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"RUGIDO",
+							"MAULLIDO",
+							"RELINCHO",
+							"LADRIDO"
+						],
+						"category": "Sonidos de animales",
+						"explanation": "Sustantivos que nombran la voz de un animal: león, gato, caballo y perro.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"DUELO",
+							"RODEO",
+							"LAZO",
+							"BANDIDO"
+						],
+						"category": "Elementos del Viejo Oeste",
+						"explanation": "Cosas y figuras típicas del mundo vaquero y de las películas del Oeste.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"FRENO",
+							"BOLSA",
+							"EQUIPAJE",
+							"ESPEJO"
+						],
+						"category": "___ de mano",
+						"explanation": "Se completan con «de mano»: freno de mano, bolsa de mano, equipaje de mano y espejo de mano.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"RUGIDO",
+							"MAULLIDO",
+							"LADRIDO",
+							"BANDIDO"
+						],
+						"apparentCategory": "Palabras terminadas en -IDO",
+						"whyRejected": "RELINCHO quedaría fuera de los sonidos de animales y no encaja en el Viejo Oeste con la misma precisión que BANDIDO."
+					},
+					{
+						"words": [
+							"WOODY",
+							"DUELO",
+							"RODEO",
+							"LAZO",
+							"BANDIDO"
+						],
+						"apparentCategory": "Mundo vaquero",
+						"whyRejected": "WOODY es vaquero, pero se necesita para completar Toy Story, que solo tiene cuatro candidatos."
+					},
+					{
+						"words": [
+							"RELINCHO",
+							"FRENO",
+							"LAZO",
+							"RODEO"
+						],
+						"apparentCategory": "Relacionado con caballos",
+						"whyRejected": "Asociación laxa; quitar FRENO y RELINCHO deja incompletos «de mano» y los sonidos de animales."
+					},
+					{
+						"words": [
+							"FRENO",
+							"ESPEJO",
+							"EQUIPAJE",
+							"BOLSA"
+						],
+						"apparentCategory": "Cosas del automóvil",
+						"whyRejected": "FRENO y ESPEJO son partes del auto, pero EQUIPAJE no lo es y BOLSA requeriría «de aire»; «de mano» cubre las cuatro con una sola regla."
+					},
+					{
+						"words": [
+							"BUZZ",
+							"RUGIDO",
+							"MAULLIDO",
+							"LADRIDO"
+						],
+						"apparentCategory": "Sonidos de animales (buzz = zumbido en inglés)",
+						"whyRejected": "BUZZ es una palabra inglesa y hace falta en Toy Story."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Partición limpia y aparentemente única. La categoría del Viejo Oeste es temática y algo más abierta que las demás, pero coherente. ANDY es humano, no juguete: la categoría debe decir «personajes», no «juguetes»."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "green",
+						"category": "Personajes de Toy Story",
+						"solverCategory": "Personajes de Toy Story",
+						"solverConfidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Sonidos de animales",
+						"solverCategory": "Sonidos de animales",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "En una película de vaqueros",
+						"solverCategory": "Elementos del Viejo Oeste",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "___ de mano",
+						"solverCategory": "___ de mano",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 13926,
+				"cacheReadInputTokens": 6267,
+				"cacheCreationInputTokens": 15256
+			},
+			"costUsd": 0.401838,
+			"latencyMs": 117583
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1037,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1046
+					},
+					"costUsd": 0.029605,
+					"latencyMs": 10432,
+					"requestId": "70c4748c-f16c-4336-9c2a-ebd34e04cd9a",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Con los ojos cerrados sabrías quién anda cerca."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Su despedida hizo llorar a niños y papás en el cine."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Quedan muy bien con un pueblo polvoriento y música de armónica."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "A cada palabra le falta algo que usas para saludar."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1037,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1046
+		},
+		"costUsd": 0.029605,
+		"latencyMs": 10432
+	}
+}
