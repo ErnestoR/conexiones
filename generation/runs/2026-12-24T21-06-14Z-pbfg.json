@@ -1,0 +1,311 @@
+{
+	"runId": "2026-12-24T21-06-14Z-pbfg",
+	"pipelineVersion": "1.0.0",
+	"startedAt": "2026-12-24T21:06:14.436Z",
+	"finishedAt": "2026-12-24T21:36:15.528Z",
+	"dryRun": false,
+	"mock": false,
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "fa1a5846b0c718ca8e4cec0bfe7b9cb80ab109f543ffd874c12c46be80b5e3d1"
+		},
+		"subject": {
+			"text": "animals of every size and what makes them special, the night sky and the seasons, a stadium or a gym. Every picture has one usual name in Mexico, no group's rule is also true of a fifth picture, and an attentive player can find the first three groups on their own. The last group rests on second meanings of the names that everybody uses, in a field not used before. Keep every category title under 40 characters. Use only pictures that no earlier puzzle has used, and do not spend the allowance for repeats: other puzzles are being made at the same time.",
+			"theme": null,
+			"promptVersion": "v1",
+			"promptSha256": "89e2e62e7fa1550d5d1eb290d902642c0bef008808934f7358f926ab76ba84be"
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"batchSize": 1
+	},
+	"context": {
+		"existingPuzzleCount": 163,
+		"startingId": 168
+	},
+	"results": [
+		{
+			"id": 168,
+			"ok": false,
+			"date": null,
+			"attempts": 3,
+			"score": null,
+			"status": null,
+			"costUsd": 0,
+			"puzzlePath": null,
+			"metaPath": null,
+			"rejectionReasons": [
+				"attempt 1: `claude -p` (architect) did not finish within 600s and was killed.",
+				"attempt 2: `claude -p` (architect) did not finish within 600s and was killed.",
+				"attempt 3: `claude -p` (architect) did not finish within 600s and was killed."
+			]
+		}
+	],
+	"failures": [
+		{
+			"id": 168,
+			"reason": "max-attempts-exhausted",
+			"fatal": false,
+			"rejectionReasons": [
+				"attempt 1: `claude -p` (architect) did not finish within 600s and was killed.",
+				"attempt 2: `claude -p` (architect) did not finish within 600s and was killed.",
+				"attempt 3: `claude -p` (architect) did not finish within 600s and was killed."
+			],
+			"summary": {
+				"attemptsUsed": 3,
+				"acceptedAttempt": null,
+				"finalScore": null,
+				"reconciliationStatus": null,
+				"judgeInvoked": false,
+				"usage": {
+					"inputTokens": 0,
+					"outputTokens": 0,
+					"cacheReadInputTokens": 0,
+					"cacheCreationInputTokens": 0
+				},
+				"costUsd": 0,
+				"latencyMs": 0
+			},
+			"attempts": [
+				{
+					"attempt": 1,
+					"startedAt": "2026-12-24T21:06:14.456Z",
+					"finishedAt": "2026-12-24T21:16:14.841Z",
+					"architect": {
+						"role": "architect",
+						"requestedModel": "claude-opus-5-6",
+						"promptVersion": "v1",
+						"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+						"effort": "high",
+						"maxTokens": 16000,
+						"messageCount": 1,
+						"servedModel": null,
+						"usage": {
+							"inputTokens": 0,
+							"outputTokens": 0,
+							"cacheReadInputTokens": 0,
+							"cacheCreationInputTokens": 0
+						},
+						"costUsd": 0,
+						"latencyMs": 0,
+						"requestId": null,
+						"stopReason": null,
+						"error": {
+							"name": "ProviderRequestError",
+							"kind": "provider-request",
+							"message": "`claude -p` (architect) did not finish within 600s and was killed.",
+							"status": null,
+							"retryable": true,
+							"outputErrorKind": null
+						}
+					},
+					"candidate": null,
+					"validation": null,
+					"boardSeed": null,
+					"board": null,
+					"solver": null,
+					"solverOutput": null,
+					"reconciliation": null,
+					"judge": null,
+					"judgeOutput": null,
+					"score": null,
+					"decision": "provider-error",
+					"rejectionReasons": [
+						"`claude -p` (architect) did not finish within 600s and was killed."
+					],
+					"feedback": null,
+					"usage": {
+						"inputTokens": 0,
+						"outputTokens": 0,
+						"cacheReadInputTokens": 0,
+						"cacheCreationInputTokens": 0
+					},
+					"costUsd": 0,
+					"latencyMs": 0
+				},
+				{
+					"attempt": 2,
+					"startedAt": "2026-12-24T21:16:14.841Z",
+					"finishedAt": "2026-12-24T21:26:15.152Z",
+					"architect": {
+						"role": "architect",
+						"requestedModel": "claude-opus-5-6",
+						"promptVersion": "v1",
+						"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+						"effort": "high",
+						"maxTokens": 16000,
+						"messageCount": 1,
+						"servedModel": null,
+						"usage": {
+							"inputTokens": 0,
+							"outputTokens": 0,
+							"cacheReadInputTokens": 0,
+							"cacheCreationInputTokens": 0
+						},
+						"costUsd": 0,
+						"latencyMs": 0,
+						"requestId": null,
+						"stopReason": null,
+						"error": {
+							"name": "ProviderRequestError",
+							"kind": "provider-request",
+							"message": "`claude -p` (architect) did not finish within 600s and was killed.",
+							"status": null,
+							"retryable": true,
+							"outputErrorKind": null
+						}
+					},
+					"candidate": null,
+					"validation": null,
+					"boardSeed": null,
+					"board": null,
+					"solver": null,
+					"solverOutput": null,
+					"reconciliation": null,
+					"judge": null,
+					"judgeOutput": null,
+					"score": null,
+					"decision": "provider-error",
+					"rejectionReasons": [
+						"`claude -p` (architect) did not finish within 600s and was killed."
+					],
+					"feedback": null,
+					"usage": {
+						"inputTokens": 0,
+						"outputTokens": 0,
+						"cacheReadInputTokens": 0,
+						"cacheCreationInputTokens": 0
+					},
+					"costUsd": 0,
+					"latencyMs": 0
+				},
+				{
+					"attempt": 3,
+					"startedAt": "2026-12-24T21:26:15.152Z",
+					"finishedAt": "2026-12-24T21:36:15.528Z",
+					"architect": {
+						"role": "architect",
+						"requestedModel": "claude-opus-5-6",
+						"promptVersion": "v1",
+						"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+						"effort": "high",
+						"maxTokens": 16000,
+						"messageCount": 1,
+						"servedModel": null,
+						"usage": {
+							"inputTokens": 0,
+							"outputTokens": 0,
+							"cacheReadInputTokens": 0,
+							"cacheCreationInputTokens": 0
+						},
+						"costUsd": 0,
+						"latencyMs": 0,
+						"requestId": null,
+						"stopReason": null,
+						"error": {
+							"name": "ProviderRequestError",
+							"kind": "provider-request",
+							"message": "`claude -p` (architect) did not finish within 600s and was killed.",
+							"status": null,
+							"retryable": true,
+							"outputErrorKind": null
+						}
+					},
+					"candidate": null,
+					"validation": null,
+					"boardSeed": null,
+					"board": null,
+					"solver": null,
+					"solverOutput": null,
+					"reconciliation": null,
+					"judge": null,
+					"judgeOutput": null,
+					"score": null,
+					"decision": "provider-error",
+					"rejectionReasons": [
+						"`claude -p` (architect) did not finish within 600s and was killed."
+					],
+					"feedback": null,
+					"usage": {
+						"inputTokens": 0,
+						"outputTokens": 0,
+						"cacheReadInputTokens": 0,
+						"cacheCreationInputTokens": 0
+					},
+					"costUsd": 0,
+					"latencyMs": 0
+				}
+			],
+			"clues": null
+		}
+	],
+	"totals": {
+		"accepted": 0,
+		"failed": 1,
+		"usage": {
+			"inputTokens": 0,
+			"outputTokens": 0,
+			"cacheReadInputTokens": 0,
+			"cacheCreationInputTokens": 0
+		},
+		"costUsd": 0,
+		"latencyMs": 0
+	}
+}
