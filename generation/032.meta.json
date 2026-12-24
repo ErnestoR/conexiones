@@ -1,0 +1,598 @@
+{
+	"id": 32,
+	"createdAt": "2026-12-24T16:54:50.246Z",
+	"runId": "2026-12-24T16-52-35Z-85br",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": {
+			"text": "Christmas as it is lived in Mexico: posadas and their customs, the nativity scene, Christmas Eve dinner, the sweets and drinks of the season, villancicos and other Christmas songs, decorations, presents, films, characters and sayings.\nWithin it, this puzzle is specifically about: the evening of December 24 at home, hour by hour until midnight: relatives arriving, what people wear, say and do together, songs everybody hums, the tree and its lights, the gift exchange, toasts, hugs and the wait for twelve. Leave out dinner dishes, the lines sung when asking for posada, reindeer and any fill-in with the word Niño: another Christmas puzzle already has them. Prefer everyday words with a second meaning that night, and expressions everybody in Mexico says.",
+			"theme": "navidad",
+			"date": "2026-12-24",
+			"promptVersion": "v1",
+			"promptSha256": "89e2e62e7fa1550d5d1eb290d902642c0bef008808934f7358f926ab76ba84be"
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 91.4,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 15458,
+			"cacheReadInputTokens": 0,
+			"cacheCreationInputTokens": 24556
+		},
+		"costUsd": 0.50564,
+		"latencyMs": 134272
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T16:52:35.955Z",
+			"finishedAt": "2026-12-24T16:54:36.596Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 10939,
+					"cacheReadInputTokens": 0,
+					"cacheCreationInputTokens": 9631
+				},
+				"costUsd": 0.295836,
+				"latencyMs": 94087,
+				"requestId": "da5a5803-9de7-4120-85f4-ceba2a1c3e28",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"Serie",
+					"Salud",
+					"Moño",
+					"Ronda",
+					"Esferas",
+					"Paz",
+					"Entrada",
+					"Prosperidad",
+					"Copas",
+					"Escarcha",
+					"Armonía",
+					"Ponche",
+					"Abundancia",
+					"Robo",
+					"Estreno",
+					"Guirnalda"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Adornan las ramas del árbol",
+						"mechanic": "Categoría semántica",
+						"words": [
+							"Esferas",
+							"Moño",
+							"Guirnalda",
+							"Escarcha"
+						],
+						"explanation": "Los cuatro son adornos que se cuelgan o se enredan en las ramas del árbol de Navidad."
+					},
+					{
+						"difficulty": "green",
+						"category": "Buenos deseos al brindar",
+						"mechanic": "Contexto compartido: lo que se desea a la familia con la copa en alto",
+						"words": [
+							"Salud",
+							"Prosperidad",
+							"Abundancia",
+							"Armonía"
+						],
+						"explanation": "Son los deseos que se piden para toda la familia a la hora del brindis: que no falten la salud, la prosperidad, la abundancia ni la armonía."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Noche de ___ (canciones y frases hechas)",
+						"mechanic": "Completar la expresión",
+						"words": [
+							"Paz",
+							"Ronda",
+							"Copas",
+							"Estreno"
+						],
+						"explanation": "«Noche de paz» es el villancico; «Noche de ronda», el bolero de Agustín Lara; «Noche de copas», el éxito de María Conchita Alonso; y noche de estreno es la de la primera función."
+					},
+					{
+						"difficulty": "purple",
+						"category": "También son términos del beisbol",
+						"mechanic": "Segundo significado de palabras comunes",
+						"words": [
+							"Ponche",
+							"Serie",
+							"Robo",
+							"Entrada"
+						],
+						"explanation": "Esa noche son la bebida caliente, las luces del árbol, la dinámica de quitarse los regalos en el intercambio y la puerta por donde llega la familia. En el beisbol, el ponche elimina al bateador, la serie enfrenta a dos equipos, el robo es de base y el partido se divide en entradas."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "A la hora del brindis",
+						"words": [
+							"Salud",
+							"Copas",
+							"Ronda",
+							"Ponche"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro evocan el momento de brindar, pero pertenecen a tres grupos distintos. Sin Ponche, el beisbol se queda con tres palabras; sin Copas y Ronda, «Noche de ___» se queda con dos."
+					},
+					{
+						"apparentCategory": "Lo que se sirve para tomar",
+						"words": [
+							"Ponche",
+							"Copas",
+							"Ronda"
+						],
+						"type": "near-miss",
+						"explanation": "Parecen el inicio de un grupo de bebidas, pero no hay una cuarta: Ponche va con el beisbol, y Copas y Ronda completan «Noche de ___»."
+					},
+					{
+						"apparentCategory": "Cine, teatro y televisión",
+						"words": [
+							"Serie",
+							"Estreno",
+							"Entrada"
+						],
+						"type": "near-miss",
+						"explanation": "La serie, el estreno y la entrada (el boleto) sugieren un plan de espectáculos, pero falta la cuarta palabra. Serie y Entrada son del beisbol, y Estreno completa «Noche de ___»."
+					},
+					{
+						"apparentCategory": "En el intercambio de regalos",
+						"words": [
+							"Moño",
+							"Robo",
+							"Estreno"
+						],
+						"type": "near-miss",
+						"explanation": "El moño de la caja, el robo de regalos y la prenda de estreno apuntan al intercambio, pero no hay un cuarto elemento y cada palabra pertenece a un grupo distinto."
+					},
+					{
+						"apparentCategory": "Adornos del árbol",
+						"words": [
+							"Serie"
+						],
+						"type": "ambiguous",
+						"explanation": "La serie de luces también va en el árbol, pero ese grupo ya tiene sus cuatro adornos y ninguno de ellos es un término del beisbol que pueda ocupar su lugar."
+					},
+					{
+						"apparentCategory": "Buenos deseos al brindar",
+						"words": [
+							"Paz"
+						],
+						"type": "ambiguous",
+						"explanation": "También se desea paz al brindar, pero ese grupo ya tiene cuatro deseos y ninguno forma una canción o frase hecha con «Noche de ___»."
+					},
+					{
+						"apparentCategory": "Bebidas de la noche o términos del beisbol",
+						"words": [
+							"Ponche"
+						],
+						"type": "ambiguous",
+						"explanation": "Se piensa primero en la bebida caliente, pero no hay grupo de bebidas; el ponche del beisbol es el que cuenta."
+					},
+					{
+						"apparentCategory": "Ropa nueva o primera función",
+						"words": [
+							"Estreno"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser la ropa nueva que se luce esa noche o la primera función de una obra; solo encaja al completar «Noche de estreno»."
+					},
+					{
+						"apparentCategory": "La puerta por donde llega la familia",
+						"words": [
+							"Entrada"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece un lugar de la casa, pero hay que leerla como cada una de las partes en que se divide un partido de beisbol."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "Se comparó cada palabra con las cuatro categorías. Solo hay dos cruces, ambos planeados: Serie también adorna el árbol y Paz también es un deseo de brindis. Ninguno permite un intercambio: Esferas, Moño, Guirnalda y Escarcha no son términos del beisbol, y Salud, Prosperidad, Abundancia y Armonía no forman una canción o frase hecha con «Noche de ___». El grupo azul se apoya en expresiones y el morado en segundos significados; no hay juegos de letras."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:32:1",
+			"board": [
+				"Abundancia",
+				"Ponche",
+				"Copas",
+				"Guirnalda",
+				"Paz",
+				"Estreno",
+				"Entrada",
+				"Armonía",
+				"Serie",
+				"Esferas",
+				"Prosperidad",
+				"Robo",
+				"Moño",
+				"Salud",
+				"Ronda",
+				"Escarcha"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2056,
+					"cacheReadInputTokens": 0,
+					"cacheCreationInputTokens": 2823
+				},
+				"costUsd": 0.063712,
+				"latencyMs": 16619,
+				"requestId": "efb7dbd5-85bb-401e-b4c9-bf6b53c6edf1",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"ABUNDANCIA",
+							"ARMONÍA",
+							"PROSPERIDAD",
+							"SALUD"
+						],
+						"category": "Buenos deseos de Navidad y Año Nuevo",
+						"explanation": "Sustantivos abstractos que se desean en tarjetas y brindis navideños.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"GUIRNALDA",
+							"ESFERAS",
+							"MOÑO",
+							"ESCARCHA"
+						],
+						"category": "Adornos navideños (del árbol)",
+						"explanation": "Objetos con los que se decora el árbol o la casa en Navidad.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"PONCHE",
+							"ENTRADA",
+							"ROBO",
+							"SERIE"
+						],
+						"category": "Términos de beisbol",
+						"explanation": "Ponche (strikeout), entrada (inning), robo (de base) y serie (Serie Mundial, serie de juegos).",
+						"confidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"COPAS",
+							"ESTRENO",
+							"PAZ",
+							"RONDA"
+						],
+						"category": "Noche de ___",
+						"explanation": "Noche de copas, noche de estreno, Noche de paz (villancico) y Noche de ronda (bolero de Agustín Lara).",
+						"confidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.96,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"PAZ",
+							"SALUD",
+							"PROSPERIDAD",
+							"ARMONÍA",
+							"ABUNDANCIA"
+						],
+						"apparentCategory": "Buenos deseos navideños",
+						"whyRejected": "Hay cinco candidatas; PAZ es necesaria para completar «Noche de ___»."
+					},
+					{
+						"words": [
+							"SERIE",
+							"ESFERAS",
+							"GUIRNALDA",
+							"ESCARCHA",
+							"MOÑO"
+						],
+						"apparentCategory": "Adornos del árbol",
+						"whyRejected": "Hay cinco candidatas (serie de luces); SERIE es necesaria para completar el grupo de beisbol."
+					},
+					{
+						"words": [
+							"PONCHE",
+							"COPAS",
+							"RONDA",
+							"SALUD"
+						],
+						"apparentCategory": "Brindis y bebidas",
+						"whyRejected": "No comparten una regla precisa, y tomarlas juntas deja incompletos los grupos de beisbol y «Noche de ___»."
+					},
+					{
+						"words": [
+							"ESTRENO",
+							"SERIE",
+							"ENTRADA"
+						],
+						"apparentCategory": "Cine y espectáculos",
+						"whyRejected": "Solo hay tres entradas y no aparece una cuarta clara."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Partición única: PAZ y SERIE son las entradas puente y quedan forzadas por los grupos de «Noche de ___» y beisbol. SERIE es el término de beisbol menos específico, pero es válido. «Escarcha» como adorno y «serie» como luces son usos mexicanos o regionales. Las referencias de beisbol y «Noche de ronda» favorecen a jugadores de México y el Caribe."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "green",
+						"category": "Buenos deseos al brindar",
+						"solverCategory": "Buenos deseos de Navidad y Año Nuevo",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Adornan las ramas del árbol",
+						"solverCategory": "Adornos navideños (del árbol)",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "También son términos del beisbol",
+						"solverCategory": "Términos de beisbol",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Noche de ___ (canciones y frases hechas)",
+						"solverCategory": "Noche de ___",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.96,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1090,
+					"cacheReadInputTokens": 0,
+					"cacheCreationInputTokens": 8359
+				},
+				"costUsd": 0.08868,
+				"latencyMs": 9918,
+				"requestId": "b3d56efc-0386-4f82-aabc-66c81476b2b2",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 95,
+					"solutionUniqueness": 95,
+					"misdirectionQuality": 84,
+					"categoryOriginality": 85,
+					"difficultyProgression": 86,
+					"vocabularyAccessibility": 95
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Strong medium puzzle; keep all four groups. The partition is unique: PAZ also fits the toast wishes and SERIE also fits the tree ornaments, but no green word completes «Noche de ___» and no yellow word is a baseball term, so neither can trade places. The purple group is the highlight: PONCHE, SERIE, ROBO and ENTRADA all have a natural Christmas Eve reading and a well-known baseball meaning. The blue group mixes a villancico, a bolero, a pop hit and a set phrase, and every completion is natural. The false group SALUD, COPAS, RONDA, PONCHE and the trio SERIE, ESTRENO, ENTRADA are convincing.\n\nOptional polish only:\n1) ABUNDANCIA, PROSPERIDAD and ARMONÍA are transparent abstract nouns, so green falls as easily as yellow. Replacing one with a wish that has a second everyday meaning would add interference, provided it does not complete «Noche de ___».\n2) SERIE is the least specific baseball term. It is valid (Serie Mundial, serie de tres juegos) and works well as the bridge to the ornaments, so keep it.\n3) The MOÑO, ROBO, ESTRENO gift-exchange trio is the weakest decoy, since ESTRENO suggests new clothes more than the exchange. The puzzle does not depend on it."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 95,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 84,
+					"categoryOriginality": 85,
+					"difficultyProgression": 86,
+					"vocabularyAccessibility": 95
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 91.4,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 14085,
+				"cacheReadInputTokens": 0,
+				"cacheCreationInputTokens": 20813
+			},
+			"costUsd": 0.448228,
+			"latencyMs": 120624
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1373,
+						"cacheReadInputTokens": 0,
+						"cacheCreationInputTokens": 3743
+					},
+					"costUsd": 0.057412,
+					"latencyMs": 13648,
+					"requestId": "59de59a1-a6f6-4de2-b1b8-c0f45b9ea70f",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Pasan el año en una caja y en diciembre lucen sin necesidad de enchufe."
+					},
+					{
+						"difficulty": "green",
+						"clue": "No se pueden envolver, pero ojalá te acompañen todo el año."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Antes de cada una falta algo que llega cuando se mete el sol."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Significan otra cosa si las oyes desde las gradas, con gorra y cacahuates."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1373,
+			"cacheReadInputTokens": 0,
+			"cacheCreationInputTokens": 3743
+		},
+		"costUsd": 0.057412,
+		"latencyMs": 13648
+	}
+}
