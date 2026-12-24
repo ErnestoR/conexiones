@@ -1496,7 +1496,8 @@ async function themeJourneys(browser: Browser) {
 /**
  * Nothing in the archive overflows, from a narrow phone to a desktop: the
  * filter chips, and the rows in every status, on every kind of puzzle, with and
- * without `Hoy`, with their own number and a three-digit one.
+ * without `Hoy`, with their own number and a three-digit one, in light and dark
+ * mode, where a theme's icon sits on a wider disc.
  */
 async function archiveLayoutJourney(browser: Browser) {
 	// One puzzle per kind of mark, with and without each theme, takes its turn as today's.
@@ -1508,11 +1509,15 @@ async function archiveLayoutJourney(browser: Browser) {
 		).values(),
 	];
 	const states = Object.keys(ARCHIVE_STATES) as ArchiveState[];
+	const runs = states.flatMap((state) =>
+		(["light", "dark"] as const).map((colorScheme) => ({ state, colorScheme })),
+	);
 	await Promise.all(
-		states.map(async (state) => {
+		runs.map(async ({ state, colorScheme }) => {
 			const context = await browser.newContext({
 				viewport: { width: 320, height: 700 },
 				deviceScaleFactor: 2,
+				colorScheme,
 			});
 			const page = await context.newPage();
 			page.on("pageerror", (error) => {
@@ -1553,7 +1558,7 @@ async function archiveLayoutJourney(browser: Browser) {
 						const problems = await page.evaluate(archiveLayoutProblems);
 						expect(
 							problems.length === 0,
-							`the archive should fit at ${width}px with #${sample.id} as today's, got:\n  ${problems.join("\n  ")}`,
+							`the archive should fit at ${width}px in ${colorScheme} mode with #${sample.id} as today's, got:\n  ${problems.join("\n  ")}`,
 						);
 					}
 				}
@@ -1562,7 +1567,7 @@ async function archiveLayoutJourney(browser: Browser) {
 		}),
 	);
 	console.log(
-		`✔ no archive row or filter chip overflows from 320px up (${states.length} states x ${samples.length} kinds of puzzle, with and without Hoy, three-digit numbers)`,
+		`✔ no archive row or filter chip overflows from 320px up (${states.length} states x ${samples.length} kinds of puzzle, with and without Hoy, three-digit numbers, light and dark)`,
 	);
 }
 

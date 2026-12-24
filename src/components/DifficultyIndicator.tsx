@@ -25,7 +25,7 @@ function Bars({ tier }: { tier: DifficultyTier }) {
 				const lit = i < TIER_BARS[tier];
 				return (
 					<span
-						className={`w-[3px] rounded-[1px] ${height} ${lit ? TIER_CLASSES[tier] : UNLIT_CLASS}`}
+						className={`w-1 rounded-[1px] ${height} ${lit ? TIER_CLASSES[tier] : UNLIT_CLASS}`}
 						data-lit={lit ? "true" : "false"}
 						key={height}
 					/>
