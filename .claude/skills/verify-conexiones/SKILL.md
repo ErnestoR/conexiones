@@ -6,19 +6,19 @@ description: Drive the Conexiones web game (TanStack Start static site, served u
 
 # Verify Conexiones
 
-Conexiones is a static site. There is no backend: the production build in `dist/client` is the real artifact, served by GitHub Pages under `/conexiones/` with `404.html` as the SPA fallback. Verification runs against that build, never only against `pnpm dev`.
+Conexiones is a static site. There is no backend: the production build in `dist/client` is the real artifact, served by GitHub Pages under `/conexiones/` with `404.html` as the SPA fallback. A service worker then keeps a copy of it on each device. Verification runs against that build, never only against `pnpm dev`.
 
 ## Launch
 
 ```sh
 pnpm install
 pnpm exec playwright install chromium-headless-shell   # once per machine
-pnpm build                                              # builds the pictogram font subset, then writes dist/client, ends with "[prerender] Prerendered N pages"
+pnpm build                                              # builds the pictogram font subset, then writes dist/client, ends with "✔ release <id>: N files to play offline"
 ```
 
-Ready means `dist/client/index.html`, `dist/client/404.html`, `dist/client/archivo/index.html` and one `dist/client/rompecabezas/<id>/index.html` per playable puzzle exist (placeholders 900-999 get no page once a real puzzle exists).
+Ready means `dist/client/index.html`, `dist/client/404.html`, `dist/client/sw.js`, `dist/client/release.json`, `dist/client/archivo/index.html` and one `dist/client/rompecabezas/<id>/index.html` per playable puzzle exist (placeholders 900-999 get no page once a real puzzle exists).
 
-`pnpm smoke` starts its own static server on port 4173 (override with `PORT=...`) that mimics GitHub Pages, runs the journeys below, and stops the server. Nothing stays running. `pnpm smoke play`, `looks`, `days`, `sound` or `tips` runs one part, so the parts can run side by side, each with its own `PORT`. For manual poking, `pnpm preview` serves the build at http://localhost:4173/conexiones/. Set `VIDEO_DIR=<dir>` to also record a short WebM clip of a solve and a shuffle.
+`pnpm smoke` starts its own static server on port 4173 (override with `PORT=...`) that mimics GitHub Pages (`scripts/pages-server.ts`), runs the journeys below, and stops the server. Nothing stays running. `pnpm smoke play`, `looks`, `days`, `sound`, `tips` or `offline` runs one part, so the parts can run side by side, each with its own `PORT`. For manual poking, `pnpm preview` serves the build at http://localhost:4173/conexiones/. Set `VIDEO_DIR=<dir>` to also record a short WebM clip of a solve and a shuffle.
 
 ## Doctor
 
@@ -49,6 +49,7 @@ lsof -i :4173                     # another workspace's preview may hold it: run
 - Pictogram puzzles (`tiles: "pictogram"`): tiles are `getByRole("button", { name: labels[glyph], exact: true })` and their text is the glyph; no label text is visible on the board; the solved bar holds the glyphs in an `aria-hidden` span and the names in a `sr-only` one; the header and the dialog print `Pictogramas` beside the icon, and the dialog lists `glyph NAME` pairs; the shared text starts `Conexiones #id · Pictogramas`; the archive row shows the icon alone. The font is proven with `document.fonts.check` and the `FontFace` statuses (see [features/pictograms.md](./features/pictograms.md)).
 - Themes: `getByRole("img", { name: "Tema: <nombre>", exact: true })` beside the meter on the page, in the dialog and in the archive row of a puzzle with a `theme`; `data-theme` holds the id (see [features/themes.md](./features/themes.md)).
 - Archive: rows are `getByRole("list", { name: "Rompecabezas" }).getByRole("listitem")`; the filter chips are buttons in `getByRole("group", { name: "Filtrar rompecabezas" })` (`Todos`, `Fácil`, `Media`, `Difícil`, `Pictogramas`, the active one has `aria-pressed="true"`) and drive `?dificultad=facil|media|dificil|pictogramas`.
+- Service worker: blocked in every part but `offline`, so a journey is a first visit; see [features/offline.md](./features/offline.md).
 - Routes: `/conexiones/` (daily, client-only), `/conexiones/rompecabezas/<id>`, `/conexiones/archivo` (optionally `?dificultad=<slug>`). To see an archive state without playing it, seed `conexiones:puzzle:<id>` in localStorage (`savedGame` in `scripts/smoke.ts`) and pick today's puzzle with `page.clock.setFixedTime` on a day that shows it (`dayShowing` in `scripts/smoke.ts`, from `puzzles/rotation.json` and the event puzzles' dates). Append `?spa` to any URL on the smoke server to force the `404.html` fallback path.
 
 The script picks the first playable puzzle from `puzzles/` with the app's rule (`playablePuzzles` in `src/data/schema.ts`: placeholders 900-999 only while no real puzzle exists) and derives every word from its groups, so it keeps working when the real set lands or the placeholders are deleted. It also groups the playable puzzles by tier, so the archive-filter assertions and the per-tier header screenshots follow whatever `puzzles/` contains.
@@ -58,7 +59,7 @@ Add a journey by extending `scripts/smoke.ts`; keep each step asserting on what 
 ## Evidence
 
 - `pnpm smoke` prints one `✔` line per journey and `✔ smoke passed`. A failure throws with the failing assertion and the page error.
-- Screenshots land in `EVIDENCE_DIR` (default `.context/tmp`): `solve-flight.png` (tiles halfway to the first row), `wrong-shake.png` (kept selection, shake, dot popping out), `smoke.png` (mid-game), `win-confetti.png`, `end-screen.png`, `archive-filter.png` (a filter chip active: `Pictogramas` when a pictogram puzzle exists), and `header-<tier>.png` plus `header-<tier>-dark.png` for each tier that has a puzzle, and `pictogram-board.png`, `pictogram-solved.png`, `pictogram-end.png` with `-dark` twins when a pictogram puzzle exists, `archive-themes.png` and `theme-<id>.png` with `-dark` twins when a themed puzzle exists, plus `tips-320-light.png` and `tips-320-dark.png` (three tips on the narrowest phone; they show a real group), `sound-switch-320.png` and `win-sound.wav`, the sound as the build renders it. With `VIDEO_DIR` set, a WebM clip of a solve and a shuffle is written to that directory under a Playwright-generated name; the script prints the path. For a report, copy what you need to `.context/` and embed it.
+- Screenshots land in `EVIDENCE_DIR` (default `.context/tmp`): `solve-flight.png` (tiles halfway to the first row), `wrong-shake.png` (kept selection, shake, dot popping out), `smoke.png` (mid-game), `win-confetti.png`, `end-screen.png`, `archive-filter.png` (a filter chip active: `Pictogramas` when a pictogram puzzle exists), and `header-<tier>.png` plus `header-<tier>-dark.png` for each tier that has a puzzle, and `pictogram-board.png`, `pictogram-solved.png`, `pictogram-end.png` with `-dark` twins when a pictogram puzzle exists, `archive-themes.png` and `theme-<id>.png` with `-dark` twins when a themed puzzle exists, `install-help.png` and `safe-area-end.png` (an invented puzzle, safe to share), plus `tips-320-light.png` and `tips-320-dark.png` (three tips on the narrowest phone; they show a real group), `sound-switch-320.png` and `win-sound.wav`, the sound as the build renders it. With `VIDEO_DIR` set, a WebM clip of a solve and a shuffle is written to that directory under a Playwright-generated name; the script prints the path. For a report, copy what you need to `.context/` and embed it.
 - Persistence is proven by reloading and re-asserting, not by reading localStorage directly. The result grid is proven from the dialog's row labels and the shared text from the clipboard after `Compartir`.
 - Standards: exercise the real player path (click tiles, press Enviar); capture the action and the resulting state; never pass by weakening an assertion.
 
@@ -69,6 +70,7 @@ Add a journey by extending `scripts/smoke.ts`; keep each step asserting on what 
 ## Helpers
 
 - `scripts/smoke.ts` (run with `pnpm smoke`): server + journeys + screenshots, plus an optional clip.
+- `scripts/pages-server.ts`: a local GitHub Pages that can go down, get stuck or deploy another build.
 - `scripts/validate-puzzles.ts` (run with `pnpm validate:puzzles`): data rules for `puzzles/*.json` and the daily schedule `puzzles/rotation.json`.
 - `scripts/schedule-puzzles.ts` (run with `pnpm schedule:puzzles`): prints which puzzle each coming day shows, events included; read-only outside the deploy workflow.
 

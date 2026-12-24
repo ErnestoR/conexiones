@@ -1,0 +1,33 @@
+# Install, offline play and updates
+
+The site installs as an app and plays without a network after one visit. A service worker (`sw.js`, from `src/offline/worker/play.ts`) keeps the files listed in `release.json` in a cache per release. Every launch asks the site for `release.json` first, for at most three seconds, so a new deploy shows at once. Why it works this way: [record 9](../../../../docs/adr/0009-offline-play-asks-for-the-newest-deploy-first.md).
+
+## Sub-features
+
+- **Install help** at the end of `¿Cómo se juega?` (`Juega desde tu pantalla de inicio`), hidden when the page runs as the installed app (`display-mode: standalone`).
+- **Offline:** the daily puzzle, the archive with its filters, every published puzzle, pictograms, tips and the win sound. Unknown URLs say so, as online.
+- **A new deploy** shows on the next launch. If it cannot be had in three seconds, the kept release opens and the page reloads itself when the download ends, unless the player has touched it or has tiles selected; then it waits until they come back to the app.
+- **An app left open** asks for a new release, and reads the date again, whenever it comes back into view.
+- **Safe areas:** nothing under the notch or the home indicator.
+- **Retiring:** with `OFFLINE_PLAY` off, `sw.js` removes itself and its caches.
+
+## How to get to it (user POV)
+
+Open the site once with a network, switch to airplane mode, open it again. To install: `¿Cómo se juega?` says how on iPhone and Android.
+
+## Driving it with Playwright
+
+`pnpm smoke offline` runs it all. It builds two later deploys (`dist/next` and `dist/retired`, copies of the repo with an invented puzzle dated today), which takes a few seconds. By hand:
+
+- Open a context with `serviceWorkers: "allow"`; the other parts block the worker, so each journey is a first visit. The worker is ready when `navigator.serviceWorker.controller` is not null: by then the whole release is on the device.
+- `servePages(site, 0)` in `scripts/pages-server.ts` is a local GitHub Pages: set `network = "down"`, or `"stuck"` with `sticks` for the files that never arrive, and assign `site` to deploy another build. `log` has every answer with its size.
+- Coming back to the app: set `document.visibilityState` and dispatch `visibilitychange` (`comeBack` in `scripts/smoke.ts`).
+- Chrome's own check of the manifest: `Page.getInstallabilityErrors` over CDP. A notch: `Emulation.setSafeAreaInsetsOverride`.
+- WebKit: `playwright install webkit`, then the same steps. Use `launchPersistentContext` to measure downloads: an ordinary context has no HTTP cache there and fetches everything twice.
+
+## Gotchas
+
+- `pnpm preview` installs the worker in your own browser, on that port. It then answers for any other build served there, and with the server stopped. Clear it in the browser's developer tools (Application, Service Workers).
+- `Shift` + reload skips the worker.
+- Chromium cannot pretend to be installed, so `installJourney` applies the `standalone` rule to a tab.
+- Not testable without a phone: the install menus, the home screen icon, the splash screen, the real notch, and that iOS keeps the app's data apart from Safari's.
