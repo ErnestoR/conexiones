@@ -41,6 +41,7 @@ import { HelpPanel } from "./HelpPanel";
 import { Mistakes } from "./Mistakes";
 import { BOUNCE_TOTAL_MS, MOTION } from "./motion";
 import { SoundSwitch } from "./SoundSwitch";
+import { ThemeMark } from "./ThemeMark";
 import { Toast } from "./Toast";
 import { useReducedMotion } from "./useReducedMotion";
 import { openWinSound, playsWinSound, type WinSound } from "./winSound";
@@ -321,6 +322,7 @@ export function Game({ puzzle, heading }: GameProps) {
 						tier={puzzle.difficulty}
 						tiles={puzzle.tiles}
 					/>
+					{puzzle.theme ? <ThemeMark showLabel theme={puzzle.theme} /> : null}
 				</div>
 				<p className="text-sm text-stone-600 dark:text-stone-400">
 					Forma cuatro grupos de cuatro {labels ? "pictogramas" : "palabras"}.
