@@ -1,0 +1,489 @@
+{
+	"id": 62,
+	"createdAt": "2026-12-24T18:31:23.822Z",
+	"runId": "2026-12-24T18-30-00Z-roas",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "3496486883b483e498301706d559c6a33b3530d6c7f498338d02b3ce2ae250fd"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 10,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 20
+			},
+			"misdirection": {
+				"nearMiss": 1,
+				"falseGroup": 0,
+				"ambiguous": 2,
+				"reinterpretation": 0,
+				"crossGroup": 1
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50,
+					"difficultyProgression": 60,
+					"vocabularyAccessibility": 70
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 9492,
+			"cacheReadInputTokens": 8714,
+			"cacheCreationInputTokens": 9219
+		},
+		"costUsd": 0.265359,
+		"latencyMs": 83093
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T18:30:00.711Z",
+			"finishedAt": "2026-12-24T18:31:12.608Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 7139,
+					"cacheReadInputTokens": 4213,
+					"cacheCreationInputTokens": 7459
+				},
+				"costUsd": 0.203303,
+				"latencyMs": 62226,
+				"requestId": "4fa99ac6-a1bf-472e-9427-fa1bfbb532cb",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Bosque",
+					"Rebote",
+					"Abuela",
+					"Pago",
+					"Tío",
+					"Cascada",
+					"Muertos",
+					"Triple",
+					"Selva",
+					"Canasta",
+					"Sobrino",
+					"Descanso",
+					"Hermana",
+					"Campo",
+					"Volcán",
+					"Tablero"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Miembros de la familia",
+						"mechanic": "Categoría semántica directa",
+						"words": [
+							"Abuela",
+							"Tío",
+							"Sobrino",
+							"Hermana"
+						],
+						"explanation": "Los cuatro son parientes que encuentras en cualquier familia."
+					},
+					{
+						"difficulty": "green",
+						"category": "Lugares de la naturaleza",
+						"mechanic": "Categoría semántica concreta",
+						"words": [
+							"Bosque",
+							"Selva",
+							"Volcán",
+							"Cascada"
+						],
+						"explanation": "Son paisajes naturales que puedes visitar en una excursión."
+					},
+					{
+						"difficulty": "blue",
+						"category": "En el basquetbol",
+						"mechanic": "Palabras que comparten un contexto",
+						"words": [
+							"Canasta",
+							"Tablero",
+							"Rebote",
+							"Triple"
+						],
+						"explanation": "En un partido de basquetbol se encesta en la canasta, el balón pega en el tablero, se pelea el rebote y se celebra un triple."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Día de ___",
+						"mechanic": "Completar una expresión muy común",
+						"words": [
+							"Muertos",
+							"Campo",
+							"Descanso",
+							"Pago"
+						],
+						"explanation": "Día de Muertos, día de campo, día de descanso y día de pago."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "El cuento de Caperucita Roja",
+						"words": [
+							"Abuela",
+							"Bosque",
+							"Canasta"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres recuerdan el cuento, pero no hay lobo ni otra cuarta palabra. Cada una pertenece a un grupo distinto: familia, naturaleza y basquetbol."
+					},
+					{
+						"apparentCategory": "Lugares de la naturaleza",
+						"words": [
+							"Campo"
+						],
+						"type": "ambiguous",
+						"explanation": "Campo parece un paisaje más, junto a Bosque y Selva, pero hace falta para completar «día de campo»."
+					},
+					{
+						"apparentCategory": "En el basquetbol",
+						"words": [
+							"Descanso"
+						],
+						"type": "ambiguous",
+						"explanation": "Descanso puede ser la pausa a la mitad de un partido, pero hace falta para completar «día de descanso»."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.95,
+					"editorialNotes": "Vocabulario cotidiano y sin transformaciones de letras. Campo podría entrar en naturaleza y Descanso en basquetbol, pero «Día de ___» solo se completa de forma natural con Muertos, Campo, Descanso y Pago, así que la solución es única. El trío de Caperucita cruza tres grupos y no tiene cuarta palabra. Ninguna de las 16 palabras aparece en la lista de palabras ya usadas."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:62:1",
+			"board": [
+				"Pago",
+				"Hermana",
+				"Descanso",
+				"Triple",
+				"Bosque",
+				"Tío",
+				"Campo",
+				"Rebote",
+				"Selva",
+				"Tablero",
+				"Abuela",
+				"Cascada",
+				"Sobrino",
+				"Canasta",
+				"Volcán",
+				"Muertos"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1231,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 740
+				},
+				"costUsd": 0.030959,
+				"latencyMs": 9656,
+				"requestId": "9e50ba73-bfe3-47a3-a34a-ce7cc3fe25a7",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"HERMANA",
+							"TÍO",
+							"ABUELA",
+							"SOBRINO"
+						],
+						"category": "Familiares",
+						"explanation": "Los cuatro son términos de parentesco.",
+						"confidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"BOSQUE",
+							"SELVA",
+							"CASCADA",
+							"VOLCÁN"
+						],
+						"category": "Paisajes naturales",
+						"explanation": "Los cuatro son ecosistemas o formaciones del paisaje natural.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"TRIPLE",
+							"REBOTE",
+							"TABLERO",
+							"CANASTA"
+						],
+						"category": "Básquetbol",
+						"explanation": "Los cuatro son términos del básquetbol: jugadas, anotaciones o partes del equipo.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"PAGO",
+							"DESCANSO",
+							"CAMPO",
+							"MUERTOS"
+						],
+						"category": "Día de ___",
+						"explanation": "Completan expresiones de uso común: día de pago, día de descanso, día de campo, Día de Muertos.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.98,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"CAMPO",
+							"BOSQUE",
+							"SELVA",
+							"VOLCÁN",
+							"CASCADA"
+						],
+						"apparentCategory": "Paisajes naturales",
+						"whyRejected": "Hay cinco candidatos; CAMPO se necesita para completar 'Día de ___', donde solo quedarían PAGO, DESCANSO y MUERTOS."
+					},
+					{
+						"words": [
+							"CAMPO",
+							"DESCANSO",
+							"TABLERO",
+							"REBOTE"
+						],
+						"apparentCategory": "Deportes en general",
+						"whyRejected": "CAMPO y DESCANSO pueden sugerir un partido, pero no son tan propios del básquetbol como TRIPLE y CANASTA, y dejarían incompleto 'Día de ___'."
+					},
+					{
+						"words": [
+							"ABUELA",
+							"TÍO",
+							"HERMANA",
+							"MUERTOS"
+						],
+						"apparentCategory": "Día de Muertos / familia",
+						"whyRejected": "Es solo una asociación temática; MUERTOS no es un parentesco y SOBRINO quedaría sin grupo."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Partición única y limpia. CAMPO es el único cruce fuerte (paisaje / día de campo). Vocabulario accesible en México y Latinoamérica."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Miembros de la familia",
+						"solverCategory": "Familiares",
+						"solverConfidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Lugares de la naturaleza",
+						"solverCategory": "Paisajes naturales",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "En el basquetbol",
+						"solverCategory": "Básquetbol",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Día de ___",
+						"solverCategory": "Día de ___",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.98,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 8370,
+				"cacheReadInputTokens": 6267,
+				"cacheCreationInputTokens": 8199
+			},
+			"costUsd": 0.234262,
+			"latencyMs": 71882
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1122,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1020
+					},
+					"costUsd": 0.031097,
+					"latencyMs": 11211,
+					"requestId": "b28cb99d-69e4-4933-b2d1-9834dc9aad91",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Con suerte, te los encuentras a todos en la cena de Navidad."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Nadie los construyó, y hay quien viaja horas solo para admirarlos."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Búscalos donde rechinan los tenis y la estatura ayuda."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Les falta algo delante: el calendario trae uno en cada cuadrito."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1122,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1020
+		},
+		"costUsd": 0.031097,
+		"latencyMs": 11211
+	}
+}
