@@ -1,6 +1,6 @@
 # 9. The app plays offline, but asks for the newest deploy first
 
-2026-12-24 · [PR NN](https://github.com/ErnestoR/conexiones/pull/NN)
+2026-12-24 · [PR 22](https://github.com/ErnestoR/conexiones/pull/22)
 
 ## Decision
 
