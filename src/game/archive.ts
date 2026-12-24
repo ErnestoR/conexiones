@@ -1,22 +1,43 @@
 import {
-	DIFFICULTY_TIERS,
+	ARCHIVE_FILTERS,
+	type ArchiveFilter,
 	type DifficultyTier,
-	TIER_SLUGS,
+	FILTER_SLUGS,
+	type TileKind,
 } from "~/data/schema";
 
-/** The tier a URL value names, or null for no filter (missing or unknown value). */
-export function tierFromSlug(slug: string | undefined): DifficultyTier | null {
-	return DIFFICULTY_TIERS.find((tier) => TIER_SLUGS[tier] === slug) ?? null;
+/** The archive's search params: `?dificultad=<slug>`, or nothing for every puzzle. */
+export type ArchiveSearch = { dificultad?: string };
+
+/** The URL of a filter. */
+export function archiveSearch(filter: ArchiveFilter | null): ArchiveSearch {
+	return filter === null ? {} : { dificultad: FILTER_SLUGS[filter] };
 }
 
-/** The puzzles of one tier, or every puzzle when no tier is chosen. */
-export function filterByTier<T extends { difficulty: DifficultyTier }>(
-	puzzles: readonly T[],
-	tier: DifficultyTier | null,
-): readonly T[] {
-	return tier === null
-		? puzzles
-		: puzzles.filter((puzzle) => puzzle.difficulty === tier);
+/** The filter a URL names, or null for every puzzle (missing or unknown value). */
+export function archiveFilter(search: {
+	dificultad?: unknown;
+}): ArchiveFilter | null {
+	return (
+		ARCHIVE_FILTERS.find(
+			(filter) => FILTER_SLUGS[filter] === search.dificultad,
+		) ?? null
+	);
+}
+
+/**
+ * The puzzles a filter lists, or every puzzle without one. Pictogram puzzles
+ * have a tier like any other, so they are listed under it too.
+ */
+export function filterPuzzles<
+	T extends { difficulty: DifficultyTier; tiles: TileKind },
+>(puzzles: readonly T[], filter: ArchiveFilter | null): readonly T[] {
+	if (filter === null) return puzzles;
+	return puzzles.filter((puzzle) =>
+		filter === "pictogram"
+			? puzzle.tiles === "pictogram"
+			: puzzle.difficulty === filter,
+	);
 }
 
 /** `Aleatorio`: an unplayed puzzle from the pool, or any of them once all are played. */

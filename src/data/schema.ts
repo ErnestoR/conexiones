@@ -33,22 +33,24 @@ export const TIER_NAMES: Record<DifficultyTier, string> = {
 	hard: "difícil",
 };
 
-/** Values of the archive's `dificultad` search param, one per tier, in tier order. */
-export const TIER_SLUG_VALUES = ["facil", "media", "dificil"] as const;
-export type TierSlug = (typeof TIER_SLUG_VALUES)[number];
-
-export const TIER_SLUGS: Record<DifficultyTier, TierSlug> = {
-	easy: "facil",
-	medium: "media",
-	hard: "dificil",
-};
-
 /** What the 16 tiles show: each entry as a word, or each entry as one emoji glyph drawn in the pictogram font. */
 export const TILE_KINDS = ["text", "pictogram"] as const;
 export type TileKind = (typeof TILE_KINDS)[number];
 
 /** Pictogram puzzles are always published at this tier. */
 export const PICTOGRAM_TIER = "medium" satisfies DifficultyTier;
+
+/** What the archive can be narrowed to, in chip order: the puzzles of one tier, or the pictogram puzzles. */
+export const ARCHIVE_FILTERS = [...DIFFICULTY_TIERS, "pictogram"] as const;
+export type ArchiveFilter = (typeof ARCHIVE_FILTERS)[number];
+
+/** Each filter's value in the archive's `dificultad` search param. */
+export const FILTER_SLUGS: Record<ArchiveFilter, string> = {
+	easy: "facil",
+	medium: "media",
+	hard: "dificil",
+	pictogram: "pictogramas",
+};
 
 const text = z.string().min(1);
 const difficultySchema = z.enum(DIFFICULTIES);
