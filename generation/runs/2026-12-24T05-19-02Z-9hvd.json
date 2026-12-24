@@ -1,0 +1,107 @@
+{
+	"runId": "2026-12-24T05-19-02Z-9hvd",
+	"pipelineVersion": "1.0.0",
+	"startedAt": "2026-12-24T05:19:02.687Z",
+	"finishedAt": "2026-12-24T05:20:58.566Z",
+	"dryRun": false,
+	"mock": false,
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": {
+			"text": "Christmas as it is lived in Mexico: posadas and their customs, the nativity scene, Christmas Eve dinner, the sweets and drinks of the season, villancicos and other Christmas songs, decorations, presents, films, characters and sayings.",
+			"theme": "navidad",
+			"date": "2026-12-25",
+			"promptVersion": "v1",
+			"promptSha256": "89e2e62e7fa1550d5d1eb290d902642c0bef008808934f7358f926ab76ba84be"
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"batchSize": 1
+	},
+	"context": {
+		"existingPuzzleCount": 28,
+		"startingId": 29
+	},
+	"results": [
+		{
+			"id": 29,
+			"ok": true,
+			"attempts": 1,
+			"score": 90,
+			"status": "linguistically-invalid",
+			"costUsd": 0.395221,
+			"puzzlePath": "/Users/eramirez/conductor/workspaces/conexiones/sofia/puzzles/029.json",
+			"metaPath": "/Users/eramirez/conductor/workspaces/conexiones/sofia/generation/029.meta.json",
+			"rejectionReasons": []
+		}
+	],
+	"failures": [],
+	"totals": {
+		"accepted": 1,
+		"failed": 0,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 13711,
+			"cacheReadInputTokens": 5280,
+			"cacheCreationInputTokens": 14990
+		},
+		"costUsd": 0.395221,
+		"latencyMs": 115857
+	}
+}

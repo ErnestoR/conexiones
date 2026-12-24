@@ -1,0 +1,567 @@
+{
+	"id": 29,
+	"createdAt": "2026-12-24T05:20:58.564Z",
+	"runId": "2026-12-24T05-19-02Z-9hvd",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": {
+			"text": "Christmas as it is lived in Mexico: posadas and their customs, the nativity scene, Christmas Eve dinner, the sweets and drinks of the season, villancicos and other Christmas songs, decorations, presents, films, characters and sayings.",
+			"theme": "navidad",
+			"date": "2026-12-25",
+			"promptVersion": "v1",
+			"promptSha256": "89e2e62e7fa1550d5d1eb290d902642c0bef008808934f7358f926ab76ba84be"
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 90,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 13711,
+			"cacheReadInputTokens": 5280,
+			"cacheCreationInputTokens": 14990
+		},
+		"costUsd": 0.395221,
+		"latencyMs": 115857
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T05:19:02.690Z",
+			"finishedAt": "2026-12-24T05:20:58.564Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 10295,
+					"cacheReadInputTokens": 1058,
+					"cacheCreationInputTokens": 7978
+				},
+				"costUsd": 0.269944,
+				"latencyMs": 87869,
+				"requestId": "f0b0df16-76b3-4ba5-a77f-6faa7080d23d",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"Reina",
+					"Lomo",
+					"Héroe",
+					"Cometa",
+					"Envuelto",
+					"Trueno",
+					"Carpintero",
+					"Bacalao",
+					"Mesón",
+					"Pierna",
+					"Cupido",
+					"Dios",
+					"Relámpago",
+					"Prodigio",
+					"Romeritos",
+					"Tunante"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Platos fuertes de la cena de Nochebuena",
+						"mechanic": "Categoría semántica",
+						"words": [
+							"Romeritos",
+							"Bacalao",
+							"Pierna",
+							"Lomo"
+						],
+						"explanation": "Cuatro clásicos de la mesa del 24: romeritos con mole, bacalao a la vizcaína, pierna al horno y lomo relleno o en salsa."
+					},
+					{
+						"difficulty": "green",
+						"category": "Se cantan al pedir posada",
+						"mechanic": "Referencia cultural: palabras de la letra tradicional",
+						"words": [
+							"Mesón",
+							"Tunante",
+							"Carpintero",
+							"Reina"
+						],
+						"explanation": "Están en los versos que se cantan ante la puerta: «Aquí no es mesón», «no sea algún tunante», «yo soy carpintero de nombre José» y «la Reina del Cielo»."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Compañeros de Rodolfo",
+						"mechanic": "Palabras comunes que también son nombres propios",
+						"words": [
+							"Cometa",
+							"Cupido",
+							"Trueno",
+							"Relámpago"
+						],
+						"explanation": "Son los nombres en español de cuatro de los renos que jalan el trineo de Santa Claus junto a Rodolfo."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Niño ___",
+						"mechanic": "Completar la expresión",
+						"words": [
+							"Dios",
+							"Héroe",
+							"Envuelto",
+							"Prodigio"
+						],
+						"explanation": "El Niño Dios que se arrulla en Nochebuena, un Niño Héroe de Chapultepec, el niño envuelto (el pastel enrollado) y un niño prodigio."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Se ven en el cielo",
+						"words": [
+							"Cometa",
+							"Trueno",
+							"Relámpago"
+						],
+						"type": "near-miss",
+						"explanation": "Los tres evocan el cielo o una tormenta, pero no hay un cuarto fenómeno. El que falta es Cupido, y obliga a leerlos como nombres de renos."
+					},
+					{
+						"apparentCategory": "Mitología",
+						"words": [
+							"Dios",
+							"Héroe",
+							"Cupido"
+						],
+						"type": "near-miss",
+						"explanation": "Suenan a leyenda griega o romana, pero no hay un cuarto personaje mitológico. Cupido es un reno; Dios y Héroe completan «Niño ___»."
+					},
+					{
+						"apparentCategory": "En el portal de Belén",
+						"words": [
+							"Carpintero",
+							"Reina",
+							"Dios",
+							"Cometa"
+						],
+						"type": "false-group",
+						"explanation": "Parecen José, María, el Niño y el astro que guio a los Reyes. Si se eligen juntas, Mesón y Tunante se quedan sin las otras dos palabras que necesitan, y los renos y «Niño ___» quedan con tres cada uno."
+					},
+					{
+						"apparentCategory": "Se cantan al pedir posada",
+						"words": [
+							"Dios"
+						],
+						"type": "ambiguous",
+						"explanation": "También aparece en algunos versos de despedida de la posada («Dios pague, señores»), pero no puede moverse: Mesón, Tunante, Carpintero y Reina ya llenan ese grupo y ninguna completa «Niño ___»."
+					},
+					{
+						"apparentCategory": "El portal de Belén o fenómenos del cielo",
+						"words": [
+							"Cometa"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser el astro de Belén, un cuerpo celeste o un juguete, pero aquí es un reno."
+					},
+					{
+						"apparentCategory": "Personajes de la mitología",
+						"words": [
+							"Cupido"
+						],
+						"type": "ambiguous",
+						"explanation": "Se piensa primero en el dios del amor, pero es uno de los renos de Santa."
+					},
+					{
+						"apparentCategory": "Oficios o personajes del nacimiento",
+						"words": [
+							"Carpintero"
+						],
+						"type": "ambiguous",
+						"explanation": "Remite a un oficio, a un pájaro o a la figura de José en el nacimiento; aquí cuenta porque se canta al pedir posada."
+					},
+					{
+						"apparentCategory": "Regalos o tamales",
+						"words": [
+							"Envuelto"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece describir un regalo o un tamal, pero hay que leerlo como la segunda mitad de «niño envuelto»."
+					},
+					{
+						"apparentCategory": "Lugares para cenar",
+						"words": [
+							"Mesón"
+						],
+						"type": "red-herring",
+						"explanation": "Hace pensar en un restaurante y se acerca a los platos de la cena, pero viene del verso «Aquí no es mesón»."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.92,
+					"editorialNotes": "Se probaron las 16 palabras contra las cuatro categorías. Solo Dios cumple una segunda, porque aparece en versos finales de la posada, pero no puede intercambiarse: ninguna de las cuatro palabras de ese grupo forma una expresión con «Niño ___». Los platos fuertes y los renos no admiten otras entradas. Cada grupo tiene su propio ángulo: comida, letra de una canción, personajes y expresiones. No se usan palabras de rompecabezas anteriores. Los nombres de los renos pueden variar según la traducción; se eligieron cuatro de los más difundidos en español."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": [],
+				"warnings": []
+			},
+			"boardSeed": "conexiones:29:1",
+			"board": [
+				"Romeritos",
+				"Héroe",
+				"Relámpago",
+				"Bacalao",
+				"Reina",
+				"Cupido",
+				"Envuelto",
+				"Trueno",
+				"Tunante",
+				"Cometa",
+				"Lomo",
+				"Carpintero",
+				"Mesón",
+				"Dios",
+				"Prodigio",
+				"Pierna"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2009,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 766
+				},
+				"costUsd": 0.046727,
+				"latencyMs": 15663,
+				"requestId": "5fdae2f1-6cc7-4297-aa69-cb8e186d9a3e",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"ROMERITOS",
+							"BACALAO",
+							"LOMO",
+							"PIERNA"
+						],
+						"category": "Platillos de la cena navideña mexicana",
+						"explanation": "Romeritos, bacalao a la vizcaína, lomo y pierna (de cerdo) son platos fuertes típicos de Nochebuena en México.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"RELÁMPAGO",
+							"CUPIDO",
+							"TRUENO",
+							"COMETA"
+						],
+						"category": "Renos de Santa Claus",
+						"explanation": "Nombres en español de los renos Blitzen, Cupid, Donner y Comet.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"HÉROE",
+							"ENVUELTO",
+							"DIOS",
+							"PRODIGIO"
+						],
+						"category": "Niño ___",
+						"explanation": "Niño Héroe (de Chapultepec), niño envuelto (platillo o pan enrollado), Niño Dios y niño prodigio.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"REINA",
+							"TUNANTE",
+							"CARPINTERO",
+							"MESÓN"
+						],
+						"category": "Palabras de la letanía para pedir posada",
+						"explanation": "Aparecen en los versos tradicionales: «no sea algún tunante», «aquí no es mesón», «soy carpintero de nombre José» y «es Reina del Cielo».",
+						"confidence": 0.94,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.96,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"DIOS",
+							"REINA",
+							"CARPINTERO",
+							"MESÓN"
+						],
+						"apparentCategory": "Nacimiento de Jesús / letanía de las posadas",
+						"whyRejected": "DIOS también aparece en la letanía («el Dios de los cielos»), pero se necesita para «Niño ___», y TUNANTE solo encaja en la letanía."
+					},
+					{
+						"words": [
+							"ROMERITOS",
+							"BACALAO",
+							"LOMO",
+							"PIERNA",
+							"ENVUELTO"
+						],
+						"apparentCategory": "Comida",
+						"whyRejected": "«Niño envuelto» es un alimento, pero ENVUELTO por sí solo no lo es; completa «Niño ___»."
+					},
+					{
+						"words": [
+							"RELÁMPAGO",
+							"TRUENO",
+							"COMETA"
+						],
+						"apparentCategory": "Fenómenos del cielo",
+						"whyRejected": "No hay un cuarto elemento; con CUPIDO forman el grupo de los renos."
+					},
+					{
+						"words": [
+							"CUPIDO",
+							"DIOS",
+							"HÉROE"
+						],
+						"apparentCategory": "Mitología",
+						"whyRejected": "Solo hay tres candidatos claros, y mezcla un nombre propio con sustantivos genéricos."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "TUNANTE",
+						"reason": "Poco usada en el habla cotidiana, aunque muy reconocible en México por los versos de las posadas."
+					}
+				],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"HÉROE"
+						],
+						"reason": "«Niño Héroe» es válido, pero lo habitual es el plural «Niños Héroes»."
+					}
+				],
+				"invalidCategories": [],
+				"notes": "Partición única y sólida. La única ambigüedad real es DIOS, que también figura en la letanía, pero los demás grupos la resuelven. Los romeritos y la letanía favorecen a jugadores mexicanos, y los nombres de los renos varían según la traducción."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Platos fuertes de la cena de Nochebuena",
+						"solverCategory": "Platillos de la cena navideña mexicana",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Compañeros de Rodolfo",
+						"solverCategory": "Renos de Santa Claus",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Niño ___",
+						"solverCategory": "Niño ___",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "green",
+						"category": "Se cantan al pedir posada",
+						"solverCategory": "Palabras de la letanía para pedir posada",
+						"solverConfidence": 0.94,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "purple",
+						"words": [
+							"HÉROE"
+						],
+						"reason": "«Niño Héroe» es válido, pero lo habitual es el plural «Niños Héroes»."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "green",
+						"words": [
+							"TUNANTE"
+						],
+						"reason": "Poco usada en el habla cotidiana, aunque muy reconocible en México por los versos de las posadas."
+					}
+				],
+				"solverConfidence": 0.96,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1407,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 6246
+				},
+				"costUsd": 0.07855,
+				"latencyMs": 12325,
+				"requestId": "d288d15c-1a9a-4203-8a53-c92be1280d4e",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 91,
+					"solutionUniqueness": 95,
+					"misdirectionQuality": 83,
+					"categoryOriginality": 88,
+					"difficultyProgression": 84,
+					"vocabularyAccessibility": 90
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Strong puzzle; all four groups can stay. The blind solver recovered the exact partition, and no alternative complete solution is defensible.\n\nVerified:\n- Green: «Aquí no es mesón», «no sea algún tunante», «carpintero de nombre José» and «Reina del Cielo» all belong to the traditional posada verses. \"Tunante\" is rare in daily speech but instantly recognizable from the song, so it is fair here.\n- Uniqueness: \"Dios\" also satisfies green as worded. It appears in the main verses too («el Dios de los cielos»), not only in the farewell ones as the designer states; correct that note. It cannot move, because none of \"Mesón\", \"Tunante\", \"Carpintero\" or \"Reina\" completes «Niño ___».\n\nOptional polish:\n1. Purple: \"Héroe\" is the weakest entry, since people normally say the plural «Niños Héroes». The singular is valid and recognizable, so this is not a defect. Any replacement must complete «Niño ___» as a fixed expression, and removing \"Héroe\" would also cost the mythology trio (\"Dios\", \"Héroe\", \"Cupido\").\n2. Purple's link to the subject rests mainly on \"Dios\"; \"Héroe\" and \"Prodigio\" are not seasonal. This is acceptable for a fill-in group.\n3. Progression: the reindeer group may fall before green, because \"Cupido\" next to \"Trueno\" and \"Relámpago\" gives it away once the theme is known. The solver rated it easier than the posada verses. Consider swapping the green and blue labels only if the tier's rules on group types allow it.\n\nMisdirection meets the medium brief: two near-miss trios (sky and mythology), a plausible Nativity false group (\"Carpintero\", \"Reina\", \"Dios\", \"Cometa\") and a real change of reading for \"Envuelto\". The interference is spread across green, blue and purple."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 91,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 83,
+					"categoryOriginality": 88,
+					"difficultyProgression": 84,
+					"vocabularyAccessibility": 90
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 90,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 13711,
+				"cacheReadInputTokens": 5280,
+				"cacheCreationInputTokens": 14990
+			},
+			"costUsd": 0.395221,
+			"latencyMs": 115857
+		}
+	]
+}
