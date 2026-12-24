@@ -19,7 +19,7 @@ Open `/conexiones/`. The nav link `Hoy` returns here. For a lock, open `/conexio
 
 ## Driving it with Playwright
 
-`pnpm smoke days`. `dailyPuzzlesJourney` pins every kind of day; `lockedJourney` opens each locked link both ways (its own page and `404.html`) and compares all built pages: with their numbers taken out, only two may differ, text and pictograms; `midnightJourney` starts seconds before midnight on a locked page, the home page and the archive; `timeZoneJourney` uses four `timezoneId`s; `daySwitchJourney` plays through the switch.
+`pnpm smoke days`. `dailyPuzzlesJourney` pins every kind of day; `lockedJourney` opens each locked link both ways (its own page and `404.html`) and compares all built pages: with their numbers taken out, only two may differ, text and pictograms; `midnightJourney` starts seconds before midnight on a locked page, the home page and the archive; `lateWinJourney` wins a day's second puzzle at 00:02, which still counts for that day; `timeZoneJourney` uses four `timezoneId`s; `daySwitchJourney` plays through the switch, and the focus follows to the new heading.
 
 ## Gotchas
 

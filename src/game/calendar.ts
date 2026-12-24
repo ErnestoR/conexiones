@@ -3,6 +3,10 @@ import { dateOf, dayOf } from "./daily.ts";
 /** A calendar month, written `2026-12`. */
 export type Month = string;
 
+export function isMonth(value: unknown): value is Month {
+	return typeof value === "string" && /^\d{4}-(0[1-9]|1[0-2])$/.test(value);
+}
+
 export function monthOf(date: string): Month {
 	return date.slice(0, 7);
 }

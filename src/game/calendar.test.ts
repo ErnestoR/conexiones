@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
 	dayName,
+	isMonth,
 	longDayName,
 	monthName,
 	monthOf,
@@ -9,6 +10,13 @@ import {
 } from "./calendar";
 
 describe("a month", () => {
+	it("is a year and one of its twelve months", () => {
+		for (const month of ["2026-12", "2027-01", "2027-10"])
+			expect(isMonth(month)).toBe(true);
+		for (const wrong of ["2026-13", "2026-00", "2026-1", "2026-12-01", "", 12])
+			expect(isMonth(wrong)).toBe(false);
+	});
+
 	it("starts its weeks on Sunday and leaves other months' days out", () => {
 		const december = weeksOf("2026-12");
 		expect(december[0]).toEqual([

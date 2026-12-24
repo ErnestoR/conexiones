@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Game } from "~/components/Game";
 import { LockedPuzzle } from "~/components/LockedPuzzle";
 import { Skeleton } from "~/components/Skeleton";
+import { useHeadingFocus } from "~/components/useHeadingFocus";
 import { useDayInPlay, useToday } from "~/components/useToday";
 import { puzzles } from "~/data/puzzles";
 import type { Puzzle } from "~/data/schema";
@@ -38,6 +39,8 @@ function Daily() {
 	const { day, catchUp } = useDayInPlay();
 	const date = currentDate(puzzles, day);
 	const newest = currentDate(puzzles, useToday());
+	const shown = `${date} ${numero}`;
+	useHeadingFocus(shown);
 	if (date === undefined) {
 		const [next] = [...puzzles].sort((a, b) => a.date.localeCompare(b.date));
 		return next ? (
@@ -67,9 +70,9 @@ function Daily() {
 			{/* A number of another day, left in the URL overnight, is ignored. */}
 			<DailyGame
 				asked={ofDay.find(({ id }) => id === numero)}
-				isToday={dayOf(date) === day}
-				key={`${date} ${numero}`}
+				key={shown}
 				ofDay={ofDay}
+				today={day}
 			/>
 		</>
 	);
@@ -78,15 +81,17 @@ function Daily() {
 function DailyGame({
 	asked,
 	ofDay,
-	isToday,
+	today,
 }: {
 	asked: Puzzle | undefined;
 	ofDay: readonly Puzzle[];
-	isToday: boolean;
+	/** The day in play, which midnight does not change. */
+	today: number;
 }) {
 	// Chosen once: finishing a puzzle does not take its board away.
 	const [puzzle] = useState(() => asked ?? firstUnfinished(ofDay));
 	if (!puzzle) return null;
+	const isToday = dayOf(puzzle.date) === today;
 	return (
 		<Game
 			heading={
@@ -104,6 +109,7 @@ function DailyGame({
 				)
 			}
 			puzzle={puzzle}
+			today={today}
 		/>
 	);
 }

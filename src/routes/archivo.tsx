@@ -26,14 +26,16 @@ import {
 	filterPuzzles,
 	randomPuzzle,
 } from "~/game/archive";
+import { isMonth } from "~/game/calendar";
 import { dateOf, isOpen } from "~/game/daily";
 import { type Progress, progressOf } from "~/game/progress";
 
 export const Route = createFileRoute("/archivo")({
-	// An unknown filter validates to no key at all; an unknown month shows the current one.
+	// The router puts back what the URL had for a key that is left out, so a
+	// wrong month is undefined, which shows the current one.
 	validateSearch: (search): ArchiveSearch => ({
 		...archiveSearch(archiveFilter(search)),
-		...(typeof search.mes === "string" ? { mes: search.mes } : {}),
+		mes: isMonth(search.mes) ? search.mes : undefined,
 	}),
 	head: () => ({ meta: [{ title: "Conexiones · Archivo" }] }),
 	component: Archive,

@@ -2,6 +2,7 @@ import { ClientOnly, createFileRoute, notFound } from "@tanstack/react-router";
 import { Game } from "~/components/Game";
 import { LockedPuzzle } from "~/components/LockedPuzzle";
 import { Skeleton } from "~/components/Skeleton";
+import { useHeadingFocus } from "~/components/useHeadingFocus";
 import { useToday } from "~/components/useToday";
 import { puzzleOf, puzzles } from "~/data/puzzles";
 import type { Puzzle } from "~/data/schema";
@@ -46,6 +47,7 @@ export const Route = createFileRoute("/rompecabezas/$id")({
 
 function PuzzlePage() {
 	const puzzle = puzzleOf(Route.useLoaderData().id);
+	useHeadingFocus(puzzle?.id);
 	return (
 		<main className="mx-auto max-w-lg px-4 py-4">
 			<ClientOnly fallback={<Skeleton />}>

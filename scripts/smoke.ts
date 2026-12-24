@@ -312,6 +312,7 @@ const PARTS = {
 		dailyPuzzlesJourney,
 		lockedJourney,
 		midnightJourney,
+		lateWinJourney,
 		timeZoneJourney,
 		daySwitchJourney,
 		calendarJourney,
@@ -1642,6 +1643,66 @@ async function midnightJourney(browser: Browser) {
 	console.log("✔ puzzles open at midnight with the page open");
 }
 
+/** A player who goes on with a day's puzzles after midnight still wins that day: the page says it is that day's, and the streak agrees. */
+async function lateWinJourney(browser: Browser) {
+	const date = dates.find(
+		(d) => dates.includes(dateOf(dayOf(d) + 1)) && puzzlesFor(dayOf(d))[1],
+	);
+	if (!date) {
+		console.log("· no two days in a row to win late in; not exercised");
+		return;
+	}
+	const day = dayOf(date);
+	const [lost, won] = puzzlesFor(day) as [Puzzle, Puzzle];
+	const context = await browser.newContext({
+		viewport: PHONE,
+		reducedMotion: "reduce",
+	});
+	const page = watched(await context.newPage());
+	const midnight = midnightOf(day + 1).getTime();
+	await page.clock.setFixedTime(midnight - 10 * 60_000);
+	await page.goto(`${ORIGIN}${BASE}/`);
+	await page.evaluate(
+		(entries) => {
+			for (const [key, value] of entries) localStorage.setItem(key, value);
+		},
+		[
+			...savedGame(lost, "lost"),
+			[
+				"conexiones:stats",
+				JSON.stringify({
+					v: 1,
+					played: 5,
+					won: 4,
+					currentStreak: 0,
+					maxStreak: 3,
+					lastWonDay: null,
+				}),
+			] as [string, string],
+		],
+	);
+	await page.goto(`${ORIGIN}${BASE}/?numero=${lost.id}`);
+	const dialog = page.getByRole("dialog");
+	const next = dialog.getByRole("link", {
+		name: `Siguiente: ${typeName(won)}`,
+	});
+	await next.waitFor();
+	await page.clock.setFixedTime(midnight + 2 * 60_000);
+	await next.click();
+	await page
+		.getByRole("heading", { name: `Rompecabezas de hoy · #${won.id}` })
+		.waitFor();
+	await solveAll(page, won);
+	await dialog.waitFor();
+	const numbers = (await dialog.locator("dd").allTextContents()).join(" ");
+	expect(
+		numbers === "6 5 1 3",
+		`a win of ${date}'s puzzles just after midnight should count for that day, got ${numbers}`,
+	);
+	console.log("✔ a win just after midnight counts for the day on the page");
+	await context.close();
+}
+
 /** A day begins at the player's own midnight, not at one instant for everybody. */
 async function timeZoneJourney(browser: Browser) {
 	const opening = puzzlesFor(lastDay)[0] as Puzzle;
@@ -1678,6 +1739,16 @@ async function timeZoneJourney(browser: Browser) {
 		}),
 	);
 	console.log("✔ a day begins at each player's own midnight (4 time zones)");
+}
+
+/** The board that a link swapped took the link with it: the focus goes to the new puzzle's heading, where a screen reader goes on. */
+async function untilFocused(page: Page, p: Puzzle, when: string) {
+	const heading = page.locator("h1:focus");
+	await untilCount(heading, 1, `the focused heading ${when}`);
+	expect(
+		new RegExp(`#${p.id}$`).test((await heading.textContent()) ?? ""),
+		`the focus should be on #${p.id}'s heading ${when}`,
+	);
 }
 
 /** The day with the most puzzles, from the home page: from one to the next, and back to the first that is not finished. */
@@ -1729,6 +1800,7 @@ async function daySwitchJourney(browser: Browser) {
 	await links.nth(1).focus();
 	await page.keyboard.press("Enter");
 	await dailyHeading(page, second.id).waitFor();
+	await untilFocused(page, second, "after the switch");
 	expect(
 		new URL(page.url()).searchParams.get("numero") === String(second.id),
 		"the URL should keep the puzzle on the board",
@@ -1741,12 +1813,23 @@ async function daySwitchJourney(browser: Browser) {
 		.getByRole("link", { name: `Siguiente: ${typeName(second)}` })
 		.click();
 	await dailyHeading(page, second.id).waitFor();
+	await untilFocused(page, second, "after `Siguiente`");
 	expect(
 		(await links.first().textContent()) === `${typeName(first)}, Resuelto`,
 		"the switch should say which ones are solved",
 	);
 	await page.goto(`${ORIGIN}${BASE}/`);
 	await dailyHeading(page, second.id).waitFor();
+	expect(
+		await page.evaluate(() => document.activeElement === document.body),
+		"opening the page should not move the focus",
+	);
+	// The same on the puzzles' own pages.
+	await page.goto(`${ORIGIN}${BASE}/rompecabezas/${second.id}`);
+	await links.first().focus();
+	await page.keyboard.press("Enter");
+	await page.waitForURL(`${ORIGIN}${BASE}/rompecabezas/${first.id}`);
+	await untilFocused(page, first, "on a puzzle's own page");
 	console.log(
 		`✔ the day's puzzles follow one another, from the first that is not finished (${day.length} on ${date})`,
 	);
@@ -1817,6 +1900,11 @@ async function calendarJourney(browser: Browser) {
 	);
 	await page.reload();
 	await page.getByRole("table", { name: monthName(last) }).waitFor();
+	// A month that does not exist is no month: the current one shows.
+	for (const wrong of ["2026-13", "2026-1", "2027-00", "nada"]) {
+		await page.goto(`${ORIGIN}${BASE}/archivo?mes=${wrong}`);
+		await calendarDay(page, dateOf(today)).waitFor();
+	}
 
 	// A tap leads to that day's puzzles; today's are on the home page.
 	await page.goto(`${ORIGIN}${BASE}/archivo?mes=${first}`);

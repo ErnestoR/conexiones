@@ -8,7 +8,7 @@ import {
 import { flushSync } from "react-dom";
 import { puzzles } from "~/data/puzzles";
 import { type Group, type Puzzle, pictogramLabels } from "~/data/schema";
-import { dayNumber, puzzlesOn, type StreakDay, streakDay } from "~/game/daily";
+import { dayNumber, puzzlesOn, streakDay } from "~/game/daily";
 import {
 	board,
 	clearSelection,
@@ -65,6 +65,8 @@ interface GameProps {
 	note?: ReactNode;
 	/** On the home page, which keeps showing the daily puzzles when the player goes to another of them. */
 	home?: boolean;
+	/** The day the page says it is, which can be over: a win after midnight still belongs to it. */
+	today?: number;
 }
 
 const TOAST_MS = 1800;
@@ -82,7 +84,13 @@ interface Collapse {
 	kind: "solve" | "reveal";
 }
 
-export function Game({ puzzle, heading, note, home = false }: GameProps) {
+export function Game({
+	puzzle,
+	heading,
+	note,
+	home = false,
+	today,
+}: GameProps) {
 	const [state, setState] = useState<GameState>(() => createGame(puzzle));
 	const [loaded, setLoaded] = useState(false);
 	const [toast, setToast] = useState<string | null>(null);
@@ -108,7 +116,9 @@ export function Game({ puzzle, heading, note, home = false }: GameProps) {
 	const [saved] = useState(
 		() => new Map(day.map((p) => [p.id, progressOf(p)] as const)),
 	);
-	const streak = useRef<StreakDay | null>(null);
+	const [streak] = useState(() =>
+		streakDay(puzzles, puzzle, today ?? dayNumber()),
+	);
 	const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
 	const winSound = useRef<WinSound | null>(null);
 	const tipPanel = useRef<HTMLDivElement>(null);
@@ -131,11 +141,9 @@ export function Game({ puzzle, heading, note, home = false }: GameProps) {
 		[later],
 	);
 
-	// Everything that reads the browser happens after hydration: saved progress,
-	// stats, the sound switch, and whether this is one of today's puzzles (which
-	// depends on the local date).
+	// Reading what is saved happens after hydration: progress, stats and the
+	// sound switch.
 	useEffect(() => {
-		streak.current = streakDay(puzzles, puzzle, dayNumber());
 		const saved = loadGame(puzzle.id);
 		// Another puzzle's save is ignored whole, `recorded` included: this game still has to count.
 		if (saved && savedGameFits(puzzle, saved)) {
@@ -186,14 +194,14 @@ export function Game({ puzzle, heading, note, home = false }: GameProps) {
 				);
 				const next = recordResult(loadStats(), {
 					won: status(final) === "won",
-					daily: streak.current && { ...streak.current, over },
+					daily: streak && { ...streak, over },
 				});
 				saveStats(next);
 				setStats(next);
 				save(final);
 			}
 		},
-		[save, day, puzzle.id],
+		[save, day, streak, puzzle.id],
 	);
 
 	/** Readies a fresh win sound, silencing the one before. Only inside a tap (see `openWinSound`). */
@@ -367,7 +375,9 @@ export function Game({ puzzle, heading, note, home = false }: GameProps) {
 		<div className="flex flex-col gap-4">
 			<div className="text-center">
 				<div className="flex flex-wrap items-center justify-center gap-x-2">
-					<h1 className="text-lg font-bold">{heading}</h1>
+					<h1 className="text-lg font-bold" tabIndex={-1}>
+						{heading}
+					</h1>
 					<DifficultyIndicator
 						showLabel
 						tier={puzzle.difficulty}
