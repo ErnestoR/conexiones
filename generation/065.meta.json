@@ -1,0 +1,551 @@
+{
+	"id": 65,
+	"createdAt": "2026-12-24T18:41:28.127Z",
+	"runId": "2026-12-24T18-39-40Z-qua3",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 12584,
+			"cacheReadInputTokens": 8413,
+			"cacheCreationInputTokens": 9583
+		},
+		"costUsd": 0.33005,
+		"latencyMs": 107480
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T18:39:40.620Z",
+			"finishedAt": "2026-12-24T18:41:11.332Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 9356,
+					"cacheReadInputTokens": 3912,
+					"cacheCreationInputTokens": 7692
+				},
+				"costUsd": 0.249446,
+				"latencyMs": 79385,
+				"requestId": "af347933-8b57-4eb7-a6c1-0efb5ead6b6a",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"Algodón",
+					"Secretos",
+					"Seda",
+					"Cama",
+					"Lino",
+					"Trampa",
+					"Gasa",
+					"Reposo",
+					"Vendas",
+					"Rencor",
+					"Ropa",
+					"Mezclilla",
+					"Puente",
+					"Terciopelo",
+					"Luto",
+					"Alcohol"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Telas",
+						"mechanic": "Categoría semántica",
+						"words": [
+							"Seda",
+							"Lino",
+							"Mezclilla",
+							"Terciopelo"
+						],
+						"explanation": "Las cuatro son telas. Algodón y Gasa también lo son, pero hacen falta en otro grupo."
+					},
+					{
+						"difficulty": "green",
+						"category": "En el botiquín de primeros auxilios",
+						"mechanic": "Objetos que comparten un contexto",
+						"words": [
+							"Algodón",
+							"Gasa",
+							"Alcohol",
+							"Vendas"
+						],
+						"explanation": "Todo esto se guarda en un botiquín para limpiar y cubrir heridas."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Guardar ___",
+						"mechanic": "Completar la expresión",
+						"words": [
+							"Reposo",
+							"Luto",
+							"Rencor",
+							"Secretos"
+						],
+						"explanation": "Guardar reposo, guardar luto, guardar rencor y guardar secretos: nada de esto se mete en un cajón."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Se tienden",
+						"mechanic": "Distintos sentidos de un mismo verbo",
+						"words": [
+							"Cama",
+							"Ropa",
+							"Trampa",
+							"Puente"
+						],
+						"explanation": "Se tiende la cama al levantarse, se tiende la ropa al sol, se tiende una trampa al enemigo y se tiende un puente entre dos orillas o entre dos personas."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Telas",
+						"words": [
+							"Seda",
+							"Lino",
+							"Algodón",
+							"Gasa"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro son telas de verdad, pero si se eligen juntas, el botiquín se queda solo con Alcohol y Vendas."
+					},
+					{
+						"apparentCategory": "Suave como…",
+						"words": [
+							"Seda",
+							"Algodón",
+							"Terciopelo"
+						],
+						"type": "near-miss",
+						"explanation": "Los tres son ejemplos clásicos de suavidad, pero no hay un cuarto claro y Algodón va en el botiquín."
+					},
+					{
+						"apparentCategory": "Ingredientes de telenovela",
+						"words": [
+							"Secretos",
+							"Rencor",
+							"Trampa"
+						],
+						"type": "near-miss",
+						"explanation": "Suenan a drama e intriga, pero falta un cuarto claro: dos se guardan y la otra se tiende."
+					},
+					{
+						"apparentCategory": "Para recuperarse de una lesión",
+						"words": [
+							"Reposo",
+							"Cama",
+							"Vendas"
+						],
+						"type": "red-herring",
+						"explanation": "Parecen indicaciones del doctor, pero cada palabra pertenece a un grupo distinto."
+					},
+					{
+						"apparentCategory": "Telas o botiquín",
+						"words": [
+							"Algodón"
+						],
+						"type": "ambiguous",
+						"explanation": "Es una tela muy común, pero también sirve para limpiar heridas."
+					},
+					{
+						"apparentCategory": "Telas o botiquín",
+						"words": [
+							"Gasa"
+						],
+						"type": "ambiguous",
+						"explanation": "Es una tela ligera para vestidos y también un material de curación."
+					},
+					{
+						"apparentCategory": "Guardar ___ o se tienden",
+						"words": [
+							"Cama"
+						],
+						"type": "ambiguous",
+						"explanation": "«Guardar cama» es una expresión real, pero la cama hace falta entre las cosas que se tienden."
+					},
+					{
+						"apparentCategory": "Guardar ___ o se tienden",
+						"words": [
+							"Ropa"
+						],
+						"type": "ambiguous",
+						"explanation": "La ropa se guarda en el clóset y hace pensar en telas, pero aquí importa que se tiende."
+					},
+					{
+						"apparentCategory": "Construcciones",
+						"words": [
+							"Puente"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece una obra de ingeniería suelta; hay que leerla junto al verbo de la expresión «tender un puente»."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "Hay seis telas posibles, pero el botiquín solo se completa con Algodón, Gasa, Alcohol y Vendas, lo que fija el grupo amarillo. Cama y Ropa también se pueden guardar, pero Trampa y Puente solo encuentran compañía con ellas en «se tienden»; así, Reposo, Luto, Rencor y Secretos quedan en «Guardar ___». Cama, Trampa y Puente también funcionan con «hacer», pero eso lleva al mismo grupo y no crea otra solución. Solo Ropa aparece en la lista de palabras ya usadas."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:64:1",
+			"board": [
+				"Terciopelo",
+				"Reposo",
+				"Vendas",
+				"Luto",
+				"Puente",
+				"Gasa",
+				"Seda",
+				"Alcohol",
+				"Secretos",
+				"Lino",
+				"Cama",
+				"Algodón",
+				"Ropa",
+				"Mezclilla",
+				"Rencor",
+				"Trampa"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1465,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 740
+				},
+				"costUsd": 0.035639,
+				"latencyMs": 11302,
+				"requestId": "5e83474f-5ef8-4017-bbf1-257d8163e233",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"TERCIOPELO",
+							"SEDA",
+							"LINO",
+							"MEZCLILLA"
+						],
+						"category": "Telas",
+						"explanation": "Tipos de tela usados para confeccionar ropa.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"VENDAS",
+							"GASA",
+							"ALCOHOL",
+							"ALGODÓN"
+						],
+						"category": "Artículos de botiquín",
+						"explanation": "Materiales de curación que se guardan en un botiquín de primeros auxilios.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"REPOSO",
+							"LUTO",
+							"SECRETOS",
+							"RENCOR"
+						],
+						"category": "Guardar ___",
+						"explanation": "Completan expresiones con el verbo «guardar»: guardar reposo, guardar luto, guardar secretos, guardar rencor.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"PUENTE",
+							"CAMA",
+							"ROPA",
+							"TRAMPA"
+						],
+						"category": "Tender ___",
+						"explanation": "Completan expresiones con el verbo «tender»: tender un puente, tender la cama, tender la ropa, tender una trampa.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"GASA",
+							"ALGODÓN",
+							"SEDA",
+							"LINO"
+						],
+						"apparentCategory": "Telas",
+						"whyRejected": "GASA y ALGODÓN también son telas (hay seis candidatas), pero el botiquín solo se completa con ambas junto a VENDAS y ALCOHOL."
+					},
+					{
+						"words": [
+							"CAMA",
+							"REPOSO",
+							"LUTO",
+							"RENCOR"
+						],
+						"apparentCategory": "Guardar ___",
+						"whyRejected": "«Guardar cama» es una expresión válida, pero CAMA es necesaria para «tender», que solo tiene cuatro candidatas."
+					},
+					{
+						"words": [
+							"ROPA",
+							"SECRETOS",
+							"RENCOR",
+							"LUTO"
+						],
+						"apparentCategory": "Guardar ___",
+						"whyRejected": "«Guardar la ropa» es posible, pero es un uso literal, y ROPA es necesaria para «tender»."
+					},
+					{
+						"words": [
+							"CAMA",
+							"REPOSO",
+							"VENDAS",
+							"ALCOHOL"
+						],
+						"apparentCategory": "Enfermedad o convalecencia",
+						"whyRejected": "Es una asociación temática vaga, sin regla precisa, y rompe los demás grupos."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Partición única: PUENTE y TRAMPA solo encajan en «tender», lo que obliga a incluir CAMA y ROPA; VENDAS y ALCOHOL obligan a incluir GASA y ALGODÓN. MEZCLILLA es término mexicano (denim o jean en otros países), y «tender la cama» es uso latinoamericano; ambos son adecuados para el público indicado. Las expresiones con «tender» llevan artículo, mientras que las de «guardar» no lo necesitan."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Telas",
+						"solverCategory": "Telas",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "En el botiquín de primeros auxilios",
+						"solverCategory": "Artículos de botiquín",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Guardar ___",
+						"solverCategory": "Guardar ___",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Se tienden",
+						"solverCategory": "Tender ___",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 10821,
+				"cacheReadInputTokens": 5966,
+				"cacheCreationInputTokens": 8432
+			},
+			"costUsd": 0.285085,
+			"latencyMs": 90687
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1763,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1151
+					},
+					"costUsd": 0.044965,
+					"latencyMs": 16793,
+					"requestId": "13500b0f-4eee-4084-b1a1-e4145da663c2",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Quedan muy bien en un saco, pero no te curan un raspón."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Salen al rescate cuando alguien se cae de la bici."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Nadie los puede tocar, pero el verbo que les falta hace pensar en un cajón."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Comparten un verbo que lo mismo sirve en la azotea que sobre un río."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1763,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1151
+		},
+		"costUsd": 0.044965,
+		"latencyMs": 16793
+	}
+}

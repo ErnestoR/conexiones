@@ -1,0 +1,685 @@
+{
+	"id": 69,
+	"createdAt": "2026-12-24T18:45:20.782Z",
+	"runId": "2026-12-24T18-42-33Z-mkjv",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "fa1a5846b0c718ca8e4cec0bfe7b9cb80ab109f543ffd874c12c46be80b5e3d1"
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 96.3,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 19129,
+			"cacheReadInputTokens": 12242,
+			"cacheCreationInputTokens": 10189
+		},
+		"costUsd": 0.466572,
+		"latencyMs": 167269
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T18:42:33.488Z",
+			"finishedAt": "2026-12-24T18:45:04.448Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 16142,
+					"cacheReadInputTokens": 5294,
+					"cacheCreationInputTokens": 5826
+				},
+				"costUsd": 0.370515,
+				"latencyMs": 139854,
+				"requestId": "4aae3b03-277f-494f-bcb1-5a09e0c6a96b",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"🐌",
+					"🐝",
+					"🦓",
+					"🍄",
+					"🐼",
+					"🐛",
+					"🎭",
+					"💉",
+					"🪳",
+					"🎹",
+					"🦟",
+					"🐇",
+					"🌶",
+					"🪲",
+					"🫖",
+					"🐧"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Son en blanco y negro",
+						"mechanic": "Atributo visual compartido",
+						"words": [
+							"🦓",
+							"🐼",
+							"🐧",
+							"🎹"
+						],
+						"explanation": "La cebra, el panda, el pingüino y las teclas del piano combinan blanco y negro. Tres son animales; el piano obliga a fijarse en los colores y no en la especie."
+					},
+					{
+						"difficulty": "green",
+						"category": "En el País de las Maravillas",
+						"mechanic": "Referencia cultural: el mundo de Alicia",
+						"words": [
+							"🐇",
+							"🫖",
+							"🐛",
+							"🍄"
+						],
+						"explanation": "Alicia sigue al conejo blanco, se sienta a una fiesta de té con su tetera y platica con la oruga, que está sobre un hongo. También valen los nombres gusano (oruga) y champiñón o seta (hongo)."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Te pican, cada uno a su manera",
+						"mechanic": "Distintos sentidos del verbo picar",
+						"words": [
+							"🐝",
+							"🦟",
+							"🌶",
+							"💉"
+						],
+						"explanation": "La abeja pica con el aguijón, el mosquito pica para chupar sangre, el chile pica en la lengua y la jeringa (o inyección) pica en el brazo."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Su nombre esconde la palabra CARA",
+						"mechanic": "Palabra oculta dentro del nombre en español",
+						"words": [
+							"🐌",
+							"🪳",
+							"🪲",
+							"🎭"
+						],
+						"explanation": "Los cuatro nombres llevan CARA, con las letras seguidas: CARAcol, cuCARAcha, esCARAbajo y másCARAs. Funciona igual con máscara en singular."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Insectos",
+						"words": [
+							"🐝",
+							"🦟",
+							"🪳",
+							"🪲"
+						],
+						"type": "false-group",
+						"explanation": "Abeja, mosquito, cucaracha y escarabajo son insectos, pero juntarlos deja sin solución al chile, la jeringa, el caracol y las máscaras."
+					},
+					{
+						"apparentCategory": "Animales que no son bichos",
+						"words": [
+							"🦓",
+							"🐼",
+							"🐧",
+							"🐇"
+						],
+						"type": "false-group",
+						"explanation": "Son los únicos cuatro animales con pelo o plumas del tablero, pero el conejo pertenece al mundo de Alicia y el piano se quedaría sin grupo."
+					},
+					{
+						"apparentCategory": "Aparecen después de la lluvia",
+						"words": [
+							"🐌",
+							"🍄",
+							"🦟"
+						],
+						"type": "near-miss",
+						"explanation": "Caracol, hongo y mosquito aparecen cuando llueve, pero no hay un cuarto claro y cada uno va en un grupo distinto."
+					},
+					{
+						"apparentCategory": "Animales del zoológico",
+						"words": [
+							"🦓",
+							"🐼",
+							"🐧"
+						],
+						"type": "near-miss",
+						"explanation": "Cebra, panda y pingüino son clásicos del zoológico, pero falta el cuarto: el que completa el grupo es el piano, por sus colores."
+					},
+					{
+						"apparentCategory": "Bichos que se pasean por las plantas",
+						"words": [
+							"🐌",
+							"🐛",
+							"🪲"
+						],
+						"type": "near-miss",
+						"explanation": "Caracol, oruga y escarabajo andan entre las hojas del jardín. La abeja parece la cuarta, pero ella pica, y la oruga va con Alicia."
+					},
+					{
+						"apparentCategory": "Bichos o personajes de Alicia",
+						"words": [
+							"🐛"
+						],
+						"type": "ambiguous",
+						"explanation": "La oruga parece ir con los demás bichos, pero es un personaje que Alicia encuentra en su aventura."
+					},
+					{
+						"apparentCategory": "Animales con pelo o personajes de Alicia",
+						"words": [
+							"🐇"
+						],
+						"type": "ambiguous",
+						"explanation": "El conejo puede ir con la cebra y el panda, pero es quien lleva a Alicia al País de las Maravillas."
+					},
+					{
+						"apparentCategory": "Comida o cosas que pican",
+						"words": [
+							"🌶"
+						],
+						"type": "ambiguous",
+						"explanation": "El chile parece un ingrediente, igual que el hongo, pero lo que importa es que pica."
+					},
+					{
+						"apparentCategory": "Insectos o cosas que pican",
+						"words": [
+							"🦟"
+						],
+						"type": "ambiguous",
+						"explanation": "El mosquito es un insecto como la cucaracha y el escarabajo, pero su grupo depende de lo que te hace."
+					},
+					{
+						"apparentCategory": "Comida, jardín o mundo de Alicia",
+						"words": [
+							"🍄"
+						],
+						"type": "ambiguous",
+						"explanation": "El hongo puede ser un ingrediente o crecer en el jardín junto al caracol, pero aquí es el asiento de la oruga."
+					},
+					{
+						"apparentCategory": "Teatro y espectáculo",
+						"words": [
+							"🎭",
+							"🎹"
+						],
+						"type": "red-herring",
+						"explanation": "Las máscaras y el piano sugieren un escenario, pero no hay más piezas para ese grupo."
+					},
+					{
+						"apparentCategory": "Bichos",
+						"words": [
+							"🐌",
+							"🪳",
+							"🪲",
+							"🎭"
+						],
+						"type": "reinterpretation",
+						"explanation": "Hay que dejar de ver tres bichos y un símbolo del teatro, y leer sus nombres: todos contienen CARA."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "El tablero tiene seis bichos repartidos en tres grupos, así que agruparlos por especie no lleva a la solución. El piano, la tetera, la jeringa y las máscaras no son animales y sirven de ancla: cada uno pertenece a un solo grupo y ayuda a descartar las trampas. Se probaron las particiones que parten de insectos, animales con pelo o plumas y bichos de jardín, y todas dejan piezas sin grupo. Solo el grupo morado usa un juego estructural, y CARA aparece con las letras seguidas en los cuatro nombres. De los pictogramas de puzzles anteriores solo se repite el caracol."
+				},
+				"labels": [
+					{
+						"glyph": "🐌",
+						"label": "caracol"
+					},
+					{
+						"glyph": "🐝",
+						"label": "abeja"
+					},
+					{
+						"glyph": "🦓",
+						"label": "cebra"
+					},
+					{
+						"glyph": "🍄",
+						"label": "hongo"
+					},
+					{
+						"glyph": "🐼",
+						"label": "panda"
+					},
+					{
+						"glyph": "🐛",
+						"label": "oruga"
+					},
+					{
+						"glyph": "🎭",
+						"label": "máscaras"
+					},
+					{
+						"glyph": "💉",
+						"label": "jeringa"
+					},
+					{
+						"glyph": "🪳",
+						"label": "cucaracha"
+					},
+					{
+						"glyph": "🎹",
+						"label": "piano"
+					},
+					{
+						"glyph": "🦟",
+						"label": "mosquito"
+					},
+					{
+						"glyph": "🐇",
+						"label": "conejo"
+					},
+					{
+						"glyph": "🌶",
+						"label": "chile"
+					},
+					{
+						"glyph": "🪲",
+						"label": "escarabajo"
+					},
+					{
+						"glyph": "🫖",
+						"label": "tetera"
+					},
+					{
+						"glyph": "🐧",
+						"label": "pingüino"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:66:1",
+			"board": [
+				"🐧",
+				"🌶",
+				"🐇",
+				"🐌",
+				"🎭",
+				"🦟",
+				"🎹",
+				"🪳",
+				"🍄",
+				"🐝",
+				"🦓",
+				"💉",
+				"🫖",
+				"🐼",
+				"🐛",
+				"🪲"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1446,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 766
+				},
+				"costUsd": 0.035467,
+				"latencyMs": 11084,
+				"requestId": "73124e98-54fd-4bd5-9580-e2a2ae4f0599",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🐧",
+							"🎹",
+							"🦓",
+							"🐼"
+						],
+						"category": "Cosas en blanco y negro",
+						"explanation": "Pingüino, piano (teclado), cebra y panda se distinguen por sus colores blanco y negro.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🌶",
+							"🦟",
+							"🐝",
+							"💉"
+						],
+						"category": "Cosas que pican",
+						"explanation": "El chile pica en la boca; el mosquito, la abeja y la jeringa pican la piel.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🐇",
+							"🍄",
+							"🫖",
+							"🐛"
+						],
+						"category": "Alicia en el País de las Maravillas",
+						"explanation": "El Conejo Blanco, el hongo que cambia el tamaño, la tetera del Sombrerero y la Oruga azul.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"🐌",
+							"🎭",
+							"🪳",
+							"🪲"
+						],
+						"category": "Nombres que contienen la palabra CARA",
+						"explanation": "CARAcol, másCARA(s), cuCARAcha, esCARAbajo.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"🦟",
+							"🪳",
+							"🐝",
+							"🪲",
+							"🐛"
+						],
+						"apparentCategory": "Insectos o bichos",
+						"whyRejected": "Hay cinco candidatos (seis con el caracol) y se necesitan en otros grupos: mosquito y abeja pican, cucaracha y escarabajo contienen CARA, y la oruga es de Alicia."
+					},
+					{
+						"words": [
+							"🐌",
+							"🐛",
+							"🐝",
+							"🍄"
+						],
+						"apparentCategory": "Cosas del jardín",
+						"whyRejected": "Categoría vaga; deja sin cuarto elemento a CARA, Alicia y cosas que pican."
+					},
+					{
+						"words": [
+							"🐧",
+							"🐇",
+							"🦓",
+							"🐼"
+						],
+						"apparentCategory": "Animales vertebrados",
+						"whyRejected": "El piano quedaría sin grupo y Alicia perdería al conejo."
+					},
+					{
+						"words": [
+							"🎭",
+							"🎹"
+						],
+						"apparentCategory": "Artes escénicas",
+						"whyRejected": "Solo hay dos entradas claras."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Ambigüedades de nombre: 🎭 puede leerse como «teatro» y no «máscaras»; 🪲 puede leerse como «catarina» o «bicho»; 🐛 como «gusano»; 🎹 como «teclado». 🌶 es «chile» en México y «ají» en otros países, sin afectar al grupo. La jeringa «pica» con naturalidad en el habla coloquial, aunque es el uso menos directo del grupo."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Son en blanco y negro",
+						"solverCategory": "Cosas en blanco y negro",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Te pican, cada uno a su manera",
+						"solverCategory": "Cosas que pican",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "green",
+						"category": "En el País de las Maravillas",
+						"solverCategory": "Alicia en el País de las Maravillas",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Su nombre esconde la palabra CARA",
+						"solverCategory": "Nombres que contienen la palabra CARA",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 75,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 96.3,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 17588,
+				"cacheReadInputTokens": 7348,
+				"cacheCreationInputTokens": 6592
+			},
+			"costUsd": 0.405982,
+			"latencyMs": 150938
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 988,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1613
+					},
+					"costUsd": 0.033161,
+					"latencyMs": 10167,
+					"requestId": "beb3f32f-bf3f-42ac-b589-71853c76eb2c",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "En una tele de las de antes no perderían nada."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Una niña muy curiosa se los topó tras una caída larguísima."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Te hacen decir ¡ay!, unos en la piel y otro en la lengua."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Di sus nombres despacio: adentro hay algo que ves en el espejo."
+					}
+				],
+				"rejected": [
+					{
+						"difficulty": "purple",
+						"clue": "Di sus nombres despacio: adentro hay algo que ves en el espejo.",
+						"issues": [
+							"says \"nombres\", which gives away the category \"Su nombre esconde la palabra CARA\""
+						]
+					}
+				]
+			},
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 3,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 553,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1984
+					},
+					"costUsd": 0.027429,
+					"latencyMs": 6164,
+					"requestId": "4874ed3a-b079-43de-846f-1cd336d13bb7",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "purple",
+						"clue": "Dilos en voz alta: en los cuatro se oye algo que se sonroja."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 4,
+			"outputTokens": 1541,
+			"cacheReadInputTokens": 4894,
+			"cacheCreationInputTokens": 3597
+		},
+		"costUsd": 0.06059,
+		"latencyMs": 16331
+	}
+}

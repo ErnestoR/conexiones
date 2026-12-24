@@ -1,0 +1,561 @@
+{
+	"id": 67,
+	"createdAt": "2026-12-24T18:43:48.372Z",
+	"runId": "2026-12-24T18-41-35Z-mymd",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 15407,
+			"cacheReadInputTokens": 8413,
+			"cacheCreationInputTokens": 9685
+		},
+		"costUsd": 0.387326,
+		"latencyMs": 132430
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T18:41:35.915Z",
+			"finishedAt": "2026-12-24T18:43:26.507Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 11353,
+					"cacheReadInputTokens": 3912,
+					"cacheCreationInputTokens": 7658
+				},
+				"costUsd": 0.289114,
+				"latencyMs": 96768,
+				"requestId": "0884841e-fdfd-4d59-a64c-c24889587956",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"Rubí",
+					"Turno",
+					"Zafiro",
+					"Patria",
+					"Esquina",
+					"Teresa",
+					"Rebelde",
+					"Diamante",
+					"Soltera",
+					"Amatista",
+					"Apuesta",
+					"Marimar",
+					"Turquesa",
+					"Esmeralda",
+					"Naturaleza",
+					"Película"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Piedras de joyería",
+						"mechanic": "Categoría semántica",
+						"words": [
+							"Zafiro",
+							"Diamante",
+							"Amatista",
+							"Turquesa"
+						],
+						"explanation": "Las cuatro son piedras que se montan en anillos, aretes y collares. Rubí y Esmeralda también lo son, pero hacen falta en otro grupo."
+					},
+					{
+						"difficulty": "green",
+						"category": "Telenovelas mexicanas",
+						"mechanic": "Referencia cultural",
+						"words": [
+							"Rubí",
+							"Esmeralda",
+							"Marimar",
+							"Rebelde"
+						],
+						"explanation": "Son títulos de telenovelas mexicanas vistas en toda Latinoamérica: Rubí, Esmeralda, Marimar y Rebelde."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Madre ___",
+						"mechanic": "Completar la expresión",
+						"words": [
+							"Patria",
+							"Naturaleza",
+							"Soltera",
+							"Teresa"
+						],
+						"explanation": "Todas completan una expresión conocida: madre patria, madre naturaleza, madre soltera y Madre Teresa."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Se doblan (y no como la ropa)",
+						"mechanic": "Distintos significados de un mismo verbo",
+						"words": [
+							"Esquina",
+							"Película",
+							"Apuesta",
+							"Turno"
+						],
+						"explanation": "Doblar cambia de sentido: se dobla la esquina al dar vuelta, la película al pasarla a otro idioma, la apuesta al duplicarla y el turno al trabajar dos seguidos."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Las cuatro piedras preciosas clásicas",
+						"words": [
+							"Rubí",
+							"Esmeralda",
+							"Zafiro",
+							"Diamante"
+						],
+						"type": "false-group",
+						"explanation": "Es el cuarteto más famoso de la joyería, pero al elegirlo Amatista y Turquesa se quedan sin grupo y las telenovelas quedan incompletas."
+					},
+					{
+						"apparentCategory": "Telenovelas con nombre de mujer",
+						"words": [
+							"Rubí",
+							"Esmeralda",
+							"Marimar",
+							"Teresa"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro son telenovelas y también nombres de mujer, pero Teresa es indispensable para Madre ___ y Rebelde no cabe en ningún otro grupo."
+					},
+					{
+						"apparentCategory": "Adjetivos para la protagonista",
+						"words": [
+							"Apuesta",
+							"Soltera",
+							"Rebelde"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres pueden describir a una mujer: guapa, sin pareja e indomable. No hay una cuarta, y cada una pertenece a un grupo distinto."
+					},
+					{
+						"apparentCategory": "En una partida de póker",
+						"words": [
+							"Diamante",
+							"Apuesta",
+							"Turno"
+						],
+						"type": "near-miss",
+						"explanation": "Un palo de la baraja, lo que se pone en juego y el momento de jugar. Falta una cuarta palabra, y Diamante va con las piedras."
+					},
+					{
+						"apparentCategory": "Piedra, telenovela o nombre de mujer",
+						"words": [
+							"Esmeralda"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser gema, color, nombre o telenovela. Solo la última lectura permite completar el tablero."
+					},
+					{
+						"apparentCategory": "Piedra, telenovela o nombre de mujer",
+						"words": [
+							"Rubí"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece una piedra más, pero aquí es el título de una telenovela."
+					},
+					{
+						"apparentCategory": "Telenovela o expresión con Madre",
+						"words": [
+							"Teresa"
+						],
+						"type": "ambiguous",
+						"explanation": "Es nombre y título de telenovela, pero se necesita para formar Madre Teresa."
+					},
+					{
+						"apparentCategory": "Piedra, palo de la baraja o campo de beisbol",
+						"words": [
+							"Diamante"
+						],
+						"type": "ambiguous",
+						"explanation": "Sugiere cartas o beisbol junto a Turno y Apuesta, pero aquí es simplemente una piedra."
+					},
+					{
+						"apparentCategory": "Adjetivo o sustantivo",
+						"words": [
+							"Apuesta"
+						],
+						"type": "reinterpretation",
+						"explanation": "Junto a Soltera y Rebelde parece adjetivo (guapa), pero debe leerse como sustantivo: la apuesta que se dobla."
+					},
+					{
+						"apparentCategory": "Entretenimiento en pantalla",
+						"words": [
+							"Película",
+							"Rebelde",
+							"Marimar"
+						],
+						"type": "red-herring",
+						"explanation": "Película invita a pensar en cine y televisión junto a las telenovelas, pero su pista es el doblaje."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.92,
+					"editorialNotes": "Hay seis piedras y cinco telenovelas posibles, pero una sola partición completa. Madre ___ solo admite Patria, Naturaleza, Soltera y Teresa; sin Teresa, las telenovelas quedan fijas en Rubí, Esmeralda, Marimar y Rebelde, y eso deja exactamente cuatro piedras. Se revisó «madre rebelde» como alternativa y se descartó por no ser una expresión hecha. El grupo morado no usa juegos de letras: se apoya en sentidos cotidianos del verbo doblar. No se reutiliza ninguna palabra de la lista de puzzles anteriores."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:66:1",
+			"board": [
+				"Amatista",
+				"Soltera",
+				"Rubí",
+				"Esquina",
+				"Turno",
+				"Naturaleza",
+				"Turquesa",
+				"Película",
+				"Rebelde",
+				"Patria",
+				"Zafiro",
+				"Teresa",
+				"Esmeralda",
+				"Diamante",
+				"Marimar",
+				"Apuesta"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1852,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 750
+				},
+				"costUsd": 0.043459,
+				"latencyMs": 13800,
+				"requestId": "9429167d-30b1-4d40-8c9e-cbb12b44af77",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"AMATISTA",
+							"TURQUESA",
+							"ZAFIRO",
+							"DIAMANTE"
+						],
+						"category": "Piedras preciosas",
+						"explanation": "Las cuatro son gemas usadas en joyería. RUBÍ y ESMERALDA también lo son, pero hacen falta en el grupo de telenovelas.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"RUBÍ",
+							"REBELDE",
+							"MARIMAR",
+							"ESMERALDA"
+						],
+						"category": "Telenovelas mexicanas",
+						"explanation": "Títulos de telenovelas de Televisa: Rubí, Rebelde, Marimar y Esmeralda.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"SOLTERA",
+							"NATURALEZA",
+							"PATRIA",
+							"TERESA"
+						],
+						"category": "Madre ___",
+						"explanation": "Completan una expresión con 'madre': madre soltera, madre naturaleza, madre patria, Madre Teresa.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"ESQUINA",
+							"TURNO",
+							"PELÍCULA",
+							"APUESTA"
+						],
+						"category": "Cosas que se doblan",
+						"explanation": "Objetos del verbo 'doblar' en distintos sentidos: doblar la esquina, doblar turno, doblar una película, doblar la apuesta.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"RUBÍ",
+							"ESMERALDA",
+							"DIAMANTE",
+							"ZAFIRO"
+						],
+						"apparentCategory": "Piedras preciosas",
+						"whyRejected": "Hay seis gemas en el tablero. RUBÍ y ESMERALDA son también telenovelas y se necesitan para completar ese grupo con REBELDE y MARIMAR."
+					},
+					{
+						"words": [
+							"TERESA",
+							"RUBÍ",
+							"MARIMAR",
+							"ESMERALDA"
+						],
+						"apparentCategory": "Telenovelas mexicanas con nombre de la protagonista",
+						"whyRejected": "TERESA es telenovela, pero es la única que puede completar 'Madre ___' con SOLTERA, NATURALEZA y PATRIA; además, REBELDE quedaría sin grupo."
+					},
+					{
+						"words": [
+							"RUBÍ",
+							"TERESA",
+							"ESMERALDA",
+							"MARIMAR"
+						],
+						"apparentCategory": "Nombres de mujer",
+						"whyRejected": "Coincide con el cruce de telenovelas y deja incompleto el grupo 'Madre ___'."
+					},
+					{
+						"words": [
+							"SOLTERA",
+							"REBELDE",
+							"PATRIA"
+						],
+						"apparentCategory": "Palabras de rebeldía, independencia o identidad",
+						"whyRejected": "Asociación vaga, sin una regla precisa ni un cuarto elemento claro."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Partición única: 'Madre ___' y 'doblar' solo tienen cuatro candidatos cada uno, lo que obliga a TERESA a salir de las telenovelas y a RUBÍ y ESMERALDA a entrar en ellas. Detalle menor: 'doblar turno' suele ir sin artículo, pero es natural en México."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Piedras de joyería",
+						"solverCategory": "Piedras preciosas",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Telenovelas mexicanas",
+						"solverCategory": "Telenovelas mexicanas",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Madre ___",
+						"solverCategory": "Madre ___",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Se doblan (y no como la ropa)",
+						"solverCategory": "Cosas que se doblan",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 13205,
+				"cacheReadInputTokens": 5966,
+				"cacheCreationInputTokens": 8408
+			},
+			"costUsd": 0.332573,
+			"latencyMs": 110568
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 2202,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1277
+					},
+					"costUsd": 0.054753,
+					"latencyMs": 21862,
+					"requestId": "5ab1fda8-f91c-4d39-870f-c587fe4de7bf",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Se lucen en un anillo, pero no en el horario estelar."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Te dejaban en suspenso hasta mañana, y ninguna lleva nombre de santa."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "A todas les falta delante quien siempre te manda a ponerte el suéter."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Comparten un verbo que se usa en la calle, el trabajo, el casino y el cine."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 2202,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1277
+		},
+		"costUsd": 0.054753,
+		"latencyMs": 21862
+	}
+}
