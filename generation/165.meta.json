@@ -1,0 +1,790 @@
+{
+	"id": 165,
+	"createdAt": "2026-12-24T20:51:32.882Z",
+	"runId": "2026-12-24T20-43-48Z-knpw",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "fa1a5846b0c718ca8e4cec0bfe7b9cb80ab109f543ffd874c12c46be80b5e3d1"
+		},
+		"subject": {
+			"text": "nature and staying active, seen from corners far apart from one another: small creatures of the garden, winter and mountain sports, the human body, trees and flowers. Keep the four groups in clearly separate fields so each has a foothold of its own. The last group rests on everyday second meanings of the pictures' names. Keep every category title under 40 characters. Use only pictures that no earlier puzzle has used, and do not spend the allowance for repeats: other puzzles are being made at the same time.",
+			"theme": null,
+			"promptVersion": "v1",
+			"promptSha256": "89e2e62e7fa1550d5d1eb290d902642c0bef008808934f7358f926ab76ba84be"
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 87.9,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 49154,
+			"cacheReadInputTokens": 12833,
+			"cacheCreationInputTokens": 23701
+		},
+		"costUsd": 1.175287,
+		"latencyMs": 464301
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T20:43:48.555Z",
+			"finishedAt": "2026-12-24T20:51:20.096Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 36181,
+					"cacheReadInputTokens": 6164,
+					"cacheCreationInputTokens": 12037
+				},
+				"costUsd": 0.821157,
+				"latencyMs": 340238,
+				"requestId": "f94c2602-b3bf-4ddc-804e-395195961294",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"🏃",
+					"👂",
+					"🌴",
+					"🏂",
+					"🫁",
+					"⛸",
+					"♟",
+					"🦵",
+					"⛷",
+					"🛟",
+					"👃",
+					"🌱",
+					"💪",
+					"🌷",
+					"🏒",
+					"⚓"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Deportes de nieve o hielo",
+						"mechanic": "Categoría visual y semántica",
+						"words": [
+							"⛷",
+							"🏂",
+							"🏒",
+							"⛸"
+						],
+						"explanation": "El esquiador y el snowboard van sobre nieve; el hockey y el patín de hielo, sobre hielo. El corredor también hace deporte, pero no necesita ni una cosa ni la otra."
+					},
+					{
+						"difficulty": "green",
+						"category": "Del cuerpo, a simple vista",
+						"mechanic": "Categoría semántica con un atributo que la delimita",
+						"words": [
+							"🦵",
+							"👂",
+							"👃",
+							"💪"
+						],
+						"explanation": "Pierna, oreja, nariz y brazo son partes del cuerpo que se ven por fuera. Los pulmones también son del cuerpo, pero van por dentro."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Se trasplantan",
+						"mechanic": "Dos sentidos comunes de un mismo verbo",
+						"words": [
+							"🌷",
+							"🌴",
+							"🌱",
+							"🫁"
+						],
+						"explanation": "El jardinero trasplanta un tulipán, una palmera (o palma) y un brote; el cirujano trasplanta pulmones. El mismo verbo sirve en el jardín y en el quirófano."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Además, hay quien trabaja de eso",
+						"mechanic": "Segundo significado del nombre de cada dibujo",
+						"words": [
+							"🏃",
+							"♟",
+							"🛟",
+							"⚓"
+						],
+						"explanation": "El nombre de cada dibujo es también un trabajo: corredor (de bolsa, de seguros o de bienes raíces), peón (de obra o de campo), salvavidas (quien cuida a los bañistas) y ancla (quien conduce un noticiero)."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Plantas",
+						"words": [
+							"🌷",
+							"🌴",
+							"🌱"
+						],
+						"type": "near-miss",
+						"explanation": "Tulipán, palmera y brote son plantas, pero no hay una cuarta en el tablero. La pieza que falta son los pulmones, que comparten con ellas el verbo trasplantar."
+					},
+					{
+						"apparentCategory": "En la costa",
+						"words": [
+							"🌴",
+							"🛟",
+							"⚓"
+						],
+						"type": "near-miss",
+						"explanation": "Palmera, salvavidas y ancla pintan un paisaje de mar, pero no hay un cuarto elemento. La palmera se trasplanta, y los otros dos son también trabajos."
+					},
+					{
+						"apparentCategory": "Deportes",
+						"words": [
+							"🏃",
+							"⛷",
+							"🏂",
+							"🏒"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro son deportes, pero elegirlos deja solo al patín de hielo y quita al corredor del grupo de los trabajos. La nieve y el hielo separan a los cuatro correctos."
+					},
+					{
+						"apparentCategory": "Partes del cuerpo",
+						"words": [
+							"🫁",
+							"🦵",
+							"👂",
+							"💪"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro son del cuerpo, pero así la nariz queda sin grupo y las tres plantas se quedan sin su cuarta pieza. Los pulmones no están a la vista."
+					},
+					{
+						"apparentCategory": "Partes del cuerpo o cosas que se trasplantan",
+						"words": [
+							"🫁"
+						],
+						"type": "ambiguous",
+						"explanation": "Los pulmones parecen ir con pierna, oreja, nariz y brazo, pero no se ven por fuera y son los únicos que completan el grupo de los trasplantes."
+					},
+					{
+						"apparentCategory": "Deportes o trabajos",
+						"words": [
+							"🏃"
+						],
+						"type": "ambiguous",
+						"explanation": "El corredor parece un deportista más junto al esquiador, pero no va sobre nieve ni hielo. Su nombre también es un trabajo."
+					},
+					{
+						"apparentCategory": "Paisaje de mar o cosas que se trasplantan",
+						"words": [
+							"🌴"
+						],
+						"type": "ambiguous",
+						"explanation": "La palmera sugiere la costa junto al ancla y el salvavidas, pero ese grupo no llega a cuatro. Va con las otras plantas."
+					},
+					{
+						"apparentCategory": "Objetos del mar o trabajos",
+						"words": [
+							"🛟"
+						],
+						"type": "ambiguous",
+						"explanation": "El salvavidas es el aro que flota y también la persona que cuida a los bañistas. Solo el segundo sentido completa un grupo."
+					},
+					{
+						"apparentCategory": "Objeto de un barco",
+						"words": [
+							"⚓"
+						],
+						"type": "reinterpretation",
+						"explanation": "El ancla deja de ser la pieza del barco y se lee como la persona que conduce un noticiero."
+					},
+					{
+						"apparentCategory": "Pieza de ajedrez",
+						"words": [
+							"♟"
+						],
+						"type": "reinterpretation",
+						"explanation": "El peón deja de ser la pieza del tablero y se lee como el trabajador de la obra o del campo."
+					},
+					{
+						"apparentCategory": "Lo que usas al correr",
+						"words": [
+							"🏃",
+							"🦵",
+							"🫁"
+						],
+						"type": "red-herring",
+						"explanation": "El corredor, la pierna y los pulmones cuentan una misma escena, pero pertenecen a tres grupos distintos."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.88,
+					"editorialNotes": "Solución única: solo hay tres plantas, y los pulmones son la única parte del cuerpo que no está a la vista, así que completan el grupo de los trasplantes. El corredor no va sobre nieve ni hielo, por lo que queda con peón, salvavidas y ancla. Los bichos del jardín no aparecen: todos sus dibujos claros (abeja, hormiga, caracol, mariposa, catarina, etc.) ya salieron en puzzles anteriores y se pidió no repetir ninguno. El jardín queda representado por las plantas. Puntos por revisar: «ancla» como conductor de noticiero es muy común en México y menos en el Cono Sur, pero los otros tres trabajos sostienen el patrón. «Patín de hielo» usa un dibujo y un nombre distintos del «patín» de ruedas ya publicado, aunque comparten palabra. El salvavidas es un emoji de Unicode 14; conviene confirmar que la fuente lo dibuje."
+				},
+				"labels": [
+					{
+						"glyph": "🏃",
+						"label": "corredor"
+					},
+					{
+						"glyph": "👂",
+						"label": "oreja"
+					},
+					{
+						"glyph": "🌴",
+						"label": "palmera"
+					},
+					{
+						"glyph": "🏂",
+						"label": "snowboard"
+					},
+					{
+						"glyph": "🫁",
+						"label": "pulmones"
+					},
+					{
+						"glyph": "⛸",
+						"label": "patín de hielo"
+					},
+					{
+						"glyph": "♟",
+						"label": "peón"
+					},
+					{
+						"glyph": "🦵",
+						"label": "pierna"
+					},
+					{
+						"glyph": "⛷",
+						"label": "esquiador"
+					},
+					{
+						"glyph": "🛟",
+						"label": "salvavidas"
+					},
+					{
+						"glyph": "👃",
+						"label": "nariz"
+					},
+					{
+						"glyph": "🌱",
+						"label": "brote"
+					},
+					{
+						"glyph": "💪",
+						"label": "brazo"
+					},
+					{
+						"glyph": "🌷",
+						"label": "tulipán"
+					},
+					{
+						"glyph": "🏒",
+						"label": "hockey"
+					},
+					{
+						"glyph": "⚓",
+						"label": "ancla"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:163:1",
+			"board": [
+				"💪",
+				"⛸",
+				"🛟",
+				"👃",
+				"🏒",
+				"🌱",
+				"🏃",
+				"♟",
+				"🏂",
+				"⛷",
+				"🌴",
+				"⚓",
+				"🫁",
+				"🌷",
+				"🦵",
+				"👂"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 10130,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 763
+				},
+				"costUsd": 0.209123,
+				"latencyMs": 96825,
+				"requestId": "919ba095-c8c0-472c-a9a0-3718d40e177d",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"⛸",
+							"🏒",
+							"🏂",
+							"⛷"
+						],
+						"category": "Deportes de invierno",
+						"explanation": "Patinaje sobre hielo, hockey, snowboard y esquí: todos se practican sobre hielo o nieve.",
+						"confidence": 0.8,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"💪",
+							"👃",
+							"🦵",
+							"👂"
+						],
+						"category": "Partes externas del cuerpo",
+						"explanation": "Brazo, nariz, pierna y oreja son partes visibles del cuerpo; el pulmón es un órgano interno.",
+						"confidence": 0.65,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🛟",
+							"🏃",
+							"♟",
+							"⚓"
+						],
+						"category": "Nombres que también designan oficios o roles laborales",
+						"explanation": "Salvavidas (de playa), corredor (de bolsa o de bienes raíces), peón (de obra o de campo) y ancla (de noticiero).",
+						"confidence": 0.5,
+						"estimatedDifficulty": "purple"
+					},
+					{
+						"words": [
+							"🌱",
+							"🌴",
+							"🌷",
+							"🫁"
+						],
+						"category": "Intercambian oxígeno con el aire",
+						"explanation": "Planta, palmera y tulipán son vegetales que liberan oxígeno; el pulmón lo absorbe, y a la vegetación se le llama 'pulmón' de la ciudad o del planeta. El vínculo del pulmón es débil.",
+						"confidence": 0.3,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.3,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"⛸",
+							"♟",
+							"🫁",
+							"🌷"
+						],
+						"apparentCategory": "Nombres agudos terminados en vocal acentuada + n (patín, peón, pulmón, tulipán)",
+						"whyRejected": "El grupo es válido por sí mismo y permite Cuerpo (💪👃🦵👂) y Deportes (🏒🏂⛷🏃), pero deja 🛟⚓🌴🌱 sin una regla única convincente."
+					},
+					{
+						"words": [
+							"🛟",
+							"⚓",
+							"🌴"
+						],
+						"apparentCategory": "Mar, playa o isla",
+						"whyRejected": "No hay una cuarta entrada clara; 🌱 no es marina ni playera."
+					},
+					{
+						"words": [
+							"💪",
+							"👃",
+							"🫁",
+							"🦵",
+							"👂"
+						],
+						"apparentCategory": "Partes del cuerpo",
+						"whyRejected": "Son cinco candidatos; uno debe ir a otro grupo, probablemente 🫁 por ser el único órgano interno."
+					},
+					{
+						"words": [
+							"🌱",
+							"🌴",
+							"🌷"
+						],
+						"apparentCategory": "Plantas",
+						"whyRejected": "Solo hay tres vegetales; hace falta una cuarta entrada con otra conexión."
+					},
+					{
+						"words": [
+							"🏃",
+							"🏒",
+							"🏂",
+							"⛷",
+							"⛸"
+						],
+						"apparentCategory": "Deportes en general",
+						"whyRejected": "Son cinco candidatos; 🏃 no es de invierno."
+					},
+					{
+						"words": [
+							"⛸",
+							"🌴",
+							"🌱",
+							"♟",
+							"🫁",
+							"🦵"
+						],
+						"apparentCategory": "Nombres que empiezan con P (patín, palmera, planta, peón, pulmón, pierna)",
+						"whyRejected": "Son seis candidatos y la regla es demasiado laxa."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "🌱",
+						"reason": "Nombre ambiguo: planta, brote, plántula, retoño o germinado."
+					},
+					{
+						"word": "🛟",
+						"reason": "Nombre variable: salvavidas, flotador, aro o llanta."
+					},
+					{
+						"word": "💪",
+						"reason": "Puede leerse como brazo, bíceps, músculo o fuerza."
+					},
+					{
+						"word": "🏒",
+						"reason": "Puede leerse como hockey, palo o bastón de hockey."
+					}
+				],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"⚓"
+						],
+						"reason": "'Ancla' como conductor de noticiero se usa en parte de Latinoamérica, pero es un calco del inglés 'anchor' y no todos lo reconocerán."
+					}
+				],
+				"invalidCategories": [
+					{
+						"words": [
+							"🌱",
+							"🌴",
+							"🌷",
+							"🫁"
+						],
+						"category": "Intercambian oxígeno con el aire",
+						"reason": "El pulmón absorbe oxígeno y las plantas lo liberan; la nariz también participa en la respiración, así que la regla no es del todo limpia."
+					}
+				],
+				"notes": "La partición cubre las 16 entradas, pero el grupo de plantas + pulmón es forzado. La principal pista rival es patín/peón/pulmón/tulipán: si es la intencionada, 🛟⚓🌴🌱 tendría una conexión que no logré identificar."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Deportes de nieve o hielo",
+						"solverCategory": "Deportes de invierno",
+						"solverConfidence": 0.8,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Del cuerpo, a simple vista",
+						"solverCategory": "Partes externas del cuerpo",
+						"solverConfidence": 0.65,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Además, hay quien trabaja de eso",
+						"solverCategory": "Nombres que también designan oficios o roles laborales",
+						"solverConfidence": 0.5,
+						"estimatedDifficulty": "purple"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Se trasplantan",
+						"solverCategory": "Intercambian oxígeno con el aire",
+						"solverConfidence": 0.3,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "invalid-category",
+						"difficulty": "blue",
+						"words": [
+							"🌱",
+							"🌴",
+							"🌷",
+							"🫁"
+						],
+						"reason": "Intercambian oxígeno con el aire: El pulmón absorbe oxígeno y las plantas lo liberan; la nariz también participa en la respiración, así que la regla no es del todo limpia."
+					},
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "purple",
+						"words": [
+							"⚓"
+						],
+						"reason": "'Ancla' como conductor de noticiero se usa en parte de Latinoamérica, pero es un calco del inglés 'anchor' y no todos lo reconocerán."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "blue",
+						"words": [
+							"🌱"
+						],
+						"reason": "Nombre ambiguo: planta, brote, plántula, retoño o germinado."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"🛟"
+						],
+						"reason": "Nombre variable: salvavidas, flotador, aro o llanta."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "green",
+						"words": [
+							"💪"
+						],
+						"reason": "Puede leerse como brazo, bíceps, músculo o fuerza."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "yellow",
+						"words": [
+							"🏒"
+						],
+						"reason": "Puede leerse como hockey, palo o bastón de hockey."
+					}
+				],
+				"solverConfidence": 0.3,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1582,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 9374
+				},
+				"costUsd": 0.107074,
+				"latencyMs": 14454,
+				"requestId": "3bdc89d1-3830-4fa5-b823-395c69eaa98e",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 87,
+					"solutionUniqueness": 90,
+					"misdirectionQuality": 85,
+					"categoryOriginality": 83,
+					"difficultyProgression": 78,
+					"vocabularyAccessibility": 89
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "The puzzle is sound, and all four groups can stay. The blind solver recovered the exact partition and found no complete alternative.\n\n**Yellow (⛷ 🏂 🏒 ⛸):** Keep. It is immediate, and \"nieve o hielo\" cleanly excludes 🏃.\n\n**Green (🦵 👂 👃 💪):** Keep. \"A simple vista\" is a fair boundary that pushes out 🫁. Arm transplants do exist, but 💪 cannot trade places with 🫁 because lungs are not visible from outside.\n\n**Blue (🌷 🌴 🌱 🫁):** Keep. \"Se trasplantan\" is a real, natural double sense of one everyday verb, and it gives 🫁 a satisfying home. The solver assembled the group but explained it through oxygen, with only 0.3 confidence. That makes the link harder to name than purple's, which is the main progression weakness. The solver's oxygen rule is not the intended category, so its objection does not invalidate this group. 🌷 is the softest member, since tulips are usually planted as bulbs. If you revise, a plant more typically moved from pot to ground would make the verb easier to find.\n\n**Purple (🏃 ♟ 🛟 ⚓):** Keep. \"Corredor\", \"peón\" and \"salvavidas\" are solid everyday second meanings. \"Ancla\" for a news presenter is common in Mexico and several other countries but weaker in the Southern Cone. This is acceptable as the single regional item because the other three carry the pattern. 🛟 may also be named \"flotador\", but \"salvavidas\" is common enough.\n\n**Misdirection:** It meets the medium brief. There are two near-miss trios (🌷 🌴 🌱 and 🌴 🛟 ⚓), and the five-candidate sets for sports and body parts allow believable false groups of four. The solver also noticed \"patín, peón, pulmón, tulipán\" as an accidental rhyme-like set, but it leaves 🛟 ⚓ 🌴 🌱 without a precise rule, so it is not a second solution.\n\n**Optional polish:** Blue and purple both depend on double meanings, one of a verb and the other of nouns, so they feel slightly related. ♟ and ⚓ are only loosely tied to nature and staying active. Neither point requires a replacement."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 87,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 85,
+					"categoryOriginality": 83,
+					"difficultyProgression": 78,
+					"vocabularyAccessibility": 89
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 87.9,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 47893,
+				"cacheReadInputTokens": 10386,
+				"cacheCreationInputTokens": 22174
+			},
+			"costUsd": 1.137354,
+			"latencyMs": 451517
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1261,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1527
+					},
+					"costUsd": 0.037933,
+					"latencyMs": 12784,
+					"requestId": "efb7008e-a40e-4e94-8920-b17db63a6334",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Abrígate bien, que lo divertido es deslizarse sin caerse."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Párate frente al espejo y los vas a encontrar sin buscar mucho."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Con manos expertas, salen de un lugar y siguen viviendo en otro."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Fíjate en cómo se llaman: con ese nombre, alguien más cobra un sueldo."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1261,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1527
+		},
+		"costUsd": 0.037933,
+		"latencyMs": 12784
+	}
+}
