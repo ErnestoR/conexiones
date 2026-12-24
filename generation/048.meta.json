@@ -1,0 +1,1397 @@
+{
+	"id": 48,
+	"createdAt": "2026-12-24T17:53:19.535Z",
+	"runId": "2026-12-24T17-48-33Z-f149",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "fa1a5846b0c718ca8e4cec0bfe7b9cb80ab109f543ffd874c12c46be80b5e3d1"
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 2,
+		"acceptedAttempt": 2,
+		"finalScore": 91.6,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 16,
+			"outputTokens": 33359,
+			"cacheReadInputTokens": 28557,
+			"cacheCreationInputTokens": 29967
+		},
+		"costUsd": 0.912692,
+		"latencyMs": 285640
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T17:48:33.863Z",
+			"finishedAt": "2026-12-24T17:51:46.214Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 16977,
+					"cacheReadInputTokens": 9925,
+					"cacheCreationInputTokens": 0
+				},
+				"costUsd": 0.341533,
+				"latencyMs": 148950,
+				"requestId": "7c2c6a2c-1de3-4125-918f-a9d77517e171",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"🏔",
+					"🪞",
+					"🥜",
+					"🧨",
+					"🧂",
+					"🌉",
+					"🍿",
+					"🫑",
+					"💣",
+					"☂",
+					"🐈",
+					"🌳",
+					"🥒",
+					"🐕",
+					"🌋",
+					"🪜"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Explotan",
+						"mechanic": "Categoría visual y semántica",
+						"words": [
+							"🌋",
+							"💣",
+							"🧨",
+							"🍿"
+						],
+						"explanation": "El volcán, la bomba, el petardo (o cuete) y las palomitas: todos explotan, aunque las últimas lo hagan dentro de la olla."
+					},
+					{
+						"difficulty": "green",
+						"category": "Traen mala suerte, según la superstición",
+						"mechanic": "Conjunto cultural",
+						"words": [
+							"🪞",
+							"🧂",
+							"🪜",
+							"🐈"
+						],
+						"explanation": "Romper un espejo, derramar la sal (el salero), pasar por debajo de una escalera y cruzarse con un gato negro son anuncios clásicos de mala suerte."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Posturas de yoga",
+						"mechanic": "Significado secundario de palabras comunes",
+						"words": [
+							"🌳",
+							"🌉",
+							"🐕",
+							"🏔"
+						],
+						"explanation": "El árbol (en equilibrio sobre un pie), el puente (con la cadera arriba), el perro (boca abajo o boca arriba) y la montaña (de pie, bien erguido) son posturas básicas de yoga."
+					},
+					{
+						"difficulty": "purple",
+						"category": "No me importa: «Me importa un ___» o «Me vale ___»",
+						"mechanic": "Los nombres completan una expresión coloquial de indiferencia",
+						"words": [
+							"🥒",
+							"🥜",
+							"🫑",
+							"☂"
+						],
+						"explanation": "Con estos nombres dices que algo te tiene sin cuidado: me importa un pepino, me importa (o me vale) un cacahuate, me importa un pimiento y, muy a la mexicana, me vale sombrilla. El dibujo de la sombrilla también se llama paraguas, y ahí está la trampa."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Traen mala suerte",
+						"words": [
+							"🪞",
+							"🧂",
+							"🪜",
+							"☂"
+						],
+						"type": "false-group",
+						"explanation": "Abrir un paraguas bajo techo también es de mala suerte, así que estos cuatro parecen perfectos. Pero sin la sombrilla, la expresión de indiferencia se queda con solo tres miembros."
+					},
+					{
+						"apparentCategory": "Paisaje natural",
+						"words": [
+							"🌋",
+							"🏔",
+							"🌳"
+						],
+						"type": "near-miss",
+						"explanation": "Volcán, montaña y árbol forman un paisaje, pero no hay un cuarto elemento natural: el puente es una construcción. El volcán explota; los otros dos son posturas de yoga."
+					},
+					{
+						"apparentCategory": "Botanas",
+						"words": [
+							"🍿",
+							"🥜",
+							"🥒"
+						],
+						"type": "near-miss",
+						"explanation": "Palomitas, cacahuates y pepino se antojan como botana, pero falta la cuarta: la sal solo las acompaña. Las palomitas van con lo que explota."
+					},
+					{
+						"apparentCategory": "Mascotas",
+						"words": [
+							"🐕",
+							"🐈"
+						],
+						"type": "red-herring",
+						"explanation": "Perro y gato parecen inseparables, pero son los únicos animales del tablero y pertenecen a grupos distintos."
+					},
+					{
+						"apparentCategory": "Mala suerte o «Me vale ___»",
+						"words": [
+							"☂"
+						],
+						"type": "ambiguous",
+						"explanation": "Como paraguas abierto bajo techo trae mala suerte; como sombrilla completa «me vale sombrilla»."
+					},
+					{
+						"apparentCategory": "Mala suerte, mascotas o posturas de yoga",
+						"words": [
+							"🐈"
+						],
+						"type": "ambiguous",
+						"explanation": "El gato es mascota y también postura de yoga, pero hace falta en el grupo de la mala suerte."
+					},
+					{
+						"apparentCategory": "Explotan o botanas",
+						"words": [
+							"🍿"
+						],
+						"type": "ambiguous",
+						"explanation": "Las palomitas parecen ir con la comida, pero aquí importa cómo se hacen: explotando."
+					},
+					{
+						"apparentCategory": "Paisaje o posturas de yoga",
+						"words": [
+							"🏔"
+						],
+						"type": "ambiguous",
+						"explanation": "La montaña se parece mucho al volcán, pero no explota: es una postura de yoga."
+					},
+					{
+						"apparentCategory": "Comida o mala suerte",
+						"words": [
+							"🧂"
+						],
+						"type": "ambiguous",
+						"explanation": "La sal combina con el pepino, los cacahuates y las palomitas, pero está aquí por la mala suerte de derramarla."
+					},
+					{
+						"apparentCategory": "Cosas para la lluvia",
+						"words": [
+							"☂"
+						],
+						"type": "reinterpretation",
+						"explanation": "Hay que dejar de verla como objeto y llamarla «sombrilla», no «paraguas», para que complete la expresión «me vale sombrilla»."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "La solución se resuelve en cadena. Hay cinco candidatos para la mala suerte (espejo, sal, escalera, gato y paraguas) y cinco para el yoga (árbol, puente, perro, montaña y gato). La expresión de indiferencia solo tiene cuatro candidatos, por lo que necesita la sombrilla; eso obliga al gato a quedarse en la mala suerte y deja un único grupo de yoga. «Me vale sombrilla» es el único regionalismo y está en el grupo morado, donde pepino, cacahuate y pimiento sostienen el patrón. Solo se repiten dos pictogramas de tableros anteriores: gato y escalera."
+				},
+				"labels": [
+					{
+						"glyph": "🏔",
+						"label": "montaña"
+					},
+					{
+						"glyph": "🪞",
+						"label": "espejo"
+					},
+					{
+						"glyph": "🥜",
+						"label": "cacahuate"
+					},
+					{
+						"glyph": "🧨",
+						"label": "petardo"
+					},
+					{
+						"glyph": "🧂",
+						"label": "sal"
+					},
+					{
+						"glyph": "🌉",
+						"label": "puente"
+					},
+					{
+						"glyph": "🍿",
+						"label": "palomitas"
+					},
+					{
+						"glyph": "🫑",
+						"label": "pimiento"
+					},
+					{
+						"glyph": "💣",
+						"label": "bomba"
+					},
+					{
+						"glyph": "☂",
+						"label": "sombrilla"
+					},
+					{
+						"glyph": "🐈",
+						"label": "gato"
+					},
+					{
+						"glyph": "🌳",
+						"label": "árbol"
+					},
+					{
+						"glyph": "🥒",
+						"label": "pepino"
+					},
+					{
+						"glyph": "🐕",
+						"label": "perro"
+					},
+					{
+						"glyph": "🌋",
+						"label": "volcán"
+					},
+					{
+						"glyph": "🪜",
+						"label": "escalera"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:48:1",
+			"board": [
+				"🌉",
+				"🌳",
+				"☂",
+				"🍿",
+				"🐈",
+				"🏔",
+				"🧂",
+				"🧨",
+				"🥜",
+				"🫑",
+				"💣",
+				"🐕",
+				"🪜",
+				"🪞",
+				"🥒",
+				"🌋"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 3034,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 765
+				},
+				"costUsd": 0.067219,
+				"latencyMs": 24790,
+				"requestId": "9762d0b1-9bc5-4299-a79f-8b9b188110bb",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🍿",
+							"🧨",
+							"💣",
+							"🌋"
+						],
+						"category": "Cosas que explotan",
+						"explanation": "Las palomitas revientan, la dinamita (o petardo) y la bomba detonan, y el volcán hace erupción.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🐈",
+							"🧂",
+							"🪜",
+							"🪞"
+						],
+						"category": "Supersticiones de mala suerte",
+						"explanation": "Cruzarse con un gato negro, tirar la sal, pasar debajo de una escalera y romper un espejo.",
+						"confidence": 0.9,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🌉",
+							"🌳",
+							"🏔",
+							"🐕"
+						],
+						"category": "Posturas de yoga",
+						"explanation": "Postura del puente, del árbol, de la montaña y del perro (boca abajo).",
+						"confidence": 0.92,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"☂",
+							"🥜",
+							"🫑",
+							"🥒"
+						],
+						"category": "Expresiones de indiferencia: me importa un… / me vale…",
+						"explanation": "Me vale sombrilla, me importa un cacahuate, me importa un pimiento, me importa un pepino.",
+						"confidence": 0.88,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.9,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"☂",
+							"🧂",
+							"🪜",
+							"🪞"
+						],
+						"apparentCategory": "Mala suerte (abrir un paraguas bajo techo)",
+						"whyRejected": "Son cinco candidatos con el gato. Si el paraguas va aquí, el gato pasa a yoga (cinco entradas) y la indiferencia se queda con tres."
+					},
+					{
+						"words": [
+							"🌉",
+							"🌳",
+							"🐈",
+							"🐕"
+						],
+						"apparentCategory": "Posturas de yoga (con la del gato)",
+						"whyRejected": "El gato también es postura de yoga, pero entonces la montaña quedaría sin grupo."
+					},
+					{
+						"words": [
+							"🍿",
+							"🥜",
+							"🫑",
+							"🥒"
+						],
+						"apparentCategory": "Comida o botanas",
+						"whyRejected": "Las palomitas hacen falta entre las cosas que explotan, y la sal sería una quinta candidata."
+					},
+					{
+						"words": [
+							"🌉",
+							"🌳",
+							"🏔",
+							"🌋"
+						],
+						"apparentCategory": "Paisaje",
+						"whyRejected": "El volcán hace falta entre las cosas que explotan; además, el perro quedaría sin grupo."
+					},
+					{
+						"words": [
+							"🌳",
+							"🫑",
+							"🥒"
+						],
+						"apparentCategory": "Cosas verdes",
+						"whyRejected": "No hay una cuarta entrada clara."
+					},
+					{
+						"words": [
+							"🌳",
+							"🏔",
+							"🪜",
+							"🌋"
+						],
+						"apparentCategory": "Cosas que se suben o escalan",
+						"whyRejected": "Deja incompletos los grupos de explosiones, mala suerte y yoga."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "🫑",
+						"reason": "«Me importa un pimiento» se usa sobre todo en España; en México el objeto suele llamarse pimiento morrón o chile morrón, y la frase es poco habitual."
+					},
+					{
+						"word": "☂",
+						"reason": "El glifo se lee primero como «paraguas»; el grupo exige leerlo como «sombrilla», por la frase mexicana «me vale sombrilla», poco conocida fuera de México."
+					},
+					{
+						"word": "🧨",
+						"reason": "Nombre ambiguo: dinamita, petardo, cohete o cuete. No afecta a la solución."
+					}
+				],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"☂"
+						],
+						"reason": "«Me importa una sombrilla» o «me importa un paraguas» no es natural; la frase establecida es «me vale sombrilla»."
+					}
+				],
+				"invalidCategories": [
+					{
+						"words": [
+							"☂",
+							"🥜",
+							"🫑",
+							"🥒"
+						],
+						"category": "Me importa un…",
+						"reason": "Con esa fórmula literal, la sombrilla no cumple la regla, pues usa «me vale». El grupo solo es válido con un título más amplio, como «expresiones de indiferencia»."
+					}
+				],
+				"notes": "La partición parece única: el gato encaja en mala suerte y yoga, y el paraguas en mala suerte e indiferencia, pero los conteos fijan ambos. El punto débil es la doble lectura paraguas/sombrilla."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Explotan",
+						"solverCategory": "Cosas que explotan",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Traen mala suerte, según la superstición",
+						"solverCategory": "Supersticiones de mala suerte",
+						"solverConfidence": 0.9,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Posturas de yoga",
+						"solverCategory": "Posturas de yoga",
+						"solverConfidence": 0.92,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "No me importa: «Me importa un ___» o «Me vale ___»",
+						"solverCategory": "Expresiones de indiferencia: me importa un… / me vale…",
+						"solverConfidence": 0.88,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "invalid-category",
+						"difficulty": "purple",
+						"words": [
+							"☂",
+							"🥜",
+							"🫑",
+							"🥒"
+						],
+						"reason": "Me importa un…: Con esa fórmula literal, la sombrilla no cumple la regla, pues usa «me vale». El grupo solo es válido con un título más amplio, como «expresiones de indiferencia»."
+					},
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "purple",
+						"words": [
+							"☂"
+						],
+						"reason": "«Me importa una sombrilla» o «me importa un paraguas» no es natural; la frase establecida es «me vale sombrilla»."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"🫑"
+						],
+						"reason": "«Me importa un pimiento» se usa sobre todo en España; en México el objeto suele llamarse pimiento morrón o chile morrón, y la frase es poco habitual."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"☂"
+						],
+						"reason": "El glifo se lee primero como «paraguas»; el grupo exige leerlo como «sombrilla», por la frase mexicana «me vale sombrilla», poco conocida fuera de México."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "yellow",
+						"words": [
+							"🧨"
+						],
+						"reason": "Nombre ambiguo: dinamita, petardo, cohete o cuete. No afecta a la solución."
+					}
+				],
+				"solverConfidence": 0.9,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2158,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 7791
+				},
+				"costUsd": 0.10593,
+				"latencyMs": 18588,
+				"requestId": "0fe62079-a743-4097-aab2-84e2c8599288",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [
+					{
+						"difficulty": "purple",
+						"reason": "«Me importa un pimiento» is mainly a Peninsular Spanish idiom and is uncommon in Mexico, where 🫑 is also often called «chile morrón» or just «morrón». It is presented here as general Spanish. «Me vale sombrilla» is a Mexican regionalism, so the group has two regionally limited members and only 🥒 and 🥜 carry the pattern. The tier allows one regionalism, and only when the other three words stand on their own."
+					}
+				],
+				"inconsistentTransformations": [
+					{
+						"difficulty": "purple",
+						"reason": "The group joins two different frames: «Me importa un ___» (pepino, cacahuate, pimiento) and «Me vale ___» (sombrilla). «Me importa una sombrilla» is not idiomatic, and «me vale pepino» or «me vale pimiento» are not established, so no single fill-in rule covers all four."
+					}
+				],
+				"scores": {
+					"linguisticValidity": 66,
+					"solutionUniqueness": 93,
+					"misdirectionQuality": 85,
+					"categoryOriginality": 82,
+					"difficultyProgression": 80,
+					"vocabularyAccessibility": 76
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue"
+				],
+				"feedback": "Keep yellow (🌋 💣 🧨 🍿), green (🪞 🧂 🪜 🐈) and blue (🌳 🌉 🐕 🏔). They are clean and accessible, and they interlock well: 🐈 fits both bad luck and yoga, ☂ makes a convincing false group with 🪞 🧂 🪜, and 🌋 🏔 🌳 is a good landscape trio. The partition is unique, and the blind solver found all four groups.\n\nPurple must be revised, for three reasons:\n1. 🫑: «me importa un pimiento» is mainly used in Spain, and many Mexicans call the picture «chile morrón».\n2. ☂: it needs a different frame («me vale sombrilla»), is a Mexican regionalism, and the glyph reads first as «paraguas».\n3. Together these leave only 🥒 and 🥜 as solid members, below the tier's requirement that three words carry the pattern on their own.\n\nChanging the title to «expresiones de indiferencia» would fix the mixed frames but not the regional problem. The common Latin American alternatives (comino, rábano, bledo, pito) have no clear emoji, so replacing the whole group is safer than swapping one tile.\n\nOne option that keeps the ☂ decoy is «Palabras formadas por verbo + sustantivo»: ☂ paraguas (para + aguas), 🪂 paracaídas (para + caídas), 🧩 rompecabezas (rompe + cabezas), 🌻 girasol (gira + sol). It uses the natural name of ☂, has no regionalisms, has a rule that fits in one short sentence, and would be the only structural group. 🌻 would also extend the landscape decoy to a false group of four with 🌋 🏔 🌳. The snack decoy (🍿 🥜 🥒) would disappear, so check that at least two near-miss trios and four ambiguous glyphs remain, and update the misdirections.\n\nMinor point: 🧨 may be named «dinamita», «cohete» or «cuete». This does not affect the solution, but the yellow explanation could mention «dinamita» and «cohete» too."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 66,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 85,
+					"categoryOriginality": 82,
+					"difficultyProgression": 80,
+					"vocabularyAccessibility": 76
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 81.4,
+				"hardRejects": [
+					{
+						"code": "invalid-category",
+						"detail": "purple: «Me importa un pimiento» is mainly a Peninsular Spanish idiom and is uncommon in Mexico, where 🫑 is also often called «chile morrón» or just «morrón». It is presented here as general Spanish. «Me vale sombrilla» is a Mexican regionalism, so the group has two regionally limited members and only 🥒 and 🥜 carry the pattern. The tier allows one regionalism, and only when the other three words stand on their own."
+					},
+					{
+						"code": "inconsistent-transformation",
+						"detail": "purple: The group joins two different frames: «Me importa un ___» (pepino, cacahuate, pimiento) and «Me vale ___» (sombrilla). «Me importa una sombrilla» is not idiomatic, and «me vale pepino» or «me vale pimiento» are not established, so no single fill-in rule covers all four."
+					}
+				],
+				"belowThreshold": [],
+				"accepted": false
+			},
+			"decision": "rejected-hard",
+			"rejectionReasons": [
+				"[invalid-category] purple: «Me importa un pimiento» is mainly a Peninsular Spanish idiom and is uncommon in Mexico, where 🫑 is also often called «chile morrón» or just «morrón». It is presented here as general Spanish. «Me vale sombrilla» is a Mexican regionalism, so the group has two regionally limited members and only 🥒 and 🥜 carry the pattern. The tier allows one regionalism, and only when the other three words stand on their own.",
+				"[inconsistent-transformation] purple: The group joins two different frames: «Me importa un ___» (pepino, cacahuate, pimiento) and «Me vale ___» (sombrilla). «Me importa una sombrilla» is not idiomatic, and «me vale pepino» or «me vale pimiento» are not established, so no single fill-in rule covers all four."
+			],
+			"feedback": "Your previous puzzle was rejected by the editorial pipeline. Revise it according to the findings below.\n\n## Blind solver (saw only the 16 words, nothing else)\nOutcome: linguistically-invalid; solver confidence 0.90.\nMatched intended groups: yellow, green, blue, purple.\n\n## Linguistic flags from the solver\n- invalid-category in \"No me importa: «Me importa un ___» o «Me vale ___»\" (purple): ☂, 🥜, 🫑, 🥒 — Me importa un…: Con esa fórmula literal, la sombrilla no cumple la regla, pues usa «me vale». El grupo solo es válido con un título más amplio, como «expresiones de indiferencia».\n- unnatural-expression in \"No me importa: «Me importa un ___» o «Me vale ___»\" (purple): ☂ — «Me importa una sombrilla» o «me importa un paraguas» no es natural; la frase establecida es «me vale sombrilla».\n- obscure-word in \"No me importa: «Me importa un ___» o «Me vale ___»\" (purple): 🫑 — «Me importa un pimiento» se usa sobre todo en España; en México el objeto suele llamarse pimiento morrón o chile morrón, y la frase es poco habitual.\n- obscure-word in \"No me importa: «Me importa un ___» o «Me vale ___»\" (purple): ☂ — El glifo se lee primero como «paraguas»; el grupo exige leerlo como «sombrilla», por la frase mexicana «me vale sombrilla», poco conocida fuera de México.\n- obscure-word in \"Explotan\" (yellow): 🧨 — Nombre ambiguo: dinamita, petardo, cohete o cuete. No afecta a la solución.\n\n## Editorial judge\n- Invalid category \"No me importa: «Me importa un ___» o «Me vale ___»\" (purple): «Me importa un pimiento» is mainly a Peninsular Spanish idiom and is uncommon in Mexico, where 🫑 is also often called «chile morrón» or just «morrón». It is presented here as general Spanish. «Me vale sombrilla» is a Mexican regionalism, so the group has two regionally limited members and only 🥒 and 🥜 carry the pattern. The tier allows one regionalism, and only when the other three words stand on their own.\n- Inconsistent transformation in \"No me importa: «Me importa un ___» o «Me vale ___»\" (purple): The group joins two different frames: «Me importa un ___» (pepino, cacahuate, pimiento) and «Me vale ___» (sombrilla). «Me importa una sombrilla» is not idiomatic, and «me vale pepino» or «me vale pimiento» are not established, so no single fill-in rule covers all four.\nKeep yellow (🌋 💣 🧨 🍿), green (🪞 🧂 🪜 🐈) and blue (🌳 🌉 🐕 🏔). They are clean and accessible, and they interlock well: 🐈 fits both bad luck and yoga, ☂ makes a convincing false group with 🪞 🧂 🪜, and 🌋 🏔 🌳 is a good landscape trio. The partition is unique, and the blind solver found all four groups.\n\nPurple must be revised, for three reasons:\n1. 🫑: «me importa un pimiento» is mainly used in Spain, and many Mexicans call the picture «chile morrón».\n2. ☂: it needs a different frame («me vale sombrilla»), is a Mexican regionalism, and the glyph reads first as «paraguas».\n3. Together these leave only 🥒 and 🥜 as solid members, below the tier's requirement that three words carry the pattern on their own.\n\nChanging the title to «expresiones de indiferencia» would fix the mixed frames but not the regional problem. The common Latin American alternatives (comino, rábano, bledo, pito) have no clear emoji, so replacing the whole group is safer than swapping one tile.\n\nOne option that keeps the ☂ decoy is «Palabras formadas por verbo + sustantivo»: ☂ paraguas (para + aguas), 🪂 paracaídas (para + caídas), 🧩 rompecabezas (rompe + cabezas), 🌻 girasol (gira + sol). It uses the natural name of ☂, has no regionalisms, has a rule that fits in one short sentence, and would be the only structural group. 🌻 would also extend the landscape decoy to a false group of four with 🌋 🏔 🌳. The snack decoy (🍿 🥜 🥒) would disappear, so check that at least two near-miss trios and four ambiguous glyphs remain, and update the misdirections.\n\nMinor point: 🧨 may be named «dinamita», «cohete» or «cuete». This does not affect the solution, but the yellow explanation could mention «dinamita» and «cohete» too.\n\n## Editorial scores (0-100)\n- linguisticValidity: 66\n- solutionUniqueness: 100\n- misdirectionQuality: 85\n- categoryOriginality: 82\n- difficultyProgression: 80\n- vocabularyAccessibility: 76\nTotal: 81.4 (minimum 70).\n- HARD REJECT [invalid-category]: purple: «Me importa un pimiento» is mainly a Peninsular Spanish idiom and is uncommon in Mexico, where 🫑 is also often called «chile morrón» or just «morrón». It is presented here as general Spanish. «Me vale sombrilla» is a Mexican regionalism, so the group has two regionally limited members and only 🥒 and 🥜 carry the pattern. The tier allows one regionalism, and only when the other three words stand on their own.\n- HARD REJECT [inconsistent-transformation]: purple: The group joins two different frames: «Me importa un ___» (pepino, cacahuate, pimiento) and «Me vale ___» (sombrilla). «Me importa una sombrilla» is not idiomatic, and «me vale pepino» or «me vale pimiento» are not established, so no single fill-in rule covers all four.\n\n## Instructions\nKeep these groups (they worked): \"Explotan\" (yellow), \"Traen mala suerte, según la superstición\" (green), \"Posturas de yoga\" (blue).\nRework or replace: \"No me importa: «Me importa un ___» o «Me vale ___»\" (purple).\nKeep the decoy minimums for this tier (at least 2 near-miss, 1 false-group, 4 ambiguous, 1 reinterpretation; at least 2 decoys whose words span two or more intended groups) and re-run your adversarial self-check for alternative complete solutions.\nReturn the complete revised puzzle (all 16 entries, four groups, misdirections and validation), not a diff.",
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 22169,
+				"cacheReadInputTokens": 14147,
+				"cacheCreationInputTokens": 8556
+			},
+			"costUsd": 0.514682,
+			"latencyMs": 192328
+		},
+		{
+			"attempt": 2,
+			"startedAt": "2026-12-24T17:51:46.214Z",
+			"finishedAt": "2026-12-24T17:52:49.927Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 3,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 5291,
+					"cacheReadInputTokens": 5294,
+					"cacheCreationInputTokens": 9791
+				},
+				"costUsd": 0.185215,
+				"latencyMs": 40648,
+				"requestId": "8c9f47f0-7518-4a45-88a0-63f2fa561d8e",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"🏔",
+					"🪂",
+					"🪞",
+					"🌋",
+					"🧂",
+					"💣",
+					"🌻",
+					"🌳",
+					"☂",
+					"🐕",
+					"🍿",
+					"🪜",
+					"🧨",
+					"🐈",
+					"🌉",
+					"🧩"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Explotan",
+						"mechanic": "Categoría visual y semántica",
+						"words": [
+							"🌋",
+							"💣",
+							"🧨",
+							"🍿"
+						],
+						"explanation": "El volcán, la bomba, el petardo (también cohete, cuete o dinamita) y las palomitas: todos explotan, aunque las últimas lo hagan dentro de la olla."
+					},
+					{
+						"difficulty": "green",
+						"category": "Traen mala suerte, según la superstición",
+						"mechanic": "Conjunto cultural",
+						"words": [
+							"🪞",
+							"🧂",
+							"🪜",
+							"🐈"
+						],
+						"explanation": "Romper un espejo, derramar la sal (el salero), pasar por debajo de una escalera y cruzarse con un gato negro son anuncios clásicos de mala suerte."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Posturas de yoga",
+						"mechanic": "Significado secundario de palabras comunes",
+						"words": [
+							"🌳",
+							"🌉",
+							"🐕",
+							"🏔"
+						],
+						"explanation": "El árbol (en equilibrio sobre un pie), el puente (con la cadera arriba), el perro (boca abajo o boca arriba) y la montaña (de pie, bien erguido) son posturas básicas de yoga."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Su nombre une un verbo y un sustantivo",
+						"mechanic": "Palabras compuestas: verbo + sustantivo",
+						"words": [
+							"☂",
+							"🪂",
+							"🧩",
+							"🌻"
+						],
+						"explanation": "Cada nombre se parte en un verbo y un sustantivo: paraguas (para + aguas), paracaídas (para + caídas), rompecabezas (rompe + cabezas) y girasol (gira + sol). Al paraguas también se le dice sombrilla, pero con ese nombre no cumple la regla."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Traen mala suerte",
+						"words": [
+							"🪞",
+							"🧂",
+							"🪜",
+							"☂"
+						],
+						"type": "false-group",
+						"explanation": "Abrir un paraguas bajo techo también es de mala suerte, así que estos cuatro parecen perfectos. Pero sin el paraguas, las palabras compuestas se quedan con solo tres miembros."
+					},
+					{
+						"apparentCategory": "Paisaje natural",
+						"words": [
+							"🌋",
+							"🏔",
+							"🌳",
+							"🌻"
+						],
+						"type": "false-group",
+						"explanation": "Volcán, montaña, árbol y girasol pintan un paisaje completo, pero juntarlos rompe tres grupos: uno explota, dos son posturas de yoga y el girasol está por su nombre."
+					},
+					{
+						"apparentCategory": "Dan vértigo",
+						"words": [
+							"🏔",
+							"🌉",
+							"🪂"
+						],
+						"type": "near-miss",
+						"explanation": "Montaña, puente y paracaídas hacen pensar en las alturas. La escalera se ofrece como cuarta, pero hace falta en el grupo de la mala suerte."
+					},
+					{
+						"apparentCategory": "Su nombre empieza con PA",
+						"words": [
+							"☂",
+							"🪂",
+							"🍿"
+						],
+						"type": "near-miss",
+						"explanation": "Paraguas, paracaídas y palomitas empiezan igual, pero no hay un cuarto nombre con PA. Lo que importa es cómo se parten los dos primeros, y las palomitas van con lo que explota."
+					},
+					{
+						"apparentCategory": "Mascotas",
+						"words": [
+							"🐕",
+							"🐈"
+						],
+						"type": "red-herring",
+						"explanation": "Perro y gato parecen inseparables, pero son los únicos animales del tablero y pertenecen a grupos distintos."
+					},
+					{
+						"apparentCategory": "Mala suerte o palabras compuestas",
+						"words": [
+							"☂"
+						],
+						"type": "ambiguous",
+						"explanation": "Abierto bajo techo trae mala suerte, pero su nombre también une «para» y «aguas»."
+					},
+					{
+						"apparentCategory": "Mala suerte, mascotas o posturas de yoga",
+						"words": [
+							"🐈"
+						],
+						"type": "ambiguous",
+						"explanation": "El gato es mascota y también postura de yoga, pero hace falta en el grupo de la mala suerte."
+					},
+					{
+						"apparentCategory": "Paisaje, alturas o posturas de yoga",
+						"words": [
+							"🏔"
+						],
+						"type": "ambiguous",
+						"explanation": "La montaña se parece mucho al volcán y también da vértigo, pero no explota: es una postura de yoga."
+					},
+					{
+						"apparentCategory": "Alturas o mala suerte",
+						"words": [
+							"🪜"
+						],
+						"type": "ambiguous",
+						"explanation": "La escalera sirve para subir y puede dar vértigo, pero está aquí porque pasar por debajo trae mala suerte."
+					},
+					{
+						"apparentCategory": "Paisaje, plantas o palabras compuestas",
+						"words": [
+							"🌻"
+						],
+						"type": "ambiguous",
+						"explanation": "El girasol combina con el árbol y el paisaje, pero su lugar depende de cómo está formado su nombre."
+					},
+					{
+						"apparentCategory": "Plantas",
+						"words": [
+							"🌻"
+						],
+						"type": "reinterpretation",
+						"explanation": "Hay que dejar de verlo como flor y leer su nombre por partes: gira + sol. Esa lectura abre el resto del grupo morado."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "Se conservan los grupos amarillo, verde y azul, y se reemplaza por completo el morado: ahora sigue una sola regla (verbo + sustantivo), sin regionalismos, y es el único grupo estructural. Solo paraguas, paracaídas, rompecabezas y girasol la cumplen; ningún otro nombre del tablero es una palabra compuesta. Hay cinco candidatos para la mala suerte (espejo, sal, escalera, gato y paraguas) y cinco para el yoga (árbol, puente, perro, montaña y gato). Como el morado necesita el paraguas, el gato debe quedarse en la mala suerte y el yoga queda con un único grupo posible. Se eliminó el señuelo de las botanas y se agregaron el de las alturas, el de los nombres con PA y el paisaje de cuatro. Solo se repiten dos pictogramas de tableros anteriores: gato y escalera."
+				},
+				"labels": [
+					{
+						"glyph": "🏔",
+						"label": "montaña"
+					},
+					{
+						"glyph": "🪂",
+						"label": "paracaídas"
+					},
+					{
+						"glyph": "🪞",
+						"label": "espejo"
+					},
+					{
+						"glyph": "🌋",
+						"label": "volcán"
+					},
+					{
+						"glyph": "🧂",
+						"label": "sal"
+					},
+					{
+						"glyph": "💣",
+						"label": "bomba"
+					},
+					{
+						"glyph": "🌻",
+						"label": "girasol"
+					},
+					{
+						"glyph": "🌳",
+						"label": "árbol"
+					},
+					{
+						"glyph": "☂",
+						"label": "paraguas"
+					},
+					{
+						"glyph": "🐕",
+						"label": "perro"
+					},
+					{
+						"glyph": "🍿",
+						"label": "palomitas"
+					},
+					{
+						"glyph": "🪜",
+						"label": "escalera"
+					},
+					{
+						"glyph": "🧨",
+						"label": "petardo"
+					},
+					{
+						"glyph": "🐈",
+						"label": "gato"
+					},
+					{
+						"glyph": "🌉",
+						"label": "puente"
+					},
+					{
+						"glyph": "🧩",
+						"label": "rompecabezas"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:48:2",
+			"board": [
+				"🌋",
+				"🐕",
+				"☂",
+				"🧩",
+				"🪜",
+				"💣",
+				"🏔",
+				"🧂",
+				"🌳",
+				"🌉",
+				"🌻",
+				"🐈",
+				"🪂",
+				"🍿",
+				"🪞",
+				"🧨"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1745,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 765
+				},
+				"costUsd": 0.041439,
+				"latencyMs": 13457,
+				"requestId": "c1d29e87-9205-4fa1-a644-6286f7aa2592",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🌋",
+							"💣",
+							"🍿",
+							"🧨"
+						],
+						"category": "Cosas que explotan o estallan",
+						"explanation": "El volcán, la bomba, las palomitas (el maíz revienta) y la dinamita o petardo estallan.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🪜",
+							"🧂",
+							"🐈",
+							"🪞"
+						],
+						"category": "Supersticiones de mala suerte",
+						"explanation": "Pasar bajo una escalera, derramar sal, cruzarse con un gato negro y romper un espejo traen mala suerte.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"☂",
+							"🧩",
+							"🌻",
+							"🪂"
+						],
+						"category": "Palabras compuestas de verbo + sustantivo",
+						"explanation": "Para+aguas, rompe+cabezas, gira+sol, para+caídas.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"🐕",
+							"🏔",
+							"🌳",
+							"🌉"
+						],
+						"category": "Posturas de yoga",
+						"explanation": "Postura del perro (boca abajo), de la montaña, del árbol y del puente.",
+						"confidence": 0.94,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.95,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"🪜",
+							"🧂",
+							"🪞",
+							"☂"
+						],
+						"apparentCategory": "Supersticiones de mala suerte (abrir un paraguas bajo techo)",
+						"whyRejected": "El paraguas es necesario entre las palabras compuestas, que solo tienen cuatro candidatos; el gato completa las supersticiones."
+					},
+					{
+						"words": [
+							"🐈",
+							"🐕",
+							"🏔",
+							"🌳",
+							"🌉"
+						],
+						"apparentCategory": "Posturas de yoga (el gato también es postura)",
+						"whyRejected": "Hay cinco candidatos; el gato hace falta en las supersticiones, donde perro, montaña, árbol y puente no encajan."
+					},
+					{
+						"words": [
+							"🌋",
+							"🏔",
+							"🌳",
+							"🌻"
+						],
+						"apparentCategory": "Naturaleza o paisaje",
+						"whyRejected": "El volcán hace falta entre las cosas que explotan y el girasol entre las compuestas."
+					},
+					{
+						"words": [
+							"🏔",
+							"🌳",
+							"🪜",
+							"🌋"
+						],
+						"apparentCategory": "Cosas que se escalan o se suben",
+						"whyRejected": "Deja incompletos los grupos de supersticiones y de explosiones."
+					},
+					{
+						"words": [
+							"🐕",
+							"🐈"
+						],
+						"apparentCategory": "Mascotas",
+						"whyRejected": "Solo hay dos animales."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "🧨",
+						"reason": "El nombre varía: dinamita, petardo, cohete o cuete. No afecta la solución, porque todos estallan."
+					},
+					{
+						"word": "🧩",
+						"reason": "Puede leerse como «pieza» o «puzzle»; el grupo exige leer «rompecabezas»."
+					},
+					{
+						"word": "🧂",
+						"reason": "Muestra un salero, pero la superstición se refiere a la sal."
+					}
+				],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "El paraguas y el gato son los cruces principales. El grupo de compuestas fija el paraguas, y eso obliga a poner el gato en supersticiones. El emoji 🐈 no es negro, pero la asociación se entiende. No encontré otra partición completa defendible."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Explotan",
+						"solverCategory": "Cosas que explotan o estallan",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Traen mala suerte, según la superstición",
+						"solverCategory": "Supersticiones de mala suerte",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Su nombre une un verbo y un sustantivo",
+						"solverCategory": "Palabras compuestas de verbo + sustantivo",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Posturas de yoga",
+						"solverCategory": "Posturas de yoga",
+						"solverConfidence": 0.94,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "obscure-word",
+						"difficulty": "yellow",
+						"words": [
+							"🧨"
+						],
+						"reason": "El nombre varía: dinamita, petardo, cohete o cuete. No afecta la solución, porque todos estallan."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"🧩"
+						],
+						"reason": "Puede leerse como «pieza» o «puzzle»; el grupo exige leer «rompecabezas»."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "green",
+						"words": [
+							"🧂"
+						],
+						"reason": "Muestra un salero, pero la superstición se refiere a la sal."
+					}
+				],
+				"solverConfidence": 0.95,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1097,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 7372
+				},
+				"costUsd": 0.081358,
+				"latencyMs": 9601,
+				"requestId": "ae975a59-53eb-4827-a892-8141e47b1f2a",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 95,
+					"solutionUniqueness": 96,
+					"misdirectionQuality": 85,
+					"categoryOriginality": 86,
+					"difficultyProgression": 87,
+					"vocabularyAccessibility": 92
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups; the puzzle is ready to publish at the medium tier.\n\nUniqueness: purple has exactly four candidates (paraguas, paracaídas, rompecabezas, girasol) and yellow has exactly four. That fixes ☂ in purple. 🐈 must then complete the bad-luck group, because 🐕, 🏔, 🌳 and 🌉 have no comparable superstition. Yoga has five candidates, but only one arrangement completes the board.\n\nStrengths: the false group 🪞 🧂 🪜 ☂ is excellent, because an umbrella opened indoors is a true member of the superstition set. 🐈 works as both a yoga pose and a bad omen, and 🌋 🏔 🌳 🌻 is a believable landscape set. The verb + noun rule is consistent, fits in one short sentence and requires a real shift from picture to name.\n\nOptional polish, none of it blocking:\n1. 🧂 shows a salero while the superstition concerns sal. The explanation already covers this, so keep that wording.\n2. 🧩 may first be read as \"pieza\", but \"rompecabezas\" is the natural Latin American name and the other three words carry the pattern.\n3. 🐈 is not visibly black. The explanation should keep saying \"gato negro\".\n4. The \"PA\" and \"Dan vértigo\" decoys are weaker than the others. They are fine as secondary noise and need no replacement.\n5. Blue and purple are close in difficulty, and the blind solver ranked them in reverse. The current order is still right, since purple is the name-based group."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 95,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 85,
+					"categoryOriginality": 86,
+					"difficultyProgression": 87,
+					"vocabularyAccessibility": 92
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 91.6,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 8133,
+				"cacheReadInputTokens": 9516,
+				"cacheCreationInputTokens": 17928
+			},
+			"costUsd": 0.308012,
+			"latencyMs": 63706
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 2302,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1537
+					},
+					"costUsd": 0.058833,
+					"latencyMs": 21687,
+					"requestId": "2b03b16a-c18f-480d-b28a-2cf235cfe717",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Muy tranquilos por fuera, hasta que lo de adentro ya no aguanta."
+					},
+					{
+						"difficulty": "green",
+						"clue": "En martes 13 conviene tratarlos con cuidado, y ninguno es para la lluvia."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Respira hondo: en un tapete, y sin apoyar las rodillas, puedes imitarlos."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Di su nombre en dos tiempos y sabrás a qué se dedica cada uno."
+					}
+				],
+				"rejected": [
+					{
+						"difficulty": "purple",
+						"clue": "Di su nombre en dos tiempos y sabrás a qué se dedica cada uno.",
+						"issues": [
+							"says \"nombre\", which gives away the category \"Su nombre une un verbo y un sustantivo\""
+						]
+					}
+				]
+			},
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 3,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 755,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1946
+					},
+					"costUsd": 0.031165,
+					"latencyMs": 7919,
+					"requestId": "142f5274-202b-4665-b4d5-9caf5023debf",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "purple",
+						"clue": "Dilos en voz alta, sin prisa: cada uno confiesa qué hace y con qué."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 4,
+			"outputTokens": 3057,
+			"cacheReadInputTokens": 4894,
+			"cacheCreationInputTokens": 3483
+		},
+		"costUsd": 0.089998,
+		"latencyMs": 29606
+	}
+}
