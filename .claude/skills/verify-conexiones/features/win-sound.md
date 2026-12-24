@@ -1,0 +1,29 @@
+# Win sound
+
+Solving the fourth group plays one short celebration: a party popper as the confetti bursts, then a marimba jingle, about 1.7 s in all. A speaker button turns it on and off. It is synthesized with Web Audio (`src/components/winSound.ts`); there is no audio file.
+
+## Sub-features
+
+- Plays once per win, at the moment the confetti mounts. Silent on a loss, a wrong or repeated guess, `Mezclar`, tile taps, and when a finished puzzle is opened or reloaded.
+- `prefers-reduced-motion` removes the confetti, not the sound: it plays as the last bar appears.
+- The switch is named `Sonido al ganar` (`role="switch"`, `aria-checked`), on by default, saved as `conexiones:sound`. It is on every puzzle page to the right of `¿Cómo se juega?`, and in the top right corner of the end screen; both show the same state. Off shows a crossed-out speaker.
+- Turning it on plays the whole sound once as a sample. Turning it off silences one that is playing.
+- Where the browser has the Audio Session API (Safari 16.4 and later) the page asks for `ambient`: it mixes with music from other apps and follows the iPhone's silent switch.
+- Without audio, or when the browser refuses it, the game goes on with a clean console.
+
+## How to get to it (user POV)
+
+Win a puzzle. To hear it without solving one, open any puzzle and tap the speaker twice: off, then on.
+
+## Driving it with Playwright
+
+- Switch: `getByRole("switch", { name: "Sonido al ganar", exact: true })`; with the dialog open there are two, so scope one to `getByRole("dialog")`. Read `aria-checked`.
+- Calls: `context.addInitScript(recordAudio)` fills `window.audioLog` from each page load: `opened` has the event being handled when an `AudioContext` was created (it must be `click`), `played` the context's state when a sound started (it must be `running`). `expectSounds(page, n, when)` asserts both; `untilPlayed(page)` waits for the first.
+- Timing: with the clock paused, right before `BOUNCE_TOTAL_MS + MOTION.move + MOTION.merge` audio is open and nothing has played; right after, the confetti and the sound are both there.
+- Render: `winSoundRender` hands the page an `OfflineAudioContext`, flips the switch, and checks the samples for clipping, length, loudness (BS.1770) and silence at both ends. It writes `win-sound.wav` to `EVIDENCE_DIR`; listen to it after changing a level or a note.
+
+## Gotchas
+
+- Nobody hears a headless run. The render proves level and length, not that it sounds good.
+- The smoke browser starts with `--autoplay-policy=user-gesture-required`, but Chromium stays permissive for a few seconds after a tap, while an iPhone wants audio opened in the tap itself. That is why the journeys check the event, not only that it played.
+- The silent switch, mixing with other apps and Bluetooth delay need a real phone.
