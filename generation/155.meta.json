@@ -1,0 +1,634 @@
+{
+	"id": 155,
+	"createdAt": "2026-12-24T20:13:35.954Z",
+	"runId": "2026-12-24T20-11-27Z-9i2v",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 89.9,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 14932,
+			"cacheReadInputTokens": 10581,
+			"cacheCreationInputTokens": 24281
+		},
+		"costUsd": 0.495036,
+		"latencyMs": 128298
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T20:11:27.621Z",
+			"finishedAt": "2026-12-24T20:13:19.624Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 10826,
+					"cacheReadInputTokens": 3912,
+					"cacheCreationInputTokens": 17136
+				},
+				"costUsd": 0.354398,
+				"latencyMs": 92451,
+				"requestId": "9aa07b2e-958e-4cf4-9cf4-043c36330a20",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"Nido",
+					"Ajo",
+					"Causa",
+					"Ataúd",
+					"Arca",
+					"Estaca",
+					"Corral",
+					"Ganado",
+					"Familia",
+					"Jaula",
+					"Crucifijo",
+					"Eslabón",
+					"Mordida",
+					"Caso",
+					"Chorlito",
+					"Madriguera"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Lugares donde viven animales",
+						"mechanic": "Categoría semántica",
+						"words": [
+							"Nido",
+							"Jaula",
+							"Corral",
+							"Madriguera"
+						],
+						"explanation": "Las aves viven en el nido, los conejos en la madriguera, el ganado en el corral y muchas mascotas en una jaula."
+					},
+					{
+						"difficulty": "green",
+						"category": "En una película de vampiros",
+						"mechanic": "Contexto cultural compartido",
+						"words": [
+							"Estaca",
+							"Ataúd",
+							"Crucifijo",
+							"Mordida"
+						],
+						"explanation": "El vampiro duerme en un ataúd, ataca con una mordida, retrocede ante el crucifijo y muere con una estaca en el corazón."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Cabeza de ___",
+						"mechanic": "Completar la expresión",
+						"words": [
+							"Ajo",
+							"Familia",
+							"Ganado",
+							"Chorlito"
+						],
+						"explanation": "Cabeza de ajo, cabeza de familia, cabeza de ganado y cabeza de chorlito (alguien muy distraído)."
+					},
+					{
+						"difficulty": "purple",
+						"category": "___ perdido/a",
+						"mechanic": "Completar la expresión con la palabra que sigue",
+						"words": [
+							"Arca",
+							"Caso",
+							"Causa",
+							"Eslabón"
+						],
+						"explanation": "El arca perdida (la que busca Indiana Jones), un caso perdido, una causa perdida y el eslabón perdido."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Contra los vampiros y su mundo",
+						"words": [
+							"Ajo",
+							"Estaca",
+							"Ataúd",
+							"Crucifijo"
+						],
+						"type": "false-group",
+						"explanation": "El ajo es el repelente clásico de vampiros, pero si se usa aquí, «Cabeza de ___» se queda con tres palabras y Mordida se queda sin grupo."
+					},
+					{
+						"apparentCategory": "Lugares con animales",
+						"words": [
+							"Arca",
+							"Nido",
+							"Jaula",
+							"Corral"
+						],
+						"type": "false-group",
+						"explanation": "El arca de Noé estaba llena de animales, pero Arca hace falta para «___ perdido/a» y Madriguera solo cabe en el grupo amarillo."
+					},
+					{
+						"apparentCategory": "El mundo de los pájaros",
+						"words": [
+							"Nido",
+							"Jaula",
+							"Chorlito"
+						],
+						"type": "near-miss",
+						"explanation": "El chorlito es un ave y las otras dos son casas de pájaros, pero no hay una cuarta palabra: Chorlito va con «Cabeza de ___»."
+					},
+					{
+						"apparentCategory": "En un funeral",
+						"words": [
+							"Ataúd",
+							"Crucifijo",
+							"Familia"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres aparecen en un velorio, pero falta la cuarta. Familia pertenece a «Cabeza de ___»."
+					},
+					{
+						"apparentCategory": "En el rancho",
+						"words": [
+							"Corral",
+							"Ganado",
+							"Estaca"
+						],
+						"type": "near-miss",
+						"explanation": "El ganado, el corral y las estacas de la cerca sugieren un rancho, pero no hay cuarto elemento y cada palabra va en un grupo distinto."
+					},
+					{
+						"apparentCategory": "Animales, cajas para guardar cosas o expresión con «perdida»",
+						"words": [
+							"Arca"
+						],
+						"type": "ambiguous",
+						"explanation": "Hace pensar en Noé y sus animales o en un baúl, pero aquí es el arca perdida."
+					},
+					{
+						"apparentCategory": "Vampiros o «Cabeza de ___»",
+						"words": [
+							"Ajo"
+						],
+						"type": "ambiguous",
+						"explanation": "Ahuyenta vampiros, pero también se vende por cabezas."
+					},
+					{
+						"apparentCategory": "Rancho o «Cabeza de ___»",
+						"words": [
+							"Ganado"
+						],
+						"type": "ambiguous",
+						"explanation": "Atrae a Corral por su sentido ganadero, pero completa «cabeza de ganado»."
+					},
+					{
+						"apparentCategory": "Aves o «Cabeza de ___»",
+						"words": [
+							"Chorlito"
+						],
+						"type": "ambiguous",
+						"explanation": "Es un ave que parece ir con Nido y Jaula, pero casi siempre se oye en «cabeza de chorlito»."
+					},
+					{
+						"apparentCategory": "Soborno o ataque de vampiro",
+						"words": [
+							"Mordida"
+						],
+						"type": "ambiguous",
+						"explanation": "En México también es un soborno, lo que puede acercarla a Caso y Causa. Aquí es la del vampiro."
+					},
+					{
+						"apparentCategory": "Lo contrario de perdido",
+						"words": [
+							"Ganado"
+						],
+						"type": "reinterpretation",
+						"explanation": "Puede leerse como participio de «ganar», sobre todo al descubrir «___ perdido/a», pero debe leerse como sustantivo: las reses."
+					},
+					{
+						"apparentCategory": "Asuntos de un tribunal",
+						"words": [
+							"Caso",
+							"Causa"
+						],
+						"type": "red-herring",
+						"explanation": "Suenan a términos legales, pero no hay más palabras de juzgado: ambas se completan con «perdido/a»."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "Ajo y Arca son las palabras clave: cada una parece la quinta integrante de un grupo más visible (vampiros y casas de animales). La solución es única porque ninguna palabra de esos dos grupos completa de forma natural «Cabeza de ___» ni «___ perdido/a», así que Ajo y Arca no se pueden sustituir. No hay juegos de letras: azul y morado se apoyan en expresiones de uso común. Se reutilizan solo dos palabras de puzzles anteriores: Ajo y Familia."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:154:1",
+			"board": [
+				"Ganado",
+				"Madriguera",
+				"Ataúd",
+				"Jaula",
+				"Arca",
+				"Ajo",
+				"Crucifijo",
+				"Caso",
+				"Chorlito",
+				"Estaca",
+				"Causa",
+				"Familia",
+				"Eslabón",
+				"Nido",
+				"Mordida",
+				"Corral"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1605,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 741
+				},
+				"costUsd": 0.038447,
+				"latencyMs": 11888,
+				"requestId": "0b3f5954-6625-477b-b675-164bff9545a3",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"MADRIGUERA",
+							"JAULA",
+							"NIDO",
+							"CORRAL"
+						],
+						"category": "Lugares donde viven o se guardan animales",
+						"explanation": "Los cuatro son refugios o recintos de animales.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"ATAÚD",
+							"CRUCIFIJO",
+							"ESTACA",
+							"MORDIDA"
+						],
+						"category": "Elementos de las historias de vampiros",
+						"explanation": "El vampiro duerme en un ataúd, teme al crucifijo, muere con una estaca y ataca con una mordida.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"ARCA",
+							"CASO",
+							"CAUSA",
+							"ESLABÓN"
+						],
+						"category": "___ perdido/a",
+						"explanation": "El arca perdida, caso perdido, causa perdida y eslabón perdido.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"GANADO",
+							"AJO",
+							"CHORLITO",
+							"FAMILIA"
+						],
+						"category": "Cabeza de ___",
+						"explanation": "Cabeza de ganado, cabeza de ajo, cabeza de chorlito y cabeza de familia.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"AJO",
+							"ATAÚD",
+							"CRUCIFIJO",
+							"ESTACA",
+							"MORDIDA"
+						],
+						"apparentCategory": "Vampiros",
+						"whyRejected": "Hay cinco candidatos; AJO se necesita para completar 'Cabeza de ___', que sin él solo tiene tres entradas."
+					},
+					{
+						"words": [
+							"ARCA",
+							"JAULA",
+							"CORRAL",
+							"NIDO",
+							"MADRIGUERA"
+						],
+						"apparentCategory": "Lugares con animales (arca de Noé)",
+						"whyRejected": "ARCA se necesita en '___ perdido/a', que sin ella solo tiene tres entradas."
+					},
+					{
+						"words": [
+							"GANADO",
+							"CORRAL",
+							"CHORLITO",
+							"NIDO"
+						],
+						"apparentCategory": "Animales y sus espacios (ganado-corral, chorlito-nido)",
+						"whyRejected": "Mezcla animales con lugares; no hay una regla única para las cuatro."
+					},
+					{
+						"words": [
+							"GANADO",
+							"CASO",
+							"CAUSA"
+						],
+						"apparentCategory": "Ganado frente a perdido, o términos de un juicio (caso o causa ganada)",
+						"whyRejected": "Solo reúne tres entradas y GANADO no cumple la misma función que las otras."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "CHORLITO",
+						"reason": "Es un ave poco conocida por sí sola, pero la expresión 'cabeza de chorlito' es muy familiar; dificultad aceptable."
+					}
+				],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Solución única: AJO y ARCA son las entradas que cruzan grupos y ambas quedan forzadas. 'Arca perdida' depende de la película de Indiana Jones ('Los cazadores del arca perdida'), mientras que las otras tres son frases hechas; la regla sigue siendo válida."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Lugares donde viven animales",
+						"solverCategory": "Lugares donde viven o se guardan animales",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "En una película de vampiros",
+						"solverCategory": "Elementos de las historias de vampiros",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "___ perdido/a",
+						"solverCategory": "___ perdido/a",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Cabeza de ___",
+						"solverCategory": "Cabeza de ___",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "obscure-word",
+						"difficulty": "blue",
+						"words": [
+							"CHORLITO"
+						],
+						"reason": "Es un ave poco conocida por sí sola, pero la expresión 'cabeza de chorlito' es muy familiar; dificultad aceptable."
+					}
+				],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 862,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 5182
+				},
+				"costUsd": 0.059138,
+				"latencyMs": 7630,
+				"requestId": "38598630-669f-4166-9bef-2992b8cf9de4",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 95,
+					"solutionUniqueness": 96,
+					"misdirectionQuality": 83,
+					"categoryOriginality": 77,
+					"difficultyProgression": 84,
+					"vocabularyAccessibility": 96
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Strong medium puzzle; all four groups can be kept. The partition is unique: Ajo is the only word that can complete \\\"Cabeza de ___\\\" with Familia, Ganado and Chorlito, and Arca is the only one that can complete \\\"___ perdido/a\\\" with Caso, Causa and Eslabón, so the five-candidate vampire and animal-place sets both resolve cleanly. The vampire false group (Ajo, Estaca, Ataúd, Crucifijo) is the best decoy, and Ganado as the apparent opposite of \\\"perdido\\\" is a good change of interpretation.\n\nOptional polish:\n1) Blue and purple are both fill-in expressions, which limits variety; a different mechanic in one of them (e.g. a common secondary meaning) would feel fresher.\n2) Purple is no harder than blue: the blind solver ranked \\\"___ perdido/a\\\" as blue and \\\"Cabeza de ___\\\" as purple. Consider swapping the two difficulties, since Caso and Causa point quickly to \\\"perdido/a\\\".\n3) \\\"Arca perdida\\\" depends on the Indiana Jones title while the other three are set phrases. It is widely recognized and valid, but it is the least uniform member; keep it because it drives the yellow decoy.\n4) Mordida is the loosest green member, being an action rather than an object, but it fits \\\"En una película de vampiros\\\" and its bribe sense adds useful ambiguity.\n5) The declared trios \\\"En un funeral\\\" and \\\"En el rancho\\\" are weaker than the bird trio (Nido, Jaula, Chorlito); Estaca is a stretch as a ranch word."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 95,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 83,
+					"categoryOriginality": 77,
+					"difficultyProgression": 84,
+					"vocabularyAccessibility": 96
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 89.9,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 13293,
+				"cacheReadInputTokens": 8134,
+				"cacheCreationInputTokens": 23059
+			},
+			"costUsd": 0.451983,
+			"latencyMs": 111969
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1639,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1222
+					},
+					"costUsd": 0.043053,
+					"latencyMs": 16329,
+					"requestId": "402ccefd-0823-4c94-8357-553186f900fe",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Cada noche duerme ahí alguien con plumas, pelo o pezuñas."
+					},
+					{
+						"difficulty": "green",
+						"clue": "El conde de la capa los conoce bien, y ninguno sirve para cocinar."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Delante les falta algo, justo donde tú te pones el sombrero."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Suelen ir seguidas de lo que dirías de unas llaves que no aparecen."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1639,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1222
+		},
+		"costUsd": 0.043053,
+		"latencyMs": 16329
+	}
+}
