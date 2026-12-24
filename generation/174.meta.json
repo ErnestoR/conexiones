@@ -1,0 +1,730 @@
+{
+	"id": 174,
+	"createdAt": "2026-12-24T22:22:31.952Z",
+	"runId": "2026-12-24T22-13-04Z-ee1n",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "fa1a5846b0c718ca8e4cec0bfe7b9cb80ab109f543ffd874c12c46be80b5e3d1"
+		},
+		"subject": {
+			"text": "everyday life in Mexico, in the widest sense. There is no single setting: the four groups may come from anywhere and need nothing else in common, so choose them as freely as for an ordinary puzzle. Three limits. Never use the fill-in \"___ de Pascua\": \"flor de Pascua\" is not said in Mexico, where that plant is a nochebuena. No group of names that hide a short word. Every phrase must be one that people in Mexico say. Keep every category title under 40 characters.",
+			"theme": null,
+			"promptVersion": "v1",
+			"promptSha256": "89e2e62e7fa1550d5d1eb290d902642c0bef008808934f7358f926ab76ba84be"
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 87.4,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 62505,
+			"cacheReadInputTokens": 26948,
+			"cacheCreationInputTokens": 11096
+		},
+		"costUsd": 1.34429,
+		"latencyMs": 567362
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T22:13:04.563Z",
+			"finishedAt": "2026-12-24T22:22:10.590Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 55690,
+					"cacheReadInputTokens": 20279,
+					"cacheCreationInputTokens": 0
+				},
+				"costUsd": 1.117864,
+				"latencyMs": 506045,
+				"requestId": "345b6251-0f52-4170-9c7c-31386c55c34c",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"🥥",
+					"🏀",
+					"🔌",
+					"🩺",
+					"🌐",
+					"🪖",
+					"🚂",
+					"⚾",
+					"😈",
+					"🎾",
+					"🥅",
+					"🪠",
+					"🚇",
+					"💈",
+					"🏉",
+					"🌬"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Pelotas y balones",
+						"mechanic": "Categoría visual directa",
+						"words": [
+							"⚾",
+							"🏀",
+							"🎾",
+							"🏉"
+						],
+						"explanation": "Pelota de beisbol, balón de basquetbol, pelota de tenis y balón de rugby: cada deporte juega con la suya o el suyo."
+					},
+					{
+						"difficulty": "green",
+						"category": "Delatan el oficio de su dueño",
+						"mechanic": "Asociación contextual: objeto que identifica a quien trabaja con él",
+						"words": [
+							"🩺",
+							"💈",
+							"🪖",
+							"🪠"
+						],
+						"explanation": "El estetoscopio es de la doctora, el poste de rayas es del barbero, el casco militar es del soldado y el destapacaños (o bomba) es del plomero."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Tienen red, cada uno a su manera",
+						"mechanic": "Significados secundarios comunes de la palabra «red»",
+						"words": [
+							"🥅",
+							"🌐",
+							"🔌",
+							"🚇"
+						],
+						"explanation": "La portería tiene una red que detiene el balón; internet es «la red» por excelencia; el enchufe (o clavija) tiene detrás la red eléctrica, y el metro tiene su red de líneas y estaciones."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Se lo llevó el ___",
+						"mechanic": "Los nombres de los dibujos completan una expresión popular",
+						"words": [
+							"🚂",
+							"😈",
+							"🌬",
+							"🥥"
+						],
+						"explanation": "Se lo llevó el tren (le fue mal), se lo llevó el diablo (se echó a perder o se enojó), se lo llevó el viento (desapareció) y se lo llevó el coco (el que viene por los niños que no se duermen). El coco no es la fruta, sino el personaje."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Deportes que se juegan con red",
+						"words": [
+							"🥅",
+							"🎾",
+							"🏀"
+						],
+						"type": "near-miss",
+						"explanation": "La portería, el tenis y la canasta de basquetbol usan una red de verdad, pero ni el beisbol ni el rugby la necesitan: falta el cuarto. Las dos pelotas no pueden salir de su grupo porque no hay otras que las reemplacen."
+					},
+					{
+						"apparentCategory": "Servicios de la casa",
+						"words": [
+							"🔌",
+							"🌐",
+							"🪠"
+						],
+						"type": "near-miss",
+						"explanation": "Luz, internet y drenaje parecen los servicios del hogar, pero falta el cuarto, como el gas. El destapacaños señala al plomero; el enchufe e internet van con las redes."
+					},
+					{
+						"apparentCategory": "Círculos con líneas curvas",
+						"words": [
+							"🌐",
+							"🏀",
+							"🎾",
+							"⚾"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro dibujos se parecen mucho, pero si se juntan, el balón de rugby se queda sin grupo y a las redes les falta internet."
+					},
+					{
+						"apparentCategory": "Objetos que delatan un oficio",
+						"words": [
+							"🔌",
+							"🩺",
+							"🪠",
+							"🪖"
+						],
+						"type": "false-group",
+						"explanation": "El enchufe hace pensar en el electricista, pero ese grupo ya tiene sus cuatro con el poste de barbero, y sin el enchufe las redes se quedan en tres."
+					},
+					{
+						"apparentCategory": "Cosas de deportes o cosas con red",
+						"words": [
+							"🥅"
+						],
+						"type": "ambiguous",
+						"explanation": "La portería parece ir con las pelotas y los balones, pero no es ninguna de las dos cosas: lo que cuenta es su red."
+					},
+					{
+						"apparentCategory": "Transportes, redes o la frase popular",
+						"words": [
+							"🚂"
+						],
+						"type": "ambiguous",
+						"explanation": "El tren hace pareja natural con el metro y también corre por una red de vías, pero sin él la frase «Se lo llevó el ___» se queda en tres, y ningún otro dibujo la completa."
+					},
+					{
+						"apparentCategory": "Transportes, redes o la frase popular",
+						"words": [
+							"🚇"
+						],
+						"type": "ambiguous",
+						"explanation": "El metro parece compañero del tren, pero nadie dice «se lo llevó el metro»: lo suyo es la red de líneas."
+					},
+					{
+						"apparentCategory": "Oficios, servicios de la casa o redes",
+						"words": [
+							"🔌"
+						],
+						"type": "ambiguous",
+						"explanation": "El enchufe puede sugerir al electricista o la luz de la casa, pero hace falta por la red eléctrica."
+					},
+					{
+						"apparentCategory": "Pelotas o redes",
+						"words": [
+							"🎾"
+						],
+						"type": "ambiguous",
+						"explanation": "El tenis se juega con red, pero la pelota es indispensable para completar el grupo de pelotas y balones."
+					},
+					{
+						"apparentCategory": "Frutas y cosas esféricas",
+						"words": [
+							"🥥"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece una fruta, o una bola más entre las pelotas, pero hay que leer su nombre: el coco es también quien se lleva a los niños que no se duermen."
+					},
+					{
+						"apparentCategory": "Silban al pasar",
+						"words": [
+							"🚂",
+							"🌬"
+						],
+						"type": "red-herring",
+						"explanation": "El tren y el viento silban, pero nada más en el tablero lo hace. Sí van juntos, aunque por otra razón: los dos se llevan cosas en frases populares."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.88,
+					"editorialNotes": "Solo hay cuatro pelotas o balones, así que el grupo amarillo queda fijo; la portería no es ni pelota ni balón. Solo tren, diablo, viento y coco completan «Se lo llevó el ___» como frase conocida, por lo que el morado también queda fijo. Entre los ocho restantes, el enchufe es el único que podría cambiar de grupo (por el electricista), pero ni el estetoscopio, ni el poste de barbero, ni el casco militar, ni el destapacaños tienen red, así que nadie puede ocupar su lugar. Solo se repiten dos pictogramas de tableros anteriores: el tren y el coco. Nombres alternativos considerados: clavija por enchufe, bomba por destapacaños y arco por portería; las categorías funcionan igual con ellos."
+				},
+				"labels": [
+					{
+						"glyph": "🥥",
+						"label": "coco"
+					},
+					{
+						"glyph": "🏀",
+						"label": "balón de basquetbol"
+					},
+					{
+						"glyph": "🔌",
+						"label": "enchufe"
+					},
+					{
+						"glyph": "🩺",
+						"label": "estetoscopio"
+					},
+					{
+						"glyph": "🌐",
+						"label": "internet"
+					},
+					{
+						"glyph": "🪖",
+						"label": "casco militar"
+					},
+					{
+						"glyph": "🚂",
+						"label": "tren"
+					},
+					{
+						"glyph": "⚾",
+						"label": "pelota de beisbol"
+					},
+					{
+						"glyph": "😈",
+						"label": "diablo"
+					},
+					{
+						"glyph": "🎾",
+						"label": "pelota de tenis"
+					},
+					{
+						"glyph": "🥅",
+						"label": "portería"
+					},
+					{
+						"glyph": "🪠",
+						"label": "destapacaños"
+					},
+					{
+						"glyph": "🚇",
+						"label": "metro"
+					},
+					{
+						"glyph": "💈",
+						"label": "poste de barbero"
+					},
+					{
+						"glyph": "🏉",
+						"label": "balón de rugby"
+					},
+					{
+						"glyph": "🌬",
+						"label": "viento"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:174:1",
+			"board": [
+				"🔌",
+				"🏀",
+				"🌐",
+				"🥥",
+				"🥅",
+				"💈",
+				"🚂",
+				"🚇",
+				"🪠",
+				"🌬",
+				"🏉",
+				"😈",
+				"⚾",
+				"🪖",
+				"🩺",
+				"🎾"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2999,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 765
+				},
+				"costUsd": 0.066519,
+				"latencyMs": 26036,
+				"requestId": "330d30b1-33df-4dd1-885d-003651fdde01",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🏀",
+							"🏉",
+							"⚾",
+							"🎾"
+						],
+						"category": "Pelotas y balones deportivos",
+						"explanation": "Balón de basquetbol, balón de rugby (o futbol americano), pelota de beisbol y pelota de tenis.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"💈",
+							"🪠",
+							"🩺",
+							"🪖"
+						],
+						"category": "Oficios y profesiones representados por su objeto",
+						"explanation": "Poste de barbería (barbero), destapacaños (plomero), estetoscopio (médico) y casco militar (soldado).",
+						"confidence": 0.9,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🔌",
+							"🌐",
+							"🥅",
+							"🚇"
+						],
+						"category": "Tipos de red",
+						"explanation": "Red eléctrica, red de internet (la Red), red de la portería y red de metro.",
+						"confidence": 0.88,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"🥥",
+							"🚂",
+							"🌬",
+							"😈"
+						],
+						"category": "Se lo/te lleva... (cosas que se llevan a alguien o algo)",
+						"explanation": "«Te lleva el tren», «te lleva el diablo», «lo que el viento se llevó» y «te lleva el coco» (el coco que se lleva a los niños que no duermen).",
+						"confidence": 0.75,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.87,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"🏀",
+							"🥅",
+							"⚾",
+							"🎾",
+							"🏉"
+						],
+						"apparentCategory": "Deportes",
+						"whyRejected": "Son cinco; la portería no es una pelota y se necesita en el grupo de redes."
+					},
+					{
+						"words": [
+							"🚂",
+							"🚇"
+						],
+						"apparentCategory": "Transporte sobre rieles",
+						"whyRejected": "Solo hay dos; el metro es una red y el tren «te lleva»."
+					},
+					{
+						"words": [
+							"🔌",
+							"💈",
+							"🪠",
+							"🩺",
+							"🪖"
+						],
+						"apparentCategory": "Oficios (con 🔌 como electricista)",
+						"whyRejected": "Serían cinco; el enchufe es el único que también encaja en redes (red eléctrica)."
+					},
+					{
+						"words": [
+							"🥅",
+							"🎾",
+							"🏀"
+						],
+						"apparentCategory": "Deportes con red",
+						"whyRejected": "Las pelotas son exactamente cuatro y ninguna puede salir de su grupo sin dejarlo incompleto."
+					},
+					{
+						"words": [
+							"🥥",
+							"🏀",
+							"⚾",
+							"🎾"
+						],
+						"apparentCategory": "Objetos redondos",
+						"whyRejected": "El coco no es una pelota deportiva y deja fuera a 🏉, que no encaja en otro grupo."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "🌬",
+						"reason": "El pictograma puede leerse como viento, soplar o cara que sopla; el nombre «viento» no es inmediato."
+					},
+					{
+						"word": "🪠",
+						"reason": "El nombre varía según el país (destapacaños, bomba, sopapa, chupón), aunque la asociación con el plomero es clara."
+					}
+				],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"🥥"
+						],
+						"reason": "«Te lleva el coco» es menos fija que «te lleva el tren» o «te lleva el diablo»; en la canción de cuna es más común «te comerá», aunque existe la variante «te llevará»."
+					}
+				],
+				"invalidCategories": [],
+				"notes": "El grupo de «se lo lleva» mezcla frases de distinta fijación (modismos, título de película y canción de cuna), pero la regla es coherente. 🚂 debe leerse como «tren», no como «locomotora», y 🥥 funciona por homonimia con el Coco. No encontré otra partición completa defendible."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Pelotas y balones",
+						"solverCategory": "Pelotas y balones deportivos",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Delatan el oficio de su dueño",
+						"solverCategory": "Oficios y profesiones representados por su objeto",
+						"solverConfidence": 0.9,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Tienen red, cada uno a su manera",
+						"solverCategory": "Tipos de red",
+						"solverConfidence": 0.88,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Se lo llevó el ___",
+						"solverCategory": "Se lo/te lleva... (cosas que se llevan a alguien o algo)",
+						"solverConfidence": 0.75,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "purple",
+						"words": [
+							"🥥"
+						],
+						"reason": "«Te lleva el coco» es menos fija que «te lleva el tren» o «te lleva el diablo»; en la canción de cuna es más común «te comerá», aunque existe la variante «te llevará»."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"🌬"
+						],
+						"reason": "El pictograma puede leerse como viento, soplar o cara que sopla; el nombre «viento» no es inmediato."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "green",
+						"words": [
+							"🪠"
+						],
+						"reason": "El nombre varía según el país (destapacaños, bomba, sopapa, chupón), aunque la asociación con el plomero es clara."
+					}
+				],
+				"solverConfidence": 0.87,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1588,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 8741
+				},
+				"costUsd": 0.10213,
+				"latencyMs": 13921,
+				"requestId": "de8339ce-f66e-4bf3-afbf-99d99bc6cdf2",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 85,
+					"solutionUniqueness": 91,
+					"misdirectionQuality": 83,
+					"categoryOriginality": 80,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 87
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "All four groups hold and should be kept. The blind solver recovered the exact partition, and I found no defensible second one: 🔌 could suggest an electrician, but nothing in the trades group can replace it among the networks, and the four balls are locked.\n\nPurple is valid. «Se lo llevó el tren», «se lo llevó el diablo» and «se lo llevó el viento» are natural in Mexico. «Se lo llevó el coco» is less fixed, but the bogeyman who carries children off is instantly recognized, and the lullaby has a «te llevará» variant. The solver's flag on 🥥 is a minor weakness, not an invalid expression. The shift from fruit to character is the best twist on the board.\n\nOptional polish:\n1. Blue: «Tienen red, cada uno a su manera» is a little loose. 🌐 is the network rather than having one, and 🚂 also has a «red ferroviaria». A title such as «Tipos de red» or «Hay una red de por medio» would be more exact. 🚂 still cannot move, because purple would be left with three.\n2. 🌬 and 😈 are face glyphs, which the pictogram brief discourages. 🌬 is the least immediate picture on the board. Keep it unless another clear picture completes the phrase equally well.\n3. 🚂 and 🚇 can both be named «tren» at small size. The steam engine is the clearer train, so the intended reading holds, but check that 🚇 reads as a metro in the monochrome font.\n4. Yellow is the most generic group and the one least tied to everyday life in Mexico. 🏉 will often be read as an American football; the category still works, but the explanation should mention that reading.\n5. 🪠 has several regional names (destapacaños, bomba, sopapa), but the link to the plumber is clear, so no change is needed.\n\nThe misdirection suits the medium tier: 🥅 with the balls, 🎾 and 🏀 with nets, 🔌 with the trades, 🚂 with 🚇, and 🥥 as a round object."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 85,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 83,
+					"categoryOriginality": 80,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 87
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 87.4,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 60277,
+				"cacheReadInputTokens": 24501,
+				"cacheCreationInputTokens": 9506
+			},
+			"costUsd": 1.286513,
+			"latencyMs": 546002
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 2228,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1590
+					},
+					"costUsd": 0.057777,
+					"latencyMs": 21360,
+					"requestId": "418bb9c1-3b09-4301-8280-0be4b0f61d3f",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Durante el partido, nadie les quita los ojos de encima."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Cada uno te hace imaginar a alguien con bata, tijeras, botas u overol."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Una misma palabra atrapa goles, da luz, te deja navegar y cruza la ciudad."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Cuando algo se pierde o alguien acaba mal, la gente les echa la culpa."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 2228,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1590
+		},
+		"costUsd": 0.057777,
+		"latencyMs": 21360
+	}
+}
