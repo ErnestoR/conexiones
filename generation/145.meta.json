@@ -1,0 +1,627 @@
+{
+	"id": 145,
+	"createdAt": "2026-12-24T20:01:35.073Z",
+	"runId": "2026-12-24T19-59-36Z-cqpo",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 88.3,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 13832,
+			"cacheReadInputTokens": 10581,
+			"cacheCreationInputTokens": 23044
+		},
+		"costUsd": 0.46314,
+		"latencyMs": 118562
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T19:59:36.479Z",
+			"finishedAt": "2026-12-24T20:01:22.480Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 9562,
+					"cacheReadInputTokens": 3912,
+					"cacheCreationInputTokens": 15912
+				},
+				"costUsd": 0.319326,
+				"latencyMs": 81311,
+				"requestId": "b31fc0f5-2125-40dd-a192-de0938c7c891",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"Colmillo",
+					"Cita",
+					"Nación",
+					"Caries",
+					"Ronchas",
+					"Universal",
+					"Encía",
+					"Tablas",
+					"Reforma",
+					"Brackets",
+					"Mundo",
+					"Copias",
+					"Enjuague",
+					"Callo",
+					"Punta",
+					"Jornada"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "En el dentista",
+						"mechanic": "Categoría semántica: cosas propias de una consulta dental",
+						"words": [
+							"Caries",
+							"Encía",
+							"Brackets",
+							"Enjuague"
+						],
+						"explanation": "Las cuatro son parte de cualquier visita al dentista: te busca caries, te revisa la encía, te ajusta los brackets y te da un enjuague."
+					},
+					{
+						"difficulty": "green",
+						"category": "También son periódicos latinoamericanos",
+						"mechanic": "Referencia cultural: palabras comunes que también son nombres de diarios",
+						"words": [
+							"Universal",
+							"Jornada",
+							"Reforma",
+							"Nación"
+						],
+						"explanation": "El Universal, La Jornada y Reforma se publican en México; La Nación, en Argentina (y hay otro con ese nombre en Costa Rica)."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Tener ___ (tener mucha experiencia)",
+						"mechanic": "Expresiones coloquiales con un mismo significado figurado",
+						"words": [
+							"Colmillo",
+							"Callo",
+							"Tablas",
+							"Mundo"
+						],
+						"explanation": "De alguien con experiencia se dice que tiene colmillo, tiene callo, tiene tablas o tiene mundo."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Sacar ___",
+						"mechanic": "Completar la expresión: palabras que van después de un mismo verbo",
+						"words": [
+							"Copias",
+							"Cita",
+							"Ronchas",
+							"Punta"
+						],
+						"explanation": "Sacar copias, sacar cita, sacar ronchas (causar molestia o incomodidad) y sacar punta (al lápiz)."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Cosas que te salen en el cuerpo",
+						"words": [
+							"Colmillo",
+							"Callo",
+							"Ronchas",
+							"Caries"
+						],
+						"type": "false-group",
+						"explanation": "A cualquiera le puede salir un colmillo, un callo, ronchas o una caries. Pero elegirlas juntas deja incompletos tres grupos: el del dentista, el de la experiencia y el de «Sacar ___»."
+					},
+					{
+						"apparentCategory": "En el dermatólogo",
+						"words": [
+							"Cita",
+							"Ronchas",
+							"Callo"
+						],
+						"type": "near-miss",
+						"explanation": "Pides cita para que te revisen las ronchas o un callo, pero no hay una cuarta palabra clara: las demás palabras médicas son dentales."
+					},
+					{
+						"apparentCategory": "Útiles y tareas de la primaria",
+						"words": [
+							"Copias",
+							"Tablas",
+							"Punta"
+						],
+						"type": "near-miss",
+						"explanation": "Las copias, las tablas de multiplicar y la punta del lápiz recuerdan al salón de clases, pero falta la cuarta: Tablas va con la experiencia y las otras dos completan «Sacar ___»."
+					},
+					{
+						"apparentCategory": "Palabras de política internacional",
+						"words": [
+							"Mundo",
+							"Nación",
+							"Universal"
+						],
+						"type": "near-miss",
+						"explanation": "Sugieren mapas, países y organismos internacionales, pero no hay una cuarta de la misma escala. Nación y Universal son periódicos; Mundo es algo que se tiene cuando hay experiencia."
+					},
+					{
+						"apparentCategory": "En el dentista",
+						"words": [
+							"Colmillo"
+						],
+						"type": "ambiguous",
+						"explanation": "Es un diente y parece ideal para el dentista, pero «tener colmillo» es tener experiencia y astucia."
+					},
+					{
+						"apparentCategory": "En el dentista",
+						"words": [
+							"Cita"
+						],
+						"type": "ambiguous",
+						"explanation": "Hace falta para ir al dentista y también puede ser romántica, pero aquí completa «sacar cita»."
+					},
+					{
+						"apparentCategory": "También son periódicos",
+						"words": [
+							"Mundo"
+						],
+						"type": "ambiguous",
+						"explanation": "Existen diarios llamados El Mundo, pero sin esta palabra el grupo de «Tener ___» se queda con solo tres."
+					},
+					{
+						"apparentCategory": "Cosas que salen en la piel",
+						"words": [
+							"Ronchas"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece hacer pareja con Callo por ser algo que sale en la piel, pero va con el verbo «sacar»."
+					},
+					{
+						"apparentCategory": "Útiles y tareas de la primaria",
+						"words": [
+							"Tablas"
+						],
+						"type": "ambiguous",
+						"explanation": "Pueden ser de multiplicar o de madera, pero «tener tablas» es desenvolverse con soltura gracias a la experiencia."
+					},
+					{
+						"apparentCategory": "Problemas de los pies",
+						"words": [
+							"Callo"
+						],
+						"type": "reinterpretation",
+						"explanation": "Deja de ser una dureza de la piel cuando se lee dentro de la expresión «tener callo»: estar curtido por la experiencia."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.88,
+					"editorialNotes": "Colmillo y Cita también caben en el dentista, y Mundo podría pasar por periódico, pero los tres son indispensables en sus grupos. Ninguna palabra dental completa de forma natural «Sacar ___» ni significa experiencia con «Tener ___», y ningún periódico puede reemplazar a Mundo. Por eso no encontré otra partición completa defendible. El grupo azul exige el sentido figurado de experiencia, no cualquier cosa que se pueda tener. En el morado, «sacar ronchas» es la expresión más coloquial, pero copias, cita y punta sostienen el patrón por sí solas."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:143:1",
+			"board": [
+				"Callo",
+				"Cita",
+				"Jornada",
+				"Caries",
+				"Enjuague",
+				"Ronchas",
+				"Reforma",
+				"Punta",
+				"Colmillo",
+				"Nación",
+				"Tablas",
+				"Brackets",
+				"Encía",
+				"Universal",
+				"Mundo",
+				"Copias"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1813,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 743
+				},
+				"costUsd": 0.042623,
+				"latencyMs": 13808,
+				"requestId": "fcc143ee-9599-4f98-9017-f1800a5f38c1",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"CARIES",
+							"ENJUAGUE",
+							"BRACKETS",
+							"ENCÍA"
+						],
+						"category": "Cosas del dentista / salud bucal",
+						"explanation": "Términos relacionados con la boca y la consulta dental.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"JORNADA",
+							"REFORMA",
+							"NACIÓN",
+							"UNIVERSAL"
+						],
+						"category": "Periódicos (sin artículo)",
+						"explanation": "La Jornada, Reforma y El Universal (México); La Nación (Argentina, Costa Rica).",
+						"confidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"CITA",
+							"RONCHAS",
+							"PUNTA",
+							"COPIAS"
+						],
+						"category": "Sacar ___",
+						"explanation": "Sacar cita, sacar ronchas, sacar punta, sacar copias.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"CALLO",
+							"COLMILLO",
+							"TABLAS",
+							"MUNDO"
+						],
+						"category": "Tener ___ (tener experiencia)",
+						"explanation": "Tener callo, colmillo, tablas o mundo significa, coloquialmente, tener experiencia.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.95,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"COLMILLO",
+							"CARIES",
+							"ENCÍA",
+							"BRACKETS",
+							"ENJUAGUE",
+							"CITA"
+						],
+						"apparentCategory": "Dentista",
+						"whyRejected": "Hay seis candidatos; COLMILLO se necesita en 'tener experiencia' y CITA en 'sacar ___'."
+					},
+					{
+						"words": [
+							"MUNDO",
+							"JORNADA",
+							"REFORMA",
+							"NACIÓN",
+							"UNIVERSAL"
+						],
+						"apparentCategory": "Periódicos",
+						"whyRejected": "El Mundo también es un periódico, pero MUNDO se necesita como cuarto elemento de 'tener experiencia'."
+					},
+					{
+						"words": [
+							"CALLO",
+							"CITA",
+							"RONCHAS",
+							"PUNTA",
+							"COPIAS"
+						],
+						"apparentCategory": "Sacar ___",
+						"whyRejected": "'Sacar callo' es posible, pero CALLO se necesita junto a COLMILLO, TABLAS y MUNDO."
+					},
+					{
+						"words": [
+							"CALLO",
+							"RONCHAS",
+							"CARIES"
+						],
+						"apparentCategory": "Afecciones del cuerpo",
+						"whyRejected": "No hay un cuarto elemento claro y rompe otros grupos."
+					},
+					{
+						"words": [
+							"NACIÓN",
+							"MUNDO",
+							"UNIVERSAL"
+						],
+						"apparentCategory": "Ámbitos geográficos o políticos",
+						"whyRejected": "Solo hay tres, y UNIVERSAL es adjetivo."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"MUNDO"
+						],
+						"reason": "'Tener mundo' es una expresión real, pero menos frecuente en México que 'tener colmillo' o 'tener callo'; sugiere más bien experiencia social o de viajes."
+					}
+				],
+				"invalidCategories": [],
+				"notes": "Partición única: TABLAS fija el grupo de experiencia con CALLO, COLMILLO y MUNDO. LA NACIÓN no es un diario mexicano de primer nivel, así que la categoría debería decir 'periódicos latinoamericanos' o simplemente 'periódicos'."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "En el dentista",
+						"solverCategory": "Cosas del dentista / salud bucal",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "También son periódicos latinoamericanos",
+						"solverCategory": "Periódicos (sin artículo)",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Sacar ___",
+						"solverCategory": "Sacar ___",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Tener ___ (tener mucha experiencia)",
+						"solverCategory": "Tener ___ (tener experiencia)",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "blue",
+						"words": [
+							"MUNDO"
+						],
+						"reason": "'Tener mundo' es una expresión real, pero menos frecuente en México que 'tener colmillo' o 'tener callo'; sugiere más bien experiencia social o de viajes."
+					}
+				],
+				"solverConfidence": 0.95,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1192,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 5204
+				},
+				"costUsd": 0.065914,
+				"latencyMs": 10852,
+				"requestId": "0e8bef52-fc97-4485-aa3d-f75986aa8a4e",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 91,
+					"solutionUniqueness": 95,
+					"misdirectionQuality": 82,
+					"categoryOriginality": 77,
+					"difficultyProgression": 81,
+					"vocabularyAccessibility": 95
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Strong medium puzzle; keep all four groups. The blind solver found the exact partition and no complete alternative.\n\nUniqueness: \"Tablas\" and \"Mundo\" anchor the experience group, and only \"Colmillo\" and \"Callo\" can complete it. That forces \"Cita\" into \"Sacar ___\" and settles the dentist group, despite its six candidates. \"Mundo\" as a newspaper and \"sacar callo\" are fair decoys that cannot complete a partition.\n\nLinguistic flag on \"Mundo\": not disqualifying. \"Tener mundo\" is an established expression for worldly experience. It leans toward social or travel experience and is less frequent in Mexico than \"tener colmillo\", but it fits the group's rule. Optionally, broaden the blue explanation to say \"experiencia, astucia o soltura\", since \"colmillo\" adds shrewdness, \"tablas\" ease and \"mundo\" worldliness.\n\nMisdirection: the best interference is \"Colmillo\" and \"Cita\" toward the dentist, \"Mundo\" toward newspapers, and the false group \"Colmillo / Callo / Ronchas / Caries\". The trio \"Cita / Ronchas / Callo\" (dermatologist) is weaker because \"Cita\" is generic. \"Mundo / Nación / Universal\" works better described as scale or geography than as international politics.\n\nProgression: the solver rated \"Sacar ___\" easier than \"Tener ___ (experiencia)\". Consider swapping them, with the experience group as purple, because it needs a figurative reading of all four words while \"sacar copias\", \"sacar cita\" and \"sacar punta\" are literal everyday phrases. This is a polish suggestion, not a required fix.\n\nOriginality: the dentist and newspaper sets are familiar, but the shared-meaning idiom group gives the board its character. No word replacements are needed."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 91,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 82,
+					"categoryOriginality": 77,
+					"difficultyProgression": 81,
+					"vocabularyAccessibility": 95
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 88.3,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 12567,
+				"cacheReadInputTokens": 8134,
+				"cacheCreationInputTokens": 21859
+			},
+			"costUsd": 0.427863,
+			"latencyMs": 105971
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1265,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1185
+					},
+					"costUsd": 0.035277,
+					"latencyMs": 12591,
+					"requestId": "73e74d2c-0455-4ecb-a7e6-835656b03a6a",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "De esto te hablan justo cuando no puedes contestar, con la boca abierta."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Cada mañana, de México a Buenos Aires, traen algo nuevo que contarte."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Al novato le faltan; a quien ya se las sabe todas, le sobran."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "A todas les falta un verbo, el que usas con la basura y con el perro."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1265,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1185
+		},
+		"costUsd": 0.035277,
+		"latencyMs": 12591
+	}
+}
