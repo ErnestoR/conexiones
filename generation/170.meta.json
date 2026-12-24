@@ -1,0 +1,728 @@
+{
+	"id": 170,
+	"createdAt": "2026-12-24T21:34:51.577Z",
+	"runId": "2026-12-24T21-30-22Z-nvja",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "fa1a5846b0c718ca8e4cec0bfe7b9cb80ab109f543ffd874c12c46be80b5e3d1"
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 86.9,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 29617,
+			"cacheReadInputTokens": 25130,
+			"cacheCreationInputTokens": 9662
+		},
+		"costUsd": 0.674694,
+		"latencyMs": 268599
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T21:30:22.951Z",
+			"finishedAt": "2026-12-24T21:34:34.308Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 23847,
+					"cacheReadInputTokens": 18461,
+					"cacheCreationInputTokens": 0
+				},
+				"costUsd": 0.48064,
+				"latencyMs": 215690,
+				"requestId": "64db6b2b-27b0-4a36-a44f-7034c113aa13",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"🦝",
+					"🛒",
+					"🍻",
+					"🏟",
+					"🥩",
+					"🍼",
+					"🪁",
+					"🛴",
+					"🥑",
+					"🛺",
+					"🍖",
+					"🛁",
+					"🦽",
+					"📋",
+					"🍠",
+					"🍢"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Van sobre ruedas",
+						"mechanic": "Grupo visual: un rasgo que se ve en el dibujo",
+						"words": [
+							"🛒",
+							"🦽",
+							"🛴",
+							"🛺"
+						],
+						"explanation": "El carrito del súper, la silla de ruedas, el monopatín (también scooter o patín del diablo) y el mototaxi avanzan sobre ruedas."
+					},
+					{
+						"difficulty": "green",
+						"category": "En una parrillada",
+						"mechanic": "Contexto cultural: lo que encuentras en una misma reunión",
+						"words": [
+							"🥩",
+							"🍖",
+							"🍢",
+							"🍻"
+						],
+						"explanation": "En una parrillada o carne asada no faltan el bistec, la carne con hueso, las brochetas y los tarros de cerveza (también jarras) para brindar."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Se llenan (y no todos con agua)",
+						"mechanic": "Distintos sentidos de un mismo verbo: llenar",
+						"words": [
+							"🛁",
+							"🏟",
+							"🍼",
+							"📋"
+						],
+						"explanation": "La tina (también bañera) se llena de agua; el biberón (también mamila), de leche; el estadio, de gente; y el formulario que está en la tabla o portapapeles se llena con tus datos."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Su nombre viene del náhuatl",
+						"mechanic": "El vínculo está en el origen del nombre, no en el dibujo",
+						"words": [
+							"🦝",
+							"🍠",
+							"🪁",
+							"🥑"
+						],
+						"explanation": "Mapache, camote, papalote y aguacate son palabras que el español tomó del náhuatl. Papalote, por ejemplo, viene de «papálotl», que significa mariposa. En otros países, al papalote le dicen cometa o barrilete; al camote, batata; y al aguacate, palta."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Contienen un líquido",
+						"words": [
+							"🛁",
+							"🍼",
+							"🍻"
+						],
+						"type": "near-miss",
+						"explanation": "La tina, el biberón y los tarros contienen líquido, pero no hay un cuarto recipiente de ese tipo. Los tarros van en la parrillada."
+					},
+					{
+						"apparentCategory": "Cosas de la infancia",
+						"words": [
+							"🍼",
+							"🛴",
+							"🪁"
+						],
+						"type": "near-miss",
+						"explanation": "El biberón, el monopatín y el papalote recuerdan a la niñez, pero falta el cuarto y cada uno pertenece a un grupo distinto."
+					},
+					{
+						"apparentCategory": "Comida para la parrillada",
+						"words": [
+							"🥩",
+							"🍖",
+							"🍢",
+							"🥑"
+						],
+						"type": "false-group",
+						"explanation": "El aguacate acompaña muy bien la carne asada, pero si lo usas aquí, el grupo del náhuatl se queda con tres y los tarros sobran."
+					},
+					{
+						"apparentCategory": "Se llenan",
+						"words": [
+							"🛒",
+							"🛁",
+							"🏟",
+							"🍼"
+						],
+						"type": "false-group",
+						"explanation": "El carrito del súper también se llena, pero sin él solo quedan tres cosas con ruedas y el formulario se queda sin lugar."
+					},
+					{
+						"apparentCategory": "Comida o nombre de origen náhuatl",
+						"words": [
+							"🥑"
+						],
+						"type": "ambiguous",
+						"explanation": "El aguacate cabe en la parrillada como guacamole, pero lo que cuenta es el origen de su nombre."
+					},
+					{
+						"apparentCategory": "Comida asada o nombre de origen náhuatl",
+						"words": [
+							"🍠"
+						],
+						"type": "ambiguous",
+						"explanation": "El camote también se asa y se come, así que parece parte de la parrillada."
+					},
+					{
+						"apparentCategory": "Se llenan o van en una parrillada",
+						"words": [
+							"🍻"
+						],
+						"type": "ambiguous",
+						"explanation": "Los tarros se llenan de cerveza, pero hacen falta para completar la parrillada."
+					},
+					{
+						"apparentCategory": "Se llenan o van sobre ruedas",
+						"words": [
+							"🛒"
+						],
+						"type": "ambiguous",
+						"explanation": "El carrito se llena de compras, pero hace falta para completar el grupo de las ruedas."
+					},
+					{
+						"apparentCategory": "Juguete o nombre de origen náhuatl",
+						"words": [
+							"🪁"
+						],
+						"type": "reinterpretation",
+						"explanation": "El papalote parece un juguete junto al monopatín. Hay que dejar de ver el objeto y fijarse en su nombre."
+					},
+					{
+						"apparentCategory": "Animales",
+						"words": [
+							"🦝"
+						],
+						"type": "red-herring",
+						"explanation": "El mapache es el único animal del tablero. Esa soledad avisa que su grupo no depende de lo que muestra el dibujo."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.87,
+					"editorialNotes": "Solo cuatro dibujos tienen nombre de origen náhuatl y solo cuatro tienen ruedas, así que esos dos grupos quedan fijos. Eso obliga a devolver el aguacate, el camote y el carrito a su lugar. De los ocho restantes, solo los tarros podrían dudar entre la parrillada y «se llenan», pero sin ellos la parrillada se queda con tres. Se reutilizan únicamente dos pictogramas de juegos anteriores: papalote y aguacate. El punto más delicado es 📋, que también puede llamarse portapapeles; la categoría se refiere al formulario que sostiene. Papalote es el regionalismo del grupo morado."
+				},
+				"labels": [
+					{
+						"glyph": "🦝",
+						"label": "mapache"
+					},
+					{
+						"glyph": "🛒",
+						"label": "carrito"
+					},
+					{
+						"glyph": "🍻",
+						"label": "tarros"
+					},
+					{
+						"glyph": "🏟",
+						"label": "estadio"
+					},
+					{
+						"glyph": "🥩",
+						"label": "bistec"
+					},
+					{
+						"glyph": "🍼",
+						"label": "biberón"
+					},
+					{
+						"glyph": "🪁",
+						"label": "papalote"
+					},
+					{
+						"glyph": "🛴",
+						"label": "monopatín"
+					},
+					{
+						"glyph": "🥑",
+						"label": "aguacate"
+					},
+					{
+						"glyph": "🛺",
+						"label": "mototaxi"
+					},
+					{
+						"glyph": "🍖",
+						"label": "carne"
+					},
+					{
+						"glyph": "🛁",
+						"label": "tina"
+					},
+					{
+						"glyph": "🦽",
+						"label": "silla de ruedas"
+					},
+					{
+						"glyph": "📋",
+						"label": "formulario"
+					},
+					{
+						"glyph": "🍠",
+						"label": "camote"
+					},
+					{
+						"glyph": "🍢",
+						"label": "brocheta"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:170:1",
+			"board": [
+				"🥑",
+				"🛴",
+				"🍖",
+				"📋",
+				"🥩",
+				"🛁",
+				"🦽",
+				"🪁",
+				"🍠",
+				"🍢",
+				"🦝",
+				"🛺",
+				"🏟",
+				"🍻",
+				"🍼",
+				"🛒"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2653,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 766
+				},
+				"costUsd": 0.059607,
+				"latencyMs": 23327,
+				"requestId": "c4e134be-7da5-4b22-8341-cbac2f934109",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🛴",
+							"🦽",
+							"🛺",
+							"🛒"
+						],
+						"category": "Tienen ruedas",
+						"explanation": "Patín del diablo (scooter), silla de ruedas, mototaxi y carrito del súper: todos se desplazan sobre ruedas.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🍖",
+							"🥩",
+							"🍢",
+							"🍻"
+						],
+						"category": "En una carne asada (parrillada)",
+						"explanation": "Carne con hueso, bistec, brocheta y cervezas: lo típico de una carne asada.",
+						"confidence": 0.9,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🥑",
+							"🪁",
+							"🍠",
+							"🦝"
+						],
+						"category": "Nombres de origen náhuatl",
+						"explanation": "Aguacate (ahuacatl), papalote (papalotl), camote (camohtli) y mapache (mapachtli).",
+						"confidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"📋",
+							"🛁",
+							"🏟",
+							"🍼"
+						],
+						"category": "Cosas que se llenan",
+						"explanation": "Se llena un formulario, la tina, el estadio y el biberón (mamila), con distintos sentidos de «llenar».",
+						"confidence": 0.8,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.9,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"🥑",
+							"🍖",
+							"🥩",
+							"🍢",
+							"🍠",
+							"🍻"
+						],
+						"apparentCategory": "Comida y bebida / carne asada",
+						"whyRejected": "Hay seis candidatos; el aguacate y el camote se necesitan en el grupo de nahuatlismos, que no tiene otros reemplazos."
+					},
+					{
+						"words": [
+							"🛒",
+							"🛁",
+							"🏟",
+							"🍼"
+						],
+						"apparentCategory": "Cosas que se llenan",
+						"whyRejected": "El carrito también se llena, pero entonces 📋 quedaría sin grupo, pues no tiene ruedas."
+					},
+					{
+						"words": [
+							"🍼",
+							"🛁",
+							"🛒",
+							"🦽"
+						],
+						"apparentCategory": "Cosas de bebé o de cuidado personal",
+						"whyRejected": "No hay una regla única y precisa; el carrito y la silla de ruedas encajan mejor por tener ruedas."
+					},
+					{
+						"words": [
+							"🍻",
+							"🍼",
+							"🛁"
+						],
+						"apparentCategory": "Contienen líquido",
+						"whyRejected": "Solo hay tres candidatos claros; falta un cuarto."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "📋",
+						"reason": "El nombre es ambiguo: portapapeles, tabla, formulario o lista. El grupo exige leerlo como formulario o formato."
+					},
+					{
+						"word": "🍢",
+						"reason": "El emoji representa oden japonés; en Latinoamérica se lee como brocheta o alambre."
+					},
+					{
+						"word": "🪁",
+						"reason": "Papalote en México, pero cometa, barrilete, volantín o chiringa en otros países; solo papalote sirve para la regla náhuatl."
+					},
+					{
+						"word": "🍠",
+						"reason": "Es camote en México y otros países, pero batata o boniato en otros; solo camote sirve para la regla náhuatl."
+					},
+					{
+						"word": "🥑",
+						"reason": "Se llama palta en el Cono Sur y Perú (voz quechua); la regla exige aguacate."
+					}
+				],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "El grupo de «llenar» es el menos seguro: se dedujo en parte por eliminación y 🛒 y 🍻 también podrían cumplirlo. Aun así, la partición parece única, porque 📋 solo encaja ahí. El grupo náhuatl depende del léxico mexicano."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Van sobre ruedas",
+						"solverCategory": "Tienen ruedas",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "En una parrillada",
+						"solverCategory": "En una carne asada (parrillada)",
+						"solverConfidence": 0.9,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Su nombre viene del náhuatl",
+						"solverCategory": "Nombres de origen náhuatl",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Se llenan (y no todos con agua)",
+						"solverCategory": "Cosas que se llenan",
+						"solverConfidence": 0.8,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "obscure-word",
+						"difficulty": "blue",
+						"words": [
+							"📋"
+						],
+						"reason": "El nombre es ambiguo: portapapeles, tabla, formulario o lista. El grupo exige leerlo como formulario o formato."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "green",
+						"words": [
+							"🍢"
+						],
+						"reason": "El emoji representa oden japonés; en Latinoamérica se lee como brocheta o alambre."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"🪁"
+						],
+						"reason": "Papalote en México, pero cometa, barrilete, volantín o chiringa en otros países; solo papalote sirve para la regla náhuatl."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"🍠"
+						],
+						"reason": "Es camote en México y otros países, pero batata o boniato en otros; solo camote sirve para la regla náhuatl."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"🥑"
+						],
+						"reason": "Se llama palta en el Cono Sur y Perú (voz quechua); la regla exige aguacate."
+					}
+				],
+				"solverConfidence": 0.9,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1380,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 7406
+				},
+				"costUsd": 0.08729,
+				"latencyMs": 12316,
+				"requestId": "f85e3af8-be2d-43bd-afd2-0a4981e36b73",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 88,
+					"solutionUniqueness": 94,
+					"misdirectionQuality": 80,
+					"categoryOriginality": 82,
+					"difficultyProgression": 84,
+					"vocabularyAccessibility": 82
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"purple"
+				],
+				"feedback": "Strong medium puzzle with a unique partition. Only four glyphs have wheels (🛒 🦽 🛴 🛺) and only four have names of Nahuatl origin (🦝 🍠 🪁 🥑). Of the other eight, 🍻 could also \"llenarse\", but the parrillada group has no replacement for it.\n\nKEEP\n- Yellow is accessible and purely visual.\n- Green is a natural cultural set. 🍻 broadens it beyond food, and 🥑 and 🍠 create real pressure on it.\n- Purple is the best group. Mapache, camote, papalote and aguacate are all sound nahuatlismos, and the lone animal 🦝 prompts the shift from picture to name.\n\nWEAKEST POINT: 📋 in blue\n- The picture is a clipboard, which most people would call \"portapapeles\", \"tabla\" or \"lista\". The label \"formulario\" names the paper it holds, not the object.\n- The blind solver placed it partly by elimination and rated the group its least certain.\n- The rule still holds, because a form on a clipboard is something you \"llenas\", so the group is valid.\n- If you revise, swap 📋 for a glyph whose obvious name clearly \"se llena\", keeping the varied senses of the verb (agua, leche, gente). Check that the replacement has no wheels, does not suit a parrillada and has no Nahuatl name. Also check that 🛒 stays locked in yellow, since 📋 is currently what stops 🛒 from completing \"se llenan\".\n\nMINOR\n- Purple depends on Mexican naming: 🪁 is \"cometa\" or \"barrilete\" elsewhere, 🍠 is \"batata\", and 🥑 is \"palta\" in the Southern Cone and Peru. This is acceptable for the Mexican register, and the explanation already lists the variants, but do not add more regional names.\n- 🍢 is technically oden, but it reads as \"brocheta\" and works here.\n- The solver ranked blue harder than purple. A clearer replacement for 📋 would also restore the intended order.\n- The \"Cosas de la infancia\" trio (🍼 🛴 🪁) and the \"Contienen un líquido\" trio (🛁 🍼 🍻) are good near misses. Preserve them."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 88,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 80,
+					"categoryOriginality": 82,
+					"difficultyProgression": 84,
+					"vocabularyAccessibility": 82
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 86.9,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 27880,
+				"cacheReadInputTokens": 22683,
+				"cacheCreationInputTokens": 8172
+			},
+			"costUsd": 0.627537,
+			"latencyMs": 251333
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1737,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1490
+					},
+					"costUsd": 0.047157,
+					"latencyMs": 17266,
+					"requestId": "2609ee58-6133-48f7-a2b9-946d6defc1d1",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Avanzan felices en piso parejo, pero sufren con cada bache."
+					},
+					{
+						"difficulty": "green",
+						"clue": "El domingo en el patio huele a humo y alguien ya quiere brindar."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Vacíos sirven de poco para un baño, un bebé, un partido o un trámite."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Dilos en voz alta, a la mexicana: a Moctezuma le sonarían conocidos."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1737,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1490
+		},
+		"costUsd": 0.047157,
+		"latencyMs": 17266
+	}
+}
