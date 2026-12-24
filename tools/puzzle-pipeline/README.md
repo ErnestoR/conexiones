@@ -147,7 +147,7 @@ Players keep their progress only on puzzles whose 16 words did not change; a rep
 
 `pnpm schedule:puzzles` at the repo root prints the calendar, including the days a deploy right now would give to puzzles that have none. `pnpm validate:puzzles` lists those puzzles and fails when the file is missing, names a puzzle that does not exist or has a theme, or does not add up.
 
-If the workflow's `record` job fails, the site is fine but `main` does not know the new days: re-run that job before you deploy anything else. If it left a pull request open, merging that one by hand does the same.
+If only the workflow's `record` job fails, the site is fine but `main` does not know the new days. Choose **Re-run failed jobs** on that run before you deploy anything else: it records the days the site already has. Never **Re-run all jobs** there: it builds again and can give the puzzles other days, also ones already played. If `record` left a pull request open, merging that one by hand works too. If another deploy has run since, do neither: close the old pull request, whose days are out of date.
 
 ## No repeats
 

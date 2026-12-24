@@ -48,9 +48,8 @@ jobs:
         uses: actions/deploy-pages@v5
 
   # Records the schedule that was just deployed. Only after the deploy, so a
-  # failed one leaves no date behind and the next attempt picks a fresh one. If
-  # this job fails, re-run it before deploying anything else. main takes changes
-  # only through a pull request, from this job too: docs/adr/0011-main-takes-only-pull-requests.md.
+  # failed one leaves no date behind and the next attempt picks a fresh one.
+  # main takes changes only through a pull request, from this job too: docs/adr/0011-main-takes-only-pull-requests.md.
   # A merge made with the workflow's own token starts no new run.
   record:
     needs: [site, deploy]
@@ -78,13 +77,36 @@ jobs:
           git commit -m "$TITLE" -m "[skip ci]" -- puzzles/rotation.json
           git fetch origin main
           git rebase FETCH_HEAD
-          if git diff --quiet FETCH_HEAD; then
-            echo "An earlier attempt already recorded it."
-            exit 0
-          fi
+          # The commit comes from a job that runs npm packages, so only the days may get through.
+          changed=$(git diff --name-only --no-renames FETCH_HEAD HEAD)
+          case "$changed" in
+            puzzles/rotation.json) ;;
+            "")
+              echo "main already has these days."
+              # Closes the pull request of an earlier attempt too, if there is one.
+              git push origin --delete "refs/heads/$BRANCH" || true
+              exit 0
+              ;;
+            *)
+              echo "::error::Not recorded: the build named a commit that would change more than puzzles/rotation.json:" $changed
+              exit 1
+              ;;
+          esac
           git push --force origin "HEAD:refs/heads/$BRANCH"
-          if [ -z "$(gh pr list --head "$BRANCH" --json number --jq '.[].number')" ]; then
+          # A fork can have a branch of the same name; its pull request is not ours.
+          if [ -z "$(gh pr list --head "$BRANCH" --json number,isCrossRepository --jq '.[] | select(.isCrossRepository | not) | .number')" ]; then
             gh pr create --base main --head "$BRANCH" --title "$TITLE" \
               --body "The days that [this deploy]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID) gave to the new puzzles. It merges itself."
           fi
-          gh pr merge "$BRANCH" --squash --delete-branch --body ""
+          # Just after a push, GitHub can answer "Base branch was modified. Review and try the merge again."
+          for pause in 5 10 20 0; do
+            if gh pr merge "$BRANCH" --squash --delete-branch --body ""; then exit 0; fi
+            sleep "$pause"
+          done
+          exit 1
+      # "Re-run failed jobs" records the days of the build that is live. "Re-run
+      # all jobs" builds again, and can move days that players already had.
+      - name: Say how to retry
+        if: failure()
+        run: |
+          echo '::error::The site is live, but main does not know the days of its new puzzles. Choose "Re-run failed jobs", not "Re-run all jobs", before anything else is deployed.'
