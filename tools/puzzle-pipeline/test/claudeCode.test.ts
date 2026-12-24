@@ -3,6 +3,7 @@ import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { generatePuzzle } from "../src/pipeline/generatePuzzle.js";
+import { runBatch } from "../src/pipeline/runBatch.js";
 import {
 	buildChildEnv,
 	type CommandRequest,
@@ -362,7 +363,7 @@ describe("claude-code provider", () => {
 		const runner = fakeRunner([
 			exited("", {
 				exitCode: 3,
-				stderr: `first line\nError: something broke in ${os.homedir()}/.local/claude`,
+				stderr: "first line\nError: something broke",
 			}),
 		]);
 		const error = await provider(runner.run)
@@ -375,9 +376,6 @@ describe("claude-code provider", () => {
 		expect(error.retryable).toBe(false);
 		expect(error.message).toContain("exit code 3");
 		expect(error.message).toContain("something broke");
-		// The run log keeps this message, and it is public.
-		expect(error.message).toContain("something broke in ~/.local/claude");
-		expect(error.message).not.toContain(os.homedir());
 	});
 
 	it("turns a timed-out child into a retryable request error", async () => {
@@ -403,6 +401,39 @@ describe("claude-code provider", () => {
 });
 
 describe("claude-code provider inside the pipeline", () => {
+	it.each([
+		[
+			"stderr",
+			exited("", {
+				exitCode: 1,
+				stderr: `Cannot read ${os.homedir()}/.claude.json`,
+			}),
+		],
+		[
+			"its JSON result",
+			exited(
+				envelope({
+					is_error: true,
+					result: `Cannot read ${os.homedir()}/.claude.json`,
+					structured_output: undefined,
+				}),
+				{ exitCode: 1 },
+			),
+		],
+	])(
+		"saves an error from %s without the home folder: the run log is public",
+		async (_, failed) => {
+			const dirs = await createTempDirs();
+			const batch = await runBatch(
+				testDeps(provider(fakeRunner([failed]).run), testConfig(dirs)),
+				{ count: 1, dryRun: false },
+			);
+			const saved = await readFile(batch.runLogPath ?? "", "utf8");
+			expect(saved).toContain("Cannot read ~/.claude.json");
+			expect(saved).not.toContain(os.homedir());
+		},
+	);
+
 	it("drives architect, solver and clue writer through separate subprocesses; the solver's stdin holds only the board", async () => {
 		const runner = fakeRunner([
 			exited(
