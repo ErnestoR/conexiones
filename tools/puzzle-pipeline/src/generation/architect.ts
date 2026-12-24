@@ -164,6 +164,16 @@ export function buildInitialTask({
 			"none yet",
 		),
 		"",
+		...(used.rejected.length > 0
+			? [
+					"Ideas a reviewer turned down, with the reason (never use one, nor a close variant):",
+					formatList(
+						used.rejected.map(({ idea, reason }) => `${idea}: ${reason}`),
+						"none yet",
+					),
+					"",
+				]
+			: []),
 		pictogram
 			? `Pictograms already used in other puzzles of the same month, with their names (${
 					Number.isFinite(maxReusedWords)

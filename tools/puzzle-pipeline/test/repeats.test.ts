@@ -153,6 +153,41 @@ describe("repeatIssues", () => {
 		expect(check([group("🐻")], candidate, pictures)).toEqual([]);
 	});
 
+	it("does not take two new pictures for the same old one", () => {
+		// #8 had one mouse; the candidate has one by its glyph and another by its name.
+		const old = earlier(
+			8,
+			{ "Cuatro patas": ["🐭", "🐶", "🐱", "🐻"] },
+			{ "🐭": "ratón", "🐶": "perro", "🐱": "gato", "🐻": "oso" },
+			"2026-12-15",
+		);
+		const candidate = structuredClone(SAMPLE_PICTOGRAM_ARCHITECT_OUTPUT);
+		groupAt(candidate, 1).words = ["🐶", "🐱", "🐭", "🐁"];
+		candidate.labels = [
+			{ glyph: "🐶", label: "perro" },
+			{ glyph: "🐱", label: "gato" },
+			{ glyph: "🐭", label: "ratoncito" },
+			{ glyph: "🐁", label: "ratón" },
+		];
+		const codes = check([old], candidate, { tiles: "pictogram" });
+		expect(codes.map(({ code }) => code)).toEqual([]);
+	});
+
+	it("rejects a category that a reviewer turned down, however it is written, and says why", () => {
+		const used = usedContent([], "text", DAY, [
+			{ idea: "¡ROMPER él...!", reason: "No se dice en México." },
+			{ idea: "Cosas que se rompen", reason: "Muy abierta." },
+		]);
+		expect(repeatIssues(SAMPLE_ARCHITECT_OUTPUT, used, 2)).toEqual([
+			{
+				code: "idea-rejected",
+				difficulty: "purple",
+				message:
+					'Category "Romper el ___" (purple) was turned down by a reviewer ("No se dice en México."). Build this group on a different idea.',
+			},
+		]);
+	});
+
 	it("reports repeats next to structural problems, so one retry can fix both", () => {
 		const broken = structuredClone(SAMPLE_ARCHITECT_OUTPUT);
 		groupAt(broken, 0).words.pop();

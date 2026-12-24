@@ -5,6 +5,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { type Commission, resolveCommission } from "../src/commission.js";
 import type { Days } from "../src/days.js";
 import { THEMES } from "../src/game.js";
+import { MAX_CLASHES } from "../src/pipeline/generatePuzzle.js";
 import { runBatch } from "../src/pipeline/runBatch.js";
 import {
 	fixtureVariant,
@@ -97,6 +98,7 @@ async function generate(
 		commission = null as Commission | null,
 		solved = [] as Fixture[],
 		clues = undefined as MockResponse[] | undefined,
+		maxAttempts = undefined as number | undefined,
 	} = {},
 ) {
 	const provider = createMockProvider({
@@ -109,7 +111,7 @@ async function generate(
 	});
 	const config = testConfig(dirs, (raw) => {
 		(raw.output as { tiles: string }).tiles = "pictogram";
-		raw.maxAttempts = architect.length > count ? 2 : 1;
+		raw.maxAttempts = maxAttempts ?? (architect.length > count ? 2 : 1);
 	});
 	const batch = await runBatch(testDeps(provider, { ...config, commission }), {
 		count,
@@ -296,12 +298,104 @@ describe("two runs at once", () => {
 		expect(result.meta.summary.usage.inputTokens).toBe(6000);
 	});
 
-	it("saves nothing when the one day asked for was taken", async () => {
-		const { batch } = await generate(
-			{ on: "2027-01-15" },
-			[meanwhile(1, fileText(fresh(2), 1, "2027-01-15"), OLD), fresh(3)],
-			{ solved: [OLD] },
+	it("costs no attempt when another run's puzzle clashes, before the solver or after the clues", async () => {
+		const clues = { output: { clues: sampleClues() } };
+		const { batch, provider } = await generate(
+			{ from: "2027-01-15" },
+			[meanwhile(1, fileText(OLD, 1, "2027-01-20"), AGAIN), fresh(4), fresh(3)],
+			{
+				maxAttempts: 1,
+				solved: [fresh(4), fresh(3)],
+				clues: [
+					() => {
+						writeFileSync(
+							fileOf(2),
+							fileText(regrouped(fresh(4), "bis"), 2, "2027-01-21"),
+						);
+						return clues;
+					},
+					clues,
+				],
+			},
 		);
+		expect(batch.lines[0]).toMatchObject({ ok: true, attempts: 3 });
+		expect(told(provider, "architect", 2)).toContain("[words-reused]");
+	});
+
+	it("gives up after a few clashes in a row", async () => {
+		// Each answer has the pictures of a puzzle that another run just saved.
+		const clashing = Array.from({ length: MAX_CLASHES + 2 }, (_, i) =>
+			meanwhile(
+				i + 1,
+				fileText(fresh(i + 1), i + 1, `2027-01-${20 + i}`),
+				regrouped(fresh(i + 1), "bis"),
+			),
+		);
+		const { batch, provider } = await generate(
+			{ from: "2027-01-15" },
+			clashing,
+			{ maxAttempts: 1 },
+		);
+		expect(batch.lines[0]).toMatchObject({
+			ok: false,
+			attempts: MAX_CLASHES + 1,
+		});
+		expect(provider.callsFor("solver")).toHaveLength(0);
+	});
+
+	it("counts an attempt that repeats what it was told about", async () => {
+		await writeFile(fileOf(1), fileText(OLD, 1, "2027-01-20"));
+		const { batch } = await generate(
+			{ from: "2027-01-15" },
+			[AGAIN, fresh(3)],
+			{ maxAttempts: 1 },
+		);
+		expect(batch.lines[0]).toMatchObject({ ok: false, attempts: 1 });
+	});
+
+	it.each<[string, Days, string[]]>([
+		[
+			"different days",
+			{ from: "2027-01-15" },
+			["2027-01-15", "2027-01-16", "2027-01-17", "2027-01-18"],
+		],
+		[
+			"one puzzle for the one day all of them asked for",
+			{ on: "2027-01-15" },
+			["2027-01-15"],
+		],
+	])("gives runs that finish together %s", async (_, days, expected) => {
+		const runs = await Promise.all(
+			[1, 2, 3, 4].map((n) =>
+				generate(days, [fresh(n)], { solved: [fresh(n)] }),
+			),
+		);
+		const dates = runs.map(({ batch }) => batch.lines[0]?.date);
+		expect(dates.filter(Boolean).sort()).toEqual(expected);
+		expect(await readdir(dirs.puzzlesDir)).toHaveLength(expected.length);
+	});
+
+	it("saves nothing when the one day asked for goes while the clues are written", async () => {
+		const { batch } = await generate({ on: "2027-01-15" }, [OLD, fresh(3)], {
+			solved: [OLD],
+			clues: [
+				() => {
+					writeFileSync(fileOf(1), fileText(fresh(2), 1, "2027-01-15"));
+					return { output: { clues: sampleClues() } };
+				},
+			],
+		});
+		expect(batch.lines[0]).toMatchObject({ ok: false, attempts: 1 });
+		expect(batch.lines[0]?.rejectionReasons.join()).toContain("[day-taken]");
+		expect(await readdir(dirs.puzzlesDir)).toEqual(["001.json"]);
+	});
+
+	it("stops before the solver when the one day asked for was taken", async () => {
+		const { batch, provider } = await generate({ on: "2027-01-15" }, [
+			meanwhile(1, fileText(fresh(2), 1, "2027-01-15"), OLD),
+			fresh(3),
+		]);
+		expect(provider.calls.map(({ role }) => role)).toEqual(["architect"]);
 		const [result] = batch.results;
 		expect(result?.ok === false && result.failure.reason).toBe("day-taken");
 		expect(batch.lines[0]?.rejectionReasons).toEqual([

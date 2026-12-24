@@ -169,7 +169,7 @@ describe("tiles", () => {
 		const config = resolve(undefined);
 		expect(config.output.tiles).toBe("text");
 		expect(config.output.difficulty).toBe("hard");
-		expect(config.tiles.pictogram.promptVersion).toBe("v1");
+		expect(config.tiles.pictogram.promptVersion).toBe("v2");
 	});
 
 	it("make a pictogram run medium, whether the tier is omitted, medium, or configured as hard", () => {

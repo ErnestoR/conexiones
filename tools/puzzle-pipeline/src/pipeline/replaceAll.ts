@@ -3,11 +3,13 @@ import type { ResolvedConfig } from "../config.js";
 import type { Logger } from "../logger.js";
 import type { OutputDirs } from "../persistence/output.js";
 import { formatIdList } from "../persistence/puzzles.js";
+import { rejectedIdeasPath } from "../persistence/rejectedIdeas.js";
 import {
 	describeStaging,
 	type PublishedSet,
 	readPublishedSet,
 	swapPublishedSet,
+	UNDO_SWAP,
 	unrecoverableReason,
 } from "../persistence/replace.js";
 import type { PipelineDeps } from "./generatePuzzle.js";
@@ -154,7 +156,10 @@ export async function runReplaceAll(
 	if (current.files.join("\n") !== plan.published.files.join("\n")) {
 		return keepOld("the published puzzles changed during the run.");
 	}
-	const reason = unrecoverableReason(config, current);
+	// A reviewer may turn an idea down during the run; the swap leaves the list alone.
+	const reason = unrecoverableReason(config, current, [
+		rejectedIdeasPath(config.generationDir),
+	]);
 	if (reason) {
 		return keepOld(reason);
 	}
@@ -170,7 +175,7 @@ export async function runReplaceAll(
 		replaced: true,
 		message: [
 			`Replaced ${oldIds} with ${countPuzzles(batch.lines.length)} (${formatIdList(batch.lines.map((line) => line.id))}).`,
-			"To undo before publishing, from the repo root: git restore puzzles generation && git clean -f puzzles generation",
+			`To undo before publishing, from the repo root: ${UNDO_SWAP}`,
 		].join("\n"),
 	};
 }

@@ -460,6 +460,7 @@ describe("claude-code provider inside the pipeline", () => {
 			{
 				id: 1,
 				plan: anyDay,
+				output: null,
 				runId: "run-cc",
 			},
 		);

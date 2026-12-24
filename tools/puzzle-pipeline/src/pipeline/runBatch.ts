@@ -4,13 +4,13 @@ import {
 	nextFreeId,
 	type OutputDirs,
 	repoPath,
-	saveAcceptedPuzzle,
 } from "../persistence/output.js";
 import {
 	formatPuzzleId,
 	nextPuzzleId,
 	readExistingPuzzles,
 } from "../persistence/puzzles.js";
+import { readRejectedIdeas } from "../persistence/rejectedIdeas.js";
 import { addCost } from "../provider/pricing.js";
 import { addUsage, EMPTY_USAGE } from "../provider/types.js";
 import type { Puzzle } from "../schema/puzzle.js";
@@ -67,6 +67,10 @@ export async function runBatch(
 	for (const warning of existing.warnings) {
 		logger.warn(warning);
 	}
+	// Like the earlier puzzles, what was turned down is nothing to a fixture.
+	const readRejected = async () =>
+		options.mock ? [] : readRejectedIdeas(config.generationDir);
+	let rejected = await readRejected();
 	const output = options.output ?? config;
 	const startingId = await nextFreeId(output);
 	const days = options.days ?? { from: localDate(startedAt) };
@@ -102,7 +106,12 @@ export async function runBatch(
 		const earlier = options.mock
 			? accepted
 			: [...(options.output ? existing.puzzles : []), ...added];
-		return { date, used: usedContent(earlier, config.output.tiles, date) };
+		// A reviewer may add one while the batch runs; a half-edited list waits for the next look.
+		rejected = await readRejected().catch(() => rejected);
+		return {
+			date,
+			used: usedContent(earlier, config.output.tiles, date, rejected),
+		};
 	};
 	let nextId = startingId;
 	let totals: RunLog["totals"] = {
@@ -114,7 +123,12 @@ export async function runBatch(
 	};
 
 	for (let index = 0; index < options.count; index += 1) {
-		const result = await generatePuzzle(deps, { id: nextId, plan, runId });
+		const result = await generatePuzzle(deps, {
+			id: nextId,
+			plan,
+			runId,
+			output: options.dryRun ? null : output,
+		});
 		results.push(result);
 		const summary = result.ok ? result.meta.summary : result.failure.summary;
 		totals = {
@@ -126,21 +140,18 @@ export async function runBatch(
 		};
 
 		if (result.ok) {
-			const saved = options.dryRun
-				? null
-				: await saveAcceptedPuzzle(output, result);
-			const id = saved?.puzzle.id ?? result.id;
-			if (saved) {
-				if (id !== result.id) {
+			const { id, files } = result;
+			if (files) {
+				if (id !== nextId) {
 					logger.warn(
-						`[${formatPuzzleId(result.id)}] was taken during the run; saved as ${formatPuzzleId(id)}`,
+						`[${formatPuzzleId(nextId)}] was taken during the run; saved as ${formatPuzzleId(id)}`,
 					);
 				}
 				logger.info(
-					`[${formatPuzzleId(id)}] wrote ${saved.puzzlePath}, for ${result.puzzle.date}, and ${saved.metaPath}`,
+					`[${formatPuzzleId(id)}] wrote ${files.puzzlePath}, for ${result.puzzle.date}, and ${files.metaPath}`,
 				);
 			}
-			accepted.push({ ...result.puzzle, id });
+			accepted.push(result.puzzle);
 			lines.push({
 				id,
 				ok: true,
@@ -149,8 +160,8 @@ export async function runBatch(
 				score: summary.finalScore,
 				status: summary.reconciliationStatus,
 				costUsd: summary.costUsd,
-				puzzlePath: saved && repoPath(saved.puzzlePath),
-				metaPath: saved && repoPath(saved.metaPath),
+				puzzlePath: files && repoPath(files.puzzlePath),
+				metaPath: files && repoPath(files.metaPath),
 				rejectionReasons: [],
 			});
 			nextId = nextPuzzleId([id]);

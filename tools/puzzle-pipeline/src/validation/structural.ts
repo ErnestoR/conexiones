@@ -20,6 +20,7 @@ import {
 	sortGroups,
 	type TileKind,
 } from "../schema/puzzle.js";
+import { fitIssues } from "./fit.js";
 import { repeatIssues, type UsedContent } from "./repeats.js";
 
 export type ValidationIssueCode =
@@ -36,6 +37,8 @@ export type ValidationIssueCode =
 	| "category-reused"
 	| "group-reused"
 	| "words-reused"
+	| "idea-rejected"
+	| "text-too-long"
 	| "day-taken";
 
 export interface ValidationIssue {
@@ -68,7 +71,8 @@ const groupTexts = groupSchema.omit({
  * Deterministic validation of an architect candidate, already canonicalized.
  * What makes a puzzle valid is the game's decision: `contentIssues` and, for
  * whatever nothing here explains, its file validator. Only the shape of a
- * model's answer and what it repeats from earlier puzzles are checked here.
+ * model's answer, whether its text fits a small phone and what it repeats are
+ * checked here.
  * Every problem is reported at once, because each retry is paid for.
  * Runs before any second LLM call; a failing result short-circuits the attempt.
  */
@@ -100,6 +104,7 @@ export function validateStructure(
 			),
 		);
 	}
+	issues.push(...fitIssues(candidate, tiles));
 	if (options.repeats) {
 		const { used, maxReusedWords } = options.repeats;
 		issues.push(...repeatIssues(candidate, used, maxReusedWords));

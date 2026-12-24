@@ -166,7 +166,14 @@ export interface PuzzleFailure {
 }
 
 export type PuzzleGenerationResult =
-	| { ok: true; id: number; puzzle: Puzzle; meta: PuzzleGenerationMeta }
+	| {
+			ok: true;
+			id: number;
+			puzzle: Puzzle;
+			meta: PuzzleGenerationMeta;
+			/** Null in a dry run. */
+			files: { puzzlePath: string; metaPath: string } | null;
+	  }
 	| { ok: false; id: number; failure: PuzzleFailure };
 
 export interface RunResultLine {

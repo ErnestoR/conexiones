@@ -3,6 +3,7 @@ import { PACKAGE_DIR, resolveConfig } from "../src/config.js";
 import {
 	architectSystemPrompt,
 	buildArchitectRequest,
+	buildInitialTask,
 	describeMisdirectionMinimums,
 } from "../src/generation/architect.js";
 import {
@@ -84,6 +85,29 @@ describe("tier prompts", () => {
 		);
 	});
 
+	it("tells the architect what reviewers turned down, and nothing when the list is empty", () => {
+		const task = (rejected: { idea: string; reason: string }[]) =>
+			buildInitialTask({
+				used: { ...NOTHING_USED, rejected },
+				maxReusedWords: 2,
+				output: { language: "es-MX", difficulty: "medium", tiles: "text" },
+				misdirection: {
+					nearMiss: 1,
+					falseGroup: 0,
+					ambiguous: 1,
+					reinterpretation: 0,
+					crossGroup: 0,
+				},
+				commission: null,
+			});
+		expect(task([])).not.toContain("turned down");
+		expect(
+			task([{ idea: "Dar la ___", reason: "No se dice en México." }]),
+		).toContain(
+			"Ideas a reviewer turned down, with the reason (never use one, nor a close variant):\n- Dar la ___: No se dice en México.\n",
+		);
+	});
+
 	it("describes the hard tier's minimums as the brief states them", () => {
 		expect(
 			describeMisdirectionMinimums({
@@ -100,15 +124,28 @@ describe("tier prompts", () => {
 });
 
 describe("tiles addendum", () => {
-	it("ships tiles.pictogram.v1 with the glyph, font and label rules", () => {
-		const prompt = loadTilesPrompt(PACKAGE_DIR, "pictogram", "v1");
-		expect(prompt.name).toBe("tiles.pictogram");
-		expect(prompt.text.startsWith("# Tiles: pictogram")).toBe(true);
-		expect(prompt.text).toMatch(/single Unicode code point/);
-		expect(prompt.text).toMatch(/Noto Emoji/);
-		expect(prompt.text).toMatch(/`labels`/);
-		expect(prompt.text).toMatch(/through the Spanish names/);
-		expect(prompt.text).toContain('"difficulty": "medium"');
+	it.each(["v1", "v2"])(
+		"ships tiles.pictogram.%s with the glyph, font and label rules",
+		(version) => {
+			const prompt = loadTilesPrompt(PACKAGE_DIR, "pictogram", version);
+			expect(prompt.name).toBe("tiles.pictogram");
+			expect(prompt.text.startsWith("# Tiles: pictogram")).toBe(true);
+			expect(prompt.text).toMatch(/single Unicode code point/);
+			expect(prompt.text).toMatch(/Noto Emoji/);
+			expect(prompt.text).toMatch(/`labels`/);
+			expect(prompt.text).toMatch(/through the Spanish names/);
+			expect(prompt.text).toContain('"difficulty": "medium"');
+		},
+	);
+
+	it("prefers expressions and double meanings of Mexico in v2, without the wordplay that v1 suggests", () => {
+		const [v1, v2] = ["v1", "v2"].map(
+			(version) => loadTilesPrompt(PACKAGE_DIR, "pictogram", version).text,
+		);
+		expect(v1).toContain("hide another word");
+		expect(v2).not.toMatch(/hid(e|es|den)\b/);
+		expect(v2).toContain("expression people say in Mexico");
+		expect(v2).toContain("double meaning");
 	});
 
 	it("is loaded only on a pictogram run, appended after the tier addendum, and asks for labels", async () => {
