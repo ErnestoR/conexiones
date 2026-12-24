@@ -1,0 +1,543 @@
+{
+	"id": 49,
+	"createdAt": "2026-12-24T17:55:09.728Z",
+	"runId": "2026-12-24T17-53-24Z-2trw",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "3496486883b483e498301706d559c6a33b3530d6c7f498338d02b3ce2ae250fd"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 10,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 20
+			},
+			"misdirection": {
+				"nearMiss": 1,
+				"falseGroup": 0,
+				"ambiguous": 2,
+				"reinterpretation": 0,
+				"crossGroup": 1
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50,
+					"difficultyProgression": 60,
+					"vocabularyAccessibility": 70
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 91.3,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 11897,
+			"cacheReadInputTokens": 10882,
+			"cacheCreationInputTokens": 12199
+		},
+		"costUsd": 0.337741,
+		"latencyMs": 104743
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T17:53:24.962Z",
+			"finishedAt": "2026-12-24T17:54:51.569Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 8039,
+					"cacheReadInputTokens": 4213,
+					"cacheCreationInputTokens": 6138
+				},
+				"costUsd": 0.210735,
+				"latencyMs": 69827,
+				"requestId": "9f0e5c05-d8e3-45cd-babb-c7656f0ac68d",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Mapa",
+					"Ballena",
+					"Orégano",
+					"Quesos",
+					"Elefante",
+					"Surf",
+					"Loro",
+					"Aceitunas",
+					"Planchar",
+					"Champiñones",
+					"Hipopótamo",
+					"Cofre",
+					"Pepperoni",
+					"Barco",
+					"Multiplicar",
+					"Rinoceronte"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Animales enormes",
+						"mechanic": "Categoría semántica directa",
+						"words": [
+							"Ballena",
+							"Elefante",
+							"Hipopótamo",
+							"Rinoceronte"
+						],
+						"explanation": "Los cuatro son animales famosos por su gran tamaño."
+					},
+					{
+						"difficulty": "green",
+						"category": "Ingredientes de pizza",
+						"mechanic": "Conjunto cultural cotidiano",
+						"words": [
+							"Pepperoni",
+							"Champiñones",
+							"Aceitunas",
+							"Orégano"
+						],
+						"explanation": "Los cuatro se le ponen comúnmente a una pizza."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Cosas de un pirata",
+						"mechanic": "Contexto compartido",
+						"words": [
+							"Loro",
+							"Mapa",
+							"Cofre",
+							"Barco"
+						],
+						"explanation": "El pirata clásico navega en su barco, lleva un loro al hombro y sigue un mapa hasta el cofre del tesoro."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Tabla de ___",
+						"mechanic": "Completar una expresión común",
+						"words": [
+							"Surf",
+							"Quesos",
+							"Planchar",
+							"Multiplicar"
+						],
+						"explanation": "Tabla de surf, tabla de quesos, tabla de planchar y tabla de multiplicar."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "En el mar",
+						"words": [
+							"Ballena",
+							"Barco",
+							"Surf"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres hacen pensar en el mar, pero no hay una cuarta: la ballena va con los animales enormes, el barco con el pirata y el surf con la tabla."
+					},
+					{
+						"apparentCategory": "Ingredientes de pizza",
+						"words": [
+							"Quesos"
+						],
+						"type": "ambiguous",
+						"explanation": "El queso va en la pizza, pero ese grupo ya tiene cuatro ingredientes que no caben en otro lado, y «Quesos» completa «Tabla de quesos»."
+					},
+					{
+						"apparentCategory": "Animales enormes",
+						"words": [
+							"Loro"
+						],
+						"type": "ambiguous",
+						"explanation": "Es un animal como los del grupo amarillo, pero es pequeño: su lugar está en el hombro del pirata."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.95,
+					"editorialNotes": "Vocabulario cotidiano y sin regionalismos. «Quesos» también podría ir en una pizza, pero ni pepperoni, ni champiñones, ni aceitunas, ni orégano forman una expresión común con «Tabla de ___», así que el grupo morado lo necesita. «Loro» es el quinto animal, pero no es enorme, y ningún otro animal es típico de un pirata. El trío del mar toca tres grupos distintos y no tiene cuarta palabra. Se descartó «Piña» como ingrediente para no crear un falso grupo tropical con «Loro», «Surf» y «Barco», y «Jamón» para evitar la lectura «tabla de jamón». Ninguna palabra aparece en la lista de palabras ya usadas."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:49:1",
+			"board": [
+				"Hipopótamo",
+				"Champiñones",
+				"Multiplicar",
+				"Cofre",
+				"Rinoceronte",
+				"Mapa",
+				"Barco",
+				"Ballena",
+				"Elefante",
+				"Aceitunas",
+				"Planchar",
+				"Loro",
+				"Orégano",
+				"Surf",
+				"Quesos",
+				"Pepperoni"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1315,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 758
+				},
+				"costUsd": 0.032783,
+				"latencyMs": 9968,
+				"requestId": "08bb4d46-5905-4320-96cd-c247c789be54",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"HIPOPÓTAMO",
+							"RINOCERONTE",
+							"BALLENA",
+							"ELEFANTE"
+						],
+						"category": "Mamíferos enormes",
+						"explanation": "Los cuatro son mamíferos de gran tamaño.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"CHAMPIÑONES",
+							"ACEITUNAS",
+							"ORÉGANO",
+							"PEPPERONI"
+						],
+						"category": "Ingredientes de pizza",
+						"explanation": "Ingredientes que se ponen comúnmente sobre una pizza.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"COFRE",
+							"MAPA",
+							"BARCO",
+							"LORO"
+						],
+						"category": "Cosas de piratas",
+						"explanation": "Elementos típicos del imaginario pirata: cofre del tesoro, mapa, barco y loro.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"MULTIPLICAR",
+							"PLANCHAR",
+							"SURF",
+							"QUESOS"
+						],
+						"category": "Tabla de ___",
+						"explanation": "Tabla de multiplicar, tabla de planchar, tabla de surf y tabla de quesos.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.98,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"QUESOS",
+							"CHAMPIÑONES",
+							"ACEITUNAS",
+							"PEPPERONI"
+						],
+						"apparentCategory": "Ingredientes de pizza",
+						"whyRejected": "Hay cinco candidatos con ORÉGANO; QUESOS es necesario para completar «Tabla de ___», que solo tiene otras tres entradas."
+					},
+					{
+						"words": [
+							"LORO",
+							"HIPOPÓTAMO",
+							"RINOCERONTE",
+							"ELEFANTE"
+						],
+						"apparentCategory": "Animales",
+						"whyRejected": "Hay cinco animales; LORO no es un mamífero enorme y es necesario para el grupo de piratas."
+					},
+					{
+						"words": [
+							"BARCO",
+							"SURF",
+							"BALLENA"
+						],
+						"apparentCategory": "Cosas del mar",
+						"whyRejected": "No hay una cuarta entrada clara y rompería los otros grupos."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"PLANCHAR"
+						],
+						"reason": "Observación menor: en México es más común «burro de planchar», aunque «tabla de planchar» se entiende y se usa ampliamente en Latinoamérica."
+					}
+				],
+				"invalidCategories": [],
+				"notes": "Partición única: QUESOS (pizza/tabla) y LORO (animal/pirata) son los cruces principales. El plural QUESOS apunta a «tabla de quesos»."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Animales enormes",
+						"solverCategory": "Mamíferos enormes",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Ingredientes de pizza",
+						"solverCategory": "Ingredientes de pizza",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Cosas de un pirata",
+						"solverCategory": "Cosas de piratas",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Tabla de ___",
+						"solverCategory": "Tabla de ___",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "purple",
+						"words": [
+							"PLANCHAR"
+						],
+						"reason": "Observación menor: en México es más común «burro de planchar», aunque «tabla de planchar» se entiende y se usa ampliamente en Latinoamérica."
+					}
+				],
+				"solverConfidence": 0.98,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 748,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 4260
+				},
+				"costUsd": 0.049482,
+				"latencyMs": 6791,
+				"requestId": "8891a7cb-3737-4db1-a98f-dbf1044c1d98",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 96,
+					"misdirectionQuality": 84,
+					"categoryOriginality": 72,
+					"difficultyProgression": 92,
+					"vocabularyAccessibility": 98
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Strong easy-tier puzzle; keep all four groups. The blind solver found the exact partition and no alternative solution holds up: \"Tabla de ___\" has only \"Surf\", \"Quesos\", \"Planchar\" and \"Multiplicar\", so \"Quesos\" cannot move to the pizza group, and \"Loro\" is neither enormous nor replaceable in the pirate group.\n\nLinguistic flag on \"Planchar\": minor, not invalidating. \"Burro de planchar\" is more common in Mexico, but \"tabla de planchar\" is natural and widely understood across Latin America. Optional polish: if a fully neutral entry is preferred, replace \"Planchar\" with another everyday \"Tabla de ___\" completion, such as \"Posiciones\", after checking it creates no new overlap.\n\nMisdirection suits the tier: the sea trio \"Ballena\", \"Barco\", \"Surf\" spans three groups, and \"Quesos\" and \"Loro\" are fair ambiguous words. \"Mapa\", \"Cofre\" and \"Loro\" can loosely evoke the sea only through the pirate theme, so they do not make a real fourth member. Do not add any other sea-related word.\n\nMain limitation: the categories are familiar rather than fresh (large animals, pizza ingredients, pirates). This is acceptable at easy tier and needs no revision."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 84,
+					"categoryOriginality": 72,
+					"difficultyProgression": 92,
+					"vocabularyAccessibility": 98
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 91.3,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 10102,
+				"cacheReadInputTokens": 8435,
+				"cacheCreationInputTokens": 11156
+			},
+			"costUsd": 0.293,
+			"latencyMs": 86586
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1795,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1043
+					},
+					"costUsd": 0.044741,
+					"latencyMs": 18157,
+					"requestId": "49deb9a0-ece2-4a52-af52-15b44f508ed6",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Como mascotas serían un problema: no cabrían ni en la sala."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Salen del horno bien pegaditos a algo que se estira al morder."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Solo falta un parche en el ojo para salir a buscar fortuna."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "A todos les falta el mismo inicio, y en la primaria había que memorizarlo."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1795,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1043
+		},
+		"costUsd": 0.044741,
+		"latencyMs": 18157
+	}
+}
