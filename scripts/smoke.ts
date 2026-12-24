@@ -3,10 +3,17 @@
 // Usage: pnpm build && pnpm smoke [part ...]   (needs `pnpm exec playwright install chromium-headless-shell` once)
 // Screenshots land in EVIDENCE_DIR (default .context/tmp). Set VIDEO_DIR to also
 // record a short clip of a solve and a shuffle as WebM.
-import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
-import { createServer } from "node:http";
-import { extname, join, normalize } from "node:path";
-import { type Browser, chromium, type Locator, type Page } from "playwright";
+import { spawnSync } from "node:child_process";
+import { existsSync } from "node:fs";
+import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { delimiter, join } from "node:path";
+import {
+	type Browser,
+	type BrowserContext,
+	chromium,
+	type Locator,
+	type Page,
+} from "playwright";
 import {
 	BOUNCE_TOTAL_MS,
 	MOTION,
@@ -35,14 +42,15 @@ import { THEMES, type ThemeId } from "../src/data/themes.ts";
 import {
 	dailyPuzzleId,
 	dateOf,
+	dayNumber,
 	dayOf,
 	eventDays,
 	rotationPuzzleId,
 } from "../src/game/daily.ts";
 import { tipPair } from "../src/game/tips.ts";
+import { BASE, type PagesServer, servePages } from "./pages-server.ts";
 import { PUZZLES_DIR, puzzleFileNames } from "./puzzle-files.ts";
 
-const BASE = "/conexiones";
 const ROOT = join(import.meta.dirname, "..", "dist", "client");
 const PORT = Number(process.env.PORT ?? 4173);
 const ORIGIN = `http://localhost:${PORT}`;
@@ -51,54 +59,6 @@ const EVIDENCE_DIR =
 	join(import.meta.dirname, "..", ".context", "tmp");
 const VIDEO_DIR = process.env.VIDEO_DIR;
 const PHONE = { width: 390, height: 844 };
-
-const MIME: Record<string, string> = {
-	".html": "text/html; charset=utf-8",
-	".js": "text/javascript",
-	".css": "text/css",
-	".svg": "image/svg+xml",
-	".json": "application/json",
-	".png": "image/png",
-};
-
-async function fileAt(path: string): Promise<Buffer | null> {
-	const full = normalize(join(ROOT, path));
-	if (!full.startsWith(ROOT)) return null;
-	try {
-		return (await stat(full)).isFile() ? await readFile(full) : null;
-	} catch {
-		return null;
-	}
-}
-
-const server = createServer(async (req, res) => {
-	const url = new URL(req.url ?? "/", ORIGIN);
-	const forceFallback = url.searchParams.has("spa");
-	if (url.pathname !== BASE && !url.pathname.startsWith(`${BASE}/`)) {
-		res.writeHead(404).end("outside base path");
-		return;
-	}
-	const rel = decodeURIComponent(url.pathname.slice(BASE.length)) || "/";
-	const candidates = rel.endsWith("/")
-		? [`${rel}index.html`]
-		: [rel, `${rel}/index.html`, `${rel}.html`];
-	for (const candidate of forceFallback ? [] : candidates) {
-		const body = await fileAt(candidate);
-		if (body) {
-			res
-				.writeHead(200, {
-					"content-type":
-						MIME[extname(candidate)] ?? "application/octet-stream",
-				})
-				.end(body);
-			return;
-		}
-	}
-	const fallback = await fileAt("/404.html");
-	res
-		.writeHead(404, { "content-type": MIME[".html"] })
-		.end(fallback ?? "missing 404.html");
-});
 
 function expect(condition: unknown, message: string): asserts condition {
 	if (!condition) throw new Error(`✖ ${message}`);
@@ -109,7 +69,7 @@ const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 /** Polls the page until `predicate` holds. Works while the page's fake clock is paused. */
 async function until(
 	page: Page,
-	predicate: () => boolean,
+	predicate: () => boolean | Promise<boolean>,
 	what: string,
 ): Promise<void> {
 	for (let i = 0; i < 100; i++) {
@@ -181,7 +141,7 @@ async function boxOf(locator: Locator) {
 	return box;
 }
 
-if (!(await fileAt("/index.html"))) {
+if (!existsSync(join(ROOT, "index.html"))) {
 	console.error("✖ dist/client/index.html missing. Run `pnpm build` first.");
 	process.exit(1);
 }
@@ -329,6 +289,19 @@ const ARCHIVE_STATES = {
 } as const;
 type ArchiveState = keyof typeof ARCHIVE_STATES;
 
+/** What a build of the site is made from. */
+const APP_PATHS = [
+	"src",
+	"public",
+	"scripts",
+	"puzzles",
+	"package.json",
+	"tsconfig.json",
+	"vite.config.ts",
+];
+/** The later deploys that this run has built. */
+const deploys = new Map<string, Promise<Deploy>>();
+
 /** The journeys by part. `pnpm smoke` runs them all; `pnpm smoke sound looks` only those, so parts can run side by side on different ports. */
 const PARTS = {
 	play: [mainJourneys, wordFitJourney],
@@ -339,7 +312,12 @@ const PARTS = {
 		archiveLayoutJourney,
 		reducedMotionJourney,
 	],
-	days: [dailyRotationJourney, eventTimeZoneJourney, replacedPuzzleJourney],
+	days: [
+		dailyRotationJourney,
+		resumedAppJourney,
+		eventTimeZoneJourney,
+		replacedPuzzleJourney,
+	],
 	sound: [
 		winSoundJourney,
 		brokenAudioJourney,
@@ -351,6 +329,15 @@ const PARTS = {
 		tipsAcrossGroupsJourney,
 		oldSaveTipJourney,
 		tipLayoutJourney,
+	],
+	offline: [
+		installJourney,
+		safeAreaJourney,
+		offlineJourney,
+		deployJourney,
+		openGameJourney,
+		slowNetworkJourney,
+		retireJourney,
 	],
 };
 const PART_NAMES = Object.keys(PARTS) as (keyof typeof PARTS)[];
@@ -366,11 +353,15 @@ const parts = PART_NAMES.filter(
 	(name) => asked.length === 0 || asked.includes(name),
 );
 
-await new Promise<void>((resolve) => server.listen(PORT, resolve));
+const server = await servePages(ROOT, PORT);
 const browser = await chromium.launch({
 	// As strict as a phone: no audio until the player taps.
 	args: ["--autoplay-policy=user-gesture-required"],
 });
+// Each journey sees the site as on a first visit; the `offline` part lets the service worker in.
+const newContext = browser.newContext.bind(browser);
+browser.newContext = (options) =>
+	newContext({ serviceWorkers: "block", ...options });
 try {
 	for (const part of parts)
 		for (const journey of PARTS[part]) await journey(browser);
@@ -477,14 +468,7 @@ async function mainJourneys(browser: Browser) {
 	// freezes the game's timers (not the browser's animations) so a move or a
 	// shake can be photographed halfway through.
 	await page.clock.install();
-	// Every valid route is prerendered, so 404.html (the SPA shell rendered for `/`)
-	// only serves unknown URLs. Hydrating that shell at another URL makes React log a
-	// recoverable hydration mismatch (#418) before it re-renders on the client. That one
-	// error is tolerated while `expectFallback` is on; anything else fails the run.
-	let expectFallback = false;
 	page.on("pageerror", (error) => {
-		if (expectFallback && /Minified React error #418/.test(error.message))
-			return;
 		throw error;
 	});
 	const board = page.getByLabel("Tablero");
@@ -539,7 +523,6 @@ async function mainJourneys(browser: Browser) {
 	console.log(`✔ puzzle header shows the ${puzzle.difficulty} tier meter`);
 
 	// SPA fallback: an unknown path gets 404.html and the client router takes over.
-	expectFallback = true;
 	const missing = await page.goto(`${ORIGIN}${BASE}/rompecabezas/${missingId}`);
 	expect(
 		missing?.status() === 404,
@@ -560,7 +543,16 @@ async function mainJourneys(browser: Browser) {
 		(await tiles.count()) === 16,
 		"client-routed puzzle should show 16 tiles",
 	);
-	expectFallback = false;
+	await page.goto(`${ORIGIN}${BASE}/archivo?spa`);
+	await untilCount(
+		page.locator("nav a.active").getByText("Archivo", { exact: true }),
+		1,
+		"the archive's link to be marked, though the shell marks `Hoy`",
+	);
+	expect(
+		(await page.locator("nav a.active").count()) === 1,
+		"only the link of the page that is open should be marked",
+	);
 	console.log("✔ 404.html fallback routes on the client");
 
 	// Solve the yellow group. Its tiles travel to the first row, then collapse into the bar.
@@ -1051,6 +1043,7 @@ async function pictogramJourneys(browser: Browser) {
 		);
 		await context.close();
 	}
+	await pictogramArchive(browser, pictogram);
 }
 
 async function pictogramJourney(
@@ -1190,9 +1183,13 @@ async function pictogramJourney(
 	console.log(
 		`✔ pictogram puzzle #${special.id} plays end to end${suffix ? " in dark mode" : ""} (${boardShot}, ${solvedShot}, ${endShot})`,
 	);
+}
 
-	if (suffix) return;
+/** On a first visit, when no font can be left over from another page. */
+async function pictogramArchive(browser: Browser, special: PictogramPuzzle) {
 	// The archive marks pictogram puzzles, and only them, with the icon alone, and needs no font for it.
+	const context = await browser.newContext({ viewport: PHONE });
+	const page = await context.newPage();
 	const fonts: string[] = [];
 	page.on("request", (request) => {
 		if (request.resourceType() === "font") fonts.push(request.url());
@@ -1218,6 +1215,7 @@ async function pictogramJourney(
 		`the archive should load no font, got ${fonts.join(", ")}`,
 	);
 	console.log("✔ archive marks the pictogram puzzle with its icon, no font");
+	await context.close();
 }
 
 /** The localStorage entry that puts `p` in `state`. */
@@ -1743,6 +1741,44 @@ async function replacedPuzzleJourney(browser: Browser) {
 	);
 	console.log("✔ a replaced puzzle starts fresh and counts in the stats");
 	await context.close();
+}
+
+/** An app left open overnight shows the new day's puzzle when the player comes back to it, without loading again. */
+async function resumedAppJourney(browser: Browser) {
+	const context = await browser.newContext({ viewport: PHONE });
+	const page = await context.newPage();
+	page.on("pageerror", (error) => {
+		throw error;
+	});
+	const day = dayOf(rotation.entries[0]?.from as string);
+	await page.clock.setFixedTime(noonOf(day));
+	await page.goto(`${ORIGIN}${BASE}/`);
+	await dailyHeading(page, todayId(day)).waitFor();
+	await page.clock.setFixedTime(noonOf(day + 1));
+	await comeBack(page);
+	await dailyHeading(page, todayId(day + 1)).waitFor();
+	console.log("✔ an app left open shows the next day's puzzle");
+	await context.close();
+}
+
+function dailyHeading(page: Page, id: number | undefined): Locator {
+	return page.getByRole("heading", {
+		name: `Rompecabezas de hoy · #${id}`,
+		exact: true,
+	});
+}
+
+/** The page goes out of view and back, as when the player switches apps. */
+async function comeBack(page: Page) {
+	await page.evaluate(() => {
+		for (const value of ["hidden", "visible"]) {
+			Object.defineProperty(document, "visibilityState", {
+				configurable: true,
+				value,
+			});
+			document.dispatchEvent(new Event("visibilitychange"));
+		}
+	});
 }
 
 /** With prefers-reduced-motion the same solve happens with no movement at all. */
@@ -2326,6 +2362,8 @@ async function brokenAudioJourney(browser: Browser) {
 		const context = await browser.newContext({
 			viewport: PHONE,
 			reducedMotion: "reduce",
+			// Blocking the worker would write to the console, which has to stay clean here.
+			serviceWorkers: "allow",
 		});
 		await context.addInitScript(breakAudio);
 		const page = await context.newPage();
@@ -2540,6 +2578,536 @@ function wav(samples: Float32Array, rate: number): Buffer {
 	header.write("data", 36);
 	header.writeUInt32LE(data.length, 40);
 	return Buffer.concat([header, data]);
+}
+
+/** An event puzzle nobody will ever play, for a deploy that changes today's puzzle and for screenshots that spoil nothing. */
+function inventedPuzzle(date: string): Puzzle {
+	const groups = [
+		["yellow", "Frutas", ["Mango", "Piña", "Papaya", "Melón"]],
+		["green", "Instrumentos", ["Flauta", "Arpa", "Tambor", "Violín"]],
+		["blue", "Herramientas", ["Pala", "Pinza", "Lima", "Taladro"]],
+		["purple", "Prendas", ["Falda", "Gorra", "Bufanda", "Camisa"]],
+	].map(([difficulty, category, words]) => ({
+		difficulty,
+		category,
+		words,
+		clue: "Una idea de prueba.",
+		mechanic: "de prueba",
+		explanation: "Un grupo de prueba.",
+	}));
+	return puzzleSchema.parse({
+		id: Math.max(...playable.map(({ id }) => id)) + 1,
+		language: "es-MX",
+		difficulty: "medium",
+		theme: "navidad",
+		date,
+		words: [0, 1, 2, 3].flatMap((i) => groups.map(({ words }) => words?.[i])),
+		groups,
+		misdirections: [],
+		validation: {
+			uniqueWords: 16,
+			alternativeCompleteSolutionsFound: 0,
+			confidence: 1,
+			editorialNotes: "de prueba",
+		},
+	});
+}
+
+interface Deploy {
+	site: string;
+	/** The puzzle that this deploy adds: today's. */
+	puzzle: Puzzle;
+}
+
+/**
+ * The site of a later deploy, built for real from a copy of the repo with one
+ * more puzzle, which is today's: `next`, or `retired`, without offline play.
+ */
+function buildDeploy(kind: "next" | "retired"): Promise<Deploy> {
+	const build = async (): Promise<Deploy> => {
+		const repo = join(import.meta.dirname, "..");
+		// Inside the repo, so that it finds node_modules.
+		const copy = join(repo, "dist", kind);
+		await rm(copy, { recursive: true, force: true });
+		for (const path of APP_PATHS)
+			await cp(join(repo, path), join(copy, path), { recursive: true });
+		const added = inventedPuzzle(dateOf(dayNumber()));
+		await writeFile(
+			join(copy, "puzzles", `${String(added.id).padStart(3, "0")}.json`),
+			JSON.stringify(added),
+		);
+		if (kind === "retired") {
+			const file = join(copy, "src", "offline", "switch.ts");
+			const code = await readFile(file, "utf8");
+			const off = code.replace("OFFLINE_PLAY = true", "OFFLINE_PLAY = false");
+			expect(off !== code, "offline play should have a switch to turn off");
+			await writeFile(file, off);
+		}
+		const { scripts } = JSON.parse(
+			await readFile(join(copy, "package.json"), "utf8"),
+		);
+		const bin = join(repo, "node_modules", ".bin");
+		const result = spawnSync(scripts.build, {
+			cwd: copy,
+			shell: true,
+			encoding: "utf8",
+			env: { ...process.env, PATH: `${bin}${delimiter}${process.env.PATH}` },
+		});
+		expect(result.status === 0, `the deploy should build: ${result.stderr}`);
+		return { site: join(copy, "dist", "client"), puzzle: added };
+	};
+	const started = deploys.get(kind) ?? build();
+	deploys.set(kind, started);
+	return started;
+}
+
+/** A phone with the service worker allowed, on a site of its own. */
+async function phoneOn(
+	browser: Browser,
+	site: string,
+): Promise<{
+	pages: PagesServer;
+	context: BrowserContext;
+	open: (path: string) => Promise<Page>;
+}> {
+	const pages = await servePages(site, 0);
+	const context = await browser.newContext({
+		viewport: PHONE,
+		deviceScaleFactor: 2,
+		reducedMotion: "reduce",
+		serviceWorkers: "allow",
+	});
+	await context.addInitScript(recordAudio);
+	context.on("weberror", (error) => {
+		throw error.error();
+	});
+	return {
+		pages,
+		context,
+		open: async (path) => {
+			const page = await context.newPage();
+			await page.goto(`${pages.origin}${BASE}${path}`);
+			return page;
+		},
+	};
+}
+
+/** Waits until the worker has a whole release and has taken the page over. */
+function untilOffline(page: Page): Promise<void> {
+	return until(
+		page,
+		() => navigator.serviceWorker.controller !== null,
+		"the service worker to be ready",
+	);
+}
+
+/** Counts the times a page loads from now on. */
+function countLoads(page: Page): { count: number } {
+	const loads = { count: 0 };
+	page.on("domcontentloaded", () => {
+		loads.count += 1;
+	});
+	return loads;
+}
+
+async function untilLoads(loads: { count: number }, expected: number) {
+	for (let i = 0; i < 100 && loads.count < expected; i++) await sleep(50);
+	expect(
+		loads.count === expected,
+		`the page should have loaded ${expected} time(s), got ${loads.count}`,
+	);
+}
+
+/** Everything the game keeps on the device. */
+function saves(page: Page): Promise<Record<string, string>> {
+	return page.evaluate(() => ({ ...localStorage }));
+}
+
+/** The site can be installed, looks right on the home screen, and says how to get there, except inside the app. */
+async function installJourney(browser: Browser) {
+	const { site, puzzle: invented } = await buildDeploy("next");
+	const { pages, context, open } = await phoneOn(browser, site);
+	const page = await open(`/rompecabezas/${invented.id}`);
+	await untilOffline(page);
+	const devtools = await context.newCDPSession(page);
+	const { url, errors } = await devtools.send("Page.getAppManifest");
+	expect(
+		url === `${pages.origin}${BASE}/manifest.webmanifest` &&
+			errors.length === 0,
+		`the manifest should parse, got ${url} ${JSON.stringify(errors)}`,
+	);
+	const { installabilityErrors } = await devtools.send(
+		"Page.getInstallabilityErrors",
+	);
+	expect(
+		installabilityErrors.length === 0,
+		`Chrome should offer to install the site, got ${JSON.stringify(installabilityErrors)}`,
+	);
+	const manifest = await (await context.request.get(url)).json();
+	const touchIcon = await page
+		.locator('link[rel="apple-touch-icon"]')
+		.getAttribute("href");
+	for (const src of [
+		...manifest.icons.map((icon: { src: string }) => icon.src),
+		touchIcon,
+	]) {
+		const icon = await context.request.get(new URL(src, url).href);
+		expect(
+			icon.ok() && icon.headers()["content-type"] === "image/png",
+			`${src} should be a PNG`,
+		);
+	}
+	const colors = await page
+		.locator('meta[name="theme-color"]')
+		.evaluateAll((tags) => tags.map((tag) => tag.getAttribute("media")));
+	expect(
+		colors.length === 2 && new Set(colors).size === 2,
+		`the browser's bars should have a color for light and one for dark, got ${colors}`,
+	);
+	console.log("✔ the site can be installed");
+
+	const help = page.getByRole("heading", {
+		name: "Juega desde tu pantalla de inicio",
+	});
+	expect(!(await help.isVisible()), "the install help should wait to be asked");
+	const summary = page.getByText("¿Cómo se juega?", { exact: true });
+	await summary.click();
+	await help.waitFor();
+	for (const text of ["«Agregar a Inicio»", "«Instalar»"])
+		expect(
+			await page.getByText(text).first().isVisible(),
+			`the install help should name ${text}`,
+		);
+	await help.scrollIntoViewIfNeeded();
+	const shot = join(EVIDENCE_DIR, "install-help.png");
+	await page.screenshot({ path: shot });
+
+	// Chromium cannot pretend to be installed, so the rule for the app is applied to the tab.
+	const app = await browser.newContext({ viewport: PHONE });
+	const inApp = await app.newPage();
+	await inApp.route("**/*.css", async (route) => {
+		const response = await route.fetch();
+		const css = await response.text();
+		const rule = /\(display-mode:\s*standalone\)/g;
+		expect(rule.test(css), "the styles should know the installed app");
+		await route.fulfill({
+			response,
+			body: css.replace(rule, "(display-mode: browser)"),
+		});
+	});
+	await inApp.goto(`${pages.origin}${BASE}/rompecabezas/${invented.id}`);
+	await inApp.getByText("¿Cómo se juega?", { exact: true }).click();
+	await inApp.getByText("Toca cuatro palabras").waitFor();
+	expect(
+		!(await inApp
+			.getByText("Juega desde tu pantalla de inicio", { exact: true })
+			.isVisible()),
+		"the installed app should not explain how to install it",
+	);
+	console.log(
+		`✔ the help says how to install it, but not in the app (${shot})`,
+	);
+	await app.close();
+	await context.close();
+	pages.close();
+}
+
+/** With a notch and a home indicator, nothing sits under them, and both pages are reachable without browser buttons. */
+async function safeAreaJourney(browser: Browser) {
+	const { site, puzzle: invented } = await buildDeploy("next");
+	const { pages, context, open } = await phoneOn(browser, site);
+	const page = await open(`/rompecabezas/${invented.id}`);
+	const insets = { top: 59, bottom: 34 };
+	const devtools = await context.newCDPSession(page);
+	await devtools.send("Emulation.setSafeAreaInsetsOverride", { insets });
+	const clear = async (locator: Locator, what: string) => {
+		const box = await boxOf(locator);
+		expect(
+			box.y >= insets.top && box.y + box.height <= PHONE.height - insets.bottom,
+			`${what} should be clear of the notch and the home indicator, got ${box.y} to ${box.y + box.height}`,
+		);
+	};
+	const links = page.getByRole("navigation", { name: "Principal" });
+	await clear(links, "the links between pages");
+	await page.getByText("¿Cómo se juega?", { exact: true }).click();
+	await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
+	await clear(page.locator("details p").last(), "the end of the page");
+
+	await page.evaluate(() => scrollTo(0, 0));
+	await links.getByRole("link", { name: "Archivo" }).click();
+	await page.getByRole("heading", { name: "Archivo" }).waitFor();
+	await links.getByRole("link", { name: "Hoy" }).click();
+	await dailyHeading(page, invented.id).waitFor();
+	await solveAll(page, invented);
+	const dialog = page.getByRole("dialog");
+	await dialog.waitFor();
+	await clear(dialog, "the end screen");
+	const shot = join(EVIDENCE_DIR, "safe-area-end.png");
+	await page.screenshot({ path: shot });
+	console.log(`✔ the notch and the home indicator cover nothing (${shot})`);
+	await context.close();
+	pages.close();
+}
+
+/** One visit to the daily puzzle with a network; then, without one, every page opens and the game works whole. */
+async function offlineJourney(browser: Browser) {
+	const { pages, context, open } = await phoneOn(browser, ROOT);
+	const first = await open("/");
+	await untilOffline(first);
+	await first.close();
+	pages.network = "down";
+
+	const page = await open("/");
+	await dailyHeading(page, todayId(dayNumber())).waitFor();
+	const tiles = page.getByLabel("Tablero").getByRole("button");
+	for (const p of playable) {
+		await page.goto(`${pages.origin}${BASE}/rompecabezas/${p.id}`);
+		await page
+			.getByRole("heading", { name: `Rompecabezas #${p.id}`, exact: true })
+			.waitFor();
+		await untilCount(tiles, 16, `the board of #${p.id}`);
+		if (p.tiles !== "pictogram") continue;
+		await page.evaluate(() => document.fonts.ready);
+		expect(
+			await page.evaluate(
+				(glyphs) => document.fonts.check('32px "Noto Emoji"', glyphs),
+				p.words.join(""),
+			),
+			`#${p.id} should have its drawings offline`,
+		);
+	}
+	const linked = await page.evaluate(() =>
+		Promise.all(
+			[
+				...document.querySelectorAll<HTMLLinkElement>(
+					'link[href]:not([rel="apple-touch-icon"])',
+				),
+			].map(({ href }) => fetch(href).then(({ ok }) => ok)),
+		),
+	);
+	expect(
+		linked.length > 0 && linked.every(Boolean),
+		"everything a page links to should be on the device: Safari waits for it",
+	);
+	console.log(`✔ all ${playable.length} puzzles open offline after one visit`);
+
+	for (const p of [puzzle, ...(pictogram ? [pictogram] : [])]) {
+		await page.goto(`${pages.origin}${BASE}/rompecabezas/${p.id}`);
+		await untilCount(tiles, 16, `the board of #${p.id}`);
+		await tipButton(page).click();
+		await expectTips(page, 2, [clueText(p.groups[0])]);
+		await solveAll(page, p);
+		await page.getByRole("dialog").waitFor();
+		await untilPlayed(page);
+		await page.getByRole("dialog").getByText("Pistas usadas: 1").waitFor();
+	}
+	console.log("✔ words, pictograms, tips and the win sound work offline");
+
+	// Unknown URLs, filters and links that never had a file behave as they do online.
+	await page.goto(`${pages.origin}${BASE}/archivo?dificultad=media`);
+	await untilCount(
+		page.getByRole("list", { name: "Rompecabezas" }).getByRole("listitem"),
+		byTier.medium.length,
+		"the filtered archive offline",
+	);
+	await page
+		.locator("nav a.active")
+		.getByText("Archivo", { exact: true })
+		.waitFor();
+	await page.goto(`${pages.origin}${BASE}/rompecabezas/${missingId}`);
+	await page.getByText("Ese rompecabezas no existe").waitFor();
+	await page.goto(`${pages.origin}${BASE}/nada/de/nada`);
+	await page.getByText("Página no encontrada").waitFor();
+	await page.goto(`${pages.origin}${BASE}/archivo/`);
+	await page.getByRole("heading", { name: "Archivo" }).waitFor();
+	console.log("✔ deep links and unknown puzzles work offline");
+	await context.close();
+	pages.close();
+}
+
+/** A deploy shows up the next time the app is opened, at once, and everything saved is still there. */
+async function deployJourney(browser: Browser) {
+	const next = await buildDeploy("next");
+	const { pages, context, open } = await phoneOn(browser, ROOT);
+	const before = await open(`/rompecabezas/${puzzle.id}`);
+	await untilOffline(before);
+	await soundSwitch(before).click();
+	await solveGroup(before, puzzle, yellow);
+	await before.goto(`${pages.origin}${BASE}/rompecabezas/${other.id}`);
+	await solveAll(before, other);
+	await before.getByRole("dialog").waitFor();
+	const saved = await saves(before);
+	expect(
+		"conexiones:stats" in saved && "conexiones:sound" in saved,
+		"there should be stats and a sound setting to keep",
+	);
+	await before.close();
+
+	pages.site = next.site;
+	pages.log.length = 0;
+	const page = await context.newPage();
+	const loads = countLoads(page);
+	await page.goto(`${pages.origin}${BASE}/`);
+	await dailyHeading(page, next.puzzle.id).waitFor();
+	// The page asks once more whether it is out of date; give a wrong answer time to show.
+	await sleep(1000);
+	expect(loads.count === 1, `one load should do, got ${loads.count}`);
+	const now = await saves(page);
+	for (const [key, value] of Object.entries(saved))
+		expect(now[key] === value, `${key} should survive the update`);
+	const sizes = pages.log.filter(({ file }) => file.endsWith(".woff2"));
+	expect(sizes.length === 0, "files that did not change should not be fetched");
+	const kilobytes = pages.log.reduce((sum, { bytes }) => sum + bytes, 0) / 1024;
+	console.log(
+		`✔ a new deploy shows on the next launch, progress kept (${Math.round(kilobytes)} KB)`,
+	);
+	await context.close();
+	pages.close();
+}
+
+/** A deploy never interrupts an open game: it goes on with its own files, and moves to the new ones when the player comes back to it with nothing selected. */
+async function openGameJourney(browser: Browser) {
+	const next = await buildDeploy("next");
+	const { pages, context, open } = await phoneOn(browser, ROOT);
+	await context.addInitScript(() => {
+		// The blank page before the first one has no storage.
+		if (!navigator.storage) return;
+		const asked = { asked: 0 };
+		Object.assign(window, { persistence: asked });
+		StorageManager.prototype.persist = async () => {
+			asked.asked += 1;
+			return true;
+		};
+	});
+	const timesAsked = () =>
+		page.evaluate(
+			() =>
+				(window as unknown as { persistence: { asked: number } }).persistence
+					.asked,
+		);
+	const page = await open(`/rompecabezas/${puzzle.id}`);
+	await untilOffline(page);
+	const loads = countLoads(page);
+	expect((await timesAsked()) === 0, "nothing to keep yet, nothing to ask");
+	const board = page.getByLabel("Tablero");
+	const pick = (word: string) =>
+		board.getByRole("button", { name: word, exact: true }).click();
+	await solveGroup(page, puzzle, yellow);
+	await tipButton(page).click();
+	for (const word of [...green.words.slice(0, 3), blue.words[0]])
+		await pick(word);
+	await page.getByRole("button", { name: "Enviar" }).click();
+	await mistakeDots(page, 3).waitFor();
+	expect(
+		(await timesAsked()) === 1,
+		"the browser should be asked, once, to keep the saved games",
+	);
+
+	pages.site = next.site;
+	await comeBack(page);
+	await until(
+		page,
+		async () => (await caches.keys()).length === 3,
+		"the new release to be ready beside the old one",
+	);
+	await sleep(500);
+	expect(
+		loads.count === 0 && (await pressed(board).count()) === 4,
+		"a selection should hold the update back",
+	);
+	await solveGroup(page, puzzle, green);
+	// A page of the old release that had not been opened yet, whose file is no longer online.
+	await page.getByRole("link", { name: "Archivo" }).click();
+	await page.getByRole("heading", { name: "Archivo" }).waitFor();
+	await page.goBack();
+	await untilCount(board.getByRole("button"), 8, "the game to go on");
+	expect(loads.count === 0, "playing on should not reload the page");
+
+	await comeBack(page);
+	await untilLoads(loads, 1);
+	await untilCount(board.getByRole("button"), 8, "the solved groups");
+	await mistakeDots(page, 3).waitFor();
+	await expectTips(page, 2, []);
+	await sleep(500);
+	await untilLoads(loads, 1);
+	await page.getByRole("link", { name: "Hoy" }).click();
+	await dailyHeading(page, next.puzzle.id).waitFor();
+	console.log("✔ a game in progress goes on through an update");
+	await context.close();
+	pages.close();
+}
+
+/** With a network that does not answer, or takes its time with a new deploy, the game opens from the device and catches up later. */
+async function slowNetworkJourney(browser: Browser) {
+	const next = await buildDeploy("next");
+	const { pages, context, open } = await phoneOn(browser, ROOT);
+	const first = await open("/");
+	await untilOffline(first);
+	await first.close();
+
+	const launch = async (what: string) => {
+		const start = Date.now();
+		const page = await open("/");
+		await dailyHeading(page, todayId(dayNumber())).waitFor();
+		const seconds = (Date.now() - start) / 1000;
+		expect(seconds < 5, `${what} should not hang the game: ${seconds} s`);
+		return { page, seconds };
+	};
+	pages.network = "stuck";
+	const silent = await launch("a network that never answers");
+	await silent.page.close();
+	pages.network = "up";
+
+	pages.site = next.site;
+	pages.sticks = (file) => file.startsWith("assets/");
+	pages.network = "stuck";
+	const slow = await launch("a slow download");
+	await untilCount(
+		slow.page.getByLabel("Tablero").getByRole("button"),
+		16,
+		"the old release's board",
+	);
+	pages.network = "up";
+	await dailyHeading(slow.page, next.puzzle.id).waitFor();
+	console.log(
+		`✔ a slow network does not hang the game (${silent.seconds.toFixed(1)} s), and the update comes in when it can`,
+	);
+	await context.close();
+	pages.close();
+}
+
+/** The worker that removes itself: no worker and no caches of ours are left, the saves are, and the site works online. */
+async function retireJourney(browser: Browser) {
+	const { site } = await buildDeploy("retired");
+	const { pages, context, open } = await phoneOn(browser, ROOT);
+	const before = await open(`/rompecabezas/${puzzle.id}`);
+	await untilOffline(before);
+	await solveGroup(before, puzzle, yellow);
+	await before.evaluate(() => caches.open("another-site"));
+	await before.close();
+
+	pages.site = site;
+	const page = await open(`/rompecabezas/${puzzle.id}`);
+	await until(
+		page,
+		async () =>
+			(await caches.keys()).join() === "another-site" &&
+			(await navigator.serviceWorker.getRegistrations()).length === 0,
+		"the worker and our caches, and nothing else, to go",
+	);
+	await page.reload();
+	await untilCount(
+		page.getByLabel("Tablero").getByRole("button"),
+		12,
+		"the saved game, without a worker",
+	);
+	expect(
+		await page.evaluate(() => navigator.serviceWorker.controller === null),
+		"no worker should be left",
+	);
+	console.log("✔ the service worker can be retired");
+	await context.close();
+	pages.close();
 }
 
 /** Records a solve and a shuffle to VIDEO_DIR as WebM. */
