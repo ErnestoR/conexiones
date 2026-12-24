@@ -1,4 +1,8 @@
-import { type DifficultyTier, TIER_NAMES } from "~/data/schema";
+import {
+	type DifficultyTier,
+	type PuzzleType,
+	TIER_NAMES,
+} from "~/data/schema";
 
 /** Bars lit on the three-bar meter, one per tier step. */
 export const TIER_BARS: Record<DifficultyTier, number> = {
@@ -33,4 +37,11 @@ export const PICTOGRAM_CLASS = "text-fuchsia-600 dark:text-fuchsia-400";
 /** Accessible name and tooltip of the meter. */
 export function tierLabel(tier: DifficultyTier): string {
 	return `Dificultad: ${TIER_NAMES[tier]}`;
+}
+
+/** A type's name where it stands alone: `Fácil`, `Media`, `Difícil`, `Pictogramas`. */
+export function typeName(type: PuzzleType): string {
+	if (type === "pictogram") return PICTOGRAM_NAME;
+	const name = TIER_NAMES[type];
+	return name.charAt(0).toLocaleUpperCase("es") + name.slice(1);
 }

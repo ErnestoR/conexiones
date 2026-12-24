@@ -1,11 +1,7 @@
 import path from "node:path";
 import { createInterface } from "node:readline";
 import { parseArgs } from "node:util";
-import {
-	assertDateIsFree,
-	localDate,
-	resolveCommission,
-} from "../commission.js";
+import { resolveCommission } from "../commission.js";
 import {
 	ConfigError,
 	type ConfigOverrides,
@@ -15,6 +11,12 @@ import {
 	PACKAGE_DIR,
 	ProviderNameSchema,
 } from "../config.js";
+import {
+	assertDateIsFree,
+	batchType,
+	localDate,
+	resolveDays,
+} from "../days.js";
 import { loadDotEnv } from "../env.js";
 import { PICTOGRAM_COVERAGE, PICTOGRAM_FONT, THEMES } from "../game.js";
 import { consoleLogger } from "../logger.js";
@@ -56,9 +58,11 @@ Options:
   --max-attempts <n>     Architect attempts per puzzle (default: config.maxAttempts)
   --difficulty <tier>    easy | medium | hard for the whole batch (default: config.output.difficulty)
   --tiles <kind>         text | pictogram: every tile one emoji glyph with a Spanish label; always medium (default: config.output.tiles)
-  --theme <id>           Event puzzles about a theme of src/data/themes.json (navidad, ano-nuevo, dia-de-reyes, ...).
-                         The theme is stamped on them and they stay out of the daily rotation
-  --date <YYYY-MM-DD>    With --theme: the day the puzzle is the daily one. One puzzle only (--count is 1)
+  --from <YYYY-MM-DD>    Each puzzle gets the first day from here on that has none of its type (easy, medium,
+                         hard or pictogram), leaving out the days kept for themes (default: today)
+  --date <YYYY-MM-DD>    The day of the puzzle instead. One puzzle only (--count is 1)
+  --theme <id>           A puzzle about a theme of src/data/themes.json (navidad, ano-nuevo, dia-de-reyes, ...),
+                         which players see. Needs --date
   --subject <text>       What all four groups are about. Alone: ordinary puzzles, the subject is not shown.
                          With --theme: narrows the theme
   --model <id>           Model for every role
@@ -161,6 +165,7 @@ async function main(): Promise<number> {
 			tiles: { type: "string" },
 			theme: { type: "string" },
 			date: { type: "string" },
+			from: { type: "string" },
 			subject: { type: "string" },
 			model: { type: "string" },
 			"architect-model": { type: "string" },
@@ -250,19 +255,22 @@ async function main(): Promise<number> {
 		...(values.config ? { configPath: values.config } : {}),
 	});
 	const commission = resolveCommission(
-		{
-			theme: values.theme,
-			subject: values.subject,
-			date: values.date,
-			count: config.batchSize,
-		},
+		{ theme: values.theme, subject: values.subject },
 		THEMES,
-		localDate(new Date()),
 	);
 	config = { ...config, commission };
-	if (commission && !values["replace-all"]) {
+	const days = resolveDays(
+		{
+			date: values.date,
+			from: values.from,
+			theme: values.theme,
+			count: config.batchSize,
+		},
+		localDate(new Date()),
+	);
+	if (!values["replace-all"]) {
 		const existing = await readExistingPuzzles(config.puzzlesDir);
-		assertDateIsFree(commission, existing.puzzles);
+		assertDateIsFree(days, batchType(config), existing.puzzles);
 	}
 	const prompts = loadPrompts(config);
 	console.log(
@@ -274,9 +282,9 @@ async function main(): Promise<number> {
 		);
 	}
 	if (commission && prompts.subject) {
-		const { theme, date, subject } = commission;
+		const { theme, subject } = commission;
 		console.log(
-			`${theme ? `Theme: ${theme.name}${date ? `, daily puzzle of ${date}` : ", no date: archive only"}` : "Subject, not shown to players"} (prompt ${prompts.subject.name}.${prompts.subject.version})\n  ${subject.replaceAll("\n", "\n  ")}`,
+			`${theme ? `Theme: ${theme.name}` : "Subject, not shown to players"} (prompt ${prompts.subject.name}.${prompts.subject.version})\n  ${subject.replaceAll("\n", "\n  ")}`,
 		);
 	}
 	const mock = values.mock;
@@ -319,7 +327,7 @@ async function main(): Promise<number> {
 		logger: consoleLogger,
 	};
 	const startedAt = performance.now();
-	const options = { count: config.batchSize, dryRun, mock };
+	const options = { count: config.batchSize, days, dryRun, mock };
 	let batch: BatchResult;
 	let replaced = false;
 	let replacementMessage: string | null = null;
@@ -338,12 +346,13 @@ async function main(): Promise<number> {
 
 	console.log("");
 	console.log(
-		"Puzzle  Result    Attempts  Score  Solver                         Cost",
+		"Puzzle  Day         Result    Attempts  Score  Solver                         Cost",
 	);
 	for (const line of batch.lines) {
 		console.log(
 			[
 				String(line.id).padStart(3, "0").padEnd(7),
+				(line.date ?? "-").padEnd(11),
 				(line.ok ? "accepted" : "FAILED").padEnd(9),
 				String(line.attempts).padEnd(9),
 				(line.score === null ? "-" : line.score.toFixed(1)).padEnd(6),

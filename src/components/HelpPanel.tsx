@@ -30,6 +30,10 @@ export function HelpPanel() {
 					un poco más: una idea, dos palabras que van juntas y el nombre de un
 					grupo. No cuentan como errores.
 				</li>
+				<li>
+					Los rompecabezas de cada día se abren a la medianoche. En «Archivo»
+					está el calendario con tus resultados.
+				</li>
 			</ul>
 			<InstallHelp />
 		</details>

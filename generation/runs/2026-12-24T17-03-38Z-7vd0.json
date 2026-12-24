@@ -1,0 +1,110 @@
+{
+	"runId": "2026-12-24T17-03-38Z-7vd0",
+	"pipelineVersion": "1.0.0",
+	"startedAt": "2026-12-24T17:03:38.859Z",
+	"finishedAt": "2026-12-24T17:09:03.786Z",
+	"dryRun": false,
+	"mock": false,
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "fa1a5846b0c718ca8e4cec0bfe7b9cb80ab109f543ffd874c12c46be80b5e3d1"
+		},
+		"subject": {
+			"text": "Christmas as it is lived in Mexico: posadas and their customs, the nativity scene, Christmas Eve dinner, the sweets and drinks of the season, villancicos and other Christmas songs, decorations, presents, films, characters and sayings.\nWithin it, this puzzle is specifically about: Nochebuena told in pictures, out of doors and in song: villancicos with one unmistakable picture each, the night sky and its animals, bells and church, the shepherds' field, and Spanish expressions with noche, estrella, gallo or campana. Every category needs a crisp rule that a stranger can check picture by picture, with no exception in brackets; never 'things of the nacimiento', which almost any animal or landscape fits. Before you answer, test all 16 names against shared features too (they have a beak or points, they fly, they ring, they are toys, their diminutive means something else). Leave out toys, reindeer, sleighs, snow, Santa, food and piñatas: other holiday puzzles have them.",
+			"theme": "navidad",
+			"date": null,
+			"promptVersion": "v1",
+			"promptSha256": "89e2e62e7fa1550d5d1eb290d902642c0bef008808934f7358f926ab76ba84be"
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"batchSize": 1
+	},
+	"context": {
+		"existingPuzzleCount": 33,
+		"startingId": 34
+	},
+	"results": [
+		{
+			"id": 34,
+			"ok": true,
+			"attempts": 1,
+			"score": 84.6,
+			"status": "linguistically-invalid",
+			"costUsd": 0.853479,
+			"puzzlePath": "puzzles/034.json",
+			"metaPath": "generation/034.meta.json",
+			"rejectionReasons": []
+		}
+	],
+	"failures": [],
+	"totals": {
+		"accepted": 1,
+		"failed": 0,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 36352,
+			"cacheReadInputTokens": 12833,
+			"cacheCreationInputTokens": 15480
+		},
+		"costUsd": 0.853479,
+		"latencyMs": 324895
+	}
+}

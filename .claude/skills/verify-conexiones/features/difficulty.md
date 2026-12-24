@@ -24,4 +24,4 @@ Open any puzzle and look next to the title. Open `Archivo`, tap `Fácil`, reload
 
 - The tier is not the group color: `DIFFICULTY_CLASSES` (amber, lime, sky, fuchsia) paint the solved bars; the meter uses emerald, yellow and red (`src/components/difficulty.ts`).
 - The meter is a `role="img"` with an `aria-label`; its visible tier name is part of that image, so `getByText("fácil")` finds the name inside the meter, not a separate element.
-- Which filters have puzzles depends on `puzzles/`; the smoke script skips the empty-copy assertion (and says so) when every filter has at least one. To see it for `Pictogramas`, build a scratch copy of the repo without its pictogram puzzles, in `puzzles/` and in `rotation.json`.
+- Which filters have puzzles depends on `puzzles/`; the smoke script skips the empty-copy assertion (and says so) when every filter has at least one. To see it for `Pictogramas`, build a scratch copy of the repo without its pictogram puzzles, in `puzzles/`.

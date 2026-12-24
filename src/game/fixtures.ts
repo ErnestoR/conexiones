@@ -6,6 +6,7 @@ export const testPuzzle: Puzzle = {
 	language: "es-MX",
 	difficulty: "easy",
 	tiles: "text",
+	date: "2026-12-01",
 	words: [
 		"Rojo",
 		"Oro",
@@ -81,6 +82,7 @@ export const pictogramPuzzle: PictogramPuzzle = {
 	language: "es-MX",
 	difficulty: "medium",
 	tiles: "pictogram",
+	date: "2026-12-01",
 	words: [
 		"🎸",
 		"🍎",

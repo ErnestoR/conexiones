@@ -1,10 +1,9 @@
-import type { Rotation, RotationEntry } from "../data/rotation.ts";
+import { PUZZLE_TYPES, type Puzzle, puzzleType } from "../data/schema.ts";
 
-/** Day 0 of Conexiones. Saved streaks count from it, so it never moves. */
+/** Day 0 of Conexiones. Saved streaks count from it, so it never moves. Days before it are negative. */
 export const FIRST_DAY = "2026-12-23";
 
-const MS_PER_HOUR = 3_600_000;
-const MS_PER_DAY = 24 * MS_PER_HOUR;
+const MS_PER_DAY = 86_400_000;
 
 /** Day number of a calendar date written `2026-12-23`. */
 export function dayOf(date: string): number {
@@ -20,102 +19,69 @@ export function dateOf(day: number): string {
 
 /**
  * Days since FIRST_DAY in the player's local calendar, so both players in the
- * same time zone see the same puzzle and the puzzle changes at local midnight.
+ * same time zone see the same puzzles and they change at local midnight.
  */
 export function dayNumber(now: Date = new Date()): number {
 	const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
 	return (today - Date.parse(FIRST_DAY)) / MS_PER_DAY;
 }
 
-/** The event puzzles by their date, written `2026-12-25`. */
-export type EventDays = ReadonlyMap<string, number>;
+/** Milliseconds until the player's next local day begins. */
+export function untilMidnight(now: Date = new Date()): number {
+	const next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+	return next.getTime() - now.getTime();
+}
 
-export function eventDays(
-	puzzles: readonly { id: number; date?: string | undefined }[],
-): EventDays {
-	return new Map(
-		puzzles.flatMap(({ id, date }) =>
-			date === undefined ? [] : [[date, id] as const],
-		),
-	);
+type Dated = Pick<Puzzle, "date">;
+type Typed = Pick<Puzzle, "date" | "difficulty" | "tiles">;
+
+/** A puzzle opens when its date begins where the player is, and stays open. */
+export function isOpen({ date }: Dated, today: number): boolean {
+	return dayOf(date) <= today;
+}
+
+/** The puzzles of a date, in the order a day plays them. A day can have any of the types, or none. */
+export function puzzlesOn<T extends Typed>(
+	puzzles: readonly T[],
+	date: string,
+): T[] {
+	const place = (puzzle: T) => PUZZLE_TYPES.indexOf(puzzleType(puzzle));
+	return puzzles
+		.filter((puzzle) => puzzle.date === date)
+		.sort((a, b) => place(a) - place(b));
 }
 
 /**
- * The number of the puzzle for a day: the event puzzle of that date, or else
- * the rotation's. An event moves nothing: the rotation's puzzle loses that
- * turn and every other day shows what it would have shown anyway. Undefined
- * when the day has neither, because every puzzle there is has a theme.
+ * The date whose puzzles are the daily ones on a day: that day's or, when it
+ * has none, the latest one's before it. Undefined while no puzzle is open.
  */
-export function dailyPuzzleId(
-	rotation: Rotation,
-	events: EventDays,
-	day: number = dayNumber(),
-): number | undefined {
-	return events.get(dateOf(day)) ?? rotationPuzzleId(rotation, day);
+export function currentDate(
+	puzzles: readonly Dated[],
+	today: number,
+): string | undefined {
+	return puzzles
+		.filter((puzzle) => isOpen(puzzle, today))
+		.map(({ date }) => date)
+		.sort()
+		.at(-1);
 }
 
-/**
- * The rotation's puzzle for a day. The last entry that has started decides:
- * it shows `start` on its first day and goes on, one puzzle a day, through
- * every puzzle scheduled so far, over and over.
- */
-export function rotationPuzzleId(
-	{ entries }: Rotation,
-	day: number,
-): number | undefined {
-	const started = entries.filter((entry) => dayOf(entry.from) <= day);
-	// A clock set before the first entry counts back from it.
-	const known = started.length > 0 ? started : entries.slice(0, 1);
-	const current = known.at(-1);
-	if (!current) return undefined;
-	const ids = known.flatMap((entry) => entry.puzzles);
-	const at = ids.indexOf(current.start) + day - dayOf(current.from);
-	return ids[((at % ids.length) + ids.length) % ids.length];
+/** Where a daily game stands in the streak. */
+export interface StreakDay {
+	/** Day number of the puzzle's date. */
+	day: number;
+	/** The last day before it that has puzzles: a day without any breaks no streak. Null on the first one. */
+	before: number | null;
 }
 
-/**
- * The entry that adds `puzzles` from a date on. They wait for puzzles that are
- * still on their first turn; once all have had one, the new ones go first.
- */
-export function nextEntry(
-	entries: readonly RotationEntry[],
-	from: string,
-	puzzles: readonly number[],
-): RotationEntry {
-	const scheduled = entries.flatMap((entry) => entry.puzzles);
-	const last = entries.at(-1);
-	const at = last
-		? scheduled.indexOf(last.start) + dayOf(from) - dayOf(last.from)
-		: 0;
-	const start = [...scheduled, ...puzzles][Math.min(at, scheduled.length)];
-	return { from, start: start as number, puzzles: [...puzzles] };
-}
-
-/** UTC+14, the first time zone to change date, plus an hour for the build, the deploy and cached pages. */
-const HOURS_AHEAD = 15;
-/** UTC-12, the last time zone to change date. */
-const HOURS_BEHIND = 12;
-
-/**
- * Gives the puzzles in `ids` that have no day yet their place in the rotation.
- * Themed puzzles never enter it, so `ids` must not have them.
- * `goLive` is the moment players get them. They start on the first date that
- * has not begun anywhere by then, so nobody's current puzzle changes. With
- * nothing scheduled (a set that replaced the old one) there is no current
- * puzzle to keep: the first one is today's.
- */
-export function scheduleNew(
-	rotation: Rotation,
-	ids: readonly number[],
-	goLive: Date,
-): Rotation {
-	const { entries } = rotation;
-	const scheduled = new Set(entries.flatMap((entry) => entry.puzzles));
-	const added = ids.filter((id) => !scheduled.has(id));
-	if (added.length === 0) return rotation;
-	const dateIn = (hours: number) =>
-		new Date(goLive.getTime() + hours * MS_PER_HOUR).toISOString().slice(0, 10);
-	const from =
-		entries.length > 0 ? dateIn(HOURS_AHEAD + 24) : dateIn(-HOURS_BEHIND);
-	return { entries: [...entries, nextEntry(entries, from, added)] };
+/** The streak day of a puzzle played on `today`; null when it is not one of the daily puzzles then. */
+export function streakDay(
+	puzzles: readonly Dated[],
+	{ date }: Dated,
+	today: number,
+): StreakDay | null {
+	if (date !== currentDate(puzzles, today)) return null;
+	const day = dayOf(date);
+	const before = currentDate(puzzles, day - 1);
+	return { day, before: before === undefined ? null : dayOf(before) };
 }

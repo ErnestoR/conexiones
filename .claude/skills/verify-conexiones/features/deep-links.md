@@ -1,6 +1,6 @@
 # Deep links on GitHub Pages
 
-Every route is a static file: `/conexiones/archivo/index.html` (the full, unfiltered list, which is how the crawler finds every puzzle page), `/conexiones/rompecabezas/<id>/index.html`. Unknown paths get `404.html`, which is the SPA shell (`<html data-shell>`: a header and nothing else), and the client router renders the right page (or the not-found message). Once the service worker is installed, it answers every page but `/` with the same shell, from the device (see [offline.md](./offline.md)).
+Every route is a static file: `/conexiones/archivo/index.html` (a placeholder: what is open depends on the player's date), `/conexiones/rompecabezas/<id>/index.html`, one per playable puzzle, locked or not (`pages` in `vite.config.ts`). Unknown paths get `404.html`, which is the SPA shell (`<html data-shell>`: a header and nothing else), and the client router renders the right page (or the not-found message). Once the service worker is installed, it answers every page but `/` with the same shell, from the device (see [offline.md](./offline.md)).
 
 ## How to get to it (user POV)
 
@@ -8,7 +8,7 @@ Paste `https://ernestor.github.io/conexiones/rompecabezas/<id>` into a phone bro
 
 ## Driving it with Playwright
 
-`goto("/conexiones/rompecabezas/<id>")` must return 200 and show the heading. An id that is not a playable puzzle (above the highest one, non-numeric, or a placeholder once real puzzles exist) returns 404 and shows `Ese rompecabezas no existe`; any other unknown path shows `Página no encontrada`. `goto("/conexiones/rompecabezas/<id>?spa")` forces the smoke server to serve `404.html`; the page must still show 16 tiles.
+`goto("/conexiones/rompecabezas/<id>")` must return 200 and show the heading, and the board or, before the puzzle's date, when it opens (see [daily-puzzle.md](./daily-puzzle.md)). An id that is not a playable puzzle (above the highest one, non-numeric, or a placeholder once real puzzles exist) returns 404 and shows `Ese rompecabezas no existe`; any other unknown path shows `Página no encontrada`. `goto("/conexiones/rompecabezas/<id>?spa")` forces the smoke server to serve `404.html`; the page must still show 16 tiles.
 
 ## Gotchas
 

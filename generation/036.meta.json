@@ -1,0 +1,763 @@
+{
+	"id": 36,
+	"createdAt": "2026-12-24T17:14:15.256Z",
+	"runId": "2026-12-24T17-11-11Z-2i5z",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "fa1a5846b0c718ca8e4cec0bfe7b9cb80ab109f543ffd874c12c46be80b5e3d1"
+		},
+		"subject": {
+			"text": "Christmas as it is lived in Mexico: posadas and their customs, the nativity scene, Christmas Eve dinner, the sweets and drinks of the season, villancicos and other Christmas songs, decorations, presents, films, characters and sayings.\nWithin it, this puzzle is specifically about: a cold, snowy Christmas as in films and greeting cards: the North Pole and its cold-loving animals, Santa's night trip over the roofs and the chimney, wrapping presents, and Spanish expressions or double meanings around frío, nieve, regalo or bota. Every category needs a crisp rule that can be checked picture by picture. Leave out singing animals, villancicos, bells, stars, the nacimiento, toys, reindeer and piñatas: other Christmas puzzles have them.",
+			"theme": "navidad",
+			"date": null,
+			"promptVersion": "v1",
+			"promptSha256": "89e2e62e7fa1550d5d1eb290d902642c0bef008808934f7358f926ab76ba84be"
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 89,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 21409,
+			"cacheReadInputTokens": 12833,
+			"cacheCreationInputTokens": 15361
+		},
+		"costUsd": 0.553667,
+		"latencyMs": 183468
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T17:11:11.773Z",
+			"finishedAt": "2026-12-24T17:14:00.363Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 16345,
+					"cacheReadInputTokens": 6164,
+					"cacheCreationInputTokens": 3916
+				},
+				"costUsd": 0.359469,
+				"latencyMs": 140025,
+				"requestId": "ced16f9c-7b75-41ae-9c68-03c2a5589896",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"🐒",
+					"🥕",
+					"🎵",
+					"🫔",
+					"🧣",
+					"🎁",
+					"⛈",
+					"🥼",
+					"🏍",
+					"👄",
+					"🎩",
+					"🍬",
+					"🧹",
+					"🍫",
+					"❄",
+					"💧"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Se le ponen al muñeco de nieve",
+						"mechanic": "Asociación visual",
+						"words": [
+							"🥕",
+							"🎩",
+							"🧣",
+							"🧹"
+						],
+						"explanation": "Así se ve en películas y postales: la zanahoria es la nariz, el sombrero va en la cabeza, la bufanda en el cuello y la escoba a un lado, como bastón."
+					},
+					{
+						"difficulty": "green",
+						"category": "Les quitas la envoltura antes de disfrutarlos",
+						"mechanic": "Característica compartida",
+						"words": [
+							"🎁",
+							"🫔",
+							"🍬",
+							"🍫"
+						],
+						"explanation": "No solo los regalos vienen envueltos: al regalo le quitas el papel; al tamal, la hoja; al dulce (o caramelo) y al chocolate, su envoltura."
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ de nieve",
+						"mechanic": "Completar la expresión a partir del nombre del dibujo",
+						"words": [
+							"❄",
+							"🐒",
+							"🏍",
+							"⛈"
+						],
+						"explanation": "Los nombres completan la expresión: copo de nieve, mono de nieve (otro nombre del muñeco; el dibujo también se llama chango), moto de nieve (moto o motocicleta) y tormenta de nieve."
+					},
+					{
+						"difficulty": "purple",
+						"category": "A una letra de ser la BOTA de Santa",
+						"mechanic": "Cambiar exactamente una letra del nombre del dibujo",
+						"words": [
+							"💧",
+							"👄",
+							"🥼",
+							"🎵"
+						],
+						"explanation": "Cambia una sola letra del nombre y siempre sale BOTA: gota (G por B), boca (C por T; el dibujo también se lee como labios), bata (la primera A por O) y nota (N por B)."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Prendas de vestir",
+						"words": [
+							"🎩",
+							"🧣",
+							"🥼"
+						],
+						"type": "near-miss",
+						"explanation": "Sombrero, bufanda y bata son ropa, pero no hay una cuarta prenda en el tablero. La bata está ahí por su nombre, a una letra de BOTA."
+					},
+					{
+						"apparentCategory": "Cosas que caen del cielo o tienen que ver con el clima",
+						"words": [
+							"❄",
+							"⛈",
+							"💧"
+						],
+						"type": "near-miss",
+						"explanation": "Copo, tormenta y gota parecen un pronóstico del tiempo, pero falta el cuarto. Copo y tormenta se completan con «de nieve»; «gota de nieve» no es una expresión usual, y la gota hace falta para llegar a BOTA."
+					},
+					{
+						"apparentCategory": "Cosas de comer",
+						"words": [
+							"🥕",
+							"🫔",
+							"🍬",
+							"🍫"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro se comen, pero si se eligen juntas el regalo se queda sin grupo y el muñeco de nieve sin nariz. La zanahoria no trae envoltura."
+					},
+					{
+						"apparentCategory": "La cara y los accesorios del muñeco de nieve",
+						"words": [
+							"👄",
+							"🥕",
+							"🎩",
+							"🧣"
+						],
+						"type": "false-group",
+						"explanation": "Un muñeco de nieve también tiene boca, pero elegirla deja a la escoba sin lugar, y ninguna otra figura puede reemplazar a la boca en el grupo de BOTA."
+					},
+					{
+						"apparentCategory": "Comida o nariz del muñeco de nieve",
+						"words": [
+							"🥕"
+						],
+						"type": "ambiguous",
+						"explanation": "La zanahoria parece ir con el tamal, el dulce y el chocolate, pero no tiene envoltura: es la nariz del muñeco."
+					},
+					{
+						"apparentCategory": "Ropa o palabra a una letra de BOTA",
+						"words": [
+							"🥼"
+						],
+						"type": "ambiguous",
+						"explanation": "La bata parece ir con el sombrero y la bufanda, pero no se le pone a un muñeco de nieve; lo que importa es cómo se escribe."
+					},
+					{
+						"apparentCategory": "Clima o palabra a una letra de BOTA",
+						"words": [
+							"💧"
+						],
+						"type": "ambiguous",
+						"explanation": "La gota parece acompañar al copo y a la tormenta, pero cambia de sentido cuando se cambia la G por B."
+					},
+					{
+						"apparentCategory": "Parte del muñeco de nieve o palabra a una letra de BOTA",
+						"words": [
+							"👄"
+						],
+						"type": "ambiguous",
+						"explanation": "La boca podría ir en la cara del muñeco, pero ese grupo ya tiene sus cuatro y la escoba no cabe en ningún otro."
+					},
+					{
+						"apparentCategory": "Un animal suelto en el tablero",
+						"words": [
+							"🐒"
+						],
+						"type": "reinterpretation",
+						"explanation": "Un mono no pinta nada en el frío hasta que se lee su nombre dentro de una expresión: mono de nieve."
+					},
+					{
+						"apparentCategory": "Nombres cortos que se parecen a BOTA",
+						"words": [
+							"🏍",
+							"🎵",
+							"💧"
+						],
+						"type": "red-herring",
+						"explanation": "Moto suena cercana a nota y gota, pero necesita dos cambios para llegar a BOTA. Su lugar es moto de nieve."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.88,
+					"editorialNotes": "Se probó cada figura contra las cuatro categorías. Solo gota, boca, bata y nota quedan a una letra de BOTA (moto necesita dos cambios), así que el grupo morado es fijo. Solo copo, mono, moto y tormenta forman expresiones usuales con «de nieve». Solo regalo, tamal, dulce y chocolate traen envoltura. La boca es la única figura que podría entrar en otro grupo (el muñeco de nieve), pero la escoba no tendría a dónde ir. «Mono de nieve» se dice en México y también en Chile; las otras tres expresiones sostienen el patrón por sí solas. No se repite ninguna figura de la lista de pictogramas ya usados."
+				},
+				"labels": [
+					{
+						"glyph": "🐒",
+						"label": "mono"
+					},
+					{
+						"glyph": "🥕",
+						"label": "zanahoria"
+					},
+					{
+						"glyph": "🎵",
+						"label": "nota"
+					},
+					{
+						"glyph": "🫔",
+						"label": "tamal"
+					},
+					{
+						"glyph": "🧣",
+						"label": "bufanda"
+					},
+					{
+						"glyph": "🎁",
+						"label": "regalo"
+					},
+					{
+						"glyph": "⛈",
+						"label": "tormenta"
+					},
+					{
+						"glyph": "🥼",
+						"label": "bata"
+					},
+					{
+						"glyph": "🏍",
+						"label": "moto"
+					},
+					{
+						"glyph": "👄",
+						"label": "boca"
+					},
+					{
+						"glyph": "🎩",
+						"label": "sombrero"
+					},
+					{
+						"glyph": "🍬",
+						"label": "dulce"
+					},
+					{
+						"glyph": "🧹",
+						"label": "escoba"
+					},
+					{
+						"glyph": "🍫",
+						"label": "chocolate"
+					},
+					{
+						"glyph": "❄",
+						"label": "copo"
+					},
+					{
+						"glyph": "💧",
+						"label": "gota"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:36:1",
+			"board": [
+				"🧹",
+				"🏍",
+				"🐒",
+				"🥕",
+				"🧣",
+				"🎁",
+				"💧",
+				"⛈",
+				"👄",
+				"🥼",
+				"🍬",
+				"🍫",
+				"🎵",
+				"❄",
+				"🎩",
+				"🫔"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2139,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 785
+				},
+				"costUsd": 0.049479,
+				"latencyMs": 16350,
+				"requestId": "0a7f8b83-0850-4c92-83b8-699d435caba4",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🎁",
+							"🍬",
+							"🍫",
+							"🫔"
+						],
+						"category": "Cosas que vienen envueltas",
+						"explanation": "Regalo, dulce, chocolate y tamal: hay que quitarles la envoltura (papel u hoja) para disfrutarlos.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🧹",
+							"🥕",
+							"🧣",
+							"🎩"
+						],
+						"category": "Para armar un muñeco de nieve",
+						"explanation": "Escoba, zanahoria (nariz), bufanda y sombrero de copa son los accesorios clásicos del muñeco de nieve.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🏍",
+							"🐒",
+							"⛈",
+							"❄"
+						],
+						"category": "___ de nieve",
+						"explanation": "Moto de nieve, mono de nieve, tormenta de nieve y copo de nieve.",
+						"confidence": 0.93,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"💧",
+							"👄",
+							"🥼",
+							"🎵"
+						],
+						"category": "BOTA con una letra cambiada",
+						"explanation": "Gota, boca, bata y nota difieren de BOTA (la bota navideña) en exactamente una letra.",
+						"confidence": 0.92,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.94,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"💧",
+							"⛈",
+							"❄"
+						],
+						"apparentCategory": "Clima / precipitación",
+						"whyRejected": "Solo hay tres entradas; gota se necesita para BOTA, y tormenta y copo completan '___ de nieve'."
+					},
+					{
+						"words": [
+							"🧣",
+							"🎩",
+							"🥼"
+						],
+						"apparentCategory": "Prendas de vestir",
+						"whyRejected": "Solo hay tres; bufanda y sombrero pertenecen al muñeco de nieve y bata al cambio de letra."
+					},
+					{
+						"words": [
+							"🍬",
+							"🍫",
+							"🫔",
+							"🥕"
+						],
+						"apparentCategory": "Alimentos",
+						"whyRejected": "Deja al regalo sin grupo y al muñeco de nieve sin nariz."
+					},
+					{
+						"words": [
+							"🏍",
+							"🐒",
+							"💧",
+							"👄",
+							"🥼",
+							"🎵",
+							"❄"
+						],
+						"apparentCategory": "Palabras de cuatro letras parecidas entre sí",
+						"whyRejected": "Son más de cuatro; moto, mono y copo están a dos o más letras de BOTA, por lo que la regla exacta los excluye."
+					},
+					{
+						"words": [
+							"❄",
+							"🧹",
+							"🥕",
+							"🧣",
+							"🎩"
+						],
+						"apparentCategory": "Muñeco de nieve / nieve",
+						"whyRejected": "El copo no es un accesorio del muñeco y se necesita para '___ de nieve'."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "🐒",
+						"reason": "En México muchos lo llaman 'chango'; hay que leerlo como 'mono' para formar 'mono de nieve'."
+					},
+					{
+						"word": "❄",
+						"reason": "Suele leerse como 'copo de nieve' completo o simplemente 'nieve'; hay que reducirlo a 'copo'."
+					},
+					{
+						"word": "🥼",
+						"reason": "Puede leerse como 'abrigo' o 'saco'; el grupo exige 'bata'."
+					},
+					{
+						"word": "👄",
+						"reason": "Puede leerse como 'labios'; el grupo exige 'boca'."
+					},
+					{
+						"word": "⛈",
+						"reason": "Puede leerse como 'lluvia', 'rayo' o 'trueno'; el grupo exige 'tormenta'."
+					}
+				],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"🐒"
+						],
+						"reason": "'Mono de nieve' es natural en México y partes de Latinoamérica, pero en otros países se prefiere 'muñeco de nieve'."
+					}
+				],
+				"invalidCategories": [],
+				"notes": "Partición única y sólida. Dos grupos giran en torno a la nieve: 'mono de nieve' es sinónimo del muñeco de nieve del otro grupo, lo que puede dar una pista cruzada, pero no crea ambigüedad."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "green",
+						"category": "Les quitas la envoltura antes de disfrutarlos",
+						"solverCategory": "Cosas que vienen envueltas",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Se le ponen al muñeco de nieve",
+						"solverCategory": "Para armar un muñeco de nieve",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ de nieve",
+						"solverCategory": "___ de nieve",
+						"solverConfidence": 0.93,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "A una letra de ser la BOTA de Santa",
+						"solverCategory": "BOTA con una letra cambiada",
+						"solverConfidence": 0.92,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "blue",
+						"words": [
+							"🐒"
+						],
+						"reason": "'Mono de nieve' es natural en México y partes de Latinoamérica, pero en otros países se prefiere 'muñeco de nieve'."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "blue",
+						"words": [
+							"🐒"
+						],
+						"reason": "En México muchos lo llaman 'chango'; hay que leerlo como 'mono' para formar 'mono de nieve'."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "blue",
+						"words": [
+							"❄"
+						],
+						"reason": "Suele leerse como 'copo de nieve' completo o simplemente 'nieve'; hay que reducirlo a 'copo'."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"🥼"
+						],
+						"reason": "Puede leerse como 'abrigo' o 'saco'; el grupo exige 'bata'."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"👄"
+						],
+						"reason": "Puede leerse como 'labios'; el grupo exige 'boca'."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "blue",
+						"words": [
+							"⛈"
+						],
+						"reason": "Puede leerse como 'lluvia', 'rayo' o 'trueno'; el grupo exige 'tormenta'."
+					}
+				],
+				"solverConfidence": 0.94,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1386,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 9095
+				},
+				"costUsd": 0.100922,
+				"latencyMs": 12202,
+				"requestId": "08cbf84c-7b8f-49ff-930b-e27d612fc567",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 91,
+					"solutionUniqueness": 95,
+					"misdirectionQuality": 82,
+					"categoryOriginality": 80,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 90
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Solid medium puzzle: all four groups can be kept. The blind solver recovered the exact partition and I find no defensible alternative.\n\nPurple: the rule is exact. gota, boca, bata and nota are each one substitution from BOTA; moto needs two, and mono and copo need more. It is the only structural wordplay group and it is correctly placed. 👄 can be read as \"labios\" and 🥼 as \"saco\" or \"abrigo\", but the other names lead the player to the right reading.\n\nBlue: \"copo de nieve\", \"moto de nieve\" and \"tormenta de nieve\" are universal. \"mono de nieve\" is natural in Mexico and is not an invalid expression, though many Mexicans will first name 🐒 \"chango\" and other countries prefer \"muñeco de nieve\". The tier reserves regionalisms for purple, so this is a mild deviation. The other three carry the pattern, and 🐒 gives the board its best change of interpretation.\n\nYellow: 👄 also loosely fits \"Se le ponen al muñeco de nieve\". It cannot move, because 🧹 has no other home and BOTA has no replacement. An optional tightening is \"Accesorios y nariz del muñeco de nieve\", which excludes the mouth outright.\n\nGreen: clear, checkable rule. 🫔 with its leaf is a good Mexican touch, and 🥕 is a fair food decoy.\n\nMisdirection: the trios 🎩 🧣 🥼 and ❄ ⛈ 💧 and the food false group 🥕 🫔 🍬 🍫 are convincing and spread across groups.\n\nMain weakness: yellow and blue both revolve around snow, and \"mono de nieve\" names the very figure yellow is about, which reduces variety and leaks a cross-clue. If you revise, replace only 🐒 with another picture whose name completes \"de nieve\" naturally, and only if it is equally clear; otherwise leave the board as it is."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 91,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 82,
+					"categoryOriginality": 80,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 90
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 89,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 19870,
+				"cacheReadInputTokens": 10386,
+				"cacheCreationInputTokens": 13796
+			},
+			"costUsd": 0.50987,
+			"latencyMs": 168577
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1539,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1565
+					},
+					"costUsd": 0.043797,
+					"latencyMs": 14891,
+					"requestId": "edf8ec4e-56b1-4612-b996-9c3d379cac45",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Salen de casa para darle vida a alguien que se derrite con el sol."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Lo bueno viene adentro, y lo de afuera casi siempre acaba en la basura."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "A sus nombres les falta algo blanco que en México también se pide en cono."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Cámbiale un solo sonido a cada nombre: siempre sale lo mismo, y va en el pie."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1539,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1565
+		},
+		"costUsd": 0.043797,
+		"latencyMs": 14891
+	}
+}

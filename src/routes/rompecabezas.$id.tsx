@@ -1,26 +1,30 @@
-import { createFileRoute, notFound } from "@tanstack/react-router";
+import { ClientOnly, createFileRoute, notFound } from "@tanstack/react-router";
 import { Game } from "~/components/Game";
-import { puzzles } from "~/data/puzzles";
+import { LockedPuzzle } from "~/components/LockedPuzzle";
+import { Skeleton } from "~/components/Skeleton";
+import { useHeadingFocus } from "~/components/useHeadingFocus";
+import { useToday } from "~/components/useToday";
+import { puzzleOf, puzzles } from "~/data/puzzles";
+import type { Puzzle } from "~/data/schema";
+import { longDayName } from "~/game/calendar";
+import { isOpen } from "~/game/daily";
 import { pictogramFontUrls } from "~/pictogramFont";
 
 export const Route = createFileRoute("/rompecabezas/$id")({
 	loader: ({ params }) => {
 		const id = /^\d+$/.test(params.id) ? Number(params.id) : Number.NaN;
-		const puzzle = puzzles.find((p) => p.id === id);
+		const puzzle = puzzleOf(id);
 		if (!puzzle) throw notFound();
-		return { puzzle };
+		// Only these: what a loader returns is written into the built page, and no puzzle may be read there before its day.
+		return { id, tiles: puzzle.tiles };
 	},
 	head: ({ loaderData }) => ({
 		meta: [
-			{
-				title: loaderData
-					? `Conexiones #${loaderData.puzzle.id}`
-					: "Conexiones",
-			},
+			{ title: loaderData ? `Conexiones #${loaderData.id}` : "Conexiones" },
 		],
 		// The glyph font starts downloading with the page, not after the stylesheet asks for it.
 		links:
-			loaderData?.puzzle.tiles === "pictogram"
+			loaderData?.tiles === "pictogram"
 				? pictogramFontUrls.map((href) => ({
 						rel: "preload",
 						as: "font",
@@ -42,14 +46,29 @@ export const Route = createFileRoute("/rompecabezas/$id")({
 });
 
 function PuzzlePage() {
-	const { puzzle } = Route.useLoaderData();
+	const puzzle = puzzleOf(Route.useLoaderData().id);
+	useHeadingFocus(puzzle?.id);
 	return (
 		<main className="mx-auto max-w-lg px-4 py-4">
-			<Game
-				heading={`Rompecabezas #${puzzle.id}`}
-				key={puzzle.id}
-				puzzle={puzzle}
-			/>
+			<ClientOnly fallback={<Skeleton />}>
+				{puzzle ? <PuzzleOfItsDay key={puzzle.id} puzzle={puzzle} /> : null}
+			</ClientOnly>
 		</main>
+	);
+}
+
+/** Closed until the puzzle's date begins where the player is, also with the page open. */
+function PuzzleOfItsDay({ puzzle }: { puzzle: Puzzle }) {
+	if (!isOpen(puzzle, useToday())) return <LockedPuzzle puzzle={puzzle} />;
+	return (
+		<Game
+			heading={`Rompecabezas #${puzzle.id}`}
+			note={
+				<p className="text-sm font-semibold first-letter:uppercase">
+					{longDayName(puzzle.date)}
+				</p>
+			}
+			puzzle={puzzle}
+		/>
 	);
 }

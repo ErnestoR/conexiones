@@ -42,9 +42,34 @@ export type TileKind = (typeof TILE_KINDS)[number];
 /** Pictogram puzzles are always published at this tier. */
 export const PICTOGRAM_TIER = "medium" satisfies DifficultyTier;
 
-/** What the archive can be narrowed to, in chip order: the puzzles of one tier, or the pictogram puzzles. */
-export const ARCHIVE_FILTERS = [...DIFFICULTY_TIERS, "pictogram"] as const;
-export type ArchiveFilter = (typeof ARCHIVE_FILTERS)[number];
+/** The first day of the calendar. An earlier date is a slip, such as the wrong year. */
+export const FIRST_DATE = "2026-12-01";
+
+/** The kinds of puzzle a day can have, at most one of each, in the order a day plays them. */
+export const PUZZLE_TYPES = [...DIFFICULTY_TIERS, "pictogram"] as const;
+export type PuzzleType = (typeof PUZZLE_TYPES)[number];
+
+/** The types that make a day complete. A hard puzzle with a date plays like the others, but a day without one lacks nothing. */
+export const DAILY_TYPES = [
+	"easy",
+	"medium",
+	"pictogram",
+] as const satisfies readonly PuzzleType[];
+
+/** A pictogram puzzle's type is `pictogram`, never its tier. */
+export function puzzleType({
+	difficulty,
+	tiles = "text",
+}: {
+	difficulty: DifficultyTier;
+	tiles?: TileKind | undefined;
+}): PuzzleType {
+	return tiles === "pictogram" ? tiles : difficulty;
+}
+
+/** What the archive can be narrowed to, in chip order. Unlike a type, a tier's filter lists its pictogram puzzles too. */
+export const ARCHIVE_FILTERS = PUZZLE_TYPES;
+export type ArchiveFilter = PuzzleType;
 
 /** Each filter's value in the archive's `dificultad` search param. */
 export const FILTER_SLUGS: Record<ArchiveFilter, string> = {
@@ -83,15 +108,25 @@ const puzzleBase = z.object({
 	id: z.number().int().positive(),
 	language: text,
 	difficulty: z.enum(DIFFICULTY_TIERS),
-	/** Marks a themed puzzle, which never enters the rotation (see `themes.json`). */
+	/** Marks a themed puzzle (see `themes.json`). */
 	theme: z
 		.enum(THEME_IDS, {
 			error: ({ input }) =>
 				`unknown theme ${JSON.stringify(input)}; themes.json has ${THEME_IDS.join(", ")}`,
 		})
 		.optional(),
-	/** The day a themed puzzle is the daily one, in each player's local calendar. */
-	date: z.iso.date().optional(),
+	/** The day it opens, at midnight in each player's own calendar, and is one of the daily puzzles. */
+	date: z.iso
+		.date({
+			abort: true,
+			error: ({ input }) =>
+				input === undefined
+					? "no date; `pnpm schedule:puzzles --write` gives it the next free day of its type"
+					: `${JSON.stringify(input)} is not a day such as 2026-12-25`,
+		})
+		.refine((date) => date >= FIRST_DATE, {
+			error: `the calendar starts on ${FIRST_DATE}`,
+		}),
 	/** The 16 entries in the order the grid shows them. A permutation of the group words. */
 	words: z.array(text).length(16),
 	groups: z.tuple([groupSchema, groupSchema, groupSchema, groupSchema]),
@@ -433,13 +468,10 @@ export function validatePuzzleFile(
 			fail(`the ${difficulty} group's clue ${issue}`);
 	}
 
-	if (puzzle.date !== undefined && puzzle.theme === undefined)
-		fail(`date ${puzzle.date} needs a theme: only event puzzles have a day`);
-
 	return issues;
 }
 
-/** Validates a whole folder of puzzle files, including unique ids and event days across files. */
+/** Validates a whole folder of puzzle files, including unique ids and one puzzle of each type a day. */
 export function validatePuzzleFiles(
 	files: readonly { file: string; data: unknown }[],
 ): ValidationIssue[] {
@@ -447,7 +479,7 @@ export function validatePuzzleFiles(
 		validatePuzzleFile(file, data),
 	);
 	const seenIds = new Map<number, string>();
-	const seenDates = new Map<string, string>();
+	const seenDays = new Map<string, string>();
 	for (const { file, data } of files) {
 		const parsed = puzzleSchema.safeParse(data);
 		if (!parsed.success) continue;
@@ -458,15 +490,17 @@ export function validatePuzzleFiles(
 				message: `id ${parsed.data.id} is already used by ${previous}`,
 			});
 		seenIds.set(parsed.data.id, file);
-		const { date } = parsed.data;
-		if (date === undefined) continue;
-		const claimed = seenDates.get(date);
-		if (claimed)
+		const { id, date } = parsed.data;
+		const type = puzzleType(parsed.data);
+		// Placeholders are never played beside the real puzzles, so they share no day with them.
+		const day = `${date} ${type} ${isPlaceholderId(id)}`;
+		const taken = seenDays.get(day);
+		if (taken)
 			issues.push({
 				file,
-				message: `${date} is already the day of ${claimed}`,
+				message: `${date} already has its ${type} puzzle, ${taken}`,
 			});
-		seenDates.set(date, file);
+		else seenDays.set(day, file);
 	}
 	return issues;
 }

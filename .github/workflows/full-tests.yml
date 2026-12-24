@@ -13,7 +13,7 @@ on:
   workflow_call:
     inputs:
       release:
-        description: Build what the deploy publishes, the newest main with its new puzzles scheduled.
+        description: Build what the deploy publishes, the newest main.
         type: boolean
         default: false
       skip_tests:
@@ -21,11 +21,6 @@ on:
         type: boolean
         default: false
     outputs:
-      commit:
-        value: ${{ jobs.build.outputs.commit }}
-      rotation:
-        description: The new puzzles/rotation.json, or nothing when no puzzle needed days.
-        value: ${{ jobs.build.outputs.rotation }}
       attempt:
         description: The attempt of the run that made the build.
         value: ${{ jobs.build.outputs.attempt }}
@@ -47,15 +42,14 @@ jobs:
       actions: read
       contents: read
     outputs:
-      commit: ${{ steps.schedule.outputs.commit }}
-      rotation: ${{ steps.schedule.outputs.rotation }}
+      commit: ${{ steps.source.outputs.commit }}
       attempt: ${{ steps.smoke.outputs.attempt }}
       parts: ${{ steps.smoke.outputs.parts }}
       playwright: ${{ steps.smoke.outputs.playwright }}
     steps:
-      # An earlier deploy that is past its tests still publishes, and records the days of its new puzzles
-      # on main. A build made before that would give those puzzles other days. The limit is over the 15 and
-      # 5 minutes that deploy and record can take. An answer that does not list this attempt is out of date.
+      # An earlier deploy that is past its tests still publishes, and it must not do so after this one. The
+      # limit is over the 15 minutes that its deploy job can take. An answer that does not list this attempt
+      # is out of date.
       - name: Wait for the earlier deploys to finish
         if: inputs.release
         env:
@@ -80,25 +74,17 @@ jobs:
           done
       - uses: actions/checkout@v7
         with:
-          # For a deploy the branch, not the commit that started it: the run before may have recorded a schedule since.
+          # For a deploy the branch, not the commit that started it: the newest main has everything.
           ref: ${{ inputs.release && 'main' || '' }}
+      # The jobs below test the code that this build is made from, also when main moves on meanwhile.
+      - id: source
+        run: echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      # New puzzles get their days here, not when they are published: only the
-      # deploy knows the day they go live (see "The daily rotation" in tools/puzzle-pipeline/README.md).
-      - name: Schedule new puzzles
-        id: schedule
-        if: inputs.release
-        run: |
-          pnpm schedule:puzzles --write
-          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-          if ! git diff --quiet -- puzzles/rotation.json; then
-            { echo "rotation<<END"; cat puzzles/rotation.json; echo "END"; } >> "$GITHUB_OUTPUT"
-          fi
       # On a pull request, ci.yml does.
       - run: pnpm check
         if: inputs.release
@@ -160,11 +146,6 @@ jobs:
           name: github-pages
           path: dist
       - run: mkdir dist/client && tar -xf dist/artifact.tar -C dist/client
-      # The days that the build gave to new puzzles are not on main until it is published.
-      - if: needs.build.outputs.rotation
-        env:
-          ROTATION: ${{ needs.build.outputs.rotation }}
-        run: printf '%s\n' "$ROTATION" > puzzles/rotation.json
       - run: pnpm smoke ${{ matrix.part }}
 
   # No API key and no Claude Code login here: a test that called a model would fail.

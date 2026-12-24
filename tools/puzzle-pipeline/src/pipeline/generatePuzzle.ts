@@ -101,7 +101,6 @@ export function snapshotConfig(
 				? {
 						text: config.commission.subject,
 						theme: config.commission.theme?.id ?? null,
-						date: config.commission.date,
 						promptVersion: prompts.subject.version,
 						promptSha256: prompts.subject.sha256,
 					}
@@ -397,7 +396,6 @@ export async function generatePuzzle(
 				...(config.commission?.theme
 					? { theme: config.commission.theme.id }
 					: {}),
-				...(config.commission?.date ? { date: config.commission.date } : {}),
 				words: board,
 				groups,
 				...(config.output.tiles === "pictogram"

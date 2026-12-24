@@ -1,5 +1,7 @@
 # 13. A newer push replaces a deploy, until it publishes
 
+Changed in part by [0014](./0014-each-puzzle-has-its-date-and-opens-at-midnight.md): the deploy records no days. It still waits, so that an older build is never published last.
+
 2026-12-24 · [PR 33](https://github.com/ErnestoR/conexiones/pull/33)
 
 ## Decision

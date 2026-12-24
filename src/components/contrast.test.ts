@@ -5,6 +5,7 @@ import { DIFFICULTY_TIERS } from "~/data/schema";
 import { THEME_IDS, THEMES } from "~/data/themes";
 import { SECONDARY_CLASS } from "./Controls";
 import { PICTOGRAM_CLASS, TIER_CLASSES, UNLIT_CLASS } from "./difficulty";
+import { RESULT_CLASSES } from "./ProgressMark";
 import { TIP_DISC_CLASS, tileClasses } from "./Tile";
 import { type Mode, PLAIN_ROW, type RowState, rowWash } from "./theme";
 
@@ -144,6 +145,11 @@ describe.each(MODES)("in %s mode, at least 3:1", (mode) => {
 
 	it("the pictogram icon", () => {
 		expectReadable("the icon", classColor(PICTOGRAM_CLASS, mode), rows);
+	});
+
+	it("the calendar's marks, on every kind of day", () => {
+		for (const [result, classes] of Object.entries(RESULT_CLASSES))
+			expectReadable(result, classColor(classes, mode), rows);
 	});
 
 	it("the pair a tip marks, selected or not", () => {

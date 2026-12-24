@@ -115,8 +115,7 @@ export type PuzzleGroup = z.infer<typeof PuzzleGroupSchema>;
  * the game's `validatePuzzleFile`. `difficulty` is the tier the pipeline
  * stamped, whatever the architect echoed. A file without `tiles` is a text
  * puzzle; a pictogram puzzle maps every glyph to its Spanish name in `labels`.
- * An event puzzle carries its `theme` and, when it is the daily puzzle of a
- * day, that `date`.
+ * The `date` is missing until the batch, or `pnpm schedule:puzzles`, gives one.
  */
 export const PuzzleSchema = ArchitectOutputSchema.extend({
 	id: z.number().int().nonnegative(),

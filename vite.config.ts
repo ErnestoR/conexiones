@@ -2,6 +2,13 @@ import tailwindcss from "@tailwindcss/vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import viteReact from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
+import { puzzleFileNames } from "./scripts/puzzle-files.ts";
+import { idFromFilename, playablePuzzles } from "./src/data/schema.ts";
+
+// The archive shows its puzzles only in the browser, which knows the date, so no built page links to them all.
+const puzzlePages = playablePuzzles(
+	puzzleFileNames().map((name) => ({ id: idFromFilename(name) as number })),
+).map(({ id }) => ({ path: `/rompecabezas/${id}` }));
 
 // The site is served from GitHub Pages under https://ernestor.github.io/conexiones/.
 // TanStack Start derives the router basepath from Vite's `base`, so one setting
@@ -19,6 +26,7 @@ export default defineConfig({
 	plugins: [
 		tailwindcss(),
 		tanstackStart({
+			pages: puzzlePages,
 			prerender: {
 				enabled: true,
 				crawlLinks: true,

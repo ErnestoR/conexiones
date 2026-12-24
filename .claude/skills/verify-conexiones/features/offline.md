@@ -18,7 +18,7 @@ Open the site once with a network, switch to airplane mode, open it again. To in
 
 ## Driving it with Playwright
 
-`pnpm smoke offline` runs it all. It builds two later deploys (`dist/next` and `dist/retired`, copies of the repo with an invented puzzle dated today), which takes a few seconds. By hand:
+`pnpm smoke offline` runs it all. It builds two later deploys (`dist/next` and `dist/retired`, copies of the repo with an invented puzzle dated the day after the last one, which is today in that part), which takes a few seconds. By hand:
 
 - Open a context with `serviceWorkers: "allow"`; the other parts block the worker, so each journey is a first visit. The worker is ready when `navigator.serviceWorker.controller` is not null: by then the whole release is on the device.
 - `servePages(site, 0)` in `scripts/pages-server.ts` is a local GitHub Pages: set `network = "down"`; `"stuck"`, which answers once it is over; or `"lost"`, which never does (`sticks` picks the files for these two). Assign `site` to deploy another build. `log` has every answer with its size.

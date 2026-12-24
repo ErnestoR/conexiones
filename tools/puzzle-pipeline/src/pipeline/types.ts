@@ -129,7 +129,6 @@ export interface GenerationConfigSnapshot {
 	subject: {
 		text: string;
 		theme: string | null;
-		date: string | null;
 		promptVersion: string;
 		promptSha256: string;
 	} | null;
@@ -172,6 +171,8 @@ export type PuzzleGenerationResult =
 export interface RunResultLine {
 	id: number;
 	ok: boolean;
+	/** The day the puzzle was given; null when it failed. */
+	date: string | null;
 	attempts: number;
 	score: number | null;
 	status: string | null;

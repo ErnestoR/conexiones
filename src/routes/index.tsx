@@ -1,10 +1,24 @@
 import { ClientOnly, createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
 import { Game } from "~/components/Game";
-import { useToday } from "~/components/useToday";
-import { events, puzzles, rotation } from "~/data/puzzles";
-import { dailyPuzzleId } from "~/game/daily";
+import { LockedPuzzle } from "~/components/LockedPuzzle";
+import { Skeleton } from "~/components/Skeleton";
+import { useHeadingFocus } from "~/components/useHeadingFocus";
+import { useDayInPlay, useToday } from "~/components/useToday";
+import { puzzles } from "~/data/puzzles";
+import type { Puzzle } from "~/data/schema";
+import { dayName } from "~/game/calendar";
+import { currentDate, dayOf, puzzlesOn } from "~/game/daily";
+import { firstUnfinished } from "~/game/progress";
+
+/** `?numero=33`: which of the day's puzzles is on the board. */
+interface HomeSearch {
+	numero?: number;
+}
 
 export const Route = createFileRoute("/")({
+	validateSearch: ({ numero }): HomeSearch =>
+		Number.isInteger(numero) ? { numero: numero as number } : {},
 	head: () => ({ meta: [{ title: "Conexiones · Rompecabezas de hoy" }] }),
 	component: Home,
 });
@@ -13,45 +27,89 @@ function Home() {
 	return (
 		<main className="mx-auto max-w-lg px-4 py-4">
 			<ClientOnly fallback={<Skeleton />}>
-				<DailyGame />
+				<Daily />
 			</ClientOnly>
 		</main>
 	);
 }
 
-/** The daily puzzle depends on the player's local date, so it only renders on the client. */
-function DailyGame() {
-	const todayId = dailyPuzzleId(rotation, events, useToday());
-	const puzzle = puzzles.find((p) => p.id === todayId);
-	if (!puzzle)
-		return <p className="text-center">No hay rompecabezas disponibles.</p>;
+/** The daily puzzles depend on the player's local date, so they only render on the client. */
+function Daily() {
+	const { numero } = Route.useSearch();
+	const { day, catchUp } = useDayInPlay();
+	const date = currentDate(puzzles, day);
+	const newest = currentDate(puzzles, useToday());
+	const shown = `${date} ${numero}`;
+	useHeadingFocus(shown);
+	if (date === undefined) {
+		const [next] = [...puzzles].sort((a, b) => a.date.localeCompare(b.date));
+		return next ? (
+			<LockedPuzzle puzzle={next} />
+		) : (
+			<p className="text-center">No hay rompecabezas disponibles.</p>
+		);
+	}
+	const ofDay = puzzlesOn(puzzles, date);
 	return (
-		<Game
-			heading={`Rompecabezas de hoy · #${puzzle.id}`}
-			key={puzzle.id}
-			puzzle={puzzle}
-		/>
+		<>
+			{newest !== undefined && newest > date ? (
+				<p
+					className="mb-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-sm font-semibold"
+					role="status"
+				>
+					¡Ya se abrieron los del {dayName(newest)}!
+					<button
+						className="rounded-full bg-stone-900 px-4 py-2 text-stone-50 hover:bg-stone-700 dark:bg-stone-100 dark:text-stone-900 dark:hover:bg-stone-300"
+						onClick={catchUp}
+						type="button"
+					>
+						Jugar
+					</button>
+				</p>
+			) : null}
+			{/* A number of another day, left in the URL overnight, is ignored. */}
+			<DailyGame
+				asked={ofDay.find(({ id }) => id === numero)}
+				key={shown}
+				ofDay={ofDay}
+				today={day}
+			/>
+		</>
 	);
 }
 
-function Skeleton() {
+function DailyGame({
+	asked,
+	ofDay,
+	today,
+}: {
+	asked: Puzzle | undefined;
+	ofDay: readonly Puzzle[];
+	/** The day in play, which midnight does not change. */
+	today: number;
+}) {
+	// Chosen once: finishing a puzzle does not take its board away.
+	const [puzzle] = useState(() => asked ?? firstUnfinished(ofDay));
+	if (!puzzle) return null;
+	const isToday = dayOf(puzzle.date) === today;
 	return (
-		<div
-			aria-busy="true"
-			aria-label="Cargando"
-			className="flex flex-col gap-4"
-			role="status"
-		>
-			<div className="mx-auto h-6 w-48 animate-pulse rounded bg-stone-200 dark:bg-stone-700" />
-			<div className="grid grid-cols-4 gap-2">
-				{Array.from({ length: 16 }, (_, i) => (
-					<div
-						className="h-16 animate-pulse rounded-lg bg-stone-200 sm:h-20 dark:bg-stone-700"
-						// biome-ignore lint/suspicious/noArrayIndexKey: placeholder tiles never reorder
-						key={i}
-					/>
-				))}
-			</div>
-		</div>
+		<Game
+			heading={
+				isToday
+					? `Rompecabezas de hoy · #${puzzle.id}`
+					: `Rompecabezas #${puzzle.id}`
+			}
+			home
+			note={
+				isToday ? null : (
+					<p className="text-sm font-semibold text-balance">
+						Hoy no hay rompecabezas nuevos: juega los del {dayName(puzzle.date)}
+						.
+					</p>
+				)
+			}
+			puzzle={puzzle}
+			today={today}
+		/>
 	);
 }

@@ -1,5 +1,7 @@
 # 6. An event puzzle carries its own date and stays out of the rotation
 
+Changed in part by [0014](./0014-each-puzzle-has-its-date-and-opens-at-midnight.md): every puzzle has a date, there is no rotation, and a day can have several themed puzzles, locked until it begins.
+
 2026-12-23 · [PR 14](https://github.com/ErnestoR/conexiones/pull/14)
 
 ## Decision

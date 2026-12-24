@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { dayOf } from "./daily";
 import {
 	EMPTY_STATS,
 	loadGame,
@@ -10,9 +11,16 @@ import {
 	saveStats,
 } from "./storage";
 
+/** A game of a day whose day before has puzzles too; `over` when it was the day's last. */
+const on = (day: number, over = true, before: number | null = day - 1) => ({
+	day,
+	before,
+	over,
+});
+
 describe("recordResult", () => {
 	it("counts games and builds a streak from consecutive daily wins", () => {
-		let stats = recordResult(EMPTY_STATS, { won: true, dailyDay: 10 });
+		let stats = recordResult(EMPTY_STATS, { won: true, daily: on(10) });
 		expect(stats).toMatchObject({
 			played: 1,
 			won: 1,
@@ -20,7 +28,7 @@ describe("recordResult", () => {
 			maxStreak: 1,
 			lastWonDay: 10,
 		});
-		stats = recordResult(stats, { won: true, dailyDay: 11 });
+		stats = recordResult(stats, { won: true, daily: on(11) });
 		expect(stats).toMatchObject({
 			played: 2,
 			won: 2,
@@ -28,7 +36,7 @@ describe("recordResult", () => {
 			maxStreak: 2,
 			lastWonDay: 11,
 		});
-		stats = recordResult(stats, { won: true, dailyDay: 13 });
+		stats = recordResult(stats, { won: true, daily: on(13) });
 		expect(stats).toMatchObject({
 			played: 3,
 			won: 3,
@@ -38,9 +46,9 @@ describe("recordResult", () => {
 		});
 	});
 
-	it("resets the streak on a daily loss and ignores archive games for streaks", () => {
-		let stats = recordResult(EMPTY_STATS, { won: true, dailyDay: 5 });
-		stats = recordResult(stats, { won: false, dailyDay: 6 });
+	it("resets the streak on the loss of a day's only puzzle and ignores other days' games", () => {
+		let stats = recordResult(EMPTY_STATS, { won: true, daily: on(5) });
+		stats = recordResult(stats, { won: false, daily: on(6) });
 		expect(stats).toMatchObject({
 			played: 2,
 			won: 1,
@@ -48,22 +56,74 @@ describe("recordResult", () => {
 			maxStreak: 1,
 			lastWonDay: 5,
 		});
-		stats = recordResult(stats, { won: true, dailyDay: null });
+		stats = recordResult(stats, { won: true, daily: null });
 		expect(stats).toMatchObject({
 			played: 3,
 			won: 2,
 			currentStreak: 0,
 			lastWonDay: 5,
 		});
-		stats = recordResult(stats, { won: false, dailyDay: null });
+		stats = recordResult(stats, { won: false, daily: null });
 		expect(stats).toMatchObject({ played: 4, won: 2, currentStreak: 0 });
 	});
 
-	it("does not double count a win recorded twice for the same day", () => {
-		const once = recordResult(EMPTY_STATS, { won: true, dailyDay: 3 });
-		const twice = recordResult(once, { won: true, dailyDay: 3 });
-		expect(twice.currentStreak).toBe(1);
-		expect(twice.lastWonDay).toBe(3);
+	it("adds a day once, however many of its puzzles are won", () => {
+		let stats = recordResult(EMPTY_STATS, { won: true, daily: on(3, false) });
+		stats = recordResult(stats, { won: true, daily: on(3, false) });
+		stats = recordResult(stats, { won: true, daily: on(3) });
+		expect(stats).toMatchObject({
+			played: 3,
+			won: 3,
+			currentStreak: 1,
+			lastWonDay: 3,
+		});
+	});
+
+	it("keeps the streak through a loss while the day can still be won, or was", () => {
+		const before = { ...EMPTY_STATS, currentStreak: 4, maxStreak: 4 };
+		const lostFirst = recordResult(
+			{ ...before, lastWonDay: 6 },
+			{ won: false, daily: on(7, false) },
+		);
+		expect(lostFirst.currentStreak).toBe(4);
+		const thenWon = recordResult(lostFirst, { won: true, daily: on(7, false) });
+		expect(thenWon.currentStreak).toBe(5);
+		const lostLast = recordResult(thenWon, { won: false, daily: on(7) });
+		expect(lostLast.currentStreak).toBe(5);
+		// Every puzzle of the day lost.
+		expect(
+			recordResult(lostFirst, { won: false, daily: on(7) }).currentStreak,
+		).toBe(0);
+	});
+
+	it("does not break the streak over days that have no puzzles", () => {
+		const won = recordResult(EMPTY_STATS, { won: true, daily: on(3) });
+		expect(
+			recordResult(won, { won: true, daily: on(9, true, 3) }).currentStreak,
+		).toBe(2);
+		expect(
+			recordResult(won, { won: true, daily: on(9, true, 5) }).currentStreak,
+		).toBe(1);
+	});
+
+	it("goes on with the streak of the old daily puzzle, which had a day of its own", () => {
+		// Won on December 23 and 24 (days 0 and 1) before puzzles had dates.
+		const old = { ...EMPTY_STATS, currentStreak: 2, maxStreak: 2 };
+		const today = on(1, false, dayOf("2026-12-09"));
+		const yesterday = recordResult(
+			{ ...old, lastWonDay: 0 },
+			{ won: true, daily: today },
+		);
+		expect(yesterday).toMatchObject({ currentStreak: 3, lastWonDay: 1 });
+		expect(
+			recordResult({ ...old, lastWonDay: 1 }, { won: true, daily: today }),
+		).toMatchObject({ currentStreak: 2, lastWonDay: 1 });
+		// While the last day with puzzles is an earlier one, nothing goes back.
+		const late = on(dayOf("2026-12-09"));
+		for (const won of [true, false])
+			expect(
+				recordResult({ ...old, lastWonDay: 0 }, { won, daily: late }),
+			).toMatchObject({ currentStreak: 2, lastWonDay: 0 });
 	});
 });
 

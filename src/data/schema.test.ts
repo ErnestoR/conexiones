@@ -163,7 +163,7 @@ describe("validatePuzzleFiles", () => {
 	it("flags ids reused across files", () => {
 		const issues = validatePuzzleFiles([
 			{ file: "001.json", data: testPuzzle },
-			{ file: "002.json", data: testPuzzle },
+			{ file: "002.json", data: { ...testPuzzle, date: "2026-12-02" } },
 		]);
 		expect(issues.map((i) => `${i.file}: ${i.message}`)).toEqual([
 			"002.json: id 1 does not match file name (expected 2)",
@@ -172,12 +172,12 @@ describe("validatePuzzleFiles", () => {
 	});
 });
 
-describe("event puzzles", () => {
-	const event = { ...testPuzzle, theme: "navidad", date: "2026-12-25" };
+describe("a puzzle's date", () => {
+	const themed = { ...testPuzzle, theme: "navidad", date: "2026-12-25" };
 
-	it("carry a theme, and a date when they have a day", () => {
-		expect(messages("001.json", event)).toEqual([]);
-		expect(messages("001.json", { ...testPuzzle, theme: "navidad" })).toEqual(
+	it("goes with a theme or without one, and with any tiles", () => {
+		expect(messages("001.json", themed)).toEqual([]);
+		expect(messages("001.json", { ...testPuzzle, date: "2026-12-25" })).toEqual(
 			[],
 		);
 		expect(
@@ -185,48 +185,72 @@ describe("event puzzles", () => {
 		).toEqual([]);
 	});
 
-	it("reject an unknown theme", () => {
-		expect(messages("001.json", { ...event, theme: "pascua" })).toEqual([
+	it("rejects an unknown theme", () => {
+		expect(messages("001.json", { ...themed, theme: "pascua" })).toEqual([
 			expect.stringContaining(
 				'theme: unknown theme "pascua"; themes.json has navidad, ',
 			),
 		]);
 	});
 
-	it("reject a date that is not a calendar day", () => {
+	it("is a calendar day", () => {
 		for (const date of ["2026-02-30", "2026-12-5", "25/12/2026", "12-25", ""])
-			expect(messages("001.json", { ...event, date })).toEqual([
-				expect.stringMatching(/^date: /),
+			expect(messages("001.json", { ...testPuzzle, date })).toEqual([
+				expect.stringMatching(/^date: ".*" is not a day such as/),
 			]);
 	});
 
-	it("reject a date without a theme", () => {
-		expect(messages("001.json", { ...testPuzzle, date: "2026-12-25" })).toEqual(
-			[expect.stringContaining("needs a theme")],
+	it("is not before the calendar's first day", () => {
+		expect(messages("001.json", { ...testPuzzle, date: "2025-12-25" })).toEqual(
+			["date: the calendar starts on 2026-12-01"],
 		);
 	});
 
-	it("reject two puzzles on the same day", () => {
-		const file = (id: number, patch: object) => ({
-			file: filenameForId(id),
-			data: { ...event, id, ...patch },
-		});
+	it("is never missing, and the message says how to get one", () => {
+		const { date: _, ...undated } = testPuzzle;
+		expect(messages("001.json", undated)).toEqual([
+			expect.stringContaining("pnpm schedule:puzzles --write"),
+		]);
+	});
+
+	const file = (id: number, patch: object) => ({
+		file: filenameForId(id),
+		data: { ...themed, id, ...patch },
+	});
+
+	it("is shared by puzzles of different types, themed or not", () => {
+		expect(
+			validatePuzzleFiles([
+				file(1, {}),
+				file(2, { difficulty: "medium" }),
+				file(3, { difficulty: "hard", theme: undefined }),
+				{
+					file: "004.json",
+					data: { ...pictogramPuzzle, id: 4, date: "2026-12-25" },
+				},
+				file(5, { date: "2027-12-25" }),
+			]),
+		).toEqual([]);
+	});
+
+	it("is refused to a second puzzle of the same type", () => {
 		expect(
 			validatePuzzleFiles([file(1, {}), file(2, { theme: "ano-nuevo" })]),
 		).toEqual([
 			{
 				file: "002.json",
-				message: "2026-12-25 is already the day of 001.json",
+				message: "2026-12-25 already has its easy puzzle, 001.json",
 			},
 		]);
-		expect(
-			validatePuzzleFiles([
-				file(1, {}),
-				file(2, { date: "2027-12-25" }),
-				file(3, { date: undefined }),
-				file(4, { date: undefined }),
-			]),
-		).toEqual([]);
+		const pictograms = [3, 4].map((id) => ({
+			file: filenameForId(id),
+			data: { ...pictogramPuzzle, id },
+		}));
+		expect(validatePuzzleFiles(pictograms)).toHaveLength(1);
+	});
+
+	it("can be the same on a placeholder and a real puzzle", () => {
+		expect(validatePuzzleFiles([file(1, {}), file(901, {})])).toEqual([]);
 	});
 });
 

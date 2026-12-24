@@ -10,6 +10,7 @@ export {
 	PICTOGRAM_FONT,
 	stripVariationSelectors,
 } from "../../../src/data/pictograms.ts";
+export { nextFreeDate, type Scheduled } from "../../../src/data/schedule.ts";
 export {
 	type ContentIssue,
 	contentIssues,
@@ -18,6 +19,7 @@ export {
 	type Difficulty,
 	type DifficultyTier,
 	difficultyIndex,
+	FIRST_DATE,
 	filenameForId,
 	groupSchema,
 	isPlaceholderId,
@@ -26,6 +28,8 @@ export {
 	normalizeWord,
 	PICTOGRAM_TIER,
 	PLACEHOLDER_IDS,
+	type PuzzleType,
+	puzzleType,
 	TILE_KINDS,
 	type TileKind,
 	validatePuzzleFile,

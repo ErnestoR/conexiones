@@ -1,0 +1,56 @@
+import { dateOf, dayOf } from "./daily.ts";
+
+/** A calendar month, written `2026-12`. */
+export type Month = string;
+
+export function isMonth(value: unknown): value is Month {
+	return typeof value === "string" && /^\d{4}-(0[1-9]|1[0-2])$/.test(value);
+}
+
+export function monthOf(date: string): Month {
+	return date.slice(0, 7);
+}
+
+export function nextMonth(month: Month, step: 1 | -1 = 1): Month {
+	const first = new Date(`${month}-01`);
+	first.setUTCMonth(first.getUTCMonth() + step);
+	return first.toISOString().slice(0, 7);
+}
+
+/** The weeks of a month, Sunday first as on a Mexican calendar; null where the week belongs to another month. */
+export function weeksOf(month: Month): (string | null)[][] {
+	const first = dayOf(`${month}-01`);
+	const length = dayOf(`${nextMonth(month)}-01`) - first;
+	const blanks = new Date(`${month}-01`).getUTCDay();
+	const weeks = Math.ceil((blanks + length) / 7);
+	return Array.from({ length: weeks }, (_, week) =>
+		Array.from({ length: 7 }, (_, weekday) => {
+			const day = week * 7 + weekday - blanks;
+			return day >= 0 && day < length ? dateOf(first + day) : null;
+		}),
+	);
+}
+
+const format = (options: Intl.DateTimeFormatOptions) => {
+	const formatter = new Intl.DateTimeFormat("es-MX", {
+		...options,
+		timeZone: "UTC",
+	});
+	return (date: string) => formatter.format(new Date(date));
+};
+
+const weekday = format({ weekday: "long" });
+const monthAndYear = format({ month: "long", year: "numeric" });
+
+/** `25 de diciembre` */
+export const dayName = format({ day: "numeric", month: "long" });
+
+/** `viernes 25 de diciembre` */
+export function longDayName(date: string): string {
+	return `${weekday(date)} ${dayName(date)}`;
+}
+
+/** `diciembre de 2026` */
+export function monthName(month: Month): string {
+	return monthAndYear(`${month}-01`);
+}

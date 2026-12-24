@@ -1,8 +1,14 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+	type ReactNode,
+	useCallback,
+	useEffect,
+	useRef,
+	useState,
+} from "react";
 import { flushSync } from "react-dom";
-import { events, rotation } from "~/data/puzzles";
+import { puzzles } from "~/data/puzzles";
 import { type Group, type Puzzle, pictogramLabels } from "~/data/schema";
-import { dailyPuzzleId, dayNumber } from "~/game/daily";
+import { dayNumber, puzzlesOn, streakDay } from "~/game/daily";
 import {
 	board,
 	clearSelection,
@@ -22,6 +28,7 @@ import {
 	toggleWord,
 	unsolvedGroups,
 } from "~/game/engine";
+import { isFinished, progressIn, progressOf } from "~/game/progress";
 import { share, shareText } from "~/game/share";
 import {
 	loadGame,
@@ -38,6 +45,7 @@ import { holdReload, keepProgress } from "~/offline/page";
 import { Board } from "./Board";
 import { Confetti } from "./Confetti";
 import { Controls } from "./Controls";
+import { DaySwitch } from "./DaySwitch";
 import { DifficultyIndicator } from "./DifficultyIndicator";
 import { EndScreen } from "./EndScreen";
 import { HelpPanel } from "./HelpPanel";
@@ -53,6 +61,12 @@ import { openWinSound, playsWinSound, type WinSound } from "./winSound";
 interface GameProps {
 	puzzle: Puzzle;
 	heading: string;
+	/** Under the heading, when there is something to say about the day. */
+	note?: ReactNode;
+	/** On the home page, which keeps showing the daily puzzles when the player goes to another of them. */
+	home?: boolean;
+	/** The day the page says it is, which can be over: a win after midnight still belongs to it. */
+	today?: number;
 }
 
 const TOAST_MS = 1800;
@@ -70,7 +84,13 @@ interface Collapse {
 	kind: "solve" | "reveal";
 }
 
-export function Game({ puzzle, heading }: GameProps) {
+export function Game({
+	puzzle,
+	heading,
+	note,
+	home = false,
+	today,
+}: GameProps) {
 	const [state, setState] = useState<GameState>(() => createGame(puzzle));
 	const [loaded, setLoaded] = useState(false);
 	const [toast, setToast] = useState<string | null>(null);
@@ -91,7 +111,14 @@ export function Game({ puzzle, heading }: GameProps) {
 	const reduced = useReducedMotion();
 	const labels = pictogramLabels(puzzle);
 	const recorded = useRef(false);
-	const dailyDay = useRef<number | null>(null);
+	const [day] = useState(() => puzzlesOn(puzzles, puzzle.date));
+	/** The day's other puzzles as they were left: none changes while this one is open. */
+	const [saved] = useState(
+		() => new Map(day.map((p) => [p.id, progressOf(p)] as const)),
+	);
+	const [streak] = useState(() =>
+		streakDay(puzzles, puzzle, today ?? dayNumber()),
+	);
 	const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
 	const winSound = useRef<WinSound | null>(null);
 	const tipPanel = useRef<HTMLDivElement>(null);
@@ -114,12 +141,9 @@ export function Game({ puzzle, heading }: GameProps) {
 		[later],
 	);
 
-	// Everything that reads the browser happens after hydration: saved progress,
-	// stats, the sound switch, and whether this is today's puzzle (which depends
-	// on the local date).
+	// Reading what is saved happens after hydration: progress, stats and the
+	// sound switch.
 	useEffect(() => {
-		dailyDay.current =
-			puzzle.id === dailyPuzzleId(rotation, events) ? dayNumber() : null;
 		const saved = loadGame(puzzle.id);
 		// Another puzzle's save is ignored whole, `recorded` included: this game still has to count.
 		if (saved && savedGameFits(puzzle, saved)) {
@@ -165,16 +189,19 @@ export function Game({ puzzle, heading }: GameProps) {
 		(final: GameState) => {
 			if (!recorded.current) {
 				recorded.current = true;
+				const over = day.every(
+					(p) => p.id === puzzle.id || isFinished(progressOf(p)),
+				);
 				const next = recordResult(loadStats(), {
 					won: status(final) === "won",
-					dailyDay: dailyDay.current,
+					daily: streak && { ...streak, over },
 				});
 				saveStats(next);
 				setStats(next);
 				save(final);
 			}
 		},
-		[save],
+		[save, day, streak, puzzle.id],
 	);
 
 	/** Readies a fresh win sound, silencing the one before. Only inside a tap (see `openWinSound`). */
@@ -340,12 +367,17 @@ export function Game({ puzzle, heading }: GameProps) {
 			: state.selected;
 
 	const visibleTips = shownTips(state);
+	const progressNow = (p: Puzzle) =>
+		p.id === puzzle.id ? progressIn(state) : (saved.get(p.id) ?? "none");
+	const next = day.find((p) => !isFinished(progressNow(p)));
 
 	return (
 		<div className="flex flex-col gap-4">
 			<div className="text-center">
 				<div className="flex flex-wrap items-center justify-center gap-x-2">
-					<h1 className="text-lg font-bold">{heading}</h1>
+					<h1 className="text-lg font-bold" tabIndex={-1}>
+						{heading}
+					</h1>
 					<DifficultyIndicator
 						showLabel
 						tier={puzzle.difficulty}
@@ -353,10 +385,17 @@ export function Game({ puzzle, heading }: GameProps) {
 					/>
 					{puzzle.theme ? <ThemeMark showLabel theme={puzzle.theme} /> : null}
 				</div>
+				{note}
 				<p className="text-sm text-stone-600 dark:text-stone-400">
 					Forma cuatro grupos de cuatro {labels ? "pictogramas" : "palabras"}.
 				</p>
 			</div>
+			<DaySwitch
+				current={puzzle}
+				day={day}
+				home={home}
+				progressOf={progressNow}
+			/>
 			<Board
 				bouncing={bouncing}
 				disabled={!playing || busy}
@@ -420,8 +459,10 @@ export function Game({ puzzle, heading }: GameProps) {
 			{showEnd ? (
 				<EndScreen
 					groups={puzzle.groups}
+					home={home}
 					labels={labels}
 					mistakes={mistakesMade(state)}
+					next={next}
 					onClose={() => setShowEnd(false)}
 					onShare={onShare}
 					onToggleSound={toggleSound}
