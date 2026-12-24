@@ -14,10 +14,11 @@ on:
 permissions:
   contents: read
 
-# One deploy at a time, and none is cut off. Of those waiting only the last stays, and it builds the newest main.
+# One deploy at a time. None is cut off, and none that waits is dropped, "publish anyway"
+# included. Each builds the newest main when its turn comes, so the last one leaves that live.
 concurrency:
   group: pages
-  cancel-in-progress: false
+  queue: max
 
 jobs:
   # Builds the site and tests that build. If a test fails, the jobs below do not run and the live site stays as it is.
