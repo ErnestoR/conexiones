@@ -16,8 +16,6 @@ Options:
   -h, --help       Show this help`;
 
 const PUZZLE_PATH = /^puzzles\/(\d{3,})\.json$/;
-/** The daily schedule, which only `pnpm generate --replace-all` changes here (it empties it). */
-const ROTATION_PATH = "puzzles/rotation.json";
 const GENERATION_PATH = /^generation\/.+\.json$/;
 
 export type ChangeKind = "added" | "changed" | "deleted";
@@ -69,11 +67,7 @@ export function planPublish(porcelain: string): PublishPlan {
 	for (const line of porcelain.split("\n")) {
 		const status = line.slice(0, 2);
 		const filePath = line.slice(3);
-		if (
-			!PUZZLE_PATH.test(filePath) &&
-			!GENERATION_PATH.test(filePath) &&
-			filePath !== ROTATION_PATH
-		) {
+		if (!PUZZLE_PATH.test(filePath) && !GENERATION_PATH.test(filePath)) {
 			continue;
 		}
 		// `git rm` followed by a new file with the same name is two lines: D, then ??.
@@ -185,7 +179,7 @@ function main(): number {
 	console.log(
 		values["dry-run"]
 			? "Dry run: no git command was executed."
-			: `Pushed ${branch} to ${values.remote}. Open a pull request and merge it: new puzzles get their days when main is deployed with them; an event puzzle has its own date.`,
+			: `Pushed ${branch} to ${values.remote}. Open a pull request and merge it before the first of these days begins: each puzzle opens on the date in its file.`,
 	);
 	return 0;
 }

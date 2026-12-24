@@ -58,12 +58,13 @@ export function publishedPuzzle(id: number): Puzzle {
 export async function seedPuzzle(
 	puzzlesDir: string,
 	id: number,
-	notes = "seed",
+	{ notes = "seed", date }: { notes?: string; date?: string } = {},
 ): Promise<void> {
 	await mkdir(puzzlesDir, { recursive: true });
 	const base = publishedPuzzle(id);
 	const puzzle: Puzzle = {
 		...base,
+		...(date === undefined ? {} : { date }),
 		validation: { ...base.validation, editorialNotes: notes },
 	};
 	await writeFile(

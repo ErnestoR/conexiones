@@ -1,6 +1,7 @@
 import {
 	type ContentIssue,
 	contentIssues,
+	FIRST_DATE,
 	filenameForId,
 	groupSchema,
 	misdirectionSchema,
@@ -228,7 +229,7 @@ function schemaIssues(
 /**
  * The game's verdict on the file this candidate would become, so that none is
  * accepted that `pnpm validate:puzzles` refuses. The pipeline adds the number,
- * tier, board, notes and clues later: here they are stand-ins that break no rule.
+ * tier, day, board, notes and clues later: here they are stand-ins that break no rule.
  */
 function fileIssues(
 	candidate: ArchitectOutput,
@@ -241,6 +242,7 @@ function fileIssues(
 		language: "es-MX",
 		difficulty: PICTOGRAM_TIER,
 		tiles,
+		date: FIRST_DATE,
 		words: groups.flatMap((group) => group.words),
 		groups: groups.map((group) => ({ ...group, clue: "-" })),
 		...(tiles === "pictogram"

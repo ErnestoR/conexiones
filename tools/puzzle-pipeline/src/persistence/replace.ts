@@ -13,26 +13,12 @@ import { filenameForId } from "../game.js";
 import type { RunLog } from "../pipeline/types.js";
 import { listMetaFiles, puzzleMetaPath, runLogPath } from "./metadata.js";
 import { type OutputDirs, repoPath } from "./output.js";
-import { createJsonFile, listPuzzleFiles, toJsonText } from "./puzzles.js";
-
-/** The app's daily schedule. The deploy writes it (`scripts/schedule-puzzles.ts` at the repo root); a replacement only empties it. */
-function rotationPath(puzzlesDir: string): string {
-	return path.join(puzzlesDir, "rotation.json");
-}
-
-/**
- * Puts an empty schedule in a staging folder, before its first puzzle, so the
- * old days leave with the old set however the staged files are put in place.
- * The deploy then starts the new set on the day it goes live.
- */
-export async function stageEmptyRotation(puzzlesDir: string): Promise<void> {
-	await createJsonFile(rotationPath(puzzlesDir), { entries: [] });
-}
+import { listPuzzleFiles, toJsonText } from "./puzzles.js";
 
 /** What `--replace-all` takes out. Placeholders (900-999) and run logs are never part of it. */
 export interface PublishedSet {
 	puzzleIds: number[];
-	/** Every puzzle file, the daily schedule and every meta file, including a meta file whose puzzle is gone. */
+	/** Every puzzle file and every meta file, including a meta file whose puzzle is gone. */
 	files: string[];
 }
 
@@ -41,13 +27,9 @@ export async function readPublishedSet(
 ): Promise<PublishedSet> {
 	const puzzles = await listPuzzleFiles(dirs.puzzlesDir);
 	const metaFiles = await listMetaFiles(dirs.generationDir);
-	const rotation = rotationPath(dirs.puzzlesDir);
 	return {
 		puzzleIds: puzzles.map((file) => file.id),
-		files: [
-			...[...puzzles, ...metaFiles].map((file) => file.path),
-			...(existsSync(rotation) ? [rotation] : []),
-		],
+		files: [...puzzles, ...metaFiles].map((file) => file.path),
 	};
 }
 
@@ -127,10 +109,6 @@ export function swapPublishedSet(
 			metaPath: repoPath(metaPath),
 		};
 	});
-	moves.push([
-		rotationPath(path.join(staged.root, "puzzles")),
-		rotationPath(dirs.puzzlesDir),
-	]);
 	const logPath = runLogPath(dirs.generationDir, staged.runLog.runId);
 
 	const done: typeof moves = [];

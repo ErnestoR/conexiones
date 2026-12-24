@@ -1,3 +1,4 @@
+import { batchType, type Days, localDate, pickDate } from "../days.js";
 import { createRunId, writeRunLog } from "../persistence/metadata.js";
 import {
 	nextFreeId,
@@ -12,6 +13,7 @@ import {
 } from "../persistence/puzzles.js";
 import { addCost } from "../provider/pricing.js";
 import { addUsage, EMPTY_USAGE } from "../provider/types.js";
+import type { Puzzle } from "../schema/puzzle.js";
 import { usedContent } from "../validation/repeats.js";
 import {
 	generatePuzzle,
@@ -25,6 +27,8 @@ export interface BatchOptions {
 	count: number;
 	dryRun: boolean;
 	mock?: boolean;
+	/** Which days the puzzles get (default: the free ones from today). */
+	days?: Days;
 	runId?: string;
 	/** Where files go and ids continue from: the published folders unless `--replace-all` stages the batch. */
 	output?: OutputDirs;
@@ -46,6 +50,7 @@ export interface BatchResult {
  * output folders and never touching a file that is already there. A failed
  * puzzle does not consume an id. What a puzzle must not repeat starts from the
  * published set, and each accepted puzzle adds to it for the rest of the batch.
+ * A puzzle gets its day once it is accepted, so a failed one uses none either.
  */
 export async function runBatch(
 	deps: PipelineDeps,
@@ -64,17 +69,22 @@ export async function runBatch(
 	const startingId = await nextFreeId(output);
 	// Fixture puzzles are only held against each other: they are not new, and one day the real set will share their words.
 	const earlier = options.mock ? [] : [...existing.puzzles];
+	const days = options.days ?? { from: localDate(startedAt) };
+	const type = batchType(config);
 	const { commission } = config;
 	const about = commission
-		? ` about ${commission.theme?.name ?? "one subject"}${commission.date ? ` for ${commission.date}` : ""}`
+		? ` about ${commission.theme?.name ?? "one subject"}`
 		: "";
+	const when =
+		"on" in days ? ` for ${days.on}` : ` for the free days from ${days.from}`;
 	logger.info(
-		`Run ${runId}: ${options.count} ${config.output.difficulty}${config.output.tiles === "pictogram" ? " pictogram" : ""} puzzle(s)${about} starting at id ${startingId}, ${earlier.length} earlier puzzle(s) not to repeat${
+		`Run ${runId}: ${options.count} ${config.output.difficulty}${config.output.tiles === "pictogram" ? " pictogram" : ""} puzzle(s)${about}${when}, starting at id ${startingId}, ${earlier.length} earlier puzzle(s) not to repeat${
 			options.dryRun ? " (dry run, nothing will be written)" : ""
 		}`,
 	);
 
 	const results: PuzzleGenerationResult[] = [];
+	const accepted: Puzzle[] = [];
 	const lines: RunResultLine[] = [];
 	let nextId = startingId;
 	let totals: RunLog["totals"] = {
@@ -86,11 +96,18 @@ export async function runBatch(
 	};
 
 	for (let index = 0; index < options.count; index += 1) {
-		const result = await generatePuzzle(deps, {
+		let result = await generatePuzzle(deps, {
 			id: nextId,
 			used: usedContent(earlier, config.output.tiles),
 			runId,
 		});
+		if (result.ok) {
+			// Read again: another run may have saved puzzles since this one started.
+			const saved = await readExistingPuzzles(output.puzzlesDir);
+			const date = pickDate(days, type, [...saved.puzzles, ...accepted]);
+			result = { ...result, puzzle: { ...result.puzzle, date } };
+			accepted.push(result.puzzle);
+		}
 		results.push(result);
 		const summary = result.ok ? result.meta.summary : result.failure.summary;
 		totals = {
@@ -113,13 +130,14 @@ export async function runBatch(
 					);
 				}
 				logger.info(
-					`[${formatPuzzleId(id)}] wrote ${saved.puzzlePath} and ${saved.metaPath}`,
+					`[${formatPuzzleId(id)}] wrote ${saved.puzzlePath}, for ${result.puzzle.date}, and ${saved.metaPath}`,
 				);
 			}
 			earlier.push({ ...result.puzzle, id });
 			lines.push({
 				id,
 				ok: true,
+				date: result.puzzle.date ?? null,
 				attempts: summary.attemptsUsed,
 				score: summary.finalScore,
 				status: summary.reconciliationStatus,
@@ -135,6 +153,7 @@ export async function runBatch(
 		lines.push({
 			id: result.id,
 			ok: false,
+			date: null,
 			attempts: summary.attemptsUsed,
 			score: summary.finalScore,
 			status: summary.reconciliationStatus,

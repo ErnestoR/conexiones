@@ -21,7 +21,7 @@ No API key is needed when Claude Code is signed in on this machine (`claude auth
 | `claude-code`   | One headless `claude -p` subprocess per call, on the user's Claude Code login (plan usage, no key). `--json-schema` enforces the same JSON schema as the SDK path, `--tools ""` leaves the model no tools, and settings files, hooks, MCP servers and skills are disabled. Usage and the cost estimate come from the CLI's result envelope (list prices, informative on a plan). | `auto` without a key, or `--provider claude-code` |
 | `anthropic-sdk` | `@anthropic-ai/sdk` `messages.parse` with `zodOutputFormat`, billed to `ANTHROPIC_API_KEY`.                                                                                                                                                                                                                                                                                      | `auto` with a key, or `--provider anthropic-sdk`  |
 
-Both implement the same `StructuredCompletionProvider` interface, so the architect, blind solver, judge and clue writer are identical: separate calls that share no context, and the solver still receives only the 16 uppercase words (and the theme's name on an [event puzzle](#event-puzzles)). Differences of the `claude-code` provider: a retried architect conversation is sent as one transcribed prompt instead of multi-turn messages; `maxTokens` is not enforced (the CLI has no flag for it); a reply that is not valid JSON for the schema is requested once more before the call counts as a failed attempt; the child process gets the parent environment minus every `CLAUDE*` variable except the login configuration (`CLAUDE_CONFIG_DIR`, `CLAUDE_CODE_OAUTH_TOKEN`, the Bedrock/Vertex/Foundry switches) and minus `ANTHROPIC_API_KEY`, so a run from inside a Claude Code session gets no session side effects and always bills the login. The `claude` executable must be on `PATH`; each call is killed after 10 minutes.
+Both implement the same `StructuredCompletionProvider` interface, so the architect, blind solver, judge and clue writer are identical: separate calls that share no context, and the solver still receives only the 16 uppercase words (and the theme's name on a [themed puzzle](#themed-puzzles)). Differences of the `claude-code` provider: a retried architect conversation is sent as one transcribed prompt instead of multi-turn messages; `maxTokens` is not enforced (the CLI has no flag for it); a reply that is not valid JSON for the schema is requested once more before the call counts as a failed attempt; the child process gets the parent environment minus every `CLAUDE*` variable except the login configuration (`CLAUDE_CONFIG_DIR`, `CLAUDE_CODE_OAUTH_TOKEN`, the Bedrock/Vertex/Foundry switches) and minus `ANTHROPIC_API_KEY`, so a run from inside a Claude Code session gets no session side effects and always bills the login. The `claude` executable must be on `PATH`; each call is killed after 10 minutes.
 
 ## Generate → review → publish
 
@@ -29,7 +29,8 @@ Both implement the same `StructuredCompletionProvider` interface, so the archite
 pnpm generate --count 5                    # hard puzzles (the default tier): puzzles/NNN.json + generation/NNN.meta.json + generation/runs/<run>.json
 pnpm generate --count 3 --difficulty easy  # a batch of one tier; ids keep counting across tiers (900-999 are ignored)
 pnpm generate --count 1 --tiles pictogram  # a pictogram special: every tile one emoji glyph with a Spanish label, always medium
-pnpm generate --theme navidad --date 2026-12-25  # an event puzzle: the daily one on that date
+pnpm generate --count 5 --from 2027-01-07  # the first five free days of that type from January 7 on (see Dates)
+pnpm generate --theme navidad --date 2026-12-25  # a themed puzzle, on the day you say
 pnpm generate --count 20 --replace-all     # escape hatch: replace every existing puzzle with this batch, numbered from 001
 pnpm write-clues                           # clues for committed puzzles that lack them (see Clues)
 pnpm publish-puzzles                       # git add puzzles/ generation/, commit "feat(puzzles): add puzzles NNN-NNN", push current branch
@@ -37,9 +38,9 @@ pnpm publish-puzzles                       # git add puzzles/ generation/, commi
 
 1. **Generate.** Each puzzle gets up to `--max-attempts` (default 3) architect attempts. A candidate is accepted only if it passes the deterministic validation (structure and [repeats](#no-repeats)), the blind solver does not find a defensible alternative complete solution, no category or expression is judged invalid, and the weighted score reaches `scoring.acceptance.minTotal`. Then its four [clues](#clues) are written. Rejected candidates are never written; the CLI exits non-zero if any puzzle failed and prints token usage and estimated cost for the batch.
 2. **Review.** Open the new `puzzles/NNN.json` files and play them (`pnpm dev` at the repo root, `/conexiones/rompecabezas/NNN`). `generation/NNN.meta.json` has every attempt: provider, prompts and model versions, the solver's report, reconciliation, judge verdict, scores, feedback sent back, usage, cost and latency. Delete a puzzle file and its meta file if you reject it by hand; never renumber.
-3. **Publish.** `pnpm publish-puzzles` stages only `puzzles/` and `generation/`, commits with the puzzle numbers and pushes the current branch (never force). It refuses on `main`, which takes changes only through a pull request: `git switch -c <name>` takes your new files along. It lists every file as `added`, `changed` or `deleted` first; `--dry-run` stops there. Open a pull request and merge it to deploy; the deploy gives the new puzzles their days (see [The daily rotation](#the-daily-rotation)).
+3. **Publish.** `pnpm publish-puzzles` stages only `puzzles/` and `generation/`, commits with the puzzle numbers and pushes the current branch (never force). It refuses on `main`, which takes changes only through a pull request: `git switch -c <name>` takes your new files along. It lists every file as `added`, `changed` or `deleted` first; `--dry-run` stops there. Open a pull request and merge it to deploy. Each puzzle opens on the date in its file, so merge before the first of them (see [Dates](#dates)).
 
-Other flags: `--difficulty easy|medium|hard` (one tier per batch, default `output.difficulty`); `--tiles text|pictogram` (default `output.tiles`; `pictogram` forces the medium tier and rejects any other `--difficulty`); `--theme`, `--date` and `--subject` (see [Event puzzles](#event-puzzles)); `--provider anthropic-sdk|claude-code|auto`; `--replace-all` and `--yes` (see [Adding and replacing](#adding-and-replacing)); `--dry-run` runs everything and writes nothing; `--mock` replays fixture responses with no API calls (implies `--dry-run`; fixtures are checked for repeats against each other, not against `puzzles/`); `--model`, `--architect-model`, `--solver-model`, `--judge-model` (the clue writer's model is in `config.json`, or `write-clues --model`), `--judge-mode always|on-uncertainty|never`; `--config <path>`.
+Other flags: `--difficulty easy|medium|hard` (one tier per batch, default `output.difficulty`); `--tiles text|pictogram` (default `output.tiles`; `pictogram` forces the medium tier and rejects any other `--difficulty`); `--from` and `--date` (see [Dates](#dates)); `--theme` and `--subject` (see [Themed puzzles](#themed-puzzles)); `--provider anthropic-sdk|claude-code|auto`; `--replace-all` and `--yes` (see [Adding and replacing](#adding-and-replacing)); `--dry-run` runs everything and writes nothing; `--mock` replays fixture responses with no API calls (implies `--dry-run`; fixtures are checked for repeats against each other, not against `puzzles/`); `--model`, `--architect-model`, `--solver-model`, `--judge-model` (the clue writer's model is in `config.json`, or `write-clues --model`), `--judge-mode always|on-uncertainty|never`; `--config <path>`.
 
 ## The game's rules
 
@@ -76,9 +77,37 @@ It only adds or replaces `clue` lines, refuses a file that changed while it was 
 
 A program cannot tell whether a clue helps. Read them with the board in front of you: true of all four entries, not better for another group, not the answer. Write a weak one again with `--group` and `--feedback`.
 
-## Event puzzles
+## Dates
 
-An event puzzle is about one theme, looks different in the archive, and is everybody's daily puzzle on its date. To make one for Christmas:
+Every puzzle has a `date`: the day it opens, at midnight where each player is ([why](../../docs/adr/0014-each-puzzle-has-its-date-and-opens-at-midnight.md)). A day has at most one puzzle of each type: `easy`, `medium`, `hard` and `pictogram`. A pictogram puzzle counts as `pictogram`, not as medium. Easy, medium and pictogram make a day complete; a hard one is extra.
+
+**New puzzles get theirs from `pnpm generate`,** once they are accepted:
+
+| Flags          | The day                                                                                                                                                 |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| none           | The first day from today on that has no puzzle of that type. The next puzzle of the batch takes the next one.                                           |
+| `--from <day>` | The same, starting on that day. It can be over: its puzzles open as soon as they are deployed.                                                          |
+| `--date <day>` | That day, for one puzzle. A day that already has one of that type is refused before any model call. `--count` may be left out; more than 1 is an error. |
+
+`--from` and the default skip the days kept for themes: the `days` in `src/data/themes.json`, now December 24, 25 and 31, January 1 and 6.
+
+**Puzzles that already exist get theirs from `pnpm schedule:puzzles`,** at the repo root:
+
+```sh
+pnpm schedule:puzzles                                # prints each day's puzzles and what is missing
+pnpm schedule:puzzles 37=2026-12-26 38=2026-12-31    # gives #37 and #38 these days, holidays included
+pnpm schedule:puzzles --write --from 2026-12-26      # gives every puzzle without a date the first free day of its type
+```
+
+It writes all the days or, when one of them is taken, impossible or belongs to a puzzle that has already opened, none. It never guesses the day of a themed puzzle. `pnpm validate:puzzles`, in `pnpm check`, fails while a puzzle has no date or a day has two of one type.
+
+Two runs of the same type at the same time see each other's puzzles in the same folder, but not in another branch. If both branches used a day, the check fails after the second one is rebased: take the new `date` out of its files and run `pnpm schedule:puzzles --write`.
+
+A day without puzzles shows the latest one before it, so a gap never leaves the site without a board.
+
+## Themed puzzles
+
+A themed puzzle shows its theme before the game starts and looks different in the archive. To make one for Christmas:
 
 ```sh
 git switch main && git pull                # the newest puzzles and their days
@@ -87,18 +116,15 @@ pnpm generate --theme navidad --date 2026-12-25 --difficulty medium --judge-mode
 pnpm publish-puzzles                       # after reviewing and playing it
 ```
 
-Merge it before the date starts. `pnpm schedule:puzzles` at the repo root shows the day it takes: `2026-12-25  #29  event, instead of #3`.
+Merge it before the date starts.
 
-| Flags                       | What you get                                                                                                                       |
-| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `--theme <id>`              | Puzzles about the theme, with its icon and tint. Without a date they are only in the archive, and are never the daily puzzle.      |
-| `--theme <id> --date <day>` | One event puzzle. `--count` may be left out; more than 1 is an error, and so is a day that is over or already has an event puzzle. |
-| `--subject "..."`           | Ordinary puzzles about a one-off subject. No styling, they join the daily rotation, and players are not told the subject.          |
-| `--theme` and `--subject`   | The subject narrows the theme: `--theme navidad --subject "solo las posadas"`.                                                     |
+| Flags                       | What you get                                                                                                                |
+| --------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `--theme <id> --date <day>` | One puzzle about the theme, with its icon and tint. A theme always needs its day. Puzzles of different types can share one. |
+| `--subject "..."`           | Ordinary puzzles about a one-off subject. No styling, days like any other, and players are not told the subject.            |
+| `--theme` and `--subject`   | The subject narrows the theme: `--theme navidad --date 2026-12-24 --subject "solo las posadas"`.                            |
 
-They combine with `--difficulty`, `--tiles pictogram`, `--mock`, `--dry-run` and `--replace-all`. A set made only of themed puzzles has no daily puzzle on ordinary days, so `--replace-all --theme` warns about it.
-
-**On its date** the event puzzle replaces that day's regular puzzle, from midnight to midnight where each player is. The regular puzzle loses that turn and stays in the archive; the days before and after do not move. The date lives in the puzzle file, not in `puzzles/rotation.json`, and themed puzzles never enter the rotation, so nobody gets Christmas in March. If it is deployed when its day has already started, that day's puzzle changes for everyone at that moment.
+They combine with `--difficulty`, `--tiles pictogram`, `--mock`, `--dry-run` and `--replace-all`.
 
 **The prompt.** `prompts/subject.v1.md` goes after the tier (and tiles) addendum. It asks for four groups that belong to the subject from clearly different angles, and for every word to be tested against every category: when all 16 words come from one world, a word fits a second group by accident more often. That is also why `--judge-mode always` is worth its cost here. The repeat checks apply as usual.
 
@@ -113,11 +139,12 @@ They combine with `--difficulty`, `--tiles pictogram`, `--mock`, `--dry-run` and
    	"name": "Día de Muertos",
    	"subject": "Día de Muertos as it is lived in Mexico: the ofrenda, ...",
    	"icon": "💀",
-   	"color": { "light": "#7e22ce", "dark": "#d8b4fe" }
+   	"color": { "light": "#7e22ce", "dark": "#d8b4fe" },
+   	"days": ["11-01", "11-02"]
    }
    ```
 
-   The key is what `--theme` takes: lowercase letters without accents, digits and hyphens. `name` is what players read. `subject` is the brief for the architect: name several different corners of the subject, because the four groups come from there. `icon` is one emoji; the app draws its flat Noto Emoji outline in `color`. `"ribbon": true` adds the thin gift ribbon.
+   The key is what `--theme` takes: lowercase letters without accents, digits and hyphens. `name` is what players read. `subject` is the brief for the architect: name several different corners of the subject, because the four groups come from there. `icon` is one emoji; the app draws its flat Noto Emoji outline in `color`. `days` are kept for the theme every year: they show its icon in the calendar, and no ordinary puzzle is put on them by itself. `"ribbon": true` adds the thin gift ribbon.
 
 2. Run `pnpm build:theme-icons` at the repo root, which cuts the outline into `src/data/theme-icons.json`.
 3. Run `pnpm check`: it fails if the icon is missing or the color is too faint to read in light or dark. Then look at the row with `pnpm dev` once a puzzle uses the theme.
@@ -126,12 +153,12 @@ They combine with `--difficulty`, `--tiles pictogram`, `--mock`, `--dry-run` and
 
 **Adding is the default.** A run continues after the highest number that has a puzzle or a meta file (900-999 ignored, gaps left alone) and creates files without ever overwriting one. If a file with that number appears while a puzzle is being generated, the puzzle takes the next free number and the log says so.
 
-**`--replace-all` swaps the whole set** for the new batch, numbered from 001. It combines with `--difficulty`, `--tiles`, `--theme`, `--date`, `--subject`, `--dry-run` and `--mock`.
+**`--replace-all` swaps the whole set** for the new batch, numbered from 001. It combines with `--difficulty`, `--tiles`, `--from`, `--subject`, `--dry-run` and `--mock`.
 
 1. It says how many puzzles will go and asks. `--yes` skips the question; without a terminal and without `--yes` it refuses.
 2. It refuses while `puzzles/` or `generation/` has uncommitted changes, because git is what brings the old set back.
 3. It generates into `.staging/<run>/` (gitignored, `paths.staging`). The set being replaced still counts as earlier puzzles, so the new one does not repeat it.
-4. Only when all `--count` puzzles are accepted does it remove the old puzzles and their meta files, move the new ones in and empty the daily schedule. Placeholders 900-999 and old run logs stay. To undo before publishing, from the repo root: `git restore puzzles generation && git clean -f puzzles generation`.
+4. Only when all `--count` puzzles are accepted does it remove the old puzzles and their meta files and move the new ones in. Placeholders 900-999 and old run logs stay. To undo before publishing, from the repo root: `git restore puzzles generation && git clean -f puzzles generation`.
 
 The batch runs to the end even when a puzzle fails. If any was not accepted, if an error or Ctrl-C cut the run short, or if the published files changed meanwhile, the old set stays as it was, the accepted puzzles stay in `.staging/<run>/`, and the command prints that path and exits non-zero. To go ahead with those anyway, from the repo root:
 
@@ -142,26 +169,7 @@ cp -R tools/puzzle-pipeline/.staging/<run>/{puzzles,generation} .
 
 Players keep their progress only on puzzles whose 16 words did not change; a replaced puzzle starts fresh under its old number.
 
-**Today's puzzle changes**, because the old one is gone. The daily puzzle starts over: #1 on the day the new set is deployed, #2 the next day, and so on.
-
-## The daily rotation
-
-`puzzles/rotation.json` decides each day's puzzle. An entry says: from this date, start at this puzzle, and these are the puzzles that joined. The app uses the last entry that has started and goes through every puzzle scheduled so far, over and over. Themed puzzles are never in it: an [event puzzle](#event-puzzles) covers its own date and the count goes on underneath, as if that day's regular puzzle had been played.
-
-**You never write it.** The deploy workflow does (`pnpm schedule:puzzles --write` at the repo root), because only the deploy knows the day the puzzles go live; a date chosen by `publish-puzzles` could be over by the time a pull request is merged. After the site is deployed, the workflow adds the new entry to `main` through a pull request that merges itself ([why](../../docs/adr/0011-main-takes-only-pull-requests.md)), so **run `git pull` on `main` before you generate or publish again.**
-
-- **Today and every past day stay as they were**, in every time zone, however late the deploy is.
-- **New puzzles start on the first date that has not begun anywhere in the world.** In Mexico that is two days after the deploy, or the next day when it runs before 3 a.m. They come in order, and then the whole set goes on from #1.
-- **Nothing cuts in.** If some puzzles have not had their first day yet, the new ones wait for them. Two batches close together play one after the other.
-
-| 20 puzzles (#9 to #28) deployed on | Until they start             | #9 to #28                 | After            |
-| ---------------------------------- | ---------------------------- | ------------------------- | ---------------- |
-| December 26, during the first turn | #4 to #8, December 26 to 30  | December 31 to January 19 | #1 on January 20 |
-| January 10, after the first turn   | #3 and #4, January 10 and 11 | January 12 to 31          | #1 on February 1 |
-
-`pnpm schedule:puzzles` at the repo root prints the calendar, including the days a deploy right now would give to puzzles that have none. `pnpm validate:puzzles` lists those puzzles and fails when the file is missing, names a puzzle that does not exist or has a theme, or does not add up.
-
-If only the workflow's `record` job fails, the site is fine but `main` does not know the new days. Choose **Re-run failed jobs** on that run before you deploy anything else: it records the days the site already has. Never **Re-run all jobs** there: it builds again and can give the puzzles other days, also ones already played. If `record` left a pull request open, merging that one by hand works too. If another deploy has run since, do neither: close the old pull request, whose days are out of date.
+**Every day changes**, because the old puzzles are gone. The new ones start today, or on the day `--from` says, as if no day had been taken.
 
 ## No repeats
 
@@ -233,4 +241,4 @@ pnpm typecheck   # tsc --noEmit
 pnpm lint:fix    # biome check --write
 ```
 
-Layout: `src/game.ts` (the only door to [the game's rules](#the-games-rules)), `src/commission.ts` (`--theme`, `--date`, `--subject`), `src/schema` (zod schemas and types), `src/validation` (text cleanup, structural checks, repeats), `src/generation` (architect and clue requests, feedback), `src/evaluation` (solver request, reconciliation, judge, scoring), `src/provider` (provider interface, Anthropic SDK and Claude Code implementations, provider selection, mock, pricing), `src/persistence`, `src/pipeline`, `src/cli`.
+Layout: `src/game.ts` (the only door to [the game's rules](#the-games-rules)), `src/commission.ts` (`--theme`, `--subject`), `src/days.ts` (`--from`, `--date`), `src/schema` (zod schemas and types), `src/validation` (text cleanup, structural checks, repeats), `src/generation` (architect and clue requests, feedback), `src/evaluation` (solver request, reconciliation, judge, scoring), `src/provider` (provider interface, Anthropic SDK and Claude Code implementations, provider selection, mock, pricing), `src/persistence`, `src/pipeline`, `src/cli`.

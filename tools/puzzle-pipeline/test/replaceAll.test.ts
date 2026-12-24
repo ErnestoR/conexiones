@@ -45,21 +45,15 @@ function git(dirs: TempDirs, ...args: string[]): string {
 
 let template: TempDirs;
 
-/** Four published puzzles with metadata and their daily schedule, one placeholder and one old run log, all committed. */
+/** Four published puzzles with metadata, one placeholder and one old run log, all committed. */
 beforeAll(async () => {
 	const dirs = await createTempDirs();
 	for (const id of [...OLD_IDS, 901]) {
-		await seedPuzzle(dirs.puzzlesDir, id, `old ${id}`);
+		await seedPuzzle(dirs.puzzlesDir, id, { notes: `old ${id}` });
 	}
 	for (const id of OLD_IDS) {
 		await seedMeta(dirs.generationDir, id);
 	}
-	await writeFile(
-		path.join(dirs.puzzlesDir, "rotation.json"),
-		JSON.stringify({
-			entries: [{ from: "2026-12-23", start: 1, puzzles: OLD_IDS }],
-		}),
-	);
 	await mkdir(path.join(dirs.generationDir, "runs"));
 	await writeFile(path.join(dirs.generationDir, "runs", "old.json"), "{}");
 	await writeFile(path.join(dirs.root, ".gitignore"), "staging/\n");
@@ -213,6 +207,7 @@ describe("runReplaceAll", () => {
 		);
 		const result = await runReplaceAll(testDeps(provider, config), plan, {
 			count,
+			days: { from: "2026-12-01" },
 			dryRun,
 		});
 		return { ...result, stagingRoot: plan.stagingRoot };
@@ -233,13 +228,13 @@ describe("runReplaceAll", () => {
 			"001.json",
 			"002.json",
 			"901.json",
-			"rotation.json",
 		]);
 		expect(after.puzzles["901.json"]).toBe(before.puzzles["901.json"]);
-		// No day is left from the old set; the next deploy starts the new one.
-		expect(JSON.parse(after.puzzles["rotation.json"] ?? "")).toEqual({
-			entries: [],
-		});
+		// The old set's days are free again: it is dated from the first one.
+		expect(result.batch.lines.map(({ date }) => date)).toEqual([
+			"2026-12-01",
+			"2026-12-02",
+		]);
 		expect(after.puzzles["001.json"]).not.toBe(before.puzzles["001.json"]);
 		expect(Object.keys(after.generation)).toEqual([
 			"001.meta.json",
@@ -292,7 +287,6 @@ describe("runReplaceAll", () => {
 			"generation/001.meta.json",
 			"generation/runs/new-run.json",
 			"puzzles/001.json",
-			"puzzles/rotation.json",
 		]);
 	});
 
@@ -353,7 +347,7 @@ describe("swapPublishedSet", () => {
 		const dirs = await publishedRepo();
 		const before = await publishedFiles(dirs);
 		const root = path.join(dirs.root, "staging", "broken");
-		await seedPuzzle(path.join(root, "puzzles"), 1, "new 1");
+		await seedPuzzle(path.join(root, "puzzles"), 1, { notes: "new 1" });
 		await seedMeta(path.join(root, "generation"), 1);
 		const line = (id: number) => ({
 			id,

@@ -446,7 +446,9 @@ describe("runBatch", () => {
 		const dirs = await createTempDirs();
 		await seedPuzzle(dirs.puzzlesDir, 1);
 		await seedPuzzle(dirs.puzzlesDir, 2);
-		await seedPuzzle(dirs.puzzlesDir, 901, "placeholder de desarrollo");
+		await seedPuzzle(dirs.puzzlesDir, 901, {
+			notes: "placeholder de desarrollo",
+		});
 		const provider = mock({});
 		const config = testConfig(dirs);
 		const batch = await runBatch(testDeps(provider, config), {
@@ -476,6 +478,7 @@ describe("runBatch", () => {
 			"id",
 			"language",
 			"difficulty",
+			"date",
 			"words",
 			"groups",
 			"misdirections",
@@ -725,6 +728,7 @@ describe("pictogram puzzles", () => {
 			"language",
 			"difficulty",
 			"tiles",
+			"date",
 			"words",
 			"groups",
 			"labels",

@@ -127,14 +127,13 @@ describe("what the game would refuse", () => {
 			const event = {
 				subject: "Christmas in Mexico.",
 				theme: { id: "navidad", name: "Navidad" },
-				date: "2030-12-25",
 			};
 			const batch = await runBatch(
 				testDeps(createFixtureProvider(tiles), {
 					...config,
 					commission: event,
 				}),
-				{ count: 1, dryRun: false },
+				{ count: 1, dryRun: false, days: { on: "2030-12-25" } },
 			);
 			expect(batch.totals.accepted).toBe(1);
 			const data: unknown = JSON.parse(
