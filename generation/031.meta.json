@@ -1,0 +1,642 @@
+{
+	"id": 31,
+	"createdAt": "2026-12-24T06:17:03.748Z",
+	"runId": "2026-12-24T06-14-42Z-g3vw",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": {
+			"text": "Día de Reyes (January 6) as it is lived in Mexico: the three kings and their journey, the letter and the presents, toys, the rosca and what it commits you to on Candelaria, the star, royalty, and the sayings of the day.",
+			"theme": "dia-de-reyes",
+			"date": "2027-01-06",
+			"promptVersion": "v1",
+			"promptSha256": "89e2e62e7fa1550d5d1eb290d902642c0bef008808934f7358f926ab76ba84be"
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 90.7,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 15830,
+			"cacheReadInputTokens": 11451,
+			"cacheCreationInputTokens": 13122
+		},
+		"costUsd": 0.423898,
+		"latencyMs": 141098
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T06:14:42.632Z",
+			"finishedAt": "2026-12-24T06:16:46.228Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 11646,
+					"cacheReadInputTokens": 4782,
+					"cacheCreationInputTokens": 4536
+				},
+				"costUsd": 0.270172,
+				"latencyMs": 103709,
+				"requestId": "318ff8c6-3c63-4eda-92c3-7b9b46cb5b16",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"Tornillo",
+					"Melchor",
+					"Cine",
+					"Bicicleta",
+					"Arturo",
+					"Foco",
+					"Belén",
+					"Tren",
+					"Tuerca",
+					"David",
+					"Baltasar",
+					"Carrito",
+					"Rock",
+					"Midas",
+					"Patineta",
+					"Frasco"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Juguetes con ruedas",
+						"mechanic": "Categoría semántica con un atributo concreto",
+						"words": [
+							"Bicicleta",
+							"Patineta",
+							"Carrito",
+							"Tren"
+						],
+						"explanation": "Clásicos de la cartita que llegan sobre ruedas: la bicicleta, la patineta, el carrito y el tren de juguete."
+					},
+					{
+						"difficulty": "green",
+						"category": "Reyes de relatos, mitos y tradiciones",
+						"mechanic": "Conjunto cultural: personajes con título de rey",
+						"words": [
+							"Melchor",
+							"Baltasar",
+							"Arturo",
+							"Midas"
+						],
+						"explanation": "Dos llegaron de Oriente, uno reunió a los caballeros de la Mesa Redonda y otro convertía en oro lo que tocaba. A todos se les llama «el rey…»."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Estrella de ___",
+						"mechanic": "Completar la expresión",
+						"words": [
+							"Belén",
+							"David",
+							"Cine",
+							"Rock"
+						],
+						"explanation": "Estrella de Belén, estrella de David, estrella de cine y estrella de rock. Solo la primera guio a los Reyes."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Tienen rosca (y no es de pan)",
+						"mechanic": "Doble sentido de «rosca»: el pan de Reyes y la espiral que permite enroscar",
+						"words": [
+							"Tornillo",
+							"Tuerca",
+							"Foco",
+							"Frasco"
+						],
+						"explanation": "Esta rosca no se parte ni esconde muñequito: es la espiral con la que se aprietan el tornillo y la tuerca, se pone el foco y se cierra el frasco."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "El viaje de los Reyes Magos",
+						"words": [
+							"Melchor",
+							"Baltasar",
+							"Belén"
+						],
+						"type": "near-miss",
+						"explanation": "El jugador buscará a Gaspar, pero no está. Belén completa «Estrella de ___» y los dos Reyes necesitan a otros reyes que no son magos."
+					},
+					{
+						"apparentCategory": "En el taller de bicicletas",
+						"words": [
+							"Bicicleta",
+							"Tornillo",
+							"Tuerca"
+						],
+						"type": "near-miss",
+						"explanation": "Falta una cuarta pieza o herramienta. La bicicleta es indispensable entre los juguetes con ruedas; el tornillo y la tuerca comparten la rosca."
+					},
+					{
+						"apparentCategory": "Mundo del espectáculo",
+						"words": [
+							"Cine",
+							"Rock",
+							"Foco"
+						],
+						"type": "near-miss",
+						"explanation": "Sugieren escenarios y luces, pero no hay una cuarta palabra. Cine y Rock son tipos de estrella; el foco se enrosca."
+					},
+					{
+						"apparentCategory": "Reyes famosos",
+						"words": [
+							"David",
+							"Melchor",
+							"Baltasar",
+							"Arturo"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro son reyes, pero al elegirlos Midas se queda sin grupo y «Estrella de ___» se queda con solo tres palabras."
+					},
+					{
+						"apparentCategory": "Nombres de persona",
+						"words": [
+							"Belén",
+							"David",
+							"Arturo",
+							"Baltasar"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro son nombres de pila, pero elegirlos deja incompletos tanto el grupo de los reyes como el de la estrella."
+					},
+					{
+						"apparentCategory": "Rey bíblico, nombre de persona o tipo de estrella",
+						"words": [
+							"David"
+						],
+						"type": "ambiguous",
+						"explanation": "También fue rey, pero ese grupo ya tiene sus cuatro integrantes y sin David no se completa «Estrella de ___»."
+					},
+					{
+						"apparentCategory": "Lugar del nacimiento, nombre de persona o tipo de estrella",
+						"words": [
+							"Belén"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece ir con Melchor y Baltasar, pero no es rey: su lugar está en «Estrella de Belén»."
+					},
+					{
+						"apparentCategory": "Luz de un escenario u objeto con rosca",
+						"words": [
+							"Foco"
+						],
+						"type": "ambiguous",
+						"explanation": "Su luz recuerda a la estrella y al espectáculo, pero lo que cuenta es la base que se enrosca."
+					},
+					{
+						"apparentCategory": "Juguete o vehículo del taller",
+						"words": [
+							"Bicicleta"
+						],
+						"type": "ambiguous",
+						"explanation": "Combina con tornillos y tuercas, pero sin ella los juguetes con ruedas se quedan en tres."
+					},
+					{
+						"apparentCategory": "Nombre común o rey legendario",
+						"words": [
+							"Arturo"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede pasar por un simple nombre de persona junto a Belén y David, hasta que se piensa en el rey de la Mesa Redonda."
+					},
+					{
+						"apparentCategory": "Un recipiente sin pareja",
+						"words": [
+							"Frasco"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece un envase suelto, sin relación con la ferretería. Hay que releer la palabra «rosca»: no el pan, sino la espiral donde cierra la tapa."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.92,
+					"editorialNotes": "Se probó cada palabra contra las cuatro categorías. Solo cuatro son juguetes con ruedas, así que ese grupo queda fijo. Tornillo, Tuerca, Foco y Frasco no completan «Estrella de ___» ni son reyes, por lo que también quedan juntos. El único cruce es David, que además fue rey: es un señuelo planeado, porque ningún otro rey completa «Estrella de ___» y Cine, Rock y Belén necesitan a David. Arturo también es el nombre de una estrella, pero se dice «la estrella Arturo», sin «de», así que no puede ocupar su lugar. La ausencia de Gaspar es intencional. Cada grupo recorre un ángulo distinto del día: los juguetes, los reyes, la estrella y la rosca. No se reutiliza ninguna palabra de la lista de puzzles anteriores."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": [],
+				"warnings": []
+			},
+			"boardSeed": "conexiones:31:1",
+			"board": [
+				"Carrito",
+				"Frasco",
+				"Cine",
+				"Baltasar",
+				"Tornillo",
+				"Bicicleta",
+				"Rock",
+				"Melchor",
+				"Belén",
+				"Arturo",
+				"Foco",
+				"David",
+				"Tuerca",
+				"Tren",
+				"Midas",
+				"Patineta"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1608,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 757
+				},
+				"costUsd": 0.038635,
+				"latencyMs": 12075,
+				"requestId": "3bf78e2c-44a4-4daf-bf60-b8536954daed",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"CARRITO",
+							"BICICLETA",
+							"TREN",
+							"PATINETA"
+						],
+						"category": "Juguetes que se piden a los Reyes Magos",
+						"explanation": "Los cuatro son juguetes con ruedas, regalos clásicos del Día de Reyes.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"BALTASAR",
+							"MELCHOR",
+							"ARTURO",
+							"MIDAS"
+						],
+						"category": "Reyes (magos, legendarios o míticos)",
+						"explanation": "Todos llevan el título de rey: el rey Baltasar, el rey Melchor, el rey Arturo y el rey Midas.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"FRASCO",
+							"TORNILLO",
+							"FOCO",
+							"TUERCA"
+						],
+						"category": "Cosas que se enroscan",
+						"explanation": "Todos tienen rosca y se cierran, colocan o aprietan girando; en el frasco, lo que se enrosca es la tapa.",
+						"confidence": 0.94,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"CINE",
+							"ROCK",
+							"BELÉN",
+							"DAVID"
+						],
+						"category": "Estrella de ___",
+						"explanation": "Estrella de cine, estrella de rock, estrella de Belén y estrella de David.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.96,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"BALTASAR",
+							"MELCHOR",
+							"ARTURO",
+							"DAVID",
+							"MIDAS"
+						],
+						"apparentCategory": "Reyes",
+						"whyRejected": "Hay cinco candidatos; DAVID (rey bíblico) se necesita para completar \"Estrella de ___\", que sin él solo tiene tres entradas."
+					},
+					{
+						"words": [
+							"BALTASAR",
+							"MELCHOR",
+							"BELÉN"
+						],
+						"apparentCategory": "Nacimiento / Reyes Magos",
+						"whyRejected": "Falta GASPAR y no hay una cuarta entrada clara; BELÉN pertenece a \"Estrella de ___\"."
+					},
+					{
+						"words": [
+							"BALTASAR",
+							"MELCHOR",
+							"ARTURO",
+							"DAVID",
+							"BELÉN"
+						],
+						"apparentCategory": "Nombres de pila",
+						"whyRejected": "Son cinco entradas y la categoría es demasiado amplia; impide completar los grupos de reyes y de estrellas."
+					},
+					{
+						"words": [
+							"TORNILLO",
+							"TUERCA",
+							"BICICLETA",
+							"TREN",
+							"CARRITO"
+						],
+						"apparentCategory": "Mecánica o piezas y vehículos",
+						"whyRejected": "Mezcla piezas con vehículos; no hay una regla única y precisa."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [
+					{
+						"words": [
+							"FRASCO",
+							"TORNILLO",
+							"FOCO",
+							"TUERCA"
+						],
+						"category": "Cosas que se enroscan",
+						"reason": "Leve inconsistencia, no invalida el grupo: en FRASCO se enrosca la tapa, no el frasco mismo. \"Cosas con rosca\" sería una regla más exacta para los cuatro."
+					}
+				],
+				"notes": "Partición única: DAVID es el cruce clave entre reyes y estrellas. FOCO es de uso mexicano y de parte de Latinoamérica (bombillo, ampolleta o bombita en otros países). El tema anticipa fácilmente los grupos de reyes y juguetes."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Juguetes con ruedas",
+						"solverCategory": "Juguetes que se piden a los Reyes Magos",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Reyes de relatos, mitos y tradiciones",
+						"solverCategory": "Reyes (magos, legendarios o míticos)",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Tienen rosca (y no es de pan)",
+						"solverCategory": "Cosas que se enroscan",
+						"solverConfidence": 0.94,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Estrella de ___",
+						"solverCategory": "Estrella de ___",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "invalid-category",
+						"difficulty": "purple",
+						"words": [
+							"FRASCO",
+							"TORNILLO",
+							"FOCO",
+							"TUERCA"
+						],
+						"reason": "Cosas que se enroscan: Leve inconsistencia, no invalida el grupo: en FRASCO se enrosca la tapa, no el frasco mismo. \"Cosas con rosca\" sería una regla más exacta para los cuatro."
+					}
+				],
+				"solverConfidence": 0.96,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 840,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 6563
+				},
+				"costUsd": 0.069746,
+				"latencyMs": 7796,
+				"requestId": "380937e5-d270-4b4e-9a5c-ae1d97fcb1e3",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 95,
+					"solutionUniqueness": 95,
+					"misdirectionQuality": 80,
+					"categoryOriginality": 86,
+					"difficultyProgression": 84,
+					"vocabularyAccessibility": 96
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Strong medium puzzle; keep all four groups. The partition is unique: DAVID is the only real crossover (kings / \\\"Estrella de ___\\\"), and it is locked because CINE, ROCK and BELÉN have no other fourth word and no other king completes the phrase. ARTURO is a star, but \\\"estrella de Arturo\\\" is not an idiomatic phrase, so it cannot swap in.\\n\\nPurple is valid as worded. The solver's flag applies to its own label (\\\"Cosas que se enroscan\\\"), not to the designer's \\\"Tienen rosca\\\": a FRASCO with a screw cap does have a rosca on its neck. It is the softest member because some jars have none. An optional swap is \\\"Botella\\\" or \\\"Tapón\\\", but neither is clearly better, so keeping FRASCO is fine. The double meaning of \\\"rosca\\\" ties the group to the subject very well.\\n\\nMinor points: (1) The interference centers on kings, names and BELÉN/DAVID. The hardware side is lightly defended, since TORNILLO and TUERCA pair at once and the BICICLETA workshop trio is mild. (2) The \\\"Mundo del espectáculo\\\" trio (CINE, ROCK, FOCO) is weak, because FOCO is not a strong show-business word. (3) \\\"Nombres de persona\\\" has five candidates (MELCHOR too), so describe it as a broad decoy rather than an exact four. (4) FOCO is Mexican and partly regional usage, acceptable in purple because the other three words carry the pattern. None of these requires a revision."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 95,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 80,
+					"categoryOriginality": 86,
+					"difficultyProgression": 84,
+					"vocabularyAccessibility": 96
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 90.7,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 14094,
+				"cacheReadInputTokens": 9004,
+				"cacheCreationInputTokens": 11856
+			},
+			"costUsd": 0.378553,
+			"latencyMs": 123580
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1736,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1266
+					},
+					"costUsd": 0.045345,
+					"latencyMs": 17518,
+					"requestId": "9d3ac44f-8c9e-4c27-bdc6-c0a349487a3f",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Recién desenvueltos, ya quieren salir a recorrer el patio."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Hay magia en sus historias, y al saludarlos toca hacer una reverencia."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Les falta algo delante, y para encontrarlo hay que mirar al cielo de noche."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Con todos funciona igual: a la derecha aprieta y a la izquierda afloja."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1736,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1266
+		},
+		"costUsd": 0.045345,
+		"latencyMs": 17518
+	}
+}
