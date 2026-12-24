@@ -1,0 +1,724 @@
+{
+	"id": 169,
+	"createdAt": "2026-12-24T21:25:33.624Z",
+	"runId": "2026-12-24T21-21-45Z-002r",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "fa1a5846b0c718ca8e4cec0bfe7b9cb80ab109f543ffd874c12c46be80b5e3d1"
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 89.4,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 25681,
+			"cacheReadInputTokens": 7811,
+			"cacheCreationInputTokens": 26667
+		},
+		"costUsd": 0.72855,
+		"latencyMs": 227804
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T21:21:45.794Z",
+			"finishedAt": "2026-12-24T21:25:18.873Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 18753,
+					"cacheReadInputTokens": 1142,
+					"cacheCreationInputTokens": 17146
+				},
+				"costUsd": 0.512464,
+				"latencyMs": 165434,
+				"requestId": "140d4dcd-4b16-4c4a-9de5-e63ae004dc5b",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"🛹",
+					"🏭",
+					"⛳",
+					"⏱",
+					"🌭",
+					"🏎",
+					"🪐",
+					"🕌",
+					"⛽",
+					"🛵",
+					"🏢",
+					"🍧",
+					"🏛",
+					"🛍",
+					"🛞",
+					"🚙"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Edificios",
+						"mechanic": "Categoría visual directa",
+						"words": [
+							"🏭",
+							"🏢",
+							"🏛",
+							"🕌"
+						],
+						"explanation": "Fábrica, oficinas, templo griego y mezquita: cuatro construcciones que se reconocen por su silueta."
+					},
+					{
+						"difficulty": "green",
+						"category": "En el autódromo",
+						"mechanic": "Elementos de un mismo contexto",
+						"words": [
+							"🏎",
+							"🛞",
+							"⏱",
+							"⛽"
+						],
+						"explanation": "En una carrera de autos hay un auto de carreras, llantas (o neumáticos) que se cambian en los pits, un cronómetro que mide cada vuelta y gasolina para llegar a la meta."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Carrito de ___",
+						"mechanic": "Completar una expresión con el nombre de la imagen",
+						"words": [
+							"⛳",
+							"🛍",
+							"🍧",
+							"🌭"
+						],
+						"explanation": "Carrito de golf, carrito de compras, carrito de raspados (o granizados) y carrito de hot dogs (o perros calientes)."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Terminan diciendo la NETA",
+						"mechanic": "Palabra escondida al final del nombre",
+						"words": [
+							"🚙",
+							"🛵",
+							"🛹",
+							"🪐"
+						],
+						"explanation": "Los cuatro nombres terminan en NETA, que en México significa «la verdad»: camioNETA, motoNETA, patiNETA y plaNETA."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Vehículos con ruedas",
+						"words": [
+							"🚙",
+							"🛵",
+							"🛹",
+							"🏎"
+						],
+						"type": "false-group",
+						"explanation": "Son cuatro vehículos con ruedas, pero el auto de carreras hace falta en el autódromo. Si se eligen juntos, el planeta se queda sin grupo."
+					},
+					{
+						"apparentCategory": "Vehículos con motor",
+						"words": [
+							"🚙",
+							"🛵",
+							"🏎"
+						],
+						"type": "near-miss",
+						"explanation": "Camioneta, motoneta y auto de carreras tienen motor, pero no hay un cuarto: la patineta se mueve con el pie."
+					},
+					{
+						"apparentCategory": "Cosas redondas",
+						"words": [
+							"🪐",
+							"🛞",
+							"⏱"
+						],
+						"type": "near-miss",
+						"explanation": "Planeta, llanta y cronómetro comparten la silueta circular, pero no hay una cuarta figura redonda en el tablero."
+					},
+					{
+						"apparentCategory": "En el mundo del deporte",
+						"words": [
+							"⛳",
+							"🏎",
+							"🛹",
+							"⏱"
+						],
+						"type": "red-herring",
+						"explanation": "Golf, automovilismo, patineta y cronómetro evocan el deporte, pero pertenecen a tres grupos distintos."
+					},
+					{
+						"apparentCategory": "Vehículos o autódromo",
+						"words": [
+							"🏎"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece ir con la camioneta y la motoneta, pero su lugar es la pista."
+					},
+					{
+						"apparentCategory": "Edificios o autódromo",
+						"words": [
+							"⛽"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede leerse como una gasolinera y colarse entre los edificios, pero aquí es la gasolina de la carrera."
+					},
+					{
+						"apparentCategory": "Deportes o carritos",
+						"words": [
+							"⛳"
+						],
+						"type": "ambiguous",
+						"explanation": "Sugiere un grupo de deportes, pero completa la expresión «carrito de golf»."
+					},
+					{
+						"apparentCategory": "Patineta: deporte, vehículo o palabra escondida",
+						"words": [
+							"🛹"
+						],
+						"type": "ambiguous",
+						"explanation": "Sirve como deporte y como vehículo, pero lo que cuenta es cómo termina su nombre."
+					},
+					{
+						"apparentCategory": "Camioneta: autódromo, vehículos o palabra escondida",
+						"words": [
+							"🚙"
+						],
+						"type": "ambiguous",
+						"explanation": "Usa llantas y gasolina, así que parece pariente del auto de carreras, pero su grupo depende de su nombre."
+					},
+					{
+						"apparentCategory": "Cosas del espacio",
+						"words": [
+							"🪐"
+						],
+						"type": "reinterpretation",
+						"explanation": "No importa que esté en el espacio: hay que decir su nombre y escuchar el final, plaNETA."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.88,
+					"editorialNotes": "El planeta es la clave: no es vehículo, edificio, objeto del autódromo ni complemento de «carrito de», y obliga a leer los nombres en lugar de las imágenes. La gasolina podría verse como gasolinera, pero si entra en Edificios sobra una construcción que no cabe en otro grupo. El único regionalismo que pide el juego es «neta», en morado, y el final compartido -NETA permite resolverlo sin conocer su significado. Si el raspado se lee como helado, el grupo azul sigue funcionando: «carrito de helados». Solo se repiten dos pictogramas de rompecabezas anteriores: planeta y hot dog."
+				},
+				"labels": [
+					{
+						"glyph": "🛹",
+						"label": "patineta"
+					},
+					{
+						"glyph": "🏭",
+						"label": "fábrica"
+					},
+					{
+						"glyph": "⛳",
+						"label": "golf"
+					},
+					{
+						"glyph": "⏱",
+						"label": "cronómetro"
+					},
+					{
+						"glyph": "🌭",
+						"label": "hot dog"
+					},
+					{
+						"glyph": "🏎",
+						"label": "auto de carreras"
+					},
+					{
+						"glyph": "🪐",
+						"label": "planeta"
+					},
+					{
+						"glyph": "🕌",
+						"label": "mezquita"
+					},
+					{
+						"glyph": "⛽",
+						"label": "gasolina"
+					},
+					{
+						"glyph": "🛵",
+						"label": "motoneta"
+					},
+					{
+						"glyph": "🏢",
+						"label": "oficinas"
+					},
+					{
+						"glyph": "🍧",
+						"label": "raspado"
+					},
+					{
+						"glyph": "🏛",
+						"label": "templo griego"
+					},
+					{
+						"glyph": "🛍",
+						"label": "compras"
+					},
+					{
+						"glyph": "🛞",
+						"label": "llanta"
+					},
+					{
+						"glyph": "🚙",
+						"label": "camioneta"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:169:1",
+			"board": [
+				"🛞",
+				"⛳",
+				"🛵",
+				"🛍",
+				"🏭",
+				"⏱",
+				"🕌",
+				"🌭",
+				"⛽",
+				"🍧",
+				"🚙",
+				"🪐",
+				"🏢",
+				"🛹",
+				"🏎",
+				"🏛"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 4337,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 767
+				},
+				"costUsd": 0.093295,
+				"latencyMs": 37314,
+				"requestId": "6ccecd4d-2176-4227-9367-240bfdccac9f",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🏭",
+							"🕌",
+							"🏢",
+							"🏛"
+						],
+						"category": "Edificios",
+						"explanation": "Fábrica, mezquita, edificio de oficinas y edificio clásico (museo, templo o banco): los cuatro son construcciones.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🛞",
+							"⏱",
+							"⛽",
+							"🏎"
+						],
+						"category": "Automovilismo / parada en pits",
+						"explanation": "Llanta, cronómetro, combustible y auto de carreras: elementos de una carrera de autos o de una parada en pits.",
+						"confidence": 0.93,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"⛳",
+							"🛍",
+							"🌭",
+							"🍧"
+						],
+						"category": "Carrito de ___",
+						"explanation": "Carrito de golf, carrito de compras, carrito de hot dogs y carrito de raspados.",
+						"confidence": 0.9,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"🛵",
+							"🚙",
+							"🛹",
+							"🪐"
+						],
+						"category": "Nombres que terminan en «-neta»",
+						"explanation": "Motoneta, camioneta, patineta y planeta: todos terminan en «neta», palabra que además es coloquial en México.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.94,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"🛵",
+							"🚙",
+							"🛹",
+							"🏎"
+						],
+						"apparentCategory": "Vehículos / medios de transporte con ruedas",
+						"whyRejected": "Deja a 🪐 sin grupo. Planeta solo encaja con motoneta, camioneta y patineta por la terminación «-neta», y 🏎 pasa a los pits."
+					},
+					{
+						"words": [
+							"🛞",
+							"⏱",
+							"⛽",
+							"⛳"
+						],
+						"apparentCategory": "Carreras, leyendo ⛳ como bandera",
+						"whyRejected": "⛳ es un banderín de golf, no una bandera de carreras. Además, 🏎 tendría que entrar en «carrito de ___», donde «carrito de carreras» es más débil que «carrito de golf»."
+					},
+					{
+						"words": [
+							"🛞",
+							"⛽",
+							"🚙",
+							"🏎"
+						],
+						"apparentCategory": "Autos y sus componentes",
+						"whyRejected": "🚙 (camioneta) es necesaria para completar «-neta», y ⏱ quedaría sin grupo."
+					},
+					{
+						"words": [
+							"🌭",
+							"🍧"
+						],
+						"apparentCategory": "Comida callejera",
+						"whyRejected": "Solo hay dos alimentos en el tablero. Lo que los une a ⛳ y 🛍 es el carrito."
+					},
+					{
+						"words": [
+							"🏭",
+							"🏢",
+							"🏛",
+							"⛽"
+						],
+						"apparentCategory": "Edificios o lugares de la ciudad, leyendo ⛽ como gasolinera",
+						"whyRejected": "🕌 solo puede ir con los edificios, y ⛽ muestra una bomba de gasolina que hace falta en el grupo de carreras."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "🛵",
+						"reason": "«Motoneta» es común en México y el Cono Sur, pero muchos jugadores dirán «moto» o «scooter», lo que oculta la terminación."
+					},
+					{
+						"word": "🚙",
+						"reason": "Puede leerse como «auto», «carro» o «SUV». «Camioneta» es natural en México, pero no es la única lectura."
+					},
+					{
+						"word": "🪐",
+						"reason": "Muchos dirán «Saturno» antes que «planeta»."
+					},
+					{
+						"word": "🍧",
+						"reason": "El nombre varía según el país: raspado, raspadilla, granizado, cholado o nieve."
+					}
+				],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "«Patineta», «motoneta» y «camioneta» son usos latinoamericanos; en España se diría «monopatín» y «escúter». En «carrito de ___», 🛍 debe leerse como «compras» y no como «bolsas», y ⛳ como «golf» y no como «bandera». 🏎 es el principal distractor, porque parece ir con los vehículos."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Edificios",
+						"solverCategory": "Edificios",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "En el autódromo",
+						"solverCategory": "Automovilismo / parada en pits",
+						"solverConfidence": 0.93,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Carrito de ___",
+						"solverCategory": "Carrito de ___",
+						"solverConfidence": 0.9,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Terminan diciendo la NETA",
+						"solverCategory": "Nombres que terminan en «-neta»",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"🛵"
+						],
+						"reason": "«Motoneta» es común en México y el Cono Sur, pero muchos jugadores dirán «moto» o «scooter», lo que oculta la terminación."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"🚙"
+						],
+						"reason": "Puede leerse como «auto», «carro» o «SUV». «Camioneta» es natural en México, pero no es la única lectura."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"🪐"
+						],
+						"reason": "Muchos dirán «Saturno» antes que «planeta»."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "blue",
+						"words": [
+							"🍧"
+						],
+						"reason": "El nombre varía según el país: raspado, raspadilla, granizado, cholado o nieve."
+					}
+				],
+				"solverConfidence": 0.94,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1120,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 7313
+				},
+				"costUsd": 0.081346,
+				"latencyMs": 10306,
+				"requestId": "5a3e68b7-7ed3-4c49-98b1-6879e0145312",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 95,
+					"misdirectionQuality": 80,
+					"categoryOriginality": 82,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 88
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Strong medium puzzle; keep all four groups. The blind solver recovered the exact partition with no alternative, and I found none that is defensible.\n\nPurple is the highlight. camioneta, motoneta, patineta and planeta all end cleanly in «neta», the rule fits in one short sentence, and 🪐 forces the shift from picture to name. The shared ending is solvable without knowing the Mexican slang.\n\nThe false group 🚙 🛵 🛹 🏎 (vehicles with wheels) is convincing and fails fairly, because it strands 🪐. Reading ⛽ as a gasolinera does not produce a second solution, since none of the four buildings fits elsewhere.\n\nBlue uses natural expressions: carrito de golf, de compras, de hot dogs, de raspados. It also survives regional names for 🍧 (granizado, helado).\n\nOptional refinements, none blocking:\n1. Yellow is almost isolated: only ⛽ interferes with it, and 🕌, 🏛, 🏢 and 🏭 pull toward no other group. A building that also tempts another group would spread the interference better.\n2. The \"Cosas redondas\" near-miss (🪐, 🛞, ⏱) is weak; players are more likely to be drawn to the car set 🚙, 🏎, 🛞, ⛽, which deserves to be declared as a misdirection.\n3. Some purple pictures have competing names: 🛵 may be read as «moto» or «scooter», 🚙 as «carro» or «auto», and 🪐 as «Saturno». This is acceptable in purple because 🛹 and the leftover 🪐 point to the rule, but the explanation should mention these alternative names.\n4. 🛍 is more literally «bolsas» than «compras». It works for «carrito de compras», but the explanation could note the reading."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 80,
+					"categoryOriginality": 82,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 88
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 89.4,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 24210,
+				"cacheReadInputTokens": 5364,
+				"cacheCreationInputTokens": 25226
+			},
+			"costUsd": 0.687105,
+			"latencyMs": 213054
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1471,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1441
+					},
+					"costUsd": 0.041445,
+					"latencyMs": 14750,
+					"requestId": "515d7778-ae4f-4da1-b9c8-0c9c60a10d79",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Sus puertas se abren para mucha gente, pero de su lugar no se mueven."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Checo Pérez los necesita a todos para subir al podio."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "A sus nombres les falta algo delante, y llega sobre rueditas."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Escucha sus nombres hasta el final: ninguno te va a mentir."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1471,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1441
+		},
+		"costUsd": 0.041445,
+		"latencyMs": 14750
+	}
+}
