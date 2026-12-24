@@ -1,0 +1,549 @@
+{
+	"id": 41,
+	"createdAt": "2026-12-24T17:28:14.312Z",
+	"runId": "2026-12-24T17-26-09Z-10s5",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 14649,
+			"cacheReadInputTokens": 8413,
+			"cacheCreationInputTokens": 7287
+		},
+		"costUsd": 0.352982,
+		"latencyMs": 124523
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T17:26:09.770Z",
+			"finishedAt": "2026-12-24T17:28:02.784Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 12078,
+					"cacheReadInputTokens": 3912,
+					"cacheCreationInputTokens": 5423
+				},
+				"costUsd": 0.285734,
+				"latencyMs": 101434,
+				"requestId": "6c9041e3-0e86-48dc-8b9a-a87b48aa351b",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"Clase",
+					"Madera",
+					"Grúa",
+					"Brazos",
+					"Ladrillo",
+					"Calle",
+					"Dama",
+					"Tierra",
+					"Plana",
+					"Fondo",
+					"Peón",
+					"Frontera",
+					"Cemento",
+					"Dedos",
+					"Fila",
+					"Puertas"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "En una obra en construcción",
+						"mechanic": "Categoría semántica",
+						"words": [
+							"Ladrillo",
+							"Cemento",
+							"Grúa",
+							"Peón"
+						],
+						"explanation": "Materiales, maquinaria y personal que encuentras en una obra: ladrillo, cemento, grúa y peón."
+					},
+					{
+						"difficulty": "green",
+						"category": "Se cruzan",
+						"mechanic": "Atributo compartido",
+						"words": [
+							"Brazos",
+							"Dedos",
+							"Calle",
+							"Frontera"
+						],
+						"explanation": "Te cruzas de brazos, cruzas los dedos para tener suerte, cruzas la calle y cruzas la frontera."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Primera ___",
+						"mechanic": "Completar la expresión",
+						"words": [
+							"Dama",
+							"Clase",
+							"Fila",
+							"Plana"
+						],
+						"explanation": "Primera dama, primera clase, primera fila y primera plana."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Tocar ___",
+						"mechanic": "Expresiones idiomáticas con un mismo verbo",
+						"words": [
+							"Madera",
+							"Fondo",
+							"Tierra",
+							"Puertas"
+						],
+						"explanation": "Tocar madera (para alejar la mala suerte), tocar fondo (llegar al peor momento), tocar tierra (como un huracán o un avión) y tocar puertas (buscar oportunidades)."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Para construir una casa",
+						"words": [
+							"Ladrillo",
+							"Cemento",
+							"Madera",
+							"Puertas"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro sirven para construir una casa, pero Madera y Puertas son indispensables para completar «Tocar ___»."
+					},
+					{
+						"apparentCategory": "Al viajar en avión",
+						"words": [
+							"Clase",
+							"Fila",
+							"Puertas"
+						],
+						"type": "near-miss",
+						"explanation": "La clase, la fila y las puertas de abordaje hacen pensar en un vuelo, pero no hay una cuarta palabra clara: Clase y Fila van con «Primera ___» y Puertas con «Tocar ___»."
+					},
+					{
+						"apparentCategory": "En el tráfico",
+						"words": [
+							"Calle",
+							"Grúa",
+							"Fila"
+						],
+						"type": "near-miss",
+						"explanation": "La calle, la grúa que se lleva los autos y la fila de coches sugieren tránsito, pero falta la cuarta y cada una pertenece a un grupo distinto."
+					},
+					{
+						"apparentCategory": "Piezas de ajedrez",
+						"words": [
+							"Peón",
+							"Dama"
+						],
+						"type": "red-herring",
+						"explanation": "Son dos piezas de ajedrez que invitan a buscar otras dos inexistentes: el peón trabaja en la obra y la dama es la primera."
+					},
+					{
+						"apparentCategory": "Ajedrez u obra",
+						"words": [
+							"Peón"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser la pieza de ajedrez o el trabajador de la construcción."
+					},
+					{
+						"apparentCategory": "Material de construcción o superstición",
+						"words": [
+							"Madera"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece un material más de la obra, pero aquí se toca para alejar la mala suerte."
+					},
+					{
+						"apparentCategory": "Tráfico u obra",
+						"words": [
+							"Grúa"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser la que remolca autos en la calle o la que levanta materiales en una construcción."
+					},
+					{
+						"apparentCategory": "Mapa, material de obra o aterrizaje",
+						"words": [
+							"Tierra"
+						],
+						"type": "ambiguous",
+						"explanation": "Sugiere geografía junto a Frontera, o material de obra junto a Cemento, pero completa «tocar tierra»."
+					},
+					{
+						"apparentCategory": "Adjetivo: lisa, sin relieve",
+						"words": [
+							"Plana"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece un adjetivo, e incluso forma «Tierra plana», pero debe leerse como sustantivo: la página de un periódico en «primera plana»."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "La obra en construcción atrae a Madera, Puertas y Tierra, que solo se liberan al descubrir «Tocar ___». Aunque esas tres podrían aparecer en una obra, ninguna otra palabra del tablero completa «Tocar ___» de forma natural, así que ese grupo queda fijo. Lo mismo ocurre con «Primera ___»: solo Dama, Clase, Fila y Plana forman expresiones hechas. Puertas también podría cruzarse, pero sacarla deja incompleto el grupo morado. No se encontró otra partición completa defendible. Todo el vocabulario es común en Latinoamérica y no hay regionalismos."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:41:1",
+			"board": [
+				"Tierra",
+				"Fila",
+				"Calle",
+				"Puertas",
+				"Grúa",
+				"Dama",
+				"Dedos",
+				"Fondo",
+				"Cemento",
+				"Clase",
+				"Peón",
+				"Madera",
+				"Brazos",
+				"Frontera",
+				"Plana",
+				"Ladrillo"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1500,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 733
+				},
+				"costUsd": 0.036283,
+				"latencyMs": 11562,
+				"requestId": "62070580-a8a9-419a-9392-54e45f88e26d",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"GRÚA",
+							"CEMENTO",
+							"PEÓN",
+							"LADRILLO"
+						],
+						"category": "En una obra de construcción",
+						"explanation": "Cosas y personas que se encuentran en una obra: máquina, materiales y trabajador.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"FILA",
+							"DAMA",
+							"CLASE",
+							"PLANA"
+						],
+						"category": "Primera ___",
+						"explanation": "Primera fila, primera dama, primera clase, primera plana.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"CALLE",
+							"DEDOS",
+							"BRAZOS",
+							"FRONTERA"
+						],
+						"category": "Cosas que se cruzan",
+						"explanation": "Cruzar la calle, los dedos, los brazos, la frontera.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"TIERRA",
+							"PUERTAS",
+							"FONDO",
+							"MADERA"
+						],
+						"category": "Tocar ___",
+						"explanation": "Tocar tierra, tocar puertas, tocar fondo, tocar madera.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"CEMENTO",
+							"LADRILLO",
+							"MADERA",
+							"TIERRA"
+						],
+						"apparentCategory": "Materiales de construcción o tipos de piso",
+						"whyRejected": "MADERA y TIERRA son necesarias para «Tocar ___»; además, GRÚA y PEÓN quedarían sin grupo."
+					},
+					{
+						"words": [
+							"DAMA",
+							"PEÓN",
+							"FILA"
+						],
+						"apparentCategory": "Ajedrez",
+						"whyRejected": "Solo hay dos piezas (DAMA y PEÓN); FILA es parte del tablero y no hay una cuarta entrada clara."
+					},
+					{
+						"words": [
+							"CALLE",
+							"FRONTERA",
+							"PUERTAS",
+							"BRAZOS"
+						],
+						"apparentCategory": "Cosas que se cruzan",
+						"whyRejected": "«Cruzar puertas» es posible, pero menos fijo que «cruzar los dedos»; PUERTAS hace falta en «Tocar ___»."
+					},
+					{
+						"words": [
+							"PUERTAS",
+							"BRAZOS",
+							"CALLE",
+							"FRONTERA"
+						],
+						"apparentCategory": "Cosas que se abren o se cierran",
+						"whyRejected": "Deja a DEDOS sin grupo, y «Tocar ___» se queda sin PUERTAS."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Tablero limpio, con solución aparentemente única. MADERA es el señuelo principal entre construcción y «Tocar ___». En el grupo de «cruzar», las expresiones llevan artículo (cruzar los dedos), mientras que en «Tocar ___» van sin él; es una diferencia menor. En España se dice más «llamar a la puerta», pero «tocar puertas» es natural en Latinoamérica."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "En una obra en construcción",
+						"solverCategory": "En una obra de construcción",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Primera ___",
+						"solverCategory": "Primera ___",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "green",
+						"category": "Se cruzan",
+						"solverCategory": "Cosas que se cruzan",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Tocar ___",
+						"solverCategory": "Tocar ___",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 13578,
+				"cacheReadInputTokens": 5966,
+				"cacheCreationInputTokens": 6156
+			},
+			"costUsd": 0.322017,
+			"latencyMs": 112996
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1071,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1131
+					},
+					"costUsd": 0.030965,
+					"latencyMs": 11527,
+					"requestId": "34578099-6601-415b-801b-7e2b875e6391",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Donde los encuentras hay cascos, polvo y mucho ruido desde temprano."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Haces lo mismo con todos, pero solo con dos llegas al otro lado."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Ponles delante lo que presume quien llega antes que nadie."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Les falta algo que también se le hace a un timbre o a una guitarra."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1071,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1131
+		},
+		"costUsd": 0.030965,
+		"latencyMs": 11527
+	}
+}

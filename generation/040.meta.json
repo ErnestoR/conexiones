@@ -1,0 +1,494 @@
+{
+	"id": 40,
+	"createdAt": "2026-12-24T17:26:06.987Z",
+	"runId": "2026-12-24T17-24-27Z-qzsf",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "3496486883b483e498301706d559c6a33b3530d6c7f498338d02b3ce2ae250fd"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 10,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 20
+			},
+			"misdirection": {
+				"nearMiss": 1,
+				"falseGroup": 0,
+				"ambiguous": 2,
+				"reinterpretation": 0,
+				"crossGroup": 1
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50,
+					"difficultyProgression": 60,
+					"vocabularyAccessibility": 70
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 11577,
+			"cacheReadInputTokens": 8714,
+			"cacheCreationInputTokens": 7096
+		},
+		"costUsd": 0.290075,
+		"latencyMs": 99899
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T17:24:27.068Z",
+			"finishedAt": "2026-12-24T17:25:50.407Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 8439,
+					"cacheReadInputTokens": 4213,
+					"cacheCreationInputTokens": 5304
+				},
+				"costUsd": 0.212063,
+				"latencyMs": 71690,
+				"requestId": "1744809c-4912-4123-918b-d002460ba637",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Tiburón",
+					"Dentista",
+					"Cerveza",
+					"Timbre",
+					"Abogado",
+					"Atún",
+					"Sirena",
+					"Gladiador",
+					"Refresco",
+					"Silbato",
+					"Encanto",
+					"Periodista",
+					"Alarma",
+					"Avatar",
+					"Cocinero",
+					"Pintura"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Profesiones",
+						"mechanic": "Categoría semántica directa",
+						"words": [
+							"Dentista",
+							"Abogado",
+							"Periodista",
+							"Cocinero"
+						],
+						"explanation": "Son trabajos comunes que ejercen las personas hoy en día."
+					},
+					{
+						"difficulty": "green",
+						"category": "Vienen en lata",
+						"mechanic": "Característica física compartida",
+						"words": [
+							"Atún",
+							"Cerveza",
+							"Refresco",
+							"Pintura"
+						],
+						"explanation": "Son productos que se compran enlatados: el atún, la cerveza, el refresco y también la pintura."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Avisan con sonido",
+						"mechanic": "Función compartida, con un segundo significado común",
+						"words": [
+							"Sirena",
+							"Alarma",
+							"Timbre",
+							"Silbato"
+						],
+						"explanation": "Todos suenan para avisar o llamar la atención. La sirena es la de la ambulancia, no la del mar."
+					},
+					{
+						"difficulty": "purple",
+						"category": "También son películas",
+						"mechanic": "Segundo significado común: títulos de cine muy conocidos",
+						"words": [
+							"Tiburón",
+							"Gladiador",
+							"Encanto",
+							"Avatar"
+						],
+						"explanation": "Son palabras de uso común y también títulos de películas muy famosas: Tiburón, Gladiador, Encanto y Avatar."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Viven en el mar",
+						"words": [
+							"Tiburón",
+							"Atún",
+							"Sirena"
+						],
+						"type": "near-miss",
+						"explanation": "Los tres hacen pensar en el mar, pero no hay un cuarto habitante marino. Cada uno pertenece a un grupo distinto: películas, latas y avisos sonoros."
+					},
+					{
+						"apparentCategory": "Profesiones",
+						"words": [
+							"Gladiador"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece un oficio de la antigua Roma, pero ya hay cuatro profesiones actuales, y las películas necesitan a Gladiador para completarse."
+					},
+					{
+						"apparentCategory": "También son películas",
+						"words": [
+							"Sirena"
+						],
+						"type": "ambiguous",
+						"explanation": "Recuerda a La Sirenita, pero ese no es el título exacto. Aquí es la sirena que suena, junto a la alarma, el timbre y el silbato."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "Las 16 palabras son cotidianas y ninguna aparece en la lista de palabras usadas. El trío marino (Tiburón, Atún, Sirena) se reparte entre tres grupos y no tiene cuarto miembro. Gladiador puede tentar como profesión, pero sin él solo quedan tres películas. Sirena puede recordar a La Sirenita, pero sin ella solo quedan tres avisos sonoros. Pintura es el miembro menos inmediato de las latas y no encaja en ningún otro grupo. No se encontró otra solución completa."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:40:1",
+			"board": [
+				"Timbre",
+				"Alarma",
+				"Pintura",
+				"Cocinero",
+				"Atún",
+				"Tiburón",
+				"Avatar",
+				"Dentista",
+				"Encanto",
+				"Periodista",
+				"Sirena",
+				"Refresco",
+				"Silbato",
+				"Abogado",
+				"Gladiador",
+				"Cerveza"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1463,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 748
+				},
+				"costUsd": 0.035663,
+				"latencyMs": 11630,
+				"requestId": "338b6c0d-4cf3-4f88-b504-1aa0edd1ee6c",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"COCINERO",
+							"DENTISTA",
+							"PERIODISTA",
+							"ABOGADO"
+						],
+						"category": "Profesiones",
+						"explanation": "Los cuatro son profesiones u oficios actuales.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"TIMBRE",
+							"ALARMA",
+							"SIRENA",
+							"SILBATO"
+						],
+						"category": "Cosas que suenan para avisar o alertar",
+						"explanation": "Los cuatro son dispositivos que emiten un sonido para llamar la atención.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"PINTURA",
+							"ATÚN",
+							"REFRESCO",
+							"CERVEZA"
+						],
+						"category": "Cosas que vienen en lata",
+						"explanation": "Los cuatro productos se venden comúnmente en lata.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"TIBURÓN",
+							"AVATAR",
+							"ENCANTO",
+							"GLADIADOR"
+						],
+						"category": "Títulos de películas",
+						"explanation": "Tiburón (Spielberg), Avatar (Cameron), Encanto (Disney) y Gladiador (Ridley Scott) son películas famosas de una sola palabra.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"ATÚN",
+							"TIBURÓN",
+							"SIRENA"
+						],
+						"apparentCategory": "Seres del mar",
+						"whyRejected": "Solo hay tres candidatos; no existe un cuarto en el tablero."
+					},
+					{
+						"words": [
+							"GLADIADOR",
+							"COCINERO",
+							"DENTISTA",
+							"PERIODISTA",
+							"ABOGADO"
+						],
+						"apparentCategory": "Ocupaciones",
+						"whyRejected": "Hay cinco candidatos; GLADIADOR es un oficio histórico y hace falta para completar el grupo de películas."
+					},
+					{
+						"words": [
+							"REFRESCO",
+							"CERVEZA"
+						],
+						"apparentCategory": "Bebidas",
+						"whyRejected": "Solo hay dos bebidas; ambas encajan con PINTURA y ATÚN como productos en lata."
+					},
+					{
+						"words": [
+							"SIRENA",
+							"ENCANTO"
+						],
+						"apparentCategory": "Magia, mitología o seducción",
+						"whyRejected": "Solo hay dos candidatos claros."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Partición aparentemente única. \"Gladiador\" es el título usado en Latinoamérica (en España, \"Gladiator\"). Todo el vocabulario es común en México y Latinoamérica."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Profesiones",
+						"solverCategory": "Profesiones",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Avisan con sonido",
+						"solverCategory": "Cosas que suenan para avisar o alertar",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "green",
+						"category": "Vienen en lata",
+						"solverCategory": "Cosas que vienen en lata",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "También son películas",
+						"solverCategory": "Títulos de películas",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 9902,
+				"cacheReadInputTokens": 6267,
+				"cacheCreationInputTokens": 6052
+			},
+			"costUsd": 0.247726,
+			"latencyMs": 83320
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1675,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1044
+					},
+					"costUsd": 0.042349,
+					"latencyMs": 16579,
+					"requestId": "d6cfecf9-9b5e-4854-a535-3c341cded254",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Aprendieron lo suyo con los años, y con eso pagan la renta."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Míralos en el estante de la tienda: lo que comparten está por fuera."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Cuando se oyen, dejas lo que estás haciendo y volteas."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Con la luz apagada y unas palomitas, cobran otro sentido."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1675,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1044
+		},
+		"costUsd": 0.042349,
+		"latencyMs": 16579
+	}
+}
