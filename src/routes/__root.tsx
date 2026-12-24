@@ -12,7 +12,11 @@ export const Route = createRootRoute({
 	head: () => ({
 		meta: [
 			{ charSet: "utf-8" },
-			{ name: "viewport", content: "width=device-width, initial-scale=1" },
+			{
+				name: "viewport",
+				// The page paints behind the notch and the home indicator; `styles.css` keeps its content clear of them.
+				content: "width=device-width, initial-scale=1, viewport-fit=cover",
+			},
 			{ title: "Conexiones" },
 			{
 				name: "description",
@@ -20,16 +24,7 @@ export const Route = createRootRoute({
 					"Agrupa 16 palabras en 4 grupos de 4. Un rompecabezas nuevo cada día.",
 			},
 			{ name: "color-scheme", content: "light dark" },
-			{
-				name: "theme-color",
-				content: "#fafaf9",
-				media: "(prefers-color-scheme: light)",
-			},
-			{
-				name: "theme-color",
-				content: "#1c1917",
-				media: "(prefers-color-scheme: dark)",
-			},
+			{ name: "apple-mobile-web-app-title", content: "Conexiones" },
 		],
 		links: [
 			{ rel: "stylesheet", href: appCss },
@@ -37,6 +32,14 @@ export const Route = createRootRoute({
 				rel: "icon",
 				type: "image/svg+xml",
 				href: `${import.meta.env.BASE_URL}favicon.svg`,
+			},
+			{
+				rel: "apple-touch-icon",
+				href: `${import.meta.env.BASE_URL}icons/apple-touch-icon.png`,
+			},
+			{
+				rel: "manifest",
+				href: `${import.meta.env.BASE_URL}manifest.webmanifest`,
 			},
 		],
 	}),
@@ -63,8 +66,19 @@ function RootDocument({ children }: { children: ReactNode }) {
 		<html lang="es">
 			<head>
 				<HeadContent />
+				{/* Not in `head()`, which keeps only one tag per name. */}
+				<meta
+					content="#fafaf9"
+					media="(prefers-color-scheme: light)"
+					name="theme-color"
+				/>
+				<meta
+					content="#1c1917"
+					media="(prefers-color-scheme: dark)"
+					name="theme-color"
+				/>
 			</head>
-			<body className="min-h-dvh bg-stone-50 text-stone-900 antialiased dark:bg-stone-900 dark:text-stone-100">
+			<body className="safe-p-0 min-h-dvh bg-stone-50 text-stone-900 antialiased dark:bg-stone-900 dark:text-stone-100">
 				{children}
 				<Scripts />
 			</body>

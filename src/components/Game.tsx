@@ -371,7 +371,10 @@ export function Game({ puzzle, heading }: GameProps) {
 				left={mistakesLeft(state)}
 			/>
 			{/* Tips open below the controls, so no button moves under the player's finger. */}
-			<div className="scroll-mb-4" ref={tipPanel}>
+			<div
+				className="scroll-mb-[max(1rem,env(safe-area-inset-bottom))]"
+				ref={tipPanel}
+			>
 				<Controls
 					canDeselect={state.selected.length > 0}
 					canSubmit={state.selected.length === GROUP_SIZE}

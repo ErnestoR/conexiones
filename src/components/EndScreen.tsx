@@ -87,11 +87,11 @@ export function EndScreen({
 	onClose,
 }: EndScreenProps) {
 	return (
-		<div className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-4 sm:items-center">
+		<div className="safe-p-4 fixed inset-0 z-50 flex items-end justify-center bg-black/50 sm:items-center">
 			<section
 				aria-labelledby="end-title"
 				aria-modal="true"
-				className="animate-pop relative max-h-[92dvh] w-full max-w-sm overflow-y-auto rounded-2xl bg-stone-50 p-6 text-center shadow-xl motion-reduce:animate-none dark:bg-stone-900"
+				className="animate-pop relative max-h-[min(92dvh,100%)] w-full max-w-sm overflow-y-auto rounded-2xl bg-stone-50 p-6 text-center shadow-xl motion-reduce:animate-none dark:bg-stone-900"
 				role="dialog"
 			>
 				<SoundSwitch

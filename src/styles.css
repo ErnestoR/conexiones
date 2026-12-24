@@ -49,6 +49,17 @@
 	}
 }
 
+/* `standalone:`: inside the installed app, not in a browser tab. */
+@custom-variant standalone (@media (display-mode: standalone));
+
+/* `safe-p-4`: padding of at least that much, and enough to clear the notch and the home indicator. */
+@utility safe-p-* {
+	padding-top: max(--spacing(--value(integer)), env(safe-area-inset-top));
+	padding-right: max(--spacing(--value(integer)), env(safe-area-inset-right));
+	padding-bottom: max(--spacing(--value(integer)), env(safe-area-inset-bottom));
+	padding-left: max(--spacing(--value(integer)), env(safe-area-inset-left));
+}
+
 /* An inline Noto Emoji icon at text size: dark backgrounds eat into its thin strokes, so there they are drawn a little thicker (in font units). */
 @utility icon-bold {
 	@variant dark {
