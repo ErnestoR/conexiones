@@ -142,6 +142,7 @@ export const PipelineConfigSchema = z.object({
 		architect: RoleConfigSchema,
 		solver: RoleConfigSchema,
 		judge: JudgeConfigSchema,
+		clues: RoleConfigSchema,
 	}),
 	scoring: ScoringConfigSchema,
 	pricing: z.record(z.string(), ModelPricingSchema),
@@ -261,6 +262,10 @@ export function resolveConfig(
 			model:
 				overrides.judgeModel ?? overrides.model ?? config.roles.judge.model,
 			mode: overrides.judgeMode ?? config.roles.judge.mode,
+		},
+		clues: {
+			...config.roles.clues,
+			model: overrides.model ?? config.roles.clues.model,
 		},
 	};
 	const tiles = overrides.tiles ?? config.output.tiles;

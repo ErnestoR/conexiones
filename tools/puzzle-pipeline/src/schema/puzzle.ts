@@ -93,6 +93,12 @@ export function architectOutputSchema(
 		: ArchitectOutputSchema;
 }
 
+/** A group of a puzzle file. The clue comes after the puzzle is accepted (see `writeClues`), so a candidate has none, and neither do old files until `pnpm write-clues`. */
+export const PuzzleGroupSchema = GroupSchema.extend({
+	clue: z.string().optional(),
+});
+export type PuzzleGroup = z.infer<typeof PuzzleGroupSchema>;
+
 /**
  * The persisted, player-facing puzzle file (`puzzles/NNN.json`); `difficulty`
  * is the tier the pipeline stamped, whatever the architect echoed. A file
@@ -103,6 +109,7 @@ export function architectOutputSchema(
 export const PuzzleSchema = ArchitectOutputSchema.extend({
 	id: z.number().int().nonnegative(),
 	difficulty: DifficultyTierSchema,
+	groups: z.array(PuzzleGroupSchema),
 	tiles: TileKindSchema.default("text"),
 	theme: z.string().optional(),
 	date: z.string().optional(),

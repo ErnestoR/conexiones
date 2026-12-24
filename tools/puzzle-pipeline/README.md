@@ -1,6 +1,6 @@
 # Puzzle pipeline
 
-Generates Conexiones puzzles with Claude in two independent passes and publishes only what survives review: architect → deterministic validation → blind solver → reconciliation → (editorial judge) → weighted scoring → feedback retries. Design notes and trade-offs: [PLAN.md](./PLAN.md).
+Generates Conexiones puzzles with Claude in two independent passes and publishes only what survives review: architect → deterministic validation → blind solver → reconciliation → (editorial judge) → weighted scoring → feedback retries → clues for the accepted puzzle. Design notes and trade-offs: [PLAN.md](./PLAN.md).
 
 ## Setup
 
@@ -18,7 +18,7 @@ No API key is needed when Claude Code is signed in on this machine (`claude auth
 | `claude-code`   | One headless `claude -p` subprocess per call, on the user's Claude Code login (plan usage, no key). `--json-schema` enforces the same JSON schema as the SDK path, `--tools ""` leaves the model no tools, and settings files, hooks, MCP servers and skills are disabled. Usage and the cost estimate come from the CLI's result envelope (list prices, informative on a plan). | `auto` without a key, or `--provider claude-code` |
 | `anthropic-sdk` | `@anthropic-ai/sdk` `messages.parse` with `zodOutputFormat`, billed to `ANTHROPIC_API_KEY`.                                                                                                                                                                                                                                                                                      | `auto` with a key, or `--provider anthropic-sdk`  |
 
-Both implement the same `StructuredCompletionProvider` interface, so the architect, blind solver and judge are identical: three separate calls that share no context, and the solver still receives only the 16 uppercase words (and the theme's name on an [event puzzle](#event-puzzles)). Differences of the `claude-code` provider: a retried architect conversation is sent as one transcribed prompt instead of multi-turn messages; `maxTokens` is not enforced (the CLI has no flag for it); a reply that is not valid JSON for the schema is requested once more before the call counts as a failed attempt; the child process gets the parent environment minus every `CLAUDE*` variable except the login configuration (`CLAUDE_CONFIG_DIR`, `CLAUDE_CODE_OAUTH_TOKEN`, the Bedrock/Vertex/Foundry switches) and minus `ANTHROPIC_API_KEY`, so a run from inside a Claude Code session gets no session side effects and always bills the login. The `claude` executable must be on `PATH`; each call is killed after 10 minutes.
+Both implement the same `StructuredCompletionProvider` interface, so the architect, blind solver, judge and clue writer are identical: separate calls that share no context, and the solver still receives only the 16 uppercase words (and the theme's name on an [event puzzle](#event-puzzles)). Differences of the `claude-code` provider: a retried architect conversation is sent as one transcribed prompt instead of multi-turn messages; `maxTokens` is not enforced (the CLI has no flag for it); a reply that is not valid JSON for the schema is requested once more before the call counts as a failed attempt; the child process gets the parent environment minus every `CLAUDE*` variable except the login configuration (`CLAUDE_CONFIG_DIR`, `CLAUDE_CODE_OAUTH_TOKEN`, the Bedrock/Vertex/Foundry switches) and minus `ANTHROPIC_API_KEY`, so a run from inside a Claude Code session gets no session side effects and always bills the login. The `claude` executable must be on `PATH`; each call is killed after 10 minutes.
 
 ## Generate → review → publish
 
@@ -28,14 +28,39 @@ pnpm generate --count 3 --difficulty easy  # a batch of one tier; ids keep count
 pnpm generate --count 1 --tiles pictogram  # a pictogram special: every tile one emoji glyph with a Spanish label, always medium
 pnpm generate --theme navidad --date 2026-12-25  # an event puzzle: the daily one on that date
 pnpm generate --count 20 --replace-all     # escape hatch: replace every existing puzzle with this batch, numbered from 001
+pnpm write-clues                           # clues for committed puzzles that lack them (see Clues)
 pnpm publish-puzzles                       # git add puzzles/ generation/, commit "feat(puzzles): add puzzles NNN-NNN", push current branch
 ```
 
-1. **Generate.** Each puzzle gets up to `--max-attempts` (default 3) architect attempts. A candidate is accepted only if it passes the deterministic validation (structure and [repeats](#no-repeats)), the blind solver does not find a defensible alternative complete solution, no category or expression is judged invalid, and the weighted score reaches `scoring.acceptance.minTotal`. Rejected candidates are never written; the CLI exits non-zero if any puzzle failed and prints token usage and estimated cost for the batch.
+1. **Generate.** Each puzzle gets up to `--max-attempts` (default 3) architect attempts. A candidate is accepted only if it passes the deterministic validation (structure and [repeats](#no-repeats)), the blind solver does not find a defensible alternative complete solution, no category or expression is judged invalid, and the weighted score reaches `scoring.acceptance.minTotal`. Then its four [clues](#clues) are written. Rejected candidates are never written; the CLI exits non-zero if any puzzle failed and prints token usage and estimated cost for the batch.
 2. **Review.** Open the new `puzzles/NNN.json` files and play them (`pnpm dev` at the repo root, `/conexiones/rompecabezas/NNN`). `generation/NNN.meta.json` has every attempt: provider, prompts and model versions, the solver's report, reconciliation, judge verdict, scores, feedback sent back, usage, cost and latency. Delete a puzzle file and its meta file if you reject it by hand; never renumber.
 3. **Publish.** `pnpm publish-puzzles` stages only `puzzles/` and `generation/`, commits with the puzzle numbers and pushes the current branch (never force). It lists every file as `added`, `changed` or `deleted` first; `--dry-run` stops there. Merge to `main` to deploy; the deploy gives the new puzzles their days (see [The daily rotation](#the-daily-rotation)).
 
-Other flags: `--difficulty easy|medium|hard` (one tier per batch, default `output.difficulty`); `--tiles text|pictogram` (default `output.tiles`; `pictogram` forces the medium tier and rejects any other `--difficulty`); `--theme`, `--date` and `--subject` (see [Event puzzles](#event-puzzles)); `--provider anthropic-sdk|claude-code|auto`; `--replace-all` and `--yes` (see [Adding and replacing](#adding-and-replacing)); `--dry-run` runs everything and writes nothing; `--mock` replays fixture responses with no API calls (implies `--dry-run`; fixtures are checked for repeats against each other, not against `puzzles/`); `--model`, `--architect-model`, `--solver-model`, `--judge-model`, `--judge-mode always|on-uncertainty|never`; `--config <path>`.
+Other flags: `--difficulty easy|medium|hard` (one tier per batch, default `output.difficulty`); `--tiles text|pictogram` (default `output.tiles`; `pictogram` forces the medium tier and rejects any other `--difficulty`); `--theme`, `--date` and `--subject` (see [Event puzzles](#event-puzzles)); `--provider anthropic-sdk|claude-code|auto`; `--replace-all` and `--yes` (see [Adding and replacing](#adding-and-replacing)); `--dry-run` runs everything and writes nothing; `--mock` replays fixture responses with no API calls (implies `--dry-run`; fixtures are checked for repeats against each other, not against `puzzles/`); `--model`, `--architect-model`, `--solver-model`, `--judge-model` (the clue writer's model is in `config.json`, or `write-clues --model`), `--judge-mode always|on-uncertainty|never`; `--config <path>`.
+
+## Clues
+
+A player who is stuck has three tips: a written clue, two words that go together, and the category. The last two come from the puzzle; the clue is `groups[].clue`, one short sentence per group, because the first tip can land on any of them.
+
+**On new puzzles** `generate` asks for them once the puzzle is accepted, in a call of its own (role `clues`, `prompts/clues.vN.md`) that sees the whole solution. The blind solver and the judge have finished by then, so no clue can reach them. If the clues still break a rule after `--max-attempts` calls, the puzzle is not published and the run says `clues-not-written`.
+
+**On committed puzzles** `pnpm write-clues` fills in the missing ones:
+
+```sh
+pnpm write-clues                           # every real puzzle that lacks a clue; the others cost no call
+pnpm write-clues --puzzle 12 --puzzle 13   # only these
+pnpm write-clues --puzzle 12 --group green --feedback "It also fits the blue group."   # write one again
+```
+
+It only adds or replaces `clue` lines, refuses a file that changed while it was working, and can be run again at any time. It takes `--max-attempts`, `--model`, `--provider` and `--dry-run` too. It never prints a clue, because the clues are spoilers. Each run leaves `generation/runs/<run>-clues.json` with the clues, the rejected ones, the prompt version, usage and cost.
+
+**The rules** are in `src/data/clues.ts` at the repo root, the same code that `pnpm validate:puzzles` runs. A clue has at most 90 characters and contains neither an entry of its group (its name, on a pictogram) nor a meaningful word of its category, also in the plural, in the other gender or as another word of the same family. A broken rule goes back to the writer with the word to avoid:
+
+```
+- yellow: the clue "Los usas en la cocina." says "cocina", which gives away the category "Cosas de cocina".
+```
+
+A program cannot tell whether a clue helps. Read them with the board in front of you: true of all four entries, not better for another group, not the answer. Write a weak one again with `--group` and `--feedback`.
 
 ## Event puzzles
 
@@ -174,7 +199,7 @@ A text run rejects any entry that contains a pictogram (`pictogram-in-text`): pu
 | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `batchSize`, `maxAttempts`                    | Defaults for `--count` and `--max-attempts`                                                                                                                                                 |
 | `provider`                                    | `auto` (default: SDK when `ANTHROPIC_API_KEY` is set, otherwise Claude Code), `anthropic-sdk` or `claude-code`; `--provider` overrides                                                      |
-| `roles.<architect\|solver\|judge>`            | `model`, `effort`, `maxTokens`, `promptVersion` (file `prompts/<role>.<version>.md`); judge also has `mode`                                                                                 |
+| `roles.<architect\|solver\|judge\|clues>`     | `model`, `effort`, `maxTokens`, `promptVersion` (file `prompts/<role>.<version>.md`); judge also has `mode`                                                                                 |
 | `output.difficulty`, `tiers.<tier>`           | Default tier for `--difficulty`; per tier, `promptVersion` of the addendum and an optional partial `scoring` merged over the base                                                           |
 | `output.tiles`, `tiles.pictogram`             | Default kind for `--tiles` (`text`); `promptVersion` of the pictogram addendum `prompts/tiles.pictogram.<version>.md`                                                                       |
 | `subject.promptVersion`, `paths.themes`       | Version of `prompts/subject.<version>.md`; the app's theme list (`src/data/themes.json`), where `--theme` finds a theme's name and subject                                                  |
@@ -196,4 +221,4 @@ pnpm typecheck   # tsc --noEmit
 pnpm lint:fix    # biome check --write
 ```
 
-Layout: `src/commission.ts` (`--theme`, `--date`, `--subject`), `src/schema` (zod schemas and types), `src/validation` (normalization, structural checks, repeats), `src/generation` (architect request, feedback), `src/evaluation` (solver request, reconciliation, judge, scoring), `src/provider` (provider interface, Anthropic SDK and Claude Code implementations, provider selection, mock, pricing), `src/persistence`, `src/pipeline`, `src/cli`.
+Layout: `src/commission.ts` (`--theme`, `--date`, `--subject`), `src/schema` (zod schemas and types), `src/validation` (normalization, structural checks, repeats), `src/generation` (architect and clue requests, feedback), `src/evaluation` (solver request, reconciliation, judge, scoring), `src/provider` (provider interface, Anthropic SDK and Claude Code implementations, provider selection, mock, pricing), `src/persistence`, `src/pipeline`, `src/cli`.

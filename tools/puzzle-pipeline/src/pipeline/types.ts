@@ -2,9 +2,11 @@ import type { ScoringConfig } from "../config.js";
 import type { ReconciliationResult } from "../evaluation/reconcile.js";
 import type { EditorialScore } from "../evaluation/scoring.js";
 import type { Effort, ProviderRole, TokenUsage } from "../provider/types.js";
+import type { ClueOutput } from "../schema/clues.js";
 import type { JudgeOutput } from "../schema/judge.js";
 import type {
 	ArchitectOutput,
+	Difficulty,
 	DifficultyTier,
 	Puzzle,
 	TileKind,
@@ -37,6 +39,28 @@ export interface CallMeta {
 	requestId: string | null;
 	stopReason: string | null;
 	error: ErrorInfo | null;
+}
+
+/** A clue the rules in the app's `src/data/clues.ts` turned down, and why. */
+export interface RejectedClue {
+	difficulty: Difficulty;
+	clue: string;
+	issues: string[];
+}
+
+/** One call to the clue writer: what it answered and what was wrong with it. */
+export interface ClueRound {
+	call: CallMeta;
+	clues: ClueOutput["clues"];
+	rejected: RejectedClue[];
+}
+
+/** Everything it took to write a puzzle's clues. */
+export interface ClueWriting {
+	rounds: ClueRound[];
+	usage: TokenUsage;
+	costUsd: number | null;
+	latencyMs: number;
 }
 
 export type AttemptDecision =
@@ -123,15 +147,22 @@ export interface PuzzleGenerationMeta {
 	config: GenerationConfigSnapshot;
 	summary: GenerationSummary;
 	attempts: AttemptRecord[];
+	/** The calls that wrote the clues, after the last attempt was accepted. */
+	clues: ClueWriting;
 }
 
 export interface PuzzleFailure {
 	id: number;
-	reason: "max-attempts-exhausted" | "fatal-provider-error";
+	reason:
+		| "max-attempts-exhausted"
+		| "clues-not-written"
+		| "fatal-provider-error";
 	fatal: boolean;
 	rejectionReasons: string[];
 	summary: GenerationSummary;
 	attempts: AttemptRecord[];
+	/** Null unless a puzzle was accepted and its clues failed. */
+	clues: ClueWriting | null;
 }
 
 export type PuzzleGenerationResult =
@@ -164,6 +195,30 @@ export interface RunLog {
 	failures: PuzzleFailure[];
 	totals: {
 		accepted: number;
+		failed: number;
+		usage: TokenUsage;
+		costUsd: number | null;
+		latencyMs: number;
+	};
+}
+
+/** `generation/runs/<runId>.json` of a `pnpm write-clues` that made at least one call. */
+export interface ClueRunLog {
+	runId: string;
+	startedAt: string;
+	finishedAt: string;
+	provider: string;
+	/** What the editor asked for, on a run that writes one clue again. */
+	feedback: { difficulty: Difficulty; feedback: string } | null;
+	results: ({
+		id: number;
+		ok: boolean;
+		groups: Difficulty[];
+		reasons: string[];
+	} & ClueWriting)[];
+	totals: {
+		/** Clues, not puzzles. */
+		written: number;
 		failed: number;
 		usage: TokenUsage;
 		costUsd: number | null;
