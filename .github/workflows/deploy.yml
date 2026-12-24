@@ -47,29 +47,44 @@ jobs:
       - id: deployment
         uses: actions/deploy-pages@v5
 
-  # Commits the schedule that was just deployed. Only after the deploy, so a
+  # Records the schedule that was just deployed. Only after the deploy, so a
   # failed one leaves no date behind and the next attempt picks a fresh one. If
-  # this job fails, re-run it before deploying anything else. A push made with
-  # the workflow's own token starts no new run.
+  # this job fails, re-run it before deploying anything else. main takes changes
+  # only through a pull request, from this job too: docs/adr/0011-main-takes-only-pull-requests.md.
+  # A merge made with the workflow's own token starts no new run.
   record:
     needs: [site, deploy]
     if: needs.site.outputs.rotation != ''
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      pull-requests: write
     steps:
       - uses: actions/checkout@v7
         with:
           ref: ${{ needs.site.outputs.commit }}
           fetch-depth: 0
-      - name: Record the schedule on main
+      # [skip ci]: the checks of a workflow's pull request wait for somebody to approve them.
+      - name: Record the schedule on main, through a pull request
         env:
+          BRANCH: schedule-${{ github.run_id }}
+          GH_TOKEN: ${{ github.token }}
           ROTATION: ${{ needs.site.outputs.rotation }}
+          TITLE: "chore(puzzles): schedule the new puzzles"
         run: |
           printf '%s\n' "$ROTATION" > puzzles/rotation.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore(puzzles): schedule the new puzzles" -- puzzles/rotation.json
+          git commit -m "$TITLE" -m "[skip ci]" -- puzzles/rotation.json
           git fetch origin main
           git rebase FETCH_HEAD
-          git push origin HEAD:main
+          if git diff --quiet FETCH_HEAD; then
+            echo "An earlier attempt already recorded it."
+            exit 0
+          fi
+          git push --force origin "HEAD:refs/heads/$BRANCH"
+          if [ -z "$(gh pr list --head "$BRANCH" --json number --jq '.[].number')" ]; then
+            gh pr create --base main --head "$BRANCH" --title "$TITLE" \
+              --body "The days that [this deploy]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID) gave to the new puzzles. It merges itself."
+          fi
+          gh pr merge "$BRANCH" --squash --delete-branch --body ""

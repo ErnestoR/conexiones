@@ -1,5 +1,7 @@
 # 5. The deploy gives new puzzles their dates, not the publish command
 
+Changed in part by [0011](./0011-main-takes-only-pull-requests.md): the dates reach `main` through a pull request.
+
 2026-12-23 · [PR 10](https://github.com/ErnestoR/conexiones/pull/10)
 
 ## Decision
