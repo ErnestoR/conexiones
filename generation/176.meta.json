@@ -1,0 +1,630 @@
+{
+	"id": 176,
+	"createdAt": "2026-12-24T23:39:56.757Z",
+	"runId": "2026-12-24T23-37-11Z-zo9d",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v2",
+			"promptSha256": "72f53423a80fa3f3d64e17d6adb317f3782619c694e935c7ca924d82bab77fc2"
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 18616,
+			"cacheReadInputTokens": 5643,
+			"cacheCreationInputTokens": 19579
+		},
+		"costUsd": 0.530104,
+		"latencyMs": 165175
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T23:37:11.526Z",
+			"finishedAt": "2026-12-24T23:39:40.500Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 14912,
+					"cacheReadInputTokens": 1142,
+					"cacheCreationInputTokens": 17387
+				},
+				"costUsd": 0.437572,
+				"latencyMs": 132594,
+				"requestId": "f4387a9b-152f-426f-99aa-1dca0f292fd5",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"🐅",
+					"🎈",
+					"🌳",
+					"🎁",
+					"🦐",
+					"🎂",
+					"⚡",
+					"💣",
+					"🛏",
+					"🐕",
+					"🍬",
+					"🦅",
+					"👀",
+					"🦊",
+					"🔫",
+					"🎉"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "En una fiesta infantil",
+						"mechanic": "Categoría visual y semántica: cosas que se ven en un mismo festejo",
+						"words": [
+							"🎂",
+							"🎁",
+							"🎉",
+							"🍬"
+						],
+						"explanation": "Pastel, regalo, confeti y dulce (o caramelo) están en cualquier fiesta infantil. El globo también iría, pero hace falta en otro grupo."
+					},
+					{
+						"difficulty": "green",
+						"category": "Apodan a equipos de la Liga MX",
+						"mechanic": "Referencia cultural: apodos del futbol mexicano",
+						"words": [
+							"🦅",
+							"🐅",
+							"🦊",
+							"⚡"
+						],
+						"explanation": "En plural son apodos de equipos: águila (las Águilas del América), tigre (los Tigres de la UANL), zorro (los Zorros del Atlas) y rayo (los Rayos del Necaxa)."
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ de agua",
+						"mechanic": "Nombres que completan una expresión común",
+						"words": [
+							"🔫",
+							"💣",
+							"🎈",
+							"🛏"
+						],
+						"explanation": "Pistola de agua, bomba de agua (la que la sube al tinaco), globo de agua y cama de agua."
+					},
+					{
+						"difficulty": "purple",
+						"category": "___ que… (y sigue el refrán)",
+						"mechanic": "Nombres con los que arranca un refrán popular",
+						"words": [
+							"🦐",
+							"🌳",
+							"🐕",
+							"👀"
+						],
+						"explanation": "Camarón que se duerme, se lo lleva la corriente. Árbol que nace torcido, jamás su tronco endereza. Perro que ladra no muerde. Ojos que no ven, corazón que no siente."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "En una fiesta infantil",
+						"words": [
+							"🎈",
+							"🎂",
+							"🎁",
+							"🎉"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro son de fiesta, pero si gastas el globo aquí, «___ de agua» se queda con solo tres entradas y el dulce queda sin grupo."
+					},
+					{
+						"apparentCategory": "Animales",
+						"words": [
+							"🦅",
+							"🐅",
+							"🦊",
+							"🐕"
+						],
+						"type": "false-group",
+						"explanation": "Son cuatro animales claros, pero el perro empieza un refrán y el rayo es quien completa a los equipos de futbol."
+					},
+					{
+						"apparentCategory": "Mamíferos de cuatro patas",
+						"words": [
+							"🐅",
+							"🦊",
+							"🐕"
+						],
+						"type": "near-miss",
+						"explanation": "Tigre, zorro y perro forman un trío evidente, pero no hay un cuarto: el águila y el camarón no son mamíferos."
+					},
+					{
+						"apparentCategory": "Cosas que truenan",
+						"words": [
+							"💣",
+							"🎈",
+							"⚡"
+						],
+						"type": "near-miss",
+						"explanation": "La bomba, el globo y el rayo truenan, pero pertenecen a dos grupos distintos y ninguno trata de ruido."
+					},
+					{
+						"apparentCategory": "Fiesta infantil o ___ de agua",
+						"words": [
+							"🎈"
+						],
+						"type": "ambiguous",
+						"explanation": "Es el adorno típico de una fiesta, pero aquí hace falta como globo de agua."
+					},
+					{
+						"apparentCategory": "Animales, equipos de futbol o refranes",
+						"words": [
+							"🐕"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece ir con los demás animales, e incluso recuerda a los Xolos de Tijuana, pero aquí es el perro que ladra y no muerde."
+					},
+					{
+						"apparentCategory": "Animales o refranes",
+						"words": [
+							"🦐"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece un animal más del tablero, pero es el que se duerme y se lo lleva la corriente."
+					},
+					{
+						"apparentCategory": "Naturaleza, cosas que truenan o equipos de futbol",
+						"words": [
+							"⚡"
+						],
+						"type": "ambiguous",
+						"explanation": "Sugiere una tormenta y podría ir con el árbol o con la bomba, pero los Rayos son el Necaxa."
+					},
+					{
+						"apparentCategory": "Arma explosiva",
+						"words": [
+							"💣"
+						],
+						"type": "reinterpretation",
+						"explanation": "El dibujo muestra un explosivo, pero al completar «bomba de agua» el nombre se refiere al aparato que mueve el agua."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.87,
+					"editorialNotes": "El globo cabe en la fiesta y en «___ de agua», pero sin él ese grupo se queda en tres (pistola, bomba y cama), así que su lugar es forzoso. El perro podría evocar a los Xolos, pero solo camarón, árbol, perro y ojos arrancan un refrán con «que». Hay cinco animales en el tablero, repartidos entre dos grupos, y el rayo rompe la lectura de «animales» en el grupo de futbol. No hay trucos de letras: el azul y el morado se apoyan en expresiones y refranes de uso común en México. Solo la cama y el pastel repiten pictogramas del mes, dentro del límite de dos."
+				},
+				"labels": [
+					{
+						"glyph": "🐅",
+						"label": "tigre"
+					},
+					{
+						"glyph": "🎈",
+						"label": "globo"
+					},
+					{
+						"glyph": "🌳",
+						"label": "árbol"
+					},
+					{
+						"glyph": "🎁",
+						"label": "regalo"
+					},
+					{
+						"glyph": "🦐",
+						"label": "camarón"
+					},
+					{
+						"glyph": "🎂",
+						"label": "pastel"
+					},
+					{
+						"glyph": "⚡",
+						"label": "rayo"
+					},
+					{
+						"glyph": "💣",
+						"label": "bomba"
+					},
+					{
+						"glyph": "🛏",
+						"label": "cama"
+					},
+					{
+						"glyph": "🐕",
+						"label": "perro"
+					},
+					{
+						"glyph": "🍬",
+						"label": "dulce"
+					},
+					{
+						"glyph": "🦅",
+						"label": "águila"
+					},
+					{
+						"glyph": "👀",
+						"label": "ojos"
+					},
+					{
+						"glyph": "🦊",
+						"label": "zorro"
+					},
+					{
+						"glyph": "🔫",
+						"label": "pistola"
+					},
+					{
+						"glyph": "🎉",
+						"label": "confeti"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:176:1",
+			"board": [
+				"🦅",
+				"👀",
+				"🐅",
+				"🎈",
+				"🐕",
+				"💣",
+				"🦐",
+				"🎂",
+				"⚡",
+				"🎁",
+				"🛏",
+				"🎉",
+				"🍬",
+				"🌳",
+				"🔫",
+				"🦊"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2089,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 765
+				},
+				"costUsd": 0.048319,
+				"latencyMs": 16325,
+				"requestId": "6610908a-1fb5-4aa8-90ff-80ae05192fcc",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🎂",
+							"🎁",
+							"🎉",
+							"🍬"
+						],
+						"category": "Cosas de una fiesta de cumpleaños",
+						"explanation": "Pastel, regalo, confeti (o serpentinas) y dulce: elementos típicos de una fiesta infantil o de cumpleaños.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🦅",
+							"🐅",
+							"⚡",
+							"🦊"
+						],
+						"category": "Apodos de equipos de la Liga MX",
+						"explanation": "Águilas (América), Tigres (UANL), Rayos (Necaxa) y Zorros (Atlas).",
+						"confidence": 0.94,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🎈",
+							"💣",
+							"🛏",
+							"🔫"
+						],
+						"category": "___ de agua",
+						"explanation": "Globo de agua, bomba de agua, cama de agua y pistola de agua.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"👀",
+							"🐕",
+							"🦐",
+							"🌳"
+						],
+						"category": "Primera palabra de refranes con «que»",
+						"explanation": "Ojos que no ven, corazón que no siente; Perro que ladra no muerde; Camarón que se duerme se lo lleva la corriente; Árbol que nace torcido, jamás su tronco endereza.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.95,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"🦅",
+							"🐅",
+							"🐕",
+							"🦐",
+							"🦊"
+						],
+						"apparentCategory": "Animales",
+						"whyRejected": "Son cinco. Perro y camarón se necesitan para los refranes; águila, tigre y zorro son apodos de equipos junto con rayo."
+					},
+					{
+						"words": [
+							"🎈",
+							"🎂",
+							"🎁",
+							"🎉",
+							"🍬"
+						],
+						"apparentCategory": "Fiesta de cumpleaños",
+						"whyRejected": "Son cinco. El globo se necesita para completar «___ de agua»."
+					},
+					{
+						"words": [
+							"🦅",
+							"🐅",
+							"🐕",
+							"🦊"
+						],
+						"apparentCategory": "Equipos de la Liga MX (con el perro como Xolos de Tijuana)",
+						"whyRejected": "Deja fuera al rayo, que no encaja en ningún otro grupo; además, el emoji es un perro genérico y no un xoloitzcuintle."
+					},
+					{
+						"words": [
+							"👀",
+							"🎈",
+							"💣",
+							"🛏",
+							"🔫"
+						],
+						"apparentCategory": "___ de agua (con «ojo de agua»)",
+						"whyRejected": "La expresión es «ojo de agua», en singular, y el pictograma muestra dos ojos, que hacen falta para «Ojos que no ven»."
+					},
+					{
+						"words": [
+							"💣",
+							"🔫",
+							"⚡"
+						],
+						"apparentCategory": "Armas o cosas peligrosas",
+						"whyRejected": "Solo hay tres y no hay un cuarto elemento claro."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "El grupo de la Liga MX exige pasar los nombres al plural y conocer el futbol mexicano, por lo que puede ser difícil fuera de México. 🎉 admite varios nombres (confeti, fiesta, serpentinas), pero todos encajan en el mismo grupo. 🔫 suele mostrarse como pistola de agua, lo que delata un poco el grupo «de agua»."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "En una fiesta infantil",
+						"solverCategory": "Cosas de una fiesta de cumpleaños",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Apodan a equipos de la Liga MX",
+						"solverCategory": "Apodos de equipos de la Liga MX",
+						"solverConfidence": 0.94,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ de agua",
+						"solverCategory": "___ de agua",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "___ que… (y sigue el refrán)",
+						"solverCategory": "Primera palabra de refranes con «que»",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.95,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 17001,
+				"cacheReadInputTokens": 3196,
+				"cacheCreationInputTokens": 18152
+			},
+			"costUsd": 0.485891,
+			"latencyMs": 148919
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1615,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1427
+					},
+					"costUsd": 0.044213,
+					"latencyMs": 16256,
+					"requestId": "6b33a989-f8c2-4992-9a57-07eeb1215fba",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Después de Las Mañanitas, unos se comen, otro se abre y otro se barre."
+					},
+					{
+						"difficulty": "green",
+						"clue": "En plural, llenan estadios y hacen gritar a familias enteras."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "En las tiendas los hay con un apellido que quita la sed."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Tu abuelita los nombra al empezar un consejo, y tú ya sabes cómo acaba."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1615,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1427
+		},
+		"costUsd": 0.044213,
+		"latencyMs": 16256
+	}
+}
