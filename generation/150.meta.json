@@ -1,0 +1,569 @@
+{
+	"id": 150,
+	"createdAt": "2026-12-24T20:09:10.311Z",
+	"runId": "2026-12-24T20-06-37Z-dzki",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 17697,
+			"cacheReadInputTokens": 8413,
+			"cacheCreationInputTokens": 18581
+		},
+		"costUsd": 0.504294,
+		"latencyMs": 152525
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T20:06:37.753Z",
+			"finishedAt": "2026-12-24T20:08:57.176Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 14636,
+					"cacheReadInputTokens": 3912,
+					"cacheCreationInputTokens": 16556
+				},
+				"costUsd": 0.425958,
+				"latencyMs": 125709,
+				"requestId": "8d7adbdc-dc62-44d1-ae84-bc0b870b3586",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"Barco",
+					"Desastre",
+					"Náusea",
+					"Relajo",
+					"Parto",
+					"Caos",
+					"Empresa",
+					"Ultrasonido",
+					"Revoltijo",
+					"Contracción",
+					"Recurso",
+					"Pueblo",
+					"Antojo",
+					"Miembro",
+					"Desorden",
+					"Yogur"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Cuando nada está en su lugar",
+						"mechanic": "Categoría semántica: sinónimos de falta de orden",
+						"words": [
+							"Caos",
+							"Desorden",
+							"Relajo",
+							"Revoltijo"
+						],
+						"explanation": "Las cuatro palabras describen una situación o un lugar sin orden. «Desastre» también parece encajar, pero hace falta en otro grupo."
+					},
+					{
+						"difficulty": "green",
+						"category": "Durante el embarazo",
+						"mechanic": "Categoría contextual: cosas propias de la espera de un bebé",
+						"words": [
+							"Antojo",
+							"Náusea",
+							"Ultrasonido",
+							"Contracción"
+						],
+						"explanation": "Son síntomas, estudios y señales típicos de los nueve meses de espera. «Parto» es el quinto candidato, pero pertenece a otro grupo."
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ fantasma",
+						"mechanic": "Completar la expresión con una palabra después",
+						"words": [
+							"Barco",
+							"Pueblo",
+							"Empresa",
+							"Miembro"
+						],
+						"explanation": "Barco fantasma, pueblo fantasma, empresa fantasma (la que solo existe en papel) y miembro fantasma (el que se sigue sintiendo tras una amputación)."
+					},
+					{
+						"difficulty": "purple",
+						"category": "___ natural",
+						"mechanic": "Completar la expresión con una palabra después",
+						"words": [
+							"Desastre",
+							"Parto",
+							"Recurso",
+							"Yogur"
+						],
+						"explanation": "Desastre natural, parto natural, recurso natural y yogur natural: cuatro cosas sin nada en común hasta que se les agrega la misma palabra."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Sinónimos de desorden",
+						"words": [
+							"Desastre",
+							"Caos",
+							"Revoltijo",
+							"Desorden"
+						],
+						"type": "false-group",
+						"explanation": "«Tu cuarto es un desastre» hace que el grupo parezca perfecto, pero deja fuera a «Relajo» y le quita a «___ natural» una palabra que nadie más puede sustituir."
+					},
+					{
+						"apparentCategory": "La llegada de un bebé",
+						"words": [
+							"Parto",
+							"Contracción",
+							"Náusea",
+							"Ultrasonido"
+						],
+						"type": "false-group",
+						"explanation": "Es una agrupación defendible, pero «Antojo» se queda sin lugar y «___ natural» se queda con solo tres palabras."
+					},
+					{
+						"apparentCategory": "Términos de economía",
+						"words": [
+							"Empresa",
+							"Recurso",
+							"Contracción"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres aparecen en las noticias económicas, pero no hay una cuarta y cada una pertenece a un grupo distinto."
+					},
+					{
+						"apparentCategory": "Verbos en primera persona: yo ___",
+						"words": [
+							"Relajo",
+							"Parto",
+							"Recurso"
+						],
+						"type": "near-miss",
+						"explanation": "Yo relajo, yo parto, yo recurso (una materia). «Antojo» parece la cuarta, pero lo normal es decir «se me antoja», no «yo antojo»."
+					},
+					{
+						"apparentCategory": "Cosas de comer",
+						"words": [
+							"Yogur",
+							"Antojo",
+							"Revoltijo"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres hacen pensar en comida, pero no hay una cuarta y están repartidas en tres grupos."
+					},
+					{
+						"apparentCategory": "Desorden o ___ natural",
+						"words": [
+							"Desastre"
+						],
+						"type": "ambiguous",
+						"explanation": "Funciona como sinónimo de caos, pero su lugar está en «desastre natural»."
+					},
+					{
+						"apparentCategory": "Embarazo o ___ natural",
+						"words": [
+							"Parto"
+						],
+						"type": "ambiguous",
+						"explanation": "Es el desenlace del embarazo, una forma del verbo partir y también parte de la expresión «parto natural»."
+					},
+					{
+						"apparentCategory": "Embarazo, economía o gramática",
+						"words": [
+							"Contracción"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser la señal de que ya viene el bebé, una caída de la economía o palabras como «al» y «del»."
+					},
+					{
+						"apparentCategory": "Integrante de un grupo, parte del cuerpo o ___ fantasma",
+						"words": [
+							"Miembro"
+						],
+						"type": "ambiguous",
+						"explanation": "Sugiere un club o una extremidad, y es esta última acepción la que da «miembro fantasma»."
+					},
+					{
+						"apparentCategory": "Embarazo o mareo en altamar",
+						"words": [
+							"Náusea"
+						],
+						"type": "ambiguous",
+						"explanation": "Junto a «Barco» hace pensar en un viaje por mar, pero corresponde al embarazo."
+					},
+					{
+						"apparentCategory": "Un alimento lácteo",
+						"words": [
+							"Yogur"
+						],
+						"type": "reinterpretation",
+						"explanation": "No importa como alimento, sino como la primera mitad de «yogur natural»."
+					},
+					{
+						"apparentCategory": "Un naufragio",
+						"words": [
+							"Barco",
+							"Desastre",
+							"Caos"
+						],
+						"type": "red-herring",
+						"explanation": "Las tres cuentan la historia de un hundimiento, pero pertenecen a tres grupos distintos."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.92,
+					"editorialNotes": "Los grupos amarillo y verde tienen cada uno un quinto candidato muy tentador («Desastre» y «Parto»), y ambos hacen falta en el morado. La solución es única porque ninguna palabra de los otros grupos forma una expresión habitual con «natural», así que «Desastre» y «Parto» no se pueden sustituir. Tampoco hay otra palabra del tablero que forme una expresión común con «fantasma». «Yogur», que no encaja en ningún otro grupo, es la pista para descubrir el morado. No hay juegos ortográficos y el vocabulario es conocido en toda Latinoamérica. Solo «Barco» repite una palabra de rompecabezas anteriores."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:149:1",
+			"board": [
+				"Barco",
+				"Antojo",
+				"Relajo",
+				"Náusea",
+				"Revoltijo",
+				"Recurso",
+				"Desorden",
+				"Yogur",
+				"Parto",
+				"Miembro",
+				"Pueblo",
+				"Ultrasonido",
+				"Desastre",
+				"Empresa",
+				"Caos",
+				"Contracción"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1803,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 754
+				},
+				"costUsd": 0.042511,
+				"latencyMs": 13683,
+				"requestId": "1c78a81b-7414-4236-9da5-7e4f93972d2d",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"RELAJO",
+							"REVOLTIJO",
+							"DESORDEN",
+							"CAOS"
+						],
+						"category": "Sinónimos de desorden",
+						"explanation": "Los cuatro sustantivos nombran una situación de confusión o falta de orden.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"ANTOJO",
+							"NÁUSEA",
+							"ULTRASONIDO",
+							"CONTRACCIÓN"
+						],
+						"category": "Cosas propias del embarazo",
+						"explanation": "Síntomas, estudios y experiencias típicas de una mujer embarazada.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"RECURSO",
+							"YOGUR",
+							"PARTO",
+							"DESASTRE"
+						],
+						"category": "___ natural",
+						"explanation": "Recurso natural, yogur natural, parto natural y desastre natural son expresiones establecidas.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"BARCO",
+							"MIEMBRO",
+							"PUEBLO",
+							"EMPRESA"
+						],
+						"category": "___ fantasma",
+						"explanation": "Barco fantasma, miembro fantasma, pueblo fantasma y empresa fantasma son expresiones establecidas.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"DESASTRE",
+							"CAOS",
+							"DESORDEN",
+							"RELAJO"
+						],
+						"apparentCategory": "Sinónimos de desorden",
+						"whyRejected": "DESASTRE encaja coloquialmente como desorden, pero se necesita para «___ natural», donde RECURSO y YOGUR solo se completan con PARTO y DESASTRE."
+					},
+					{
+						"words": [
+							"PARTO",
+							"CONTRACCIÓN",
+							"ULTRASONIDO",
+							"NÁUSEA"
+						],
+						"apparentCategory": "Embarazo",
+						"whyRejected": "PARTO encaja por tema, pero habría cinco candidatos y «parto natural» es necesario para completar el grupo de «natural»."
+					},
+					{
+						"words": [
+							"ANTOJO",
+							"RELAJO",
+							"REVOLTIJO"
+						],
+						"apparentCategory": "Palabras terminadas en -JO",
+						"whyRejected": "Solo hay tres entradas con esa terminación; no se completa un grupo de cuatro."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Solución única: RECURSO y YOGUR fuerzan a PARTO y DESASTRE en «natural», lo que resuelve los dos cruces. Detalles menores: DESORDEN es a la vez entrada y nombre evidente de su categoría; NÁUSEA, ANTOJO y CONTRACCIÓN suelen usarse en plural al hablar del embarazo; «miembro fantasma» es un término médico, pero conocido."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Cuando nada está en su lugar",
+						"solverCategory": "Sinónimos de desorden",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Durante el embarazo",
+						"solverCategory": "Cosas propias del embarazo",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "___ natural",
+						"solverCategory": "___ natural",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ fantasma",
+						"solverCategory": "___ fantasma",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 16439,
+				"cacheReadInputTokens": 5966,
+				"cacheCreationInputTokens": 17310
+			},
+			"costUsd": 0.468469,
+			"latencyMs": 139392
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1258,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1271
+					},
+					"costUsd": 0.035825,
+					"latencyMs": 13133,
+					"requestId": "a0d77bc8-cc79-439d-9c1d-b8a0ff7a48eb",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Se quitan con una tarde libre, música y muchas ganas de acomodar."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Son de esos meses en que la familia discute nombres y teje zapatitos."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Agrégales a alguien que atraviesa paredes y verás cómo cambian."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Comparten apellido con el jugo recién exprimido y la luz del sol."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1258,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1271
+		},
+		"costUsd": 0.035825,
+		"latencyMs": 13133
+	}
+}
