@@ -1,0 +1,487 @@
+{
+	"id": 153,
+	"createdAt": "2026-12-24T20:11:17.150Z",
+	"runId": "2026-12-24T20-09-24Z-rfe6",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "3496486883b483e498301706d559c6a33b3530d6c7f498338d02b3ce2ae250fd"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 10,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 20
+			},
+			"misdirection": {
+				"nearMiss": 1,
+				"falseGroup": 0,
+				"ambiguous": 2,
+				"reinterpretation": 0,
+				"crossGroup": 1
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50,
+					"difficultyProgression": 60,
+					"vocabularyAccessibility": 70
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 99,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 12888,
+			"cacheReadInputTokens": 8714,
+			"cacheCreationInputTokens": 18721
+		},
+		"costUsd": 0.409295,
+		"latencyMs": 112372
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T20:09:24.745Z",
+			"finishedAt": "2026-12-24T20:11:09.269Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 10821,
+					"cacheReadInputTokens": 4213,
+					"cacheCreationInputTokens": 16901
+				},
+				"costUsd": 0.352479,
+				"latencyMs": 94512,
+				"requestId": "0ffa3f87-982d-43ff-b3e8-7211f2d7c5c7",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Cola",
+					"Nuez",
+					"Valor",
+					"Aletas",
+					"Almendra",
+					"Tanque",
+					"Cabina",
+					"Coraje",
+					"Snorkel",
+					"Agallas",
+					"Pistache",
+					"Ventanilla",
+					"Audacia",
+					"Turbina",
+					"Visor",
+					"Avellana"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Frutos secos",
+						"mechanic": "Categoría semántica concreta",
+						"words": [
+							"Nuez",
+							"Almendra",
+							"Pistache",
+							"Avellana"
+						],
+						"explanation": "Los cuatro son frutos secos que se comen solos, en mezclas o en postres."
+					},
+					{
+						"difficulty": "green",
+						"category": "Partes de un avión",
+						"mechanic": "Partes de un mismo objeto",
+						"words": [
+							"Cola",
+							"Cabina",
+							"Ventanilla",
+							"Turbina"
+						],
+						"explanation": "Todas son partes de un avión: la cola va atrás, los pilotos van en la cabina, los pasajeros miran por la ventanilla y la turbina lo impulsa."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Para bucear",
+						"mechanic": "Objetos que comparten una función",
+						"words": [
+							"Aletas",
+							"Tanque",
+							"Snorkel",
+							"Visor"
+						],
+						"explanation": "Es el equipo para explorar bajo el agua: aletas para avanzar, visor para ver, y snorkel o tanque para respirar."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Sinónimos de valentía",
+						"mechanic": "Significado secundario conocido",
+						"words": [
+							"Agallas",
+							"Valor",
+							"Coraje",
+							"Audacia"
+						],
+						"explanation": "Las cuatro nombran lo que tiene una persona valiente. «Tener agallas» es atreverse, aunque no seas un pez."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Partes de un pez",
+						"words": [
+							"Cola",
+							"Aletas",
+							"Agallas"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres son partes de un pez, pero no hay una cuarta en el tablero. Cada una va en un grupo distinto: la cola es del avión, las aletas son para bucear y las agallas son valentía."
+					},
+					{
+						"apparentCategory": "Partes de un avión",
+						"words": [
+							"Tanque"
+						],
+						"type": "ambiguous",
+						"explanation": "Un avión lleva tanque de combustible, pero aquí se trata del tanque de buceo, necesario para completar ese equipo."
+					},
+					{
+						"apparentCategory": "Partes de un avión",
+						"words": [
+							"Aletas"
+						],
+						"type": "ambiguous",
+						"explanation": "Podrían ser las aletas de un avión, pero junto a visor y snorkel son las que se pone un buzo en los pies."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.94,
+					"editorialNotes": "La pista falsa central es el pez: cola, aletas y agallas están repartidas en tres grupos, y se evitó cualquier cuarta parte de pez, como escamas o espinas. También se descartaron «ala» y «garra» para no formar un grupo de partes de animales. Aunque tanque y aletas pueden asociarse con un avión, el equipo de buceo necesita ambas palabras y ninguna de las cuatro partes del avión puede reemplazarlas, por lo que la solución es única. Los frutos secos dan una entrada clara. Solo «Tanque» se repite de rompecabezas anteriores."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:152:1",
+			"board": [
+				"Nuez",
+				"Coraje",
+				"Avellana",
+				"Agallas",
+				"Audacia",
+				"Tanque",
+				"Valor",
+				"Cabina",
+				"Visor",
+				"Snorkel",
+				"Pistache",
+				"Turbina",
+				"Aletas",
+				"Ventanilla",
+				"Almendra",
+				"Cola"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1299,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 740
+				},
+				"costUsd": 0.032319,
+				"latencyMs": 9980,
+				"requestId": "e16994af-a28e-45a1-9758-0a3191a17320",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"NUEZ",
+							"AVELLANA",
+							"PISTACHE",
+							"ALMENDRA"
+						],
+						"category": "Frutos secos",
+						"explanation": "Los cuatro son frutos secos comestibles de cáscara dura.",
+						"confidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"TANQUE",
+							"VISOR",
+							"SNORKEL",
+							"ALETAS"
+						],
+						"category": "Equipo de buceo",
+						"explanation": "Los cuatro son piezas del equipo que usa un buzo.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"CABINA",
+							"TURBINA",
+							"VENTANILLA",
+							"COLA"
+						],
+						"category": "Partes de un avión",
+						"explanation": "Los cuatro son partes de un avión comercial.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"CORAJE",
+							"AGALLAS",
+							"AUDACIA",
+							"VALOR"
+						],
+						"category": "Sinónimos de valentía",
+						"explanation": "Los cuatro nombran el arrojo o la valentía; AGALLAS lo hace en sentido figurado ('tener agallas').",
+						"confidence": 0.98,
+						"estimatedDifficulty": "green"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.98,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"AGALLAS",
+							"ALETAS",
+							"COLA"
+						],
+						"apparentCategory": "Partes de un pez",
+						"whyRejected": "Solo hay tres entradas claras; no existe una cuarta, y cada una hace falta en otro grupo."
+					},
+					{
+						"words": [
+							"ALETAS",
+							"COLA",
+							"TURBINA",
+							"CABINA"
+						],
+						"apparentCategory": "Partes de un avión (con ALETAS)",
+						"whyRejected": "Las alas de un avión tienen aletas, pero sin ALETAS el equipo de buceo se queda con tres entradas y VENTANILLA no tiene otro grupo."
+					},
+					{
+						"words": [
+							"CABINA",
+							"VENTANILLA",
+							"TANQUE",
+							"VISOR"
+						],
+						"apparentCategory": "Partes de un vehículo",
+						"whyRejected": "TANQUE y VISOR son necesarios para completar el equipo de buceo, y TURBINA y COLA quedarían sin grupo."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Tablero limpio con solución única. En México CORAJE significa a menudo 'enojo', pero la acepción de valentía es válida y conocida. PISTACHE y VISOR son usos naturales en México. La trampa principal es la de partes de un pez (AGALLAS, ALETAS, COLA)."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Frutos secos",
+						"solverCategory": "Frutos secos",
+						"solverConfidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Para bucear",
+						"solverCategory": "Equipo de buceo",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "green",
+						"category": "Partes de un avión",
+						"solverCategory": "Partes de un avión",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Sinónimos de valentía",
+						"solverCategory": "Sinónimos de valentía",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "green"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.98,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 99,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 12120,
+				"cacheReadInputTokens": 6267,
+				"cacheCreationInputTokens": 17641
+			},
+			"costUsd": 0.384798,
+			"latencyMs": 104492
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 768,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1080
+					},
+					"costUsd": 0.024497,
+					"latencyMs": 7880,
+					"requestId": "75def530-a025-4976-aedc-318cb6da4a50",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Lo mismo aparecen en una botana que encima de un pastel."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Todas van contigo cuando viajas por encima de las nubes."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Póntelos y podrás curiosear un buen rato entre los corales."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Es justo lo que hace falta para declararle tu amor a alguien."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 768,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1080
+		},
+		"costUsd": 0.024497,
+		"latencyMs": 7880
+	}
+}
