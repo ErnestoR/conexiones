@@ -3,57 +3,47 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  # The "Run workflow" button on the Actions page.
   workflow_dispatch:
+    inputs:
+      skip_tests:
+        description: Publish without the full tests, when a flaky one holds a puzzle back
+        type: boolean
+        default: false
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
+# One deploy at a time, and none is cut off. Of those waiting only the last stays, and it builds the newest main.
 concurrency:
   group: pages
   cancel-in-progress: false
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    outputs:
-      commit: ${{ steps.schedule.outputs.commit }}
-      rotation: ${{ steps.schedule.outputs.rotation }}
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          # The branch, not the commit that started this run: the run before may have recorded a schedule since.
-          ref: main
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      # New puzzles get their days here, not when they are published: only the
-      # deploy knows the day they go live (see "The daily rotation" in tools/puzzle-pipeline/README.md).
-      - name: Schedule new puzzles
-        id: schedule
-        run: |
-          pnpm schedule:puzzles --write
-          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-          if ! git diff --quiet -- puzzles/rotation.json; then
-            { echo "rotation<<END"; cat puzzles/rotation.json; echo "END"; } >> "$GITHUB_OUTPUT"
-          fi
-      - run: pnpm check
-      - run: pnpm build
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          path: dist/client
+  # Builds the site and tests that build. If a test fails, the jobs below do not run and the live site stays as it is.
+  site:
+    uses: ./.github/workflows/full-tests.yml
+    with:
+      release: true
+      skip_tests: ${{ inputs.skip_tests == true }}
 
   deploy:
-    needs: build
+    needs: site
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # "Re-run failed jobs" keeps the first build. By then a newer one can be
+      # live, and the days it gave to new puzzles can have begun.
+      - name: Refuse a build of an earlier attempt
+        if: needs.site.outputs.attempt != github.run_attempt
+        run: |
+          echo '::error::This build is from an earlier attempt and may be out of date. Choose "Re-run all jobs" instead.'
+          exit 1
       - id: deployment
         uses: actions/deploy-pages@v5
 
@@ -62,19 +52,19 @@ jobs:
   # this job fails, re-run it before deploying anything else. A push made with
   # the workflow's own token starts no new run.
   record:
-    needs: [build, deploy]
-    if: needs.build.outputs.rotation != ''
+    needs: [site, deploy]
+    if: needs.site.outputs.rotation != ''
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ needs.build.outputs.commit }}
+          ref: ${{ needs.site.outputs.commit }}
           fetch-depth: 0
       - name: Record the schedule on main
         env:
-          ROTATION: ${{ needs.build.outputs.rotation }}
+          ROTATION: ${{ needs.site.outputs.rotation }}
         run: |
           printf '%s\n' "$ROTATION" > puzzles/rotation.json
           git config user.name "github-actions[bot]"

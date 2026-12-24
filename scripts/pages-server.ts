@@ -10,6 +10,9 @@ import { extname, join, normalize } from "node:path";
 import { gzipSync } from "node:zlib";
 
 export const BASE = "/conexiones";
+// An address, not `localhost`: a dev server of another workspace that holds the
+// port on ::1 would answer instead, with its own puzzles.
+export const HOST = "127.0.0.1";
 
 const MIME: Record<string, string> = {
 	".html": "text/html; charset=utf-8",
@@ -117,7 +120,7 @@ export async function servePages(
 			http.closeAllConnections();
 		},
 	};
-	await new Promise<void>((resolve) => http.listen(port, resolve));
-	pages.origin = `http://localhost:${(http.address() as AddressInfo).port}`;
+	await new Promise<void>((resolve) => http.listen(port, HOST, resolve));
+	pages.origin = `http://${HOST}:${(http.address() as AddressInfo).port}`;
 	return pages;
 }

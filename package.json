@@ -10,7 +10,7 @@
 	},
 	"scripts": {
 		"dev": "node scripts/build-pictogram-font.ts && vite dev",
-		"build": "node scripts/build-pictogram-font.ts && vite build && node scripts/build-offline.ts",
+		"build": "node scripts/build-pictogram-font.ts && NODE_OPTIONS=\"$NODE_OPTIONS --network-family-autoselection-attempt-timeout=5000\" vite build && node scripts/build-offline.ts",
 		"preview": "vite preview",
 		"build:pictogram-font": "node scripts/build-pictogram-font.ts",
 		"build:pictogram-coverage": "node scripts/build-pictogram-coverage.ts",
