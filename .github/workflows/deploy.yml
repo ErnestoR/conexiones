@@ -17,14 +17,30 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      commit: ${{ steps.schedule.outputs.commit }}
+      rotation: ${{ steps.schedule.outputs.rotation }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          # The branch, not the commit that started this run: the run before may have recorded a schedule since.
+          ref: main
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      # New puzzles get their days here, not when they are published: only the
+      # deploy knows the day they go live (see "The daily rotation" in tools/puzzle-pipeline/README.md).
+      - name: Schedule new puzzles
+        id: schedule
+        run: |
+          pnpm schedule:puzzles --write
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          if ! git diff --quiet -- puzzles/rotation.json; then
+            { echo "rotation<<END"; cat puzzles/rotation.json; echo "END"; } >> "$GITHUB_OUTPUT"
+          fi
       - run: pnpm check
       - run: pnpm build
       - uses: actions/upload-pages-artifact@v5
@@ -40,3 +56,30 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+
+  # Commits the schedule that was just deployed. Only after the deploy, so a
+  # failed one leaves no date behind and the next attempt picks a fresh one. If
+  # this job fails, re-run it before deploying anything else. A push made with
+  # the workflow's own token starts no new run.
+  record:
+    needs: [build, deploy]
+    if: needs.build.outputs.rotation != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.build.outputs.commit }}
+          fetch-depth: 0
+      - name: Record the schedule on main
+        env:
+          ROTATION: ${{ needs.build.outputs.rotation }}
+        run: |
+          printf '%s\n' "$ROTATION" > puzzles/rotation.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(puzzles): schedule the new puzzles" -- puzzles/rotation.json
+          git fetch origin main
+          git rebase FETCH_HEAD
+          git push origin HEAD:main

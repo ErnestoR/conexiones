@@ -10,11 +10,15 @@ import {
 import { silentLogger } from "../src/logger.js";
 import type { PipelineDeps } from "../src/pipeline/generatePuzzle.js";
 import { loadPrompts } from "../src/prompts.js";
-import { SAMPLE_ARCHITECT_OUTPUT } from "../src/provider/fixtures.js";
+import {
+	fixtureVariant,
+	SAMPLE_ARCHITECT_OUTPUT,
+} from "../src/provider/fixtures.js";
 import type { StructuredCompletionProvider } from "../src/provider/types.js";
 import type { ArchitectOutput, Group, Puzzle } from "../src/schema/puzzle.js";
 import type { SolverGroup, SolverOutput } from "../src/schema/solver.js";
 import { loadPictogramCoverage } from "../src/validation/pictograms.js";
+import type { UsedContent } from "../src/validation/repeats.js";
 
 export interface TempDirs {
 	root: string;
@@ -31,6 +35,20 @@ export async function createTempDirs(): Promise<TempDirs> {
 	};
 }
 
+/** No earlier puzzles: nothing to repeat. */
+export const NOTHING_USED: UsedContent = { categories: [], entries: [] };
+
+/** The published puzzle of a number: its words (`Piano 102` in #1) are in no fixture an architect returns. */
+export function publishedPuzzle(id: number): Puzzle {
+	return {
+		...fixtureVariant(100 + id).candidate,
+		id,
+		difficulty: "hard",
+		tiles: "text",
+		labels: undefined,
+	};
+}
+
 /** Writes a schema-valid puzzle file the way a published one looks on disk. */
 export async function seedPuzzle(
 	puzzlesDir: string,
@@ -38,16 +56,10 @@ export async function seedPuzzle(
 	notes = "seed",
 ): Promise<void> {
 	await mkdir(puzzlesDir, { recursive: true });
+	const base = publishedPuzzle(id);
 	const puzzle: Puzzle = {
-		id,
-		...SAMPLE_ARCHITECT_OUTPUT,
-		difficulty: "hard",
-		tiles: "text",
-		labels: undefined,
-		validation: {
-			...SAMPLE_ARCHITECT_OUTPUT.validation,
-			editorialNotes: notes,
-		},
+		...base,
+		validation: { ...base.validation, editorialNotes: notes },
 	};
 	await writeFile(
 		path.join(puzzlesDir, `${String(id).padStart(3, "0")}.json`),

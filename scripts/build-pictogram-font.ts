@@ -17,6 +17,7 @@ import { create as createFont } from "fontkit";
 import subsetFont from "subset-font";
 import { stripVariationSelectors } from "../src/data/pictograms.ts";
 import { puzzleSchema } from "../src/data/schema.ts";
+import { PUZZLES_DIR, puzzleFileNames } from "./puzzle-files.ts";
 
 /** Family name the app's `font-emoji` utility asks for (see src/styles.css). */
 const FAMILY = "Noto Emoji";
@@ -25,16 +26,12 @@ const WEIGHT = 600;
 
 const root = join(import.meta.dirname, "..");
 const outDir = join(root, "src", "assets", "pictograms");
-const puzzlesDir = join(root, "puzzles");
 
 /** Code point -> glyph, over every pictogram puzzle. */
 const glyphs = new Map<number, string>();
-const puzzleFiles = readdirSync(puzzlesDir)
-	.filter((name) => name.endsWith(".json"))
-	.sort();
-for (const name of puzzleFiles) {
+for (const name of puzzleFileNames()) {
 	const puzzle = puzzleSchema.parse(
-		JSON.parse(readFileSync(join(puzzlesDir, name), "utf8")),
+		JSON.parse(readFileSync(join(PUZZLES_DIR, name), "utf8")),
 	);
 	if (puzzle.tiles !== "pictogram") continue;
 	for (const glyph of puzzle.groups.flatMap((g) => g.words)) {

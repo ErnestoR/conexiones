@@ -3,11 +3,16 @@
 // Usage: pnpm build && pnpm smoke   (needs `pnpm exec playwright install chromium-headless-shell` once)
 // Screenshots land in EVIDENCE_DIR (default .context/tmp). Set VIDEO_DIR to also
 // record a short clip of a solve and a shuffle as WebM.
-import { mkdir, readdir, readFile, stat } from "node:fs/promises";
+import { mkdir, readFile, stat } from "node:fs/promises";
 import { createServer } from "node:http";
 import { extname, join, normalize } from "node:path";
 import { type Browser, chromium, type Locator, type Page } from "playwright";
 import { BOUNCE_TOTAL_MS, MOTION } from "../src/components/motion.ts";
+import {
+	playableRotation,
+	ROTATION_FILE,
+	rotationSchema,
+} from "../src/data/rotation.ts";
 import {
 	DIFFICULTY_TIERS,
 	type DifficultyTier,
@@ -19,11 +24,11 @@ import {
 	TIER_NAMES,
 	TIER_SLUGS,
 } from "../src/data/schema.ts";
-import { FIRST_DAY } from "../src/game/daily.ts";
+import { dailyPuzzleId, dateOf, dayOf } from "../src/game/daily.ts";
+import { PUZZLES_DIR, puzzleFileNames } from "./puzzle-files.ts";
 
 const BASE = "/conexiones";
 const ROOT = join(import.meta.dirname, "..", "dist", "client");
-const PUZZLES_DIR = join(import.meta.dirname, "..", "puzzles");
 const PORT = Number(process.env.PORT ?? 4173);
 const ORIGIN = `http://localhost:${PORT}`;
 const EVIDENCE_DIR =
@@ -169,17 +174,32 @@ await mkdir(EVIDENCE_DIR, { recursive: true });
 if (VIDEO_DIR) await mkdir(VIDEO_DIR, { recursive: true });
 
 // Same selection rule as the app: placeholders (900-999) only while no real puzzle exists.
-const puzzleFiles = (await readdir(PUZZLES_DIR))
-	.filter((name) => name.endsWith(".json"))
-	.sort();
 const allPuzzles = await Promise.all(
-	puzzleFiles.map(async (name) =>
+	puzzleFileNames().map(async (name) =>
 		puzzleSchema.parse(
 			JSON.parse(await readFile(join(PUZZLES_DIR, name), "utf8")),
 		),
 	),
 );
 const playable = playablePuzzles(allPuzzles);
+const rotation = playableRotation(
+	rotationSchema.parse(
+		JSON.parse(await readFile(join(PUZZLES_DIR, ROTATION_FILE), "utf8")),
+	),
+	playable.map((p) => p.id),
+);
+/** The puzzles that have a day; a new one gets its first when it is deployed. */
+const scheduled = rotation.entries.flatMap((entry) => entry.puzzles);
+const noonOf = (day: number) => new Date(`${dateOf(day)}T12:00`);
+/** The first day that shows a puzzle. */
+function dayShowing(id: number): number {
+	const { from } = rotation.entries.find((entry) =>
+		entry.puzzles.includes(id),
+	) as { from: string };
+	let day = dayOf(from);
+	while (dailyPuzzleId(rotation, day) !== id) day += 1;
+	return day;
+}
 const firstPlayable = playable[0];
 expect(firstPlayable, "puzzles/ must contain at least one puzzle");
 // Narrowed here so the journey functions below see a defined puzzle too.
@@ -269,6 +289,7 @@ try {
 	await mainJourneys(browser);
 	await tierHeaderShots(browser);
 	await pictogramJourneys(browser);
+	await dailyRotationJourney(browser);
 	await archiveLayoutJourney(browser);
 	await replacedPuzzleJourney(browser);
 	await reducedMotionJourney(browser);
@@ -1072,13 +1093,58 @@ function archiveLayoutProblems(): string[] {
 	return problems;
 }
 
+/** The home page and the archive's `Hoy` follow the schedule: each entry's first day, the day before it, and the turn after the last. */
+async function dailyRotationJourney(browser: Browser) {
+	const context = await browser.newContext({ viewport: PHONE });
+	const page = await context.newPage();
+	page.on("pageerror", (error) => {
+		throw error;
+	});
+	const starts = rotation.entries.map((entry) => dayOf(entry.from));
+	const wrap = (starts.at(-1) as number) + scheduled.length;
+	const days = [...new Set([...starts, wrap].flatMap((d) => [d - 1, d]))];
+	for (const day of days) {
+		const id = dailyPuzzleId(rotation, day);
+		await page.clock.setFixedTime(noonOf(day));
+		await page.goto(`${ORIGIN}${BASE}/`);
+		await page
+			.getByRole("heading", {
+				name: `Rompecabezas de hoy · #${id}`,
+				exact: true,
+			})
+			.waitFor();
+		await page.goto(`${ORIGIN}${BASE}/archivo`);
+		const today = page.getByRole("link").filter({
+			has: page.getByText("Hoy", { exact: true }),
+			hasText: /Rompecabezas #/,
+		});
+		await today.waitFor();
+		expect(
+			new RegExp(`^Rompecabezas #${id}(?!\\d)`).test(
+				(await today.textContent()) ?? "",
+			),
+			`the archive should mark #${id} as today's on ${dateOf(day)}`,
+		);
+	}
+	console.log(
+		`✔ the daily puzzle follows the rotation (${days.map((d) => `${dateOf(d)} #${dailyPuzzleId(rotation, d)}`).join(", ")})`,
+	);
+	await context.close();
+}
+
 /**
  * No archive row overflows on a narrow phone: every status, on every kind of
  * puzzle, with and without `Hoy`, with its own number and a three-digit one.
  */
 async function archiveLayoutJourney(browser: Browser) {
 	// One puzzle per kind of mark takes its turn as today's.
-	const samples = [...new Map(playable.map((p) => [markName(p), p])).values()];
+	const samples = [
+		...new Map(
+			playable
+				.filter((p) => scheduled.includes(p.id))
+				.map((p) => [markName(p), p]),
+		).values(),
+	];
 	const states = Object.keys(ARCHIVE_STATES) as ArchiveState[];
 	await Promise.all(
 		states.map(async (state) => {
@@ -1098,14 +1164,7 @@ async function archiveLayoutJourney(browser: Browser) {
 			);
 			const list = page.getByRole("list", { name: "Rompecabezas" });
 			for (const sample of samples) {
-				await page.clock.setFixedTime(
-					new Date(
-						FIRST_DAY.year,
-						FIRST_DAY.month - 1,
-						FIRST_DAY.day + playable.indexOf(sample),
-						12,
-					),
-				);
+				await page.clock.setFixedTime(noonOf(dayShowing(sample.id)));
 				await page.goto(`${ORIGIN}${BASE}/archivo`);
 				await list
 					.getByRole("link", {

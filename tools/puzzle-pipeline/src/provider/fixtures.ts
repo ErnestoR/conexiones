@@ -185,24 +185,62 @@ export const SAMPLE_JUDGE_OUTPUT_APPROVE: JudgeOutput = {
 	feedback: "Solid puzzle; the keyboard group carries the misdirection.",
 };
 
-/** Provider used by `pnpm generate --mock`: always returns the fixture for the run's tiles, exact solve. */
+/** Glyphs for the pictogram variants: a block the app's font draws whole except U+1F46A, minus the fixture's own. */
+const VARIANT_GLYPHS = Array.from({ length: 0xfd }, (_, i) => 0x1f400 + i)
+	.filter((codePoint) => codePoint !== 0x1f46a)
+	.map((codePoint) => String.fromCodePoint(codePoint));
+
+/**
+ * The fixture for a run's tiles as the nth puzzle of a batch, with the solver
+ * report that solves it: n = 0 is the sample itself, any other has new entries,
+ * labels and category names in the same structure, so a batch of fixtures does
+ * not repeat itself (15 of them in the pictogram case).
+ */
+export function fixtureVariant(
+	n: number,
+	tiles: TileKind = "text",
+): { candidate: ArchitectOutput; solver: SolverOutput } {
+	const [candidate, solver] =
+		tiles === "pictogram"
+			? [
+					SAMPLE_PICTOGRAM_ARCHITECT_OUTPUT,
+					SAMPLE_PICTOGRAM_SOLVER_OUTPUT_EXACT,
+				]
+			: [SAMPLE_ARCHITECT_OUTPUT, SAMPLE_SOLVER_OUTPUT_EXACT];
+	if (n === 0) {
+		return { candidate, solver };
+	}
+	const glyphs = VARIANT_GLYPHS.filter(
+		(glyph) => !candidate.words.includes(glyph),
+	);
+	const names = new Map<unknown, string>();
+	for (const [i, word] of candidate.words.entries()) {
+		const name =
+			tiles === "pictogram"
+				? (glyphs[((n - 1) * candidate.words.length + i) % glyphs.length] ??
+					word)
+				: `${word} ${n + 1}`;
+		names.set(word, name);
+		names.set(word.toLocaleUpperCase("es-MX"), name.toLocaleUpperCase("es-MX"));
+	}
+	for (const name of [
+		...candidate.groups.map((group) => group.category),
+		...(candidate.labels ?? []).map(({ label }) => label),
+	]) {
+		names.set(name, `${name} ${n + 1}`);
+	}
+	const rename = <T>(value: T): T =>
+		JSON.parse(JSON.stringify(value), (_, part) => names.get(part) ?? part);
+	return { candidate: rename(candidate), solver: rename(solver) };
+}
+
+/** Provider used by `pnpm generate --mock`: a new fixture for the run's tiles on every architect call, solved exactly. */
 export function createFixtureProvider(tiles: TileKind = "text"): MockProvider {
-	const pictogram = tiles === "pictogram";
 	return createMockProvider({
 		architect: [
-			{
-				output: pictogram
-					? SAMPLE_PICTOGRAM_ARCHITECT_OUTPUT
-					: SAMPLE_ARCHITECT_OUTPUT,
-			},
+			(_, call) => ({ output: fixtureVariant(call, tiles).candidate }),
 		],
-		solver: [
-			{
-				output: pictogram
-					? SAMPLE_PICTOGRAM_SOLVER_OUTPUT_EXACT
-					: SAMPLE_SOLVER_OUTPUT_EXACT,
-			},
-		],
+		solver: [(_, call) => ({ output: fixtureVariant(call, tiles).solver })],
 		judge: [{ output: SAMPLE_JUDGE_OUTPUT_APPROVE }],
 		repeatLast: true,
 		usage: {

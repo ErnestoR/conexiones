@@ -42,7 +42,6 @@ export interface ScoringInput {
 	reconciliation: ReconciliationResult;
 	solver: SolverOutput;
 	judge: JudgeOutput | null;
-	existingCategories: readonly string[];
 	config: ScoringConfig;
 }
 
@@ -186,19 +185,12 @@ export function scoreMisdirectionQuality(
 	return available === 0 ? 100 : clamp((earned / available) * 100);
 }
 
-export function scoreCategoryOriginality(
-	candidate: ArchitectOutput,
-	existingCategories: readonly string[],
-): number {
-	const existing = new Set(existingCategories.map(normalizeEntry));
+/** A category of an earlier puzzle never gets this far: validation rejects it. */
+export function scoreCategoryOriginality(candidate: ArchitectOutput): number {
 	let score = 100;
 	for (const group of candidate.groups) {
 		const category = normalizeEntry(group.category);
-		if (existing.has(category)) {
-			score -= 25;
-		} else if (
-			EXAMPLE_CATEGORY_MARKERS.some((marker) => category.includes(marker))
-		) {
+		if (EXAMPLE_CATEGORY_MARKERS.some((marker) => category.includes(marker))) {
 			score -= 25;
 		}
 	}
@@ -312,10 +304,7 @@ export function scoreCandidate(input: ScoringInput): EditorialScore {
 			candidate,
 			config.misdirection,
 		),
-		categoryOriginality: scoreCategoryOriginality(
-			candidate,
-			input.existingCategories,
-		),
+		categoryOriginality: scoreCategoryOriginality(candidate),
 		difficultyProgression: scoreDifficultyProgression(reconciliation),
 		vocabularyAccessibility: scoreVocabularyAccessibility(reconciliation),
 	};

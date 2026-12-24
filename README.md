@@ -25,11 +25,11 @@ pnpm preview          # sirve el build de producción
 pnpm smoke            # prueba de extremo a extremo con Playwright (requiere `pnpm exec playwright install chromium-headless-shell`)
 ```
 
-Los rompecabezas viven en `puzzles/NNN.json`, un archivo por rompecabezas. El formato y las reglas de calidad están en [CLAUDE.md](./CLAUDE.md).
+Los rompecabezas viven en `puzzles/NNN.json`, un archivo por rompecabezas. `puzzles/rotation.json` dice cuál toca cada día: lo escribe el despliegue, nunca a mano, y `pnpm schedule:puzzles` muestra el calendario. El formato y las reglas de calidad están en [CLAUDE.md](./CLAUDE.md).
 
 ## Despliegue
 
-Cada push a `main` construye el sitio y lo publica en GitHub Pages con el flujo de trabajo en `.github/workflows/deploy.yml`.
+Cada push a `main` construye el sitio y lo publica en GitHub Pages con el flujo de trabajo en `.github/workflows/deploy.yml`. Si hay rompecabezas nuevos, les asigna sus días y guarda ese calendario en `main` con un commit.
 
 ## Licencias
 

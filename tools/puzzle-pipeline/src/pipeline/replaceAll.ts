@@ -7,6 +7,7 @@ import {
 	describeStaging,
 	type PublishedSet,
 	readPublishedSet,
+	stageEmptyRotation,
 	swapPublishedSet,
 	unrecoverableReason,
 } from "../persistence/replace.js";
@@ -119,6 +120,9 @@ export async function runReplaceAll(
 	};
 	let batch: BatchResult;
 	try {
+		if (!options.dryRun) {
+			await stageEmptyRotation(staging.puzzlesDir);
+		}
 		batch = await runBatch(deps, {
 			...options,
 			runId: plan.runId,
@@ -170,6 +174,7 @@ export async function runReplaceAll(
 		replaced: true,
 		message: [
 			`Replaced ${oldIds} with ${countPuzzles(batch.lines.length)} (${formatIdList(batch.lines.map((line) => line.id))}).`,
+			"The daily puzzle starts over at #1 on the day this is deployed.",
 			"To undo before publishing, from the repo root: git restore puzzles generation && git clean -f puzzles generation",
 		].join("\n"),
 	};

@@ -3,6 +3,7 @@ import type { MisdirectionExpectations, ScoringConfig } from "../src/config.js";
 import { reconcile } from "../src/evaluation/reconcile.js";
 import {
 	scoreCandidate,
+	scoreCategoryOriginality,
 	scoreMisdirectionQuality,
 } from "../src/evaluation/scoring.js";
 import {
@@ -13,6 +14,7 @@ import type { JudgeOutput } from "../src/schema/judge.js";
 import { shuffleBoard } from "../src/shuffle.js";
 import {
 	cloneCandidate,
+	groupAt,
 	groupWords,
 	pick,
 	solverGroup,
@@ -65,7 +67,6 @@ function score(options: {
 	solver?: typeof SAMPLE_SOLVER_OUTPUT_EXACT;
 	judge?: JudgeOutput | null;
 	config?: ScoringConfig;
-	existingCategories?: string[];
 }) {
 	const solver = options.solver ?? SAMPLE_SOLVER_OUTPUT_EXACT;
 	return scoreCandidate({
@@ -73,7 +74,6 @@ function score(options: {
 		reconciliation: reconcile(candidate.groups, board, solver),
 		solver,
 		judge: options.judge ?? null,
-		existingCategories: options.existingCategories ?? [],
 		config: options.config ?? baseConfig,
 	});
 }
@@ -217,12 +217,12 @@ describe("scoreCandidate", () => {
 		expect(result.dimensions.solutionUniqueness).toBe(100);
 	});
 
-	it("penalizes categories already published and reused brief examples", () => {
-		const fresh = score({}).dimensions.categoryOriginality;
-		const reused = score({
-			existingCategories: ["tienen teclas", "Romper el ___"],
-		}).dimensions.categoryOriginality;
-		expect(reused).toBe(fresh - 50);
+	it("penalizes the brief's own example categories", () => {
+		const copied = structuredClone(candidate);
+		groupAt(copied, 3).category = "Lengua de gato";
+		expect(scoreCategoryOriginality(copied)).toBe(
+			scoreCategoryOriginality(candidate) - 25,
+		);
 	});
 
 	it("scores misdirection coverage from the declared decoys", () => {
@@ -311,7 +311,6 @@ describe("scoreCandidate", () => {
 				reconciliation,
 				solver: hesitant,
 				judge: null,
-				existingCategories: [],
 				config: baseConfig,
 			});
 		expect(scoreFor(easyPartial).dimensions.difficultyProgression).toBeLessThan(

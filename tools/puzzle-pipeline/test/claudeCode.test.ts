@@ -23,7 +23,12 @@ import {
 	type StructuredRequest,
 } from "../src/provider/types.js";
 import { type SolverOutput, SolverOutputSchema } from "../src/schema/solver.js";
-import { createTempDirs, testConfig, testDeps } from "./helpers.js";
+import {
+	createTempDirs,
+	NOTHING_USED,
+	testConfig,
+	testDeps,
+} from "./helpers.js";
 
 const SOLVER_USAGE = {
 	input_tokens: 12,
@@ -413,7 +418,7 @@ describe("claude-code provider inside the pipeline", () => {
 			testDeps(provider(runner.run), config),
 			{
 				id: 1,
-				context: { existingCategories: [], overusedWords: [] },
+				used: NOTHING_USED,
 				runId: "run-cc",
 			},
 		);

@@ -1,6 +1,6 @@
 # Daily puzzle
 
-The home page shows today's puzzle, chosen from the puzzle list by the player's local calendar date (`src/game/daily.ts`), cycling through the list.
+The home page shows today's puzzle, chosen by the player's local calendar date from the schedule in `puzzles/rotation.json` (`dailyPuzzleId` in `src/game/daily.ts`). The deploy adds new puzzles to that schedule.
 
 ## Sub-features
 
@@ -8,6 +8,7 @@ The home page shows today's puzzle, chosen from the puzzle list by the player's 
 - Skeleton while the client decides which puzzle is today's (the route is prerendered; only the game inside it is client-only).
 - The same save is shared with the puzzle's own page, and only daily results move the streaks.
 - `Hoy` badge on the same puzzle in the archive.
+- A puzzle without a day yet is in the archive and has its page, but is nobody's daily puzzle until its deploy schedules it.
 
 ## How to get to it (user POV)
 
@@ -20,4 +21,4 @@ Open `/conexiones/`. The nav link `Hoy` returns here.
 ## Gotchas
 
 - The prerendered HTML is the SPA shell with a skeleton; assertions must wait for hydration.
-- Which puzzle is "today" depends on the machine's date and `FIRST_DAY` (2026-12-23), so assert on the pattern, not a number. Dates before `FIRST_DAY` wrap to the end of the list. `page.clock.setFixedTime` pins a date for a deterministic check.
+- Which puzzle is "today" depends on the machine's date, so assert on the pattern, or pin a date with `page.clock.setFixedTime` and expect `dailyPuzzleId(rotation, dayOf("2026-12-31"))`. `dailyRotationJourney` does this for the first day of every entry, the day before it, and the start of the next turn. `pnpm schedule:puzzles` prints the coming days.
