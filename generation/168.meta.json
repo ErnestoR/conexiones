@@ -1,0 +1,720 @@
+{
+	"id": 168,
+	"createdAt": "2026-12-24T21:20:20.801Z",
+	"runId": "2026-12-24T21-15-24Z-cy47",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "fa1a5846b0c718ca8e4cec0bfe7b9cb80ab109f543ffd874c12c46be80b5e3d1"
+		},
+		"subject": {
+			"text": "clothes, accessories and jewellery, sweets and snacks, songs and dances, parlour games and costumes at a family party. Four very different angles, none of them a film or a book and none about a room of the house. For the last group, use word endings: an ending that usually makes a thing bigger or smaller but here gives the name of a completely different thing. Keep every category title under 40 characters. Use only pictures that no earlier puzzle has used, and do not spend the allowance for repeats: other puzzles are being made at the same time.",
+			"theme": null,
+			"promptVersion": "v1",
+			"promptSha256": "89e2e62e7fa1550d5d1eb290d902642c0bef008808934f7358f926ab76ba84be"
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 87.2,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 32668,
+			"cacheReadInputTokens": 12833,
+			"cacheCreationInputTokens": 23876
+		},
+		"costUsd": 0.846967,
+		"latencyMs": 296395
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T21:15:24.380Z",
+			"finishedAt": "2026-12-24T21:20:01.690Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 26931,
+					"cacheReadInputTokens": 6164,
+					"cacheCreationInputTokens": 13010
+				},
+				"costUsd": 0.643941,
+				"latencyMs": 243403,
+				"requestId": "eaec0710-8ff2-47d6-94a1-01c88095a8c6",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"🦍",
+					"🧤",
+					"🥯",
+					"🎗",
+					"🧁",
+					"🦨",
+					"👒",
+					"🐉",
+					"📿",
+					"🌧",
+					"🩹",
+					"🍰",
+					"🃏",
+					"🥧",
+					"🤖",
+					"👝"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Salen del horno",
+						"mechanic": "Categoría semántica visual",
+						"words": [
+							"🧁",
+							"🥧",
+							"🍰",
+							"🥯"
+						],
+						"explanation": "El cupcake (o pastelito), el pay, el pastel de la rebanada y el bagel se hornean antes de llegar a la mesa."
+					},
+					{
+						"difficulty": "green",
+						"category": "Accesorios para completar el atuendo",
+						"mechanic": "Categoría semántica con un quinto candidato engañoso",
+						"words": [
+							"📿",
+							"🧤",
+							"👝",
+							"👒"
+						],
+						"explanation": "El collar, los guantes, la cartera (o bolsa de mano) y el sombrero de paja son el toque final de un atuendo. El listón también parece caber aquí, pero hace falta en otro grupo."
+					},
+					{
+						"difficulty": "blue",
+						"category": "El baile o la danza del/de la ___",
+						"mechanic": "Completar la expresión",
+						"words": [
+							"🌧",
+							"🤖",
+							"🦍",
+							"🐉"
+						],
+						"explanation": "La danza de la lluvia, el baile del robot, «El baile del gorila» (la canción de Melody) y la danza del dragón, típica del Año Nuevo chino."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Falsos diminutivos y aumentativos",
+						"mechanic": "Terminaciones engañosas: -ín, -ón, -illo, -ita",
+						"words": [
+							"🃏",
+							"🎗",
+							"🦨",
+							"🩹"
+						],
+						"explanation": "Por su terminación parecen la versión chica o grande de algo, pero nombran otra cosa: el comodín (o joker) no es una cómoda chiquita, el listón no es una lista grandota, el zorrillo no es un zorro pequeño y la curita no es una cura chiquita."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Disfraces",
+						"words": [
+							"🦍",
+							"🐉",
+							"🤖",
+							"🦨"
+						],
+						"type": "false-group",
+						"explanation": "Gorila, dragón, robot y zorrillo son disfraces clásicos, pero juntarlos deja a la lluvia sin compañeros de baile y al grupo de las terminaciones con solo tres."
+					},
+					{
+						"apparentCategory": "Accesorios con el listón incluido",
+						"words": [
+							"🎗",
+							"👒",
+							"📿",
+							"👝"
+						],
+						"type": "false-group",
+						"explanation": "Listón, sombrero, collar y cartera combinan muy bien, pero dejan fuera a los guantes, que no caben en ningún otro grupo."
+					},
+					{
+						"apparentCategory": "Animales, reales o fantásticos",
+						"words": [
+							"🦍",
+							"🦨",
+							"🐉"
+						],
+						"type": "near-miss",
+						"explanation": "Gorila, zorrillo y dragón invitan a buscar un cuarto animal que no está en el tablero. Dos completan un baile y el otro va por su terminación."
+					},
+					{
+						"apparentCategory": "Protegen la piel",
+						"words": [
+							"🧤",
+							"🩹",
+							"👒"
+						],
+						"type": "near-miss",
+						"explanation": "Guantes, curita y sombrero protegen la piel, pero falta el cuarto: los guantes y el sombrero son accesorios, y la curita va por su nombre."
+					},
+					{
+						"apparentCategory": "Accesorio o falso aumentativo",
+						"words": [
+							"🎗"
+						],
+						"type": "ambiguous",
+						"explanation": "El listón puede adornar un atuendo, pero ese grupo ya tiene sus cuatro y ninguno de ellos puede reemplazarlo entre las terminaciones engañosas."
+					},
+					{
+						"apparentCategory": "Animal, disfraz o falso diminutivo",
+						"words": [
+							"🦨"
+						],
+						"type": "ambiguous",
+						"explanation": "El zorrillo parece ir con el gorila y el dragón, pero lo que importa es que su nombre suena a zorro pequeño."
+					},
+					{
+						"apparentCategory": "Animal, disfraz o baile",
+						"words": [
+							"🐉"
+						],
+						"type": "ambiguous",
+						"explanation": "El dragón se junta con los animales y con los disfraces, pero sin él la lista de bailes se queda en tres."
+					},
+					{
+						"apparentCategory": "Disfraz o baile",
+						"words": [
+							"🤖"
+						],
+						"type": "ambiguous",
+						"explanation": "El robot puede ser un disfraz, pero aquí es el baile de los movimientos cortados."
+					},
+					{
+						"apparentCategory": "Personaje de disfraz o carta",
+						"words": [
+							"🃏"
+						],
+						"type": "ambiguous",
+						"explanation": "El bufón de la carta sugiere un disfraz, pero el nombre de la carta, comodín, es lo que la une a su grupo."
+					},
+					{
+						"apparentCategory": "Cosas para curar una herida",
+						"words": [
+							"🩹"
+						],
+						"type": "reinterpretation",
+						"explanation": "Hay que dejar de ver el objeto y escuchar su nombre: curita suena a cura chiquita, pero nombra otra cosa."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.84,
+					"editorialNotes": "Cada grupo toma un ángulo distinto de una fiesta familiar: lo que se come, lo que se luce, lo que se baila y los juegos y disfraces. En el morado, el comodín viene de los juegos de cartas, el listón del juego infantil de los listones, el zorrillo de los disfraces y la curita del disfraz de doctor. La lluvia solo cabe en los bailes y los guantes solo en los accesorios, lo que ancla ambos grupos. El listón es el quinto accesorio planeado: no puede moverse porque el morado se quedaría con tres. Dragón termina en -ón, pero no se lee como el aumentativo de un objeto cotidiano y es indispensable en los bailes. Si alguien llama pastelito al cupcake, el diminutivo es literal (un pastel chico), así que no cumple la regla del morado. Ningún pictograma aparece en la lista de los ya usados. El sombrero de paja comparte la palabra sombrero con uno anterior, pero es otra imagen."
+				},
+				"labels": [
+					{
+						"glyph": "🦍",
+						"label": "gorila"
+					},
+					{
+						"glyph": "🧤",
+						"label": "guantes"
+					},
+					{
+						"glyph": "🥯",
+						"label": "bagel"
+					},
+					{
+						"glyph": "🎗",
+						"label": "listón"
+					},
+					{
+						"glyph": "🧁",
+						"label": "cupcake"
+					},
+					{
+						"glyph": "🦨",
+						"label": "zorrillo"
+					},
+					{
+						"glyph": "👒",
+						"label": "sombrero de paja"
+					},
+					{
+						"glyph": "🐉",
+						"label": "dragón"
+					},
+					{
+						"glyph": "📿",
+						"label": "collar"
+					},
+					{
+						"glyph": "🌧",
+						"label": "lluvia"
+					},
+					{
+						"glyph": "🩹",
+						"label": "curita"
+					},
+					{
+						"glyph": "🍰",
+						"label": "rebanada de pastel"
+					},
+					{
+						"glyph": "🃏",
+						"label": "comodín"
+					},
+					{
+						"glyph": "🥧",
+						"label": "pay"
+					},
+					{
+						"glyph": "🤖",
+						"label": "robot"
+					},
+					{
+						"glyph": "👝",
+						"label": "cartera"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:168:1",
+			"board": [
+				"🦨",
+				"🍰",
+				"👝",
+				"🎗",
+				"🥧",
+				"🃏",
+				"📿",
+				"🐉",
+				"🌧",
+				"🧁",
+				"🤖",
+				"👒",
+				"🦍",
+				"🥯",
+				"🧤",
+				"🩹"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2293,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 764
+				},
+				"costUsd": 0.052391,
+				"latencyMs": 18152,
+				"requestId": "d89fca69-9d37-4d47-905a-55b9d2b97de4",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🍰",
+							"🥧",
+							"🧁",
+							"🥯"
+						],
+						"category": "Cosas de panadería y repostería",
+						"explanation": "Pastel, pay, panquecito (cupcake) y bagel (rosca): productos horneados que se venden en una panadería o pastelería.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"👝",
+							"📿",
+							"👒",
+							"🧤"
+						],
+						"category": "Accesorios de vestir",
+						"explanation": "Bolsa, collar de cuentas, sombrero y guantes: complementos que se llevan con la ropa.",
+						"confidence": 0.9,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🐉",
+							"🌧",
+							"🤖",
+							"🦍"
+						],
+						"category": "Baile o danza de(l)…",
+						"explanation": "Danza del dragón, danza de la lluvia, baile del robot y 'El baile del gorila' (canción de Melody).",
+						"confidence": 0.87,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"🦨",
+							"🎗",
+							"🃏",
+							"🩹"
+						],
+						"category": "Falsos diminutivos y aumentativos",
+						"explanation": "Sus nombres parecen derivados de otra palabra con un sufijo: zorr-illo (zorro), list-ón (listo), comod-ín (cómodo), cur-ita (cura).",
+						"confidence": 0.82,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.87,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"🎗",
+							"👒",
+							"🧤",
+							"👝",
+							"📿"
+						],
+						"apparentCategory": "Accesorios de vestir",
+						"whyRejected": "Hay cinco candidatos. El listón se necesita en el grupo de falsos derivados (list-ón), donde collar, bolsa, sombrero y guantes no encajan."
+					},
+					{
+						"words": [
+							"🦨",
+							"🐉",
+							"🦍"
+						],
+						"apparentCategory": "Animales o criaturas",
+						"whyRejected": "Solo hay tres, y el dragón es fantástico; no existe un cuarto animal en el tablero."
+					},
+					{
+						"words": [
+							"🃏",
+							"🤖",
+							"🦍",
+							"🐉"
+						],
+						"apparentCategory": "Personajes de cine (Joker, King Kong, robots, dragones)",
+						"whyRejected": "La regla es vaga y dejaría a la lluvia sin grupo con zorrillo, listón y curita."
+					},
+					{
+						"words": [
+							"📿",
+							"🧁",
+							"🌧"
+						],
+						"apparentCategory": "Nombres de mujer (Rosario, Magdalena, Lluvia)",
+						"whyRejected": "Solo hay tres nombres claros y no aparece un cuarto."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "🎗",
+						"reason": "Nombre ambiguo: listón, lazo, moño o cinta. El grupo morado exige 'listón', usual en México pero menos en otros países."
+					},
+					{
+						"word": "🩹",
+						"reason": "'Curita' es común en México y gran parte de Latinoamérica, pero en otros lugares se dice 'venda' o 'tirita'."
+					},
+					{
+						"word": "🃏",
+						"reason": "Muchos jugadores lo llamarán 'joker' en vez de 'comodín', lo que oculta el juego de palabras."
+					},
+					{
+						"word": "📿",
+						"reason": "Puede leerse como rosario (objeto religioso) o como collar de cuentas."
+					}
+				],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "El grupo morado depende de nombres regionales concretos (zorrillo, listón, comodín, curita). En el grupo de bailes se mezclan 'baile' y 'danza'. El bagel no es un postre, por lo que conviene una categoría de panadería y no de postres."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Salen del horno",
+						"solverCategory": "Cosas de panadería y repostería",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Accesorios para completar el atuendo",
+						"solverCategory": "Accesorios de vestir",
+						"solverConfidence": 0.9,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "El baile o la danza del/de la ___",
+						"solverCategory": "Baile o danza de(l)…",
+						"solverConfidence": 0.87,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Falsos diminutivos y aumentativos",
+						"solverCategory": "Falsos diminutivos y aumentativos",
+						"solverConfidence": 0.82,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"🎗"
+						],
+						"reason": "Nombre ambiguo: listón, lazo, moño o cinta. El grupo morado exige 'listón', usual en México pero menos en otros países."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"🩹"
+						],
+						"reason": "'Curita' es común en México y gran parte de Latinoamérica, pero en otros lugares se dice 'venda' o 'tirita'."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"🃏"
+						],
+						"reason": "Muchos jugadores lo llamarán 'joker' en vez de 'comodín', lo que oculta el juego de palabras."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "green",
+						"words": [
+							"📿"
+						],
+						"reason": "Puede leerse como rosario (objeto religioso) o como collar de cuentas."
+					}
+				],
+				"solverConfidence": 0.87,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1698,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 8605
+				},
+				"costUsd": 0.103242,
+				"latencyMs": 15731,
+				"requestId": "e8fd686d-db29-4a4e-9170-5debda033d3d",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 86,
+					"solutionUniqueness": 87,
+					"misdirectionQuality": 82,
+					"categoryOriginality": 82,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 82
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Strong medium puzzle: the blind solver recovered the exact partition, and the progression runs cleanly from a visual yellow to a name-based purple. Keep all four groups.\n\nStrengths:\n- 🎗 is a real fifth accessory. Only its name, \"listón\", moves it to purple.\n- 🦍 🐉 🤖 🦨 form a convincing false group of costumes, and it interferes with both blue and purple.\n- 🌧 anchors the dances.\n\nUniqueness: one loose path exists, but it is not a confirmed second solution. \"Dragón\" ends in -ón and could be read as a false augmentative of \"draga\". 👒 could be read as \"el baile del sombrero\", and 🎗 could then join the accessories. This needs two weak readings at once, and 👒 is a specific straw hat, so a fair player would not settle on it. If you revise, replacing 👒 with an accessory that has no dance association closes the path.\n\nOptional polish:\n1. Purple depends on exact names: \"comodín\" (many say \"joker\"), \"listón\" (also \"lazo\", \"cinta\" or \"moño\") and \"curita\" (varies by country). All are natural in Mexico and the explanation already mentions \"joker\"; add \"lazo/cinta\" for 🎗.\n2. 📿 is often read as \"rosario\" rather than \"collar\". It still works among the accessories, but mention the other name in the explanation, or use a clearer piece of jewellery.\n3. In purple, the base words are of mixed closeness: \"cura\" and \"zorro\" are related in origin to \"curita\" and \"zorrillo\", while \"lista\" is not a base of \"listón\" in everyday use. The rule \"sounds like a small or big version but names something else\" holds for all four, so keep the explanation worded that way.\n4. 🥯 is the least festive item in yellow and only loosely fits a family party. It is valid under \"Salen del horno\", so change it only if a better baked item is available."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 86,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 82,
+					"categoryOriginality": 82,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 82
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 87.2,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 30922,
+				"cacheReadInputTokens": 10386,
+				"cacheCreationInputTokens": 22379
+			},
+			"costUsd": 0.799574,
+			"latencyMs": 277286
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1746,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1497
+					},
+					"costUsd": 0.047393,
+					"latencyMs": 19109,
+					"requestId": "a54cf93d-3777-4d6b-9319-5080860ce019",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Con un cafecito al lado, saben todavía mejor."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Con la ropa ya puesta, es lo que una tía elegante escoge frente al espejo."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Les falta algo delante, y en las bodas lo hacen hasta los más tímidos."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Di sus nombres en voz alta: el final te engaña con el tamaño."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1746,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1497
+		},
+		"costUsd": 0.047393,
+		"latencyMs": 19109
+	}
+}

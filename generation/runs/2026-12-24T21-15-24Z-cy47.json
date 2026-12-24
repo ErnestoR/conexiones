@@ -1,0 +1,110 @@
+{
+	"runId": "2026-12-24T21-15-24Z-cy47",
+	"pipelineVersion": "1.0.0",
+	"startedAt": "2026-12-24T21:15:24.362Z",
+	"finishedAt": "2026-12-24T21:20:20.835Z",
+	"dryRun": false,
+	"mock": false,
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "fa1a5846b0c718ca8e4cec0bfe7b9cb80ab109f543ffd874c12c46be80b5e3d1"
+		},
+		"subject": {
+			"text": "clothes, accessories and jewellery, sweets and snacks, songs and dances, parlour games and costumes at a family party. Four very different angles, none of them a film or a book and none about a room of the house. For the last group, use word endings: an ending that usually makes a thing bigger or smaller but here gives the name of a completely different thing. Keep every category title under 40 characters. Use only pictures that no earlier puzzle has used, and do not spend the allowance for repeats: other puzzles are being made at the same time.",
+			"theme": null,
+			"promptVersion": "v1",
+			"promptSha256": "89e2e62e7fa1550d5d1eb290d902642c0bef008808934f7358f926ab76ba84be"
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"batchSize": 1
+	},
+	"context": {
+		"existingPuzzleCount": 163,
+		"startingId": 168
+	},
+	"results": [
+		{
+			"id": 168,
+			"ok": true,
+			"date": "2027-01-29",
+			"attempts": 1,
+			"score": 87.2,
+			"status": "exact",
+			"costUsd": 0.846967,
+			"puzzlePath": "puzzles/168.json",
+			"metaPath": "generation/168.meta.json",
+			"rejectionReasons": []
+		}
+	],
+	"failures": [],
+	"totals": {
+		"accepted": 1,
+		"failed": 0,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 32668,
+			"cacheReadInputTokens": 12833,
+			"cacheCreationInputTokens": 23876
+		},
+		"costUsd": 0.846967,
+		"latencyMs": 296395
+	}
+}
