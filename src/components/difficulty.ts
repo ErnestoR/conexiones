@@ -12,15 +12,17 @@ export const BAR_HEIGHTS = ["h-[6px]", "h-[9px]", "h-[12px]"] as const;
 
 /**
  * Lit-bar color per tier: a traffic light, in saturated shades that stay
- * apart from the pastel group bars (`DIFFICULTY_CLASSES` in `levels.ts`).
+ * apart from the pastel group bars (`DIFFICULTY_CLASSES` in `levels.ts`). The
+ * light yellow is not Tailwind's: 600 is too pale to see and 700 is brown.
  */
 export const TIER_CLASSES: Record<DifficultyTier, string> = {
-	easy: "bg-emerald-600 dark:bg-emerald-400",
-	medium: "bg-yellow-500 dark:bg-yellow-400",
+	easy: "bg-emerald-700 dark:bg-emerald-400",
+	medium: "bg-[#a37500] dark:bg-yellow-400",
 	hard: "bg-red-600 dark:bg-red-400",
 };
 
-export const UNLIT_CLASS = "bg-stone-300 dark:bg-stone-600";
+/** An unlit bar is hollow, so the lit ones can be counted without telling colors apart. */
+export const UNLIT_CLASS = "border border-stone-500";
 
 /** Accessible name, tooltip and printed name of the icon a pictogram puzzle shows instead of the meter. */
 export const PICTOGRAM_NAME = "Pictogramas";

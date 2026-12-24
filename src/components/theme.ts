@@ -1,15 +1,46 @@
 import type { CSSProperties } from "react";
 import { THEMES, type ThemeId } from "~/data/themes";
 
-/** The theme's two colors as the CSS variables the `themed` utility picks from. */
+export type Mode = "light" | "dark";
+export type RowState = "rest" | "hover";
+
+/** How much of the theme's color tints its archive row, in percent: faint, so every mark and text reads on it. */
+const WASH: Record<Mode, Record<RowState, number>> = {
+	light: { rest: 6, hover: 12 },
+	dark: { rest: 10, hover: 18 },
+};
+
+/** The tint of a themed archive row, as `#rrggbbaa` over the page's background. */
+export function rowWash(theme: ThemeId, mode: Mode, state: RowState): string {
+	const alpha = Math.round((WASH[mode][state] / 100) * 255);
+	return `${THEMES[theme].color.light}${alpha.toString(16).padStart(2, "0")}`;
+}
+
+/** The theme's two colors as the CSS variables its icon and ribbon are painted with. */
 export function themeColors(theme: ThemeId): CSSProperties {
 	const { light, dark } = THEMES[theme].color;
 	return { "--theme-light": light, "--theme-dark": dark } as CSSProperties;
 }
 
-/** Archive row classes of a themed puzzle; the row also needs `themeColors`. */
-export function themedRow(theme: ThemeId): string {
-	return `themed themed-row ${THEMES[theme].ribbon ? "gift-ribbon" : ""}`;
+/** Hover of an archive row without a theme. */
+export const PLAIN_ROW = "hover:bg-stone-100 dark:hover:bg-stone-800";
+
+/** Background of a puzzle's archive row: its theme's tint, and the ribbon if it has one. */
+export function archiveRow(theme: ThemeId | undefined): {
+	className: string;
+	style?: CSSProperties;
+} {
+	if (!theme) return { className: PLAIN_ROW };
+	return {
+		className: `bg-(--row-light) hover:bg-(--row-light-hover) dark:bg-(--row-dark) dark:hover:bg-(--row-dark-hover) ${THEMES[theme].ribbon ? "gift-ribbon" : ""}`,
+		style: {
+			...themeColors(theme),
+			"--row-light": rowWash(theme, "light", "rest"),
+			"--row-light-hover": rowWash(theme, "light", "hover"),
+			"--row-dark": rowWash(theme, "dark", "rest"),
+			"--row-dark-hover": rowWash(theme, "dark", "hover"),
+		} as CSSProperties,
+	};
 }
 
 /** Accessible name and tooltip of the theme's icon. */

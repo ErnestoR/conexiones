@@ -1,0 +1,137 @@
+import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { describe, expect, it } from "vitest";
+import { DIFFICULTY_TIERS } from "~/data/schema";
+import { THEME_IDS, THEMES } from "~/data/themes";
+import { PICTOGRAM_CLASS, TIER_CLASSES, UNLIT_CLASS } from "./difficulty";
+import { type Mode, PLAIN_ROW, type RowState, rowWash } from "./theme";
+
+/** WCAG 1.4.11: icons and marks against what is painted behind them. */
+const MINIMUM = 3;
+/** The page's background, in `__root.tsx`. */
+const PAGE = "bg-stone-50 dark:bg-stone-900";
+
+/** Linear red, green and blue, 0 to 1. */
+type Color = [number, number, number];
+
+const toLinear = (v: number) =>
+	v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+const toGamma = (v: number) =>
+	v <= 0.0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - 0.055;
+
+/** `#rrggbb`, or `#rrggbbaa` painted over `under`. */
+function hex(value: string, under: Color = [0, 0, 0]): Color {
+	const [r, g, b, a = 1] = (value.slice(1).match(/../g) ?? []).map(
+		(pair) => Number.parseInt(pair, 16) / 255,
+	) as [number, number, number, number?];
+	// Browsers blend the gamma-encoded channels.
+	return [r, g, b].map((channel, i) =>
+		toLinear(channel * a + toGamma(under[i] as number) * (1 - a)),
+	) as Color;
+}
+
+const palette = readFileSync(
+	createRequire(import.meta.url).resolve("tailwindcss/theme.css"),
+	"utf8",
+);
+
+/** A Tailwind palette color, `stone-50`: OKLCH in the stylesheet, clipped to sRGB as the browser does. */
+function tailwind(name: string): Color {
+	const [, l, c, h] = (
+		palette.match(
+			new RegExp(`--color-${name}: oklch\\(([\\d.]+)% ([\\d.]+) ([\\d.]+)\\)`),
+		) ?? []
+	).map(Number);
+	if (l === undefined || c === undefined || h === undefined)
+		throw new Error(`Tailwind has no color ${name}`);
+	const a = c * Math.cos((h * Math.PI) / 180);
+	const b = c * Math.sin((h * Math.PI) / 180);
+	const L = (l / 100 + 0.3963377774 * a + 0.2158037573 * b) ** 3;
+	const M = (l / 100 - 0.1055613458 * a - 0.0638541728 * b) ** 3;
+	const S = (l / 100 - 0.0894841775 * a - 1.291485548 * b) ** 3;
+	return [
+		4.0767416621 * L - 3.3077115913 * M + 0.2309699292 * S,
+		-1.2684380046 * L + 2.6097574011 * M - 0.3413193965 * S,
+		-0.0041960863 * L - 0.7034186147 * M + 1.707614701 * S,
+	].map((channel) => Math.min(1, Math.max(0, channel))) as Color;
+}
+
+/** The color some classes give in a mode: `bg-red-600 dark:bg-red-400` is red-400 in dark mode, and in both without a `dark:`. */
+function classColor(classes: string, mode: Mode, prefix = ""): Color {
+	const color = (variant: string) =>
+		classes
+			.split(" ")
+			.map(
+				(token) =>
+					token.match(
+						new RegExp(
+							`^${variant}${prefix}(?:bg|text|border)-([a-z]+-\\d+|\\[#[0-9a-f]{6}\\])$`,
+						),
+					)?.[1],
+			)
+			.find(Boolean);
+	const name = (mode === "dark" && color("dark:")) || color("");
+	if (!name) throw new Error(`no ${mode} color in "${classes}"`);
+	return name.startsWith("[") ? hex(name.slice(1, -1)) : tailwind(name);
+}
+
+function contrast(a: Color, b: Color): number {
+	const [dark, light] = [a, b]
+		.map(([r, g, b]) => 0.2126 * r + 0.7152 * g + 0.0722 * b)
+		.sort((x, y) => x - y) as [number, number];
+	return (light + 0.05) / (dark + 0.05);
+}
+
+const MODES: Mode[] = ["light", "dark"];
+const STATES: RowState[] = ["rest", "hover"];
+
+/** Every background an archive row can have in a mode, the bare page included. */
+function rowBackgrounds(mode: Mode): [string, Color][] {
+	const page = classColor(PAGE, mode);
+	return [
+		["the page", page],
+		["a hovered row", classColor(PLAIN_ROW, mode, "hover:")],
+		...THEME_IDS.flatMap((id) =>
+			STATES.map((state): [string, Color] => [
+				`${id}'s row at ${state}`,
+				hex(rowWash(id, mode, state), page),
+			]),
+		),
+	];
+}
+
+function expectReadable(
+	what: string,
+	color: Color,
+	backgrounds: [string, Color][],
+) {
+	for (const [where, background] of backgrounds)
+		expect(
+			contrast(color, background),
+			`${what} on ${where}`,
+		).toBeGreaterThanOrEqual(MINIMUM);
+}
+
+describe.each(MODES)("in %s mode, at least 3:1", (mode) => {
+	const rows = rowBackgrounds(mode);
+
+	it.each(THEME_IDS)("%s's icon", (id) => {
+		const { light, dark } = THEMES[id].color;
+		expectReadable(`${id}'s icon`, hex(mode === "dark" ? dark : light), [
+			...rows,
+			...(mode === "dark" ? [["its disc", hex(light)] as [string, Color]] : []),
+		]);
+	});
+
+	it.each(DIFFICULTY_TIERS)("the lit bars of %s", (tier) => {
+		expectReadable("a lit bar", classColor(TIER_CLASSES[tier], mode), rows);
+	});
+
+	it("the unlit bars", () => {
+		expectReadable("an unlit bar", classColor(UNLIT_CLASS, mode), rows);
+	});
+
+	it("the pictogram icon", () => {
+		expectReadable("the icon", classColor(PICTOGRAM_CLASS, mode), rows);
+	});
+});

@@ -12,7 +12,7 @@ export function PictogramIcon({ className }: { className: string }) {
 	return (
 		<svg
 			aria-hidden="true"
-			className={className}
+			className={`icon-bold ${className}`}
 			fill="currentColor"
 			viewBox="225 -1750 2150 2150"
 		>

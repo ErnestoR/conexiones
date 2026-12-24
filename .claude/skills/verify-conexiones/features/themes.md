@@ -1,6 +1,6 @@
 # Themes and event puzzles
 
-A puzzle can have a theme (`theme` in `puzzles/NNN.json`, an id of `src/data/themes.json`: `navidad`, `ano-nuevo`, `dia-de-reyes`). Players see it before they start: a flat icon in the theme's color, and a faint wash of that color on its archive row, with a thin ribbon across two corners when the theme has `ribbon` (Navidad). An event puzzle also has a `date` and is the daily puzzle on that day.
+A puzzle can have a theme (`theme` in `puzzles/NNN.json`, an id of `src/data/themes.json`: `navidad`, `ano-nuevo`, `dia-de-reyes`). Players see it before they start: a flat icon in the theme's color (in dark mode, a pale icon on a small disc of that color), and a faint wash of that color on its archive row, with a thin ribbon across two corners when the theme has `ribbon` (Navidad). An event puzzle also has a `date` and is the daily puzzle on that day.
 
 ## Sub-features
 
@@ -20,8 +20,9 @@ Open `Archivo` and look for the tinted row. On the event's date, open `/conexion
 - Mark: `getByRole("img", { name: "Tema: Navidad", exact: true })`, scoped to the page, the dialog or a row; `data-theme` holds the id. Its `innerText()` is the name in the header and the dialog, empty in a row. `expectTheme` in `scripts/smoke.ts` asserts all of it, and that a puzzle without a theme has no mark.
 - Event day: pin the date with `page.clock.setFixedTime` and expect `todayId(day)`, which is `dailyPuzzleId(rotation, eventDays(playable), day)`. `dailyRotationJourney` checks the day before, the day and the day after every event.
 - Time zones: `eventTimeZoneJourney` opens contexts with other `timezoneId`s at one instant and expects the event only where the date has begun.
+- Contrast: `src/components/contrast.test.ts` holds every theme's icon, and every mark on its tinted row, to 3:1 in both modes, themed puzzle or not.
 - Look: `themeJourneys` writes `archive-themes.png` and `theme-<id>.png` (the header alone, no words), each with a `-dark` twin. Read them: how quiet the tint is cannot be asserted.
-- Layout: `archiveLayoutJourney` includes one row per theme and kind of mark, in every status, with and without `Hoy`.
+- Layout: `archiveLayoutJourney` includes one row per theme and kind of mark, in every status, with and without `Hoy`, in light and dark mode: the disc makes a dark row wider.
 
 ## Gotchas
 

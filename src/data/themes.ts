@@ -12,7 +12,12 @@ export interface Theme {
 	subject: string;
 	/** The emoji whose Noto Emoji outline marks the theme. */
 	icon: string;
-	/** The icon's color, which also tints the archive row, on light and dark backgrounds. */
+	/**
+	 * `light` is the deep one: the icon in light mode and, in both modes, the
+	 * archive row's tint. Dark mode, where thin strokes get lost, draws the icon
+	 * in the pale `dark` on a small disc of `light`. Both are `#rrggbb`;
+	 * `src/components/contrast.test.ts` holds every theme to 3:1.
+	 */
 	color: { light: string; dark: string };
 	/** Ties a thin gift ribbon around two corners of the archive row. */
 	ribbon?: boolean;
