@@ -1,0 +1,643 @@
+{
+	"id": 179,
+	"createdAt": "2026-12-24T23:56:04.440Z",
+	"runId": "2026-12-24T23-52-12Z-lweg",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v2",
+			"promptSha256": "72f53423a80fa3f3d64e17d6adb317f3782619c694e935c7ca924d82bab77fc2"
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 25862,
+			"cacheReadInputTokens": 9957,
+			"cacheCreationInputTokens": 15836
+		},
+		"costUsd": 0.645943,
+		"latencyMs": 232124
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T23:52:12.260Z",
+			"finishedAt": "2026-12-24T23:55:49.204Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 22478,
+					"cacheReadInputTokens": 5456,
+					"cacheCreationInputTokens": 13599
+				},
+				"costUsd": 0.559451,
+				"latencyMs": 202061,
+				"requestId": "618c8bf7-ae49-405a-bd57-42dce52ec2c3",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"🌵",
+					"🧣",
+					"🐘",
+					"✈",
+					"🪰",
+					"🏫",
+					"🐍",
+					"🕸",
+					"🚗",
+					"🪨",
+					"🧦",
+					"🪡",
+					"🦅",
+					"🧺",
+					"🐟",
+					"🏠"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "En el escudo nacional de México",
+						"mechanic": "Conjunto cultural reconocible por las imágenes",
+						"words": [
+							"🦅",
+							"🐍",
+							"🌵",
+							"🪨"
+						],
+						"explanation": "En el escudo de la bandera, un águila devora una serpiente (o víbora), parada sobre un nopal (el cactus del dibujo) que brota de una piedra (o roca)."
+					},
+					{
+						"difficulty": "green",
+						"category": "Se tejen",
+						"mechanic": "Atributo compartido: la forma en que se hacen",
+						"words": [
+							"🧣",
+							"🧦",
+							"🧺",
+							"🕸"
+						],
+						"explanation": "La bufanda y los calcetines se tejen con estambre o hilo; la canasta, con mimbre o palma; y la telaraña la teje la araña."
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ particular",
+						"mechanic": "Nombres que completan una expresión común",
+						"words": [
+							"🏫",
+							"🏠",
+							"🚗",
+							"✈"
+						],
+						"explanation": "Escuela particular, casa particular, carro particular (también coche o auto particular) y avión particular: los que no son públicos ni oficiales."
+					},
+					{
+						"difficulty": "purple",
+						"category": "___ en… (y sigue la frase)",
+						"mechanic": "Nombres que inician una frase hecha",
+						"words": [
+							"🪡",
+							"🐟",
+							"🐘",
+							"🪰"
+						],
+						"explanation": "Aguja en un pajar, (como) pez en el agua, (como) elefante en una cristalería y mosca en la sopa. El pez también se puede llamar pescado, pero la frase lo pide vivo y nadando."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Vuelan",
+						"words": [
+							"🦅",
+							"✈",
+							"🪰"
+						],
+						"type": "near-miss",
+						"explanation": "Águila, avión y mosca vuelan, pero no hay un cuarto volador en el tablero y cada uno pertenece a un grupo distinto."
+					},
+					{
+						"apparentCategory": "Tejido y costura",
+						"words": [
+							"🧣",
+							"🧦",
+							"🪡"
+						],
+						"type": "near-miss",
+						"explanation": "La aguja parece ir con la bufanda y los calcetines, pero no se teje: sirve para coser o tejer. Su lugar está en el pajar."
+					},
+					{
+						"apparentCategory": "Te pican o te pinchan",
+						"words": [
+							"🌵",
+							"🐍",
+							"🪡"
+						],
+						"type": "near-miss",
+						"explanation": "El nopal, la serpiente y la aguja lastiman con algo puntiagudo, pero falta el cuarto elemento."
+					},
+					{
+						"apparentCategory": "Animales",
+						"words": [
+							"🐍",
+							"🐟",
+							"🐘",
+							"🪰"
+						],
+						"type": "false-group",
+						"explanation": "Son cuatro animales, pero el águila sería la quinta. Si se juntan, el escudo nacional pierde a la serpiente y la aguja se queda sin grupo."
+					},
+					{
+						"apparentCategory": "Tienen trompa",
+						"words": [
+							"🐘",
+							"🪰",
+							"✈",
+							"🚗"
+						],
+						"type": "false-group",
+						"explanation": "El elefante y la mosca tienen trompa, y también se le dice así al frente del avión y del carro. Elegirlos rompe dos grupos a la vez."
+					},
+					{
+						"apparentCategory": "___ en… (y sigue la frase)",
+						"words": [
+							"🪨"
+						],
+						"type": "ambiguous",
+						"explanation": "Existe «una piedra en el zapato», así que cabría en el grupo morado, pero sin ella el escudo nacional se queda con tres elementos."
+					},
+					{
+						"apparentCategory": "Animales o cosas que vuelan",
+						"words": [
+							"🪰"
+						],
+						"type": "ambiguous",
+						"explanation": "La mosca es animal, vuela y hasta puede acabar en la telaraña, pero aquí termina en la sopa."
+					},
+					{
+						"apparentCategory": "Costura o cosas que pinchan",
+						"words": [
+							"🪡"
+						],
+						"type": "ambiguous",
+						"explanation": "La aguja se relaciona con el tejido y con lo que pincha, pero completa «aguja en un pajar»."
+					},
+					{
+						"apparentCategory": "Cosas que vuelan o medios de transporte",
+						"words": [
+							"✈"
+						],
+						"type": "ambiguous",
+						"explanation": "El avión puede ir con el águila y la mosca, o con el carro como transporte, pero completa «avión particular»."
+					},
+					{
+						"apparentCategory": "Animales o cosas que pican",
+						"words": [
+							"🐍"
+						],
+						"type": "ambiguous",
+						"explanation": "La serpiente encaja con los demás animales y con lo que pica, pero es indispensable en el escudo nacional."
+					},
+					{
+						"apparentCategory": "Lugares",
+						"words": [
+							"🏫",
+							"🏠"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parecen edificios, pero hay que leer sus nombres como el inicio de una expresión: escuela particular y casa particular."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.88,
+					"editorialNotes": "El escudo nacional solo admite águila, serpiente, nopal y piedra, y eso fija la solución. La piedra también cabe en «___ en…» («piedra en el zapato»), pero no puede salir del amarillo. Solo la bufanda, los calcetines, la canasta y la telaraña se tejen; la aguja es el señuelo. Hay cinco animales repartidos entre el amarillo y el morado, por lo que agruparlos por especie no funciona. La categoría azul admite carro, coche o auto. Se reutilizan solo dos pictogramas del mes: águila y telaraña."
+				},
+				"labels": [
+					{
+						"glyph": "🌵",
+						"label": "nopal"
+					},
+					{
+						"glyph": "🧣",
+						"label": "bufanda"
+					},
+					{
+						"glyph": "🐘",
+						"label": "elefante"
+					},
+					{
+						"glyph": "✈",
+						"label": "avión"
+					},
+					{
+						"glyph": "🪰",
+						"label": "mosca"
+					},
+					{
+						"glyph": "🏫",
+						"label": "escuela"
+					},
+					{
+						"glyph": "🐍",
+						"label": "serpiente"
+					},
+					{
+						"glyph": "🕸",
+						"label": "telaraña"
+					},
+					{
+						"glyph": "🚗",
+						"label": "carro"
+					},
+					{
+						"glyph": "🪨",
+						"label": "piedra"
+					},
+					{
+						"glyph": "🧦",
+						"label": "calcetines"
+					},
+					{
+						"glyph": "🪡",
+						"label": "aguja"
+					},
+					{
+						"glyph": "🦅",
+						"label": "águila"
+					},
+					{
+						"glyph": "🧺",
+						"label": "canasta"
+					},
+					{
+						"glyph": "🐟",
+						"label": "pez"
+					},
+					{
+						"glyph": "🏠",
+						"label": "casa"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:179:1",
+			"board": [
+				"🐟",
+				"🪨",
+				"🪡",
+				"🏠",
+				"🐍",
+				"🌵",
+				"🧦",
+				"🚗",
+				"🏫",
+				"🧺",
+				"🐘",
+				"✈",
+				"🦅",
+				"🧣",
+				"🕸",
+				"🪰"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1850,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 766
+				},
+				"costUsd": 0.043547,
+				"latencyMs": 14829,
+				"requestId": "480cb0d9-7190-4e69-af67-cafbaa35f33a",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🦅",
+							"🐍",
+							"🌵",
+							"🪨"
+						],
+						"category": "Elementos del escudo nacional de México",
+						"explanation": "El águila devora a la serpiente, posada sobre un nopal que crece en una piedra.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🏠",
+							"🚗",
+							"🏫",
+							"✈"
+						],
+						"category": "Tienen puertas y ventanas",
+						"explanation": "Casa, carro, escuela y avión tienen puertas y ventanas.",
+						"confidence": 0.88,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🧦",
+							"🧣",
+							"🧺",
+							"🕸"
+						],
+						"category": "Cosas que se tejen",
+						"explanation": "Se tejen los calcetines, la bufanda, la canasta (de mimbre o palma) y la telaraña (la teje la araña).",
+						"confidence": 0.93,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"🐟",
+							"🪡",
+							"🐘",
+							"🪰"
+						],
+						"category": "Expresiones: ___ en un lugar",
+						"explanation": "Como pez en el agua, aguja en un pajar, elefante en una cristalería (o en la habitación) y mosca en la sopa (o en la leche).",
+						"confidence": 0.9,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.92,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"🐟",
+							"🐍",
+							"🐘",
+							"🦅",
+							"🪰"
+						],
+						"apparentCategory": "Animales",
+						"whyRejected": "Son cinco. El águila y la serpiente hacen falta en el escudo nacional, y los otros tres completan expresiones junto con la aguja."
+					},
+					{
+						"words": [
+							"🪡",
+							"🧦",
+							"🧣"
+						],
+						"apparentCategory": "Costura y tejido",
+						"whyRejected": "La aguja es la herramienta, no algo que se teje. El grupo de cosas tejidas se completa con la canasta y la telaraña."
+					},
+					{
+						"words": [
+							"✈",
+							"🦅",
+							"🪰"
+						],
+						"apparentCategory": "Cosas que vuelan",
+						"whyRejected": "Solo hay tres y no existe un cuarto claro."
+					},
+					{
+						"words": [
+							"🐘",
+							"🕸",
+							"🪰"
+						],
+						"apparentCategory": "Telaraña: la canción del elefante que se columpiaba y la mosca atrapada",
+						"whyRejected": "Es una asociación temática sin cuarto elemento ni regla única."
+					},
+					{
+						"words": [
+							"🌵",
+							"🪡"
+						],
+						"apparentCategory": "Cosas que pinchan",
+						"whyRejected": "Solo hay dos elementos claros."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "El emoji 🌵 muestra un cactus columnar (saguaro), no un nopal, así que el vínculo con el escudo es aproximado. 🪡 puede leerse como «aguja» o «hilo y aguja», y 🧺 como «canasta» o «cesto». El grupo de casa, carro, escuela y avión admite otras etiquetas (por ejemplo, solo «tienen ventanas» o «tienen puertas») sin que cambie la partición."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "En el escudo nacional de México",
+						"solverCategory": "Elementos del escudo nacional de México",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ particular",
+						"solverCategory": "Tienen puertas y ventanas",
+						"solverConfidence": 0.88,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "green",
+						"category": "Se tejen",
+						"solverCategory": "Cosas que se tejen",
+						"solverConfidence": 0.93,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "___ en… (y sigue la frase)",
+						"solverCategory": "Expresiones: ___ en un lugar",
+						"solverConfidence": 0.9,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.92,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 24328,
+				"cacheReadInputTokens": 7510,
+				"cacheCreationInputTokens": 14365
+			},
+			"costUsd": 0.602998,
+			"latencyMs": 216890
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1534,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1471
+					},
+					"costUsd": 0.042945,
+					"latencyMs": 15234,
+					"requestId": "4b44db4f-dc0a-4fe1-a5f3-707d6ce17f8b",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Los has visto juntos mil veces, hasta en las monedas."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Se hacen hebra por hebra, con paciencia y a veces con ocho patas."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Con la misma palabra detrás, queda claro que ahí no entra cualquiera."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Según los dichos, uno está en su lugar y los otros tres, donde no deberían."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1534,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1471
+		},
+		"costUsd": 0.042945,
+		"latencyMs": 15234
+	}
+}
