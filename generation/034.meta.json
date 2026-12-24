@@ -1,0 +1,741 @@
+{
+	"id": 34,
+	"createdAt": "2026-12-24T17:09:03.781Z",
+	"runId": "2026-12-24T17-03-38Z-7vd0",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "fa1a5846b0c718ca8e4cec0bfe7b9cb80ab109f543ffd874c12c46be80b5e3d1"
+		},
+		"subject": {
+			"text": "Christmas as it is lived in Mexico: posadas and their customs, the nativity scene, Christmas Eve dinner, the sweets and drinks of the season, villancicos and other Christmas songs, decorations, presents, films, characters and sayings.\nWithin it, this puzzle is specifically about: Nochebuena told in pictures, out of doors and in song: villancicos with one unmistakable picture each, the night sky and its animals, bells and church, the shepherds' field, and Spanish expressions with noche, estrella, gallo or campana. Every category needs a crisp rule that a stranger can check picture by picture, with no exception in brackets; never 'things of the nacimiento', which almost any animal or landscape fits. Before you answer, test all 16 names against shared features too (they have a beak or points, they fly, they ring, they are toys, their diminutive means something else). Leave out toys, reindeer, sleighs, snow, Santa, food and piñatas: other holiday puzzles have them.",
+			"theme": "navidad",
+			"date": null,
+			"promptVersion": "v1",
+			"promptSha256": "89e2e62e7fa1550d5d1eb290d902642c0bef008808934f7358f926ab76ba84be"
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 84.6,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 36352,
+			"cacheReadInputTokens": 12833,
+			"cacheCreationInputTokens": 15480
+		},
+		"costUsd": 0.853479,
+		"latencyMs": 324895
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T17:03:38.863Z",
+			"finishedAt": "2026-12-24T17:08:43.620Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 30404,
+					"cacheReadInputTokens": 6164,
+					"cacheCreationInputTokens": 3758
+				},
+				"costUsd": 0.639385,
+				"latencyMs": 271695,
+				"requestId": "6d65612e-bbe7-4390-b833-b25beff2d8cc",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"⭐",
+					"🥊",
+					"🔔",
+					"🐓",
+					"🫏",
+					"✉",
+					"🐸",
+					"⛪",
+					"🐦",
+					"🗑",
+					"🥁",
+					"☄",
+					"🏫",
+					"🐟",
+					"💵",
+					"🦗"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Animales que cantan",
+						"mechanic": "Atributo compartido: su voz se llama canto",
+						"words": [
+							"🐓",
+							"🦗",
+							"🐸",
+							"🐦"
+						],
+						"explanation": "De todos ellos decimos que cantan: el gallo al amanecer, el grillo (hay quien ve un chapulín) en la noche, la rana junto al agua, como en «Cucú, cantaba la rana», y el pájaro en la rama. El burro rebuzna y el pez no dice nada."
+					},
+					{
+						"difficulty": "green",
+						"category": "Cada uno tiene su villancico",
+						"mechanic": "Referencia cultural: el animal u objeto del que trata una canción navideña muy conocida",
+						"words": [
+							"🥁",
+							"🐟",
+							"🔔",
+							"🫏"
+						],
+						"explanation": "Tambor: «El niño del tambor». Pez: «Los peces en el río». Campana: «Campana sobre campana». Burro: «El burrito sabanero»."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Una campana avisa que ya es hora",
+						"mechanic": "Costumbre compartida: lo que se anuncia con un campanazo",
+						"words": [
+							"⛪",
+							"🏫",
+							"🥊",
+							"🗑"
+						],
+						"explanation": "La campana de la iglesia llama a misa; la de la escuela marca la entrada y el recreo; la del box, representado por el guante, abre y cierra cada round; y la del camión avisa que hay que sacar el basurero (o bote de basura)."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Lluvia de ___",
+						"mechanic": "Completar la expresión con el nombre del dibujo en plural",
+						"words": [
+							"⭐",
+							"☄",
+							"✉",
+							"💵"
+						],
+						"explanation": "Los nombres, en plural, completan la expresión: estrella, lluvia de estrellas; meteorito (también visto como cometa), lluvia de meteoritos; sobre, lluvia de sobres, la forma de regalar dinero en bodas y otras fiestas; y billete, lluvia de billetes."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "La Misa de Gallo",
+						"words": [
+							"🐓",
+							"⛪",
+							"🔔"
+						],
+						"type": "near-miss",
+						"explanation": "El gallo, la iglesia y la campana evocan la misa de Nochebuena, pero no hay un cuarto dibujo que la complete. Cada uno va a un grupo distinto: el gallo canta, la iglesia llama con campana y la campana tiene villancico."
+					},
+					{
+						"apparentCategory": "Tienen pico o picos",
+						"words": [
+							"🐓",
+							"🐦",
+							"⭐"
+						],
+						"type": "near-miss",
+						"explanation": "El gallo y el pájaro tienen pico, y la estrella tiene cinco picos, pero falta un cuarto. Las dos aves cantan y la estrella completa «lluvia de estrellas»."
+					},
+					{
+						"apparentCategory": "Se ven en el cielo",
+						"words": [
+							"⭐",
+							"☄",
+							"🐦"
+						],
+						"type": "near-miss",
+						"explanation": "La estrella, el meteorito y el pájaro se ven al mirar hacia arriba, pero no hay luna ni otro dibujo que cierre el grupo. El pájaro hace falta entre los que cantan."
+					},
+					{
+						"apparentCategory": "Animales del nacimiento",
+						"words": [
+							"🫏",
+							"🐓",
+							"🐦",
+							"🐟"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro suelen ponerse en un nacimiento, pero elegirlos juntos deja solo dos animales que cantan (grillo y rana) y solo dos dibujos con villancico (tambor y campana)."
+					},
+					{
+						"apparentCategory": "Se oyen en la noche",
+						"words": [
+							"🔔",
+							"🥁",
+							"🐓",
+							"🦗"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro suenan, pero juntarlos rompe dos grupos: la campana y el tambor hacen falta en los villancicos, y el gallo y el grillo entre los animales que cantan."
+					},
+					{
+						"apparentCategory": "Cosas de iglesia o villancicos",
+						"words": [
+							"🔔"
+						],
+						"type": "ambiguous",
+						"explanation": "La campana parece ir con la iglesia, pero ese grupo reúne lo que se anuncia con una campana, no la campana misma, y ya tiene sus cuatro. Su lugar es «Campana sobre campana»."
+					},
+					{
+						"apparentCategory": "Misa de Gallo o animales que cantan",
+						"words": [
+							"🐓"
+						],
+						"type": "ambiguous",
+						"explanation": "El gallo apunta a la misa de Nochebuena y a los animales del nacimiento, pero sin él solo quedan tres animales que cantan."
+					},
+					{
+						"apparentCategory": "Animales o villancicos",
+						"words": [
+							"🫏"
+						],
+						"type": "ambiguous",
+						"explanation": "El burro parece ir con los otros animales, pero rebuzna, no canta. Lo que tiene es su propio villancico."
+					},
+					{
+						"apparentCategory": "Animales que cantan o Lluvia de ___",
+						"words": [
+							"🐸"
+						],
+						"type": "ambiguous",
+						"explanation": "También se habla de lluvia de ranas, pero esa expresión ya tiene sus cuatro y ningún otro dibujo podría ocupar el lugar de la rana entre los que cantan."
+					},
+					{
+						"apparentCategory": "Villancicos o Lluvia de ___",
+						"words": [
+							"🐟"
+						],
+						"type": "ambiguous",
+						"explanation": "Existen relatos de lluvias de peces, pero si el pez se mueve, el grupo de los villancicos se queda con tres y nadie puede sustituirlo."
+					},
+					{
+						"apparentCategory": "Adorno o astro",
+						"words": [
+							"⭐"
+						],
+						"type": "reinterpretation",
+						"explanation": "La estrella parece un adorno o la guía de los Reyes. Hay que decir su nombre en plural y oírlo dentro de una expresión: lluvia de estrellas."
+					},
+					{
+						"apparentCategory": "«Campana sobre campana»",
+						"words": [
+							"✉",
+							"🔔"
+						],
+						"type": "red-herring",
+						"explanation": "El nombre del sobre se escucha en el título del villancico, pero ahí es una preposición. La canción trata de la campana, y el sobre completa «lluvia de sobres»."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.86,
+					"editorialNotes": "Se probaron los 16 nombres contra las cuatro categorías. Solo cantan el gallo, el grillo, la rana y el pájaro. Solo tienen villancico muy conocido el tambor, el pez, la campana y el burro. La campana no entra en el grupo azul porque es la que avisa, no lo anunciado. La rana y el pez admiten «lluvia de», pero moverlos deja incompleto su grupo y ningún dibujo del grupo morado canta ni tiene villancico, así que no hay intercambio posible. También se revisaron rasgos compartidos: tienen pico o picos (tres), se ven en el cielo (tres), suenan, y diminutivos con otro sentido (burrito, campanita, gallito); ninguno permite una partición completa. Solo se repiten dos pictogramas de tableros anteriores: campana y pez. El burro es de Unicode 15, posterior a la versión recomendada: conviene confirmar que la fuente lo dibuja. «Lluvia de sobres» es el único regionalismo y las otras tres expresiones sostienen el patrón."
+				},
+				"labels": [
+					{
+						"glyph": "⭐",
+						"label": "estrella"
+					},
+					{
+						"glyph": "🥊",
+						"label": "guante"
+					},
+					{
+						"glyph": "🔔",
+						"label": "campana"
+					},
+					{
+						"glyph": "🐓",
+						"label": "gallo"
+					},
+					{
+						"glyph": "🫏",
+						"label": "burro"
+					},
+					{
+						"glyph": "✉",
+						"label": "sobre"
+					},
+					{
+						"glyph": "🐸",
+						"label": "rana"
+					},
+					{
+						"glyph": "⛪",
+						"label": "iglesia"
+					},
+					{
+						"glyph": "🐦",
+						"label": "pájaro"
+					},
+					{
+						"glyph": "🗑",
+						"label": "basurero"
+					},
+					{
+						"glyph": "🥁",
+						"label": "tambor"
+					},
+					{
+						"glyph": "☄",
+						"label": "meteorito"
+					},
+					{
+						"glyph": "🏫",
+						"label": "escuela"
+					},
+					{
+						"glyph": "🐟",
+						"label": "pez"
+					},
+					{
+						"glyph": "💵",
+						"label": "billete"
+					},
+					{
+						"glyph": "🦗",
+						"label": "grillo"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:34:1",
+			"board": [
+				"🦗",
+				"🥊",
+				"💵",
+				"🗑",
+				"🥁",
+				"🐟",
+				"🐦",
+				"🐓",
+				"⭐",
+				"✉",
+				"🏫",
+				"🔔",
+				"🫏",
+				"⛪",
+				"☄",
+				"🐸"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2098,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 785
+				},
+				"costUsd": 0.048659,
+				"latencyMs": 16508,
+				"requestId": "0659e847-9d66-430f-8dea-b078e4273b91",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🦗",
+							"🐦",
+							"🐓",
+							"🐸"
+						],
+						"category": "Animales que cantan",
+						"explanation": "El grillo, el pájaro, el gallo y la rana son animales de los que se dice que cantan.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🥁",
+							"🐟",
+							"🔔",
+							"🫏"
+						],
+						"category": "Protagonistas de villancicos",
+						"explanation": "El niño del tambor, Los peces en el río, Campana sobre campana y Mi burrito sabanero.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🥊",
+							"🗑",
+							"🏫",
+							"⛪"
+						],
+						"category": "Donde suena una campana",
+						"explanation": "Suena una campana en el box (cada asalto), en el camión de la basura (México), en la escuela (recreo y salida) y en la iglesia (misa).",
+						"confidence": 0.92,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"💵",
+							"⭐",
+							"✉",
+							"☄"
+						],
+						"category": "Lluvia de ___",
+						"explanation": "Lluvia de billetes, lluvia de estrellas, lluvia de sobres (regalo en efectivo en bodas y fiestas) y lluvia de meteoros o meteoritos.",
+						"confidence": 0.85,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.9,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"⭐",
+							"☄",
+							"🔔",
+							"🫏"
+						],
+						"apparentCategory": "Símbolos de la Navidad o del nacimiento",
+						"whyRejected": "Es el tema general del tablero, no una regla precisa; además, la campana y el burro hacen falta para los villancicos."
+					},
+					{
+						"words": [
+							"🐓",
+							"⛪",
+							"🔔"
+						],
+						"apparentCategory": "Misa de gallo",
+						"whyRejected": "Solo reúne tres entradas por asociación, y cada una encaja con más precisión en otro grupo."
+					},
+					{
+						"words": [
+							"🐟",
+							"🐸",
+							"⭐",
+							"☄"
+						],
+						"apparentCategory": "Lluvia de ___",
+						"whyRejected": "Existen la lluvia de peces (Yoro, Honduras) y la lluvia de ranas, pero el pez hace falta en los villancicos y la rana entre los animales que cantan; además, billetes y sobres se quedarían sin grupo."
+					},
+					{
+						"words": [
+							"🦗",
+							"🐟",
+							"🐦",
+							"🐓",
+							"🫏",
+							"🐸"
+						],
+						"apparentCategory": "Animales",
+						"whyRejected": "Son seis; el pez no canta, y el pez y el burro son protagonistas de villancicos."
+					},
+					{
+						"words": [
+							"💵",
+							"✉",
+							"⭐"
+						],
+						"apparentCategory": "Regalos y aguinaldo navideño",
+						"whyRejected": "Solo billete y sobre encajan con claridad; no hay cuatro entradas."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "☄",
+						"reason": "El nombre habitual del pictograma es «cometa», pero la expresión natural es «lluvia de meteoros» o «de meteoritos»; hay que reinterpretar la imagen."
+					},
+					{
+						"word": "🗑",
+						"reason": "Muestra un bote de basura, mientras que la campana corresponde al camión de la basura, una costumbre muy mexicana y menos conocida en otros países."
+					}
+				],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"☄"
+						],
+						"reason": "«Lluvia de cometas» no es una expresión usual; solo funciona si se lee como meteoro o meteorito."
+					}
+				],
+				"invalidCategories": [],
+				"notes": "La partición es limpia. Puntos débiles: ☄ leído como meteoro, y la proximidad semántica entre lluvia de estrellas y lluvia de meteoros. 🔔 pertenece a los villancicos y también es la pista del grupo de la campana, un cruce que puede confundir."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Animales que cantan",
+						"solverCategory": "Animales que cantan",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Cada uno tiene su villancico",
+						"solverCategory": "Protagonistas de villancicos",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Una campana avisa que ya es hora",
+						"solverCategory": "Donde suena una campana",
+						"solverConfidence": 0.92,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Lluvia de ___",
+						"solverCategory": "Lluvia de ___",
+						"solverConfidence": 0.85,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "purple",
+						"words": [
+							"☄"
+						],
+						"reason": "«Lluvia de cometas» no es una expresión usual; solo funciona si se lee como meteoro o meteorito."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"☄"
+						],
+						"reason": "El nombre habitual del pictograma es «cometa», pero la expresión natural es «lluvia de meteoros» o «de meteoritos»; hay que reinterpretar la imagen."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "blue",
+						"words": [
+							"🗑"
+						],
+						"reason": "Muestra un bote de basura, mientras que la campana corresponde al camión de la basura, una costumbre muy mexicana y menos conocida en otros países."
+					}
+				],
+				"solverConfidence": 0.9,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1887,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 9319
+				},
+				"costUsd": 0.112734,
+				"latencyMs": 16533,
+				"requestId": "41287754-282e-47a9-b0f9-e3137bc8145d",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 82,
+					"solutionUniqueness": 91,
+					"misdirectionQuality": 76,
+					"categoryOriginality": 77,
+					"difficultyProgression": 86,
+					"vocabularyAccessibility": 87
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue"
+				],
+				"feedback": "The partition is clean: the blind solver recovered all four groups and found no alternative complete solution. 🐸 and 🐟 also fit «Lluvia de ___» («lluvia de ranas», «lluvia de peces»), but moving either one breaks its own group, and no purple glyph sings or has an unmistakable villancico of its own.\n\nKeep:\n- Yellow «Animales que cantan»: a crisp rule, and 🫏 and 🐟 are fair animal decoys.\n- Green «Cada uno tiene su villancico»: the strongest group. All four songs are widely known and each has one clear picture. It also carries the Christmas subject.\n- Blue «Una campana avisa que ya es hora»: a fresh link that crosses well with 🔔.\n\nWeak points, in order of priority:\n1. ☄ in purple. Most people name this picture «cometa», and «lluvia de cometas» is not idiomatic. The group works only if the player reads it as «meteorito». «Lluvia de meteoritos» is natural and the explanation mentions the other name, so the group is valid, but this is its softest member. It also means almost the same as «lluvia de estrellas», so ⭐ and ☄ pair up too easily. If you revise, replace ☄ with a picture whose everyday name completes the expression directly, then retest the new glyph against the other three groups.\n2. 🗑 and 🥊 in blue are indirect. The bell announces the garbage truck, not the bin, and the glove stands for a boxing match. Both are fair, and the solver found them, but the truck bell is a mainly Mexican custom. Keep the explanation explicit about both links.\n3. Subject fit. Only green is clearly about Christmas. Yellow, blue and purple relate to it loosely, through 🐓, ⛪ and ⭐. In a revision, a purple expression built on «noche», «estrella», «gallo» or «campana» would tie the board closer to the brief.\n4. Misdirection. The trio 🐓 ⛪ 🔔 (Misa de Gallo) is excellent. The false group «Animales del nacimiento» is plausible but loose, since 🐸 could also be argued in. «Se oyen en la noche» is weak because 🐸 and other sounds fit equally well.\n\nTechnical check: 🫏 is Unicode 15, later than the recommended version, so confirm that the Noto Emoji font draws it."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 82,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 76,
+					"categoryOriginality": 77,
+					"difficultyProgression": 86,
+					"vocabularyAccessibility": 87
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 84.6,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 34389,
+				"cacheReadInputTokens": 10386,
+				"cacheCreationInputTokens": 13862
+			},
+			"costUsd": 0.800778,
+			"latencyMs": 304736
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1963,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1618
+					},
+					"costUsd": 0.052701,
+					"latencyMs": 20159,
+					"requestId": "11e47141-d748-4485-a7ca-342a5b686393",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Dan conciertos gratis al aire libre y nunca tomaron una lección."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Cada uno te deja tarareando algo distinto en plena posada."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "El mismo sonido pone en marcha a la gente, ya sea para rezar o para pelear."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Cuando son muchos, hablamos de ellos como si hiciera falta paraguas."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1963,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1618
+		},
+		"costUsd": 0.052701,
+		"latencyMs": 20159
+	}
+}

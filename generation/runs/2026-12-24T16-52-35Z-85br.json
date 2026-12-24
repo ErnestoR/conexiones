@@ -1,0 +1,110 @@
+{
+	"runId": "2026-12-24T16-52-35Z-85br",
+	"pipelineVersion": "1.0.0",
+	"startedAt": "2026-12-24T16:52:35.950Z",
+	"finishedAt": "2026-12-24T16:54:50.249Z",
+	"dryRun": false,
+	"mock": false,
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": {
+			"text": "Christmas as it is lived in Mexico: posadas and their customs, the nativity scene, Christmas Eve dinner, the sweets and drinks of the season, villancicos and other Christmas songs, decorations, presents, films, characters and sayings.\nWithin it, this puzzle is specifically about: the evening of December 24 at home, hour by hour until midnight: relatives arriving, what people wear, say and do together, songs everybody hums, the tree and its lights, the gift exchange, toasts, hugs and the wait for twelve. Leave out dinner dishes, the lines sung when asking for posada, reindeer and any fill-in with the word Niño: another Christmas puzzle already has them. Prefer everyday words with a second meaning that night, and expressions everybody in Mexico says.",
+			"theme": "navidad",
+			"date": "2026-12-24",
+			"promptVersion": "v1",
+			"promptSha256": "89e2e62e7fa1550d5d1eb290d902642c0bef008808934f7358f926ab76ba84be"
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"batchSize": 1
+	},
+	"context": {
+		"existingPuzzleCount": 31,
+		"startingId": 32
+	},
+	"results": [
+		{
+			"id": 32,
+			"ok": true,
+			"attempts": 1,
+			"score": 91.4,
+			"status": "exact",
+			"costUsd": 0.50564,
+			"puzzlePath": "puzzles/032.json",
+			"metaPath": "generation/032.meta.json",
+			"rejectionReasons": []
+		}
+	],
+	"failures": [],
+	"totals": {
+		"accepted": 1,
+		"failed": 0,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 15458,
+			"cacheReadInputTokens": 0,
+			"cacheCreationInputTokens": 24556
+		},
+		"costUsd": 0.50564,
+		"latencyMs": 134272
+	}
+}
