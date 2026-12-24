@@ -78,15 +78,28 @@ function scheduled(puzzles: readonly Puzzle[]): Scheduled[] {
 	);
 }
 
-/** The day for the next puzzle of a type, given the ones that have theirs. */
+/** The puzzle that already has the day of a `--date` run, if there is one. */
+function holderOf(
+	days: Days,
+	type: PuzzleType,
+	puzzles: readonly Puzzle[],
+): Puzzle | undefined {
+	return puzzles.find(
+		(puzzle) =>
+			"on" in days && puzzle.date === days.on && puzzleType(puzzle) === type,
+	);
+}
+
+/** The day for the next puzzle of a type, given the ones that have theirs; null when the one day asked for is taken. */
 export function pickDate(
 	days: Days,
 	type: PuzzleType,
 	puzzles: readonly Puzzle[],
-): string {
-	return "on" in days
-		? days.on
-		: nextFreeDate(scheduled(puzzles), type, days.from);
+): string | null {
+	if ("on" in days) {
+		return holderOf(days, type, puzzles) ? null : days.on;
+	}
+	return nextFreeDate(scheduled(puzzles), type, days.from);
 }
 
 /** Stops a run whose day is taken before it pays for a model call; `pnpm validate:puzzles` would refuse the result. */
@@ -95,10 +108,7 @@ export function assertDateIsFree(
 	type: PuzzleType,
 	published: readonly Puzzle[],
 ): void {
-	const taken = published.find(
-		(puzzle) =>
-			"on" in days && puzzle.date === days.on && puzzleType(puzzle) === type,
-	);
+	const taken = holderOf(days, type, published);
 	if (taken) {
 		throw new ConfigError(
 			`${taken.date} already has its ${type} puzzle, #${taken.id}.`,

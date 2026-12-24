@@ -155,6 +155,7 @@ export interface PuzzleFailure {
 	reason:
 		| "max-attempts-exhausted"
 		| "clues-not-written"
+		| "day-taken"
 		| "fatal-provider-error";
 	fatal: boolean;
 	rejectionReasons: string[];

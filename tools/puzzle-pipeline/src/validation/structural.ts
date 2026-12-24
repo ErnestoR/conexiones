@@ -34,7 +34,9 @@ export type ValidationIssueCode =
 	| "label-empty"
 	| "game-rule"
 	| "category-reused"
-	| "words-reused";
+	| "group-reused"
+	| "words-reused"
+	| "day-taken";
 
 export interface ValidationIssue {
 	code: ValidationIssueCode;

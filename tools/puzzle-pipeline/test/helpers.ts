@@ -8,7 +8,10 @@ import {
 	resolveConfig,
 } from "../src/config.js";
 import { silentLogger } from "../src/logger.js";
-import type { PipelineDeps } from "../src/pipeline/generatePuzzle.js";
+import type {
+	PipelineDeps,
+	PuzzlePlan,
+} from "../src/pipeline/generatePuzzle.js";
 import { loadPrompts } from "../src/prompts.js";
 import {
 	fixtureVariant,
@@ -41,7 +44,17 @@ export async function createTempDirs(): Promise<TempDirs> {
 }
 
 /** No earlier puzzles: nothing to repeat. */
-export const NOTHING_USED: UsedContent = { categories: [], entries: [] };
+export const NOTHING_USED: UsedContent = {
+	categories: [],
+	entries: [],
+	groups: [],
+};
+
+/** The plan of a puzzle whose day does not matter to the test. */
+export const anyDay = async (): Promise<PuzzlePlan> => ({
+	date: "2026-12-26",
+	used: NOTHING_USED,
+});
 
 /** The published puzzle of a number: its words (`Piano 102` in #1) are in no fixture an architect returns. */
 export function publishedPuzzle(id: number): Puzzle {

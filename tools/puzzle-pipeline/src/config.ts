@@ -131,7 +131,7 @@ export const PipelineConfigSchema = z.object({
 	/** The addendum appended to the architect's system prompt on a run with `--theme` or `--subject`. */
 	subject: z.object({ promptVersion: z.string().min(1) }),
 	validation: z.object({
-		/** Entries a new puzzle may share with all earlier ones; a repeated category is always rejected. */
+		/** Entries a new puzzle may share with all earlier ones, or pictures with those of its month; a repeated category is always rejected. */
 		maxReusedWords: z.number().int().nonnegative().default(2),
 	}),
 	roles: z.object({

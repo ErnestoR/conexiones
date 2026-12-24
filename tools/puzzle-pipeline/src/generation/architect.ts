@@ -35,6 +35,7 @@ export interface ArchitectRequestInput {
 	/** What the puzzle is about; null when it can be about anything. */
 	commission?: Commission | null;
 	used: UsedContent;
+	/** From `reuseLimit`: infinite on a themed pictogram puzzle. */
 	maxReusedWords: number;
 	priorAttempts: readonly PriorAttempt[];
 	output: ArchitectOutputSpec;
@@ -164,7 +165,11 @@ export function buildInitialTask({
 		),
 		"",
 		pictogram
-			? `Pictograms already used in earlier puzzles, with their names (a puzzle that reuses more than ${maxReusedWords} of them, by glyph or by name, is rejected):`
+			? `Pictograms already used in other puzzles of the same month, with their names (${
+					Number.isFinite(maxReusedWords)
+						? `a puzzle that reuses more than ${maxReusedWords} of them, by glyph or by name, is rejected`
+						: "prefer others; repeat one only where the subject needs it"
+				}):`
 			: `Words already used in earlier puzzles (a puzzle that reuses more than ${maxReusedWords} of them is rejected):`,
 		formatUsedEntries(used),
 	].join("\n");

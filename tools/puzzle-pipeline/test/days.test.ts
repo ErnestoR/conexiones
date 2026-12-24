@@ -82,6 +82,11 @@ describe("pickDate", () => {
 		expect(pickDate(from, "medium", TAKEN)).toBe("2026-12-26");
 		expect(pickDate({ on: "2026-12-25" }, "medium", TAKEN)).toBe("2026-12-25");
 	});
+
+	it("is none when the one day asked for has that type", () => {
+		expect(pickDate({ on: "2026-12-26" }, "hard", TAKEN)).toBeNull();
+		expect(pickDate({ on: "2026-12-26" }, "medium", TAKEN)).toBe("2026-12-26");
+	});
 });
 
 describe("assertDateIsFree", () => {
