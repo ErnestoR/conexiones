@@ -1,4 +1,6 @@
 import { z } from "zod";
+import { DIFFICULTIES } from "~/data/schema";
+import { TIP_KINDS } from "./tips";
 
 const PREFIX = "conexiones:";
 
@@ -6,6 +8,8 @@ const savedGameSchema = z.object({
 	v: z.literal(1),
 	order: z.array(z.string()),
 	guesses: z.array(z.array(z.string())),
+	/** The group each used tip was about, in order. Games saved before tips existed have none, and broken ones never cost the rest of the game. */
+	tips: z.array(z.enum(DIFFICULTIES)).max(TIP_KINDS.length).catch([]),
 	/** Set once the finished game has been counted in the stats. */
 	recorded: z.boolean().default(false),
 });

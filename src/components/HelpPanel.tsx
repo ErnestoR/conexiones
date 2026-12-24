@@ -23,6 +23,11 @@ export function HelpPanel() {
 					<span className="font-semibold">morado</span>, el más difícil.
 				</li>
 				<li>Cuidado: algunas palabras parecen encajar en más de un grupo.</li>
+				<li>
+					Si te atoras, pulsa «Pista». Tienes tres por partida y cada una dice
+					un poco más: una idea, dos palabras que van juntas y el nombre de un
+					grupo. No cuentan como errores.
+				</li>
 			</ul>
 		</details>
 	);

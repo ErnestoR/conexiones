@@ -67,19 +67,59 @@ describe("recordResult", () => {
 	});
 });
 
-describe("the sound switch", () => {
-	const saved = new Map<string, string>();
-	beforeEach(() => {
-		saved.clear();
-		vi.stubGlobal("window", {
-			localStorage: {
-				getItem: (key: string) => saved.get(key) ?? null,
-				setItem: (key: string, value: string) => saved.set(key, value),
-			},
-		});
+const saved = new Map<string, string>();
+beforeEach(() => {
+	saved.clear();
+	vi.stubGlobal("window", {
+		localStorage: {
+			getItem: (key: string) => saved.get(key) ?? null,
+			setItem: (key: string, value: string) => saved.set(key, value),
+		},
 	});
-	afterEach(() => vi.unstubAllGlobals());
+});
+afterEach(() => vi.unstubAllGlobals());
 
+describe("a saved game", () => {
+	const played = {
+		v: 1,
+		order: ["b", "a"],
+		guesses: [["a"], ["b"]],
+		recorded: true,
+	} as const;
+	const store = (game: object) =>
+		saved.set("conexiones:puzzle:3", JSON.stringify(game));
+
+	it("keeps the tips used", () => {
+		const game = {
+			...played,
+			order: [...played.order],
+			guesses: [["a"], ["b"]],
+			tips: ["yellow" as const, "yellow" as const, "blue" as const],
+		};
+		saveGame(3, game);
+		expect(loadGame(3)).toEqual(game);
+	});
+
+	it("from before tips existed loads whole, with none used", () => {
+		store(played);
+		expect(loadGame(3)).toEqual({ ...played, tips: [] });
+	});
+
+	it("never loses its progress to broken tips", () => {
+		for (const tips of [
+			null,
+			2,
+			"yellow",
+			["pink"],
+			["yellow", "yellow", "green", "blue"],
+		]) {
+			store({ ...played, tips });
+			expect(loadGame(3)).toEqual({ ...played, tips: [] });
+		}
+	});
+});
+
+describe("the sound switch", () => {
 	it("is on by default and remembers what the player chose", () => {
 		expect(loadSoundOn()).toBe(true);
 		saveSoundOn(false);
@@ -96,7 +136,13 @@ describe("the sound switch", () => {
 	});
 
 	it("leaves progress and stats alone", () => {
-		const game = { v: 1, order: ["a"], guesses: [["a"]], recorded: true };
+		const game = {
+			v: 1,
+			order: ["a"],
+			guesses: [["a"]],
+			tips: ["green" as const],
+			recorded: true,
+		};
 		const stats = { ...EMPTY_STATS, played: 7, won: 5, maxStreak: 3 };
 		saveGame(3, { ...game, v: 1 });
 		saveStats(stats);

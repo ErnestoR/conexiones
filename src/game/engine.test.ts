@@ -269,6 +269,7 @@ describe("restoreGame", () => {
 		const restored = restoreGame(testPuzzle, {
 			order: played.order,
 			guesses: played.guesses,
+			tips: played.tips,
 		});
 		expect(board(restored)).toEqual(board(played));
 		expect(solvedGroups(restored).map((g) => g.category)).toEqual(["Frutas"]);
@@ -280,12 +281,15 @@ describe("restoreGame", () => {
 		const restored = restoreGame(testPuzzle, {
 			order: ["Pera"],
 			guesses: [["Pera", "Uva", "Mango", "Banana"]],
+			tips: ["yellow"],
 		});
 		expect(board(restored)).toEqual(testPuzzle.words);
 		expect(restored.guesses).toEqual([]);
+		expect(restored.tips).toEqual([]);
 		const duplicated = restoreGame(testPuzzle, {
 			order: testPuzzle.words,
 			guesses: [["Pera", "Pera", "Uva", "Mango"]],
+			tips: [],
 		});
 		expect(duplicated.guesses).toEqual([]);
 	});
@@ -295,6 +299,7 @@ describe("savedGameFits", () => {
 	const finished = {
 		order: testPuzzle.words,
 		guesses: testPuzzle.groups.map((g) => g.words),
+		tips: [],
 	};
 
 	it("accepts a save of the same words, even if the puzzle's texts were corrected since", () => {
@@ -302,6 +307,10 @@ describe("savedGameFits", () => {
 		expect(savedGameFits({ ...testPuzzle, difficulty: "hard" }, finished)).toBe(
 			true,
 		);
+		const groups = testPuzzle.groups.map((g) => ({ ...g, clue: "Otra." }));
+		expect(
+			savedGameFits({ ...testPuzzle, groups } as typeof testPuzzle, finished),
+		).toBe(true);
 	});
 
 	it("rejects a finished save of another puzzle that had the same number", () => {

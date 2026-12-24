@@ -59,7 +59,7 @@ function progressOf(puzzleId: number): Progress {
 	const saved = puzzle ? loadGame(puzzleId) : null;
 	if (!puzzle || !saved) return "none";
 	const game = restoreGame(puzzle, saved);
-	if (game.guesses.length === 0) return "none";
+	if (game.guesses.length === 0 && game.tips.length === 0) return "none";
 	return status(game);
 }
 

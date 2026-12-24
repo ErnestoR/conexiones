@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { events, rotation } from "~/data/puzzles";
 import { type Group, type Puzzle, pictogramLabels } from "~/data/schema";
 import { dailyPuzzleId, dayNumber } from "~/game/daily";
@@ -32,6 +33,7 @@ import {
 	saveSoundOn,
 	saveStats,
 } from "~/game/storage";
+import { askTip, shownTips, tipsLeft } from "~/game/tips";
 import { Board } from "./Board";
 import { Confetti } from "./Confetti";
 import { Controls } from "./Controls";
@@ -39,9 +41,10 @@ import { DifficultyIndicator } from "./DifficultyIndicator";
 import { EndScreen } from "./EndScreen";
 import { HelpPanel } from "./HelpPanel";
 import { Mistakes } from "./Mistakes";
-import { BOUNCE_TOTAL_MS, MOTION } from "./motion";
+import { BOUNCE_TOTAL_MS, MOTION, TIP_GUARD_MS } from "./motion";
 import { SoundSwitch } from "./SoundSwitch";
 import { ThemeMark } from "./ThemeMark";
+import { TipList } from "./TipList";
 import { Toast } from "./Toast";
 import { useReducedMotion } from "./useReducedMotion";
 import { openWinSound, playsWinSound, type WinSound } from "./winSound";
@@ -90,6 +93,8 @@ export function Game({ puzzle, heading }: GameProps) {
 	const dailyDay = useRef<number | null>(null);
 	const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
 	const winSound = useRef<WinSound | null>(null);
+	const tipPanel = useRef<HTMLDivElement>(null);
+	const lastTipAt = useRef(Number.NEGATIVE_INFINITY);
 
 	/** Runs `fn` after `ms`, or right away when there is nothing to wait for. */
 	const later = useCallback((fn: () => void, ms: number) => {
@@ -134,15 +139,22 @@ export function Game({ puzzle, heading }: GameProps) {
 		};
 	}, [puzzle]);
 
+	const save = useCallback(
+		({ order, guesses, tips }: Pick<GameState, "order" | "guesses" | "tips">) =>
+			saveGame(puzzle.id, {
+				v: 1,
+				order: [...order],
+				guesses: guesses.map((g) => [...g]),
+				tips: [...tips],
+				recorded: recorded.current,
+			}),
+		[puzzle.id],
+	);
+
+	const { order, guesses, tips } = state;
 	useEffect(() => {
-		if (!loaded) return;
-		saveGame(puzzle.id, {
-			v: 1,
-			order: [...state.order],
-			guesses: state.guesses.map((g) => [...g]),
-			recorded: recorded.current,
-		});
-	}, [loaded, puzzle.id, state.order, state.guesses]);
+		if (loaded) save({ order, guesses, tips });
+	}, [loaded, save, order, guesses, tips]);
 
 	const finish = useCallback(
 		(final: GameState) => {
@@ -154,15 +166,10 @@ export function Game({ puzzle, heading }: GameProps) {
 				});
 				saveStats(next);
 				setStats(next);
-				saveGame(puzzle.id, {
-					v: 1,
-					order: [...final.order],
-					guesses: final.guesses.map((g) => [...g]),
-					recorded: true,
-				});
+				save(final);
 			}
 		},
-		[puzzle.id],
+		[save],
 	);
 
 	/** Readies a fresh win sound, silencing the one before. Only inside a tap (see `openWinSound`). */
@@ -282,8 +289,22 @@ export function Game({ puzzle, heading }: GameProps) {
 		}, bounceMs);
 	};
 
+	/** Gives the next tip and brings it into view: on a short phone it opens under the fold. */
+	const onTip = () => {
+		const now = performance.now();
+		if (now - lastTipAt.current < TIP_GUARD_MS) return;
+		lastTipAt.current = now;
+		flushSync(() => setState(askTip));
+		tipPanel.current?.scrollIntoView({
+			block: "nearest",
+			behavior: reduced ? "instant" : "smooth",
+		});
+	};
+
 	const onShare = async () => {
-		const result = await share(shareText(puzzle, guessDifficulties(state)));
+		const result = await share(
+			shareText(puzzle, guessDifficulties(state), tips.length),
+		);
 		if (result === "copied") showToast("Resultado copiado");
 		if (result === "failed") showToast("No se pudo compartir");
 	};
@@ -312,6 +333,8 @@ export function Game({ puzzle, heading }: GameProps) {
 			? collapse.words.slice(0, GROUP_SIZE)
 			: state.selected;
 
+	const visibleTips = shownTips(state);
+
 	return (
 		<div className="flex flex-col gap-4">
 			<div className="text-center">
@@ -331,6 +354,9 @@ export function Game({ puzzle, heading }: GameProps) {
 			<Board
 				bouncing={bouncing}
 				disabled={!playing || busy}
+				hinted={visibleTips.flatMap((tip) =>
+					tip.kind === "pair" ? tip.words : [],
+				)}
 				labels={labels}
 				merging={merging}
 				onToggle={(word) => setState((s) => toggleWord(s, word))}
@@ -344,14 +370,25 @@ export function Game({ puzzle, heading }: GameProps) {
 				key={loaded ? "loaded" : "loading"}
 				left={mistakesLeft(state)}
 			/>
-			<Controls
-				canDeselect={state.selected.length > 0}
-				canSubmit={state.selected.length === GROUP_SIZE}
-				disabled={!playing || busy}
-				onDeselect={() => setState((s) => clearSelection(s))}
-				onShuffle={() => setState((s) => shuffleBoard(s))}
-				onSubmit={onSubmit}
-			/>
+			{/* Tips open below the controls, so no button moves under the player's finger. */}
+			<div className="scroll-mb-4" ref={tipPanel}>
+				<Controls
+					canDeselect={state.selected.length > 0}
+					canSubmit={state.selected.length === GROUP_SIZE}
+					disabled={!playing || busy}
+					onDeselect={() => setState((s) => clearSelection(s))}
+					onShuffle={() => setState((s) => shuffleBoard(s))}
+					onSubmit={onSubmit}
+					onTip={onTip}
+					tipsLeft={tipsLeft(state)}
+				/>
+				{/* Remounted once saved progress is in, so restored tips are not read out as new. */}
+				<TipList
+					key={loaded ? "loaded" : "loading"}
+					puzzle={puzzle}
+					tips={visibleTips}
+				/>
+			</div>
 			{!playing && !showEnd && !busy ? (
 				<button
 					className="mx-auto rounded-full border border-stone-900 px-4 py-2 text-sm font-semibold hover:bg-stone-200 dark:border-stone-100 dark:hover:bg-stone-800"
@@ -383,6 +420,7 @@ export function Game({ puzzle, heading }: GameProps) {
 					rows={guessDifficulties(state)}
 					soundOn={soundOn}
 					stats={stats}
+					tips={tips.length}
 					won={gameStatus === "won"}
 				/>
 			) : null}

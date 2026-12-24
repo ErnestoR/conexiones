@@ -3,7 +3,7 @@ import {
 	difficultyIndex,
 	type Group,
 	type Puzzle,
-} from "~/data/schema";
+} from "../data/schema.ts";
 
 export const MAX_MISTAKES = 4;
 export const GROUP_SIZE = 4;
@@ -13,7 +13,7 @@ export type GameStatus = "playing" | "won" | "lost";
 /**
  * The guesses are the source of truth. Everything else (solved groups, the
  * remaining board, mistakes, status) is derived from them against the puzzle,
- * so a saved game is just its guesses plus the tile order.
+ * so a saved game is just its guesses, the tile order and the tips used.
  */
 export interface GameState {
 	readonly puzzle: Puzzle;
@@ -22,6 +22,8 @@ export interface GameState {
 	readonly selected: readonly string[];
 	/** Submitted guesses, each in selection order. */
 	readonly guesses: readonly (readonly string[])[];
+	/** The group each used tip is about, in the order they were given; the place says which kind of tip it is (see `tips.ts`). */
+	readonly tips: readonly Difficulty[];
 }
 
 export type SubmitOutcome =
@@ -62,19 +64,23 @@ export function allWords(puzzle: Puzzle): string[] {
 
 /** A new game shows the grid in the order the puzzle author chose. */
 export function createGame(puzzle: Puzzle): GameState {
-	return { puzzle, order: puzzle.words, selected: [], guesses: [] };
+	return { puzzle, order: puzzle.words, selected: [], guesses: [], tips: [] };
 }
 
 interface SavedProgress {
 	readonly order: readonly string[];
 	readonly guesses: readonly (readonly string[])[];
+	readonly tips: readonly Difficulty[];
 }
 
 /**
  * Whether saved data was played on these 16 words. A replaced puzzle keeps
  * its number, so the save found under that number can be another puzzle's.
  */
-export function savedGameFits(puzzle: Puzzle, saved: SavedProgress): boolean {
+export function savedGameFits(
+	puzzle: Puzzle,
+	saved: Omit<SavedProgress, "tips">,
+): boolean {
 	const words = new Set(allWords(puzzle));
 	const orderValid =
 		saved.order.length === words.size &&
@@ -92,7 +98,8 @@ export function savedGameFits(puzzle: Puzzle, saved: SavedProgress): boolean {
 /** Rebuilds a game from persisted data, falling back to a fresh game when the data does not fit the puzzle. */
 export function restoreGame(puzzle: Puzzle, saved: SavedProgress): GameState {
 	if (!savedGameFits(puzzle, saved)) return createGame(puzzle);
-	return { puzzle, order: saved.order, selected: [], guesses: saved.guesses };
+	const { order, guesses, tips } = saved;
+	return { puzzle, order, selected: [], guesses, tips };
 }
 
 export function groupOf(puzzle: Puzzle, word: string): Group {
