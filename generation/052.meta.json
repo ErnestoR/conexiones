@@ -1,0 +1,534 @@
+{
+	"id": 52,
+	"createdAt": "2026-12-24T18:01:27.655Z",
+	"runId": "2026-12-24T17-59-57Z-yc0c",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "3496486883b483e498301706d559c6a33b3530d6c7f498338d02b3ce2ae250fd"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": {
+			"text": "New Year's Eve and New Year's Day as they are lived in Mexico: the countdown, midnight rituals and superstitions, resolutions, the dinner and the toast, parties, the calendar and the passing of time, and the songs and sayings that see the old year out.\nWithin it, this puzzle is specifically about: the New Year's Eve party on December 31: what makes noise or sparkles at midnight, what people wear to a party, the clock and the calendar, who and what you see on television that night. Leave out good-luck rituals and foods, wishes for the toast, the song about the old year and any fill-in with the word Año: other holiday puzzles have them.",
+			"theme": "ano-nuevo",
+			"date": null,
+			"promptVersion": "v1",
+			"promptSha256": "89e2e62e7fa1550d5d1eb290d902642c0bef008808934f7358f926ab76ba84be"
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 10,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 20
+			},
+			"misdirection": {
+				"nearMiss": 1,
+				"falseGroup": 0,
+				"ambiguous": 2,
+				"reinterpretation": 0,
+				"crossGroup": 1
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50,
+					"difficultyProgression": 60,
+					"vocabularyAccessibility": 70
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 91.4,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 10362,
+			"cacheReadInputTokens": 11752,
+			"cacheCreationInputTokens": 14220
+		},
+		"costUsd": 0.323383,
+		"latencyMs": 89920
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T17:59:57.711Z",
+			"finishedAt": "2026-12-24T18:01:14.309Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 6648,
+					"cacheReadInputTokens": 5083,
+					"cacheCreationInputTokens": 6713
+				},
+				"costUsd": 0.187689,
+				"latencyMs": 56392,
+				"requestId": "dddae252-5a50-4cdc-a32f-a3de93239d6d",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Cadena",
+					"Matraca",
+					"Vestido",
+					"Minuto",
+					"Tacones",
+					"Media",
+					"Conductor",
+					"Cohetes",
+					"Corneta",
+					"Canal",
+					"Cuarto",
+					"Collar",
+					"Segundo",
+					"Corbata",
+					"Espantasuegras",
+					"Programa"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Para ir elegante a la fiesta",
+						"mechanic": "Categoría semántica concreta: ropa, calzado y accesorios de fiesta",
+						"words": [
+							"Vestido",
+							"Corbata",
+							"Tacones",
+							"Collar"
+						],
+						"explanation": "Son prendas, calzado y accesorios que uno se pone para llegar muy arreglado a la fiesta del 31 de diciembre."
+					},
+					{
+						"difficulty": "green",
+						"category": "Para hacer ruido a medianoche",
+						"mechanic": "Categoría semántica por función compartida",
+						"words": [
+							"Matraca",
+							"Espantasuegras",
+							"Corneta",
+							"Cohetes"
+						],
+						"explanation": "Se giran, se soplan o se encienden para hacer ruido cuando dan las doce."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Partes de una hora",
+						"mechanic": "Segundo significado común: palabras cotidianas leídas como porciones de una hora",
+						"words": [
+							"Media",
+							"Cuarto",
+							"Minuto",
+							"Segundo"
+						],
+						"explanation": "Media hora, un cuarto de hora, un minuto y un segundo: porciones de la hora que miramos en el reloj mientras esperamos las doce."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Palabras de la televisión",
+						"mechanic": "Segundo significado común: palabras cotidianas con un sentido propio en la tele",
+						"words": [
+							"Canal",
+							"Cadena",
+							"Conductor",
+							"Programa"
+						],
+						"explanation": "En la tele, el conductor presenta el programa, que se ve en un canal y puede transmitir toda una cadena. Fuera de ella, un canal lleva agua, una cadena es una joya y un conductor maneja."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Se llevan en el cuello",
+						"words": [
+							"Collar",
+							"Corbata",
+							"Cadena"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres se llevan en el cuello, pero no hay una cuarta en el tablero. Collar y Corbata son del grupo de la fiesta; Cadena es de la televisión."
+					},
+					{
+						"apparentCategory": "Para ir elegante a la fiesta",
+						"words": [
+							"Cadena"
+						],
+						"type": "ambiguous",
+						"explanation": "Una cadena también es una joya para arreglarse. No puede cambiar de grupo porque sin ella Canal, Conductor y Programa se quedan sin cuarta palabra: ninguna otra del tablero es un término de la televisión."
+					},
+					{
+						"apparentCategory": "Para ir elegante a la fiesta",
+						"words": [
+							"Media"
+						],
+						"type": "ambiguous",
+						"explanation": "Una media también es una prenda que se usa con vestido y tacones. No puede cambiar de grupo porque sin ella Cuarto, Minuto y Segundo se quedan sin cuarta palabra: ninguna otra del tablero es parte de una hora."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.94,
+					"editorialNotes": "Se probó cada palabra contra las cuatro categorías. Solo Cadena y Media caben en un segundo grupo, el de la fiesta, y ambas son señuelos planeados. Ese grupo ya tiene cuatro palabras, y ninguna de ellas (Vestido, Corbata, Tacones, Collar) es un término de la televisión ni una parte de una hora, así que no hay intercambio posible. Las cuatro palabras para hacer ruido no admiten sustitutas. Segundo y Cuarto pueden leerse como números ordinales, pero son solo dos y pertenecen al mismo grupo. Todo el vocabulario es cotidiano, y no hay rituales, alimentos, brindis, canciones ni frases con la palabra «Año»."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:52:1",
+			"board": [
+				"Vestido",
+				"Segundo",
+				"Espantasuegras",
+				"Tacones",
+				"Cuarto",
+				"Cohetes",
+				"Corbata",
+				"Media",
+				"Conductor",
+				"Programa",
+				"Minuto",
+				"Matraca",
+				"Corneta",
+				"Canal",
+				"Collar",
+				"Cadena"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1474,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 771
+				},
+				"costUsd": 0.036067,
+				"latencyMs": 11791,
+				"requestId": "825bad27-20b2-47d6-bbbf-99e1fec8a3d4",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"ESPANTASUEGRAS",
+							"COHETES",
+							"MATRACA",
+							"CORNETA"
+						],
+						"category": "Cosas para hacer ruido en la fiesta",
+						"explanation": "Artículos ruidosos con los que se celebra la llegada del Año Nuevo.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"VESTIDO",
+							"TACONES",
+							"CORBATA",
+							"COLLAR"
+						],
+						"category": "Atuendo elegante para la cena de Año Nuevo",
+						"explanation": "Prendas y accesorios que se usan para arreglarse en una ocasión formal.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"SEGUNDO",
+							"MINUTO",
+							"CUARTO",
+							"MEDIA"
+						],
+						"category": "Medidas de tiempo al decir la hora",
+						"explanation": "Unidades o fracciones de hora: segundo, minuto, cuarto (de hora) y media (hora).",
+						"confidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"CONDUCTOR",
+							"PROGRAMA",
+							"CANAL",
+							"CADENA"
+						],
+						"category": "Televisión",
+						"explanation": "Términos de la transmisión televisiva: conductor, programa, canal y cadena.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.95,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"VESTIDO",
+							"TACONES",
+							"CORBATA",
+							"COLLAR",
+							"MEDIA",
+							"CADENA"
+						],
+						"apparentCategory": "Ropa y accesorios",
+						"whyRejected": "Hay seis candidatos; MEDIA es necesaria para completar las medidas de tiempo y CADENA para completar televisión."
+					},
+					{
+						"words": [
+							"SEGUNDO",
+							"CUARTO",
+							"MEDIA"
+						],
+						"apparentCategory": "Ordinales o fracciones",
+						"whyRejected": "No hay una cuarta entrada: MINUTO no es ordinal ni fracción, y SEGUNDO no es fracción."
+					},
+					{
+						"words": [
+							"COLLAR",
+							"CADENA",
+							"CORBATA"
+						],
+						"apparentCategory": "Cosas que se llevan en el cuello",
+						"whyRejected": "Solo hay tres claras, y CADENA hace falta en televisión."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Partición única: MEDIA y CADENA son los distractores principales y ambos se resuelven por conteo. MEDIA y CUARTO son fracciones de hora, mientras que SEGUNDO y MINUTO son unidades; la regla debe redactarse de modo que abarque ambas. El uso de CONDUCTOR como presentador es natural en México, menos en otros países. ESPANTASUEGRAS es común en México, pero tiene otros nombres en parte de Latinoamérica."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "green",
+						"category": "Para hacer ruido a medianoche",
+						"solverCategory": "Cosas para hacer ruido en la fiesta",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Para ir elegante a la fiesta",
+						"solverCategory": "Atuendo elegante para la cena de Año Nuevo",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Partes de una hora",
+						"solverCategory": "Medidas de tiempo al decir la hora",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Palabras de la televisión",
+						"solverCategory": "Televisión",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.95,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 921,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 5599
+				},
+				"costUsd": 0.063654,
+				"latencyMs": 8393,
+				"requestId": "43e18e39-2246-4341-bd91-5a3d0bcba977",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 94,
+					"solutionUniqueness": 95,
+					"misdirectionQuality": 85,
+					"categoryOriginality": 80,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 93
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups. The partition is unique and the blind solver found it in full, as the easy tier expects. Each group takes a different angle on the December 31 party: outfit, noise, clock and television.\n\nMisdirection suits the tier. COLLAR, CORBATA and CADENA form a clean neckwear trio with no fourth member. MEDIA and CADENA tempt the outfit group, but the hour and television groups cannot be completed without them, and no yellow word can replace either one, so no swap works.\n\nOptional refinements, none blocking:\n1. \"Partes de una hora\" is accurate, but MEDIA and CUARTO are fractions while MINUTO and SEGUNDO are units. The explanation should keep saying that all four are portions of an hour.\n2. The trio takes two of its words from yellow (COLLAR, CORBATA). Drawing from three groups would be slightly better, but it is not worth disturbing the board.\n3. \"Palabras de la televisión\" is a little generic and its link to the subject is indirect. The explanation could mention the New Year's Eve special that families watch that night.\n4. ESPANTASUEGRAS has other names in some countries, and CONDUCTOR for a TV host is most natural in Mexico. Both are fine for this Mexican subject and can be worked out from their groups."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 94,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 85,
+					"categoryOriginality": 80,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 93
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 91.4,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 9043,
+				"cacheReadInputTokens": 9305,
+				"cacheCreationInputTokens": 13083
+			},
+			"costUsd": 0.28741,
+			"latencyMs": 76576
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1319,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1137
+					},
+					"costUsd": 0.035973,
+					"latencyMs": 13344,
+					"requestId": "a2029b19-bb24-43dd-9a35-71e556bc017f",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Antes de salir de casa, el espejo les da el visto bueno."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Al vecino que quería dormir temprano no le hacen ninguna gracia."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Sirven para decir cuánto te falta, aunque casi nunca sea verdad."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Desde el sillón y con el control en la mano, cobran otro sentido."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1319,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1137
+		},
+		"costUsd": 0.035973,
+		"latencyMs": 13344
+	}
+}

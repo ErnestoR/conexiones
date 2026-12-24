@@ -1,0 +1,616 @@
+{
+	"id": 53,
+	"createdAt": "2026-12-24T18:04:17.694Z",
+	"runId": "2026-12-24T18-01-32Z-kuyl",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": {
+			"text": "New Year's Eve and New Year's Day as they are lived in Mexico: the countdown, midnight rituals and superstitions, resolutions, the dinner and the toast, parties, the calendar and the passing of time, and the songs and sayings that see the old year out.\nWithin it, this puzzle is specifically about: endings, beginnings and the passing of time on the last night of the year: closing one chapter and opening another, looking back, promises, dates and calendars, sayings and song titles about time. Prefer everyday expressions with a double meaning. Leave out good-luck rituals and foods, wishes for the toast, party noise and clothes, television, the parts of an hour, the song about the old year and fill-ins with Año or Quemar: other holiday puzzles have them.",
+			"theme": "ano-nuevo",
+			"date": null,
+			"promptVersion": "v1",
+			"promptSha256": "89e2e62e7fa1550d5d1eb290d902642c0bef008808934f7358f926ab76ba84be"
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 88,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 19339,
+			"cacheReadInputTokens": 7727,
+			"cacheCreationInputTokens": 19128
+		},
+		"costUsd": 0.541382,
+		"latencyMs": 165395
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T18:01:32.276Z",
+			"finishedAt": "2026-12-24T18:04:00.181Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 14982,
+					"cacheReadInputTokens": 1058,
+					"cacheCreationInputTokens": 10609
+				},
+				"costUsd": 0.384732,
+				"latencyMs": 127244,
+				"requestId": "7d1d9a2f-afd2-4283-b863-6809ef79825e",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"Quincena",
+					"Matar",
+					"Ciclo",
+					"Ahorrar",
+					"Trato",
+					"Leer",
+					"Domingo",
+					"Hacer",
+					"Pensión",
+					"Ganar",
+					"Madrugar",
+					"Capítulo",
+					"Adelgazar",
+					"Sesión",
+					"Dar",
+					"Aguinaldo"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Propósitos clásicos de enero",
+						"mechanic": "Categoría semántica accesible",
+						"words": [
+							"Ahorrar",
+							"Leer",
+							"Madrugar",
+							"Adelgazar"
+						],
+						"explanation": "Son promesas típicas para empezar el año: ahorrar, leer más, madrugar y adelgazar. Cada verbo se entiende como propósito por sí solo."
+					},
+					{
+						"difficulty": "green",
+						"category": "Se cierran, pero no con llave",
+						"mechanic": "Atributo compartido en sentido figurado",
+						"words": [
+							"Ciclo",
+							"Capítulo",
+							"Trato",
+							"Sesión"
+						],
+						"explanation": "Se cierra un ciclo, se cierra un capítulo de la vida, se cierra un trato y se cierra sesión."
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ tiempo o ___ el tiempo",
+						"mechanic": "Completar una expresión común",
+						"words": [
+							"Matar",
+							"Ganar",
+							"Hacer",
+							"Dar"
+						],
+						"explanation": "Matar el tiempo, ganar tiempo, hacer tiempo mientras llega la hora y dar tiempo al tiempo."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Dinero que se recibe cada cierto tiempo",
+						"mechanic": "Significado secundario de palabras del calendario",
+						"words": [
+							"Aguinaldo",
+							"Quincena",
+							"Pensión",
+							"Domingo"
+						],
+						"explanation": "El aguinaldo llega en diciembre, la quincena cada quince días y la pensión cada mes o bimestre. En México, el domingo es también el dinero que papás y abuelos dan a los niños cada semana: «¡Ya me dieron mi domingo!»."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Lapsos del calendario",
+						"words": [
+							"Domingo",
+							"Quincena",
+							"Ciclo"
+						],
+						"type": "near-miss",
+						"explanation": "Los tres nombran periodos de tiempo, pero no hay un cuarto. Domingo y Quincena se leen como dinero, y Ciclo es algo que se cierra."
+					},
+					{
+						"apparentCategory": "En el ciclo escolar",
+						"words": [
+							"Leer",
+							"Capítulo",
+							"Ciclo"
+						],
+						"type": "near-miss",
+						"explanation": "Leer un capítulo durante el ciclo escolar suena a clases, pero falta un cuarto elemento. Leer es un propósito; Capítulo y Ciclo se cierran."
+					},
+					{
+						"apparentCategory": "Asuntos de dinero",
+						"words": [
+							"Ahorrar",
+							"Ganar",
+							"Aguinaldo",
+							"Quincena"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro hablan de dinero, pero juntarlas rompe tres grupos: sin Ahorrar los propósitos quedan incompletos, sin Ganar falta una expresión con «tiempo», y Pensión y Domingo se quedan sin pareja."
+					},
+					{
+						"apparentCategory": "___ tiempo o ___ el tiempo",
+						"words": [
+							"Ahorrar"
+						],
+						"type": "ambiguous",
+						"explanation": "«Ahorrar tiempo» es válido, pero ese grupo ya tiene sus cuatro verbos y ninguno de ellos es por sí solo un propósito que pueda ocupar el lugar de Ahorrar."
+					},
+					{
+						"apparentCategory": "Asuntos de dinero",
+						"words": [
+							"Ganar"
+						],
+						"type": "ambiguous",
+						"explanation": "Hace pensar en ganar dinero, pero es una acción y no un pago que se recibe. Su lugar está en «ganar tiempo»."
+					},
+					{
+						"apparentCategory": "Lapsos del calendario",
+						"words": [
+							"Quincena"
+						],
+						"type": "ambiguous",
+						"explanation": "Es un periodo de quince días y también el pago que llega con él. Sólo el segundo sentido completa un grupo."
+					},
+					{
+						"apparentCategory": "Lapsos del calendario",
+						"words": [
+							"Ciclo"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser un periodo, como el ciclo escolar, pero aquí es lo que se cierra al terminar una etapa."
+					},
+					{
+						"apparentCategory": "Días de la semana",
+						"words": [
+							"Domingo"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece sólo un día del calendario, pero hay que leerlo como el dinero que los niños reciben cada semana."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "Cada grupo toma un ángulo distinto del cambio de año: promesas, cierres, expresiones sobre el tiempo y pagos ligados al calendario. Se probaron las 16 palabras contra las cuatro categorías. El único cruce claro es Ahorrar («ahorrar tiempo»), y es intencional: Matar, Ganar, Hacer y Dar no funcionan solos como propósitos, así que Ahorrar no puede salir del amarillo. Se descartó «Perder» porque, por «perder peso», podía intercambiarse con Ahorrar. Ninguna palabra del verde nombra dinero, y Aguinaldo, Pensión y Domingo no se cierran. «Cerrar la quincena» existe en contabilidad, pero sin Quincena el morado queda incompleto. El único regionalismo es el sentido mexicano de Domingo; está en el morado y las otras tres palabras sostienen el patrón."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:53:1",
+			"board": [
+				"Pensión",
+				"Capítulo",
+				"Adelgazar",
+				"Trato",
+				"Leer",
+				"Domingo",
+				"Ciclo",
+				"Ahorrar",
+				"Ganar",
+				"Quincena",
+				"Aguinaldo",
+				"Hacer",
+				"Matar",
+				"Madrugar",
+				"Dar",
+				"Sesión"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1647,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 766
+				},
+				"costUsd": 0.039487,
+				"latencyMs": 12420,
+				"requestId": "14293eb7-264a-4df8-8164-a21904535eb3",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"ADELGAZAR",
+							"LEER",
+							"AHORRAR",
+							"MADRUGAR"
+						],
+						"category": "Propósitos de Año Nuevo",
+						"explanation": "Verbos que por sí solos expresan propósitos típicos de Año Nuevo: bajar de peso, leer más, ahorrar y levantarse temprano.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"PENSIÓN",
+							"DOMINGO",
+							"QUINCENA",
+							"AGUINALDO"
+						],
+						"category": "Dinero que se recibe periódicamente",
+						"explanation": "Pagos o entregas de dinero: la pensión, el domingo (dinero que se da a los niños en México), la quincena y el aguinaldo.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"CAPÍTULO",
+							"TRATO",
+							"CICLO",
+							"SESIÓN"
+						],
+						"category": "Cerrar ___",
+						"explanation": "Cosas que se cierran: cerrar un capítulo, un trato, un ciclo o la sesión.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"GANAR",
+							"HACER",
+							"MATAR",
+							"DAR"
+						],
+						"category": "___ tiempo",
+						"explanation": "Verbos que forman expresiones con «tiempo»: ganar tiempo, hacer tiempo, matar tiempo (o el tiempo) y dar tiempo.",
+						"confidence": 0.94,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.96,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"AHORRAR",
+							"GANAR",
+							"MATAR",
+							"HACER",
+							"DAR"
+						],
+						"apparentCategory": "___ tiempo",
+						"whyRejected": "«Ahorrar tiempo» también funciona, pero hay cinco candidatos y AHORRAR es necesario para completar los propósitos; GANAR, HACER, MATAR y DAR no son propósitos por sí solos."
+					},
+					{
+						"words": [
+							"AHORRAR",
+							"GANAR",
+							"QUINCENA",
+							"AGUINALDO",
+							"PENSIÓN"
+						],
+						"apparentCategory": "Dinero y finanzas personales",
+						"whyRejected": "Mezcla verbos con sustantivos; el grupo de ingresos se completa con DOMINGO, que no encaja en otro lugar."
+					},
+					{
+						"words": [
+							"DOMINGO",
+							"QUINCENA",
+							"CICLO"
+						],
+						"apparentCategory": "Periodos o medidas de tiempo",
+						"whyRejected": "Solo hay tres candidatos razonables, y CICLO se necesita en «cerrar ___»."
+					},
+					{
+						"words": [
+							"CAPÍTULO",
+							"LEER",
+							"SESIÓN"
+						],
+						"apparentCategory": "Lectura, series o estudio",
+						"whyRejected": "Relación vaga y sin un cuarto elemento claro."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "DOMINGO",
+						"reason": "El sentido de dinero que se da a los niños es muy conocido en México, pero poco transparente en otros países latinoamericanos."
+					}
+				],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"MATAR"
+						],
+						"reason": "«Matar el tiempo», con artículo, es muy frecuente; «matar tiempo» también se usa y es aceptable, así que el problema es menor."
+					}
+				],
+				"invalidCategories": [],
+				"notes": "Partición única. AHORRAR es el único cruce fuerte (propósito / «ahorrar tiempo») y se resuelve por eliminación. ADELGAZAR es comprensible en toda la región, aunque en México es más común «bajar de peso»."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Propósitos clásicos de enero",
+						"solverCategory": "Propósitos de Año Nuevo",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Dinero que se recibe cada cierto tiempo",
+						"solverCategory": "Dinero que se recibe periódicamente",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "green",
+						"category": "Se cierran, pero no con llave",
+						"solverCategory": "Cerrar ___",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ tiempo o ___ el tiempo",
+						"solverCategory": "___ tiempo",
+						"solverConfidence": 0.94,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "blue",
+						"words": [
+							"MATAR"
+						],
+						"reason": "«Matar el tiempo», con artículo, es muy frecuente; «matar tiempo» también se usa y es aceptable, así que el problema es menor."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"DOMINGO"
+						],
+						"reason": "El sentido de dinero que se da a los niños es muy conocido en México, pero poco transparente en otros países latinoamericanos."
+					}
+				],
+				"solverConfidence": 0.96,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 935,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 6494
+				},
+				"costUsd": 0.071094,
+				"latencyMs": 8220,
+				"requestId": "d521bd90-c6f9-494e-a141-67dfa18c0f03",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 92,
+					"solutionUniqueness": 95,
+					"misdirectionQuality": 78,
+					"categoryOriginality": 80,
+					"difficultyProgression": 80,
+					"vocabularyAccessibility": 94
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Publishable at medium; keep all four groups. The partition is unique. AHORRAR also fits \\\"ahorrar tiempo\\\", but MATAR, GANAR, HACER and DAR do not work alone as resolutions, so it cannot leave yellow. QUINCENA could loosely be closed (\\\"cerrar la quincena\\\"), but CICLO, CAPÍTULO, TRATO and SESIÓN are not money received, so no swap holds.\n\nLinguistic flags are minor. \\\"Matar el tiempo\\\" is idiomatic and the blue title already allows the article. DOMINGO as children's weekly money is well known in Mexico, is the single regionalism allowed in purple, and AGUINALDO, QUINCENA and PENSIÓN carry the pattern without it.\n\nStrengths: the money false group (AHORRAR, GANAR, AGUINALDO, QUINCENA) draws on three intended groups, and DOMINGO / QUINCENA / CICLO is a fair calendar trio with a real change of reading in DOMINGO.\n\nOptional polish: \n1) The trio LEER / CAPÍTULO / CICLO is weak as \\\"ciclo escolar\\\"; describe it as reading or study, or LEER / CAPÍTULO / SESIÓN. \n2) Purple is fairly direct because AGUINALDO, QUINCENA and PENSIÓN are openly payments; the solver rated it green and blue the hardest. Consider swapping the purple and blue labels only if the DOMINGO sense is not meant to be the final twist. \n3) PENSIÓN has the thinnest link to the New Year subject; the group holds through AGUINALDO and the calendar words, so replacement is not required. \n4) In the blue explanation, \\\"dar tiempo al tiempo\\\" is the best gloss for DAR and suits the theme; keep it."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 92,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 78,
+					"categoryOriginality": 80,
+					"difficultyProgression": 80,
+					"vocabularyAccessibility": 94
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 88,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 17564,
+				"cacheReadInputTokens": 5280,
+				"cacheCreationInputTokens": 17869
+			},
+			"costUsd": 0.495313,
+			"latencyMs": 147884
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1775,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1259
+					},
+					"costUsd": 0.046069,
+					"latencyMs": 17511,
+					"requestId": "bd7e5fd1-df69-41f9-a4b4-801b9a61f138",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Lo juramos con toda el alma, y para febrero ya se nos olvidó."
+					},
+					{
+						"difficulty": "green",
+						"clue": "También se les hace lo que a la puerta cuando entra frío."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "A todos les falta lo que marca el reloj, y eso no cabe en una alcancía."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Del nieto a la abuela, cada quien espera el día en que revive su cartera."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1775,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1259
+		},
+		"costUsd": 0.046069,
+		"latencyMs": 17511
+	}
+}
