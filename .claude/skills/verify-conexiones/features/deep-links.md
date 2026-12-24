@@ -1,6 +1,6 @@
 # Deep links on GitHub Pages
 
-Every route is a static file: `/conexiones/archivo/index.html` (the full, unfiltered list, which is how the crawler finds every puzzle page), `/conexiones/rompecabezas/<id>/index.html`. Unknown paths get `404.html`, which is the SPA shell, and the client router renders the right page (or the not-found message).
+Every route is a static file: `/conexiones/archivo/index.html` (the full, unfiltered list, which is how the crawler finds every puzzle page), `/conexiones/rompecabezas/<id>/index.html`. Unknown paths get `404.html`, which is the SPA shell (`<html data-shell>`: a header and nothing else), and the client router renders the right page (or the not-found message). Once the service worker is installed, it answers every page but `/` with the same shell, from the device (see [offline.md](./offline.md)).
 
 ## How to get to it (user POV)
 
@@ -13,4 +13,5 @@ Paste `https://ernestor.github.io/conexiones/rompecabezas/<id>` into a phone bro
 ## Gotchas
 
 - GitHub Pages serves `404.html` with HTTP 404; that is expected, assert on content.
-- The shell was rendered for `/`, so hydrating it at another URL triggers a recoverable React hydration warning while the client re-renders; the smoke script tolerates exactly that error on fallback navigations and nothing else.
+- The shell marks `Hoy` in the header, because it was rendered for `/`. `useShell` in `src/routes/__root.tsx` draws nothing else until React has taken over, then draws the header again. No page error is tolerated on any URL.
+- GitHub Pages redirects a folder without its slash (`/archivo`) to the one with it, and so does the smoke server; the worker does not.

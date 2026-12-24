@@ -25,13 +25,13 @@ export default defineConfig({
 				autoSubfolderIndex: true,
 				failOnError: true,
 			},
-			// SPA shell: the root document rendered with no route content. The daily
-			// route (`/`) is client-only anyway, so the shell doubles as index.html, and
-			// `pnpm build` copies it to 404.html, which GitHub Pages serves for unknown
-			// paths. That makes deep links like /rompecabezas/7 work as client routes.
+			// SPA shell: the root document rendered with no route content, which the
+			// router fills in at any URL. `scripts/build-offline.ts` renames it to
+			// 404.html: GitHub Pages serves it for unknown paths, and the service
+			// worker for every page but the daily puzzle's.
 			spa: {
 				enabled: true,
-				prerender: { outputPath: "/index" },
+				prerender: { outputPath: "/_shell" },
 			},
 		}),
 		// react's vite plugin must come after start's vite plugin

@@ -15,6 +15,15 @@ Juega en <https://ernestor.github.io/conexiones/>.
 - Algunos rompecabezas son especiales de **pictogramas**: las 16 fichas son dibujos en lugar de palabras. Los grupos se arman por lo que muestran o por sus nombres en español, que aparecen al terminar.
 - En fechas especiales, como **Navidad**, el rompecabezas del día es temático: lleva el ícono de su tema y se distingue en el archivo.
 
+## Instalar en el teléfono
+
+Conexiones se puede instalar como app: se abre en pantalla completa y, después de abrirla una vez con internet, funciona sin conexión.
+
+- **iPhone:** en Safari, toca **Compartir** (puede estar en el menú de la página) y luego **Agregar a Inicio**. La app empieza sin el progreso de Safari, porque iOS guarda sus datos aparte.
+- **Android:** en Chrome, abre el menú **⋮**, toca **Instalar y crear acceso directo** o **Agregar a la pantalla principal** y luego **Instalar**. El progreso de Chrome se conserva.
+
+Con internet, cada vez que se abre busca primero la versión más reciente. [Aquí se explica cómo y por qué](./docs/adr/0009-offline-play-asks-for-the-newest-deploy-first.md).
+
 ## Desarrollo
 
 Requiere Node 24 y pnpm.

@@ -9,6 +9,7 @@ import { PICTOGRAM_CLASS, PICTOGRAM_NAME } from "~/components/difficulty";
 import { PictogramIcon } from "~/components/PictogramIcon";
 import { ThemeMark } from "~/components/ThemeMark";
 import { archiveRow } from "~/components/theme";
+import { useToday } from "~/components/useToday";
 import { events, puzzles, rotation } from "~/data/puzzles";
 import { ARCHIVE_FILTERS, type ArchiveFilter, TIER_NAMES } from "~/data/schema";
 import {
@@ -70,11 +71,12 @@ function Archive() {
 	const hydrated = useHydrated();
 	const navigate = useNavigate();
 	const search = Route.useSearch();
+	const today = useToday();
 	// The prerendered page knows no filter, saved progress or local date, and
 	// the crawler needs every puzzle link in it: all three wait for hydration.
 	const selected = hydrated ? archiveFilter(search) : null;
 	const shown = filterPuzzles(puzzles, selected);
-	const todayId = hydrated ? dailyPuzzleId(rotation, events) : undefined;
+	const todayId = hydrated ? dailyPuzzleId(rotation, events, today) : undefined;
 	const progress = new Map(
 		hydrated ? puzzles.map((p) => [p.id, progressOf(p.id)] as const) : [],
 	);
