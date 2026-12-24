@@ -1,0 +1,446 @@
+{
+	"id": 14,
+	"createdAt": "2026-12-24T04:42:39.672Z",
+	"runId": "2026-12-24T04-41-40Z-w99e",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "3496486883b483e498301706d559c6a33b3530d6c7f498338d02b3ce2ae250fd"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 10,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 20
+			},
+			"misdirection": {
+				"nearMiss": 1,
+				"falseGroup": 0,
+				"ambiguous": 2,
+				"reinterpretation": 0,
+				"crossGroup": 1
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50,
+					"difficultyProgression": 60,
+					"vocabularyAccessibility": 70
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 4,
+			"outputTokens": 7318,
+			"cacheReadInputTokens": 6267,
+			"cacheCreationInputTokens": 3306
+		},
+		"costUsd": 0.174078,
+		"latencyMs": 59440
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T04:41:40.223Z",
+			"finishedAt": "2026-12-24T04:42:39.672Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 5947,
+					"cacheReadInputTokens": 4213,
+					"cacheCreationInputTokens": 2557
+				},
+				"costUsd": 0.140247,
+				"latencyMs": 48860,
+				"requestId": "fc72e4d1-03e6-40b7-9eff-3d148aa12203",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Palomitas",
+					"Maleta",
+					"Texto",
+					"Batería",
+					"Cocina",
+					"Cargador",
+					"Avión",
+					"Galletas",
+					"Boleto",
+					"Nueces",
+					"Funda",
+					"Cuentos",
+					"Pantalla",
+					"Historia",
+					"Pasaporte",
+					"Papas fritas"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Botanas",
+						"mechanic": "Categoría semántica concreta",
+						"words": [
+							"Palomitas",
+							"Galletas",
+							"Nueces",
+							"Papas fritas"
+						],
+						"explanation": "Son cosas que se comen entre comidas, para picar."
+					},
+					{
+						"difficulty": "green",
+						"category": "En el aeropuerto",
+						"mechanic": "Cosas que se encuentran en un mismo lugar",
+						"words": [
+							"Maleta",
+							"Avión",
+							"Boleto",
+							"Pasaporte"
+						],
+						"explanation": "Son cosas que ves o necesitas en un aeropuerto cuando sales de viaje."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Cosas del celular",
+						"mechanic": "Partes y accesorios de un mismo objeto",
+						"words": [
+							"Batería",
+							"Cargador",
+							"Funda",
+							"Pantalla"
+						],
+						"explanation": "Son partes o accesorios de un teléfono celular."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Libro de ___",
+						"mechanic": "Completar una expresión muy común",
+						"words": [
+							"Texto",
+							"Cocina",
+							"Cuentos",
+							"Historia"
+						],
+						"explanation": "Libro de texto, libro de cocina, libro de cuentos y libro de historia."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "En el cine",
+						"words": [
+							"Palomitas",
+							"Pantalla",
+							"Boleto"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres hacen pensar en una ida al cine, pero falta una cuarta palabra clara, como «butaca». Cada una pertenece a un grupo distinto: botanas, celular y aeropuerto."
+					},
+					{
+						"apparentCategory": "En el aeropuerto",
+						"words": [
+							"Cargador"
+						],
+						"type": "ambiguous",
+						"explanation": "Es algo que se empaca para viajar, pero el aeropuerto ya tiene sus cuatro palabras y el cargador va con la batería, la funda y la pantalla del celular."
+					},
+					{
+						"apparentCategory": "Cosas del celular",
+						"words": [
+							"Texto"
+						],
+						"type": "ambiguous",
+						"explanation": "Recuerda a los mensajes de texto, pero no es parte ni accesorio del celular. Completa la expresión «libro de texto»."
+					},
+					{
+						"apparentCategory": "Botanas",
+						"words": [
+							"Cocina"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece ir con la comida, pero no es algo que se coma. Completa la expresión «libro de cocina»."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "Tablero de vocabulario cotidiano y sin transformaciones de letras. El único trío engañoso es el del cine (Palomitas, Pantalla, Boleto), repartido en tres grupos y sin una cuarta palabra clara. Cargador podría acompañar un viaje, pero si se mueve al aeropuerto, ni Maleta, ni Avión, ni Boleto, ni Pasaporte pueden ocupar su lugar como parte o accesorio del celular. Texto, Cocina, Cuentos e Historia solo quedan juntas con «Libro de ___». No se encontró otra solución completa."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": [],
+				"warnings": []
+			},
+			"boardSeed": "conexiones:14:1",
+			"board": [
+				"Avión",
+				"Texto",
+				"Funda",
+				"Papas fritas",
+				"Cargador",
+				"Galletas",
+				"Boleto",
+				"Nueces",
+				"Historia",
+				"Maleta",
+				"Pantalla",
+				"Cuentos",
+				"Batería",
+				"Cocina",
+				"Pasaporte",
+				"Palomitas"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1371,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 749
+				},
+				"costUsd": 0.033831,
+				"latencyMs": 10580,
+				"requestId": "266cb396-049a-4305-87f8-2de15693a8e0",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"PAPAS FRITAS",
+							"GALLETAS",
+							"NUECES",
+							"PALOMITAS"
+						],
+						"category": "Botanas",
+						"explanation": "Alimentos que se comen como botana o refrigerio entre comidas.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"AVIÓN",
+							"BOLETO",
+							"MALETA",
+							"PASAPORTE"
+						],
+						"category": "Viaje en avión",
+						"explanation": "Cosas asociadas con un viaje internacional por aire.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"FUNDA",
+							"CARGADOR",
+							"PANTALLA",
+							"BATERÍA"
+						],
+						"category": "Partes y accesorios del celular",
+						"explanation": "Componentes o accesorios de un teléfono celular.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"TEXTO",
+							"HISTORIA",
+							"CUENTOS",
+							"COCINA"
+						],
+						"category": "Libro de ___",
+						"explanation": "Completan la expresión 'libro de ___': libro de texto, de historia, de cuentos, de cocina.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.98,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"PALOMITAS",
+							"BOLETO",
+							"PANTALLA",
+							"HISTORIA"
+						],
+						"apparentCategory": "Ir al cine",
+						"whyRejected": "Es tentador, pero deja incompletos los grupos de botanas, viaje, celular y 'Libro de ___', sin palabras que los sustituyan."
+					},
+					{
+						"words": [
+							"BATERÍA",
+							"COCINA"
+						],
+						"apparentCategory": "Batería de cocina",
+						"whyRejected": "Solo es una expresión que une dos entradas; no forma un grupo de cuatro."
+					},
+					{
+						"words": [
+							"TEXTO",
+							"PANTALLA",
+							"BATERÍA",
+							"AVIÓN"
+						],
+						"apparentCategory": "Celular (mensaje de texto, modo avión)",
+						"whyRejected": "TEXTO y AVIÓN requieren palabras adicionales y no son partes ni accesorios; FUNDA y CARGADOR encajan directamente."
+					},
+					{
+						"words": [
+							"TEXTO",
+							"HISTORIA",
+							"CUENTOS"
+						],
+						"apparentCategory": "Narraciones o escritos",
+						"whyRejected": "No hay una cuarta entrada; COCINA revela que la regla es 'Libro de ___'."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Partición clara y aparentemente única. El grupo de viaje es de asociación temática (AVIÓN es el medio de transporte; los otros tres son cosas que lleva el viajero), algo laxo si la categoría se formulara como 'cosas que llevas'. Vocabulario natural en México y Latinoamérica."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Botanas",
+						"solverCategory": "Botanas",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "En el aeropuerto",
+						"solverCategory": "Viaje en avión",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Cosas del celular",
+						"solverCategory": "Partes y accesorios del celular",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Libro de ___",
+						"solverCategory": "Libro de ___",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.98,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 7318,
+				"cacheReadInputTokens": 6267,
+				"cacheCreationInputTokens": 3306
+			},
+			"costUsd": 0.174078,
+			"latencyMs": 59440
+		}
+	]
+}

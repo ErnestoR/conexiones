@@ -1,0 +1,455 @@
+{
+	"id": 11,
+	"createdAt": "2026-12-24T04:36:59.563Z",
+	"runId": "2026-12-24T04-35-56Z-1qqn",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "3496486883b483e498301706d559c6a33b3530d6c7f498338d02b3ce2ae250fd"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 10,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 20
+			},
+			"misdirection": {
+				"nearMiss": 1,
+				"falseGroup": 0,
+				"ambiguous": 2,
+				"reinterpretation": 0,
+				"crossGroup": 1
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50,
+					"difficultyProgression": 60,
+					"vocabularyAccessibility": 70
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 4,
+			"outputTokens": 7690,
+			"cacheReadInputTokens": 6267,
+			"cacheCreationInputTokens": 3026
+		},
+		"costUsd": 0.179278,
+		"latencyMs": 62748
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T04:35:56.803Z",
+			"finishedAt": "2026-12-24T04:36:59.563Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 6019,
+					"cacheReadInputTokens": 4213,
+					"cacheCreationInputTokens": 2269
+				},
+				"costUsd": 0.139383,
+				"latencyMs": 50184,
+				"requestId": "df2e0138-e0ad-43b3-8dbe-b13b931a3b74",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Piano",
+					"Cebra",
+					"Nieve",
+					"Colmena",
+					"Abeja",
+					"Guitarra",
+					"Ajedrez",
+					"Fuego",
+					"Trompeta",
+					"Boliche",
+					"Tigre",
+					"Carnaval",
+					"Cristal",
+					"Hormiguero",
+					"Violín",
+					"Bastón de caramelo"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Instrumentos musicales",
+						"mechanic": "Categoría semántica concreta",
+						"words": [
+							"Piano",
+							"Guitarra",
+							"Trompeta",
+							"Violín"
+						],
+						"explanation": "Los cuatro son instrumentos que se tocan para hacer música."
+					},
+					{
+						"difficulty": "green",
+						"category": "Cosas con rayas",
+						"mechanic": "Atributo físico compartido",
+						"words": [
+							"Cebra",
+							"Tigre",
+							"Abeja",
+							"Bastón de caramelo"
+						],
+						"explanation": "Todos se reconocen por sus rayas: la cebra, el tigre, la abeja y el clásico bastón de caramelo navideño."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Tienen reina",
+						"mechanic": "Elemento compartido en contextos distintos",
+						"words": [
+							"Ajedrez",
+							"Colmena",
+							"Hormiguero",
+							"Carnaval"
+						],
+						"explanation": "En el ajedrez la reina es una pieza, en la colmena manda la abeja reina, en el hormiguero vive la hormiga reina y en el carnaval se corona a una reina."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Bola de ___",
+						"mechanic": "Completar una expresión común",
+						"words": [
+							"Nieve",
+							"Cristal",
+							"Fuego",
+							"Boliche"
+						],
+						"explanation": "Bola de nieve, bola de cristal, bola de fuego y bola de boliche."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Cosas en blanco y negro",
+						"words": [
+							"Piano",
+							"Cebra",
+							"Ajedrez"
+						],
+						"type": "near-miss",
+						"explanation": "Las teclas del piano, la cebra y el tablero de ajedrez son blanco y negro, pero no hay una cuarta palabra que complete la idea. Cada una va en un grupo distinto: instrumentos, rayas y reina."
+					},
+					{
+						"apparentCategory": "Tienen reina",
+						"words": [
+							"Abeja"
+						],
+						"type": "ambiguous",
+						"explanation": "La abeja hace pensar en la abeja reina, pero la que tiene reina es la colmena. La abeja va con las cosas con rayas."
+					},
+					{
+						"apparentCategory": "Juegos",
+						"words": [
+							"Boliche"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece ir con Ajedrez por ser un juego, pero no hay más juegos en el tablero. Su lugar está en «bola de boliche»."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "Vocabulario cotidiano y cuatro grupos fáciles de nombrar al verlos completos. El único trío engañoso (Piano, Cebra, Ajedrez) se reparte entre tres grupos y no tiene cuarto miembro. Si Abeja se coloca con las reinas, el grupo de las rayas se queda con solo tres palabras, por lo que la solución es única. Boliche y Ajedrez son los únicos juegos, así que esa pista falsa se descarta pronto. No se repiten categorías ni palabras de los puzzles anteriores."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": [],
+				"warnings": []
+			},
+			"boardSeed": "conexiones:11:1",
+			"board": [
+				"Cristal",
+				"Abeja",
+				"Tigre",
+				"Hormiguero",
+				"Piano",
+				"Cebra",
+				"Bastón de caramelo",
+				"Colmena",
+				"Carnaval",
+				"Violín",
+				"Guitarra",
+				"Boliche",
+				"Fuego",
+				"Ajedrez",
+				"Trompeta",
+				"Nieve"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1671,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 757
+				},
+				"costUsd": 0.039895,
+				"latencyMs": 12564,
+				"requestId": "60cc3888-82f6-4014-b4c8-b1e3cb60b5a4",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"PIANO",
+							"VIOLÍN",
+							"GUITARRA",
+							"TROMPETA"
+						],
+						"category": "Instrumentos musicales",
+						"explanation": "Los cuatro son instrumentos musicales.",
+						"confidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"ABEJA",
+							"TIGRE",
+							"CEBRA",
+							"BASTÓN DE CARAMELO"
+						],
+						"category": "Tienen rayas",
+						"explanation": "Los cuatro se reconocen por su patrón de rayas o franjas.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"CRISTAL",
+							"BOLICHE",
+							"FUEGO",
+							"NIEVE"
+						],
+						"category": "Bola de ___",
+						"explanation": "Completan la expresión: bola de cristal, bola de boliche, bola de fuego, bola de nieve.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"HORMIGUERO",
+							"COLMENA",
+							"CARNAVAL",
+							"AJEDREZ"
+						],
+						"category": "Tienen reina",
+						"explanation": "En los cuatro hay una reina: la hormiga reina, la abeja reina, la reina del carnaval y la pieza del ajedrez.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"ABEJA",
+							"COLMENA",
+							"HORMIGUERO"
+						],
+						"apparentCategory": "Insectos y sus hogares",
+						"whyRejected": "Solo hay tres entradas y mezcla un animal con dos moradas; ABEJA hace falta en las rayas."
+					},
+					{
+						"words": [
+							"ABEJA",
+							"COLMENA",
+							"HORMIGUERO",
+							"AJEDREZ"
+						],
+						"apparentCategory": "Asociados con una reina",
+						"whyRejected": "ABEJA se asocia con 'abeja reina', pero no contiene una reina como los demás; además, CARNAVAL quedaría sin grupo y las rayas se quedarían con tres."
+					},
+					{
+						"words": [
+							"CEBRA",
+							"PIANO",
+							"AJEDREZ"
+						],
+						"apparentCategory": "Blanco y negro",
+						"whyRejected": "No hay una cuarta entrada clara, y PIANO es necesario para completar los instrumentos."
+					},
+					{
+						"words": [
+							"ABEJA",
+							"TIGRE",
+							"CEBRA"
+						],
+						"apparentCategory": "Animales",
+						"whyRejected": "Solo hay tres animales; el cuarto elemento es BASTÓN DE CARAMELO, por las rayas."
+					},
+					{
+						"words": [
+							"PIANO",
+							"VIOLÍN",
+							"GUITARRA"
+						],
+						"apparentCategory": "Instrumentos con cuerdas",
+						"whyRejected": "Solo hay tres; TROMPETA obliga a usar la categoría general de instrumentos."
+					},
+					{
+						"words": [
+							"AJEDREZ",
+							"BOLICHE"
+						],
+						"apparentCategory": "Juegos",
+						"whyRejected": "Solo hay dos entradas claras."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Partición única. BOLICHE como juego de bolos es natural en México, pero en Argentina y Uruguay suele significar bar o discoteca. En ajedrez también se dice 'dama', aunque 'reina' es de uso común. BASTÓN DE CARAMELO se entiende bien como dulce navideño."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Instrumentos musicales",
+						"solverCategory": "Instrumentos musicales",
+						"solverConfidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Cosas con rayas",
+						"solverCategory": "Tienen rayas",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Bola de ___",
+						"solverCategory": "Bola de ___",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Tienen reina",
+						"solverCategory": "Tienen reina",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 7690,
+				"cacheReadInputTokens": 6267,
+				"cacheCreationInputTokens": 3026
+			},
+			"costUsd": 0.179278,
+			"latencyMs": 62748
+		}
+	]
+}

@@ -1,0 +1,735 @@
+{
+	"id": 13,
+	"createdAt": "2026-12-24T04:41:14.720Z",
+	"runId": "2026-12-24T04-39-03Z-b0qa",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "fa1a5846b0c718ca8e4cec0bfe7b9cb80ab109f543ffd874c12c46be80b5e3d1"
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 83.7,
+		"reconciliationStatus": "alternative-complete-solution",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 15033,
+			"cacheReadInputTokens": 4222,
+			"cacheCreationInputTokens": 15811
+		},
+		"costUsd": 0.428017,
+		"latencyMs": 131313
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T04:39:03.396Z",
+			"finishedAt": "2026-12-24T04:41:14.719Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 10712,
+					"cacheReadInputTokens": 0,
+					"cacheCreationInputTokens": 7201
+				},
+				"costUsd": 0.271856,
+				"latencyMs": 95735,
+				"requestId": "a8b1b747-4778-4da2-9663-01d591c7e8a0",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"🪑",
+					"🦂",
+					"🐷",
+					"⚡",
+					"🍓",
+					"🐜",
+					"🪴",
+					"🌵",
+					"🐫",
+					"🎸",
+					"🦇",
+					"🐍",
+					"🐀",
+					"🕷",
+					"☀",
+					"🪜"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "En el desierto",
+						"mechanic": "Asociación visual y semántica",
+						"words": [
+							"🌵",
+							"🐫",
+							"🦂",
+							"☀"
+						],
+						"explanation": "Cactus, camello, alacrán (o escorpión) y sol: lo que aparece en cualquier dibujo del desierto. La víbora también cabría, pero hace falta en otro grupo."
+					},
+					{
+						"difficulty": "green",
+						"category": "Identifican a un superhéroe",
+						"mechanic": "Referencia cultural",
+						"words": [
+							"🦇",
+							"🕷",
+							"🐜",
+							"⚡"
+						],
+						"explanation": "Murciélago (Batman), araña (Spider-Man, el Hombre Araña), hormiga (Ant-Man, el Hombre Hormiga) y rayo (Flash)."
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ eléctrica",
+						"mechanic": "Nombres que completan una expresión",
+						"words": [
+							"🪑",
+							"🎸",
+							"🪴",
+							"🪜"
+						],
+						"explanation": "Al nombre de cada dibujo se le agrega «eléctrica»: silla eléctrica, guitarra eléctrica, planta eléctrica y escalera eléctrica. La planta también puede verse como maceta, pero aquí cuenta «planta»."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Críticas a una persona",
+						"mechanic": "Segundo significado coloquial del nombre",
+						"words": [
+							"🐀",
+							"🐍",
+							"🐷",
+							"🍓"
+						],
+						"explanation": "Dicho de alguien, cada nombre señala un defecto: rata (ladrón o tacaño), víbora (malintencionado; también se dice serpiente), cerdo (sucio; igual que puerco o cochino) y fresa (presumido, en México)."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Animales que pican o muerden",
+						"words": [
+							"🕷",
+							"🐜",
+							"🦂",
+							"🐍"
+						],
+						"type": "false-group",
+						"explanation": "Araña, hormiga, alacrán y víbora forman un cuarteto muy convincente, pero elegirlo desarma tres grupos: superhéroes, desierto y críticas."
+					},
+					{
+						"apparentCategory": "Fauna y flora del desierto",
+						"words": [
+							"🌵",
+							"🐫",
+							"🦂",
+							"🐍"
+						],
+						"type": "false-group",
+						"explanation": "La víbora encaja en el desierto, pero si ocupa ese lugar el sol se queda sin grupo y a las críticas les falta un integrante."
+					},
+					{
+						"apparentCategory": "Bichos",
+						"words": [
+							"🕷",
+							"🐜",
+							"🦂"
+						],
+						"type": "near-miss",
+						"explanation": "Araña, hormiga y alacrán son bichos, pero no hay un cuarto: dos van con los superhéroes y uno con el desierto."
+					},
+					{
+						"apparentCategory": "Plantas",
+						"words": [
+							"🌵",
+							"🪴",
+							"🍓"
+						],
+						"type": "near-miss",
+						"explanation": "Cactus, planta y fresa sugieren un grupo vegetal sin cuarto integrante; cada uno pertenece a un grupo distinto."
+					},
+					{
+						"apparentCategory": "Horóscopo chino",
+						"words": [
+							"🐀",
+							"🐍",
+							"🐷"
+						],
+						"type": "near-miss",
+						"explanation": "Rata, serpiente y cerdo son signos del horóscopo chino, pero ningún otro animal del tablero lo es. El cuarto de su grupo es la fresa."
+					},
+					{
+						"apparentCategory": "Desierto, animales que pican o críticas",
+						"words": [
+							"🐍"
+						],
+						"type": "ambiguous",
+						"explanation": "La víbora vive en el desierto y muerde, pero aquí es una persona malintencionada."
+					},
+					{
+						"apparentCategory": "Bichos o desierto",
+						"words": [
+							"🦂"
+						],
+						"type": "ambiguous",
+						"explanation": "El alacrán parece ir con la araña y la hormiga, pero completa el desierto."
+					},
+					{
+						"apparentCategory": "Bichos o superhéroes",
+						"words": [
+							"🕷"
+						],
+						"type": "ambiguous",
+						"explanation": "La araña parece un bicho más, pero representa a Spider-Man."
+					},
+					{
+						"apparentCategory": "Electricidad, clima o superhéroes",
+						"words": [
+							"⚡"
+						],
+						"type": "ambiguous",
+						"explanation": "El rayo hace pensar en el clima junto al sol, o en la electricidad cuando se descubre el grupo azul, pero es el símbolo de Flash."
+					},
+					{
+						"apparentCategory": "Plantas o ___ eléctrica",
+						"words": [
+							"🪴"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece compañera del cactus, pero su nombre completa «planta eléctrica»."
+					},
+					{
+						"apparentCategory": "Algo de comer",
+						"words": [
+							"🍓"
+						],
+						"type": "reinterpretation",
+						"explanation": "La fresa deja de ser fruta: en México, una persona fresa es presumida o de gustos elitistas."
+					},
+					{
+						"apparentCategory": "Una planta de maceta",
+						"words": [
+							"🪴"
+						],
+						"type": "reinterpretation",
+						"explanation": "Al agregar «eléctrica», la planta deja de ser un vegetal y se convierte en una instalación o un generador de energía."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "La víbora es la pieza clave: cabe en el desierto y entre los animales que pican, pero sin ella las críticas quedan incompletas. El sol solo encaja en el desierto, y silla, guitarra, planta y escalera solo se unen mediante «eléctrica». Los bichos y las plantas se quedan en tríos. El único regionalismo es «fresa», en el grupo morado, donde rata, víbora y cerdo sostienen el patrón por sí solos. No hay juegos estructurales de letras ni se reutilizan pictogramas de la lista de usados."
+				},
+				"labels": [
+					{
+						"glyph": "🪑",
+						"label": "silla"
+					},
+					{
+						"glyph": "🦂",
+						"label": "alacrán"
+					},
+					{
+						"glyph": "🐷",
+						"label": "cerdo"
+					},
+					{
+						"glyph": "⚡",
+						"label": "rayo"
+					},
+					{
+						"glyph": "🍓",
+						"label": "fresa"
+					},
+					{
+						"glyph": "🐜",
+						"label": "hormiga"
+					},
+					{
+						"glyph": "🪴",
+						"label": "planta"
+					},
+					{
+						"glyph": "🌵",
+						"label": "cactus"
+					},
+					{
+						"glyph": "🐫",
+						"label": "camello"
+					},
+					{
+						"glyph": "🎸",
+						"label": "guitarra"
+					},
+					{
+						"glyph": "🦇",
+						"label": "murciélago"
+					},
+					{
+						"glyph": "🐍",
+						"label": "víbora"
+					},
+					{
+						"glyph": "🐀",
+						"label": "rata"
+					},
+					{
+						"glyph": "🕷",
+						"label": "araña"
+					},
+					{
+						"glyph": "☀",
+						"label": "sol"
+					},
+					{
+						"glyph": "🪜",
+						"label": "escalera"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": [],
+				"warnings": []
+			},
+			"boardSeed": "conexiones:13:1",
+			"board": [
+				"🐍",
+				"🦇",
+				"🪜",
+				"🪴",
+				"🍓",
+				"🎸",
+				"⚡",
+				"🐫",
+				"🐜",
+				"🦂",
+				"🌵",
+				"🪑",
+				"🐀",
+				"🕷",
+				"☀",
+				"🐷"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 3030,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 766
+				},
+				"costUsd": 0.067147,
+				"latencyMs": 23579,
+				"requestId": "4cde427d-eb9c-4b16-b4a1-37d12ccfd075",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🐫",
+							"🌵",
+							"☀",
+							"🦂"
+						],
+						"category": "Cosas del desierto",
+						"explanation": "Camello, cactus, sol y alacrán: elementos típicos de un paisaje desértico.",
+						"confidence": 0.87,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🦇",
+							"🕷",
+							"🐜",
+							"⚡"
+						],
+						"category": "Símbolos de superhéroes",
+						"explanation": "Murciélago (Batman), araña (Spider-Man), hormiga (Ant-Man) y rayo (Flash).",
+						"confidence": 0.94,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🐍",
+							"🍓",
+							"🐀",
+							"🐷"
+						],
+						"category": "Maneras de calificar a una persona",
+						"explanation": "Víbora (malintencionada o chismosa), fresa (presumida, de clase alta), rata (ladrón) y cerdo/puerco (sucio o grosero).",
+						"confidence": 0.87,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"🪜",
+							"🪴",
+							"🎸",
+							"🪑"
+						],
+						"category": "___ eléctrica",
+						"explanation": "Escalera eléctrica, planta eléctrica, guitarra eléctrica y silla eléctrica.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.87,
+				"alternativeCompleteSolutions": [
+					{
+						"groups": [
+							{
+								"words": [
+									"🐫",
+									"🌵",
+									"☀",
+									"🐍"
+								],
+								"category": "Cosas del desierto"
+							},
+							{
+								"words": [
+									"🦇",
+									"🕷",
+									"🐜",
+									"⚡"
+								],
+								"category": "Símbolos de superhéroes"
+							},
+							{
+								"words": [
+									"🦂",
+									"🍓",
+									"🐀",
+									"🐷"
+								],
+								"category": "Maneras de calificar a una persona"
+							},
+							{
+								"words": [
+									"🪜",
+									"🪴",
+									"🎸",
+									"🪑"
+								],
+								"category": "___ eléctrica"
+							}
+						],
+						"explanation": "Intercambia 🐍 y 🦂: la serpiente es tan propia del desierto como el alacrán, y 'alacrán' puede decirse de una persona traicionera o malintencionada. Es más débil porque 'víbora' es un calificativo mucho más asentado."
+					}
+				],
+				"redHerrings": [
+					{
+						"words": [
+							"🦂",
+							"🪜",
+							"🪴",
+							"☀",
+							"🌵",
+							"🕷"
+						],
+						"apparentCategory": "Cartas de la lotería mexicana",
+						"whyRejected": "Hay seis candidatas (alacrán, escalera, maceta, sol, nopal, araña). Usar cuatro de ellas deja incompletos otros grupos: 🪜 y 🪴 se necesitan para 'eléctrica' y 🕷 para los superhéroes."
+					},
+					{
+						"words": [
+							"🐍",
+							"🦂",
+							"🕷",
+							"🐜"
+						],
+						"apparentCategory": "Animales que pican, muerden o son venenosos",
+						"whyRejected": "Rompe el grupo de superhéroes, que necesita 🕷 y 🐜, y deja sin cuarto elemento a los demás."
+					},
+					{
+						"words": [
+							"🐀",
+							"🐍",
+							"🐷"
+						],
+						"apparentCategory": "Zodiaco chino",
+						"whyRejected": "Solo hay tres signos en el tablero; falta un cuarto."
+					},
+					{
+						"words": [
+							"🐍",
+							"🦂",
+							"🌵",
+							"🐫",
+							"☀"
+						],
+						"apparentCategory": "Desierto",
+						"whyRejected": "Hay cinco candidatos; 🐍 sale porque 'víbora' es el calificativo de persona más claro."
+					},
+					{
+						"words": [
+							"🎸",
+							"🪑",
+							"🪜",
+							"⚡"
+						],
+						"apparentCategory": "Electricidad",
+						"whyRejected": "⚡ es eléctrico por significado, pero no completa '___ eléctrica' como sustantivo femenino; además se necesita para Flash."
+					},
+					{
+						"words": [
+							"🐫",
+							"🐀",
+							"🍓",
+							"🐷"
+						],
+						"apparentCategory": "Calificativos de persona con 'camello' (narcotraficante)",
+						"whyRejected": "'Camello' en ese sentido es sobre todo de España y nombra un oficio, no un rasgo; encaja mejor en el desierto."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Punto débil principal: 🐍 y 🦂 son casi intercambiables entre desierto y calificativos. 🪴 debe leerse como 'planta', aunque muchos dirán 'maceta'; 🐍 debe leerse como 'víbora' y no 'serpiente'. 'Escalera eléctrica' es natural en México y Latinoamérica (en España, 'mecánica'), aunque el dibujo muestra una escalera de mano."
+			},
+			"reconciliation": {
+				"status": "alternative-complete-solution",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "En el desierto",
+						"solverCategory": "Cosas del desierto",
+						"solverConfidence": 0.87,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Identifican a un superhéroe",
+						"solverCategory": "Símbolos de superhéroes",
+						"solverConfidence": 0.94,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Críticas a una persona",
+						"solverCategory": "Maneras de calificar a una persona",
+						"solverConfidence": 0.87,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ eléctrica",
+						"solverCategory": "___ eléctrica",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [
+					{
+						"source": "solver-alternative",
+						"groups": [
+							{
+								"words": [
+									"🐫",
+									"🌵",
+									"☀",
+									"🐍"
+								],
+								"category": "Cosas del desierto"
+							},
+							{
+								"words": [
+									"🦇",
+									"🕷",
+									"🐜",
+									"⚡"
+								],
+								"category": "Símbolos de superhéroes"
+							},
+							{
+								"words": [
+									"🦂",
+									"🍓",
+									"🐀",
+									"🐷"
+								],
+								"category": "Maneras de calificar a una persona"
+							},
+							{
+								"words": [
+									"🪜",
+									"🪴",
+									"🎸",
+									"🪑"
+								],
+								"category": "___ eléctrica"
+							}
+						],
+						"explanation": "Intercambia 🐍 y 🦂: la serpiente es tan propia del desierto como el alacrán, y 'alacrán' puede decirse de una persona traicionera o malintencionada. Es más débil porque 'víbora' es un calificativo mucho más asentado.",
+						"partitionKey": "☀\u001f🌵\u001f🐍\u001f🐫\u001e⚡\u001f🐜\u001f🕷\u001f🦇\u001e🍓\u001f🐀\u001f🐷\u001f🦂\u001e🎸\u001f🪑\u001f🪜\u001f🪴"
+					}
+				],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.87,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1291,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 7844
+				},
+				"costUsd": 0.089014,
+				"latencyMs": 11999,
+				"requestId": "824711a3-2ebf-4e66-bdb5-cc16b7067ff9",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 92,
+					"solutionUniqueness": 80,
+					"misdirectionQuality": 84,
+					"categoryOriginality": 80,
+					"difficultyProgression": 85,
+					"vocabularyAccessibility": 94
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Strong medium puzzle; all four groups are worth keeping. The blind solver recovered the full intended partition.\n\nUniqueness: the solver's alternative swaps 🐍 and 🦂 (snake in the desert, \"alacrán\" as an insult). I do not confirm it. \"Víbora\" is an instantly recognized label for a malicious person across Latin America, while \"alacrán\" said of a person is marginal and regional, so a fair player settles on 🐍 for purple. It is still the weakest point of the board. If you revise, replace 🦂 in yellow with a desert item that cannot describe a person. The cost is that the stinging/biting false group (🕷, 🐜, 🦂, 🐍) drops to a trio, so make the change only if another false group of four remains; 🌵, 🐫, ☀, 🐍 would still serve.\n\nBlue: \"silla eléctrica\", \"guitarra eléctrica\", \"planta eléctrica\" and \"escalera eléctrica\" are all natural in Mexico and Latin America, and the ladder turning into an escalator is a good change of interpretation. Many players will call 🪴 \"maceta\"; the other three words carry the pattern, and the explanation already covers this.\n\nPurple: \"rata\", \"víbora\" and \"cerdo\" hold the pattern without the one regionalism, \"fresa\", as the tier requires. \"Fresa\" is more a social label than a harsh criticism, so a title such as \"Lo que le dicen a una persona\" would fit all four slightly better than \"Críticas a una persona\".\n\nGreen: Batman, Spider-Man, Ant-Man and Flash are widely known, and ⚡ is a good decoy for the \"eléctrica\" group.\n\nProgression: the solver ranked blue and purple in the opposite order. They are close in difficulty, so this is minor and needs no change."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 92,
+					"solutionUniqueness": 70,
+					"misdirectionQuality": 84,
+					"categoryOriginality": 80,
+					"difficultyProgression": 85,
+					"vocabularyAccessibility": 94
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 83.7,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 15033,
+				"cacheReadInputTokens": 4222,
+				"cacheCreationInputTokens": 15811
+			},
+			"costUsd": 0.428017,
+			"latencyMs": 131313
+		}
+	]
+}

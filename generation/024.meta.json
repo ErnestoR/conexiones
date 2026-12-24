@@ -1,0 +1,432 @@
+{
+	"id": 24,
+	"createdAt": "2026-12-24T04:59:01.165Z",
+	"runId": "2026-12-24T04-58-04Z-er6e",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "3496486883b483e498301706d559c6a33b3530d6c7f498338d02b3ce2ae250fd"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 10,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 20
+			},
+			"misdirection": {
+				"nearMiss": 1,
+				"falseGroup": 0,
+				"ambiguous": 2,
+				"reinterpretation": 0,
+				"crossGroup": 1
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50,
+					"difficultyProgression": 60,
+					"vocabularyAccessibility": 70
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 4,
+			"outputTokens": 6733,
+			"cacheReadInputTokens": 6267,
+			"cacheCreationInputTokens": 4325
+		},
+		"costUsd": 0.17053,
+		"latencyMs": 56402
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T04:58:04.749Z",
+			"finishedAt": "2026-12-24T04:59:01.165Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 5436,
+					"cacheReadInputTokens": 4213,
+					"cacheCreationInputTokens": 3573
+				},
+				"costUsd": 0.138155,
+				"latencyMs": 46574,
+				"requestId": "6246d42e-9495-42e6-aa83-482b53770d30",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Dumbo",
+					"Bufanda",
+					"Música",
+					"Payaso",
+					"Zapatos",
+					"Trapecista",
+					"Abrigo",
+					"Simba",
+					"Gorro",
+					"Elsa",
+					"Cartón",
+					"Domador",
+					"Herramientas",
+					"Suéter",
+					"Acróbata",
+					"Moana"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Ropa para el frío",
+						"mechanic": "Categoría semántica concreta",
+						"words": [
+							"Bufanda",
+							"Abrigo",
+							"Gorro",
+							"Suéter"
+						],
+						"explanation": "Son prendas que nos ponemos para abrigarnos cuando hace frío."
+					},
+					{
+						"difficulty": "green",
+						"category": "Personajes de Disney",
+						"mechanic": "Conjunto cultural conocido",
+						"words": [
+							"Dumbo",
+							"Simba",
+							"Elsa",
+							"Moana"
+						],
+						"explanation": "Los cuatro son protagonistas de películas animadas de Disney: Dumbo, El rey león, Frozen y Moana."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Trabajan en el circo",
+						"mechanic": "Contexto compartido",
+						"words": [
+							"Payaso",
+							"Trapecista",
+							"Domador",
+							"Acróbata"
+						],
+						"explanation": "Son artistas que tradicionalmente forman parte del espectáculo del circo."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Caja de ___",
+						"mechanic": "Completar una expresión muy común",
+						"words": [
+							"Música",
+							"Zapatos",
+							"Cartón",
+							"Herramientas"
+						],
+						"explanation": "Todas completan una expresión cotidiana: caja de música, caja de zapatos, caja de cartón y caja de herramientas."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "En una fiesta infantil",
+						"words": [
+							"Payaso",
+							"Gorro",
+							"Música"
+						],
+						"type": "near-miss",
+						"explanation": "Los tres hacen pensar en una fiesta infantil, pero no hay una cuarta palabra clara y cada uno pertenece a un grupo distinto: el circo, la ropa para el frío y «Caja de ___»."
+					},
+					{
+						"apparentCategory": "Ropa para el frío",
+						"words": [
+							"Zapatos"
+						],
+						"type": "ambiguous",
+						"explanation": "Los zapatos también se visten, pero no son especiales para el frío; completan «caja de zapatos»."
+					},
+					{
+						"apparentCategory": "Trabajan en el circo",
+						"words": [
+							"Dumbo"
+						],
+						"type": "ambiguous",
+						"explanation": "Dumbo es un elefante de circo, pero ya hay cuatro oficios circenses y él completa el grupo de personajes de Disney."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.95,
+					"editorialNotes": "Vocabulario cotidiano y sin regionalismos. Dumbo puede tentar hacia el circo, pero sin él solo quedan tres personajes de Disney. Zapatos puede tentar hacia la ropa, pero sin esa palabra solo quedan tres opciones para «Caja de ___». El trío de fiesta infantil (Payaso, Gorro, Música) cruza tres grupos y no tiene una cuarta palabra clara. No se identificó otra solución completa."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": [],
+				"warnings": []
+			},
+			"boardSeed": "conexiones:24:1",
+			"board": [
+				"Dumbo",
+				"Domador",
+				"Moana",
+				"Suéter",
+				"Cartón",
+				"Herramientas",
+				"Elsa",
+				"Simba",
+				"Música",
+				"Acróbata",
+				"Trapecista",
+				"Gorro",
+				"Bufanda",
+				"Zapatos",
+				"Abrigo",
+				"Payaso"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1297,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 752
+				},
+				"costUsd": 0.032375,
+				"latencyMs": 9828,
+				"requestId": "c6c32422-a80c-4568-acf2-b9313a41d259",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"SUÉTER",
+							"GORRO",
+							"BUFANDA",
+							"ABRIGO"
+						],
+						"category": "Ropa para el frío",
+						"explanation": "Prendas que se usan para abrigarse en invierno.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"DOMADOR",
+							"ACRÓBATA",
+							"TRAPECISTA",
+							"PAYASO"
+						],
+						"category": "Artistas de circo",
+						"explanation": "Personas que actúan en un circo tradicional.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"DUMBO",
+							"MOANA",
+							"ELSA",
+							"SIMBA"
+						],
+						"category": "Personajes de Disney",
+						"explanation": "Personajes de películas animadas de Disney: Dumbo, Moana, Frozen y El rey león.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"CARTÓN",
+							"HERRAMIENTAS",
+							"MÚSICA",
+							"ZAPATOS"
+						],
+						"category": "Caja de ___",
+						"explanation": "Completan la expresión «caja de ___»: caja de cartón, de herramientas, de música y de zapatos.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.98,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"DUMBO",
+							"DOMADOR",
+							"ACRÓBATA",
+							"TRAPECISTA",
+							"PAYASO"
+						],
+						"apparentCategory": "Circo",
+						"whyRejected": "Dumbo es un elefante de circo, pero no un oficio circense, y se necesita para completar los personajes de Disney."
+					},
+					{
+						"words": [
+							"SUÉTER",
+							"GORRO",
+							"BUFANDA",
+							"ABRIGO",
+							"ZAPATOS"
+						],
+						"apparentCategory": "Prendas de vestir",
+						"whyRejected": "Los zapatos son calzado, no específicos del frío, y se necesitan para completar «caja de ___»."
+					},
+					{
+						"words": [
+							"DUMBO",
+							"SIMBA",
+							"DOMADOR"
+						],
+						"apparentCategory": "Animales de circo y su domador",
+						"whyRejected": "Solo hay tres entradas; Simba es un león, pero no de circo, y el domador no es un animal."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Partición única y limpia. En «caja de cartón» el complemento indica material y en las otras tres contenido o función, pero la regla de completar la expresión se cumple por igual. MOANA es el título latinoamericano (Vaiana en España), adecuado para el público."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Ropa para el frío",
+						"solverCategory": "Ropa para el frío",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Trabajan en el circo",
+						"solverCategory": "Artistas de circo",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "green",
+						"category": "Personajes de Disney",
+						"solverCategory": "Personajes de Disney",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Caja de ___",
+						"solverCategory": "Caja de ___",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.98,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 6733,
+				"cacheReadInputTokens": 6267,
+				"cacheCreationInputTokens": 4325
+			},
+			"costUsd": 0.17053,
+			"latencyMs": 56402
+		}
+	]
+}

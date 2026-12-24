@@ -1,0 +1,586 @@
+{
+	"id": 20,
+	"createdAt": "2026-12-24T04:50:40.935Z",
+	"runId": "2026-12-24T04-49-17Z-cj1o",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 89.8,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 9933,
+			"cacheReadInputTokens": 8134,
+			"cacheCreationInputTokens": 9177
+		},
+		"costUsd": 0.273727,
+		"latencyMs": 83528
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T04:49:17.394Z",
+			"finishedAt": "2026-12-24T04:50:40.934Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 7132,
+					"cacheReadInputTokens": 3912,
+					"cacheCreationInputTokens": 3204
+				},
+				"costUsd": 0.169062,
+				"latencyMs": 60132,
+				"requestId": "2176ed06-b099-4851-92eb-01a7f638c47a",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"Copa",
+					"Tronco",
+					"Taza",
+					"Cabello",
+					"Piedra",
+					"Leche",
+					"Árbol",
+					"Vaso",
+					"Cara",
+					"Verbo",
+					"Jarra",
+					"Bebé",
+					"Plato",
+					"Angelito",
+					"Hierba",
+					"Diente"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Piezas de la vajilla",
+						"mechanic": "Categoría semántica",
+						"words": [
+							"Plato",
+							"Taza",
+							"Vaso",
+							"Jarra"
+						],
+						"explanation": "Son piezas que se ponen en la mesa para servir comida o bebida. La copa también parece caber, pero hace falta en otro grupo."
+					},
+					{
+						"difficulty": "green",
+						"category": "Tienen raíz",
+						"mechanic": "Atributo compartido con distintos sentidos de «raíz»",
+						"words": [
+							"Diente",
+							"Cabello",
+							"Verbo",
+							"Árbol"
+						],
+						"explanation": "Todos tienen raíz: la del diente que revisa el dentista, la del cabello que se retoca con tinte, la del verbo que se conjuga y la del árbol que crece bajo tierra."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Dormir como ___",
+						"mechanic": "Comparaciones coloquiales",
+						"words": [
+							"Tronco",
+							"Piedra",
+							"Bebé",
+							"Angelito"
+						],
+						"explanation": "Quien duerme profundamente o muy a gusto duerme como tronco, como piedra, como bebé o como angelito."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Mala ___",
+						"mechanic": "Completar la expresión",
+						"words": [
+							"Copa",
+							"Leche",
+							"Hierba",
+							"Cara"
+						],
+						"explanation": "Mala copa (quien se pone pesado al beber), mala leche (mala intención), mala hierba (la que nunca muere) y mala cara (gesto de disgusto)."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Recipientes para bebidas",
+						"words": [
+							"Taza",
+							"Vaso",
+							"Jarra",
+							"Copa"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro sirven para bebidas, pero elegirlos deja a Plato sin grupo y a «Mala ___» sin su cuarta palabra."
+					},
+					{
+						"apparentCategory": "Cosas que hay en un bosque",
+						"words": [
+							"Árbol",
+							"Tronco",
+							"Piedra",
+							"Hierba"
+						],
+						"type": "false-group",
+						"explanation": "Forman un paisaje convincente, pero pertenecen a tres grupos distintos: raíz, dormir como y mala."
+					},
+					{
+						"apparentCategory": "El árbol y sus partes",
+						"words": [
+							"Árbol",
+							"Tronco",
+							"Copa"
+						],
+						"type": "near-miss",
+						"explanation": "Invitan a buscar una rama o una hoja que no está. Cada palabra pertenece a un grupo diferente."
+					},
+					{
+						"apparentCategory": "De la cabeza",
+						"words": [
+							"Cara",
+							"Cabello",
+							"Diente"
+						],
+						"type": "near-miss",
+						"explanation": "Falta una cuarta parte de la cabeza. Tronco tienta como parte del cuerpo, pero se necesita para «Dormir como ___»."
+					},
+					{
+						"apparentCategory": "El mundo de los bebés",
+						"words": [
+							"Bebé",
+							"Leche",
+							"Diente"
+						],
+						"type": "near-miss",
+						"explanation": "El bebé, su leche y su primer diente sugieren un biberón o una cuna que no aparecen."
+					},
+					{
+						"apparentCategory": "Vajilla, partes del árbol o «Mala ___»",
+						"words": [
+							"Copa"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser un recipiente o la parte alta de un árbol, pero aquí completa «mala copa»."
+					},
+					{
+						"apparentCategory": "Partes del árbol, del cuerpo o «Dormir como ___»",
+						"words": [
+							"Tronco"
+						],
+						"type": "ambiguous",
+						"explanation": "Es parte del árbol y también del cuerpo, pero aquí completa «dormir como tronco»."
+					},
+					{
+						"apparentCategory": "Tienen raíz o «Mala ___»",
+						"words": [
+							"Hierba"
+						],
+						"type": "ambiguous",
+						"explanation": "Una hierba también tiene raíz, pero ninguna palabra del grupo de la raíz puede reemplazarla en «Mala ___»."
+					},
+					{
+						"apparentCategory": "Partes del cuerpo o «Mala ___»",
+						"words": [
+							"Cara"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece ir con Cabello y Diente, pero aquí completa «poner mala cara»."
+					},
+					{
+						"apparentCategory": "Una bebida",
+						"words": [
+							"Leche"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece algo que se sirve en un vaso o una taza, pero debe leerse dentro de «mala leche», donde significa mala intención."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "Los cruces principales se revisaron uno por uno. Copa cabe en la vajilla y Hierba tiene raíz, pero «Mala ___» solo se completa de forma natural con Copa, Leche, Hierba y Cara, así que ambas quedan fijas ahí. «Dormir como ___» solo admite con naturalidad Tronco, Piedra, Bebé y Angelito. Verbo descarta la lectura puramente botánica o corporal del grupo verde. «Mala copa» es la expresión más mexicana, y las otras tres sostienen el patrón morado por sí solas. Árbol es la única palabra repetida de puzzles anteriores."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": [],
+				"warnings": []
+			},
+			"boardSeed": "conexiones:20:1",
+			"board": [
+				"Hierba",
+				"Angelito",
+				"Vaso",
+				"Leche",
+				"Cabello",
+				"Taza",
+				"Árbol",
+				"Piedra",
+				"Cara",
+				"Copa",
+				"Bebé",
+				"Jarra",
+				"Plato",
+				"Verbo",
+				"Tronco",
+				"Diente"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1803,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 730
+				},
+				"costUsd": 0.042319,
+				"latencyMs": 14142,
+				"requestId": "647c8782-a2ab-4f80-a31e-df6ed5f8af17",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"VASO",
+							"TAZA",
+							"JARRA",
+							"PLATO"
+						],
+						"category": "Piezas de vajilla",
+						"explanation": "Recipientes y piezas que se ponen en la mesa para servir alimentos o bebidas.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"ANGELITO",
+							"BEBÉ",
+							"PIEDRA",
+							"TRONCO"
+						],
+						"category": "Dormir como un/una ___",
+						"explanation": "Comparaciones usuales para decir que alguien duerme profunda o plácidamente.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"ÁRBOL",
+							"CABELLO",
+							"DIENTE",
+							"VERBO"
+						],
+						"category": "Tienen raíz",
+						"explanation": "El árbol, el cabello, el diente y el verbo tienen raíz, en sentido botánico, anatómico o gramatical.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"HIERBA",
+							"LECHE",
+							"CARA",
+							"COPA"
+						],
+						"category": "Mala ___",
+						"explanation": "Mala hierba, mala leche, mala cara y mala copa (quien se pone pesado o agresivo al beber).",
+						"confidence": 0.95,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.96,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"VASO",
+							"TAZA",
+							"COPA",
+							"JARRA",
+							"PLATO"
+						],
+						"apparentCategory": "Vajilla / recipientes para beber",
+						"whyRejected": "Hay cinco candidatos; COPA se necesita para completar «mala ___», que sin ella solo tiene tres entradas. PLATO no es para beber, así que la categoría debe ser vajilla en general."
+					},
+					{
+						"words": [
+							"HIERBA",
+							"ÁRBOL",
+							"CABELLO",
+							"DIENTE",
+							"VERBO"
+						],
+						"apparentCategory": "Tienen raíz",
+						"whyRejected": "HIERBA también tiene raíz, pero se necesita en «mala ___»; las otras cuatro no encajan en ningún otro grupo."
+					},
+					{
+						"words": [
+							"ÁRBOL",
+							"TRONCO",
+							"COPA",
+							"HIERBA"
+						],
+						"apparentCategory": "Plantas y partes del árbol",
+						"whyRejected": "Mezcla plantas con partes de un árbol y deja incompletos los grupos de «dormir como» y «mala ___»."
+					},
+					{
+						"words": [
+							"CARA",
+							"DIENTE",
+							"CABELLO",
+							"TRONCO"
+						],
+						"apparentCategory": "Partes del cuerpo",
+						"whyRejected": "Son partes del cuerpo, pero al agruparlas quedan sin completar «mala ___», «tienen raíz» y «dormir como»."
+					},
+					{
+						"words": [
+							"DIENTE",
+							"LECHE",
+							"BEBÉ"
+						],
+						"apparentCategory": "Dientes de leche / bebés",
+						"whyRejected": "Es una asociación temática sin regla precisa ni una cuarta entrada clara."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"LECHE"
+						],
+						"reason": "«Mala leche» es más frecuente en España, aunque se entiende ampliamente en México y Latinoamérica; problema menor."
+					},
+					{
+						"words": [
+							"COPA"
+						],
+						"reason": "«Mala copa» es muy natural en México, pero puede ser menos conocida en otros países latinoamericanos."
+					}
+				],
+				"invalidCategories": [],
+				"notes": "La partición parece única: COPA y HIERBA son los cruces principales y ambas quedan fijadas por «mala ___». HIERBA también cumple literalmente «tienen raíz», pero eso no genera otra solución completa."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Piezas de la vajilla",
+						"solverCategory": "Piezas de vajilla",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Dormir como ___",
+						"solverCategory": "Dormir como un/una ___",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "green",
+						"category": "Tienen raíz",
+						"solverCategory": "Tienen raíz",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Mala ___",
+						"solverCategory": "Mala ___",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "purple",
+						"words": [
+							"LECHE"
+						],
+						"reason": "«Mala leche» es más frecuente en España, aunque se entiende ampliamente en México y Latinoamérica; problema menor."
+					},
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "purple",
+						"words": [
+							"COPA"
+						],
+						"reason": "«Mala copa» es muy natural en México, pero puede ser menos conocida en otros países latinoamericanos."
+					}
+				],
+				"solverConfidence": 0.96,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 998,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 5243
+				},
+				"costUsd": 0.062346,
+				"latencyMs": 9254,
+				"requestId": "680a5369-b228-4e6c-96e4-acbfb98d22bc",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 92,
+					"solutionUniqueness": 95,
+					"misdirectionQuality": 85,
+					"categoryOriginality": 78,
+					"difficultyProgression": 86,
+					"vocabularyAccessibility": 95
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Strong medium puzzle; keep all four groups. The partition is unique: \"Copa\" also fits the tableware group and \"Hierba\" also has a root, but \"Mala ___\" has no other natural candidates on the board, so both are fixed there.\n\nLinguistic flags: both are minor and do not invalidate purple. \"Mala leche\" is common in Spain but is also widely used and understood in Mexico and Latin America for ill intent. \"Mala copa\" is mainly Mexican, which the tier allows as the single regionalism in purple, since \"mala leche\", \"mala hierba\" and \"mala cara\" carry the pattern on their own.\n\nMisdirection: \"Taza/Vaso/Jarra/Copa\" is a convincing false group of four, and \"Árbol/Tronco/Copa/Hierba\" and \"Cara/Cabello/Diente/Tronco\" add interference across all the groups. The last one is a full false group of body parts, stronger than the near-miss trio declared; update that misdirection note, because \"Tronco\" does complete it. \"Bebé/Leche/Diente\" is a looser thematic link.\n\nGreen is the best group, because \"Verbo\" forces a second sense of \"raíz\". Yellow is the most conventional category, but that suits its role.\n\nOptional polish: in the blue explanation, mention that the article is often included (\"como un tronco\", \"como una piedra\", \"como un bebé\", \"como un angelito\"). No word replacements are needed."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 92,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 85,
+					"categoryOriginality": 78,
+					"difficultyProgression": 86,
+					"vocabularyAccessibility": 95
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 89.8,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 9933,
+				"cacheReadInputTokens": 8134,
+				"cacheCreationInputTokens": 9177
+			},
+			"costUsd": 0.273727,
+			"latencyMs": 83528
+		}
+	]
+}

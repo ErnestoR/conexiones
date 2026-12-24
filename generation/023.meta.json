@@ -1,0 +1,599 @@
+{
+	"id": 23,
+	"createdAt": "2026-12-24T04:57:54.351Z",
+	"runId": "2026-12-24T04-55-55Z-u3vy",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "fa1a5846b0c718ca8e4cec0bfe7b9cb80ab109f543ffd874c12c46be80b5e3d1"
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 4,
+			"outputTokens": 13625,
+			"cacheReadInputTokens": 7348,
+			"cacheCreationInputTokens": 3330
+		},
+		"costUsd": 0.300626,
+		"latencyMs": 118977
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T04:55:55.365Z",
+			"finishedAt": "2026-12-24T04:57:54.351Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 11722,
+					"cacheReadInputTokens": 5294,
+					"cacheCreationInputTokens": 2565
+				},
+				"costUsd": 0.256027,
+				"latencyMs": 103858,
+				"requestId": "e95f97a5-357f-4c5f-a31c-928621fa1601",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"🎳",
+					"🍷",
+					"🎄",
+					"💿",
+					"🕯",
+					"🏅",
+					"🧀",
+					"🦌",
+					"🥨",
+					"🔔",
+					"🦙",
+					"⚽",
+					"👢",
+					"🎈",
+					"🛷",
+					"🚿"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "En Navidad",
+						"mechanic": "Categoría semántica visual",
+						"words": [
+							"🎄",
+							"🔔",
+							"🦌",
+							"🛷"
+						],
+						"explanation": "Árbol navideño, campana, reno (el dibujo también podría llamarse venado) y trineo: imágenes típicas de la decoración navideña."
+					},
+					{
+						"difficulty": "green",
+						"category": "Tienen agujeros",
+						"mechanic": "Atributo físico compartido",
+						"words": [
+							"🧀",
+							"🥨",
+							"🎳",
+							"🚿"
+						],
+						"explanation": "El queso tiene hoyos, el pretzel deja huecos entre sus vueltas, la bola de boliche tiene agujeros para los dedos y la regadera (o ducha) los tiene para que salga el agua."
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ de oro",
+						"mechanic": "Completar la expresión",
+						"words": [
+							"⚽",
+							"💿",
+							"🎈",
+							"🏅"
+						],
+						"explanation": "Balón de Oro (futbol), disco de oro (música), Globo de Oro (cine y televisión) y medalla de oro (deporte): cuatro reconocimientos. Al ⚽ también se le dice pelota, pero el premio es el Balón de Oro."
+					},
+					{
+						"difficulty": "purple",
+						"category": "También son verbos: él o ella ___",
+						"mechanic": "Nombres que también son formas verbales",
+						"words": [
+							"🍷",
+							"🦙",
+							"👢",
+							"🕯"
+						],
+						"explanation": "El nombre de cada dibujo también dice lo que alguien hace o hizo: él vino (venir), ella llama (llamar), él bota (botar) y ella vela (velar)."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Deportes",
+						"words": [
+							"⚽",
+							"🏅",
+							"🎳"
+						],
+						"type": "near-miss",
+						"explanation": "Balón, medalla y boliche sugieren deportes, pero no hay un cuarto. El balón y la medalla van con «de oro», y el boliche va con los agujeros."
+					},
+					{
+						"apparentCategory": "Para comer y beber",
+						"words": [
+							"🍷",
+							"🧀",
+							"🥨"
+						],
+						"type": "near-miss",
+						"explanation": "Vino, queso y pretzel parecen una botana completa, pero no hay un cuarto alimento o bebida. El queso y el pretzel tienen agujeros, y el vino es un verbo."
+					},
+					{
+						"apparentCategory": "Adornos y símbolos navideños",
+						"words": [
+							"🎄",
+							"🔔",
+							"🦌",
+							"🕯"
+						],
+						"type": "false-group",
+						"explanation": "La vela encaja muy bien en Navidad, pero si se elige, el trineo se queda sin grupo y a los verbos les falta uno."
+					},
+					{
+						"apparentCategory": "Tienen agujeros",
+						"words": [
+							"💿",
+							"🧀",
+							"🥨",
+							"🚿"
+						],
+						"type": "false-group",
+						"explanation": "El disco tiene un agujero en el centro, pero si se elige, el boliche se queda sin grupo, porque no completa «___ de oro»."
+					},
+					{
+						"apparentCategory": "Navidad o verbos",
+						"words": [
+							"🕯"
+						],
+						"type": "ambiguous",
+						"explanation": "La vela puede ser un adorno navideño o la forma «ella vela»."
+					},
+					{
+						"apparentCategory": "Tienen agujeros o ___ de oro",
+						"words": [
+							"💿"
+						],
+						"type": "ambiguous",
+						"explanation": "El disco tiene un agujero visible, pero también existe el disco de oro."
+					},
+					{
+						"apparentCategory": "___ de oro, Navidad o verbos",
+						"words": [
+							"👢"
+						],
+						"type": "ambiguous",
+						"explanation": "Existe la Bota de Oro para goleadores y también la bota navideña, pero aquí se necesita «él bota»."
+					},
+					{
+						"apparentCategory": "Deportes o tienen agujeros",
+						"words": [
+							"🎳"
+						],
+						"type": "ambiguous",
+						"explanation": "El boliche parece ir con el balón y la medalla, pero lo que cuenta son los agujeros de la bola."
+					},
+					{
+						"apparentCategory": "Comida y bebida, cena navideña o verbos",
+						"words": [
+							"🍷"
+						],
+						"type": "ambiguous",
+						"explanation": "El vino acompaña al queso o a una cena navideña, pero también es el pasado de «venir»."
+					},
+					{
+						"apparentCategory": "Animales",
+						"words": [
+							"🦙",
+							"🦌"
+						],
+						"type": "red-herring",
+						"explanation": "Son los únicos dos animales del tablero. El reno va con Navidad y la llama solo encaja por su nombre."
+					},
+					{
+						"apparentCategory": "Un animal de los Andes",
+						"words": [
+							"🦙"
+						],
+						"type": "reinterpretation",
+						"explanation": "Hay que dejar de ver al animal y leer su nombre como verbo: «ella llama»."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "Se probaron los intercambios más peligrosos. Si la vela pasa a Navidad, ningún símbolo navideño puede reemplazarla como verbo. Si la bota pasa a «de oro», a los verbos les falta uno, aunque el disco se mueva a los agujeros. Se descartaron a propósito el regalo, la estrella, la dona, la esponja y la regla porque sus nombres también pueden ser verbos y abrirían otras soluciones. Solo se reutiliza un pictograma de tableros anteriores: el globo."
+				},
+				"labels": [
+					{
+						"glyph": "🎳",
+						"label": "boliche"
+					},
+					{
+						"glyph": "🍷",
+						"label": "vino"
+					},
+					{
+						"glyph": "🎄",
+						"label": "árbol navideño"
+					},
+					{
+						"glyph": "💿",
+						"label": "disco"
+					},
+					{
+						"glyph": "🕯",
+						"label": "vela"
+					},
+					{
+						"glyph": "🏅",
+						"label": "medalla"
+					},
+					{
+						"glyph": "🧀",
+						"label": "queso"
+					},
+					{
+						"glyph": "🦌",
+						"label": "reno"
+					},
+					{
+						"glyph": "🥨",
+						"label": "pretzel"
+					},
+					{
+						"glyph": "🔔",
+						"label": "campana"
+					},
+					{
+						"glyph": "🦙",
+						"label": "llama"
+					},
+					{
+						"glyph": "⚽",
+						"label": "balón"
+					},
+					{
+						"glyph": "👢",
+						"label": "bota"
+					},
+					{
+						"glyph": "🎈",
+						"label": "globo"
+					},
+					{
+						"glyph": "🛷",
+						"label": "trineo"
+					},
+					{
+						"glyph": "🚿",
+						"label": "regadera"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": [],
+				"warnings": []
+			},
+			"boardSeed": "conexiones:23:1",
+			"board": [
+				"💿",
+				"🛷",
+				"🧀",
+				"🥨",
+				"🍷",
+				"🎄",
+				"🦙",
+				"⚽",
+				"🦌",
+				"🎳",
+				"🎈",
+				"🔔",
+				"👢",
+				"🏅",
+				"🕯",
+				"🚿"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1903,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 765
+				},
+				"costUsd": 0.044599,
+				"latencyMs": 15119,
+				"requestId": "55546cfc-efde-46b6-bc4a-c5697cffddee",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🛷",
+							"🎄",
+							"🦌",
+							"🔔"
+						],
+						"category": "Navidad",
+						"explanation": "Trineo, árbol de Navidad, reno y campana: símbolos navideños.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"💿",
+							"⚽",
+							"🎈",
+							"🏅"
+						],
+						"category": "___ de oro (premios y reconocimientos)",
+						"explanation": "Disco de oro, Balón de Oro, Globo de Oro y medalla de oro.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🧀",
+							"🥨",
+							"🎳",
+							"🚿"
+						],
+						"category": "Cosas con agujeros",
+						"explanation": "El queso, el pretzel, la bola de boliche y la regadera tienen agujeros.",
+						"confidence": 0.92,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"🍷",
+							"🦙",
+							"👢",
+							"🕯"
+						],
+						"category": "Sus nombres también son formas verbales",
+						"explanation": "Vino (venir), llama (llamar), bota (botar) y vela (velar).",
+						"confidence": 0.95,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.95,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"🕯",
+							"👢",
+							"🛷",
+							"🎄",
+							"🦌",
+							"🔔"
+						],
+						"apparentCategory": "Navidad",
+						"whyRejected": "La vela y la bota navideña encajan temáticamente, pero ambas se necesitan en el grupo de formas verbales, donde trineo, árbol, reno y campana no caben."
+					},
+					{
+						"words": [
+							"👢",
+							"💿",
+							"⚽",
+							"🎈",
+							"🏅"
+						],
+						"apparentCategory": "___ de oro",
+						"whyRejected": "La Bota de Oro es un premio real de futbol, pero sin bota el grupo de verbos queda con solo tres entradas."
+					},
+					{
+						"words": [
+							"💿",
+							"🧀",
+							"🥨",
+							"🎳",
+							"🚿"
+						],
+						"apparentCategory": "Cosas con agujeros",
+						"whyRejected": "El disco tiene un agujero central, pero se necesita en «de oro»; las otras cuatro no tienen otro grupo."
+					},
+					{
+						"words": [
+							"🍷",
+							"🧀",
+							"🥨"
+						],
+						"apparentCategory": "Comida y bebida / botana",
+						"whyRejected": "Solo hay tres entradas y no hay una cuarta."
+					},
+					{
+						"words": [
+							"⚽",
+							"🎳",
+							"🏅"
+						],
+						"apparentCategory": "Deportes",
+						"whyRejected": "Solo hay tres claras; el trineo como cuarta rompería el grupo de Navidad."
+					},
+					{
+						"words": [
+							"🕯",
+							"🦙",
+							"🎄"
+						],
+						"apparentCategory": "Fuego o luz (vela, llama, luces)",
+						"whyRejected": "No hay una cuarta entrada convincente y la llama solo encaja por homonimia."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Los nombres pueden variar: ⚽ debe leerse «balón» (no «pelota»), 💿 «disco» (no «CD») y 🍷 «vino» (no «copa»). 🚿 es «regadera» en México y «ducha» en otros países, pero la regla de los agujeros es visual y no depende del nombre. En 🎳 los agujeros son de la bola, no de los pinos. 👢 y 💿 encajan en dos grupos cada uno, y 🕯 también, pero el conteo obliga a una sola partición."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "En Navidad",
+						"solverCategory": "Navidad",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ de oro",
+						"solverCategory": "___ de oro (premios y reconocimientos)",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "green",
+						"category": "Tienen agujeros",
+						"solverCategory": "Cosas con agujeros",
+						"solverConfidence": 0.92,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "También son verbos: él o ella ___",
+						"solverCategory": "Sus nombres también son formas verbales",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.95,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 13625,
+				"cacheReadInputTokens": 7348,
+				"cacheCreationInputTokens": 3330
+			},
+			"costUsd": 0.300626,
+			"latencyMs": 118977
+		}
+	]
+}

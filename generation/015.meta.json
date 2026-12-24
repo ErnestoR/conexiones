@@ -1,0 +1,571 @@
+{
+	"id": 15,
+	"createdAt": "2026-12-24T04:44:17.606Z",
+	"runId": "2026-12-24T04-42-42Z-717a",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 88.5,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 11369,
+			"cacheReadInputTokens": 8134,
+			"cacheCreationInputTokens": 8615
+		},
+		"costUsd": 0.297951,
+		"latencyMs": 94844
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T04:42:42.750Z",
+			"finishedAt": "2026-12-24T04:44:17.605Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 8496,
+					"cacheReadInputTokens": 3912,
+					"cacheCreationInputTokens": 2676
+				},
+				"costUsd": 0.192118,
+				"latencyMs": 71053,
+				"requestId": "778e7505-ef3f-4031-bd33-fb259e51302e",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"Vaqueros",
+					"Casados",
+					"Romanos",
+					"Estrellados",
+					"Novios",
+					"Santos",
+					"Revueltos",
+					"Primos",
+					"Divorciados",
+					"Rojos",
+					"Solteros",
+					"Potros",
+					"Pares",
+					"Rancheros",
+					"Vikingos",
+					"Viudos"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Situación sentimental",
+						"mechanic": "Categoría semántica",
+						"words": [
+							"Casados",
+							"Novios",
+							"Solteros",
+							"Viudos"
+						],
+						"explanation": "Describen a las personas según su situación de pareja. Divorciados también encajaría, pero hace falta en otro grupo."
+					},
+					{
+						"difficulty": "green",
+						"category": "Equipos de la NFL en español",
+						"mechanic": "Conjunto cultural",
+						"words": [
+							"Vaqueros",
+							"Santos",
+							"Potros",
+							"Vikingos"
+						],
+						"explanation": "Vaqueros de Dallas, Santos de Nueva Orleans, Potros de Indianápolis y Vikingos de Minnesota."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Números ___",
+						"mechanic": "Completar la expresión",
+						"words": [
+							"Romanos",
+							"Primos",
+							"Rojos",
+							"Pares"
+						],
+						"explanation": "Números romanos, números primos, números rojos (cuando hay deudas o pérdidas) y números pares."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Huevos ___",
+						"mechanic": "Completar la expresión",
+						"words": [
+							"Estrellados",
+							"Revueltos",
+							"Divorciados",
+							"Rancheros"
+						],
+						"explanation": "Cuatro formas de pedir los huevos en el desayuno: estrellados, revueltos, divorciados (uno con salsa roja y otro con salsa verde) y rancheros."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Estado civil",
+						"words": [
+							"Casados",
+							"Solteros",
+							"Viudos",
+							"Divorciados"
+						],
+						"type": "false-group",
+						"explanation": "Es el cuarteto más evidente del tablero, pero al usar Divorciados se deja a Novios sin grupo y a los huevos con solo tres palabras."
+					},
+					{
+						"apparentCategory": "Películas de ___",
+						"words": [
+							"Vaqueros",
+							"Romanos",
+							"Vikingos"
+						],
+						"type": "near-miss",
+						"explanation": "Las películas de vaqueros, de romanos y de vikingos son géneros reconocibles, pero falta una cuarta palabra, como piratas. Además, Romanos pertenece a los números."
+					},
+					{
+						"apparentCategory": "En el rancho",
+						"words": [
+							"Vaqueros",
+							"Rancheros",
+							"Potros"
+						],
+						"type": "near-miss",
+						"explanation": "Los tres evocan la vida del campo, pero no hay un cuarto elemento. Vaqueros y Potros son equipos, y Rancheros es una forma de preparar huevos."
+					},
+					{
+						"apparentCategory": "Van de dos en dos",
+						"words": [
+							"Casados",
+							"Novios",
+							"Pares"
+						],
+						"type": "red-herring",
+						"explanation": "Pares parece aludir a las parejas, pero aquí completa la expresión «números pares»."
+					},
+					{
+						"apparentCategory": "Situación sentimental o huevos",
+						"words": [
+							"Divorciados"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece un estado civil, pero también es un platillo mexicano de desayuno."
+					},
+					{
+						"apparentCategory": "Familia o números",
+						"words": [
+							"Primos"
+						],
+						"type": "ambiguous",
+						"explanation": "Sugiere parientes junto a Casados, Novios y Viudos, pero también es un tipo de número."
+					},
+					{
+						"apparentCategory": "Gente del campo o huevos",
+						"words": [
+							"Rancheros"
+						],
+						"type": "ambiguous",
+						"explanation": "Se asocia de inmediato con Vaqueros y Potros, pero también completa «huevos rancheros»."
+					},
+					{
+						"apparentCategory": "Pueblos históricos o números",
+						"words": [
+							"Romanos"
+						],
+						"type": "ambiguous",
+						"explanation": "Junto a Vikingos parece un pueblo de la historia, pero también designa un sistema de numeración."
+					},
+					{
+						"apparentCategory": "Equipos deportivos o números",
+						"words": [
+							"Rojos"
+						],
+						"type": "ambiguous",
+						"explanation": "Recuerda a los Rojos de Cincinnati, que son de beisbol y no de la NFL. Aquí completa «números rojos»."
+					},
+					{
+						"apparentCategory": "Accidentados o llenos de estrellas",
+						"words": [
+							"Estrellados"
+						],
+						"type": "reinterpretation",
+						"explanation": "Hace pensar en choques o en cielos nocturnos, pero debe leerse como parte de la expresión «huevos estrellados»."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "Todas las palabras son plurales masculinos, así que la gramática no delata ningún grupo. Hay cinco candidatas para la situación sentimental, pero solo Divorciados puede pasar a otro grupo: sin ella, «Huevos ___» se queda con tres palabras. Rojos evoca a un equipo de beisbol, no de la NFL, y sin ella «Números ___» queda incompleto. «Huevos divorciados» es el único regionalismo; estrellados, revueltos y rancheros sostienen el patrón por sí solos. El grupo verde usa los nombres en español habituales en las transmisiones mexicanas de la NFL. No se identificó otra partición completa defendible."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": [],
+				"warnings": []
+			},
+			"boardSeed": "conexiones:15:1",
+			"board": [
+				"Potros",
+				"Divorciados",
+				"Vikingos",
+				"Novios",
+				"Casados",
+				"Santos",
+				"Rojos",
+				"Viudos",
+				"Pares",
+				"Revueltos",
+				"Romanos",
+				"Solteros",
+				"Primos",
+				"Estrellados",
+				"Rancheros",
+				"Vaqueros"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1771,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 755
+				},
+				"costUsd": 0.041879,
+				"latencyMs": 13575,
+				"requestId": "c85a2eec-ac26-4256-b57e-0e4827091557",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"NOVIOS",
+							"CASADOS",
+							"VIUDOS",
+							"SOLTEROS"
+						],
+						"category": "Situación sentimental o estado civil",
+						"explanation": "Los cuatro describen la situación de pareja de las personas.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"DIVORCIADOS",
+							"REVUELTOS",
+							"ESTRELLADOS",
+							"RANCHEROS"
+						],
+						"category": "Huevos ___ (formas de preparar huevos)",
+						"explanation": "Huevos divorciados, revueltos, estrellados y rancheros son platillos comunes del desayuno mexicano.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"POTROS",
+							"VIKINGOS",
+							"SANTOS",
+							"VAQUEROS"
+						],
+						"category": "Equipos de la NFL en español",
+						"explanation": "Potros (Colts), Vikingos (Vikings), Santos (Saints) y Vaqueros (Cowboys).",
+						"confidence": 0.98,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"ROJOS",
+							"PARES",
+							"ROMANOS",
+							"PRIMOS"
+						],
+						"category": "Números ___",
+						"explanation": "Números rojos, pares, romanos y primos son expresiones establecidas.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"DIVORCIADOS",
+							"CASADOS",
+							"VIUDOS",
+							"SOLTEROS"
+						],
+						"apparentCategory": "Estado civil",
+						"whyRejected": "Es la lectura más estricta del estado civil, pero deja a los huevos con solo tres entradas (REVUELTOS, ESTRELLADOS, RANCHEROS) y a NOVIOS sin grupo."
+					},
+					{
+						"words": [
+							"VAQUEROS",
+							"RANCHEROS",
+							"POTROS"
+						],
+						"apparentCategory": "Vida del rancho",
+						"whyRejected": "Solo hay tres entradas; RANCHEROS hace falta en huevos, y VAQUEROS y POTROS en la NFL."
+					},
+					{
+						"words": [
+							"ROMANOS",
+							"VIKINGOS"
+						],
+						"apparentCategory": "Pueblos históricos",
+						"whyRejected": "Solo hay dos entradas claras."
+					},
+					{
+						"words": [
+							"PRIMOS",
+							"NOVIOS",
+							"CASADOS"
+						],
+						"apparentCategory": "Familia y relaciones",
+						"whyRejected": "PRIMOS es parentesco, no situación de pareja, y se necesita para números."
+					},
+					{
+						"words": [
+							"ROJOS",
+							"SANTOS",
+							"POTROS",
+							"VAQUEROS"
+						],
+						"apparentCategory": "Equipos deportivos",
+						"whyRejected": "ROJOS (Cincinnati) es de beisbol, no de la NFL; VIKINGOS completa el grupo de la NFL y ROJOS el de números."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [
+					{
+						"words": [
+							"NOVIOS",
+							"CASADOS",
+							"VIUDOS",
+							"SOLTEROS"
+						],
+						"category": "Estado civil (en sentido estricto)",
+						"reason": "NOVIOS no es un estado civil legal; conviene titular el grupo «situación sentimental» o «relaciones de pareja» para que las cuatro cumplan la regla."
+					}
+				],
+				"notes": "Partición única: DIVORCIADOS es la entrada puente entre estado civil y huevos, y NOVIOS resuelve la ambigüedad. Los huevos divorciados son muy conocidos en México, pero menos en el resto de Latinoamérica. El grupo de la NFL requiere conocer los nombres en español, habituales en México."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Situación sentimental",
+						"solverCategory": "Situación sentimental o estado civil",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Huevos ___",
+						"solverCategory": "Huevos ___ (formas de preparar huevos)",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "green",
+						"category": "Equipos de la NFL en español",
+						"solverCategory": "Equipos de la NFL en español",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Números ___",
+						"solverCategory": "Números ___",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "invalid-category",
+						"difficulty": "yellow",
+						"words": [
+							"NOVIOS",
+							"CASADOS",
+							"VIUDOS",
+							"SOLTEROS"
+						],
+						"reason": "Estado civil (en sentido estricto): NOVIOS no es un estado civil legal; conviene titular el grupo «situación sentimental» o «relaciones de pareja» para que las cuatro cumplan la regla."
+					}
+				],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1102,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 5184
+				},
+				"costUsd": 0.063954,
+				"latencyMs": 10216,
+				"requestId": "84d841bc-0e35-482b-9a8c-7b474b0c7e38",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 96,
+					"solutionUniqueness": 97,
+					"misdirectionQuality": 82,
+					"categoryOriginality": 74,
+					"difficultyProgression": 80,
+					"vocabularyAccessibility": 90
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups; no word replacement is required. The partition is unique: \"Huevos ___\" has only four candidates (Estrellados, Revueltos, Divorciados, Rancheros), which forces Divorciados out of the relationship set and leaves Novios in it.\n\nYellow: the blind solver's objection applies only to a strict \"Estado civil\" title. The actual title, \"Situación sentimental\", covers Novios, Casados, Solteros and Viudos, so the category is valid. Do not rename it \"Estado civil\".\n\nMisdirection: the false group Casados / Solteros / Viudos / Divorciados is excellent and gives the puzzle its twist. The trios Vaqueros / Rancheros / Potros and Vaqueros / Romanos / Vikingos are fair, and Rojos and Primos add useful interference. \"Van de dos en dos\" is weak and adds little.\n\nOptional improvements:\n1. Blue and purple both use the \"complete the expression\" mechanic with a plural noun. In a future revision, varying one of them (for example, a common secondary meaning) would raise originality.\n2. \"Huevos ___\" may fall early for Mexican players because Revueltos and Estrellados point straight to it. The solver rated it green and \"Números ___\" purple, so consider swapping the blue and purple labels. The case for the current order is that Divorciados is the pivotal word.\n3. \"Huevos divorciados\" is mainly Mexican, and the Spanish NFL names are most familiar in Mexico. Both are acceptable here: the other three egg dishes carry the purple pattern, and the NFL names translate transparently. Avoid adding any further Mexico-centred content."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 96,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 82,
+					"categoryOriginality": 74,
+					"difficultyProgression": 80,
+					"vocabularyAccessibility": 90
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 88.5,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 11369,
+				"cacheReadInputTokens": 8134,
+				"cacheCreationInputTokens": 8615
+			},
+			"costUsd": 0.297951,
+			"latencyMs": 94844
+		}
+	]
+}

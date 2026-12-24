@@ -1,0 +1,543 @@
+{
+	"id": 27,
+	"createdAt": "2026-12-24T05:03:35.390Z",
+	"runId": "2026-12-24T05-01-52Z-hpd5",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 91.7,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 12081,
+			"cacheReadInputTokens": 8134,
+			"cacheCreationInputTokens": 9707
+		},
+		"costUsd": 0.320927,
+		"latencyMs": 102835
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T05:01:52.543Z",
+			"finishedAt": "2026-12-24T05:03:35.390Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 9258,
+					"cacheReadInputTokens": 3912,
+					"cacheCreationInputTokens": 3932
+				},
+				"costUsd": 0.217406,
+				"latencyMs": 79879,
+				"requestId": "3a3c37cd-5766-4beb-b088-05fc3decf670",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"Chocolate",
+					"Paleta",
+					"Tesoro",
+					"Acento",
+					"Bandera",
+					"Cielo",
+					"Modelo",
+					"Parche",
+					"Pincel",
+					"Arma",
+					"Bostezo",
+					"Bombón",
+					"Chicle",
+					"Gordo",
+					"Carta",
+					"Caballete"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "En el taller de un pintor",
+						"mechanic": "Categoría semántica: elementos de un mismo lugar de trabajo",
+						"words": [
+							"Paleta",
+							"Pincel",
+							"Caballete",
+							"Modelo"
+						],
+						"explanation": "En el taller de un pintor hay una paleta para mezclar colores, un pincel, un caballete para sostener el cuadro y un modelo que posa."
+					},
+					{
+						"difficulty": "green",
+						"category": "Apodos cariñosos para tu pareja",
+						"mechanic": "Uso coloquial y afectivo de palabras comunes",
+						"words": [
+							"Cielo",
+							"Tesoro",
+							"Bombón",
+							"Gordo"
+						],
+						"explanation": "Todas se usan para hablarle con cariño a la pareja: «mi cielo», «mi tesoro», «bombón» y «gordo»."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Se pegan (y no siempre con pegamento)",
+						"mechanic": "Distintos significados del verbo «pegarse»",
+						"words": [
+							"Chicle",
+							"Parche",
+							"Acento",
+							"Bostezo"
+						],
+						"explanation": "El chicle se pega al zapato, el parche se pega a la piel o a la ropa, el acento se pega al convivir con gente de otro lugar y el bostezo se pega con solo ver a alguien bostezar."
+					},
+					{
+						"difficulty": "purple",
+						"category": "___ blanco/a",
+						"mechanic": "Completar una expresión común con la palabra que falta",
+						"words": [
+							"Bandera",
+							"Carta",
+							"Chocolate",
+							"Arma"
+						],
+						"explanation": "Bandera blanca (rendición o tregua), carta blanca (libertad total para actuar), chocolate blanco y arma blanca (cuchillos y navajas)."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Dulces",
+						"words": [
+							"Paleta",
+							"Bombón",
+							"Chicle",
+							"Chocolate"
+						],
+						"type": "false-group",
+						"explanation": "Son cuatro golosinas legítimas, pero hay exactamente una en cada grupo: elegirlas juntas deja los cuatro grupos incompletos."
+					},
+					{
+						"apparentCategory": "Cosas de piratas",
+						"words": [
+							"Tesoro",
+							"Parche",
+							"Bandera"
+						],
+						"type": "near-miss",
+						"explanation": "El tesoro, el parche en el ojo y la bandera con la calavera evocan a un pirata, pero no hay loro, barco ni mapa que complete el grupo. Cada palabra pertenece a un grupo distinto."
+					},
+					{
+						"apparentCategory": "Regalos de San Valentín",
+						"words": [
+							"Carta",
+							"Chocolate",
+							"Bombón"
+						],
+						"type": "near-miss",
+						"explanation": "Son detalles románticos típicos, pero faltan las flores o el peluche. Los apodos cariñosos refuerzan la trampa romántica."
+					},
+					{
+						"apparentCategory": "Dulces o apodos cariñosos",
+						"words": [
+							"Bombón"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece golosina o regalo romántico, pero aquí es una forma cariñosa de llamar a alguien."
+					},
+					{
+						"apparentCategory": "Dulces o material de pintura",
+						"words": [
+							"Paleta"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser la golosina con palito o la tabla donde el pintor mezcla sus colores."
+					},
+					{
+						"apparentCategory": "Cosas de piratas o cosas que se pegan",
+						"words": [
+							"Parche"
+						],
+						"type": "ambiguous",
+						"explanation": "Sugiere el ojo tapado de un pirata, pero también se pega a la piel o a la ropa."
+					},
+					{
+						"apparentCategory": "Cosas de piratas o apodos cariñosos",
+						"words": [
+							"Tesoro"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser el botín enterrado de un pirata o la persona a la que le dices «mi tesoro»."
+					},
+					{
+						"apparentCategory": "Dulces, regalos románticos o ___ blanco/a",
+						"words": [
+							"Chocolate"
+						],
+						"type": "ambiguous",
+						"explanation": "Encaja con las golosinas y con los regalos de San Valentín, pero se necesita para formar «chocolate blanco»."
+					},
+					{
+						"apparentCategory": "Objeto peligroso cualquiera",
+						"words": [
+							"Arma"
+						],
+						"type": "reinterpretation",
+						"explanation": "Por sí sola no combina con nada; hay que leerla como parte de la expresión «arma blanca»."
+					},
+					{
+						"apparentCategory": "Ortografía",
+						"words": [
+							"Acento"
+						],
+						"type": "reinterpretation",
+						"explanation": "No se trata de la tilde, sino de la forma de hablar que se te pega al convivir con otras personas."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.92,
+					"editorialNotes": "La trampa central es el grupo de dulces, con una palabra en cada grupo real, así que obliga a repensar todo el tablero. Los piratas cruzan tres grupos y los regalos románticos cruzan dos. Se descartó «Lienzo» porque «lienzo blanco» podía competir con el grupo morado, y se prefirió «Bostezo» a «Gripa» para evitar un regionalismo. Pincel, Caballete y Modelo solo se completan con Paleta; Cielo, Tesoro y Gordo solo con Bombón; Parche, Acento y Bostezo solo con Chicle; y Bandera, Carta y Arma solo con Chocolate. No se encontró otra partición completa defendible."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": [],
+				"warnings": []
+			},
+			"boardSeed": "conexiones:27:1",
+			"board": [
+				"Tesoro",
+				"Paleta",
+				"Acento",
+				"Carta",
+				"Chicle",
+				"Gordo",
+				"Bandera",
+				"Bombón",
+				"Cielo",
+				"Arma",
+				"Modelo",
+				"Chocolate",
+				"Caballete",
+				"Bostezo",
+				"Parche",
+				"Pincel"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1700,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 737
+				},
+				"costUsd": 0.040315,
+				"latencyMs": 12924,
+				"requestId": "38ac9b59-09aa-40bf-88e4-caf2e7c9b5a2",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"TESORO",
+							"GORDO",
+							"CIELO",
+							"BOMBÓN"
+						],
+						"category": "Apodos cariñosos",
+						"explanation": "Formas afectuosas de llamar a la pareja o a un ser querido: «mi tesoro», «gordo», «mi cielo», «bombón».",
+						"confidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"PALETA",
+							"MODELO",
+							"CABALLETE",
+							"PINCEL"
+						],
+						"category": "En el estudio de un pintor",
+						"explanation": "Elementos presentes en el taller de un pintor: paleta, modelo que posa, caballete y pincel.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"ACENTO",
+							"CHICLE",
+							"BOSTEZO",
+							"PARCHE"
+						],
+						"category": "Cosas que se pegan",
+						"explanation": "Todas «se pegan», en sentido literal (chicle, parche) o figurado de contagiarse (acento, bostezo).",
+						"confidence": 0.94,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"CARTA",
+							"BANDERA",
+							"ARMA",
+							"CHOCOLATE"
+						],
+						"category": "___ blanca/o",
+						"explanation": "Se completan con el color blanco: carta blanca, bandera blanca, arma blanca, chocolate blanco.",
+						"confidence": 0.94,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.95,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"PALETA",
+							"CHICLE",
+							"BOMBÓN",
+							"CHOCOLATE"
+						],
+						"apparentCategory": "Dulces y golosinas",
+						"whyRejected": "Son cuatro dulces exactos, pero al usarlos juntos los otros grupos quedan con solo tres miembros: pintor (MODELO, CABALLETE, PINCEL), se pegan (ACENTO, BOSTEZO, PARCHE), blanca (CARTA, BANDERA, ARMA) y apodos (TESORO, GORDO, CIELO)."
+					},
+					{
+						"words": [
+							"TESORO",
+							"BANDERA",
+							"PARCHE",
+							"ARMA"
+						],
+						"apparentCategory": "Piratas",
+						"whyRejected": "Asociación temática tentadora, pero deja sin completar los grupos de apodos, «blanca» y cosas que se pegan."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [
+					{
+						"words": [
+							"CARTA",
+							"BANDERA",
+							"ARMA",
+							"CHOCOLATE"
+						],
+						"category": "___ blanca/o",
+						"reason": "No es inválida, pero tiene una leve inconsistencia: tres entradas piden «blanca» y CHOCOLATE pide «blanco». Conviene formular la regla como «se completan con el color blanco», no como «___ blanca»."
+					}
+				],
+				"notes": "La solución parece única: cada dulce sirve como cuarto miembro de un grupo distinto. BOMBÓN en México también es malvavisco, lo que refuerza la pista falsa de los dulces. El bostezo «se pega» o «se contagia»; ambos usos son naturales."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "green",
+						"category": "Apodos cariñosos para tu pareja",
+						"solverCategory": "Apodos cariñosos",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "En el taller de un pintor",
+						"solverCategory": "En el estudio de un pintor",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Se pegan (y no siempre con pegamento)",
+						"solverCategory": "Cosas que se pegan",
+						"solverConfidence": 0.94,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "___ blanco/a",
+						"solverCategory": "___ blanca/o",
+						"solverConfidence": 0.94,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "invalid-category",
+						"difficulty": "purple",
+						"words": [
+							"CARTA",
+							"BANDERA",
+							"ARMA",
+							"CHOCOLATE"
+						],
+						"reason": "___ blanca/o: No es inválida, pero tiene una leve inconsistencia: tres entradas piden «blanca» y CHOCOLATE pide «blanco». Conviene formular la regla como «se completan con el color blanco», no como «___ blanca»."
+					}
+				],
+				"solverConfidence": 0.95,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1123,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 5038
+				},
+				"costUsd": 0.063206,
+				"latencyMs": 10032,
+				"requestId": "13dda509-6acb-439a-974d-06a93a7b795f",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 95,
+					"solutionUniqueness": 96,
+					"misdirectionQuality": 88,
+					"categoryOriginality": 80,
+					"difficultyProgression": 85,
+					"vocabularyAccessibility": 98
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Strong medium puzzle; keep all four groups. No replacements are required.\n\nUniqueness: the sweets set (PALETA, BOMBÓN, CHICLE, CHOCOLATE) is an excellent false group of four. It takes exactly one word from each intended group, so it cannot complete a partition. No alternative complete solution is defensible.\n\nPurple: the solver's flag about «blanca» versus «blanco» is not a real defect. «Bandera blanca», «carta blanca», «arma blanca» and «chocolate blanco» are all fixed, natural expressions, and gender agreement is normal Spanish. The label «___ blanco/a» already covers it. «Se completan con \"blanco\" o \"blanca\"» would be an optional, slightly clearer wording.\n\nBlue: this is the freshest group. It mixes literal sticking (CHICLE, PARCHE) with contagion (ACENTO, BOSTEZO), and all four are natural with «se pega».\n\nGreen and yellow: both are valid and accessible. The affectionate nicknames and the painter's workshop are familiar themes, which limits originality a little, but BOMBÓN and PALETA are well used as decoys. The solver found the nicknames slightly easier than the workshop; this is a minor ordering question, not a flaw.\n\nMisdirection notes: the pirate trail (TESORO, PARCHE, BANDERA) works across three groups. ARMA can loosely act as a fourth pirate word, so the designer's claim that nothing completes that set is slightly overstated, but it only strengthens the decoy and does not threaten uniqueness. The Valentine trio (CARTA, CHOCOLATE, BOMBÓN) is adequate but weaker, because it overlaps with the sweets."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 95,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 88,
+					"categoryOriginality": 80,
+					"difficultyProgression": 85,
+					"vocabularyAccessibility": 98
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 91.7,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 12081,
+				"cacheReadInputTokens": 8134,
+				"cacheCreationInputTokens": 9707
+			},
+			"costUsd": 0.320927,
+			"latencyMs": 102835
+		}
+	]
+}

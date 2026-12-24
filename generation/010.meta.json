@@ -1,0 +1,539 @@
+{
+	"id": 10,
+	"createdAt": "2026-12-24T04:35:40.396Z",
+	"runId": "2026-12-24T04-34-11Z-7azk",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 4,
+			"outputTokens": 10613,
+			"cacheReadInputTokens": 3112,
+			"cacheCreationInputTokens": 5762
+		},
+		"costUsd": 0.258995,
+		"latencyMs": 89154
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T04:34:11.233Z",
+			"finishedAt": "2026-12-24T04:35:40.396Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 8590,
+					"cacheReadInputTokens": 1058,
+					"cacheCreationInputTokens": 5014
+				},
+				"costUsd": 0.212132,
+				"latencyMs": 73665,
+				"requestId": "aa025c0d-f7f0-4479-b4a1-c91a62d543d1",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"Rosa",
+					"Vela",
+					"Partido",
+					"Luna",
+					"Café",
+					"Cancha",
+					"Girasol",
+					"Incienso",
+					"Naranja",
+					"Siesta",
+					"Papel picado",
+					"Violeta",
+					"Cempasúchil",
+					"Tulipán",
+					"Vuelta",
+					"Taxi"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Flores",
+						"mechanic": "Categoría semántica",
+						"words": [
+							"Rosa",
+							"Violeta",
+							"Girasol",
+							"Tulipán"
+						],
+						"explanation": "Las cuatro son flores muy conocidas. Hay una quinta flor en el tablero, el cempasúchil, pero hace falta en otro grupo."
+					},
+					{
+						"difficulty": "green",
+						"category": "En un altar de muertos",
+						"mechanic": "Conjunto cultural",
+						"words": [
+							"Cempasúchil",
+							"Papel picado",
+							"Vela",
+							"Incienso"
+						],
+						"explanation": "Son elementos tradicionales de la ofrenda del Día de Muertos: la flor que guía a las ánimas, el papel picado que adorna, la vela que ilumina y el incienso que aromatiza."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Se toman (y no todos se beben)",
+						"mechanic": "Distintos significados de un mismo verbo",
+						"words": [
+							"Café",
+							"Taxi",
+							"Siesta",
+							"Partido"
+						],
+						"explanation": "Tomar un café, tomar un taxi, tomar una siesta y tomar partido: el mismo verbo con cuatro sentidos distintos."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Media ___",
+						"mechanic": "Completar la expresión",
+						"words": [
+							"Naranja",
+							"Luna",
+							"Vuelta",
+							"Cancha"
+						],
+						"explanation": "Media naranja (la pareja ideal), media luna, media vuelta y media cancha."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Colores",
+						"words": [
+							"Café",
+							"Rosa",
+							"Violeta",
+							"Naranja"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro son colores, pero pertenecen a tres grupos distintos: elegirlos deja incompletos «Flores», «Se toman» y «Media ___»."
+					},
+					{
+						"apparentCategory": "Flores, con la más mexicana incluida",
+						"words": [
+							"Rosa",
+							"Girasol",
+							"Tulipán",
+							"Cempasúchil"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro son flores, pero sin el cempasúchil el altar de muertos se queda con solo tres elementos."
+					},
+					{
+						"apparentCategory": "Futbol",
+						"words": [
+							"Partido",
+							"Cancha",
+							"Vuelta"
+						],
+						"type": "near-miss",
+						"explanation": "El partido, la cancha y la vuelta (olímpica o partido de vuelta) sugieren futbol, pero no hay un cuarto término futbolero."
+					},
+					{
+						"apparentCategory": "Nombres de mujer",
+						"words": [
+							"Rosa",
+							"Violeta",
+							"Luna"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres son nombres de mujer, pero falta el cuarto: dos son flores y Luna completa «media luna»."
+					},
+					{
+						"apparentCategory": "Cena romántica",
+						"words": [
+							"Rosa",
+							"Vela",
+							"Luna"
+						],
+						"type": "near-miss",
+						"explanation": "La rosa, la vela y la luna arman la escena romántica, pero no hay un cuarto elemento claro y cada una va en un grupo distinto."
+					},
+					{
+						"apparentCategory": "Color, bebida u ofrenda para los difuntos",
+						"words": [
+							"Café",
+							"Naranja"
+						],
+						"type": "red-herring",
+						"explanation": "Ambos son colores y también pueden ponerse en una ofrenda, pero hacen falta en «Se toman» y «Media ___»."
+					},
+					{
+						"apparentCategory": "Color o bebida",
+						"words": [
+							"Café"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser un color, una bebida o algo que se pone en la ofrenda; aquí es algo que se toma."
+					},
+					{
+						"apparentCategory": "Color, flor o nombre",
+						"words": [
+							"Rosa"
+						],
+						"type": "ambiguous",
+						"explanation": "Funciona como color, flor y nombre de mujer; aquí es una flor."
+					},
+					{
+						"apparentCategory": "Color, flor o nombre",
+						"words": [
+							"Violeta"
+						],
+						"type": "ambiguous",
+						"explanation": "Funciona como color, flor y nombre de mujer; aquí es una flor."
+					},
+					{
+						"apparentCategory": "Flor u ofrenda",
+						"words": [
+							"Cempasúchil"
+						],
+						"type": "ambiguous",
+						"explanation": "Es una flor, pero también la más representativa del altar de muertos, donde resulta indispensable."
+					},
+					{
+						"apparentCategory": "Futbol o paseo",
+						"words": [
+							"Vuelta"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede sugerir la vuelta olímpica, un paseo o un viaje de regreso; aquí completa «media vuelta»."
+					},
+					{
+						"apparentCategory": "Color o fruta",
+						"words": [
+							"Naranja"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece un color o una fruta, pero debe leerse como parte de «media naranja», la pareja ideal."
+					},
+					{
+						"apparentCategory": "Encuentro deportivo",
+						"words": [
+							"Partido"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece un juego de futbol, pero aquí forma la locución «tomar partido»: ponerse del lado de alguien."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "La trampa central son los cuatro colores (Café, Rosa, Violeta, Naranja), repartidos en tres grupos. Hay cinco flores, pero el altar solo se completa con Cempasúchil, porque ninguna otra flor es tan propia de la ofrenda. Café podría estar en un altar, pero entonces «Se toman» queda incompleto. «Media ___» exige sustantivos femeninos, lo que descarta «medio partido» o «medio café», y sus cuatro miembros son los únicos que forman expresiones hechas. Se reutiliza una sola palabra de rompecabezas anteriores: Vela. No se identificó otra partición completa defendible."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": [],
+				"warnings": []
+			},
+			"boardSeed": "conexiones:10:1",
+			"board": [
+				"Café",
+				"Papel picado",
+				"Cempasúchil",
+				"Vuelta",
+				"Luna",
+				"Vela",
+				"Girasol",
+				"Violeta",
+				"Naranja",
+				"Partido",
+				"Tulipán",
+				"Incienso",
+				"Rosa",
+				"Taxi",
+				"Siesta",
+				"Cancha"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2023,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 748
+				},
+				"costUsd": 0.046863,
+				"latencyMs": 15489,
+				"requestId": "9c9d5904-db1d-4fe5-bcf4-7ae335caf2e2",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"GIRASOL",
+							"VIOLETA",
+							"TULIPÁN",
+							"ROSA"
+						],
+						"category": "Flores",
+						"explanation": "Las cuatro son flores comunes. CEMPASÚCHIL también lo es, pero hace falta en la ofrenda.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"PAPEL PICADO",
+							"CEMPASÚCHIL",
+							"VELA",
+							"INCIENSO"
+						],
+						"category": "Elementos de una ofrenda de Día de Muertos",
+						"explanation": "Los cuatro son elementos tradicionales del altar u ofrenda de Día de Muertos.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"CAFÉ",
+							"PARTIDO",
+							"TAXI",
+							"SIESTA"
+						],
+						"category": "Cosas que se toman (tomar ___)",
+						"explanation": "Tomar (un) café, tomar partido, tomar un taxi, tomar una siesta: el mismo verbo con distintos sentidos.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"VUELTA",
+							"LUNA",
+							"NARANJA",
+							"CANCHA"
+						],
+						"category": "Media ___",
+						"explanation": "Media vuelta, media luna, media naranja, media cancha.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.96,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"CAFÉ",
+							"VIOLETA",
+							"NARANJA",
+							"ROSA"
+						],
+						"apparentCategory": "Colores",
+						"whyRejected": "Son cuatro colores válidos, pero usarlos deja solo tres entradas para «Media ___» (VUELTA, LUNA, CANCHA) y tres para «tomar ___» (TAXI, SIESTA, PARTIDO), y las flores restantes no completan ninguno de los dos."
+					},
+					{
+						"words": [
+							"CEMPASÚCHIL",
+							"GIRASOL",
+							"TULIPÁN",
+							"VIOLETA",
+							"ROSA"
+						],
+						"apparentCategory": "Flores",
+						"whyRejected": "Hay cinco flores; CEMPASÚCHIL es la única que encaja en la ofrenda, que sin ella queda incompleta."
+					},
+					{
+						"words": [
+							"PAPEL PICADO",
+							"VELA",
+							"INCIENSO",
+							"CAFÉ"
+						],
+						"apparentCategory": "Ofrenda de Día de Muertos",
+						"whyRejected": "El café puede ponerse en la ofrenda, pero entonces quedan cinco flores y falta una entrada en «tomar ___»."
+					},
+					{
+						"words": [
+							"PARTIDO",
+							"CANCHA",
+							"VUELTA"
+						],
+						"apparentCategory": "Deportes o futbol",
+						"whyRejected": "Solo hay tres entradas y no aparece una cuarta clara."
+					},
+					{
+						"words": [
+							"GIRASOL",
+							"LUNA",
+							"VELA"
+						],
+						"apparentCategory": "Astros o fuentes de luz (SOL oculto en GIRASOL)",
+						"whyRejected": "La regla no es uniforme y no hay una cuarta entrada."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Partición única según mi análisis. «Tomar partido» va sin artículo y en sentido figurado, a diferencia de «tomar un taxi» o «tomar una siesta», pero la expresión es natural. En México también se dice «echar» o «tomar» una siesta. CEMPASÚCHIL y la ofrenda son referencias muy mexicanas, aunque ampliamente conocidas en Latinoamérica."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Flores",
+						"solverCategory": "Flores",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "En un altar de muertos",
+						"solverCategory": "Elementos de una ofrenda de Día de Muertos",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Se toman (y no todos se beben)",
+						"solverCategory": "Cosas que se toman (tomar ___)",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Media ___",
+						"solverCategory": "Media ___",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.96,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 10613,
+				"cacheReadInputTokens": 3112,
+				"cacheCreationInputTokens": 5762
+			},
+			"costUsd": 0.258995,
+			"latencyMs": 89154
+		}
+	]
+}

@@ -1,0 +1,441 @@
+{
+	"id": 26,
+	"createdAt": "2026-12-24T05:01:49.499Z",
+	"runId": "2026-12-24T05-00-58Z-jykp",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "3496486883b483e498301706d559c6a33b3530d6c7f498338d02b3ce2ae250fd"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 10,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 20
+			},
+			"misdirection": {
+				"nearMiss": 1,
+				"falseGroup": 0,
+				"ambiguous": 2,
+				"reinterpretation": 0,
+				"crossGroup": 1
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50,
+					"difficultyProgression": 60,
+					"vocabularyAccessibility": 70
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 99,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 4,
+			"outputTokens": 6463,
+			"cacheReadInputTokens": 6267,
+			"cacheCreationInputTokens": 4550
+		},
+		"costUsd": 0.16693,
+		"latencyMs": 51170
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T05:00:58.319Z",
+			"finishedAt": "2026-12-24T05:01:49.499Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 4887,
+					"cacheReadInputTokens": 4213,
+					"cacheCreationInputTokens": 3811
+				},
+				"costUsd": 0.129079,
+				"latencyMs": 39069,
+				"requestId": "019a3556-2596-4cbd-ac8e-2b4a8cdb3e6f",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Cocodrilo",
+					"Vaca",
+					"Presidente",
+					"Cebolla",
+					"Papa",
+					"Fideo",
+					"Caballo",
+					"Shrek",
+					"Gallina",
+					"Brócoli",
+					"Letras",
+					"Rey",
+					"Tortilla",
+					"Alcalde",
+					"Cerdo",
+					"Cactus"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Animales de la granja",
+						"mechanic": "Categoría semántica directa",
+						"words": [
+							"Vaca",
+							"Caballo",
+							"Gallina",
+							"Cerdo"
+						],
+						"explanation": "Son cuatro animales que viven en una granja."
+					},
+					{
+						"difficulty": "green",
+						"category": "Son verdes",
+						"mechanic": "Atributo físico compartido",
+						"words": [
+							"Shrek",
+							"Brócoli",
+							"Cactus",
+							"Cocodrilo"
+						],
+						"explanation": "Un ogro, una verdura, una planta y un reptil: todos son de color verde."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Son líderes",
+						"mechanic": "Función compartida, con un significado secundario muy conocido",
+						"words": [
+							"Rey",
+							"Presidente",
+							"Papa",
+							"Alcalde"
+						],
+						"explanation": "El rey encabeza un reino; el presidente, un país; el papa, la Iglesia católica; y el alcalde, una ciudad."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Sopa de ___",
+						"mechanic": "Completar una expresión común",
+						"words": [
+							"Letras",
+							"Fideo",
+							"Tortilla",
+							"Cebolla"
+						],
+						"explanation": "Sopa de letras, sopa de fideo, sopa de tortilla y sopa de cebolla."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Verduras",
+						"words": [
+							"Brócoli",
+							"Cebolla",
+							"Papa"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres hacen pensar en el puesto de verduras del mercado, pero no hay una cuarta. Cada una va en un grupo distinto: Brócoli es verde, Cebolla completa «Sopa de ___» y Papa es un líder."
+					},
+					{
+						"apparentCategory": "Animales de la granja",
+						"words": [
+							"Cocodrilo"
+						],
+						"type": "ambiguous",
+						"explanation": "Es un animal, como Vaca o Cerdo, pero no vive en la granja. Su lugar está con las cosas verdes."
+					},
+					{
+						"apparentCategory": "Sopa de ___",
+						"words": [
+							"Papa"
+						],
+						"type": "ambiguous",
+						"explanation": "La sopa de papa existe, pero Rey, Presidente y Alcalde necesitan a su cuarto líder: el papa."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.95,
+					"editorialNotes": "Las cuatro categorías son cotidianas y se nombran en pocas palabras. El único trío engañoso es el de verduras (Brócoli, Cebolla, Papa), repartido entre tres grupos y sin cuarto miembro. Papa y Brócoli también podrían acompañar a «Sopa de», pero son indispensables en sus grupos: sin Papa faltaría un líder y sin Brócoli faltaría algo verde; además, Cebolla no encaja en ninguno de los dos. Cocodrilo es animal, pero no de granja. No se encontró otra solución completa. Ninguna de las 16 palabras aparece en la lista de palabras ya usadas."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": [],
+				"warnings": []
+			},
+			"boardSeed": "conexiones:26:1",
+			"board": [
+				"Tortilla",
+				"Presidente",
+				"Cebolla",
+				"Papa",
+				"Shrek",
+				"Vaca",
+				"Caballo",
+				"Cocodrilo",
+				"Letras",
+				"Brócoli",
+				"Fideo",
+				"Cactus",
+				"Cerdo",
+				"Alcalde",
+				"Gallina",
+				"Rey"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1576,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 739
+				},
+				"costUsd": 0.037851,
+				"latencyMs": 12101,
+				"requestId": "5bd5e133-49d6-4e14-97dc-55390fe69669",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"VACA",
+							"CABALLO",
+							"CERDO",
+							"GALLINA"
+						],
+						"category": "Animales de granja",
+						"explanation": "Los cuatro son animales domésticos típicos de una granja.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"PRESIDENTE",
+							"PAPA",
+							"ALCALDE",
+							"REY"
+						],
+						"category": "Máximas autoridades / cargos de poder",
+						"explanation": "Cada uno es el título de quien encabeza un gobierno o institución: país, Iglesia católica, municipio y reino.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"TORTILLA",
+							"CEBOLLA",
+							"LETRAS",
+							"FIDEO"
+						],
+						"category": "Sopa de ___",
+						"explanation": "Sopa de tortilla, sopa de cebolla, sopa de letras y sopa de fideo.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"SHREK",
+							"COCODRILO",
+							"BRÓCOLI",
+							"CACTUS"
+						],
+						"category": "Cosas verdes",
+						"explanation": "Un ogro, un reptil, una verdura y una planta que se asocian con el color verde.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"CEBOLLA",
+							"PAPA",
+							"BRÓCOLI"
+						],
+						"apparentCategory": "Verduras",
+						"whyRejected": "Solo hay tres claras; TORTILLA o FIDEO son alimentos, pero no verduras. PAPA se necesita como cargo y BRÓCOLI como cosa verde."
+					},
+					{
+						"words": [
+							"VACA",
+							"CABALLO",
+							"CERDO",
+							"GALLINA",
+							"COCODRILO"
+						],
+						"apparentCategory": "Animales",
+						"whyRejected": "Son cinco; COCODRILO no es de granja y es indispensable para completar las cosas verdes."
+					},
+					{
+						"words": [
+							"TORTILLA",
+							"CEBOLLA",
+							"FIDEO",
+							"PAPA",
+							"BRÓCOLI",
+							"GALLINA"
+						],
+						"apparentCategory": "Alimentos o sopas",
+						"whyRejected": "También existen la sopa de papa, de brócoli y de gallina, pero LETRAS solo encaja en sopas y sin PAPA, BRÓCOLI o GALLINA los otros grupos quedan incompletos."
+					},
+					{
+						"words": [
+							"REY",
+							"CABALLO"
+						],
+						"apparentCategory": "Piezas de ajedrez o figuras de la baraja",
+						"whyRejected": "Solo hay dos entradas."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Partición única: SHREK y CACTUS obligan a usar COCODRILO y BRÓCOLI como verdes, y lo demás queda determinado. La sopa de tortilla es muy mexicana, pero ampliamente reconocible."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Animales de la granja",
+						"solverCategory": "Animales de granja",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Son líderes",
+						"solverCategory": "Máximas autoridades / cargos de poder",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Sopa de ___",
+						"solverCategory": "Sopa de ___",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "green",
+						"category": "Son verdes",
+						"solverCategory": "Cosas verdes",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 99,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 6463,
+				"cacheReadInputTokens": 6267,
+				"cacheCreationInputTokens": 4550
+			},
+			"costUsd": 0.16693,
+			"latencyMs": 51170
+		}
+	]
+}

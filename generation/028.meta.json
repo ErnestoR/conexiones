@@ -1,0 +1,653 @@
+{
+	"id": 28,
+	"createdAt": "2026-12-24T05:05:42.235Z",
+	"runId": "2026-12-24T05-03-39Z-lymf",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "fa1a5846b0c718ca8e4cec0bfe7b9cb80ab109f543ffd874c12c46be80b5e3d1"
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 88.9,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 14357,
+			"cacheReadInputTokens": 9516,
+			"cacheCreationInputTokens": 10714
+		},
+		"costUsd": 0.37478,
+		"latencyMs": 122812
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T05:03:39.408Z",
+			"finishedAt": "2026-12-24T05:05:42.235Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 11141,
+					"cacheReadInputTokens": 5294,
+					"cacheCreationInputTokens": 2896
+				},
+				"costUsd": 0.247055,
+				"latencyMs": 96232,
+				"requestId": "959dd889-e9a2-442c-8a26-2e4a8e849e56",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"🎒",
+					"🐊",
+					"🦐",
+					"🚌",
+					"🐎",
+					"⛺",
+					"🦈",
+					"🧺",
+					"🔦",
+					"🍎",
+					"👁",
+					"🐘",
+					"👻",
+					"🐥",
+					"🧭",
+					"🎱"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Para ir de campamento",
+						"mechanic": "Categoría visual y semántica",
+						"words": [
+							"⛺",
+							"🔦",
+							"🧭",
+							"🎒"
+						],
+						"explanation": "Carpa (o casa de campaña), linterna (o lámpara), brújula y mochila: el equipo básico para acampar."
+					},
+					{
+						"difficulty": "green",
+						"category": "Protagonizan canciones infantiles",
+						"mechanic": "Referencia cultural",
+						"words": [
+							"🐘",
+							"🦈",
+							"🐥",
+							"🚌"
+						],
+						"explanation": "Elefante («Un elefante se columpiaba»), tiburón («Tiburón bebé» o «Baby Shark»), pollito («Los pollitos dicen») y autobús, también llamado camión («Las ruedas del autobús»)."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Logos de marcas famosas",
+						"mechanic": "Cosas que también son otra cosa: imágenes que identifican a una marca",
+						"words": [
+							"🍎",
+							"🐊",
+							"🐎",
+							"👻"
+						],
+						"explanation": "Manzana (Apple), cocodrilo (Lacoste), caballo (Ferrari) y fantasma (Snapchat)."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Taco de ___",
+						"mechanic": "El nombre de cada imagen completa una expresión",
+						"words": [
+							"🧺",
+							"👁",
+							"🎱",
+							"🦐"
+						],
+						"explanation": "Cada nombre va después de «taco de»: taco de canasta, taco de ojo (mirar a alguien atractivo), taco de billar (el palo con el que se golpea la bola) y taco de camarón."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Cosas de la escuela",
+						"words": [
+							"🎒",
+							"🚌",
+							"🍎"
+						],
+						"type": "near-miss",
+						"explanation": "Mochila, autobús escolar y manzana para la maestra sugieren la escuela, pero no hay una cuarta imagen y cada una pertenece a un grupo distinto."
+					},
+					{
+						"apparentCategory": "Animales que viven en el agua",
+						"words": [
+							"🦈",
+							"🦐",
+							"🐊"
+						],
+						"type": "near-miss",
+						"explanation": "Tiburón, camarón y cocodrilo comparten el agua, pero falta el cuarto: uno protagoniza una canción, otro va en un taco y el último es un logo."
+					},
+					{
+						"apparentCategory": "Para un día de campo",
+						"words": [
+							"🧺",
+							"🍎",
+							"🎒",
+							"⛺"
+						],
+						"type": "false-group",
+						"explanation": "Canasta, manzana, mochila y carpa parecen listas para un día de campo, pero elegirlas deja incompletos el campamento, los logos y los tacos."
+					},
+					{
+						"apparentCategory": "Animales",
+						"words": [
+							"🐘",
+							"🐎",
+							"🐊",
+							"🐥"
+						],
+						"type": "false-group",
+						"explanation": "Son cuatro animales, pero hay seis en el tablero, repartidos entre canciones infantiles, logos y tacos."
+					},
+					{
+						"apparentCategory": "Campamento, día de campo o taco de ___",
+						"words": [
+							"🧺"
+						],
+						"type": "ambiguous",
+						"explanation": "La canasta parece parte del equipo para salir al campo, pero completa «taco de canasta»."
+					},
+					{
+						"apparentCategory": "Escuela, día de campo o logos",
+						"words": [
+							"🍎"
+						],
+						"type": "ambiguous",
+						"explanation": "La manzana puede ser la de la maestra o la comida del paseo, pero aquí es el logo de Apple."
+					},
+					{
+						"apparentCategory": "Escuela o campamento",
+						"words": [
+							"🎒"
+						],
+						"type": "ambiguous",
+						"explanation": "La mochila sirve para ir a clases y también para acampar; aquí es parte del campamento."
+					},
+					{
+						"apparentCategory": "Canciones infantiles o taco de ___",
+						"words": [
+							"🐥"
+						],
+						"type": "ambiguous",
+						"explanation": "El pollito tienta a pensar en un taco de pollo, pero hace falta en las canciones por «Los pollitos dicen»."
+					},
+					{
+						"apparentCategory": "Logos o canciones infantiles",
+						"words": [
+							"🐎"
+						],
+						"type": "ambiguous",
+						"explanation": "El caballo recuerda a la canción «Caballito blanco», pero hace falta entre los logos por Ferrari."
+					},
+					{
+						"apparentCategory": "Una parte del cuerpo",
+						"words": [
+							"👁"
+						],
+						"type": "reinterpretation",
+						"explanation": "El ojo no funciona aquí como parte del cuerpo, sino como final de la expresión «taco de ojo»."
+					},
+					{
+						"apparentCategory": "Un juego de mesa",
+						"words": [
+							"🎱"
+						],
+						"type": "reinterpretation",
+						"explanation": "El billar obliga a releer «taco»: ya no es comida, sino el palo con el que se juega."
+					},
+					{
+						"apparentCategory": "Historias de miedo en la fogata",
+						"words": [
+							"👻",
+							"⛺",
+							"🔦"
+						],
+						"type": "red-herring",
+						"explanation": "El fantasma, la carpa y la linterna evocan los cuentos de terror del campamento, pero el fantasma es el logo de Snapchat."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.88,
+					"editorialNotes": "Los seis animales se reparten entre tres grupos, así que agruparlos por especie o hábitat no resuelve el tablero. Se revisaron los cruces más fuertes. Si la canasta pasa al campamento, sobra una pieza de ese grupo que no encaja en ningún otro. Si el pollito pasa a los tacos o el caballo a las canciones, ninguna pieza restante puede ocupar su lugar y completar los cuatro grupos. «Taco de ojo» es un mexicanismo; canasta, camarón y billar sostienen el patrón. El billar puede nombrarse primero como «bola ocho», pero el juego se reconoce de inmediato."
+				},
+				"labels": [
+					{
+						"glyph": "🎒",
+						"label": "mochila"
+					},
+					{
+						"glyph": "🐊",
+						"label": "cocodrilo"
+					},
+					{
+						"glyph": "🦐",
+						"label": "camarón"
+					},
+					{
+						"glyph": "🚌",
+						"label": "autobús"
+					},
+					{
+						"glyph": "🐎",
+						"label": "caballo"
+					},
+					{
+						"glyph": "⛺",
+						"label": "carpa"
+					},
+					{
+						"glyph": "🦈",
+						"label": "tiburón"
+					},
+					{
+						"glyph": "🧺",
+						"label": "canasta"
+					},
+					{
+						"glyph": "🔦",
+						"label": "linterna"
+					},
+					{
+						"glyph": "🍎",
+						"label": "manzana"
+					},
+					{
+						"glyph": "👁",
+						"label": "ojo"
+					},
+					{
+						"glyph": "🐘",
+						"label": "elefante"
+					},
+					{
+						"glyph": "👻",
+						"label": "fantasma"
+					},
+					{
+						"glyph": "🐥",
+						"label": "pollito"
+					},
+					{
+						"glyph": "🧭",
+						"label": "brújula"
+					},
+					{
+						"glyph": "🎱",
+						"label": "billar"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": [],
+				"warnings": []
+			},
+			"boardSeed": "conexiones:28:1",
+			"board": [
+				"🧺",
+				"👁",
+				"🐥",
+				"🚌",
+				"🦐",
+				"🐎",
+				"🎒",
+				"🐊",
+				"🐘",
+				"🔦",
+				"⛺",
+				"👻",
+				"🦈",
+				"🎱",
+				"🍎",
+				"🧭"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2031,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 765
+				},
+				"costUsd": 0.047159,
+				"latencyMs": 15966,
+				"requestId": "500374e6-cc4e-40e9-ba73-bc45fcb8ab3e",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🎒",
+							"🔦",
+							"⛺",
+							"🧭"
+						],
+						"category": "Cosas para ir de campamento",
+						"explanation": "Mochila, linterna, casa (tienda) de campaña y brújula: equipo típico de excursión.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🐥",
+							"🚌",
+							"🐘",
+							"🦈"
+						],
+						"category": "Protagonistas de canciones infantiles",
+						"explanation": "Los pollitos dicen, Las ruedas del autobús, Un elefante se balanceaba y Baby Shark (Tiburón bebé).",
+						"confidence": 0.92,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🐎",
+							"🐊",
+							"👻",
+							"🍎"
+						],
+						"category": "Logotipos de marcas famosas",
+						"explanation": "Caballo (Ferrari), cocodrilo (Lacoste), fantasma (Snapchat) y manzana (Apple).",
+						"confidence": 0.93,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"🧺",
+							"👁",
+							"🦐",
+							"🎱"
+						],
+						"category": "Tacos de ___",
+						"explanation": "Taco de canasta, taco de ojo, taco de camarón y taco de billar (el palo con que se juega).",
+						"confidence": 0.95,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.93,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"🐥",
+							"🦐",
+							"🐎",
+							"🐊",
+							"🐘",
+							"🦈"
+						],
+						"apparentCategory": "Animales",
+						"whyRejected": "Hay seis animales y se reparten entre canciones, logotipos y tacos; como grupo es demasiado amplio."
+					},
+					{
+						"words": [
+							"🦐",
+							"🦈",
+							"🐊"
+						],
+						"apparentCategory": "Animales acuáticos",
+						"whyRejected": "Solo hay tres y no aparece un cuarto claro."
+					},
+					{
+						"words": [
+							"🧺",
+							"🎒",
+							"⛺",
+							"🔦"
+						],
+						"apparentCategory": "Campamento o día de campo",
+						"whyRejected": "La canasta es más de picnic y se necesita para «taco de canasta»; la brújula completa mejor el campamento."
+					},
+					{
+						"words": [
+							"🎒",
+							"🚌",
+							"🍎"
+						],
+						"apparentCategory": "Escuela",
+						"whyRejected": "Mochila, autobús escolar y manzana para el maestro; falta un cuarto elemento."
+					},
+					{
+						"words": [
+							"🐘",
+							"🐊",
+							"🐎",
+							"🍎"
+						],
+						"apparentCategory": "Logotipos de marcas",
+						"whyRejected": "El elefante (Evernote) es un logotipo menos conocido y se necesita en las canciones infantiles; el fantasma quedaría sin grupo."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"🎱"
+						],
+						"reason": "El pictograma se lee primero como «bola 8»; hay que interpretarlo como «billar» para formar «taco de billar»."
+					}
+				],
+				"invalidCategories": [],
+				"notes": "«Taco de ojo» y «tacos de canasta» son muy mexicanos y pueden resultar difíciles en otros países. 🚌 también se llama «camión» en México, pero la canción usa «autobús». El cocodrilo y el caballo también aparecen en canciones infantiles, y el elefante en algún logotipo, pero el fantasma y la manzana anclan el grupo de marcas."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Para ir de campamento",
+						"solverCategory": "Cosas para ir de campamento",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Protagonizan canciones infantiles",
+						"solverCategory": "Protagonistas de canciones infantiles",
+						"solverConfidence": 0.92,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Logos de marcas famosas",
+						"solverCategory": "Logotipos de marcas famosas",
+						"solverConfidence": 0.93,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Taco de ___",
+						"solverCategory": "Tacos de ___",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "purple",
+						"words": [
+							"🎱"
+						],
+						"reason": "El pictograma se lee primero como «bola 8»; hay que interpretarlo como «billar» para formar «taco de billar»."
+					}
+				],
+				"solverConfidence": 0.93,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1185,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 7053
+				},
+				"costUsd": 0.080566,
+				"latencyMs": 10614,
+				"requestId": "f80909f7-780b-482c-8b54-84d8738f32ee",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 90,
+					"solutionUniqueness": 91,
+					"misdirectionQuality": 82,
+					"categoryOriginality": 84,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 86
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Strong medium puzzle; keep all four groups. The blind solver recovered the exact partition and found no complete alternative.\n\nPurple: «Taco de ___» is the best group. It moves from food (🧺, 🦐) to flirtation (👁, «taco de ojo») to the cue stick (🎱, «taco de billar»), and every expression is natural. The flag on 🎱 is not a defect: many players will first say «bola ocho», but the picture evokes billar at once and the label is fair. The real weakness is regional: «taco de ojo» and «taco de canasta» are both strongly Mexican, while the tier allows one regionalism. If you revise, replace 🧺 with a more widely known filling such as 🐟 («taco de pescado»), but note that this removes the picnic decoy and adds a seventh animal. Keeping 🧺 is acceptable for a Mexican-leaning audience. The explanation should gloss «taco de canasta» as it already does «taco de ojo».\n\nGreen: 🐘, 🦈, 🐥 and 🚌 all point to widely known songs. 🐎 («Caballito blanco») could also fit, but no intended song member is a comparably famous logo to replace it. 🐘 as Evernote is too weak to support a second solution.\n\nBlue: 🍎, 🐊 and 👻 are clear logos. 🐎 is the loosest, since Ferrari's horse is rearing and the glyph is galloping, but it still reads as a brand horse. Mentioning Ferrari's «cavallino» or Ford Mustang in the explanation would help.\n\nMisdirection: the school trio (🎒, 🚌, 🍎) and the aquatic trio (🦈, 🦐, 🐊) are good and cross several groups. The picnic set (🧺, 🍎, 🎒, ⛺) is a plausible false four. The «Animales» set is weaker because six animals are visible, so players will quickly discard it. No replacement is required."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 90,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 82,
+					"categoryOriginality": 84,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 86
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 88.9,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 14357,
+				"cacheReadInputTokens": 9516,
+				"cacheCreationInputTokens": 10714
+			},
+			"costUsd": 0.37478,
+			"latencyMs": 122812
+		}
+	]
+}
