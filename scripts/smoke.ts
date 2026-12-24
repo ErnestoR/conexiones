@@ -7,7 +7,11 @@ import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { extname, join, normalize } from "node:path";
 import { type Browser, chromium, type Locator, type Page } from "playwright";
-import { BOUNCE_TOTAL_MS, MOTION } from "../src/components/motion.ts";
+import {
+	BOUNCE_TOTAL_MS,
+	MOTION,
+	TIP_GUARD_MS,
+} from "../src/components/motion.ts";
 import {
 	playableRotation,
 	ROTATION_FILE,
@@ -19,6 +23,7 @@ import {
 	DIFFICULTY_TIERS,
 	type DifficultyTier,
 	FILTER_SLUGS,
+	type Group,
 	type PictogramPuzzle,
 	type Puzzle,
 	pictogramLabels,
@@ -34,6 +39,7 @@ import {
 	eventDays,
 	rotationPuzzleId,
 } from "../src/game/daily.ts";
+import { tipPair } from "../src/game/tips.ts";
 import { PUZZLES_DIR, puzzleFileNames } from "./puzzle-files.ts";
 
 const BASE = "/conexiones";
@@ -339,6 +345,12 @@ const PARTS = {
 		brokenAudioJourney,
 		soundSwitchLayoutJourney,
 		winSoundRender,
+	],
+	tips: [
+		tipsJourney,
+		tipsAcrossGroupsJourney,
+		oldSaveTipJourney,
+		tipLayoutJourney,
 	],
 };
 const PART_NAMES = Object.keys(PARTS) as (keyof typeof PARTS)[];
@@ -1573,9 +1585,14 @@ async function archiveLayoutJourney(browser: Browser) {
 
 /** Everything that does not fit its box right now, by place and length: the words themselves would spoil the puzzle. */
 function wordFitProblems(): string[] {
-	/** The least room between a word and the edge of its tile. */
+	/** The least room between a word and the edge of its tile; the dashed line of a tip's pair fills it. */
 	const ROOM = 2;
+	/** The bulb of a tip's pair, ring included: its center from the tile's top right corner, and its radius (`tipLayoutJourney` measures them). */
+	const BULB = { right: 3, top: 1, radius: 11 };
 	const problems: string[] = [];
+	const pen = document
+		.createElement("canvas")
+		.getContext("2d") as CanvasRenderingContext2D;
 	const board = document.querySelector('[aria-label="Tablero"]') as HTMLElement;
 	for (const [i, tile] of board.querySelectorAll("[data-word]").entries()) {
 		const box = tile.getBoundingClientRect();
@@ -1596,6 +1613,20 @@ function wordFitProblems(): string[] {
 			if (lines > 1) problems.push(`${what} breaks over ${lines} lines`);
 			if (room < ROOM)
 				problems.push(`${what} is ${room.toFixed(1)}px from its edge`);
+			// From the bulb to the ink: a font leaves room above its letters and glyphs.
+			const { fontWeight, fontSize, fontFamily } = getComputedStyle(
+				text.parentElement as Element,
+			);
+			pen.font = `${fontWeight} ${fontSize} ${fontFamily}`;
+			const drawn = pen.measureText(word.toLocaleUpperCase("es"));
+			const inkTop =
+				at.top + drawn.fontBoundingBoxAscent - drawn.actualBoundingBoxAscent;
+			const toBulb = Math.hypot(
+				Math.max(0, box.right - BULB.right - at.right),
+				Math.max(0, inkTop - box.top - BULB.top),
+			);
+			if (toBulb < BULB.radius)
+				problems.push(`${what} runs under the bulb of a marked tile`);
 		}
 	}
 	for (const [i, bar] of board
@@ -1748,6 +1779,425 @@ async function reducedMotionJourney(browser: Browser) {
 	);
 	console.log("✔ reduced motion skips the choreography");
 	await context.close();
+}
+
+function tipButton(page: Page): Locator {
+	return page.getByRole("button", { name: /^Pista,/ });
+}
+
+function tipItems(page: Page): Locator {
+	return page.getByRole("list", { name: "Pistas" }).getByRole("listitem");
+}
+
+/** The tiles a tip marks. */
+function markedTiles(page: Page): Locator {
+	return page.getByLabel("Tablero").locator("[data-word]:has([data-tip-mark])");
+}
+
+/** Everything the page says about tips: how many are left, on the button's face and in its name, and the ones in sight. */
+async function expectTips(page: Page, left: number, texts: RegExp[]) {
+	const name =
+		left === 0
+			? "Pista, no quedan"
+			: left === 1
+				? "Pista, queda 1"
+				: `Pista, quedan ${left}`;
+	await page.getByRole("button", { name, exact: true }).waitFor();
+	const face = (await tipButton(page).innerText()).trim();
+	expect(face === `Pista · ${left}`, `the button should count, got ${face}`);
+	// While a group turns into its bar, every control is off.
+	await untilCount(
+		tipButton(page).and(
+			page.locator(left === 0 ? "button:disabled" : "button:enabled"),
+		),
+		1,
+		`Pista, ${left === 0 ? "off" : "on"} with ${left} left,`,
+	);
+	await untilCount(tipItems(page), texts.length, "the tips in sight");
+	const shown = await tipItems(page).allTextContents();
+	expect(
+		texts.every((text, i) => text.test(shown[i] ?? "")),
+		`tip ${texts.findIndex((text, i) => !text.test(shown[i] ?? "")) + 1} in sight should be another one`,
+	);
+}
+
+function literally(text: string): string {
+	return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function clueText(group: Group): RegExp {
+	return new RegExp(`^${literally(group.clue)}$`);
+}
+
+function categoryText(group: Group): RegExp {
+	return new RegExp(`^Busca el grupo «${literally(group.category)}»\\.$`);
+}
+
+/** The pair names its two entries for screen readers only. */
+function pairText(p: Puzzle, group: Group): RegExp {
+	const labels = pictogramLabels(p);
+	const names = tipPair(p, group).map((word) => labels?.[word] ?? word);
+	const text = labels
+		? "Los dos pictogramas marcados van juntos"
+		: "Las dos palabras marcadas van juntas";
+	return new RegExp(`^${text}: ${literally(names.join(", "))}\\.$`);
+}
+
+/** Exactly the pair is marked, and the marks say so to a screen reader. */
+async function expectPair(page: Page, p: Puzzle, group: Group) {
+	const pair = tipPair(p, group);
+	await untilCount(markedTiles(page), 2, "the marked tiles");
+	const marked = await markedTiles(page).evaluateAll((tiles) =>
+		tiles.map((tile) => ({
+			word: (tile as HTMLElement).dataset.word as string,
+			says: document.getElementById(tile.getAttribute("aria-describedby") ?? "")
+				?.textContent,
+		})),
+	);
+	expect(
+		marked.every(
+			({ word, says }) =>
+				pair.includes(word) && pairText(p, group).test(says ?? ""),
+		),
+		"the two marked tiles should be the pair, described by the tip",
+	);
+}
+
+async function solveGroup(page: Page, p: Puzzle, group: Group) {
+	const labels = pictogramLabels(p);
+	const board = page.getByLabel("Tablero");
+	const deselect = page.getByRole("button", { name: "Deseleccionar todo" });
+	if (await deselect.isEnabled()) await deselect.click();
+	for (const word of group.words)
+		await board
+			.getByRole("button", { name: labels?.[word] ?? word, exact: true })
+			.click();
+	await page.getByRole("button", { name: "Enviar" }).click();
+	await board.locator("> div", { hasText: group.category }).first().waitFor();
+}
+
+/** The end screen and the shared text say how many tips were used, and only that. */
+async function expectTipsUsed(page: Page, count: number) {
+	const line = `Pistas usadas: ${count}`;
+	const dialog = page.getByRole("dialog");
+	await dialog.getByText(line, { exact: true }).waitFor();
+	await dialog.getByRole("button", { name: "Compartir" }).click();
+	await page.getByText("Resultado copiado", { exact: true }).waitFor();
+	const shared = await page.evaluate(() => navigator.clipboard.readText());
+	expect(
+		new RegExp(
+			`^Conexiones #\\d+( · Pictogramas)?\\nDificultad: [a-zá-ú]+\\n${line}\\n([🟨🟩🟦🟪]{4}\\n)+https://\\S+$`,
+			"u",
+		).test(shared),
+		`the shared text should say "${line}" after the tier, got ${JSON.stringify(shared)}`,
+	);
+}
+
+function mistakeDots(page: Page, left: number): Locator {
+	return page.getByRole("img", { name: `${left} de 4`, exact: true });
+}
+
+/** The three tips in order on one group, with the keyboard and with taps, kept over a reload until the group is solved. */
+async function tipsJourney(browser: Browser) {
+	const context = await browser.newContext({
+		viewport: PHONE,
+		permissions: ["clipboard-read", "clipboard-write"],
+	});
+	const page = await context.newPage();
+	page.on("pageerror", (error) => {
+		throw error;
+	});
+	const board = page.getByLabel("Tablero");
+	await page.goto(`${ORIGIN}${BASE}/rompecabezas/${puzzle.id}`);
+	await expectTips(page, 3, []);
+	const region = page.locator('[aria-live="polite"]:empty');
+	expect(
+		(await region.count()) === 1,
+		"an empty live region should wait for the first tip",
+	);
+	const before = await boxOf(tipButton(page));
+
+	// A double tap gives one tip.
+	await tipButton(page).dblclick();
+	await expectTips(page, 2, [clueText(yellow)]);
+	expect(
+		(await page
+			.locator('[aria-live="polite"]')
+			.filter({ has: page.getByRole("list", { name: "Pistas" }) })
+			.count()) === 1,
+		"the tips should be in a polite live region",
+	);
+	expect(
+		(await markedTiles(page).count()) === 0,
+		"the first tip should mark no tile",
+	);
+
+	// The pair, with the keyboard. The marks are not a selection, and a selected tile keeps its mark.
+	await sleep(TIP_GUARD_MS);
+	await tipButton(page).focus();
+	await page.keyboard.press("Enter");
+	await expectTips(page, 1, [clueText(yellow), pairText(puzzle, yellow)]);
+	await expectPair(page, puzzle, yellow);
+	expect(
+		(await pressed(board).count()) === 0,
+		"marking the pair should select nothing",
+	);
+	await markedTiles(page).first().click();
+	expect(
+		(await pressed(board).count()) === 1 &&
+			(await markedTiles(page).count()) === 2,
+		"a selected tile should keep its mark",
+	);
+
+	await sleep(TIP_GUARD_MS);
+	await tipButton(page).focus();
+	await page.keyboard.press("Space");
+	const all = [
+		clueText(yellow),
+		pairText(puzzle, yellow),
+		categoryText(yellow),
+	];
+	await expectTips(page, 0, all);
+	await expectPair(page, puzzle, yellow);
+	expect(await mistakeDots(page, 4).isVisible(), "tips should cost no mistake");
+	const after = await boxOf(tipButton(page));
+	expect(
+		before.x === after.x && before.y === after.y,
+		"no button should move when a tip opens",
+	);
+
+	await page.reload();
+	await expectTips(page, 0, all);
+	await expectPair(page, puzzle, yellow);
+	await page.goto(`${ORIGIN}${BASE}/archivo`);
+	await page
+		.getByRole("link", {
+			name: new RegExp(`^Rompecabezas #${puzzle.id}(?!\\d)`),
+		})
+		.getByText(ARCHIVE_STATES.playing)
+		.waitFor();
+	await page.goto(`${ORIGIN}${BASE}/rompecabezas/${puzzle.id}`);
+	await expectTips(page, 0, all);
+
+	await solveGroup(page, puzzle, yellow);
+	await expectTips(page, 0, []);
+	expect(
+		(await markedTiles(page).count()) === 0,
+		"the marks should go with their group",
+	);
+	for (const group of [green, blue, purple])
+		await solveGroup(page, puzzle, group);
+	await page
+		.getByRole("dialog")
+		.getByRole("heading", { name: "¡Perfecto!" })
+		.waitFor();
+	await expectTipsUsed(page, 3);
+	console.log(
+		"✔ three tips, in order, by tap and keyboard, kept over a reload, counted at the end",
+	);
+	await context.close();
+}
+
+/** Each tip is about the easiest group left, on a pictogram puzzle when there is one, in dark mode. */
+async function tipsAcrossGroupsJourney(browser: Browser) {
+	const p = pictogram ?? other;
+	const [first, second, third, fourth] = p.groups;
+	const context = await browser.newContext({
+		viewport: PHONE,
+		colorScheme: "dark",
+		permissions: ["clipboard-read", "clipboard-write"],
+	});
+	const page = await context.newPage();
+	page.on("pageerror", (error) => {
+		throw error;
+	});
+	await page.goto(`${ORIGIN}${BASE}/rompecabezas/${p.id}`);
+	await expectTips(page, 3, []);
+	await tipButton(page).click();
+	await expectTips(page, 2, [clueText(first)]);
+	// Another group solved: the tip stays. Its own: the tip goes, and the next one is about the third group.
+	await solveGroup(page, p, second);
+	await expectTips(page, 2, [clueText(first)]);
+	await solveGroup(page, p, first);
+	await expectTips(page, 2, []);
+	await tipButton(page).click();
+	await expectTips(page, 1, [pairText(p, third)]);
+	await expectPair(page, p, third);
+	await solveGroup(page, p, third);
+	await expectTips(page, 1, []);
+	await tipButton(page).click();
+	await expectTips(page, 0, [categoryText(fourth)]);
+	await solveGroup(page, p, fourth);
+	await page.getByRole("dialog").waitFor();
+	await expectTips(page, 0, []);
+	await expectTipsUsed(page, 3);
+	console.log(`✔ tips follow the easiest group left (#${p.id})`);
+	await context.close();
+}
+
+/** A game saved before tips existed goes on where it was, on a themed puzzle when there is one, without motion, and its tip counts on a loss. */
+async function oldSaveTipJourney(browser: Browser) {
+	const p = playable.find(({ theme }) => theme) ?? other;
+	const [first] = p.groups;
+	const context = await browser.newContext({
+		viewport: PHONE,
+		reducedMotion: "reduce",
+		permissions: ["clipboard-read", "clipboard-write"],
+	});
+	const page = await context.newPage();
+	page.on("pageerror", (error) => {
+		throw error;
+	});
+	const key = `conexiones:puzzle:${p.id}`;
+	const [lost] = savedGame(p, "lost") as [[string, string]];
+	const wrong: string[][] = JSON.parse(lost[1]).guesses;
+	const old = { v: 1, order: p.words, guesses: wrong.slice(0, 3) };
+	await page.addInitScript(
+		([key, value]) => {
+			if (!localStorage.getItem(key)) localStorage.setItem(key, value);
+		},
+		[key, JSON.stringify({ ...old, recorded: false })] as const,
+	);
+	await page.goto(`${ORIGIN}${BASE}/rompecabezas/${p.id}`);
+	await mistakeDots(page, 1).waitFor();
+	await expectTips(page, 3, []);
+	await tipButton(page).click();
+	await expectTips(page, 2, [clueText(first)]);
+	const motion = await page.evaluate(
+		() =>
+			document.getAnimations().filter((a) => a instanceof CSSAnimation).length,
+	);
+	expect(motion === 0, `a tip should not move, found ${motion} animation(s)`);
+
+	const labels = pictogramLabels(p);
+	for (const word of wrong[3] as string[])
+		await page
+			.getByLabel("Tablero")
+			.getByRole("button", { name: labels?.[word] ?? word, exact: true })
+			.click();
+	await page.getByRole("button", { name: "Enviar" }).click();
+	await page
+		.getByRole("dialog")
+		.getByRole("heading", { name: "La próxima vez será" })
+		.waitFor();
+	await untilCount(tipItems(page), 0, "the tips of a finished game");
+	expect(await tipButton(page).isDisabled(), "a finished game gives no tips");
+	await expectTipsUsed(page, 1);
+	console.log(`✔ a game saved before tips goes on and can use them (#${p.id})`);
+	await context.close();
+}
+
+/** From 320 px up, with tips open and marks on the right edge: buttons whole and easy to tap, nothing sideways, the bulb where `wordFitProblems` expects it. */
+async function tipLayoutJourney(browser: Browser) {
+	const pair = tipPair(puzzle, yellow);
+	const rest = puzzle.words.filter((word) => !pair.includes(word));
+	// Both marked tiles in the last column, the first of them in the top row.
+	const order = [
+		...rest.slice(0, 3),
+		pair[0],
+		...rest.slice(3, 6),
+		pair[1],
+		...rest.slice(6),
+	];
+	const shots: string[] = [];
+	for (const colorScheme of ["light", "dark"] as const) {
+		const context = await browser.newContext({
+			viewport: { width: 320, height: 568 },
+			deviceScaleFactor: 2,
+			colorScheme,
+			reducedMotion: "reduce",
+		});
+		const page = await context.newPage();
+		await page.addInitScript(
+			([key, value]) => localStorage.setItem(key, value),
+			[
+				`conexiones:puzzle:${puzzle.id}`,
+				JSON.stringify({
+					v: 1,
+					order,
+					guesses: [],
+					tips: ["yellow", "yellow"],
+					recorded: false,
+				}),
+			] as const,
+		);
+		await page.goto(`${ORIGIN}${BASE}/rompecabezas/${puzzle.id}`);
+		await expectPair(page, puzzle, yellow);
+		await tipButton(page).click();
+		await untilCount(tipItems(page), 3, "the tips in sight");
+		const last = await boxOf(tipItems(page).last());
+		expect(
+			last.y >= 0 && last.y + last.height <= 568,
+			"a new tip should be scrolled into view",
+		);
+		for (const width of [320, 360, PHONE.width, 640]) {
+			await page.setViewportSize({ width, height: PHONE.height });
+			const boxes = [
+				await boxOf(tipButton(page)),
+				...(await Promise.all(
+					["Mezclar", "Deseleccionar todo", "Enviar"].map((name) =>
+						boxOf(page.getByRole("button", { name, exact: true })),
+					),
+				)),
+				await boxOf(soundSwitch(page)),
+			];
+			for (const [i, a] of boxes.entries()) {
+				expect(
+					a.height >= 40 && a.height < 50 && a.x >= 0 && a.x + a.width <= width,
+					`button ${i + 1} should be whole and on one line at ${width}px, got ${JSON.stringify(a)}`,
+				);
+				for (const b of boxes.slice(i + 1))
+					expect(
+						a.x + a.width + 8 <= b.x ||
+							b.x + b.width + 8 <= a.x ||
+							a.y + a.height + 8 <= b.y ||
+							b.y + b.height + 8 <= a.y,
+						`buttons should be 8px apart at ${width}px`,
+					);
+			}
+			const marks = await markedTiles(page).evaluateAll((tiles) =>
+				tiles.map((tile) => {
+					const box = tile.getBoundingClientRect();
+					const bulb = tile
+						.querySelector("[data-tip-mark] > span")
+						?.getBoundingClientRect() as DOMRect;
+					return {
+						fromRight: box.right - (bulb.left + bulb.right) / 2,
+						fromTop: (bulb.top + bulb.bottom) / 2 - box.top,
+						// The ring is painted 2px outside the disc.
+						radius: bulb.width / 2 + 2,
+						edge: bulb.right + 2,
+						line: getComputedStyle(
+							tile.querySelector("[data-tip-mark]") as Element,
+						).borderTopStyle,
+					};
+				}),
+			);
+			expect(
+				marks.every(
+					({ fromRight, fromTop, radius, edge, line }) =>
+						Math.abs(fromRight - 3) < 0.6 &&
+						Math.abs(fromTop - 1) < 0.6 &&
+						radius <= 11 &&
+						edge <= width &&
+						line === "dashed",
+				),
+				`the marks should be dashed, on the screen and in the corner the words keep free at ${width}px, got ${JSON.stringify(marks)}`,
+			);
+			expect(
+				await page.evaluate(
+					() => document.documentElement.scrollWidth <= window.innerWidth,
+				),
+				`tips should not make the page scroll sideways at ${width}px`,
+			);
+		}
+		await page.setViewportSize({ width: 320, height: 720 });
+		const path = join(EVIDENCE_DIR, `tips-320-${colorScheme}.png`);
+		await page.screenshot({ path, fullPage: true });
+		shots.push(path);
+		await context.close();
+	}
+	console.log(`✔ tips fit from 320px up (${shots.join(", ")})`);
 }
 
 /** One switch for the win sound: when it plays, when it does not, and that the choice is kept. Reduced motion does not mute it. */
