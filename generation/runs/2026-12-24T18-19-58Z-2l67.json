@@ -1,0 +1,110 @@
+{
+	"runId": "2026-12-24T18-19-58Z-2l67",
+	"pipelineVersion": "1.0.0",
+	"startedAt": "2026-12-24T18:19:58.378Z",
+	"finishedAt": "2026-12-24T18:23:54.350Z",
+	"dryRun": false,
+	"mock": false,
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "fa1a5846b0c718ca8e4cec0bfe7b9cb80ab109f543ffd874c12c46be80b5e3d1"
+		},
+		"subject": {
+			"text": "Día de Reyes (January 6) as it is lived in Mexico: the three kings and their journey, the letter and the presents, toys, the rosca and what it commits you to on Candelaria, the star, royalty, and the sayings of the day.\nWithin it, this puzzle is specifically about: the three kings' long ride and the morning after: the desert road, royalty and castles, presents in the living room, the rosca and hot chocolate. Give every group a simple, crisp rule. Leave out food for the animals, board games, toys with wheels, parts of the body, names that rhyme and pine or hat shapes: other puzzles have them.",
+			"theme": "dia-de-reyes",
+			"date": null,
+			"promptVersion": "v1",
+			"promptSha256": "89e2e62e7fa1550d5d1eb290d902642c0bef008808934f7358f926ab76ba84be"
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"batchSize": 1
+	},
+	"context": {
+		"existingPuzzleCount": 57,
+		"startingId": 58
+	},
+	"results": [
+		{
+			"id": 58,
+			"ok": true,
+			"attempts": 1,
+			"score": 89.4,
+			"status": "linguistically-invalid",
+			"costUsd": 0.659199,
+			"puzzlePath": "puzzles/058.json",
+			"metaPath": "generation/058.meta.json",
+			"rejectionReasons": []
+		}
+	],
+	"failures": [],
+	"totals": {
+		"accepted": 1,
+		"failed": 0,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 26230,
+			"cacheReadInputTokens": 12833,
+			"cacheCreationInputTokens": 16500
+		},
+		"costUsd": 0.659199,
+		"latencyMs": 235940
+	}
+}

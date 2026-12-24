@@ -1,0 +1,695 @@
+{
+	"id": 58,
+	"createdAt": "2026-12-24T18:23:54.344Z",
+	"runId": "2026-12-24T18-19-58Z-2l67",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "fa1a5846b0c718ca8e4cec0bfe7b9cb80ab109f543ffd874c12c46be80b5e3d1"
+		},
+		"subject": {
+			"text": "Día de Reyes (January 6) as it is lived in Mexico: the three kings and their journey, the letter and the presents, toys, the rosca and what it commits you to on Candelaria, the star, royalty, and the sayings of the day.\nWithin it, this puzzle is specifically about: the three kings' long ride and the morning after: the desert road, royalty and castles, presents in the living room, the rosca and hot chocolate. Give every group a simple, crisp rule. Leave out food for the animals, board games, toys with wheels, parts of the body, names that rhyme and pine or hat shapes: other puzzles have them.",
+			"theme": "dia-de-reyes",
+			"date": null,
+			"promptVersion": "v1",
+			"promptSha256": "89e2e62e7fa1550d5d1eb290d902642c0bef008808934f7358f926ab76ba84be"
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 89.4,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 26230,
+			"cacheReadInputTokens": 12833,
+			"cacheCreationInputTokens": 16500
+		},
+		"costUsd": 0.659199,
+		"latencyMs": 235940
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T18:19:58.385Z",
+			"finishedAt": "2026-12-24T18:23:40.341Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 21551,
+					"cacheReadInputTokens": 6164,
+					"cacheCreationInputTokens": 5963
+				},
+				"costUsd": 0.479965,
+				"latencyMs": 194041,
+				"requestId": "1d71504a-157e-4848-996c-8e6fb56c554a",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"👑",
+					"🐪",
+					"🌠",
+					"🥛",
+					"🎂",
+					"🥚",
+					"🏰",
+					"🔋",
+					"⛓",
+					"🧳",
+					"🧞",
+					"🍊",
+					"⛲",
+					"🧈",
+					"🐺",
+					"📱"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Van en la masa de la rosca",
+						"mechanic": "Categoría semántica visual: ingredientes de una receta",
+						"words": [
+							"🥚",
+							"🥛",
+							"🧈",
+							"🍊"
+						],
+						"explanation": "Huevo, leche, mantequilla y naranja (su ralladura perfuma el pan) se mezclan con la harina para hacer la masa de la rosca."
+					},
+					{
+						"difficulty": "green",
+						"category": "Con ellos se pide un deseo",
+						"mechanic": "Categoría cultural: costumbres e historias para pedir deseos",
+						"words": [
+							"🌠",
+							"🎂",
+							"⛲",
+							"🧞"
+						],
+						"explanation": "A los Reyes se les pide por carta; a la estrella fugaz, al verla pasar; con el pastel, al soplar las velitas; en la fuente, al echar una moneda; y al genio, al frotar la lámpara."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Se cargan, cada uno a su manera",
+						"mechanic": "Distintos significados del verbo «cargar»",
+						"words": [
+							"🐪",
+							"🔋",
+							"🧳",
+							"📱"
+						],
+						"explanation": "El dromedario (o camello) se carga con bultos para el viaje, la maleta se carga en la mano o al hombro, y la pila (o batería) y el celular se cargan con electricidad."
+					},
+					{
+						"difficulty": "purple",
+						"category": "También son apellidos, como Reyes",
+						"mechanic": "Doble significado del nombre: objeto o animal y apellido",
+						"words": [
+							"👑",
+							"🏰",
+							"⛓",
+							"🐺"
+						],
+						"explanation": "Los nombres de los dibujos son corona, castillo, cadena y lobo. Con mayúscula son apellidos, igual que Reyes: Corona, Castillo, Cadena y Lobo."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "La historia de los Reyes Magos",
+						"words": [
+							"🐪",
+							"🌠",
+							"👑",
+							"🏰"
+						],
+						"type": "false-group",
+						"explanation": "El camello, la estrella, la corona y el castillo de Herodes parecen contar el viaje completo. Si se eligen juntos, quedan incompletos tres grupos: los que se cargan, los deseos y los apellidos."
+					},
+					{
+						"apparentCategory": "En un cuento de hadas",
+						"words": [
+							"👑",
+							"🏰",
+							"🐺",
+							"🧞"
+						],
+						"type": "false-group",
+						"explanation": "Corona, castillo, lobo y genio suenan a cuento clásico, pero sin el genio los deseos se quedan en tres, y la cadena se queda sin los otros apellidos."
+					},
+					{
+						"apparentCategory": "En el palacio real",
+						"words": [
+							"👑",
+							"🏰",
+							"⛲"
+						],
+						"type": "near-miss",
+						"explanation": "Corona, castillo y la fuente del jardín piden a gritos un trono, que no está en el tablero. La fuente se necesita para los deseos."
+					},
+					{
+						"apparentCategory": "Una noche en el desierto",
+						"words": [
+							"🐪",
+							"🌠",
+							"🧞"
+						],
+						"type": "near-miss",
+						"explanation": "El dromedario, la estrella en el cielo y el genio de la lámpara hacen pensar en el desierto, pero no hay oasis ni palmera que complete el cuarteto."
+					},
+					{
+						"apparentCategory": "Comida para la mesa o apellido",
+						"words": [
+							"⛲"
+						],
+						"type": "ambiguous",
+						"explanation": "La fuente adorna un palacio y recuerda a los apellidos Fuentes y De la Fuente. No puede moverse: ningún apellido del tablero sirve para pedir un deseo en su lugar."
+					},
+					{
+						"apparentCategory": "Algo de comer junto a la rosca",
+						"words": [
+							"🎂"
+						],
+						"type": "ambiguous",
+						"explanation": "El pastel parece ir con el huevo, la leche, la mantequilla y la naranja, pero no es un ingrediente de la masa. Ese grupo ya tiene sus cuatro, y sus velitas sirven para pedir un deseo."
+					},
+					{
+						"apparentCategory": "La estrella que guio a los Reyes",
+						"words": [
+							"🌠"
+						],
+						"type": "ambiguous",
+						"explanation": "Encaja con el camello y la corona en el viaje de los Reyes, pero es una estrella fugaz y su lugar está entre los deseos."
+					},
+					{
+						"apparentCategory": "Animales",
+						"words": [
+							"🐪"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ir con el lobo como animal o con la estrella y la corona en el viaje, pero aquí importa que se carga con bultos."
+					},
+					{
+						"apparentCategory": "Personajes de cuento",
+						"words": [
+							"🐺"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ir con el dromedario como animal o con el genio como personaje de cuento, pero lo que cuenta es que Lobo es un apellido."
+					},
+					{
+						"apparentCategory": "Cosas de la realeza",
+						"words": [
+							"👑",
+							"🏰"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parecen objetos de reyes, pero hay que leer sus nombres con mayúscula: Corona y Castillo son apellidos, como Reyes."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.88,
+					"editorialNotes": "Se probó cada dibujo contra las cuatro categorías. La fuente es el cruce más cercano, por los apellidos Fuentes y De la Fuente, pero no puede intercambiarse: corona, castillo, cadena y lobo no sirven para pedir deseos. El pastel es comida, pero no ingrediente de la masa. El dromedario también funciona si se le llama camello, y la pila si se le llama batería. Solo se repiten dos pictogramas de tableros anteriores: corona y castillo. El único grupo que depende por completo de los nombres es el morado, y no hay juegos de letras."
+				},
+				"labels": [
+					{
+						"glyph": "👑",
+						"label": "corona"
+					},
+					{
+						"glyph": "🐪",
+						"label": "dromedario"
+					},
+					{
+						"glyph": "🌠",
+						"label": "estrella fugaz"
+					},
+					{
+						"glyph": "🥛",
+						"label": "leche"
+					},
+					{
+						"glyph": "🎂",
+						"label": "pastel"
+					},
+					{
+						"glyph": "🥚",
+						"label": "huevo"
+					},
+					{
+						"glyph": "🏰",
+						"label": "castillo"
+					},
+					{
+						"glyph": "🔋",
+						"label": "pila"
+					},
+					{
+						"glyph": "⛓",
+						"label": "cadena"
+					},
+					{
+						"glyph": "🧳",
+						"label": "maleta"
+					},
+					{
+						"glyph": "🧞",
+						"label": "genio"
+					},
+					{
+						"glyph": "🍊",
+						"label": "naranja"
+					},
+					{
+						"glyph": "⛲",
+						"label": "fuente"
+					},
+					{
+						"glyph": "🧈",
+						"label": "mantequilla"
+					},
+					{
+						"glyph": "🐺",
+						"label": "lobo"
+					},
+					{
+						"glyph": "📱",
+						"label": "celular"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:58:1",
+			"board": [
+				"🐺",
+				"🌠",
+				"⛓",
+				"🧞",
+				"🍊",
+				"🥚",
+				"🧳",
+				"📱",
+				"🎂",
+				"🐪",
+				"👑",
+				"🔋",
+				"⛲",
+				"🧈",
+				"🏰",
+				"🥛"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1752,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 789
+				},
+				"costUsd": 0.041771,
+				"latencyMs": 13789,
+				"requestId": "982f0aba-6f20-4803-ac51-312b515aea37",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🍊",
+							"🥚",
+							"🧈",
+							"🥛"
+						],
+						"category": "Ingredientes de la rosca de Reyes",
+						"explanation": "Naranja (ralladura o agua de azahar), huevo, mantequilla y leche son ingredientes de la masa de la rosca.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🌠",
+							"🧞",
+							"🎂",
+							"⛲"
+						],
+						"category": "Se les pide un deseo",
+						"explanation": "Se pide un deseo a la estrella fugaz, al genio, al soplar las velas del pastel y al lanzar una moneda a la fuente.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🧳",
+							"📱",
+							"🔋",
+							"🐪"
+						],
+						"category": "Se cargan",
+						"explanation": "Se carga la maleta (peso), el celular y la batería (energía) y el camello (animal de carga). Juega con los sentidos de 'cargar'.",
+						"confidence": 0.88,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"🐺",
+							"⛓",
+							"👑",
+							"🏰"
+						],
+						"category": "Apellidos hispanos",
+						"explanation": "Lobo, Cadena, Corona y Castillo son apellidos usados en México y Latinoamérica.",
+						"confidence": 0.85,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.9,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"🐪",
+							"👑",
+							"🌠"
+						],
+						"apparentCategory": "Símbolos de los Reyes Magos",
+						"whyRejected": "Solo hay tres claros; el cuarto (🎂 como rosca o 🧳 como regalos) sería forzado, y la estrella hace falta en los deseos."
+					},
+					{
+						"words": [
+							"👑",
+							"🏰",
+							"🧞",
+							"🐺"
+						],
+						"apparentCategory": "Cuentos de hadas",
+						"whyRejected": "Es una asociación vaga; el genio hace falta en los deseos y la cadena quedaría sin grupo."
+					},
+					{
+						"words": [
+							"🥚",
+							"🧈",
+							"🥛",
+							"🎂"
+						],
+						"apparentCategory": "Repostería o ingredientes de pastel",
+						"whyRejected": "El pastel es el resultado, no un ingrediente; la naranja quedaría sin grupo."
+					},
+					{
+						"words": [
+							"📱",
+							"🔋",
+							"⛓",
+							"⛲"
+						],
+						"apparentCategory": "Electricidad o ciclismo (batería, cadena, fuente de poder)",
+						"whyRejected": "No hay una regla única que cubra los cuatro."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [
+					{
+						"words": [
+							"🧳",
+							"📱",
+							"🔋",
+							"🐪"
+						],
+						"category": "Se cargan",
+						"reason": "No es inválida, pero el camello es ambiguo: es más natural decir que él carga cosas que decir que se le carga. La regla funciona si se entiende 'cargar' como poner carga sobre el animal."
+					}
+				],
+				"notes": "⛓ suele leerse 'cadenas' en plural, mientras que el apellido más común es 'Cadena' (también existe 'Cadenas'). 🔋 puede leerse 'pila' o 'batería'; ambas se cargan. 🐪 es técnicamente un dromedario, pero se lee 'camello'."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Van en la masa de la rosca",
+						"solverCategory": "Ingredientes de la rosca de Reyes",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Con ellos se pide un deseo",
+						"solverCategory": "Se les pide un deseo",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Se cargan, cada uno a su manera",
+						"solverCategory": "Se cargan",
+						"solverConfidence": 0.88,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "También son apellidos, como Reyes",
+						"solverCategory": "Apellidos hispanos",
+						"solverConfidence": 0.85,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "invalid-category",
+						"difficulty": "blue",
+						"words": [
+							"🧳",
+							"📱",
+							"🔋",
+							"🐪"
+						],
+						"reason": "Se cargan: No es inválida, pero el camello es ambiguo: es más natural decir que él carga cosas que decir que se le carga. La regla funciona si se entiende 'cargar' como poner carga sobre el animal."
+					}
+				],
+				"solverConfidence": 0.9,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1485,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 8224
+				},
+				"costUsd": 0.095934,
+				"latencyMs": 14109,
+				"requestId": "761072f7-3281-4bb4-87d7-9a5aa357f325",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 90,
+					"solutionUniqueness": 93,
+					"misdirectionQuality": 82,
+					"categoryOriginality": 80,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 95
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "All four groups are valid and the intended partition is the only defensible one; the blind solver found it in full with the expected difficulty order. No replacement is required.\n\nYellow (🥚 🥛 🧈 🍊): keep. It is accurate and accessible, and \"en la masa\" correctly shuts out 🎂.\n\nGreen (🌠 🎂 ⛲ 🧞): keep. Each one is a familiar way to make a wish. ⛲ recalls the surnames Fuentes / De la Fuente and Estrella is also a surname, but neither can move, because no purple word grants or accompanies a wish.\n\nBlue (🐪 🔋 🧳 📱): keep. The solver's doubt about 🐪 is not a defect: \"cargar el camello\" (put a load on it) is normal Spanish, as with \"cargar la mula\", and \"cada uno a su manera\" announces the change of sense. Optionally make the explanation more explicit: \"al camello se le pone la carga encima\".\n\nPurple (👑 🏰 ⛓ 🐺): keep. Corona, Castillo, Cadena and Lobo are all real surnames known in Mexico, and \"como Reyes\" ties the rule to the subject. ⛓ may be read as \"cadenas\"; mention in the explanation that Cadenas is also a surname.\n\nMisdirection: 🐪 🌠 👑 🏰 is a strong false group that draws on three intended groups, and 👑 🏰 🐺 🧞 as a fairy tale is a good second one. The declared decoy for ⛲ is mislabelled \"Comida para la mesa o apellido\"; reword it to \"Apellidos\".\n\nMain weakness, only if a revision happens: the link to the subject is thin in places. 📱, 🔋, ⛓ and 🐺 do not evoke Día de Reyes by themselves, and the presents in the living room barely appear. A picture that suggests a gift in blue would help, provided it does not create a second solution."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 90,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 82,
+					"categoryOriginality": 80,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 95
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 89.4,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 24788,
+				"cacheReadInputTokens": 10386,
+				"cacheCreationInputTokens": 14976
+			},
+			"costUsd": 0.61767,
+			"latencyMs": 221939
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1442,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1524
+					},
+					"costUsd": 0.041529,
+					"latencyMs": 14001,
+					"requestId": "7caa76c2-d51f-4a23-a6c5-8c5529e6e95b",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "El panadero los tiene a la mano antes de prender el horno."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Cuando tengas uno enfrente, ten claro qué es lo que más quieres."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "La noche antes de un viaje largo, a todos hay que hacerles lo mismo."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Di sus nombres en voz alta, como si pasaras lista en la escuela."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1442,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1524
+		},
+		"costUsd": 0.041529,
+		"latencyMs": 14001
+	}
+}
