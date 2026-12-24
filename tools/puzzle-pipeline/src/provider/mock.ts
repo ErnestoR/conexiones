@@ -1,3 +1,4 @@
+import { DIFFICULTIES } from "../schema/puzzle.js";
 import {
 	ProviderOutputError,
 	type ProviderRole,
@@ -19,6 +20,8 @@ export interface MockProviderOptions {
 	architect?: MockResponse[];
 	solver?: MockResponse[];
 	judge?: MockResponse[];
+	/** Left out, every group gets the same harmless clue. */
+	clues?: MockResponse[];
 	/** When a role's queue runs out, reuse its last entry instead of failing. */
 	repeatLast?: boolean;
 	usage?: TokenUsage;
@@ -30,6 +33,15 @@ export interface MockProvider extends StructuredCompletionProvider {
 	calls: StructuredRequest<unknown>[];
 	callsFor(role: ProviderRole): StructuredRequest<unknown>[];
 }
+
+const DEFAULT_CLUES: MockResponse = {
+	output: {
+		clues: DIFFICULTIES.map((difficulty) => ({
+			difficulty,
+			clue: "Míralas otra vez con calma.",
+		})),
+	},
+};
 
 const DEFAULT_USAGE: TokenUsage = {
 	inputTokens: 1000,
@@ -50,11 +62,13 @@ export function createMockProvider(
 		architect: [...(options.architect ?? [])],
 		solver: [...(options.solver ?? [])],
 		judge: [...(options.judge ?? [])],
+		clues: [...(options.clues ?? [DEFAULT_CLUES])],
 	};
 	const cursors: Record<ProviderRole, number> = {
 		architect: 0,
 		solver: 0,
 		judge: 0,
+		clues: 0,
 	};
 	const calls: StructuredRequest<unknown>[] = [];
 
@@ -66,7 +80,9 @@ export function createMockProvider(
 		const callIndex = cursors[request.role];
 		let index = callIndex;
 		if (index >= queue.length) {
-			if (options.repeatLast && queue.length > 0) {
+			const repeats =
+				options.repeatLast || (request.role === "clues" && !options.clues);
+			if (repeats && queue.length > 0) {
 				index = queue.length - 1;
 			} else {
 				throw new Error(

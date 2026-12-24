@@ -26,6 +26,7 @@ import { type SolverOutput, SolverOutputSchema } from "../src/schema/solver.js";
 import {
 	createTempDirs,
 	NOTHING_USED,
+	sampleClues,
 	testConfig,
 	testDeps,
 } from "./helpers.js";
@@ -399,7 +400,7 @@ describe("claude-code provider", () => {
 });
 
 describe("claude-code provider inside the pipeline", () => {
-	it("drives architect and solver through separate subprocesses; the solver's stdin holds only the board", async () => {
+	it("drives architect, solver and clue writer through separate subprocesses; the solver's stdin holds only the board", async () => {
 		const runner = fakeRunner([
 			exited(
 				envelope({
@@ -409,6 +410,12 @@ describe("claude-code provider inside the pipeline", () => {
 				}),
 			),
 			exited(envelope({ total_cost_usd: 0.25 })),
+			exited(
+				envelope({
+					structured_output: { clues: sampleClues() },
+					total_cost_usd: 0.05,
+				}),
+			),
 		]);
 		const dirs = await createTempDirs();
 		const config = testConfig(dirs, (raw) => {
@@ -429,9 +436,9 @@ describe("claude-code provider inside the pipeline", () => {
 		expect(result.meta.config.provider).toBe("claude-code");
 		expect(result.meta.attempts[0]?.architect?.costUsd).toBe(0.5);
 		expect(result.meta.attempts[0]?.solver?.costUsd).toBe(0.25);
-		expect(result.meta.summary.costUsd).toBeCloseTo(0.75, 6);
+		expect(result.meta.summary.costUsd).toBeCloseTo(0.8, 6);
 
-		expect(runner.calls).toHaveLength(2);
+		expect(runner.calls).toHaveLength(3);
 		const [architectCall, solverCall] = runner.calls;
 		const flagOf = (call: CommandRequest | undefined, name: string) =>
 			call?.args[call.args.indexOf(name) + 1];

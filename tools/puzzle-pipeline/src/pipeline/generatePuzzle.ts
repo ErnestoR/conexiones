@@ -17,15 +17,13 @@ import {
 	buildStructuralFeedback,
 } from "../generation/feedback.js";
 import type { Logger } from "../logger.js";
-import type { LoadedPrompt, PromptSet } from "../prompts.js";
-import { addCost, estimateCostUsd } from "../provider/pricing.js";
+import { withClue } from "../persistence/puzzles.js";
+import type { PromptSet } from "../prompts.js";
+import { addCost } from "../provider/pricing.js";
 import {
 	addUsage,
 	EMPTY_USAGE,
-	ProviderOutputError,
-	ProviderRequestError,
 	type StructuredCompletionProvider,
-	type StructuredRequest,
 } from "../provider/types.js";
 import {
 	type ArchitectOutput,
@@ -40,16 +38,18 @@ import { canonicalizeCandidate } from "../validation/canonicalize.js";
 import type { PictogramCoverage } from "../validation/pictograms.js";
 import type { UsedContent } from "../validation/repeats.js";
 import { validateStructure } from "../validation/structural.js";
+import { callProvider } from "./callProvider.js";
 import type {
 	AttemptRecord,
 	CallMeta,
-	ErrorInfo,
+	ClueWriting,
 	GenerationConfigSnapshot,
 	GenerationSummary,
 	PuzzleFailure,
 	PuzzleGenerationMeta,
 	PuzzleGenerationResult,
 } from "./types.js";
+import { writeClues } from "./writeClues.js";
 
 export const PIPELINE_VERSION = "1.0.0";
 
@@ -61,108 +61,6 @@ export interface PipelineDeps {
 	/** The app's font coverage, required on a pictogram run (see `loadPictogramCoverage`). */
 	pictogramCoverage?: PictogramCoverage | null;
 	now?: () => Date;
-}
-
-type CallOutcome<T> =
-	| { ok: true; output: T; meta: CallMeta }
-	| {
-			ok: false;
-			meta: CallMeta;
-			error: ErrorInfo;
-			requestError: ProviderRequestError | null;
-			outputError: ProviderOutputError | null;
-	  };
-
-function describeError(error: unknown): ErrorInfo {
-	if (error instanceof ProviderRequestError) {
-		return {
-			name: error.name,
-			kind: "provider-request",
-			message: error.message,
-			status: error.status,
-			retryable: error.retryable,
-			outputErrorKind: null,
-		};
-	}
-	if (error instanceof ProviderOutputError) {
-		return {
-			name: error.name,
-			kind: "provider-output",
-			message: error.message,
-			status: null,
-			retryable: true,
-			outputErrorKind: error.kind,
-		};
-	}
-	return {
-		name: error instanceof Error ? error.name : "Error",
-		kind: "unknown",
-		message: error instanceof Error ? error.message : String(error),
-		status: null,
-		retryable: false,
-		outputErrorKind: null,
-	};
-}
-
-async function callProvider<T>(
-	deps: PipelineDeps,
-	request: StructuredRequest<T>,
-	prompt: LoadedPrompt,
-): Promise<CallOutcome<T>> {
-	const pricing = deps.config.pricing;
-	const base = {
-		role: request.role,
-		requestedModel: request.model,
-		promptVersion: prompt.version,
-		promptSha256: prompt.sha256,
-		effort: request.effort,
-		maxTokens: request.maxTokens,
-		messageCount: request.messages.length,
-	};
-	try {
-		const completion = await deps.provider.complete(request);
-		const meta: CallMeta = {
-			...base,
-			servedModel: completion.model,
-			usage: completion.usage,
-			costUsd:
-				completion.costUsd ??
-				estimateCostUsd(
-					completion.usage,
-					pricing[completion.model] ?? pricing[request.model],
-				),
-			latencyMs: completion.latencyMs,
-			requestId: completion.requestId,
-			stopReason: completion.stopReason,
-			error: null,
-		};
-		return { ok: true, output: completion.output, meta };
-	} catch (error) {
-		const info = describeError(error);
-		const usage =
-			error instanceof ProviderOutputError ? error.usage : EMPTY_USAGE;
-		const latencyMs =
-			error instanceof ProviderOutputError ? error.latencyMs : 0;
-		const reportedCost =
-			error instanceof ProviderOutputError ? error.costUsd : null;
-		const meta: CallMeta = {
-			...base,
-			servedModel: null,
-			usage,
-			costUsd: reportedCost ?? estimateCostUsd(usage, pricing[request.model]),
-			latencyMs,
-			requestId: null,
-			stopReason: null,
-			error: info,
-		};
-		return {
-			ok: false,
-			meta,
-			error: info,
-			requestError: error instanceof ProviderRequestError ? error : null,
-			outputError: error instanceof ProviderOutputError ? error : null,
-		};
-	}
 }
 
 /** The architect's label list as the map the puzzle file keeps, keyed by glyph. */
@@ -186,16 +84,19 @@ export function snapshotConfig(
 			architect: config.roles.architect.model,
 			solver: config.roles.solver.model,
 			judge: config.roles.judge.model,
+			clues: config.roles.clues.model,
 		},
 		promptVersions: {
 			architect: config.roles.architect.promptVersion,
 			solver: config.roles.solver.promptVersion,
 			judge: config.roles.judge.promptVersion,
+			clues: config.roles.clues.promptVersion,
 		},
 		effort: {
 			architect: config.roles.architect.effort,
 			solver: config.roles.solver.effort,
 			judge: config.roles.judge.effort,
+			clues: config.roles.clues.effort,
 		},
 		judgeMode: config.roles.judge.mode,
 		maxAttempts: config.maxAttempts,
@@ -226,16 +127,18 @@ export function snapshotConfig(
 
 export function summarizeAttempts(
 	attempts: readonly AttemptRecord[],
+	clues: ClueWriting | null = null,
 ): GenerationSummary {
 	const accepted =
 		attempts.find((attempt) => attempt.decision === "accepted") ?? null;
 	const last = attempts[attempts.length - 1] ?? null;
-	const usage = attempts.reduce(
-		(sum, attempt) => addUsage(sum, attempt.usage),
+	const spent = clues ? [...attempts, clues] : attempts;
+	const usage = spent.reduce(
+		(sum, part) => addUsage(sum, part.usage),
 		EMPTY_USAGE,
 	);
-	const costUsd = attempts.reduce<number | null>(
-		(sum, attempt) => addCost(sum, attempt.costUsd),
+	const costUsd = spent.reduce<number | null>(
+		(sum, part) => addCost(sum, part.costUsd),
 		0,
 	);
 	return {
@@ -246,7 +149,7 @@ export function summarizeAttempts(
 		judgeInvoked: attempts.some((attempt) => attempt.judgeOutput !== null),
 		usage,
 		costUsd,
-		latencyMs: attempts.reduce((sum, attempt) => sum + attempt.latencyMs, 0),
+		latencyMs: spent.reduce((sum, part) => sum + part.latencyMs, 0),
 	};
 }
 
@@ -309,7 +212,9 @@ export interface GeneratePuzzleInput {
 /**
  * Runs the architect -> validation -> blind solver -> reconciliation ->
  * (judge) -> scoring loop for one puzzle id, with feedback-driven retries up
- * to `config.maxAttempts`. Never returns a puzzle that was not accepted.
+ * to `config.maxAttempts`, then writes the accepted puzzle's clues: only then,
+ * so the solver and the judge never see one. Never returns a puzzle that was
+ * not accepted or has no clues.
  */
 export async function generatePuzzle(
 	deps: PipelineDeps,
@@ -321,6 +226,8 @@ export async function generatePuzzle(
 	const priorAttempts: PriorAttempt[] = [];
 	const label = `[${String(input.id).padStart(3, "0")}]`;
 	let fatal = false;
+	let clues: ClueWriting | null = null;
+	let clueReasons: string[] = [];
 
 	for (
 		let attemptNumber = 1;
@@ -522,14 +429,30 @@ export async function generatePuzzle(
 					editorialNotes: buildEditorialNotes(record),
 				},
 			};
+			const written = await writeClues(
+				deps,
+				puzzle,
+				groups.map(({ difficulty }) => ({ difficulty })),
+				config.commission?.theme?.name ?? null,
+			);
+			clues = written.writing;
+			if (!written.ok) {
+				fatal = written.fatal;
+				clueReasons = written.reasons.map((reason) => `clues: ${reason}`);
+				break;
+			}
+			puzzle.groups = groups.map((group) =>
+				withClue(group, written.clues.get(group.difficulty) as string),
+			);
 			const meta: PuzzleGenerationMeta = {
 				id: input.id,
 				createdAt: now().toISOString(),
 				runId: input.runId,
 				pipelineVersion: PIPELINE_VERSION,
 				config: snapshotConfig(config, prompts),
-				summary: summarizeAttempts(attempts),
+				summary: summarizeAttempts(attempts, clues),
 				attempts,
+				clues,
 			};
 			return { ok: true, id: input.id, puzzle, meta };
 		}
@@ -558,15 +481,23 @@ export async function generatePuzzle(
 
 	const failure: PuzzleFailure = {
 		id: input.id,
-		reason: fatal ? "fatal-provider-error" : "max-attempts-exhausted",
+		reason: fatal
+			? "fatal-provider-error"
+			: clues
+				? "clues-not-written"
+				: "max-attempts-exhausted",
 		fatal,
-		rejectionReasons: attempts.flatMap((attempt) =>
-			attempt.rejectionReasons.map(
-				(reason) => `attempt ${attempt.attempt}: ${reason}`,
+		rejectionReasons: [
+			...attempts.flatMap((attempt) =>
+				attempt.rejectionReasons.map(
+					(reason) => `attempt ${attempt.attempt}: ${reason}`,
+				),
 			),
-		),
-		summary: summarizeAttempts(attempts),
+			...clueReasons,
+		],
+		summary: summarizeAttempts(attempts, clues),
 		attempts,
+		clues,
 	};
 	logger.error(
 		`${label} failed after ${attempts.length} attempt(s): ${failure.reason}`,

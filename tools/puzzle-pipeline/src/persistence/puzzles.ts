@@ -3,11 +3,17 @@ import {
 	mkdir,
 	readdir,
 	readFile,
+	rename,
 	rm,
 	writeFile,
 } from "node:fs/promises";
 import path from "node:path";
-import { type Puzzle, PuzzleSchema } from "../schema/puzzle.js";
+import {
+	type Difficulty,
+	type Puzzle,
+	type PuzzleGroup,
+	PuzzleSchema,
+} from "../schema/puzzle.js";
 
 /** Ids 900-999 are the app's development placeholders: never read as published, never generated. */
 export const PLACEHOLDER_ID_MIN = 900;
@@ -131,8 +137,8 @@ export function toJsonText(data: unknown): string {
 
 /**
  * Creates a file in one step and fails with `EEXIST` when the name is taken:
- * the pipeline has no write that can replace an existing file (`link` refuses
- * where `rename` would overwrite).
+ * a run that adds puzzles has no write that can replace an existing file (`link`
+ * refuses where `rename` would overwrite).
  */
 export async function createJsonFile(
 	filePath: string,
@@ -143,6 +149,49 @@ export async function createJsonFile(
 	await writeFile(temporary, toJsonText(data), "utf8");
 	try {
 		await link(temporary, filePath);
+	} finally {
+		await rm(temporary, { force: true });
+	}
+}
+
+/** A group with its clue after the category, where the app documents it, replacing the one it had. */
+export function withClue<T extends { category: string }>(
+	group: T,
+	clue: string,
+): T & { clue: string } {
+	return Object.fromEntries(
+		Object.entries(group)
+			.filter(([key]) => key !== "clue")
+			.flatMap((entry) =>
+				entry[0] === "category" ? [entry, ["clue", clue]] : [entry],
+			),
+	) as T & { clue: string };
+}
+
+/**
+ * Puts clues into a puzzle file that is already there and leaves every other
+ * character of it as it was. `text` is what the caller read the file as: when
+ * it says something else by now, nothing is written.
+ */
+export async function writeCluesToFile(
+	filePath: string,
+	text: string,
+	clues: ReadonlyMap<Difficulty, string>,
+): Promise<void> {
+	const puzzle = JSON.parse(text) as { groups: PuzzleGroup[] };
+	const groups = puzzle.groups.map((group) => {
+		const clue = clues.get(group.difficulty);
+		return clue === undefined ? group : withClue(group, clue);
+	});
+	const temporary = `${filePath}.${process.pid}.tmp`;
+	await writeFile(temporary, toJsonText({ ...puzzle, groups }), "utf8");
+	try {
+		if ((await readFile(filePath, "utf8")) !== text) {
+			throw new Error(
+				`${filePath} changed meanwhile; its clues were not written.`,
+			);
+		}
+		await rename(temporary, filePath);
 	} finally {
 		await rm(temporary, { force: true });
 	}

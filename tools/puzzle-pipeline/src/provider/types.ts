@@ -1,6 +1,6 @@
 import type { z } from "zod";
 
-export type ProviderRole = "architect" | "solver" | "judge";
+export type ProviderRole = "architect" | "solver" | "judge" | "clues";
 export type Effort = "low" | "medium" | "high" | "xhigh" | "max";
 
 export interface ProviderMessage {

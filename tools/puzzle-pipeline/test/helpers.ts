@@ -15,7 +15,13 @@ import {
 	SAMPLE_ARCHITECT_OUTPUT,
 } from "../src/provider/fixtures.js";
 import type { StructuredCompletionProvider } from "../src/provider/types.js";
-import type { ArchitectOutput, Group, Puzzle } from "../src/schema/puzzle.js";
+import {
+	type ArchitectOutput,
+	DIFFICULTIES,
+	type Difficulty,
+	type Group,
+	type Puzzle,
+} from "../src/schema/puzzle.js";
 import type { SolverGroup, SolverOutput } from "../src/schema/solver.js";
 import { loadPictogramCoverage } from "../src/validation/pictograms.js";
 import type { UsedContent } from "../src/validation/repeats.js";
@@ -135,6 +141,16 @@ export function testDeps(
 
 export function cloneCandidate(): ArchitectOutput {
 	return structuredClone(SAMPLE_ARCHITECT_OUTPUT);
+}
+
+/** One harmless clue per group, as the clue writer returns them. */
+export function sampleClues(
+	overrides: Partial<Record<Difficulty, string>> = {},
+): { difficulty: Difficulty; clue: string }[] {
+	return DIFFICULTIES.map((difficulty) => ({
+		difficulty,
+		clue: overrides[difficulty] ?? `Míralas con calma, ${difficulty}.`,
+	}));
 }
 
 export function groupWords(

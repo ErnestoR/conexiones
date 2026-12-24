@@ -17,6 +17,9 @@ export const MOTION = {
 /** How long a submitted guess bounces before its result shows. */
 export const BOUNCE_TOTAL_MS = MOTION.bounceStep * 3 + MOTION.bounce;
 
+/** A second tap this soon after a tip is a double tap, not a wish for the next one. */
+export const TIP_GUARD_MS = 600;
+
 /** Id given to every FLIP move so an interrupted move can be continued. */
 export const FLIP_ID = "flip";
 

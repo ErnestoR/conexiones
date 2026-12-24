@@ -1,5 +1,9 @@
 import path from "node:path";
-import type { PuzzleGenerationMeta, RunLog } from "../pipeline/types.js";
+import type {
+	ClueRunLog,
+	PuzzleGenerationMeta,
+	RunLog,
+} from "../pipeline/types.js";
 import {
 	createJsonFile,
 	formatPuzzleId,
@@ -41,7 +45,7 @@ export async function writePuzzleMeta(
 
 export async function writeRunLog(
 	generationDir: string,
-	run: RunLog,
+	run: RunLog | ClueRunLog,
 ): Promise<string> {
 	const filePath = runLogPath(generationDir, run.runId);
 	await createJsonFile(filePath, run);

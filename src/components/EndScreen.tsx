@@ -6,6 +6,7 @@ import {
 	type Puzzle,
 } from "~/data/schema";
 import type { Stats } from "~/game/storage";
+import { tipsUsed } from "~/game/tips";
 import { DifficultyIndicator } from "./DifficultyIndicator";
 import { DIFFICULTY_CLASSES } from "./levels";
 import { SoundSwitch } from "./SoundSwitch";
@@ -14,6 +15,8 @@ import { ThemeMark } from "./ThemeMark";
 interface EndScreenProps {
 	won: boolean;
 	mistakes: number;
+	/** Tips used in the game. */
+	tips: number;
 	puzzle: Pick<Puzzle, "id" | "difficulty" | "tiles" | "theme">;
 	rows: readonly (readonly Difficulty[])[];
 	/** All four groups, easiest first, with their explanations. */
@@ -72,6 +75,7 @@ const outline =
 export function EndScreen({
 	won,
 	mistakes,
+	tips,
 	puzzle,
 	rows,
 	groups,
@@ -109,6 +113,11 @@ export function EndScreen({
 					{puzzle.theme ? <ThemeMark showLabel theme={puzzle.theme} /> : null}
 				</p>
 				<ResultGrid rows={rows} />
+				{tips > 0 ? (
+					<p className="mt-3 text-sm text-stone-600 dark:text-stone-400">
+						{tipsUsed(tips)}
+					</p>
+				) : null}
 
 				{stats ? (
 					<dl className="mt-5 grid grid-cols-4 gap-2 text-center">

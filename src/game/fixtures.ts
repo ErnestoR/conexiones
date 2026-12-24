@@ -28,6 +28,7 @@ export const testPuzzle: Puzzle = {
 		{
 			difficulty: "yellow",
 			category: "Frutas",
+			clue: "Se antojan con chile y limón.",
 			mechanic: "categoría directa",
 			words: ["Manzana", "Pera", "Uva", "Mango"],
 			explanation: "Todas son frutas.",
@@ -35,6 +36,7 @@ export const testPuzzle: Puzzle = {
 		{
 			difficulty: "green",
 			category: "Colores",
+			clue: "Salen de una caja de crayones.",
 			mechanic: "categoría directa",
 			words: ["Rojo", "Verde", "Azul", "Negro"],
 			explanation: "Todos son colores.",
@@ -42,6 +44,7 @@ export const testPuzzle: Puzzle = {
 		{
 			difficulty: "blue",
 			category: "Planetas",
+			clue: "Dan vueltas sin marearse.",
 			mechanic: "categoría directa",
 			words: ["Marte", "Venus", "Tierra", "Júpiter"],
 			explanation: "Todos son planetas.",
@@ -49,6 +52,7 @@ export const testPuzzle: Puzzle = {
 		{
 			difficulty: "purple",
 			category: "Metales",
+			clue: "El imán y el joyero saben de esto.",
 			mechanic: "categoría directa",
 			words: ["Oro", "Plata", "Cobre", "Hierro"],
 			explanation: "Todos son metales.",
@@ -99,6 +103,7 @@ export const pictogramPuzzle: PictogramPuzzle = {
 		{
 			difficulty: "yellow",
 			category: "Frutas",
+			clue: "Se antojan con chile y limón.",
 			mechanic: "categoría directa",
 			words: ["🍎", "🍌", "🍇", "🍓"],
 			explanation: "Todas son frutas.",
@@ -106,6 +111,7 @@ export const pictogramPuzzle: PictogramPuzzle = {
 		{
 			difficulty: "green",
 			category: "Mascotas",
+			clue: "Te reciben cuando llegas a casa.",
 			mechanic: "categoría directa",
 			words: ["🐶", "🐱", "🐭", "🐰"],
 			explanation: "Animales que viven en casa.",
@@ -113,6 +119,7 @@ export const pictogramPuzzle: PictogramPuzzle = {
 		{
 			difficulty: "blue",
 			category: "Para viajar",
+			clue: "Te llevan lejos sin que camines.",
 			mechanic: "categoría directa",
 			words: ["🚗", "🚲", "🚀", "⛵"],
 			explanation: "Vehículos de tierra, aire y mar.",
@@ -120,6 +127,7 @@ export const pictogramPuzzle: PictogramPuzzle = {
 		{
 			difficulty: "purple",
 			category: "Instrumentos",
+			clue: "Sin ellos no hay fiesta con banda.",
 			mechanic: "categoría directa",
 			words: ["🎸", "🎹", "🥁", "🎺"],
 			explanation: "Instrumentos musicales.",

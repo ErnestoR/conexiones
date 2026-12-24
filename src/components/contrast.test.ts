@@ -3,7 +3,9 @@ import { createRequire } from "node:module";
 import { describe, expect, it } from "vitest";
 import { DIFFICULTY_TIERS } from "~/data/schema";
 import { THEME_IDS, THEMES } from "~/data/themes";
+import { SECONDARY_CLASS } from "./Controls";
 import { PICTOGRAM_CLASS, TIER_CLASSES, UNLIT_CLASS } from "./difficulty";
+import { TIP_DISC_CLASS, tileClasses } from "./Tile";
 import { type Mode, PLAIN_ROW, type RowState, rowWash } from "./theme";
 
 /** WCAG 1.4.11: icons and marks against what is painted behind them. */
@@ -56,8 +58,17 @@ function tailwind(name: string): Color {
 	].map((channel) => Math.min(1, Math.max(0, channel))) as Color;
 }
 
-/** The color some classes give in a mode: `bg-red-600 dark:bg-red-400` is red-400 in dark mode, and in both without a `dark:`. */
-function classColor(classes: string, mode: Mode, prefix = ""): Color {
+/**
+ * The color some classes give in a mode: `bg-red-600 dark:bg-red-400` is red-400
+ * in dark mode, and in both without a `dark:`. `property` picks one when the
+ * classes color several things.
+ */
+function classColor(
+	classes: string,
+	mode: Mode,
+	prefix = "",
+	property = "bg|text|border",
+): Color {
 	const color = (variant: string) =>
 		classes
 			.split(" ")
@@ -65,7 +76,7 @@ function classColor(classes: string, mode: Mode, prefix = ""): Color {
 				(token) =>
 					token.match(
 						new RegExp(
-							`^${variant}${prefix}(?:bg|text|border)-([a-z]+-\\d+|\\[#[0-9a-f]{6}\\])$`,
+							`^${variant}${prefix}(?:${property})-([a-z]+-\\d+|\\[#[0-9a-f]{6}\\])$`,
 						),
 					)?.[1],
 			)
@@ -133,5 +144,29 @@ describe.each(MODES)("in %s mode, at least 3:1", (mode) => {
 
 	it("the pictogram icon", () => {
 		expectReadable("the icon", classColor(PICTOGRAM_CLASS, mode), rows);
+	});
+
+	it("the pair a tip marks, selected or not", () => {
+		for (const selected of [false, true]) {
+			const tile = tileClasses(selected, false);
+			expectReadable("the dashed line", classColor(tile, mode, "", "text"), [
+				[`a tile, selected: ${selected}`, classColor(tile, mode, "", "bg")],
+			]);
+		}
+		const disc = classColor(TIP_DISC_CLASS, mode, "", "bg");
+		expectReadable("the bulb", classColor(TIP_DISC_CLASS, mode, "", "text"), [
+			["its disc", disc],
+		]);
+		expectReadable("the disc", disc, [
+			["its ring", classColor(TIP_DISC_CLASS, mode, "", "ring")],
+		]);
+	});
+
+	it("the outlined buttons, `Pista` among them", () => {
+		const border = classColor(SECONDARY_CLASS, mode, "", "border");
+		expectReadable("the border", border, [
+			["the page", classColor(PAGE, mode)],
+			["a hovered button", classColor(SECONDARY_CLASS, mode, "hover:", "bg")],
+		]);
 	});
 });

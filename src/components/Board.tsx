@@ -15,6 +15,8 @@ interface BoardProps {
 	/** Glyph names of a pictogram puzzle, which turn every tile into a glyph; null on a text puzzle. */
 	labels: Readonly<Record<string, string>> | null;
 	selected: readonly string[];
+	/** The two tiles a tip marks, if any. */
+	hinted: readonly string[];
 	shaking: readonly string[];
 	/** Tiles bouncing after `Enviar`, in selection order; the index sets the delay. */
 	bouncing: readonly string[];
@@ -33,6 +35,7 @@ export function Board({
 	words,
 	labels,
 	selected,
+	hinted,
 	shaking,
 	bouncing,
 	disabled,
@@ -117,6 +120,7 @@ export function Board({
 							bounceIndex === -1 ? null : bounceIndex * MOTION.bounceStep
 						}
 						disabled={disabled}
+						hinted={hinted.includes(word)}
 						key={word}
 						label={labels ? (labels[word] ?? word) : null}
 						onToggle={onToggle}

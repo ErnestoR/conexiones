@@ -1,5 +1,7 @@
 import { type CSSProperties, useEffect, useRef } from "react";
 import { MOTION } from "./motion";
+import { TipIcon } from "./TipIcon";
+import { PAIR_TIP_ID } from "./TipList";
 import { useReducedMotion } from "./useReducedMotion";
 import { measureEntry } from "./wordWidth";
 
@@ -8,6 +10,8 @@ interface TileProps {
 	/** Spanish name of the glyph on a pictogram tile, its accessible name; null on a text tile, which is named by its word. */
 	label: string | null;
 	selected: boolean;
+	/** One of the two tiles a tip marks. */
+	hinted: boolean;
 	shaking: boolean;
 	/** Delay of this tile's bounce after `Enviar`, or null when it is not bouncing. */
 	bounceDelay: number | null;
@@ -55,6 +59,27 @@ export function TileFace({
 	);
 }
 
+/** The bulb's disc on a marked tile; its ring, in the page's color, sets it off from any tile. */
+export const TIP_DISC_CLASS =
+	"bg-stone-900 text-stone-50 ring-stone-50 dark:bg-stone-100 dark:text-stone-900 dark:ring-stone-900";
+
+/** Marks a tile of the pair: a dashed line inside its edge, in the text color, and a bulb on its corner. Selecting the tile keeps both. */
+function TipMark() {
+	return (
+		<span
+			aria-hidden="true"
+			className="pointer-events-none absolute inset-0 rounded-lg border-2 border-dashed border-current"
+			data-tip-mark
+		>
+			<span
+				className={`absolute -top-2.5 -right-2 flex size-4.5 items-center justify-center rounded-full ring-2 ${TIP_DISC_CLASS}`}
+			>
+				<TipIcon className="size-3" />
+			</span>
+		</span>
+	);
+}
+
 const SELECT_POP: Keyframe[] = [
 	{ transform: "scale(1)" },
 	{ transform: "scale(1.06)", offset: 0.4 },
@@ -78,6 +103,7 @@ export function Tile({
 	word,
 	label,
 	selected,
+	hinted,
 	shaking,
 	bounceDelay,
 	disabled,
@@ -115,11 +141,12 @@ export function Tile({
 
 	return (
 		<button
+			aria-describedby={hinted ? PAIR_TIP_ID : undefined}
 			aria-label={label ?? undefined}
 			aria-pressed={selected}
 			className={`${tileClasses(selected, pictogram)} transition-transform duration-150 active:scale-95 motion-reduce:transition-none motion-reduce:active:scale-100 ${
 				selected ? "" : "hover:bg-stone-300 dark:hover:bg-stone-600"
-			}`}
+			} ${hinted ? "relative z-10" : ""}`}
 			data-word={word}
 			disabled={disabled}
 			onClick={() => onToggle(word)}
@@ -127,6 +154,7 @@ export function Tile({
 			type="button"
 		>
 			<TileFace pictogram={pictogram} word={word} />
+			{hinted ? <TipMark /> : null}
 		</button>
 	);
 }

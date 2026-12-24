@@ -8,6 +8,7 @@ Juega en <https://ernestor.github.io/conexiones/>.
 
 - Toca cuatro palabras y pulsa **Enviar**. Si forman un grupo, se agrupan en una barra de color.
 - Tienes cuatro errores. Si tres de cuatro palabras son correctas verás **¡Casi!**.
+- Si te atoras, pulsa **Pista**. Hay tres por partida y cada una dice más: una idea, dos palabras que van juntas y el nombre de un grupo. No cuentan como errores; al final y al compartir se ve cuántas usaste.
 - Los colores indican la dificultad: amarillo (fácil), verde, azul y morado (difícil).
 - En **Archivo** están todos los rompecabezas anteriores y un botón **Aleatorio**.
 - Al ganar se oye estallar un cañón de confeti y después una melodía corta. El botón del altavoz, junto a **¿Cómo se juega?** y en la pantalla final, apaga o enciende el sonido.

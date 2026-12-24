@@ -4,6 +4,7 @@ import {
 	type Puzzle,
 	TIER_NAMES,
 } from "~/data/schema";
+import { tipsUsed } from "./tips";
 
 export const SITE_URL = "https://ernestor.github.io/conexiones/";
 
@@ -15,16 +16,23 @@ export function emojiGrid(rows: readonly (readonly Difficulty[])[]): string {
 		.join("\n");
 }
 
-/** `Conexiones #id`, with `· Pictogramas` on a pictogram puzzle, the tier, one emoji row per guess, the site URL. */
+/** `Conexiones #id`, with `· Pictogramas` on a pictogram puzzle, the tier, how many tips were used, if any, one emoji row per guess, the site URL. */
 export function shareText(
 	puzzle: Pick<Puzzle, "id" | "difficulty" | "tiles">,
 	rows: readonly (readonly Difficulty[])[],
+	tips: number,
 ): string {
 	const header =
 		puzzle.tiles === "pictogram"
 			? `Conexiones #${puzzle.id} · Pictogramas`
 			: `Conexiones #${puzzle.id}`;
-	return `${header}\nDificultad: ${TIER_NAMES[puzzle.difficulty]}\n${emojiGrid(rows)}\n${SITE_URL}`;
+	return [
+		header,
+		`Dificultad: ${TIER_NAMES[puzzle.difficulty]}`,
+		...(tips > 0 ? [tipsUsed(tips)] : []),
+		emojiGrid(rows),
+		SITE_URL,
+	].join("\n");
 }
 
 export type ShareResult = "shared" | "copied" | "failed";
