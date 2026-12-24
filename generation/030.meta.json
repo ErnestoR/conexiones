@@ -1,0 +1,613 @@
+{
+	"id": 30,
+	"createdAt": "2026-12-24T06:14:23.081Z",
+	"runId": "2026-12-24T06-12-27Z-9ejt",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": {
+			"text": "New Year's Eve and New Year's Day as they are lived in Mexico: the countdown, midnight rituals and superstitions, resolutions, the dinner and the toast, parties, the calendar and the passing of time, and the songs and sayings that see the old year out.",
+			"theme": "ano-nuevo",
+			"date": "2027-01-01",
+			"promptVersion": "v1",
+			"promptSha256": "89e2e62e7fa1550d5d1eb290d902642c0bef008808934f7358f926ab76ba84be"
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 90.6,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 13536,
+			"cacheReadInputTokens": 11451,
+			"cacheCreationInputTokens": 12713
+		},
+		"costUsd": 0.374746,
+		"latencyMs": 115735
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T06:12:27.330Z",
+			"finishedAt": "2026-12-24T06:14:10.256Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 9500,
+					"cacheReadInputTokens": 4782,
+					"cacheCreationInputTokens": 4398
+				},
+				"costUsd": 0.226148,
+				"latencyMs": 80034,
+				"requestId": "d770898d-7b48-4331-b606-8b41958961da",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"Fiscal",
+					"Chiva",
+					"Pestañas",
+					"Uvas",
+					"Borrego",
+					"Escolar",
+					"Yegua",
+					"Cuetes",
+					"Suegra",
+					"Calzones",
+					"Sabático",
+					"Burra",
+					"Naves",
+					"Bisiesto",
+					"Maleta",
+					"Calorías"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Según la tradición, atraen amor, dinero, viajes o deseos",
+						"mechanic": "Categoría semántica: objetos de los rituales de la buena suerte",
+						"words": [
+							"Uvas",
+							"Calzones",
+							"Maleta",
+							"Borrego"
+						],
+						"explanation": "Las uvas son para pedir deseos; los calzones de color, para el amor (rojos) o el dinero (amarillos); la maleta se saca a pasear para que haya viajes, y el borrego de la abundancia trae «lana»."
+					},
+					{
+						"difficulty": "green",
+						"category": "Me los dejó el año viejo, según la canción",
+						"mechanic": "Referencia cultural: letra de una canción popular",
+						"words": [
+							"Chiva",
+							"Burra",
+							"Yegua",
+							"Suegra"
+						],
+						"explanation": "En «El año viejo», que popularizó Tony Camargo, el año que se va deja una chiva, una burra negra, una yegua blanca y una buena suegra."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Año ___",
+						"mechanic": "Completar la expresión con una palabra anterior",
+						"words": [
+							"Bisiesto",
+							"Escolar",
+							"Fiscal",
+							"Sabático"
+						],
+						"explanation": "No todos los años son iguales: hay año bisiesto, año escolar, año fiscal y año sabático."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Quemar ___ (con o sin fuego)",
+						"mechanic": "Expresiones con distintos sentidos del mismo verbo",
+						"words": [
+							"Cuetes",
+							"Calorías",
+							"Pestañas",
+							"Naves"
+						],
+						"explanation": "Se queman cuetes en la fiesta, calorías al hacer ejercicio, las pestañas al estudiar de noche y las naves cuando ya no hay marcha atrás."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Animales",
+						"words": [
+							"Chiva",
+							"Burra",
+							"Yegua",
+							"Borrego"
+						],
+						"type": "false-group",
+						"explanation": "Son cuatro animales de verdad, pero juntarlos deja a Suegra sin grupo: solo cabe en la canción, que necesita a Chiva, Burra y Yegua. El Borrego no aparece en la letra; es el amuleto de la «lana»."
+					},
+					{
+						"apparentCategory": "Lo que no falta a la medianoche",
+						"words": [
+							"Uvas",
+							"Calzones",
+							"Maleta",
+							"Cuetes"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro acompañan las doce campanadas, pero los Cuetes son festejo y no un ritual para atraer amor, dinero, viajes o deseos. Además, sin ellos el grupo de «quemar» se queda con tres."
+					},
+					{
+						"apparentCategory": "Personas",
+						"words": [
+							"Suegra",
+							"Fiscal",
+							"Escolar"
+						],
+						"type": "near-miss",
+						"explanation": "Una suegra, un fiscal y un escolar son personas, pero no hay una cuarta. Fiscal y Escolar completan «Año ___» y Suegra sale en la canción."
+					},
+					{
+						"apparentCategory": "Planes de viaje",
+						"words": [
+							"Maleta",
+							"Naves",
+							"Sabático"
+						],
+						"type": "near-miss",
+						"explanation": "La maleta, la nave y el sabático invitan a irse lejos, pero falta la cuarta palabra y cada una pertenece a un grupo distinto."
+					},
+					{
+						"apparentCategory": "Animal o amuleto",
+						"words": [
+							"Borrego"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece compañero de Chiva, Burra y Yegua, pero la canción no lo menciona y ya tiene sus cuatro. Va con los amuletos por el doble sentido de «lana»."
+					},
+					{
+						"apparentCategory": "Festejo de medianoche o algo que se quema",
+						"words": [
+							"Cuetes"
+						],
+						"type": "ambiguous",
+						"explanation": "Suenan a las doce, como los rituales, pero no se usan para atraer un deseo concreto. Su lugar está en la expresión «quemar cuetes»."
+					},
+					{
+						"apparentCategory": "Persona o tipo de año",
+						"words": [
+							"Fiscal"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser quien acusa en un juicio, pero aquí es adjetivo: año fiscal."
+					},
+					{
+						"apparentCategory": "Familia en la cena o personaje de canción",
+						"words": [
+							"Suegra"
+						],
+						"type": "ambiguous",
+						"explanation": "Hace pensar en los invitados a la cena, pero no hay más parientes en el tablero. Es el cuarto regalo del año viejo."
+					},
+					{
+						"apparentCategory": "Excesos de la cena o propósito de enero",
+						"words": [
+							"Calorías"
+						],
+						"type": "ambiguous",
+						"explanation": "Recuerda la cena y el propósito de bajar de peso, pero ninguna de esas ideas reúne cuatro palabras. Las calorías se queman."
+					},
+					{
+						"apparentCategory": "Vehículos o parte de un dicho",
+						"words": [
+							"Naves"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parecen barcos, coches o naves espaciales, pero hay que leerlas dentro de la expresión «quemar las naves»: decidirse sin marcha atrás."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "Se probó cada palabra contra las cuatro categorías. Suegra solo cabe en la canción, lo que obliga a reunir a Chiva, Burra y Yegua, y deja a Borrego con los amuletos. Bisiesto, Escolar, Fiscal y Sabático solo funcionan con «Año ___». Cuetes es el señuelo principal del grupo amarillo, pero no atrae amor, dinero, viajes ni deseos, y sin esa palabra «quemar» se queda en tres. Las dos trampas de cuatro se refuerzan: quien arma «medianoche» y «animales» descubre que Suegra se queda sin lugar. No se encontró ningún intercambio válido entre grupos. Del listado de palabras usadas solo se repite Maleta."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": [],
+				"warnings": []
+			},
+			"boardSeed": "conexiones:30:1",
+			"board": [
+				"Pestañas",
+				"Maleta",
+				"Borrego",
+				"Bisiesto",
+				"Calorías",
+				"Naves",
+				"Burra",
+				"Uvas",
+				"Sabático",
+				"Cuetes",
+				"Suegra",
+				"Fiscal",
+				"Calzones",
+				"Escolar",
+				"Chiva",
+				"Yegua"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1429,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 766
+				},
+				"costUsd": 0.035127,
+				"latencyMs": 11105,
+				"requestId": "6ab3b6d9-7b97-4772-adb7-eb43d52809bb",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"BISIESTO",
+							"SABÁTICO",
+							"FISCAL",
+							"ESCOLAR"
+						],
+						"category": "Año ___",
+						"explanation": "Todas completan una expresión fija con «año»: año bisiesto, año sabático, año fiscal, año escolar.",
+						"confidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"MALETA",
+							"BORREGO",
+							"UVAS",
+							"CALZONES"
+						],
+						"category": "Rituales y amuletos de Año Nuevo",
+						"explanation": "Sacar la maleta para viajar, regalar un borreguito para la abundancia, comer doce uvas y usar calzones rojos o amarillos.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"PESTAÑAS",
+							"CALORÍAS",
+							"NAVES",
+							"CUETES"
+						],
+						"category": "Cosas que se queman",
+						"explanation": "Quemarse las pestañas, quemar calorías, quemar las naves y quemar cuetes.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"CHIVA",
+							"BURRA",
+							"YEGUA",
+							"SUEGRA"
+						],
+						"category": "Lo que me dejó el año viejo (canción «El año viejo»)",
+						"explanation": "La letra popularizada por Tony Camargo dice: «me dejó una chiva, una burra negra, una yegua blanca y una buena suegra».",
+						"confidence": 0.99,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.98,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"BORREGO",
+							"BURRA",
+							"CHIVA",
+							"YEGUA"
+						],
+						"apparentCategory": "Animales de granja",
+						"whyRejected": "Deja a SUEGRA sin grupo: no es un ritual de Año Nuevo, no completa «año ___» ni se quema. BORREGO hace falta en los rituales."
+					},
+					{
+						"words": [
+							"CUETES",
+							"UVAS",
+							"MALETA",
+							"CALZONES"
+						],
+						"apparentCategory": "Cosas de la noche de Año Nuevo",
+						"whyRejected": "CUETES se necesita con «quemar»; sin él, ese grupo queda en tres. BORREGO completa los rituales."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "BORREGO",
+						"reason": "Como amuleto de Año Nuevo es una tradición sobre todo mexicana; en otros países puede no reconocerse."
+					},
+					{
+						"word": "CUETES",
+						"reason": "Grafía coloquial de «cohetes», muy natural en México y Centroamérica, menos en otras regiones."
+					}
+				],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Solución única y sólida. La expresión idiomática suele ser pronominal («quemarse las pestañas»), pero el verbo es el mismo. El grupo de la canción exige conocer la letra, aunque el tema de Año Nuevo ayuda."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "blue",
+						"category": "Año ___",
+						"solverCategory": "Año ___",
+						"solverConfidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Según la tradición, atraen amor, dinero, viajes o deseos",
+						"solverCategory": "Rituales y amuletos de Año Nuevo",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Quemar ___ (con o sin fuego)",
+						"solverCategory": "Cosas que se queman",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "green",
+						"category": "Me los dejó el año viejo, según la canción",
+						"solverCategory": "Lo que me dejó el año viejo (canción «El año viejo»)",
+						"solverConfidence": 0.99,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "obscure-word",
+						"difficulty": "yellow",
+						"words": [
+							"BORREGO"
+						],
+						"reason": "Como amuleto de Año Nuevo es una tradición sobre todo mexicana; en otros países puede no reconocerse."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"CUETES"
+						],
+						"reason": "Grafía coloquial de «cohetes», muy natural en México y Centroamérica, menos en otras regiones."
+					}
+				],
+				"solverConfidence": 0.98,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1346,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 6283
+				},
+				"costUsd": 0.077626,
+				"latencyMs": 11773,
+				"requestId": "38249b3e-ff32-45bb-96d6-9cc9389236c9",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 97,
+					"misdirectionQuality": 83,
+					"categoryOriginality": 87,
+					"difficultyProgression": 84,
+					"vocabularyAccessibility": 93
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups; the puzzle works as it stands and needs only optional polish.\n\nUniqueness: the partition is forced. SUEGRA fits only the song, which requires CHIVA, BURRA and YEGUA and sends BORREGO to the rituals. CUETES is needed by «Quemar ___», which otherwise has only three words. BISIESTO, ESCOLAR, FISCAL and SABÁTICO fit only «Año ___». No swap between groups holds.\n\nStrengths: the animal false group (CHIVA, BURRA, YEGUA, BORREGO) is excellent and fair, and the midnight set (UVAS, CALZONES, MALETA, CUETES) is a convincing second trap. The four groups take distinct angles: rituals, song lyric, calendar expressions and a verb with shifting senses. The song lyric is quoted accurately.\n\nOptional polish:\n1. Yellow title: «atraen amor, dinero, viajes o deseos» is slightly off, because UVAS are for making wishes, not attracting them. Something like «Rituales para pedir amor, dinero, viajes o deseos» reads more naturally and still excludes CUETES.\n2. Purple: the idioms normally take an article or a pronoun («quemar las naves», «quemarse las pestañas»), while «quemar calorías» and «quemar cuetes» do not. The explanation should give the full forms. A title such as «Se queman, con o sin fuego» would avoid the mismatch.\n3. Blue is the most direct group and may fall before yellow, as it did for the blind solver. This is acceptable at medium; swapping one obvious entry such as BISIESTO for a less immediate «año ___» would slow it, but only if uniqueness is preserved.\n4. The declared near-misses «Personas» (ESCOLAR is weak as a noun for a person) and «Planes de viaje» (SABÁTICO, NAVES) are thin. The two false groups carry the misdirection, so no change is required.\n\nBORREGO as an amulet and the spelling CUETES are markedly Mexican, but both suit a puzzle about New Year in Mexico and can be deduced from the other words."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 83,
+					"categoryOriginality": 87,
+					"difficultyProgression": 84,
+					"vocabularyAccessibility": 93
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 90.6,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 12275,
+				"cacheReadInputTokens": 9004,
+				"cacheCreationInputTokens": 11447
+			},
+			"costUsd": 0.338901,
+			"latencyMs": 102912
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1261,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1266
+					},
+					"costUsd": 0.035845,
+					"latencyMs": 12823,
+					"requestId": "6e56713c-b710-4e5a-bdbc-ba88301b5b97",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Hay quien les tiene fe para que los próximos doce meses pinten mejor."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Cada diciembre alguien las corea a todo pulmón y con mucha gratitud."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Les falta delante lo mismo que tú sumas cada vez que soplas las velitas."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Con el mismo verbo, unos acaban en humo y otros en sudor o desvelo."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1261,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1266
+		},
+		"costUsd": 0.035845,
+		"latencyMs": 12823
+	}
+}
