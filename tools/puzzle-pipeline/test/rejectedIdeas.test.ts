@@ -74,6 +74,14 @@ describe("pnpm reject-idea", () => {
 		});
 		expect(await readRejectedIdeas(dirs.generationDir)).toEqual([]);
 	});
+
+	it("refuses an idea without letters or digits, which would replace any other like it", async () => {
+		await expect(reject("___ 🐭!", "Muy vista.")).rejects.toMatchObject({
+			code: 2,
+			stderr: expect.stringContaining('"___ 🐭!" has no letters or digits'),
+		});
+		expect(await readRejectedIdeas(dirs.generationDir)).toEqual([]);
+	});
 });
 
 describe("the list", () => {

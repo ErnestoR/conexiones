@@ -5,6 +5,7 @@ import path from "node:path";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { type Logger, silentLogger } from "../src/logger.js";
 import { repoPath } from "../src/persistence/output.js";
+import { rejectedIdeasPath } from "../src/persistence/rejectedIdeas.js";
 import {
 	readPublishedSet,
 	swapPublishedSet,
@@ -262,6 +263,32 @@ describe("runReplaceAll", () => {
 		git(dirs, "restore", "puzzles", "generation");
 		git(dirs, "clean", "-qf", "puzzles", "generation");
 		expect(await publishedFiles(dirs)).toEqual(before);
+	});
+
+	it("swaps although an idea was turned down during the run, and the undo keeps that idea", async () => {
+		const dirs = await publishedRepo();
+		await writeFile(rejectedIdeasPath(dirs.generationDir), "[]\n");
+		git(dirs, "add", "-A");
+		git(dirs, "commit", "-q", "-m", "no rejected ideas yet");
+		const before = await publishedFiles(dirs);
+		const idea = { idea: "Echar la ___", reason: "No se dice en México." };
+		const list = `${JSON.stringify([idea], null, "\t")}\n`;
+		const result = await replace(
+			dirs,
+			architect((_, call) => {
+				writeFileSync(rejectedIdeasPath(dirs.generationDir), list);
+				return { output: fixtureVariant(call).candidate };
+			}),
+		);
+		expect(result).toMatchObject({ replaced: true });
+
+		// The undo the message suggests, as it is written there.
+		const undo = result.message.split("from the repo root: ")[1] ?? "exit 1";
+		execFileSync("sh", ["-c", undo], { cwd: dirs.root, stdio: "pipe" });
+		expect(await publishedFiles(dirs)).toEqual({
+			...before,
+			generation: { ...before.generation, "rejected-ideas.json": list },
+		});
 	});
 
 	it("leaves the old set alone on a shortfall and keeps what was accepted", async () => {

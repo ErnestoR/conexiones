@@ -164,7 +164,7 @@ They combine with `--difficulty`, `--tiles pictogram`, `--mock`, `--dry-run` and
 1. It says how many puzzles will go and asks. `--yes` skips the question; without a terminal and without `--yes` it refuses.
 2. It refuses while `puzzles/` or `generation/` has uncommitted changes, because git is what brings the old set back.
 3. It generates into `.staging/<run>/` (gitignored, `paths.staging`). The set being replaced still counts as earlier puzzles, so the new one does not repeat it.
-4. Only when all `--count` puzzles are accepted does it remove the old puzzles and their meta files and move the new ones in. Placeholders 900-999 and old run logs stay. To undo before publishing, from the repo root: `git restore puzzles generation && git clean -f puzzles generation`.
+4. Only when all `--count` puzzles are accepted does it remove the old puzzles and their meta files and move the new ones in. Placeholders 900-999 and old run logs stay. To undo before publishing, from the repo root: `git restore puzzles generation ':!generation/rejected-ideas.json' && git clean -f puzzles generation ':!generation/rejected-ideas.json'`, which keeps the [ideas rejected](#rejected-ideas) during the run.
 
 The batch runs to the end even when a puzzle fails. If any was not accepted, if an error or Ctrl-C cut the run short, or if the published files changed meanwhile, the old set stays as it was, the accepted puzzles stay in `.staging/<run>/`, and the command prints that path and exits non-zero. To go ahead with those anyway, from the repo root:
 
@@ -203,7 +203,7 @@ Only new candidates are checked; the committed puzzles stay valid. The blind sol
 pnpm reject-idea "<the category as it was written, or the idea in a few words>" "<what is wrong with it>"
 ```
 
-The same idea again gets the new reason. The architect of every kind of puzzle receives the list with the reasons, next to the used categories, and a run that is already going reads it again before each attempt. A category that is on the list, compared as above, is rejected as `[idea-rejected]`; close variants are up to the architect. `pnpm publish-puzzles` commits the list with the puzzles. It is public, so never write in it an answer of a puzzle that stays.
+The same idea again gets the new reason. It needs letters or digits, because that is what ideas are compared by. The architect of every kind of puzzle receives the list with the reasons, next to the used categories, and a run that is already going reads it again before each attempt. A category that is on the list, compared as above, is rejected as `[idea-rejected]`; close variants are up to the architect. `pnpm publish-puzzles` commits the list with the puzzles. It is public, so never write in it an answer of a puzzle that stays.
 
 ### Pictures by month
 

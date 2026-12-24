@@ -44,6 +44,12 @@ export async function addRejectedIdea(
 	generationDir: string,
 	added: RejectedIdea,
 ): Promise<void> {
+	// Categories are compared by their letters and digits: without any, all such ideas would be the same one.
+	if (categoryKey(added.idea) === "") {
+		throw new Error(
+			`"${added.idea}" has no letters or digits, so the generator could not recognize it. Write the idea in words.`,
+		);
+	}
 	const others = (await readRejectedIdeas(generationDir)).filter(
 		({ idea }) => categoryKey(idea) !== categoryKey(added.idea),
 	);

@@ -15,6 +15,12 @@ import { listMetaFiles, puzzleMetaPath, runLogPath } from "./metadata.js";
 import { type OutputDirs, repoPath } from "./output.js";
 import { listPuzzleFiles, toJsonText } from "./puzzles.js";
 
+/** What the undo commands cover. The rejected ideas are no part of a set, and one added during the run is in no commit yet. */
+const UNDO_PATHS = "puzzles generation ':!generation/rejected-ideas.json'";
+const RESTORE = `git restore ${UNDO_PATHS}`;
+/** From the repo root, brings the old set back after a swap. */
+export const UNDO_SWAP = `${RESTORE} && git clean -f ${UNDO_PATHS}`;
+
 /** What `--replace-all` takes out. Placeholders (900-999) and run logs are never part of it. */
 export interface PublishedSet {
 	puzzleIds: number[];
@@ -37,10 +43,12 @@ export async function readPublishedSet(
  * Why git could not bring the published set back if it were replaced now, or
  * null when it can: both folders match the last commit and git tracks every
  * file of the set (an ignored file would be lost without showing as a change).
+ * A change in `except` does not count.
  */
 export function unrecoverableReason(
 	dirs: OutputDirs,
 	published: PublishedSet,
+	except: readonly string[] = [],
 ): string | null {
 	const git = (args: string[]) =>
 		execFileSync("git", ["--no-optional-locks", ...args], {
@@ -56,6 +64,7 @@ export function unrecoverableReason(
 			"--",
 			dirs.puzzlesDir,
 			dirs.generationDir,
+			...except.map((file) => `:(exclude)${file}`),
 		]).trimEnd();
 		if (changes !== "") {
 			return `puzzles/ or generation/ has uncommitted changes:\n${changes}`;
@@ -133,7 +142,7 @@ export function swapPublishedSet(
 			}
 		} catch (undoError) {
 			throw new Error(
-				`Replacing the puzzles failed (${reason}) and so did undoing it. The new ones are in ${staged.root} or already in place; bring the old ones back from the repo root with: git restore puzzles generation`,
+				`Replacing the puzzles failed (${reason}) and so did undoing it. The new ones are in ${staged.root} or already in place; bring the old ones back from the repo root with: ${RESTORE}`,
 				{ cause: undoError },
 			);
 		}
