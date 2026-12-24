@@ -1,6 +1,6 @@
 # 15. Pictures may come back in another month
 
-2026-12-24 · [PR NN](https://github.com/ErnestoR/conexiones/pull/NN)
+2026-12-24 · [PR 38](https://github.com/ErnestoR/conexiones/pull/38)
 
 ## Decision
 
