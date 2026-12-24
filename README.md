@@ -41,9 +41,9 @@ Los rompecabezas viven en `puzzles/NNN.json`, un archivo por rompecabezas. `puzz
 
 ## Despliegue
 
-Cada push a `main` construye el sitio, lo prueba completo y lo publica en GitHub Pages con el flujo de trabajo en `.github/workflows/deploy.yml`. Si una prueba falla, no se publica y el sitio sigue como estaba. Si hay rompecabezas nuevos, les asigna sus días y guarda ese calendario en `main` con un commit.
+Los cambios llegan a `main` solo por pull request, también los del dueño. Al fusionar uno, GitHub construye el sitio, lo prueba completo y lo publica en GitHub Pages con el flujo de trabajo en `.github/workflows/deploy.yml`. Si una prueba falla, no se publica y el sitio sigue como estaba. Si hay rompecabezas nuevos, les asigna sus días y guarda ese calendario en `main` con otro pull request, que se fusiona solo.
 
-Para publicar aunque falle una prueba: en GitHub, **Actions → Deploy to GitHub Pages → Run workflow**, marca **Publish without the full tests** y confirma. Para reintentar un despliegue fallido, usa **Re-run all jobs**.
+Para publicar aunque falle una prueba: en GitHub, **Actions → Deploy to GitHub Pages → Run workflow**, marca **Publish without the full tests** y confirma. No fusiones nada hasta que termine: publicaría también ese cambio sin probarlo. Para reintentar un despliegue fallido, usa **Re-run all jobs**. Si el sitio ya se publicó y solo falló `record`, usa **Re-run failed jobs** antes de desplegar otra cosa: el otro botón construye de nuevo y puede cambiar los días de rompecabezas que ya están en el sitio.
 
 ## Licencias
 

@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { buildCommitMessage, planPublish } from "../src/cli/publish.js";
+import {
+	branchProblem,
+	buildCommitMessage,
+	planPublish,
+} from "../src/cli/publish.js";
 
 describe("buildCommitMessage", () => {
 	it("formats contiguous, scattered, single and metadata-only commits", () => {
@@ -21,6 +25,15 @@ describe("buildCommitMessage", () => {
 		expect(
 			buildCommitMessage({ changed: [1, 2, 3, 4, 5], deleted: [6, 7, 8] }),
 		).toBe("feat(puzzles): update puzzles 001-005, remove puzzles 006-008");
+	});
+});
+
+describe("branchProblem", () => {
+	it("refuses main and a detached HEAD, and no other branch", () => {
+		expect(branchProblem("main")).toContain("pull request");
+		expect(branchProblem("HEAD")).toContain("Detached HEAD");
+		expect(branchProblem("navidad")).toBeNull();
+		expect(branchProblem("fix/main-menu")).toBeNull();
 	});
 });
 

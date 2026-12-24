@@ -47,29 +47,66 @@ jobs:
       - id: deployment
         uses: actions/deploy-pages@v5
 
-  # Commits the schedule that was just deployed. Only after the deploy, so a
-  # failed one leaves no date behind and the next attempt picks a fresh one. If
-  # this job fails, re-run it before deploying anything else. A push made with
-  # the workflow's own token starts no new run.
+  # Records the schedule that was just deployed. Only after the deploy, so a
+  # failed one leaves no date behind and the next attempt picks a fresh one.
+  # main takes changes only through a pull request, from this job too: docs/adr/0011-main-takes-only-pull-requests.md.
+  # A merge made with the workflow's own token starts no new run.
   record:
     needs: [site, deploy]
     if: needs.site.outputs.rotation != ''
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      pull-requests: write
     steps:
       - uses: actions/checkout@v7
         with:
           ref: ${{ needs.site.outputs.commit }}
           fetch-depth: 0
-      - name: Record the schedule on main
+      # [skip ci]: the checks of a workflow's pull request wait for somebody to approve them.
+      - name: Record the schedule on main, through a pull request
         env:
+          BRANCH: schedule-${{ github.run_id }}
+          GH_TOKEN: ${{ github.token }}
           ROTATION: ${{ needs.site.outputs.rotation }}
+          TITLE: "chore(puzzles): schedule the new puzzles"
         run: |
           printf '%s\n' "$ROTATION" > puzzles/rotation.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore(puzzles): schedule the new puzzles" -- puzzles/rotation.json
+          git commit -m "$TITLE" -m "[skip ci]" -- puzzles/rotation.json
           git fetch origin main
           git rebase FETCH_HEAD
-          git push origin HEAD:main
+          # The commit comes from a job that runs npm packages, so only the days may get through.
+          changed=$(git diff --name-only --no-renames FETCH_HEAD HEAD)
+          case "$changed" in
+            puzzles/rotation.json) ;;
+            "")
+              echo "main already has these days."
+              # Closes the pull request of an earlier attempt too, if there is one.
+              git push origin --delete "refs/heads/$BRANCH" || true
+              exit 0
+              ;;
+            *)
+              echo "::error::Not recorded: the build named a commit that would change more than puzzles/rotation.json:" $changed
+              exit 1
+              ;;
+          esac
+          git push --force origin "HEAD:refs/heads/$BRANCH"
+          # A fork can have a branch of the same name; its pull request is not ours.
+          if [ -z "$(gh pr list --head "$BRANCH" --json number,isCrossRepository --jq '.[] | select(.isCrossRepository | not) | .number')" ]; then
+            gh pr create --base main --head "$BRANCH" --title "$TITLE" \
+              --body "The days that [this deploy]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID) gave to the new puzzles. It merges itself."
+          fi
+          # Just after a push, GitHub can answer "Base branch was modified. Review and try the merge again."
+          for pause in 5 10 20 0; do
+            if gh pr merge "$BRANCH" --squash --delete-branch --body ""; then exit 0; fi
+            sleep "$pause"
+          done
+          exit 1
+      # "Re-run failed jobs" records the days of the build that is live. "Re-run
+      # all jobs" builds again, and can move days that players already had.
+      - name: Say how to retry
+        if: failure()
+        run: |
+          echo '::error::The site is live, but main does not know the days of its new puzzles. Choose "Re-run failed jobs", not "Re-run all jobs", before anything else is deployed.'

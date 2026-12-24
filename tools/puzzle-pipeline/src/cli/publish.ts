@@ -6,7 +6,8 @@ const USAGE = `Usage: pnpm publish-puzzles [options]
 
 Stages new, changed and deleted files under puzzles/ and generation/, commits
 them with a message that lists the puzzle numbers, and pushes the current branch
-to the remote (never with --force). A deletion is what \`pnpm generate
+to the remote (never with --force). It refuses on main, which takes changes only
+through a pull request. A deletion is what \`pnpm generate
 --replace-all\` leaves behind when the new set is smaller than the old one.
 
 Options:
@@ -102,6 +103,17 @@ export function planPublish(porcelain: string): PublishPlan {
 	};
 }
 
+/** Why nothing can be published from this branch, or null. */
+export function branchProblem(branch: string): string | null {
+	if (branch === "HEAD") {
+		return "Detached HEAD: check out a branch before publishing.";
+	}
+	if (branch === "main") {
+		return "main takes changes only through a pull request. Run `git switch -c <name>`, which keeps your files, and publish again.";
+	}
+	return null;
+}
+
 function git(args: readonly string[], cwd: string): string {
 	return execFileSync("git", [...args], {
 		cwd,
@@ -125,8 +137,9 @@ function main(): number {
 	}
 	const repoRoot = git(["rev-parse", "--show-toplevel"], process.cwd()).trim();
 	const branch = git(["rev-parse", "--abbrev-ref", "HEAD"], repoRoot).trim();
-	if (branch === "HEAD") {
-		console.error("Detached HEAD: check out a branch before publishing.");
+	const problem = branchProblem(branch);
+	if (problem !== null) {
+		console.error(problem);
 		return 2;
 	}
 	const porcelain = git(
@@ -172,7 +185,7 @@ function main(): number {
 	console.log(
 		values["dry-run"]
 			? "Dry run: no git command was executed."
-			: `Pushed ${branch} to ${values.remote}. New puzzles get their days when main is deployed with them; an event puzzle has its own date.`,
+			: `Pushed ${branch} to ${values.remote}. Open a pull request and merge it: new puzzles get their days when main is deployed with them; an event puzzle has its own date.`,
 	);
 	return 0;
 }
