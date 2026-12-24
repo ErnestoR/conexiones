@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { rotation } from "~/data/puzzles";
+import { events, rotation } from "~/data/puzzles";
 import { type Group, type Puzzle, pictogramLabels } from "~/data/schema";
 import { dailyPuzzleId, dayNumber } from "~/game/daily";
 import {
@@ -41,6 +41,7 @@ import { HelpPanel } from "./HelpPanel";
 import { Mistakes } from "./Mistakes";
 import { BOUNCE_TOTAL_MS, MOTION } from "./motion";
 import { SoundSwitch } from "./SoundSwitch";
+import { ThemeMark } from "./ThemeMark";
 import { Toast } from "./Toast";
 import { useReducedMotion } from "./useReducedMotion";
 import { openWinSound, playsWinSound, type WinSound } from "./winSound";
@@ -112,7 +113,7 @@ export function Game({ puzzle, heading }: GameProps) {
 	// on the local date).
 	useEffect(() => {
 		dailyDay.current =
-			puzzle.id === dailyPuzzleId(rotation) ? dayNumber() : null;
+			puzzle.id === dailyPuzzleId(rotation, events) ? dayNumber() : null;
 		const saved = loadGame(puzzle.id);
 		// Another puzzle's save is ignored whole, `recorded` included: this game still has to count.
 		if (saved && savedGameFits(puzzle, saved)) {
@@ -321,6 +322,7 @@ export function Game({ puzzle, heading }: GameProps) {
 						tier={puzzle.difficulty}
 						tiles={puzzle.tiles}
 					/>
+					{puzzle.theme ? <ThemeMark showLabel theme={puzzle.theme} /> : null}
 				</div>
 				<p className="text-sm text-stone-600 dark:text-stone-400">
 					Forma cuatro grupos de cuatro {labels ? "pictogramas" : "palabras"}.

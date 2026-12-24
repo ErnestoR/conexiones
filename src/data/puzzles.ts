@@ -1,3 +1,4 @@
+import { eventDays } from "~/game/daily";
 import rotationFile from "../../puzzles/rotation.json";
 import { playableRotation, rotationSchema } from "./rotation";
 import { type Puzzle, playablePuzzles, puzzleSchema } from "./schema";
@@ -17,8 +18,10 @@ export const puzzles: readonly Puzzle[] = playablePuzzles(
 		.map((path) => puzzleSchema.parse(files[path])),
 );
 
-/** Which puzzle is each day's; ask it with `dailyPuzzleId`. */
+/** Which puzzle is each day's, except on the days of `events`; ask both with `dailyPuzzleId`. */
 export const rotation = playableRotation(
 	rotationSchema.parse(rotationFile),
-	puzzles.map((puzzle) => puzzle.id),
+	puzzles.filter((puzzle) => !puzzle.theme).map((puzzle) => puzzle.id),
 );
+
+export const events = eventDays(puzzles);

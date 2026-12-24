@@ -150,7 +150,8 @@ export async function createJsonFile(
 
 /**
  * Writes `puzzles/NNN.json` with keys in the order the app documents. A text
- * puzzle carries neither `tiles` nor `labels`, so existing files keep their shape.
+ * puzzle carries neither `tiles` nor `labels`, and only an event puzzle a
+ * `theme` and a `date`, so existing files keep their shape.
  */
 export async function writePuzzleFile(
 	puzzlesDir: string,
@@ -162,6 +163,8 @@ export async function writePuzzleFile(
 		language: puzzle.language,
 		difficulty: puzzle.difficulty,
 		...(puzzle.tiles === "pictogram" ? { tiles: puzzle.tiles } : {}),
+		...(puzzle.theme ? { theme: puzzle.theme } : {}),
+		...(puzzle.date ? { date: puzzle.date } : {}),
 		words: puzzle.words,
 		groups: puzzle.groups,
 		...(puzzle.tiles === "pictogram" ? { labels: puzzle.labels ?? {} } : {}),

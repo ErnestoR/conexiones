@@ -60,6 +60,11 @@ export async function confirmReplacement(
 	logger.info(
 		`--replace-all: ${old} (${formatIdList(published.puzzleIds)}) and their metadata ${dryRun ? "would" : "will"} be replaced by ${count} new, numbered from 001.`,
 	);
+	if (config.commission?.theme) {
+		logger.warn(
+			"Every new puzzle will have a theme, and themed puzzles never enter the daily rotation: until you add puzzles without one, only event days have a daily puzzle.",
+		);
+	}
 	const plan: ReplacementPlan = {
 		runId: options.runId,
 		published,
@@ -174,7 +179,9 @@ export async function runReplaceAll(
 		replaced: true,
 		message: [
 			`Replaced ${oldIds} with ${countPuzzles(batch.lines.length)} (${formatIdList(batch.lines.map((line) => line.id))}).`,
-			"The daily puzzle starts over at #1 on the day this is deployed.",
+			config.commission?.theme
+				? "There is no daily puzzle until you add puzzles without a theme, except on event days."
+				: "The daily puzzle starts over at #1 on the day this is deployed.",
 			"To undo before publishing, from the repo root: git restore puzzles generation && git clean -f puzzles generation",
 		].join("\n"),
 	};

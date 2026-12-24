@@ -12,6 +12,7 @@ Juega en <https://ernestor.github.io/conexiones/>.
 - En **Archivo** están todos los rompecabezas anteriores y un botón **Aleatorio**.
 - Al ganar se oye estallar un cañón de confeti y después una melodía corta. El botón del altavoz, junto a **¿Cómo se juega?** y en la pantalla final, apaga o enciende el sonido.
 - Algunos rompecabezas son especiales de **pictogramas**: las 16 fichas son dibujos en lugar de palabras. Los grupos se arman por lo que muestran o por sus nombres en español, que aparecen al terminar.
+- En fechas especiales, como **Navidad**, el rompecabezas del día es temático: lleva el ícono de su tema y se distingue en el archivo.
 
 ## Desarrollo
 
@@ -26,7 +27,7 @@ pnpm preview          # sirve el build de producción
 pnpm smoke            # prueba de extremo a extremo con Playwright (requiere `pnpm exec playwright install chromium-headless-shell`)
 ```
 
-Los rompecabezas viven en `puzzles/NNN.json`, un archivo por rompecabezas. `puzzles/rotation.json` dice cuál toca cada día: lo escribe el despliegue, nunca a mano, y `pnpm schedule:puzzles` muestra el calendario. El formato y las reglas de calidad están en [CLAUDE.md](./CLAUDE.md).
+Los rompecabezas viven en `puzzles/NNN.json`, un archivo por rompecabezas. `puzzles/rotation.json` dice cuál toca cada día: lo escribe el despliegue, nunca a mano, y `pnpm schedule:puzzles` muestra el calendario. Los rompecabezas temáticos llevan su propia fecha y los temas están en `src/data/themes.json`; [aquí se explica cómo crear uno](./tools/puzzle-pipeline/README.md#event-puzzles). El formato y las reglas de calidad están en [CLAUDE.md](./CLAUDE.md).
 
 ## Despliegue
 
@@ -34,4 +35,4 @@ Cada push a `main` construye el sitio y lo publica en GitHub Pages con el flujo 
 
 ## Licencias
 
-Los pictogramas se dibujan con la fuente [Noto Emoji](https://fonts.google.com/noto/specimen/Noto+Emoji) de Google, bajo la [SIL Open Font License 1.1](./licenses/noto-emoji-OFL-1.1.txt); el sitio sirve solo el subconjunto de glifos que usan los rompecabezas publicados. El ícono que distingue a los rompecabezas de pictogramas (😛) es el contorno de esa misma fuente, incluido como SVG en `src/components/PictogramIcon.tsx`.
+Los pictogramas se dibujan con la fuente [Noto Emoji](https://fonts.google.com/noto/specimen/Noto+Emoji) de Google, bajo la [SIL Open Font License 1.1](./licenses/noto-emoji-OFL-1.1.txt); el sitio sirve solo el subconjunto de glifos que usan los rompecabezas publicados. El ícono que distingue a los rompecabezas de pictogramas (😛) es el contorno de esa misma fuente, incluido como SVG en `src/components/PictogramIcon.tsx`; los íconos de los temas también, en `src/data/theme-icons.json`.

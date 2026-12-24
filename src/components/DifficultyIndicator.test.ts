@@ -1,7 +1,3 @@
-import { readdirSync, readFileSync } from "node:fs";
-import { createRequire } from "node:module";
-import { dirname, join } from "node:path";
-import { create as createFont } from "fontkit";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
@@ -11,6 +7,7 @@ import {
 	PICTOGRAM_TIER,
 	type TileKind,
 } from "~/data/schema";
+import { glyphOutline } from "../../scripts/noto-emoji";
 import { DifficultyIndicator } from "./DifficultyIndicator";
 import { tierLabel } from "./difficulty";
 import { PICTOGRAM_ICON_PATH } from "./PictogramIcon";
@@ -54,27 +51,6 @@ describe("DifficultyIndicator", () => {
 
 describe("pictogram icon", () => {
 	it("is the installed Noto Emoji's 😛 at the tiles' weight", () => {
-		const files = join(
-			dirname(
-				createRequire(import.meta.url).resolve(
-					"@fontsource-variable/noto-emoji/package.json",
-				),
-			),
-			"files",
-		);
-		const outlines = readdirSync(files)
-			.filter((name) => name.endsWith(".woff2"))
-			.flatMap((name) => {
-				const font = createFont(readFileSync(join(files, name)));
-				return "getVariation" in font && font.characterSet.includes(0x1f61b)
-					? [
-							font
-								.getVariation({ wght: 600 })
-								.glyphForCodePoint(0x1f61b)
-								.path.toSVG(),
-						]
-					: [];
-			});
-		expect(outlines).toEqual([PICTOGRAM_ICON_PATH]);
+		expect(glyphOutline("😛").path).toBe(PICTOGRAM_ICON_PATH);
 	});
 });

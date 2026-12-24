@@ -2,6 +2,12 @@ import path from "node:path";
 import { createInterface } from "node:readline";
 import { parseArgs } from "node:util";
 import {
+	assertDateIsFree,
+	loadThemes,
+	localDate,
+	resolveCommission,
+} from "../commission.js";
+import {
 	ConfigError,
 	type ConfigOverrides,
 	describeTiers,
@@ -13,6 +19,7 @@ import {
 import { loadDotEnv } from "../env.js";
 import { consoleLogger } from "../logger.js";
 import { createRunId } from "../persistence/metadata.js";
+import { readExistingPuzzles } from "../persistence/puzzles.js";
 import { describeStaging } from "../persistence/replace.js";
 import type { PipelineDeps } from "../pipeline/generatePuzzle.js";
 import {
@@ -50,6 +57,11 @@ Options:
   --max-attempts <n>     Architect attempts per puzzle (default: config.maxAttempts)
   --difficulty <tier>    easy | medium | hard for the whole batch (default: config.output.difficulty)
   --tiles <kind>         text | pictogram: every tile one emoji glyph with a Spanish label; always medium (default: config.output.tiles)
+  --theme <id>           Event puzzles about a theme of src/data/themes.json (navidad, ano-nuevo, dia-de-reyes, ...).
+                         The theme is stamped on them and they stay out of the daily rotation
+  --date <YYYY-MM-DD>    With --theme: the day the puzzle is the daily one. One puzzle only (--count is 1)
+  --subject <text>       What all four groups are about. Alone: ordinary puzzles, the subject is not shown.
+                         With --theme: narrows the theme
   --model <id>           Model for every role
   --architect-model <id> Model for the architect only
   --solver-model <id>    Model for the blind solver only
@@ -148,6 +160,9 @@ async function main(): Promise<number> {
 			"max-attempts": { type: "string" },
 			difficulty: { type: "string" },
 			tiles: { type: "string" },
+			theme: { type: "string" },
+			date: { type: "string" },
+			subject: { type: "string" },
 			model: { type: "string" },
 			"architect-model": { type: "string" },
 			"solver-model": { type: "string" },
@@ -172,6 +187,8 @@ async function main(): Promise<number> {
 	const count = parsePositiveInt(values.count, "--count");
 	if (count !== undefined) {
 		overrides.batchSize = count;
+	} else if (values.date !== undefined) {
+		overrides.batchSize = 1;
 	}
 	const maxAttempts = parsePositiveInt(
 		values["max-attempts"],
@@ -233,6 +250,21 @@ async function main(): Promise<number> {
 		overrides,
 		...(values.config ? { configPath: values.config } : {}),
 	});
+	const commission = resolveCommission(
+		{
+			theme: values.theme,
+			subject: values.subject,
+			date: values.date,
+			count: config.batchSize,
+		},
+		loadThemes(config.themesPath),
+		localDate(new Date()),
+	);
+	config = { ...config, commission };
+	if (commission && !values["replace-all"]) {
+		const existing = await readExistingPuzzles(config.puzzlesDir);
+		assertDateIsFree(commission, existing.puzzles);
+	}
 	const prompts = loadPrompts(config);
 	console.log(
 		`Difficulty tier: ${config.output.difficulty} (prompt ${prompts.difficulty.name}.${prompts.difficulty.version})`,
@@ -244,6 +276,12 @@ async function main(): Promise<number> {
 	if (prompts.tiles && pictogramCoverage) {
 		console.log(
 			`Tiles: pictogram (prompt ${prompts.tiles.name}.${prompts.tiles.version}; ${pictogramCoverage.codePoints.size} glyphs in ${pictogramCoverage.font})`,
+		);
+	}
+	if (commission && prompts.subject) {
+		const { theme, date, subject } = commission;
+		console.log(
+			`${theme ? `Theme: ${theme.name}${date ? `, daily puzzle of ${date}` : ", no date: archive only"}` : "Subject, not shown to players"} (prompt ${prompts.subject.name}.${prompts.subject.version})\n  ${subject.replaceAll("\n", "\n  ")}`,
 		);
 	}
 	const mock = values.mock;

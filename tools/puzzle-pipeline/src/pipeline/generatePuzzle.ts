@@ -209,6 +209,16 @@ export function snapshotConfig(
 			promptVersion: prompts.tiles?.version ?? null,
 			promptSha256: prompts.tiles?.sha256 ?? null,
 		},
+		subject:
+			config.commission && prompts.subject
+				? {
+						text: config.commission.subject,
+						theme: config.commission.theme?.id ?? null,
+						date: config.commission.date,
+						promptVersion: prompts.subject.version,
+						promptSha256: prompts.subject.sha256,
+					}
+				: null,
 		scoring: config.scoring,
 		shuffleSeedSalt: config.shuffleSeedSalt,
 	};
@@ -330,6 +340,8 @@ export async function generatePuzzle(
 				prompt: prompts.architect,
 				difficultyPrompt: prompts.difficulty,
 				tilesPrompt: prompts.tiles,
+				subjectPrompt: prompts.subject,
+				commission: config.commission,
 				used: input.used,
 				maxReusedWords: config.validation.maxReusedWords,
 				priorAttempts,
@@ -401,6 +413,7 @@ export async function generatePuzzle(
 				prompt: prompts.solver,
 				board,
 				tiles: config.output.tiles,
+				theme: config.commission?.theme?.name ?? null,
 			}),
 			prompts.solver,
 		);
@@ -443,6 +456,8 @@ export async function generatePuzzle(
 					tier: config.output.difficulty,
 					difficultyPrompt: prompts.difficulty,
 					tilesPrompt: prompts.tiles,
+					subjectPrompt: prompts.subject,
+					commission: config.commission,
 					candidate: { ...candidate, groups },
 					board,
 					solver: solverCall.output,
@@ -490,6 +505,10 @@ export async function generatePuzzle(
 				language: config.output.language,
 				difficulty: config.output.difficulty,
 				tiles: config.output.tiles,
+				...(config.commission?.theme
+					? { theme: config.commission.theme.id }
+					: {}),
+				...(config.commission?.date ? { date: config.commission.date } : {}),
 				words: board,
 				groups,
 				...(config.output.tiles === "pictogram"

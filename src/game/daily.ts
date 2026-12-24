@@ -27,23 +27,50 @@ export function dayNumber(now: Date = new Date()): number {
 	return (today - Date.parse(FIRST_DAY)) / MS_PER_DAY;
 }
 
+/** The event puzzles by their date, written `2026-12-25`. */
+export type EventDays = ReadonlyMap<string, number>;
+
+export function eventDays(
+	puzzles: readonly { id: number; date?: string | undefined }[],
+): EventDays {
+	return new Map(
+		puzzles.flatMap(({ id, date }) =>
+			date === undefined ? [] : [[date, id] as const],
+		),
+	);
+}
+
 /**
- * The number of the puzzle for a day. The last entry that has started decides:
+ * The number of the puzzle for a day: the event puzzle of that date, or else
+ * the rotation's. An event moves nothing: the rotation's puzzle loses that
+ * turn and every other day shows what it would have shown anyway. Undefined
+ * when the day has neither, because every puzzle there is has a theme.
+ */
+export function dailyPuzzleId(
+	rotation: Rotation,
+	events: EventDays,
+	day: number = dayNumber(),
+): number | undefined {
+	return events.get(dateOf(day)) ?? rotationPuzzleId(rotation, day);
+}
+
+/**
+ * The rotation's puzzle for a day. The last entry that has started decides:
  * it shows `start` on its first day and goes on, one puzzle a day, through
  * every puzzle scheduled so far, over and over.
  */
-export function dailyPuzzleId(
+export function rotationPuzzleId(
 	{ entries }: Rotation,
-	day: number = dayNumber(),
-): number {
+	day: number,
+): number | undefined {
 	const started = entries.filter((entry) => dayOf(entry.from) <= day);
 	// A clock set before the first entry counts back from it.
 	const known = started.length > 0 ? started : entries.slice(0, 1);
 	const current = known.at(-1);
-	if (!current) throw new Error("No puzzles");
+	if (!current) return undefined;
 	const ids = known.flatMap((entry) => entry.puzzles);
 	const at = ids.indexOf(current.start) + day - dayOf(current.from);
-	return ids[((at % ids.length) + ids.length) % ids.length] as number;
+	return ids[((at % ids.length) + ids.length) % ids.length];
 }
 
 /**
@@ -71,6 +98,7 @@ const HOURS_BEHIND = 12;
 
 /**
  * Gives the puzzles in `ids` that have no day yet their place in the rotation.
+ * Themed puzzles never enter it, so `ids` must not have them.
  * `goLive` is the moment players get them. They start on the first date that
  * has not begun anywhere by then, so nobody's current puzzle changes. With
  * nothing scheduled (a set that replaced the old one) there is no current

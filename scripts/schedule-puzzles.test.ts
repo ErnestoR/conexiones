@@ -10,11 +10,20 @@ const FIRST: Rotation = {
 	entries: [{ from: "2026-12-23", start: 1, puzzles: EIGHT }],
 };
 
-/** A puzzles/ folder; only the file names matter to the schedule. */
-function folder(ids: number[], rotation: Rotation): string {
+const NO_EVENTS = new Map<string, number>();
+
+/** A puzzles/ folder; the schedule looks at the file names, `theme` and `date`. */
+function folder(
+	ids: number[],
+	rotation: Rotation,
+	themed: Record<number, object> = {},
+): string {
 	const dir = mkdtempSync(join(tmpdir(), "conexiones-schedule-"));
 	for (const id of ids)
-		writeFileSync(join(dir, `${String(id).padStart(3, "0")}.json`), "{}");
+		writeFileSync(
+			join(dir, `${String(id).padStart(3, "0")}.json`),
+			JSON.stringify(themed[id] ?? {}),
+		);
 	writeRotation(dir, rotation);
 	return dir;
 }
@@ -31,7 +40,40 @@ describe("schedulePuzzles", () => {
 		});
 		writeRotation(dir, deployed.rotation);
 		const again = schedulePuzzles(dir, new Date("2027-03-01T12:00-06:00"));
-		expect(again).toEqual({ rotation: deployed.rotation, added: [] });
+		expect(again).toEqual({
+			rotation: deployed.rotation,
+			added: [],
+			events: NO_EVENTS,
+		});
+	});
+
+	it("never schedules a themed puzzle, with a date or without", () => {
+		const themed = {
+			9: { theme: "navidad", date: "2026-12-25" },
+			10: { theme: "navidad" },
+		};
+		const goLive = new Date("2026-12-24T12:00-06:00");
+		const alone = schedulePuzzles(
+			folder([...EIGHT, 9, 10], FIRST, themed),
+			goLive,
+		);
+		expect(alone.added).toEqual([]);
+		// Nothing to record: the deploy commits only a rotation that changed.
+		expect(alone.rotation).toEqual(FIRST);
+		expect(alone.events).toEqual(new Map([["2026-12-25", 9]]));
+		const mixed = schedulePuzzles(
+			folder([...EIGHT, 9, 10, 11], FIRST, themed),
+			goLive,
+		);
+		expect(mixed.added).toEqual([11]);
+		expect(mixed.rotation.entries.at(-1)?.puzzles).toEqual([11]);
+	});
+
+	it("refuses a rotation that holds a themed puzzle", () => {
+		const dir = folder(EIGHT, FIRST, { 3: { theme: "navidad" } });
+		expect(() => schedulePuzzles(dir, new Date("2026-12-24T12:00Z"))).toThrow(
+			"puzzle 3 has a theme",
+		);
 	});
 
 	it("refuses to build on a broken rotation", () => {
@@ -52,11 +94,33 @@ describe("schedulePuzzles", () => {
 
 describe("calendar", () => {
 	it("runs from today until the newest puzzle has come up", () => {
-		expect(calendar(FIRST, 5)).toEqual([
+		expect(calendar(FIRST, NO_EVENTS, 5)).toEqual([
 			"2026-12-28  #6",
 			"2026-12-29  #7",
 			"2026-12-30  #8",
 		]);
-		expect(calendar(FIRST, 8)).toHaveLength(14);
+		expect(calendar(FIRST, NO_EVENTS, 8)).toHaveLength(14);
+	});
+
+	it("shows events on their day, and later ones after the last turn", () => {
+		const events = new Map([
+			["2027-01-06", 10],
+			["2026-12-25", 9],
+			["2026-01-06", 11],
+		]);
+		expect(calendar(FIRST, events, 1)).toEqual([
+			"2026-12-24  #2",
+			"2026-12-25  #9  event, instead of #3",
+			"2026-12-26  #4",
+			"2026-12-27  #5",
+			"2026-12-28  #6",
+			"2026-12-29  #7",
+			"2026-12-30  #8",
+			"2027-01-06  #10  event, instead of #7",
+		]);
+		expect(calendar({ entries: [] }, events, 1)).toEqual([
+			"2026-12-25  #9  event",
+			"2027-01-06  #10  event",
+		]);
 	});
 });

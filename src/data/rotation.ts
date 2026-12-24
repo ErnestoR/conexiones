@@ -17,7 +17,7 @@ const rotationEntrySchema = z.strictObject({
 
 /**
  * `puzzles/rotation.json`: which puzzle is whose day (see `dailyPuzzleId`).
- * Entries are only ever added at the end, by the deploy. `--replace-all`
+ * Themed puzzles are never in it: an event puzzle carries its own date. Entries are only ever added at the end, by the deploy. `--replace-all`
  * empties the list, and the next deploy starts it over.
  */
 export const rotationSchema = z.strictObject({
@@ -28,7 +28,7 @@ export type RotationEntry = z.infer<typeof rotationEntrySchema>;
 export type Rotation = z.infer<typeof rotationSchema>;
 
 /**
- * The rotation the app plays. While nothing is scheduled (only placeholders,
+ * The rotation the app plays; `ids` are the puzzles without a theme. While nothing is scheduled (only placeholders,
  * or a replaced set seen before its deploy) every puzzle takes its turn in
  * file order from the first day.
  */
@@ -41,23 +41,24 @@ export function playableRotation(
 		: { entries: [nextEntry([], FIRST_DAY, ids)] };
 }
 
-/** The real puzzles that have no day yet; the next deploy schedules them. */
+/** The ordinary puzzles that have no day yet; the next deploy schedules them. */
 export function unscheduledIds(
 	rotation: Rotation,
-	realIds: readonly number[],
+	ordinaryIds: readonly number[],
 ): number[] {
 	const scheduled = new Set(rotation.entries.flatMap((entry) => entry.puzzles));
-	return realIds.filter((id) => !scheduled.has(id));
+	return ordinaryIds.filter((id) => !scheduled.has(id));
 }
 
 /**
- * What is wrong with a rotation: its shape, a puzzle that does not exist or is
- * scheduled twice, dates out of order, or an entry that does not continue the
+ * What is wrong with a rotation: its shape, a puzzle that does not exist, has a
+ * theme or is scheduled twice, dates out of order, or an entry that does not continue the
  * ones before it the way the deploy would have written it.
  */
 export function rotationIssues(
 	raw: unknown,
-	realIds: readonly number[],
+	ordinaryIds: readonly number[],
+	themedIds: readonly number[] = [],
 ): string[] {
 	const parsed = rotationSchema.safeParse(raw);
 	if (!parsed.success)
@@ -71,7 +72,11 @@ export function rotationIssues(
 		const fail = (message: string) =>
 			issues.push(`entry from ${entry.from}: ${message}`);
 		for (const id of entry.puzzles) {
-			if (!realIds.includes(id)) fail(`puzzle ${id} does not exist`);
+			if (themedIds.includes(id))
+				fail(
+					`puzzle ${id} has a theme; themed puzzles never enter the rotation`,
+				);
+			else if (!ordinaryIds.includes(id)) fail(`puzzle ${id} does not exist`);
 			if (seen.has(id)) fail(`puzzle ${id} is already scheduled`);
 			seen.add(id);
 		}

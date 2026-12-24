@@ -1,4 +1,6 @@
+import type { Commission } from "../commission.js";
 import type { JudgeMode, RoleConfig } from "../config.js";
+import { describeSubject } from "../generation/architect.js";
 import type { LoadedPrompt } from "../prompts.js";
 import type { StructuredRequest } from "../provider/types.js";
 import { type JudgeOutput, JudgeOutputSchema } from "../schema/judge.js";
@@ -33,6 +35,9 @@ export function buildJudgeRequest(input: {
 	difficultyPrompt: LoadedPrompt;
 	/** The tiles addendum of a pictogram run, quoted for the same reason; null on a text run. */
 	tilesPrompt?: LoadedPrompt | null;
+	/** The subject addendum and the subject itself, on a run that has one. */
+	subjectPrompt?: LoadedPrompt | null;
+	commission?: Commission | null;
 	candidate: ArchitectOutput;
 	board: readonly string[];
 	solver: SolverOutput;
@@ -74,6 +79,17 @@ export function buildJudgeRequest(input: {
 					"The tiles are pictograms. The designer also received this brief, and `labels` below are the Spanish names players see only after the game:",
 					"",
 					input.tilesPrompt.text,
+					"",
+				]
+			: []),
+		...(input.subjectPrompt && input.commission
+			? [
+					"## Subject",
+					"The puzzle is commissioned about one subject. A group that has nothing to do with it, or two groups of the same kind, are flaws of `categoryOriginality`; a word that fits two groups as they are worded is one of `solutionUniqueness`. The subject, then the brief the designer received:",
+					"",
+					...describeSubject(input.commission),
+					"",
+					input.subjectPrompt.text,
 					"",
 				]
 			: []),

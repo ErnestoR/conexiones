@@ -10,7 +10,7 @@ import {
 	unscheduledIds,
 } from "../src/data/rotation.ts";
 import { validatePuzzleFiles } from "../src/data/schema.ts";
-import { PUZZLES_DIR, puzzleFileNames, realPuzzleIds } from "./puzzle-files.ts";
+import { PUZZLES_DIR, puzzleFileNames, realPuzzles } from "./puzzle-files.ts";
 
 const names = puzzleFileNames();
 
@@ -36,12 +36,16 @@ issues.push(
 	...validatePuzzleFiles(files.filter((entry) => !("parseError" in entry))),
 );
 
-const realIds = realPuzzleIds();
+const { ordinary, themed } = realPuzzles(files);
 const rotation = readRotation();
 issues.push(
 	...("error" in rotation
 		? [rotation.error]
-		: rotationIssues(rotation.data, realIds)
+		: rotationIssues(
+				rotation.data,
+				ordinary,
+				themed.map(({ id }) => id),
+			)
 	).map((message) => ({ file: ROTATION_FILE, message })),
 );
 
@@ -74,10 +78,16 @@ if (issues.length > 0) {
 
 console.log(`✔ ${names.length} puzzle file(s) valid: ${names.join(", ")}`);
 if ("data" in rotation) {
-	const waiting = unscheduledIds(rotationSchema.parse(rotation.data), realIds);
+	const waiting = unscheduledIds(rotationSchema.parse(rotation.data), ordinary);
 	console.log(
 		waiting.length === 0
-			? "✔ every puzzle has its days in the rotation"
+			? "✔ every ordinary puzzle has its days in the rotation"
 			: `· no day yet for ${waiting.join(", ")}: the deploy schedules them (\`pnpm schedule:puzzles\` shows when)`,
 	);
 }
+for (const { id, date } of themed)
+	console.log(
+		date
+			? `✔ event: #${id} is the daily puzzle of ${date}`
+			: `· #${id} has a theme but no date: it is only in the archive`,
+	);

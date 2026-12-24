@@ -9,11 +9,12 @@ import type { Stats } from "~/game/storage";
 import { DifficultyIndicator } from "./DifficultyIndicator";
 import { DIFFICULTY_CLASSES } from "./levels";
 import { SoundSwitch } from "./SoundSwitch";
+import { ThemeMark } from "./ThemeMark";
 
 interface EndScreenProps {
 	won: boolean;
 	mistakes: number;
-	puzzle: Pick<Puzzle, "id" | "difficulty" | "tiles">;
+	puzzle: Pick<Puzzle, "id" | "difficulty" | "tiles" | "theme">;
 	rows: readonly (readonly Difficulty[])[];
 	/** All four groups, easiest first, with their explanations. */
 	groups: readonly Group[];
@@ -105,6 +106,7 @@ export function EndScreen({
 						tier={puzzle.difficulty}
 						tiles={puzzle.tiles}
 					/>
+					{puzzle.theme ? <ThemeMark showLabel theme={puzzle.theme} /> : null}
 				</p>
 				<ResultGrid rows={rows} />
 

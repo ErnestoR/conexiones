@@ -7,7 +7,9 @@ import {
 import { DifficultyIndicator } from "~/components/DifficultyIndicator";
 import { PICTOGRAM_CLASS, PICTOGRAM_NAME } from "~/components/difficulty";
 import { PictogramIcon } from "~/components/PictogramIcon";
-import { puzzles, rotation } from "~/data/puzzles";
+import { ThemeMark } from "~/components/ThemeMark";
+import { themeColors, themedRow } from "~/components/theme";
+import { events, puzzles, rotation } from "~/data/puzzles";
 import { ARCHIVE_FILTERS, type ArchiveFilter, TIER_NAMES } from "~/data/schema";
 import {
 	type ArchiveSearch,
@@ -72,7 +74,7 @@ function Archive() {
 	// the crawler needs every puzzle link in it: all three wait for hydration.
 	const selected = hydrated ? archiveFilter(search) : null;
 	const shown = filterPuzzles(puzzles, selected);
-	const todayId = hydrated ? dailyPuzzleId(rotation) : undefined;
+	const todayId = hydrated ? dailyPuzzleId(rotation, events) : undefined;
 	const progress = new Map(
 		hydrated ? puzzles.map((p) => [p.id, progressOf(p.id)] as const) : [],
 	);
@@ -133,11 +135,12 @@ function Archive() {
 					{shown.map((puzzle) => {
 						const label = LABELS[progress.get(puzzle.id) ?? "none"];
 						return (
-							<li key={puzzle.id}>
+							<li className="group" key={puzzle.id}>
 								{/* The status never breaks: when a row runs out of width it drops, whole, to a second line. */}
 								<Link
-									className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 px-3 py-3 hover:bg-stone-100 sm:px-4 dark:hover:bg-stone-800"
+									className={`flex flex-wrap items-center justify-between gap-x-2 gap-y-1 px-3 py-3 group-first:rounded-t-[7px] group-last:rounded-b-[7px] sm:px-4 ${puzzle.theme ? themedRow(puzzle.theme) : "hover:bg-stone-100 dark:hover:bg-stone-800"}`}
 									params={{ id: String(puzzle.id) }}
+									style={puzzle.theme ? themeColors(puzzle.theme) : undefined}
 									to="/rompecabezas/$id"
 								>
 									<span className="flex flex-wrap items-center gap-2 font-semibold">
@@ -148,6 +151,7 @@ function Archive() {
 											tier={puzzle.difficulty}
 											tiles={puzzle.tiles}
 										/>
+										{puzzle.theme ? <ThemeMark theme={puzzle.theme} /> : null}
 										{puzzle.id === todayId ? (
 											<span className="rounded-full bg-amber-300 px-2 py-0.5 text-xs font-bold text-stone-900">
 												Hoy

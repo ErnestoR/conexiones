@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import {
 	playableRotation,
 	type Rotation,
@@ -10,7 +10,10 @@ import {
 	dateOf,
 	dayNumber,
 	dayOf,
+	type EventDays,
+	eventDays,
 	FIRST_DAY,
+	rotationPuzzleId,
 	scheduleNew,
 } from "./daily";
 
@@ -23,8 +26,15 @@ const FIRST_EIGHT: Rotation = {
 };
 
 /** The puzzles from one date to another, both included. */
-function shown(rotation: Rotation, from: string, to: string): number[] {
-	return ids(dayOf(from), dayOf(to)).map((day) => dailyPuzzleId(rotation, day));
+function shown(
+	rotation: Rotation,
+	from: string,
+	to: string,
+	events: EventDays = new Map(),
+) {
+	return ids(dayOf(from), dayOf(to)).map((day) =>
+		dailyPuzzleId(rotation, events, day),
+	);
 }
 
 /** A deploy with puzzles 1 to `last`, at an instant such as `2027-01-10T12:00-06:00` (Mexico City). */
@@ -37,7 +47,7 @@ function deploy(before: Rotation, last: number, goLive: string): Rotation {
 			.toISOString()
 			.slice(0, 10);
 		for (let day = -3; day <= dayOf(localDate); day += 1)
-			expect(dailyPuzzleId(after, day)).toBe(dailyPuzzleId(before, day));
+			expect(rotationPuzzleId(after, day)).toBe(rotationPuzzleId(before, day));
 	}
 	expect(rotationIssues(after, ids(1, last))).toEqual([]);
 	expect(unscheduledIds(after, ids(1, last))).toEqual([]);
@@ -73,7 +83,77 @@ describe("dailyPuzzleId", () => {
 	});
 
 	it("has nothing to show without entries", () => {
-		expect(() => dailyPuzzleId({ entries: [] }, 0)).toThrow("No puzzles");
+		expect(shown({ entries: [] }, FIRST_DAY, FIRST_DAY)).toEqual([undefined]);
+	});
+});
+
+describe("event puzzles", () => {
+	const events = eventDays([
+		{ id: 9, date: "2026-12-25" },
+		{ id: 10 },
+		{ id: 11, date: "2027-01-06" },
+	]);
+
+	it("take over their own date and leave every other day as scheduled", () => {
+		const without = shown(FIRST_EIGHT, "2026-12-20", "2027-02-20");
+		const expected = [...without];
+		expected[dayOf("2026-12-25") - dayOf("2026-12-20")] = 9;
+		expected[dayOf("2027-01-06") - dayOf("2026-12-20")] = 11;
+		expect(shown(FIRST_EIGHT, "2026-12-20", "2027-02-20", events)).toEqual(
+			expected,
+		);
+		// #3 loses its turn; #4 does not move up.
+		expect(shown(FIRST_EIGHT, "2026-12-23", "2026-12-27", events)).toEqual([
+			1, 2, 9, 4, 5,
+		]);
+	});
+
+	it("come once: not the year before, nor the year after, nor in a later turn", () => {
+		const all = shown(FIRST_EIGHT, "2025-12-01", "2028-12-31", events);
+		expect(all.filter((id) => id === 9)).toHaveLength(1);
+		expect(all.filter((id) => id === 11)).toHaveLength(1);
+		expect(all).not.toContain(10);
+	});
+
+	it("do not hold back or shift puzzles added around them", () => {
+		// #9 is the event; the deploy adds only the ordinary #12 and #13.
+		const goLive = new Date("2026-12-24T12:00-06:00");
+		const after = scheduleNew(FIRST_EIGHT, [...ids(1, 8), 12, 13], goLive);
+		expect(shown(after, "2026-12-24", "2027-01-02", events)).toEqual([
+			2, 9, 4, 5, 6, 7, 8, 12, 13, 1,
+		]);
+	});
+
+	it("still have their day when there is no rotation", () => {
+		expect(shown({ entries: [] }, "2026-12-24", "2026-12-26", events)).toEqual([
+			undefined,
+			9,
+			undefined,
+		]);
+	});
+
+	describe("follow the player's own calendar", () => {
+		afterEach(() => vi.unstubAllEnvs());
+
+		it.each([
+			["America/Mexico_City", "2026-12-25T06:00Z", "2026-12-26T06:00Z"],
+			["America/Tijuana", "2026-12-25T08:00Z", "2026-12-26T08:00Z"],
+			["Europe/Madrid", "2026-12-24T23:00Z", "2026-12-25T23:00Z"],
+			["Pacific/Kiritimati", "2026-12-24T10:00Z", "2026-12-25T10:00Z"],
+			["Pacific/Pago_Pago", "2026-12-25T11:00Z", "2026-12-26T11:00Z"],
+		])("%s: from local midnight to local midnight", (zone, start, end) => {
+			vi.stubEnv("TZ", zone);
+			const at = (instant: string, ms = 0) =>
+				dailyPuzzleId(
+					FIRST_EIGHT,
+					events,
+					dayNumber(new Date(Date.parse(instant) + ms)),
+				);
+			expect(at(start, -1)).toBe(2);
+			expect(at(start)).toBe(9);
+			expect(at(end, -1)).toBe(9);
+			expect(at(end)).toBe(4);
+		});
 	});
 });
 
@@ -177,6 +257,12 @@ describe("rotationIssues", () => {
 		expect(rotationIssues(two, ids(1, 12))).toEqual([]);
 		expect(rotationIssues({ entries: [] }, ids(1, 3))).toEqual([]);
 		expect(unscheduledIds(two, ids(1, 12))).toEqual([11, 12]);
+	});
+
+	it("reports a themed puzzle in the rotation", () => {
+		expect(rotationIssues(two, ids(1, 9), [10])).toEqual([
+			"entry from 2027-01-03: puzzle 10 has a theme; themed puzzles never enter the rotation",
+		]);
 	});
 
 	it.each<[string, (rotation: Rotation) => unknown, string]>([
