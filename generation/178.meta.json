@@ -1,0 +1,710 @@
+{
+	"id": 178,
+	"createdAt": "2026-12-24T23:51:55.404Z",
+	"runId": "2026-12-24T23-48-36Z-a1ef",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v2",
+			"promptSha256": "72f53423a80fa3f3d64e17d6adb317f3782619c694e935c7ca924d82bab77fc2"
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 86.6,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 23232,
+			"cacheReadInputTokens": 12125,
+			"cacheCreationInputTokens": 22765
+		},
+		"costUsd": 0.649217,
+		"latencyMs": 199206
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T23:48:36.133Z",
+			"finishedAt": "2026-12-24T23:51:41.400Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 18596,
+					"cacheReadInputTokens": 5456,
+					"cacheCreationInputTokens": 13423
+				},
+				"costUsd": 0.480403,
+				"latencyMs": 158577,
+				"requestId": "af757893-4e63-4bd1-bc51-68f95aafc1d2",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"🐇",
+					"🥕",
+					"👟",
+					"🐎",
+					"🌋",
+					"🧂",
+					"🦙",
+					"🐼",
+					"🍷",
+					"🫏",
+					"🪿",
+					"🌲",
+					"🐫",
+					"🐧",
+					"🌪",
+					"🕰"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Animales de carga",
+						"mechanic": "Categoría semántica a partir de la imagen",
+						"words": [
+							"🐎",
+							"🫏",
+							"🐫",
+							"🦙"
+						],
+						"explanation": "Caballo, burro, camello y llama: desde hace siglos llevan carga sobre el lomo."
+					},
+					{
+						"difficulty": "green",
+						"category": "Tienen forma de cono",
+						"mechanic": "Atributo visual compartido",
+						"words": [
+							"🌋",
+							"🌪",
+							"🥕",
+							"🌲"
+						],
+						"explanation": "El volcán, el tornado, la zanahoria y el pino tienen forma de cono, unos con la punta hacia arriba y otros hacia abajo."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Dan nombre a golosinas mexicanas",
+						"mechanic": "Referencia cultural: animales que también son nombres de productos",
+						"words": [
+							"🪿",
+							"🐧",
+							"🐼",
+							"🐇"
+						],
+						"explanation": "Ganso: el Gansito. Pingüino: los pastelitos Pingüinos. Panda: las gomitas Panditas. Conejo: los chocolates Conejos, de Turín."
+					},
+					{
+						"difficulty": "purple",
+						"category": "___ de mesa",
+						"mechanic": "Completar una expresión con el nombre de la imagen",
+						"words": [
+							"👟",
+							"🍷",
+							"🧂",
+							"🕰"
+						],
+						"explanation": "Tenis de mesa, vino de mesa, sal de mesa y reloj de mesa. El truco está en el tenis: se ve el calzado, pero hay que pensar en el deporte."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Animales de la granja",
+						"words": [
+							"🐎",
+							"🫏",
+							"🪿",
+							"🐇"
+						],
+						"type": "false-group",
+						"explanation": "Caballo, burro, ganso y conejo viven en una granja, pero elegirlos deja incompletos a los animales de carga y a las golosinas."
+					},
+					{
+						"apparentCategory": "Para preparar un guiso",
+						"words": [
+							"🧂",
+							"🍷",
+							"🥕"
+						],
+						"type": "near-miss",
+						"explanation": "Sal, vino y zanahoria parecen ingredientes de una receta, pero falta el cuarto: la zanahoria va por su forma y los otros dos completan una expresión."
+					},
+					{
+						"apparentCategory": "Paisaje de montaña",
+						"words": [
+							"🌋",
+							"🌲",
+							"🦙"
+						],
+						"type": "near-miss",
+						"explanation": "Volcán, pino y llama forman una postal de montaña sin cuarto elemento: la llama es animal de carga y los otros dos son cónicos."
+					},
+					{
+						"apparentCategory": "El conejo y su comida",
+						"words": [
+							"🐇",
+							"🥕"
+						],
+						"type": "red-herring",
+						"explanation": "La pareja más famosa del tablero no va junta: uno da nombre a unos chocolates y la otra tiene forma de cono."
+					},
+					{
+						"apparentCategory": "Animales de la granja o golosinas",
+						"words": [
+							"🐇"
+						],
+						"type": "ambiguous",
+						"explanation": "El conejo cabe en la granja y hace pareja con la zanahoria, pero hace falta para completar las golosinas."
+					},
+					{
+						"apparentCategory": "Comida o forma de cono",
+						"words": [
+							"🥕"
+						],
+						"type": "ambiguous",
+						"explanation": "La zanahoria parece ir con la sal y el vino, o con el conejo, pero lo que importa es su silueta."
+					},
+					{
+						"apparentCategory": "Animales de la granja o de carga",
+						"words": [
+							"🫏"
+						],
+						"type": "ambiguous",
+						"explanation": "El burro es de granja, pero su lugar está con los animales de carga."
+					},
+					{
+						"apparentCategory": "Paisaje de montaña o forma de cono",
+						"words": [
+							"🌲"
+						],
+						"type": "ambiguous",
+						"explanation": "El pino sugiere bosque, montaña o Navidad, pero aquí cuenta por su forma."
+					},
+					{
+						"apparentCategory": "Ropa deportiva o expresión",
+						"words": [
+							"👟"
+						],
+						"type": "ambiguous",
+						"explanation": "El tenis sugiere calzado o ejercicio, pero su nombre completa una expresión."
+					},
+					{
+						"apparentCategory": "Calzado",
+						"words": [
+							"👟"
+						],
+						"type": "reinterpretation",
+						"explanation": "La imagen muestra un zapato, pero en «tenis de mesa» la palabra nombra un deporte."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "Hay ocho animales repartidos en dos grupos, y el falso grupo de la granja toma dos de cada uno. Solo caballo, burro, camello y llama son animales de carga, y solo los otros cuatro dan nombre a golosinas muy conocidas en México. Los cuatro conos se distinguen por su silueta. Las cuatro expresiones con «de mesa» son de uso común. Solo se repite un pictograma del mes: el reloj."
+				},
+				"labels": [
+					{
+						"glyph": "🐇",
+						"label": "conejo"
+					},
+					{
+						"glyph": "🥕",
+						"label": "zanahoria"
+					},
+					{
+						"glyph": "👟",
+						"label": "tenis"
+					},
+					{
+						"glyph": "🐎",
+						"label": "caballo"
+					},
+					{
+						"glyph": "🌋",
+						"label": "volcán"
+					},
+					{
+						"glyph": "🧂",
+						"label": "sal"
+					},
+					{
+						"glyph": "🦙",
+						"label": "llama"
+					},
+					{
+						"glyph": "🐼",
+						"label": "panda"
+					},
+					{
+						"glyph": "🍷",
+						"label": "vino"
+					},
+					{
+						"glyph": "🫏",
+						"label": "burro"
+					},
+					{
+						"glyph": "🪿",
+						"label": "ganso"
+					},
+					{
+						"glyph": "🌲",
+						"label": "pino"
+					},
+					{
+						"glyph": "🐫",
+						"label": "camello"
+					},
+					{
+						"glyph": "🐧",
+						"label": "pingüino"
+					},
+					{
+						"glyph": "🌪",
+						"label": "tornado"
+					},
+					{
+						"glyph": "🕰",
+						"label": "reloj"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:178:1",
+			"board": [
+				"🌲",
+				"🐎",
+				"🐫",
+				"🌪",
+				"👟",
+				"🪿",
+				"🐇",
+				"🧂",
+				"🍷",
+				"🐧",
+				"🕰",
+				"🦙",
+				"🫏",
+				"🥕",
+				"🐼",
+				"🌋"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2207,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 766
+				},
+				"costUsd": 0.050687,
+				"latencyMs": 17203,
+				"requestId": "e2c41e3a-85a4-4f1a-9cbc-c5e9ab16a593",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🐎",
+							"🐫",
+							"🦙",
+							"🫏"
+						],
+						"category": "Animales de carga",
+						"explanation": "Caballo, camello, llama y burro: animales usados tradicionalmente para transportar carga o personas.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🌲",
+							"🌪",
+							"🥕",
+							"🌋"
+						],
+						"category": "Tienen forma de cono",
+						"explanation": "Pino, tornado, zanahoria y volcán tienen silueta cónica (hacia arriba o invertida).",
+						"confidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🪿",
+							"🐇",
+							"🐧",
+							"🐼"
+						],
+						"category": "Golosinas y pastelitos mexicanos con nombre de animal",
+						"explanation": "Gansito y Pingüinos (Marinela), Panditas (Ricolino) y Conejos o Conejitos de chocolate (Turín).",
+						"confidence": 0.88,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"👟",
+							"🧂",
+							"🍷",
+							"🕰"
+						],
+						"category": "___ de mesa",
+						"explanation": "Tenis de mesa, sal de mesa, vino de mesa y reloj de mesa.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.94,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"🧂",
+							"🍷",
+							"🦙",
+							"🌪"
+						],
+						"apparentCategory": "Nombres que también son formas verbales (sal, vino, llama, tornado)",
+						"whyRejected": "Quita sal y vino a «de mesa», que se queda solo con tenis y reloj; además deja incompleto el grupo de los conos."
+					},
+					{
+						"words": [
+							"🐇",
+							"🥕",
+							"🫏",
+							"🐎"
+						],
+						"apparentCategory": "La zanahoria y los animales que la comen",
+						"whyRejected": "La zanahoria no cumple la misma regla que los animales y es necesaria en el grupo de los conos."
+					},
+					{
+						"words": [
+							"🐇",
+							"🕰",
+							"🍷"
+						],
+						"apparentCategory": "Alicia en el País de las Maravillas",
+						"whyRejected": "Solo conejo y reloj son claros; no hay un cuarto elemento."
+					},
+					{
+						"words": [
+							"🌪",
+							"🌋",
+							"🌲"
+						],
+						"apparentCategory": "Naturaleza o desastres naturales",
+						"whyRejected": "Solo tornado y volcán son desastres; no hay cuatro."
+					},
+					{
+						"words": [
+							"🪿",
+							"🐧",
+							"🐼",
+							"🐇"
+						],
+						"apparentCategory": "Animales en general",
+						"whyRejected": "Hay ocho animales en el tablero, así que se necesita una regla más precisa: carga frente a golosinas."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "🪿",
+						"reason": "Puede leerse como ganso, oca o pato; la solución requiere «ganso». Es un emoji reciente que quizá no se muestre en dispositivos antiguos."
+					},
+					{
+						"word": "🫏",
+						"reason": "Emoji reciente que quizá no se muestre en dispositivos antiguos; puede leerse como burro, asno o mula."
+					},
+					{
+						"word": "👟",
+						"reason": "«Tenis» es el nombre en México y parte de Latinoamérica; en otros países se dice zapatilla o championes, lo que oculta «tenis de mesa»."
+					}
+				],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "El grupo de golosinas depende de marcas mexicanas y es poco accesible fuera de México. Conejo es el miembro menos inmediato (chocolates Turín), y las marcas suelen usar diminutivo o plural (Gansito, Panditas, Pingüinos). Aun así, los otros tres grupos lo dejan determinado por eliminación."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Animales de carga",
+						"solverCategory": "Animales de carga",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Tienen forma de cono",
+						"solverCategory": "Tienen forma de cono",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Dan nombre a golosinas mexicanas",
+						"solverCategory": "Golosinas y pastelitos mexicanos con nombre de animal",
+						"solverConfidence": 0.88,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "___ de mesa",
+						"solverCategory": "___ de mesa",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "obscure-word",
+						"difficulty": "blue",
+						"words": [
+							"🪿"
+						],
+						"reason": "Puede leerse como ganso, oca o pato; la solución requiere «ganso». Es un emoji reciente que quizá no se muestre en dispositivos antiguos."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "yellow",
+						"words": [
+							"🫏"
+						],
+						"reason": "Emoji reciente que quizá no se muestre en dispositivos antiguos; puede leerse como burro, asno o mula."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"👟"
+						],
+						"reason": "«Tenis» es el nombre en México y parte de Latinoamérica; en otros países se dice zapatilla o championes, lo que oculta «tenis de mesa»."
+					}
+				],
+				"solverConfidence": 0.94,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1087,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 7191
+				},
+				"costUsd": 0.07971,
+				"latencyMs": 9424,
+				"requestId": "b5775ce9-2ebf-46c3-983c-29ca8779629f",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 91,
+					"solutionUniqueness": 95,
+					"misdirectionQuality": 74,
+					"categoryOriginality": 82,
+					"difficultyProgression": 84,
+					"vocabularyAccessibility": 83
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "All four groups are sound and the intended partition is the only defensible one; the blind solver found it exactly. No replacement is required.\n\nKeep yellow (🐎 🫏 🐫 🦙): clear and accessible. Keep green (🌋 🌪 🥕 🌲): a good silhouette-based group that suits the pictogram format. Keep purple (👟 🍷 🧂 🕰): \\\"tenis de mesa\\\", \\\"vino de mesa\\\", \\\"sal de mesa\\\" and \\\"reloj de mesa\\\" are all natural, and the shoe-to-sport shift in 👟 is the best twist on the board.\n\nBlue (🪿 🐧 🐼 🐇) is a fresh Mexican cultural set, with two soft spots. First, the products are mostly diminutives or plurals (\\\"Gansito\\\", \\\"Pingüinos\\\", \\\"Panditas\\\", \\\"Conejos\\\"), which the category \\\"Dan nombre a golosinas mexicanas\\\" covers acceptably. Second, 🐇 is the least immediate member, since Turín's chocolate rabbits are less automatic than the other three, and the group is hard for players outside Mexico. It is still reachable by elimination among the eight animals. If you revise, a better-known animal-named product in place of 🐇 would help, but check that the farm false group survives.\n\nMisdirection is adequate for medium. The farm set (🐎 🫏 🪿 🐇) is a convincing false four that draws two from each animal group, and 🐇 + 🥕 is a strong lure. The near-miss trios are weaker: 🧂 🍷 🥕 works as cooking ingredients, but 🌋 🌲 🦙 as a mountain landscape is loose. Purple also gets little interference, because 👟 and 🕰 have no real competing group. If you revise, add a decoy that pulls 👟 or 🕰 toward another set.\n\nMinor recognition risks: 🪿 can be read as \\\"pato\\\" or \\\"oca\\\", and 👟 is \\\"tenis\\\" in Mexico but \\\"zapatilla\\\" elsewhere. Both are acceptable for a Mexican-register puzzle. 🪿 and 🫏 are recent emoji (Unicode 15), later than the brief's preferred Unicode 13, so confirm that both render clearly in Noto Emoji."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 91,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 74,
+					"categoryOriginality": 82,
+					"difficultyProgression": 84,
+					"vocabularyAccessibility": 83
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 86.6,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 21890,
+				"cacheReadInputTokens": 9678,
+				"cacheCreationInputTokens": 21380
+			},
+			"costUsd": 0.6108,
+			"latencyMs": 185204
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1342,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1385
+					},
+					"costUsd": 0.038417,
+					"latencyMs": 14002,
+					"requestId": "4c247f71-6dd7-4657-b2b9-93178c62e348",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Mucho antes de los camiones, ya hacían mudanzas."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Olvida qué son y sigue su silueta, de lo más ancho a la punta."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Hay animales que se antojan cuando pasas por la tiendita."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "A cada nombre le falta lo mismo, y ahí no se suben los codos."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1342,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1385
+		},
+		"costUsd": 0.038417,
+		"latencyMs": 14002
+	}
+}
