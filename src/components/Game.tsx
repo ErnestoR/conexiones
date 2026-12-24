@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { rotation } from "~/data/puzzles";
+import { events, rotation } from "~/data/puzzles";
 import { type Group, type Puzzle, pictogramLabels } from "~/data/schema";
 import { dailyPuzzleId, dayNumber } from "~/game/daily";
 import {
@@ -112,7 +112,7 @@ export function Game({ puzzle, heading }: GameProps) {
 	// on the local date).
 	useEffect(() => {
 		dailyDay.current =
-			puzzle.id === dailyPuzzleId(rotation) ? dayNumber() : null;
+			puzzle.id === dailyPuzzleId(rotation, events) ? dayNumber() : null;
 		const saved = loadGame(puzzle.id);
 		// Another puzzle's save is ignored whole, `recorded` included: this game still has to count.
 		if (saved && savedGameFits(puzzle, saved)) {

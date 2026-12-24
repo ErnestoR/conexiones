@@ -12,10 +12,28 @@ export function puzzleFileNames(dir: string = PUZZLES_DIR): string[] {
 		.sort();
 }
 
-/** The numbers of the real puzzles in a folder, the ones the daily schedule covers; placeholders have no days. */
-export function realPuzzleIds(dir: string = PUZZLES_DIR): number[] {
-	return puzzleFileNames(dir).flatMap((name) => {
-		const id = idFromFilename(name);
-		return id === null || isPlaceholderId(id) ? [] : [id];
-	});
+export interface RealPuzzles {
+	/** Without a theme: the ones the rotation covers. */
+	ordinary: number[];
+	/** With a theme: never in the rotation, and nobody's daily puzzle without a date. */
+	themed: { id: number; date?: string }[];
+}
+
+/**
+ * Sorts puzzle files by what decides their days. Placeholders have none. A
+ * `theme` counts whatever its value, so a broken file never enters the
+ * rotation by mistake; `validatePuzzleFiles` is what reports it.
+ */
+export function realPuzzles(
+	files: readonly { file: string; data: unknown }[],
+): RealPuzzles {
+	const puzzles: RealPuzzles = { ordinary: [], themed: [] };
+	for (const { file, data } of files) {
+		const id = idFromFilename(file);
+		if (id === null || isPlaceholderId(id)) continue;
+		const { theme, date } = Object(data) as { theme?: unknown; date?: unknown };
+		if (theme === undefined) puzzles.ordinary.push(id);
+		else puzzles.themed.push(typeof date === "string" ? { id, date } : { id });
+	}
+	return puzzles;
 }

@@ -26,7 +26,14 @@ import {
 	puzzleSchema,
 	TIER_NAMES,
 } from "../src/data/schema.ts";
-import { dailyPuzzleId, dateOf, dayOf } from "../src/game/daily.ts";
+import { THEMES, type ThemeId } from "../src/data/themes.ts";
+import {
+	dailyPuzzleId,
+	dateOf,
+	dayOf,
+	eventDays,
+	rotationPuzzleId,
+} from "../src/game/daily.ts";
 import { PUZZLES_DIR, puzzleFileNames } from "./puzzle-files.ts";
 
 const BASE = "/conexiones";
@@ -188,18 +195,20 @@ const rotation = playableRotation(
 	rotationSchema.parse(
 		JSON.parse(await readFile(join(PUZZLES_DIR, ROTATION_FILE), "utf8")),
 	),
-	playable.map((p) => p.id),
+	playable.filter((p) => !p.theme).map((p) => p.id),
 );
 /** The puzzles that have a day; a new one gets its first when it is deployed. */
 const scheduled = rotation.entries.flatMap((entry) => entry.puzzles);
+/** The event puzzles, each on its own date instead of the rotation's puzzle. */
+const events = eventDays(playable);
+const todayId = (day: number) => dailyPuzzleId(rotation, events, day);
 const noonOf = (day: number) => new Date(`${dateOf(day)}T12:00`);
 /** The first day that shows a puzzle. */
-function dayShowing(id: number): number {
-	const { from } = rotation.entries.find((entry) =>
-		entry.puzzles.includes(id),
-	) as { from: string };
-	let day = dayOf(from);
-	while (dailyPuzzleId(rotation, day) !== id) day += 1;
+function dayShowing({ id, date }: Puzzle): number {
+	const from =
+		date ?? rotation.entries.find((entry) => entry.puzzles.includes(id))?.from;
+	let day = dayOf(from as string);
+	while (todayId(day) !== id) day += 1;
 	return day;
 }
 const firstPlayable = playable[0];
@@ -283,6 +292,28 @@ async function expectMark(scope: Page | Locator, p: Puzzle) {
 	return meter;
 }
 
+/** Asserts the theme's icon next to the puzzle number in `scope`, or that a puzzle without a theme has none. */
+async function expectTheme(scope: Page | Locator, p: Puzzle, printed: boolean) {
+	const marks = scope.getByRole("img", { name: /^Tema: / });
+	if (!p.theme) {
+		expect((await marks.count()) === 0, `#${p.id} should show no theme`);
+		return;
+	}
+	const { name } = THEMES[p.theme];
+	const mark = scope.getByRole("img", { name: `Tema: ${name}`, exact: true });
+	await mark.waitFor();
+	expect((await marks.count()) === 1, `#${p.id} should show one theme`);
+	expect(
+		(await mark.getAttribute("title")) === `Tema: ${name}` &&
+			(await mark.locator("svg").isVisible()),
+		`the theme's icon should be drawn and carry its name as tooltip`,
+	);
+	expect(
+		(await mark.innerText()).trim() === (printed ? name : ""),
+		`${name} should ${printed ? "" : "not "}be printed beside its icon`,
+	);
+}
+
 /** What an archive row reads in each state. */
 const ARCHIVE_STATES = {
 	none: "Sin jugar",
@@ -298,10 +329,11 @@ const PARTS = {
 	looks: [
 		tierHeaderShots,
 		pictogramJourneys,
+		themeJourneys,
 		archiveLayoutJourney,
 		reducedMotionJourney,
 	],
-	days: [dailyRotationJourney, replacedPuzzleJourney],
+	days: [dailyRotationJourney, eventTimeZoneJourney, replacedPuzzleJourney],
 	sound: [
 		winSoundJourney,
 		brokenAudioJourney,
@@ -849,13 +881,13 @@ async function mainJourneys(browser: Browser) {
 			"Todos Fácil Media Difícil Pictogramas",
 		"the filter chips should read Todos, Fácil, Media, Difícil, Pictogramas",
 	);
-	for (const p of playable)
-		await expectMark(
-			page.getByRole("link", {
-				name: new RegExp(`^Rompecabezas #${p.id}(?!\\d)`),
-			}),
-			p,
-		);
+	for (const p of playable) {
+		const row = page.getByRole("link", {
+			name: new RegExp(`^Rompecabezas #${p.id}(?!\\d)`),
+		});
+		await expectMark(row, p);
+		await expectTheme(row, p, false);
+	}
 	/** The list, the marks and the one pressed chip all match `filter`. */
 	const expectFiltered = async (filter: ArchiveFilter, when: string) => {
 		const expected = listedUnder[filter];
@@ -1282,7 +1314,11 @@ function archiveLayoutProblems(): string[] {
 	return problems;
 }
 
-/** The home page and the archive's `Hoy` follow the schedule: each entry's first day, the day before it, and the turn after the last. */
+/**
+ * The home page and the archive's `Hoy` follow the schedule: each entry's first
+ * day, the day before it, the turn after the last, and every event with the days
+ * around it.
+ */
 async function dailyRotationJourney(browser: Browser) {
 	const context = await browser.newContext({ viewport: PHONE });
 	const page = await context.newPage();
@@ -1291,9 +1327,25 @@ async function dailyRotationJourney(browser: Browser) {
 	});
 	const starts = rotation.entries.map((entry) => dayOf(entry.from));
 	const wrap = (starts.at(-1) as number) + scheduled.length;
-	const days = [...new Set([...starts, wrap].flatMap((d) => [d - 1, d]))];
+	const eventsAt = [...events.keys()].map(dayOf);
+	for (const day of eventsAt)
+		expect(
+			todayId(day) !== rotationPuzzleId(rotation, day) &&
+				[day - 1, day + 1].every(
+					(d) =>
+						eventsAt.includes(d) ||
+						todayId(d) === rotationPuzzleId(rotation, d),
+				),
+			`the event of ${dateOf(day)} should change that day and no other`,
+		);
+	const days = [
+		...new Set([
+			...[...starts, wrap].flatMap((d) => [d - 1, d]),
+			...eventsAt.flatMap((d) => [d - 1, d, d + 1]),
+		]),
+	];
 	for (const day of days) {
-		const id = dailyPuzzleId(rotation, day);
+		const id = todayId(day);
 		await page.clock.setFixedTime(noonOf(day));
 		await page.goto(`${ORIGIN}${BASE}/`);
 		await page
@@ -1316,9 +1368,129 @@ async function dailyRotationJourney(browser: Browser) {
 		);
 	}
 	console.log(
-		`✔ the daily puzzle follows the rotation (${days.map((d) => `${dateOf(d)} #${dailyPuzzleId(rotation, d)}`).join(", ")})`,
+		`✔ the daily puzzle follows the rotation (${days.map((d) => `${dateOf(d)} #${todayId(d)}`).join(", ")})`,
 	);
 	await context.close();
+}
+
+/** An event starts and ends at the player's own midnight, not at one instant for everybody. */
+async function eventTimeZoneJourney(browser: Browser) {
+	const event = playable.find((p) => p.date);
+	if (!event?.date) {
+		console.log("· puzzles/ has no event puzzle; time zones not exercised");
+		return;
+	}
+	const day = dayOf(event.date);
+	// Midnight in Mexico City (UTC-6), already the event's morning in Madrid and its evening in Kiribati.
+	const midnight = Date.parse(`${event.date}T06:00Z`);
+	for (const [timezoneId, before, after] of [
+		["America/Mexico_City", day - 1, day],
+		["Europe/Madrid", day, day],
+		["Pacific/Kiritimati", day, day],
+		["Pacific/Pago_Pago", day - 1, day - 1],
+	] as const) {
+		const context = await browser.newContext({ viewport: PHONE, timezoneId });
+		const page = await context.newPage();
+		page.on("pageerror", (error) => {
+			throw error;
+		});
+		for (const [instant, shown] of [
+			[midnight - 1000, before],
+			[midnight, after],
+		] as const) {
+			await page.clock.setFixedTime(instant);
+			await page.goto(`${ORIGIN}${BASE}/`);
+			await page
+				.getByRole("heading", {
+					name: `Rompecabezas de hoy · #${todayId(shown)}`,
+					exact: true,
+				})
+				.waitFor();
+		}
+		await context.close();
+	}
+	console.log(
+		`✔ event puzzle #${event.id} starts at each player's own midnight (4 time zones)`,
+	);
+}
+
+/** One puzzle per theme, light and dark: the icon and name on its page and end screen, the icon and tint of its archive row. */
+async function themeJourneys(browser: Browser) {
+	const themed = [
+		...new Map(playable.map((p) => [p.theme, p])).values(),
+	].filter((p): p is Puzzle & { theme: ThemeId } => p.theme !== undefined);
+	if (themed.length === 0) {
+		console.log("· puzzles/ has no themed puzzle; themes not exercised");
+		return;
+	}
+	for (const colorScheme of ["light", "dark"] as const) {
+		const suffix = colorScheme === "dark" ? "-dark" : "";
+		const context = await browser.newContext({
+			viewport: PHONE,
+			deviceScaleFactor: 2,
+			colorScheme,
+		});
+		const page = await context.newPage();
+		page.on("pageerror", (error) => {
+			throw error;
+		});
+		const fonts: string[] = [];
+		page.on("request", (request) => {
+			if (request.resourceType() === "font") fonts.push(request.url());
+		});
+		await page.goto(`${ORIGIN}${BASE}/archivo`);
+		const list = page.getByRole("list", { name: "Rompecabezas" });
+		const rowOf = (p: Puzzle) =>
+			list.getByRole("link", {
+				name: new RegExp(`^Rompecabezas #${p.id}(?!\\d)`),
+			});
+		const background = (p: Puzzle) =>
+			rowOf(p).evaluate((el) => getComputedStyle(el).backgroundColor);
+		const plain = playable.find((p) => !p.theme);
+		for (const p of themed) {
+			await expectTheme(rowOf(p), p, false);
+			expect(
+				!plain || (await background(p)) !== (await background(plain)),
+				`#${p.id}'s row should be tinted`,
+			);
+		}
+		expect(
+			fonts.length === 0,
+			`the archive should load no font for its theme icons, got ${fonts.join(", ")}`,
+		);
+		await (themed[0] && rowOf(themed[0]))?.scrollIntoViewIfNeeded();
+		const shots = [await snap(page, `archive-themes${suffix}.png`, "screen")];
+
+		for (const p of themed) {
+			await page.goto(`${ORIGIN}${BASE}/rompecabezas/${p.id}`);
+			await page.getByLabel("Tablero").getByRole("button").first().waitFor();
+			await expectMark(page, p);
+			await expectTheme(page, p, true);
+			const board = await boxOf(page.getByLabel("Tablero"));
+			const path = join(EVIDENCE_DIR, `theme-${p.theme}${suffix}.png`);
+			// The header alone: a screenshot of the board would give the words away.
+			await page.screenshot({
+				path,
+				clip: { x: 0, y: 0, width: PHONE.width, height: Math.floor(board.y) },
+			});
+			shots.push(path);
+			await page.evaluate(
+				(entries) => {
+					for (const [key, value] of entries) localStorage.setItem(key, value);
+				},
+				savedGame(p, "won"),
+			);
+			await page.reload();
+			const dialog = page.getByRole("dialog");
+			await dialog.waitFor();
+			await expectMark(dialog, p);
+			await expectTheme(dialog, p, true);
+		}
+		await context.close();
+		console.log(
+			`✔ themes show on the archive row, the puzzle page and the end screen${suffix ? " in dark mode" : ""}: ${themed.map((p) => THEMES[p.theme].name).join(", ")} (${shots.join(", ")})`,
+		);
+	}
 }
 
 /**
@@ -1327,12 +1499,12 @@ async function dailyRotationJourney(browser: Browser) {
  * without `Hoy`, with their own number and a three-digit one.
  */
 async function archiveLayoutJourney(browser: Browser) {
-	// One puzzle per kind of mark takes its turn as today's.
+	// One puzzle per kind of mark, with and without each theme, takes its turn as today's.
 	const samples = [
 		...new Map(
 			playable
-				.filter((p) => scheduled.includes(p.id))
-				.map((p) => [markName(p), p]),
+				.filter((p) => scheduled.includes(p.id) || p.date)
+				.map((p) => [`${markName(p)} ${p.theme}`, p]),
 		).values(),
 	];
 	const states = Object.keys(ARCHIVE_STATES) as ArchiveState[];
@@ -1354,7 +1526,7 @@ async function archiveLayoutJourney(browser: Browser) {
 			);
 			const list = page.getByRole("list", { name: "Rompecabezas" });
 			for (const sample of samples) {
-				await page.clock.setFixedTime(noonOf(dayShowing(sample.id)));
+				await page.clock.setFixedTime(noonOf(dayShowing(sample)));
 				await page.goto(`${ORIGIN}${BASE}/archivo`);
 				await list
 					.getByRole("link", {

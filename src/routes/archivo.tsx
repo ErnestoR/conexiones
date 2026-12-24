@@ -7,7 +7,7 @@ import {
 import { DifficultyIndicator } from "~/components/DifficultyIndicator";
 import { PICTOGRAM_CLASS, PICTOGRAM_NAME } from "~/components/difficulty";
 import { PictogramIcon } from "~/components/PictogramIcon";
-import { puzzles, rotation } from "~/data/puzzles";
+import { events, puzzles, rotation } from "~/data/puzzles";
 import { ARCHIVE_FILTERS, type ArchiveFilter, TIER_NAMES } from "~/data/schema";
 import {
 	type ArchiveSearch,
@@ -72,7 +72,7 @@ function Archive() {
 	// the crawler needs every puzzle link in it: all three wait for hydration.
 	const selected = hydrated ? archiveFilter(search) : null;
 	const shown = filterPuzzles(puzzles, selected);
-	const todayId = hydrated ? dailyPuzzleId(rotation) : undefined;
+	const todayId = hydrated ? dailyPuzzleId(rotation, events) : undefined;
 	const progress = new Map(
 		hydrated ? puzzles.map((p) => [p.id, progressOf(p.id)] as const) : [],
 	);
