@@ -12,7 +12,7 @@ The [kids puzzles](./0016-kids-puzzles-are-a-series-of-their-own.md) have a sect
 
 ## Why
 
-- The user asked for the two to be apart, because people share a phone: a child's loss must not break somebody else's streak, and a child should not end up in a puzzle that is too hard.
+- The two are apart because a phone can be shared: a kids game must not touch the streak, and nobody should land in a puzzle that is too hard.
 - `puzzles` has only the ordinary ones. What reads it, such as the archive or `Aleatorio`, cannot show a kids puzzle by mistake.
 - The numbers are shared with the other puzzles, so in the section they would jump. There is one a day, so the day is enough.
 - Turned down: a filter in the archive, which would mix the two again.

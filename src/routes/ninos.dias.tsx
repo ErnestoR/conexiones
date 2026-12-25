@@ -2,7 +2,7 @@ import { ClientOnly, createFileRoute } from "@tanstack/react-router";
 import { ResultsCalendar } from "~/components/ResultsCalendar";
 import { useToday } from "~/components/useToday";
 import { kidsPuzzles } from "~/data/puzzles";
-import { isMonth, type Month, shownMonth } from "~/game/calendar";
+import { hasMonth, isMonth, type Month, shownMonth } from "~/game/calendar";
 import { progressOf } from "~/game/progress";
 
 export const Route = createFileRoute("/ninos/dias")({
@@ -42,10 +42,12 @@ function Results() {
 	const navigate = Route.useNavigate();
 	const today = useToday();
 	const { mes } = Route.useSearch();
+	const dates = kidsPuzzles.map(({ date }) => date);
+	const asked = mes !== undefined && hasMonth(dates, mes) ? mes : undefined;
 	return (
 		<ResultsCalendar
 			kids
-			month={shownMonth(kidsPuzzles, mes, today)}
+			month={shownMonth(kidsPuzzles, asked, today)}
 			onMonth={(month) =>
 				navigate({ search: { mes: month }, replace: true, resetScroll: false })
 			}

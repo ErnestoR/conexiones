@@ -16,7 +16,8 @@ export function Header({ shell }: { shell: boolean }) {
 	const kids = !shell && matchRoute({ to: "/ninos", fuzzy: true }) !== false;
 	return (
 		<header className="border-b border-stone-200 dark:border-stone-800">
-			<div className="mx-auto flex max-w-lg items-center justify-between px-4 py-3">
+			{/* On a very narrow or enlarged screen the links drop, whole, under the title. */}
+			<div className="mx-auto flex max-w-lg flex-wrap items-center justify-between gap-y-2 px-4 py-3">
 				<div className="flex items-center gap-1.5">
 					<Link className="text-xl font-black tracking-tight" to="/">
 						Conexiones
@@ -30,7 +31,7 @@ export function Header({ shell }: { shell: boolean }) {
 						<KidsIcon className="size-6" />
 					</Link>
 				</div>
-				<nav aria-label="Principal" className="flex gap-1">
+				<nav aria-label="Principal" className="ml-auto flex gap-1">
 					<Link
 						activeOptions={{ exact: true, includeSearch: false }}
 						className={navLink}

@@ -64,7 +64,8 @@ export function ResultsCalendar({
 	kids = false,
 }: ResultsCalendarProps) {
 	const names = kids ? KIDS_RESULT_NAMES : RESULT_NAMES;
-	const now = monthOf(dateOf(today));
+	/** The archive goes on to the current month, also when it has no puzzle yet; the kids calendar does not. */
+	const now = kids ? undefined : monthOf(dateOf(today));
 	const dates = puzzles.map(({ date }) => date);
 	const shown = puzzles.filter(({ date }) => monthOf(date) === month);
 	const hasHard = shown.some((puzzle) => puzzleType(puzzle) === "hard");

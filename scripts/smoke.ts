@@ -4847,6 +4847,14 @@ async function kidsEveryDayJourney(browser: Browser) {
 			const linked = await page
 				.locator("main table a")
 				.evaluateAll((links) => links.length);
+			// All four are in December, so there is no other month to go to.
+			for (const step of ["Mes anterior", "Mes siguiente"])
+				expect(
+					await page.getByRole("button", { name: step }).isDisabled(),
+					`${step} should lead to no month without kids puzzles ${when}`,
+				);
+			await open("/ninos/dias?mes=2027-01");
+			await page.getByRole("table", { name: "diciembre de 2026" }).waitFor();
 			expect(
 				linked === all.filter((p) => isOpen(p, day)).length,
 				`the kids calendar should lead to every open puzzle and to no other ${when}, got ${linked}`,
@@ -4963,6 +4971,29 @@ async function kidsLockedJourney(browser: Browser) {
 	);
 }
 
+/** Everything wrong with how the top bar fits the screen: links cut off, on top of each other or, when it has to be `oneLine`, not on the same line. */
+function barProblems(oneLine: boolean): string[] {
+	const found: string[] = [];
+	if (document.documentElement.scrollWidth > innerWidth)
+		found.push("the page scrolls sideways");
+	const bar = [...document.querySelectorAll("header a")].map((a) =>
+		a.getBoundingClientRect(),
+	);
+	bar.forEach((box, i) => {
+		if (box.left < 0 || box.right > innerWidth)
+			found.push(`link ${i + 1} of the bar leaves the screen`);
+		const next = bar[i + 1];
+		if (!next) return;
+		const sameLine =
+			Math.abs(next.y + next.height / 2 - (box.y + box.height / 2)) <= 3;
+		if (oneLine && !sameLine)
+			found.push(`link ${i + 2} of the bar is on another line`);
+		if (sameLine ? next.left < box.right : next.top < box.bottom)
+			found.push(`link ${i + 2} of the bar covers the one before it`);
+	});
+	return found;
+}
+
 /** The bar and the kids pages fit the narrowest phones, in light and dark. */
 async function kidsLayoutJourney(browser: Browser) {
 	const { words, pictures, themed } = await openKidsSite();
@@ -4994,27 +5025,7 @@ async function kidsLayoutJourney(browser: Browser) {
 				}
 				if (name === "end") await page.getByRole("dialog").waitFor();
 				await page.evaluate(() => document.fonts.ready);
-				const problems = await page.evaluate(() => {
-					const found: string[] = [];
-					if (document.documentElement.scrollWidth > innerWidth)
-						found.push("the page scrolls sideways");
-					const bar = [...document.querySelectorAll("header a")].map((a) =>
-						a.getBoundingClientRect(),
-					);
-					bar.forEach((box, i) => {
-						const next = bar[i + 1];
-						if (box.left < 0 || box.right > innerWidth)
-							found.push(`link ${i + 1} of the bar leaves the screen`);
-						if (next && next.left < box.right)
-							found.push(`link ${i + 2} of the bar covers the one before it`);
-						if (
-							next &&
-							Math.abs(next.y + next.height / 2 - (box.y + box.height / 2)) > 3
-						)
-							found.push(`link ${i + 2} of the bar is on another line`);
-					});
-					return found;
-				});
+				const problems = await page.evaluate(barProblems, true);
 				if (name === "days")
 					problems.push(...(await page.evaluate(calendarLayoutProblems)));
 				expect(
@@ -5032,6 +5043,32 @@ async function kidsLayoutJourney(browser: Browser) {
 				.waitFor();
 			await page.context().close();
 		}
+	// Where the bar has no room for one line: a very narrow screen, and larger text.
+	const tight: [width: number, text: number][] = [
+		[300, 100],
+		[320, 110],
+		[360, 125],
+	];
+	await Promise.all(
+		tight.map(async ([width, text]) => {
+			const { page, open } = await kidsPage(browser, today, { width });
+			for (const path of ["/", "/archivo", "/ninos", "/ninos/dias"]) {
+				await open(path);
+				await page
+					.getByLabel("Tablero")
+					.or(page.getByRole("table"))
+					.first()
+					.waitFor();
+				await page.addStyleTag({ content: `html{font-size:${text}%}` });
+				const problems = await page.evaluate(barProblems, false);
+				expect(
+					problems.length === 0,
+					`${path} should fit ${width}px with text at ${text}%, got ${problems.join("; ")}`,
+				);
+			}
+			await page.context().close();
+		}),
+	);
 	console.log(
 		`✔ the kids section fits 320 and ${PHONE.width}px in light and dark (${shots.length} screenshots, ${EVIDENCE_DIR}/kids-*.png)`,
 	);

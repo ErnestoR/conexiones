@@ -6,7 +6,7 @@ One easy puzzle a day for children (`"audience": "kids"` in `puzzles/NNN.json`),
 
 - The icon, `Niños`, is on every page. Inside the section it stands on an amber disc and the links of the bar are `Hoy` (`/ninos`) and `Días` (`/ninos/dias`). The title leads back to the ordinary game.
 - `/ninos`: the day's puzzle. A day without one shows the latest and says so; after the last one it says that there are no new ones for now. At midnight it offers the new one and leaves the board alone.
-- `/ninos/dias`: the [calendar](./calendar.md) with one large mark a day. An open day is a link, a locked one is not.
+- `/ninos/dias`: the [calendar](./calendar.md) with one large mark a day. An open day is a link, a locked one is not. It goes from the first month with a kids puzzle to the last, and no further.
 - `/ninos/<id>`: one puzzle, or the day it opens. `/rompecabezas/<id>` of a kids puzzle moves here; `/ninos/<id>` of an ordinary one says that it does not exist.
 - The game is the ordinary one without the difficulty, the day switch, the stats and `Siguiente`; the end screen offers `Otros días`. The shared text starts `Conexiones para niños · 4 de diciembre` and ends with the section's URL.
 - Nothing in it changes `conexiones:stats`.
