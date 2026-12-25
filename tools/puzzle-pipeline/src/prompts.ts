@@ -5,7 +5,7 @@ import type { ResolvedConfig } from "./config.js";
 import type { DifficultyTier, TileKind } from "./schema/puzzle.js";
 
 export interface LoadedPrompt {
-	/** `architect`, `solver`, `judge`, `clues`, `difficulty.<tier>` for a tier addendum, `tiles.<kind>` for a tiles addendum, or `subject`. */
+	/** `architect`, `solver`, `judge`, `clues`, `difficulty.<tier>` for a tier addendum, `tiles.<kind>` for a tiles addendum, or `subject`; with `.kids` at the end for a kids puzzle, whose level is `difficulty.kids`. */
 	name: string;
 	version: string;
 	text: string;
@@ -60,43 +60,29 @@ export function loadTilesPrompt(
 }
 
 export function loadPrompts(config: ResolvedConfig): PromptSet {
-	const tier = config.output.difficulty;
+	const { packageDir, output, roles } = config;
+	const { audience, difficulty: tier } = output;
+	/** An audience has its own version of every prompt but the solver's. */
+	const own = (name: string, version: string) =>
+		loadPrompt(packageDir, audience ? `${name}.${audience}` : name, version);
 	return {
-		architect: loadPrompt(
-			config.packageDir,
-			"architect",
-			config.roles.architect.promptVersion,
-		),
-		solver: loadPrompt(
-			config.packageDir,
-			"solver",
-			config.roles.solver.promptVersion,
-		),
-		judge: loadPrompt(
-			config.packageDir,
-			"judge",
-			config.roles.judge.promptVersion,
-		),
-		clues: loadPrompt(
-			config.packageDir,
-			"clues",
-			config.roles.clues.promptVersion,
-		),
-		difficulty: loadDifficultyPrompt(
-			config.packageDir,
-			tier,
-			config.tiers[tier].promptVersion,
-		),
+		architect: own("architect", roles.architect.promptVersion),
+		solver: loadPrompt(packageDir, "solver", roles.solver.promptVersion),
+		judge: own("judge", roles.judge.promptVersion),
+		clues: own("clues", roles.clues.promptVersion),
+		difficulty: audience
+			? own("difficulty", config.audiences[audience].promptVersions.difficulty)
+			: loadDifficultyPrompt(
+					packageDir,
+					tier,
+					config.tiers[tier].promptVersion,
+				),
 		tiles:
-			config.output.tiles === "pictogram"
-				? loadTilesPrompt(
-						config.packageDir,
-						"pictogram",
-						config.tiles.pictogram.promptVersion,
-					)
+			output.tiles === "pictogram"
+				? own("tiles.pictogram", config.tiles.pictogram.promptVersion)
 				: null,
 		subject: config.commission
-			? loadPrompt(config.packageDir, "subject", config.subject.promptVersion)
+			? own("subject", config.subject.promptVersion)
 			: null,
 	};
 }

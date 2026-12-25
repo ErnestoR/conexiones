@@ -52,6 +52,7 @@ const baseConfig: ScoringConfig = {
 		alternativeCompleteSolution: true,
 		invalidCategory: true,
 		inconsistentTransformation: true,
+		expectedMiss: false,
 		trustSolverFlagsWithoutJudge: true,
 	},
 };

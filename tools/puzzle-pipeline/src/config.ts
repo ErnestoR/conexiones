@@ -5,9 +5,11 @@ import { z } from "zod";
 import type { Commission } from "./commission.js";
 import { DimensionScoresSchema } from "./schema/judge.js";
 import {
+	type Audience,
 	DIFFICULTY_TIERS,
 	type DifficultyTier,
 	DifficultyTierSchema,
+	KIDS_TIER,
 	PICTOGRAM_TIER,
 	type TileKind,
 	TileKindSchema,
@@ -68,6 +70,8 @@ const HardRejectSchema = z.object({
 	alternativeCompleteSolution: z.boolean(),
 	invalidCategory: z.boolean(),
 	inconsistentTransformation: z.boolean(),
+	/** A group that the tier expects the blind solver to find (`EXPECTED_SOLVED`) and it missed. */
+	expectedMiss: z.boolean(),
 	/** With the judge disabled, treat the solver's own flags as confirmed. */
 	trustSolverFlagsWithoutJudge: z.boolean(),
 });
@@ -104,6 +108,36 @@ const TierConfigSchema = z.object({
 });
 export type TierConfig = z.infer<typeof TierConfigSchema>;
 
+/** What a run for an audience uses instead of the ordinary settings. */
+const AudienceConfigSchema = z.object({
+	/**
+	 * Selects `prompts/<name>.<audience>.<version>.md` in the place of the
+	 * ordinary prompt; `difficulty` is the level, in the place of a tier's
+	 * addendum. The blind solver has no version here: it is never told whom a
+	 * puzzle is for.
+	 */
+	promptVersions: z.object({
+		architect: z.string().min(1),
+		difficulty: z.string().min(1),
+		tiles: z.string().min(1),
+		subject: z.string().min(1),
+		judge: z.string().min(1),
+		clues: z.string().min(1),
+	}),
+	/** Like `validation.maxReusedWords`, against the puzzles of the same audience. */
+	maxReusedWords: z.number().int().nonnegative(),
+	/** Merged over the base `scoring`, without the tier's. */
+	scoring: ScoringOverrideSchema,
+	/**
+	 * Where the four groups of a puzzle may start: one world of each list, by the
+	 * puzzle's day, so that runs at once do not all begin with the same idea.
+	 * An odd number in each list gives a world to words one time and to
+	 * pictures the next, when they take turns.
+	 */
+	worlds: z.array(z.array(z.string().min(1)).min(1)),
+});
+export type AudienceConfig = z.infer<typeof AudienceConfigSchema>;
+
 export const PipelineConfigSchema = z.object({
 	batchSize: z.number().int().positive(),
 	maxAttempts: z.number().int().positive(),
@@ -124,6 +158,7 @@ export const PipelineConfigSchema = z.object({
 		medium: TierConfigSchema,
 		hard: TierConfigSchema,
 	}),
+	audiences: z.object({ kids: AudienceConfigSchema }),
 	/** Per tile kind other than text: the addendum version appended to the architect's system prompt. */
 	tiles: z.object({
 		pictogram: z.object({ promptVersion: z.string().min(1) }),
@@ -151,6 +186,10 @@ export type PipelineConfig = z.infer<typeof PipelineConfigSchema>;
  * `scoring` is already merged with that tier's override from `tiers`.
  */
 export interface ResolvedConfig extends PipelineConfig {
+	output: PipelineConfig["output"] & {
+		/** Absent on a run of ordinary puzzles. */
+		audience?: Audience;
+	};
 	packageDir: string;
 	configPath: string;
 	puzzlesDir: string;
@@ -164,6 +203,7 @@ export interface ConfigOverrides {
 	batchSize?: number;
 	maxAttempts?: number;
 	provider?: ProviderName;
+	audience?: Audience;
 	difficulty?: DifficultyTier;
 	tiles?: TileKind;
 	model?: string;
@@ -214,6 +254,45 @@ export function applyScoringOverride(
 	};
 }
 
+/**
+ * The settings of an audience in the place of the ordinary ones. The judge is
+ * the only one who looks for words that the audience may not know, so it
+ * reads every puzzle.
+ */
+function forAudience(
+	config: PipelineConfig,
+	audience: Audience,
+	overrides: ConfigOverrides,
+): PipelineConfig {
+	if (
+		overrides.difficulty !== undefined &&
+		overrides.difficulty !== KIDS_TIER
+	) {
+		throw new ConfigError(
+			`Kids puzzles are always ${KIDS_TIER}: --audience ${audience} cannot be combined with --difficulty ${overrides.difficulty}.`,
+		);
+	}
+	if (overrides.judgeMode !== undefined && overrides.judgeMode !== "always") {
+		throw new ConfigError(
+			`The judge reads every kids puzzle: --audience ${audience} cannot be combined with --judge-mode ${overrides.judgeMode}.`,
+		);
+	}
+	const { promptVersions, maxReusedWords } = config.audiences[audience];
+	const { architect, solver, judge, clues } = config.roles;
+	return {
+		...config,
+		tiles: { pictogram: { promptVersion: promptVersions.tiles } },
+		subject: { promptVersion: promptVersions.subject },
+		validation: { ...config.validation, maxReusedWords },
+		roles: {
+			architect: { ...architect, promptVersion: promptVersions.architect },
+			solver,
+			judge: { ...judge, promptVersion: promptVersions.judge, mode: "always" },
+			clues: { ...clues, promptVersion: promptVersions.clues },
+		},
+	};
+}
+
 export function describeTiers(): string {
 	return DIFFICULTY_TIERS.join(", ");
 }
@@ -236,8 +315,11 @@ export function resolveConfig(
 			`Invalid config at ${options.configPath}:\n${details}`,
 		);
 	}
-	const config = parsed.data;
 	const overrides = options.overrides ?? {};
+	const { audience } = overrides;
+	const config = audience
+		? forAudience(parsed.data, audience, overrides)
+		: parsed.data;
 	const roles = {
 		architect: {
 			...config.roles.architect,
@@ -264,6 +346,7 @@ export function resolveConfig(
 	};
 	const tiles = overrides.tiles ?? config.output.tiles;
 	if (
+		!audience &&
 		tiles === "pictogram" &&
 		overrides.difficulty !== undefined &&
 		overrides.difficulty !== PICTOGRAM_TIER
@@ -272,13 +355,14 @@ export function resolveConfig(
 			`Pictogram puzzles are always ${PICTOGRAM_TIER}: --tiles pictogram cannot be combined with --difficulty ${overrides.difficulty}.`,
 		);
 	}
-	const difficulty =
-		tiles === "pictogram"
+	const difficulty = audience
+		? KIDS_TIER
+		: tiles === "pictogram"
 			? PICTOGRAM_TIER
 			: (overrides.difficulty ?? config.output.difficulty);
 	const scoring = applyScoringOverride(
 		config.scoring,
-		config.tiers[difficulty].scoring,
+		(audience ? config.audiences[audience] : config.tiers[difficulty]).scoring,
 	);
 	const weightSum = Object.values(scoring.weights).reduce(
 		(sum, weight) => sum + weight,
@@ -294,7 +378,12 @@ export function resolveConfig(
 		batchSize: overrides.batchSize ?? config.batchSize,
 		maxAttempts: overrides.maxAttempts ?? config.maxAttempts,
 		provider: overrides.provider ?? config.provider,
-		output: { ...config.output, difficulty, tiles },
+		output: {
+			...config.output,
+			...(audience ? { audience } : {}),
+			difficulty,
+			tiles,
+		},
 		roles,
 		scoring,
 		packageDir: options.packageDir,

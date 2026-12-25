@@ -5,6 +5,7 @@ import type { LoadedPrompt } from "../prompts.js";
 import type { ProviderMessage, StructuredRequest } from "../provider/types.js";
 import {
 	type ArchitectOutput,
+	type Audience,
 	architectOutputSchema,
 	type DifficultyTier,
 	type TileKind,
@@ -21,6 +22,8 @@ export interface ArchitectOutputSpec {
 	language: string;
 	difficulty: DifficultyTier;
 	tiles: TileKind;
+	/** Whom the puzzle is for; absent on an ordinary one. */
+	audience?: Audience | undefined;
 }
 
 export interface ArchitectRequestInput {
@@ -37,6 +40,8 @@ export interface ArchitectRequestInput {
 	used: UsedContent;
 	/** From `reuseLimit`: infinite on a themed pictogram puzzle. */
 	maxReusedWords: number;
+	/** The worlds that the groups start from (see `startingWorlds`); empty on an ordinary puzzle or one about a subject. */
+	worlds?: readonly string[];
 	priorAttempts: readonly PriorAttempt[];
 	output: ArchitectOutputSpec;
 	misdirection: MisdirectionExpectations;
@@ -78,6 +83,9 @@ export function describeMisdirectionMinimums(
 	const optional = kinds
 		.filter(([, count]) => count === 0)
 		.map(([kind]) => kind);
+	if (required.length === 0 && expectations.crossGroup === 0) {
+		return "none; at most one entry may seem to fit a second group";
+	}
 	const parts: string[] = [];
 	if (required.length > 0) {
 		parts.push(`at least ${required.join(", ")}`);
@@ -117,7 +125,13 @@ export function describeSubject({ subject, theme }: Commission): string[] {
 	];
 }
 
+/** What the task calls the puzzle: its tier or, on a kids puzzle, its level. */
+function describeLevel({ audience, difficulty }: ArchitectOutputSpec): string {
+	return audience ? `for ${audience}` : `at the ${difficulty} tier`;
+}
+
 export function buildInitialTask({
+	worlds = [],
 	used,
 	maxReusedWords,
 	output,
@@ -125,18 +139,30 @@ export function buildInitialTask({
 	commission,
 }: Pick<
 	ArchitectRequestInput,
-	"used" | "maxReusedWords" | "output" | "misdirection" | "commission"
+	| "used"
+	| "maxReusedWords"
+	| "worlds"
+	| "output"
+	| "misdirection"
+	| "commission"
 >): string {
 	const pictogram = output.tiles === "pictogram";
 	return [
 		pictogram
-			? `Design one new Conexiones puzzle at the ${output.difficulty} tier with pictogram tiles, following your instructions.`
-			: `Design one new Conexiones puzzle at the ${output.difficulty} tier, following your instructions.`,
+			? `Design one new Conexiones puzzle ${describeLevel(output)} with pictogram tiles, following your instructions.`
+			: `Design one new Conexiones puzzle ${describeLevel(output)}, following your instructions.`,
 		"",
 		...(commission
 			? [
 					"Subject of all four groups (see # Subject in your instructions):",
 					...describeSubject(commission),
+					"",
+				]
+			: []),
+		...(worlds.length > 0
+			? [
+					"Start each group from one of these worlds, in any order. They are starting points and not titles: find your own precise idea inside each one. When a world does not give four entries that every child knows, or overlaps with another group, use a different world.",
+					formatList(worlds, "none"),
 					"",
 				]
 			: []),

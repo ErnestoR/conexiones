@@ -15,7 +15,9 @@ export type HardRejectCode =
 	| "alternative-complete-solution"
 	| "invalid-category"
 	| "invalid-expression"
-	| "inconsistent-transformation";
+	| "inconsistent-transformation"
+	| "unfamiliar-entry"
+	| "group-not-found";
 
 export interface HardReject {
 	code: HardRejectCode;
@@ -217,6 +219,22 @@ function collectHardRejects(input: ScoringInput): HardReject[] {
 					.map((group) => `${group.category} [${group.words.join(", ")}]`)
 					.join(" | ")}`,
 			});
+		}
+	}
+	for (const { entry, reason } of judge?.unfamiliarEntries ?? []) {
+		rejects.push({
+			code: "unfamiliar-entry",
+			detail: `players may not know "${entry}": ${reason}`,
+		});
+	}
+	if (config.hardReject.expectedMiss) {
+		for (const { difficulty, category } of reconciliation.missedGroups) {
+			if (reconciliation.expectedMisses.includes(difficulty)) {
+				rejects.push({
+					code: "group-not-found",
+					detail: `${difficulty}: the blind solver did not find "${category}"`,
+				});
+			}
 		}
 	}
 	if (config.hardReject.invalidCategory) {

@@ -1,5 +1,6 @@
 import { z } from "zod";
 import {
+	AUDIENCES,
 	DIFFICULTIES,
 	DIFFICULTY_TIERS,
 	difficultyIndex,
@@ -8,10 +9,13 @@ import {
 } from "../game.js";
 
 export {
+	type Audience,
 	DIFFICULTIES,
 	DIFFICULTY_TIERS,
 	type Difficulty,
 	type DifficultyTier,
+	isKids,
+	KIDS_TIER,
 	PICTOGRAM_TIER,
 	TILE_KINDS,
 	type TileKind,
@@ -20,6 +24,7 @@ export {
 export const DifficultySchema = z.enum(DIFFICULTIES);
 export const DifficultyTierSchema = z.enum(DIFFICULTY_TIERS);
 export const TileKindSchema = z.enum(TILE_KINDS);
+export const AudienceSchema = z.enum(AUDIENCES);
 
 /** Kinds of decoy the architect may name, which the score counts. The game takes any text. */
 export const MISDIRECTION_TYPES = [
@@ -119,6 +124,7 @@ export type PuzzleGroup = z.infer<typeof PuzzleGroupSchema>;
  */
 export const PuzzleSchema = ArchitectOutputSchema.extend({
 	id: z.number().int().nonnegative(),
+	audience: AudienceSchema.optional(),
 	difficulty: DifficultyTierSchema,
 	groups: z.array(PuzzleGroupSchema),
 	misdirections: z.array(MisdirectionSchema.extend({ type: z.string() })),
