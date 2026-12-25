@@ -1,0 +1,569 @@
+{
+	"id": 204,
+	"createdAt": "2026-12-25T07:03:13.779Z",
+	"runId": "2026-12-25T07-01-07Z-jemr",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 99,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 14348,
+			"cacheReadInputTokens": 8075,
+			"cacheCreationInputTokens": 31937
+		},
+		"costUsd": 0.544095,
+		"latencyMs": 126093
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T07:01:07.633Z",
+			"finishedAt": "2026-12-25T07:03:00.568Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 11272,
+					"cacheReadInputTokens": 3574,
+					"cacheCreationInputTokens": 29907
+				},
+				"costUsd": 0.465419,
+				"latencyMs": 98582,
+				"requestId": "da592fdd-113a-4078-824f-8debdb1fed8f",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Mora",
+					"Escorpiones",
+					"Quimera",
+					"Cobra",
+					"Musa",
+					"Fantasía",
+					"Víbora",
+					"Abonos",
+					"Utopía",
+					"Tarántula",
+					"Enganche",
+					"Reina",
+					"Medusa",
+					"Aval",
+					"Arándanos",
+					"Ilusión"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Animales venenosos",
+						"mechanic": "Conexión semántica",
+						"words": [
+							"Cobra",
+							"Víbora",
+							"Tarántula",
+							"Medusa"
+						],
+						"explanation": "Los cuatro son animales con veneno: la cobra y la víbora lo inyectan al morder, la tarántula lo tiene en los colmillos y la medusa en los tentáculos."
+					},
+					{
+						"difficulty": "green",
+						"category": "Sueños difíciles de hacer realidad",
+						"mechanic": "Conexión semántica con sentido figurado",
+						"words": [
+							"Quimera",
+							"Utopía",
+							"Fantasía",
+							"Ilusión"
+						],
+						"explanation": "Las cuatro nombran algo que se desea o se imagina, pero que difícilmente se cumple. La quimera no es aquí el monstruo mitológico, sino el sueño imposible."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Vocabulario de una compra a crédito",
+						"mechanic": "Significados secundarios de palabras comunes",
+						"words": [
+							"Mora",
+							"Abonos",
+							"Enganche",
+							"Aval"
+						],
+						"explanation": "Das el enganche, pagas en abonos, presentas un aval que responda por ti y, si te atrasas, caes en mora. Ni la mora es fruta ni los abonos son fertilizante."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Bandas de rock, traducidas al español",
+						"mechanic": "Traducción de nombres propios y referencia cultural",
+						"words": [
+							"Reina",
+							"Musa",
+							"Arándanos",
+							"Escorpiones"
+						],
+						"explanation": "Reina es Queen, Musa es Muse, Arándanos es The Cranberries y Escorpiones es Scorpions."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Animales venenosos",
+						"words": [
+							"Escorpiones",
+							"Cobra",
+							"Víbora",
+							"Tarántula"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro tienen veneno, pero si eliges Escorpiones, Medusa se queda sin grupo y a las bandas de rock les falta una."
+					},
+					{
+						"apparentCategory": "Palabras de un cobrador",
+						"words": [
+							"Cobra",
+							"Mora",
+							"Abonos",
+							"Enganche"
+						],
+						"type": "false-group",
+						"explanation": "Leída como verbo, Cobra parece hablar de deudas, pero ocupar ese lugar deja a Aval sin grupo y a los animales venenosos con solo tres."
+					},
+					{
+						"apparentCategory": "Mitología griega",
+						"words": [
+							"Medusa",
+							"Quimera",
+							"Musa"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres vienen de los mitos griegos, pero no hay una cuarta: cada una pertenece a un grupo distinto."
+					},
+					{
+						"apparentCategory": "En el huerto de frutos rojos",
+						"words": [
+							"Mora",
+							"Arándanos",
+							"Abonos"
+						],
+						"type": "near-miss",
+						"explanation": "Dos frutos y los fertilizantes que los nutren sugieren un huerto, pero no hay una cuarta entrada que lo complete."
+					},
+					{
+						"apparentCategory": "Verbo cobrar o serpiente",
+						"words": [
+							"Cobra"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser el animal o la acción de quien reclama un pago, justo en un tablero con palabras de crédito."
+					},
+					{
+						"apparentCategory": "Fruta o retraso en un pago",
+						"words": [
+							"Mora"
+						],
+						"type": "ambiguous",
+						"explanation": "Junto a Arándanos parece fruta, pero aquí es el atraso en el pago de una deuda."
+					},
+					{
+						"apparentCategory": "Personaje mitológico o animal marino",
+						"words": [
+							"Medusa"
+						],
+						"type": "ambiguous",
+						"explanation": "Junto a Musa y Quimera evoca al personaje con serpientes en la cabeza, pero aquí es el animal de tentáculos venenosos."
+					},
+					{
+						"apparentCategory": "Monstruo mitológico o sueño imposible",
+						"words": [
+							"Quimera"
+						],
+						"type": "ambiguous",
+						"explanation": "Es una criatura de la mitología y también una ilusión inalcanzable, que es el sentido correcto aquí."
+					},
+					{
+						"apparentCategory": "Animales venenosos o banda de rock",
+						"words": [
+							"Escorpiones"
+						],
+						"type": "ambiguous",
+						"explanation": "Encaja de forma natural con los animales venenosos, pero hace falta para completar las bandas."
+					},
+					{
+						"apparentCategory": "Frutas",
+						"words": [
+							"Arándanos"
+						],
+						"type": "reinterpretation",
+						"explanation": "Hay que dejar de verlos como fruta y traducirlos al inglés: The Cranberries."
+					},
+					{
+						"apparentCategory": "Mujeres que inspiran un poema",
+						"words": [
+							"Musa",
+							"Reina",
+							"Ilusión"
+						],
+						"type": "red-herring",
+						"explanation": "Suenan a palabras dedicadas a la persona amada, pero Musa y Reina son bandas traducidas e Ilusión es un sueño difícil de cumplir."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "Hay cinco animales venenosos en el tablero, pero solo Escorpiones es también el nombre traducido de una banda; por eso la partición es única. Cobra puede leerse como verbo de deudas, pero ninguna de las palabras de crédito puede sustituirla entre los animales. Medusa, Quimera y Musa forman un trío mitológico repartido en tres grupos. Reina (Queen) sirve de ancla para descubrir el grupo morado, que usa bandas muy conocidas. En los nombres con «The» se omite el artículo."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:204:1",
+			"board": [
+				"Ilusión",
+				"Abonos",
+				"Musa",
+				"Cobra",
+				"Víbora",
+				"Mora",
+				"Medusa",
+				"Arándanos",
+				"Enganche",
+				"Utopía",
+				"Escorpiones",
+				"Aval",
+				"Reina",
+				"Quimera",
+				"Tarántula",
+				"Fantasía"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1794,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 751
+				},
+				"costUsd": 0.042307,
+				"latencyMs": 14301,
+				"requestId": "d36b25eb-48d8-4fd7-8317-e9784f887028",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"ILUSIÓN",
+							"UTOPÍA",
+							"QUIMERA",
+							"FANTASÍA"
+						],
+						"category": "Cosas imaginarias o irrealizables",
+						"explanation": "Sustantivos que designan un sueño o una idea sin sustento en la realidad.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"ABONOS",
+							"ENGANCHE",
+							"AVAL",
+							"MORA"
+						],
+						"category": "Términos de compras a crédito",
+						"explanation": "Vocabulario del crédito en México: pagos parciales (abonos), pago inicial (enganche), garante (aval) y retraso en el pago (mora).",
+						"confidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"COBRA",
+							"VÍBORA",
+							"MEDUSA",
+							"TARÁNTULA"
+						],
+						"category": "Animales venenosos o urticantes",
+						"explanation": "Animales que inoculan veneno por mordedura o picadura.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"MUSA",
+							"REINA",
+							"ARÁNDANOS",
+							"ESCORPIONES"
+						],
+						"category": "Bandas de rock traducidas al español",
+						"explanation": "Muse, Queen, The Cranberries y Scorpions.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.96,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"ESCORPIONES",
+							"COBRA",
+							"VÍBORA",
+							"TARÁNTULA",
+							"MEDUSA"
+						],
+						"apparentCategory": "Animales venenosos",
+						"whyRejected": "Hay cinco candidatos; ESCORPIONES, en plural, es necesario para las bandas traducidas (Scorpions)."
+					},
+					{
+						"words": [
+							"MUSA",
+							"MEDUSA",
+							"QUIMERA"
+						],
+						"apparentCategory": "Mitología griega",
+						"whyRejected": "Solo hay tres claros; no hay un cuarto igual de sólido."
+					},
+					{
+						"words": [
+							"ABONOS",
+							"MORA",
+							"ENGANCHE",
+							"AVAL",
+							"COBRA"
+						],
+						"apparentCategory": "Crédito y deudas",
+						"whyRejected": "COBRA es una forma verbal, mientras que los demás son sustantivos, y se necesita entre los animales venenosos."
+					},
+					{
+						"words": [
+							"MORA",
+							"ARÁNDANOS"
+						],
+						"apparentCategory": "Frutos del bosque",
+						"whyRejected": "Solo hay dos entradas."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "ENGANCHE como pago inicial es un uso principalmente mexicano. Los plurales ARÁNDANOS y ESCORPIONES dan pista de las bandas. «Cranberries» son, en rigor, arándanos rojos, pero la traducción es aceptable. La tarántula tiene veneno, aunque suele ser leve para los humanos. La partición parece única."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "green",
+						"category": "Sueños difíciles de hacer realidad",
+						"solverCategory": "Cosas imaginarias o irrealizables",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Vocabulario de una compra a crédito",
+						"solverCategory": "Términos de compras a crédito",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Animales venenosos",
+						"solverCategory": "Animales venenosos o urticantes",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Bandas de rock, traducidas al español",
+						"solverCategory": "Bandas de rock traducidas al español",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.96,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 99,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 13066,
+				"cacheReadInputTokens": 5628,
+				"cacheCreationInputTokens": 30658
+			},
+			"costUsd": 0.507726,
+			"latencyMs": 112883
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1282,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1279
+					},
+					"costUsd": 0.036369,
+					"latencyMs": 13210,
+					"requestId": "0941aa18-fba0-44da-91f0-e973bfacca4c",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Si te topas con una en plena excursión, ni se te ocurra tocarla."
+					},
+					{
+						"difficulty": "green",
+						"clue": "En la cabeza se ven preciosas, pero casi nunca llegan a pasar."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Aparecen en lo que firmas para estrenar coche sin tener todo el dinero."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Dilas en inglés y te van a dar ganas de subirle al volumen."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1282,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1279
+		},
+		"costUsd": 0.036369,
+		"latencyMs": 13210
+	}
+}
