@@ -1,0 +1,577 @@
+{
+	"id": 198,
+	"createdAt": "2026-12-25T06:50:05.587Z",
+	"runId": "2026-12-25T06-47-46Z-1lzr",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 15522,
+			"cacheReadInputTokens": 8075,
+			"cacheCreationInputTokens": 25642
+		},
+		"costUsd": 0.517215,
+		"latencyMs": 138514
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T06:47:47.018Z",
+			"finishedAt": "2026-12-25T06:49:52.003Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 12431,
+					"cacheReadInputTokens": 3574,
+					"cacheCreationInputTokens": 23676
+				},
+				"costUsd": 0.438751,
+				"latencyMs": 111346,
+				"requestId": "c87e20c6-a3f6-4509-ab55-81e6795134ac",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Norte",
+					"Justo",
+					"Sur",
+					"Pues",
+					"Neutral",
+					"Fin",
+					"Este",
+					"Tal",
+					"O sea",
+					"Par",
+					"Objetivo",
+					"Imparcial",
+					"Bar",
+					"Entonces",
+					"Parejo",
+					"Blanco"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Así es quien no tiene favoritos",
+						"mechanic": "Conexión semántica: adjetivos para alguien que trata a todos por igual",
+						"words": [
+							"Imparcial",
+							"Neutral",
+							"Justo",
+							"Parejo"
+						],
+						"explanation": "Los cuatro describen a quien no se inclina por nadie: un árbitro imparcial, un país neutral, un juez justo, un jefe parejo (en México, el que trata igual a todos)."
+					},
+					{
+						"difficulty": "green",
+						"category": "Muletillas al hablar",
+						"mechanic": "Uso coloquial: palabras de relleno que ganan tiempo en la conversación",
+						"words": [
+							"Este",
+							"O sea",
+							"Pues",
+							"Entonces"
+						],
+						"explanation": "Son las palabras que soltamos mientras pensamos qué decir: «este…», «o sea…», «pues…», «entonces…»."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Otras formas de decir «meta»",
+						"mechanic": "Significados secundarios de palabras comunes",
+						"words": [
+							"Norte",
+							"Fin",
+							"Blanco",
+							"Objetivo"
+						],
+						"explanation": "Todas pueden nombrar aquello a lo que se apunta: tener un norte en la vida, lograr un fin, dar en el blanco, cumplir un objetivo."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Agrega CO al final y forma otra palabra",
+						"mechanic": "Transformación estructural: se añade la misma sílaba al final",
+						"words": [
+							"Sur",
+							"Bar",
+							"Par",
+							"Tal"
+						],
+						"explanation": "SUR + CO = surco, BAR + CO = barco, PAR + CO = parco, TAL + CO = talco."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Puntos cardinales",
+						"words": [
+							"Norte",
+							"Sur",
+							"Este"
+						],
+						"type": "near-miss",
+						"explanation": "Es lo primero que salta a la vista, pero no hay Oeste. Cada uno va en un grupo distinto: Norte es una meta, Sur forma «surco» y Este es una muletilla."
+					},
+					{
+						"apparentCategory": "Sin ___ (sin fin, sin par, sin norte)",
+						"words": [
+							"Fin",
+							"Par",
+							"Norte"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres expresiones existen, pero ninguna otra entrada completa una frase hecha igual de clara. Fin y Norte son metas; Par forma «parco»."
+					},
+					{
+						"apparentCategory": "Cualidades de un buen árbitro",
+						"words": [
+							"Objetivo",
+							"Imparcial",
+							"Neutral",
+							"Justo"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro son adjetivos válidos para quien no toma partido, pero si se usa Objetivo aquí, Parejo queda suelto y al grupo de «meta» le falta su cuarta palabra."
+					},
+					{
+						"apparentCategory": "Agrega CA al final: finca, barca, parca, surca",
+						"words": [
+							"Fin",
+							"Bar",
+							"Par",
+							"Sur"
+						],
+						"type": "false-group",
+						"explanation": "Con CA funcionan las cuatro, pero Tal se queda sin grupo y Fin hace falta entre las metas. La sílaba correcta es CO."
+					},
+					{
+						"apparentCategory": "Cualidad de una persona, meta o lente de una cámara",
+						"words": [
+							"Objetivo"
+						],
+						"type": "ambiguous",
+						"explanation": "Como adjetivo encaja con Imparcial y Justo; como sustantivo es una meta, que es la lectura correcta."
+					},
+					{
+						"apparentCategory": "Final, meta o palabra a la que se le agrega una sílaba",
+						"words": [
+							"Fin"
+						],
+						"type": "ambiguous",
+						"explanation": "Por ser tan corta parece del grupo de Sur, Bar y Par, y también sugiere el final de algo. Aquí significa propósito."
+					},
+					{
+						"apparentCategory": "Punto cardinal, demostrativo o muletilla",
+						"words": [
+							"Este"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece compañero de Norte y Sur, o un demostrativo junto a Tal, pero es el «este…» de quien duda al hablar."
+					},
+					{
+						"apparentCategory": "Punto cardinal o meta",
+						"words": [
+							"Norte"
+						],
+						"type": "ambiguous",
+						"explanation": "Se lee como dirección en el mapa, pero también es la guía o meta de alguien: «tener un norte»."
+					},
+					{
+						"apparentCategory": "Color o punto al que se apunta",
+						"words": [
+							"Blanco"
+						],
+						"type": "ambiguous",
+						"explanation": "Se piensa primero en el color, y además termina en CO, pero aquí es aquello a lo que se apunta."
+					},
+					{
+						"apparentCategory": "Palabra de relleno al conversar",
+						"words": [
+							"Tal"
+						],
+						"type": "reinterpretation",
+						"explanation": "Suena a algo que se dice al platicar, como Pues u O sea, pero hay que verla como un trozo de palabra: TAL + CO = talco."
+					},
+					{
+						"apparentCategory": "Dirección en el mapa",
+						"words": [
+							"Sur"
+						],
+						"type": "reinterpretation",
+						"explanation": "Su significado no importa: hay que verla como el inicio de otra palabra, «surco»."
+					},
+					{
+						"apparentCategory": "Palabras sobre parejas e igualdad",
+						"words": [
+							"Par",
+							"Parejo"
+						],
+						"type": "red-herring",
+						"explanation": "Comparten raíz y Parejo hasta contiene a Par, pero uno forma «parco» y el otro describe a quien trata igual a todos."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "Se probaron las particiones alternativas más tentadoras. Objetivo cabe entre los adjetivos del amarillo, pero Norte, Fin y Blanco no tienen otra cuarta palabra, y Parejo no significa «meta». Fin admite CA (finca) e incluso CO como forma del verbo fincar (finco), pero Sur, Bar, Par y Tal no tienen lugar en ningún otro grupo, así que el morado queda fijo. Tal puede sonar a muletilla, pero ninguna de las cuatro muletillas forma palabra con CO. Los puntos cardinales quedan incompletos a propósito, sin Oeste, y se reparten entre verde, azul y morado. Ninguna entrada aparece en la lista de palabras ya usadas."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:198:1",
+			"board": [
+				"Justo",
+				"Neutral",
+				"Blanco",
+				"Fin",
+				"Parejo",
+				"Entonces",
+				"Norte",
+				"Tal",
+				"Sur",
+				"Este",
+				"Objetivo",
+				"Imparcial",
+				"Par",
+				"O sea",
+				"Bar",
+				"Pues"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1747,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 729
+				},
+				"costUsd": 0.041191,
+				"latencyMs": 13585,
+				"requestId": "7e56fea9-3133-4426-829f-88cd151927e0",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"ENTONCES",
+							"ESTE",
+							"O SEA",
+							"PUES"
+						],
+						"category": "Muletillas al hablar",
+						"explanation": "Palabras o expresiones de relleno muy comunes en el habla cotidiana: «este...», «o sea», «pues», «entonces».",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"JUSTO",
+							"NEUTRAL",
+							"PAREJO",
+							"IMPARCIAL"
+						],
+						"category": "Que no favorece a nadie",
+						"explanation": "Adjetivos para quien trata a todos por igual, sin tomar partido.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"BLANCO",
+							"FIN",
+							"NORTE",
+							"OBJETIVO"
+						],
+						"category": "Meta o propósito",
+						"explanation": "Sustantivos que nombran aquello a lo que se apunta o se quiere llegar: blanco, fin, norte (rumbo o meta) y objetivo.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"TAL",
+							"SUR",
+							"PAR",
+							"BAR"
+						],
+						"category": "Forman otra palabra al añadir -CO",
+						"explanation": "TAL+CO = talco, SUR+CO = surco, PAR+CO = parco, BAR+CO = barco.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.96,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"NORTE",
+							"SUR",
+							"ESTE"
+						],
+						"apparentCategory": "Puntos cardinales",
+						"whyRejected": "Solo hay tres; falta OESTE. Cada uno pertenece a otro grupo."
+					},
+					{
+						"words": [
+							"OBJETIVO",
+							"NEUTRAL",
+							"IMPARCIAL",
+							"JUSTO",
+							"PAREJO"
+						],
+						"apparentCategory": "Imparcial",
+						"whyRejected": "Hay cinco candidatos; OBJETIVO se necesita como sustantivo en el grupo de meta, que sin él solo tiene tres."
+					},
+					{
+						"words": [
+							"FIN",
+							"PAR",
+							"BAR",
+							"SUR",
+							"TAL"
+						],
+						"apparentCategory": "Forman otra palabra al añadir -CA (finca, parca, barca, surca, Talca)",
+						"whyRejected": "FIN se necesita en el grupo de meta; además, surca es forma verbal y Talca es nombre propio, así que -CO funciona mejor."
+					},
+					{
+						"words": [
+							"PAR",
+							"PAREJO",
+							"JUSTO"
+						],
+						"apparentCategory": "Igualdad o equivalencia",
+						"whyRejected": "No hay un cuarto elemento claro y PAR se necesita en el grupo de -CO."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Partición aparentemente única. NORTE como «meta» es un uso algo figurado, pero válido. BLANCO termina en -CO, lo que puede dar una pista o distraer respecto al grupo morado."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "green",
+						"category": "Muletillas al hablar",
+						"solverCategory": "Muletillas al hablar",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Así es quien no tiene favoritos",
+						"solverCategory": "Que no favorece a nadie",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Otras formas de decir «meta»",
+						"solverCategory": "Meta o propósito",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Agrega CO al final y forma otra palabra",
+						"solverCategory": "Forman otra palabra al añadir -CO",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.96,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 14178,
+				"cacheReadInputTokens": 5628,
+				"cacheCreationInputTokens": 24405
+			},
+			"costUsd": 0.479942,
+			"latencyMs": 124931
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1344,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1237
+					},
+					"costUsd": 0.037273,
+					"latencyMs": 13583,
+					"requestId": "f5823ad1-86bf-4d64-a0f3-43a23bf3318f",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Ojalá fuera así quien reparte el pastel entre hermanos."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Salen solas cuando la boca arranca antes que la idea."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Con un dardo o con un sueño, ahí es donde quieres llegar."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Ponles la misma cola de dos letras: uno zarpa y otro huele a bebé."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1344,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1237
+		},
+		"costUsd": 0.037273,
+		"latencyMs": 13583
+	}
+}
