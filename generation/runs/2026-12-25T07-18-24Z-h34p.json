@@ -1,0 +1,110 @@
+{
+	"runId": "2026-12-25T07-18-24Z-h34p",
+	"pipelineVersion": "1.0.0",
+	"startedAt": "2026-12-25T07:18:24.154Z",
+	"finishedAt": "2026-12-25T07:22:00.676Z",
+	"dryRun": false,
+	"mock": false,
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": {
+			"text": "no single subject. This is an ordinary puzzle, so the four groups do not have to belong to one world; the rule about four corners of one subject does not apply. What this puzzle has to be:\n- At most one of its four groups is a set of synonyms, and no group is a set of verbs that mean the same. Give the four groups four different mechanics.\n- Purple is real wordplay with meaning, and never with letters, syllables or sounds: everyday words read in an unexpected second sense, words that change role in the sentence, or half of a well-known name or phrase that has to be reinterpreted. Its title states one precise rule that is true of all four words and of no other word on the board. At least two purple words must look like members of other groups first.\n- That day's other puzzles have these groups, so stay away from them and from anything close: dry fruits and nuts, parts of an airplane, diving, bravery, homes of animals, vampire films, \"Cabeza de ___\", \"___ perdido/a\", hamburgers, New York, what comes after a crash, \"Corte de ___\". The day before has body positions, flatterers and famous titles with a place.\nKeep every word and category cheerful or neutral, and everything natural in Mexico.",
+			"theme": null,
+			"promptVersion": "v1",
+			"promptSha256": "89e2e62e7fa1550d5d1eb290d902642c0bef008808934f7358f926ab76ba84be"
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"batchSize": 1
+	},
+	"context": {
+		"existingPuzzleCount": 200,
+		"startingId": 209
+	},
+	"results": [
+		{
+			"id": 209,
+			"ok": true,
+			"date": "2026-12-21",
+			"attempts": 1,
+			"score": 90.5,
+			"status": "exact",
+			"costUsd": 0.823635,
+			"puzzlePath": "puzzles/209.json",
+			"metaPath": "generation/209.meta.json",
+			"rejectionReasons": []
+		}
+	],
+	"failures": [],
+	"totals": {
+		"accepted": 1,
+		"failed": 0,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 24735,
+			"cacheReadInputTokens": 11113,
+			"cacheCreationInputTokens": 40835
+		},
+		"costUsd": 0.823635,
+		"latencyMs": 216209
+	}
+}
