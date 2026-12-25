@@ -1,0 +1,651 @@
+{
+	"id": 201,
+	"createdAt": "2026-12-25T06:45:02.571Z",
+	"runId": "2026-12-25T06-41-38Z-ut1s",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": {
+			"text": "New Year's Eve and New Year's Day as they are lived in Mexico: the countdown, midnight rituals and superstitions, resolutions, the dinner and the toast, parties, the calendar and the passing of time, and the songs and sayings that see the old year out.",
+			"theme": "ano-nuevo",
+			"promptVersion": "v1",
+			"promptSha256": "89e2e62e7fa1550d5d1eb290d902642c0bef008808934f7358f926ab76ba84be"
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 88.6,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 23503,
+			"cacheReadInputTokens": 11113,
+			"cacheCreationInputTokens": 32001
+		},
+		"costUsd": 0.728323,
+		"latencyMs": 204281
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T06:41:38.236Z",
+			"finishedAt": "2026-12-25T06:44:51.402Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 18307,
+					"cacheReadInputTokens": 4444,
+					"cacheCreationInputTokens": 23227
+				},
+				"costUsd": 0.552853,
+				"latencyMs": 161313,
+				"requestId": "afb239df-a502-4747-9fb6-0c4e3c082a43",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Viejecita",
+					"Cuesta",
+					"Arriba",
+					"Torito",
+					"Centro",
+					"Campanas",
+					"Cebollitas",
+					"Cinco",
+					"Abrazos",
+					"Buscapiés",
+					"Flor",
+					"Adentro",
+					"Brujitas",
+					"Catorce",
+					"Abajo",
+					"Iglesia"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Los pasos del brindis, con la copa en la mano",
+						"mechanic": "Frase popular: las cuatro indicaciones de un brindis tradicional",
+						"words": [
+							"Arriba",
+							"Abajo",
+							"Centro",
+							"Adentro"
+						],
+						"explanation": "Es el brindis que todos se saben: «¡Arriba, abajo, al centro y para adentro!»."
+					},
+					{
+						"difficulty": "green",
+						"category": "En la letra de «Faltan cinco pa' las doce»",
+						"mechanic": "Referencia cultural: palabras de una canción de fin de año",
+						"words": [
+							"Campanas",
+							"Iglesia",
+							"Abrazos",
+							"Viejecita"
+						],
+						"explanation": "En la canción suenan las campanas de la iglesia, los abrazos se confunden sin cesar y una linda viejecita espera en casa a quien se va corriendo de la fiesta."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Nombres de la pirotecnia mexicana",
+						"mechanic": "Significado secundario de palabras comunes",
+						"words": [
+							"Torito",
+							"Brujitas",
+							"Cebollitas",
+							"Buscapiés"
+						],
+						"explanation": "El torito es la armazón con forma de toro que lanza chispas entre la gente; las brujitas truenan al aventarlas al piso; las cebollitas son cuetes pequeños, y el buscapiés corre encendido a ras del suelo."
+					},
+					{
+						"difficulty": "purple",
+						"category": "___ de… (y sigue un mes del calendario)",
+						"mechanic": "Completar una expresión: a cada palabra le falta «de» más un mes",
+						"words": [
+							"Cuesta",
+							"Catorce",
+							"Flor",
+							"Cinco"
+						],
+						"explanation": "Cuesta de enero, Catorce de febrero, Flor de mayo (como el frijol) y Cinco de mayo."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Diminutivos",
+						"words": [
+							"Viejecita",
+							"Torito",
+							"Brujitas",
+							"Cebollitas"
+						],
+						"type": "false-group",
+						"explanation": "Son los únicos cuatro diminutivos del tablero, pero al juntarlos Buscapiés se queda sin compañeros y a la canción le falta Viejecita. Ninguna otra palabra puede completar la pirotecnia."
+					},
+					{
+						"apparentCategory": "La fiesta del pueblo",
+						"words": [
+							"Iglesia",
+							"Campanas",
+							"Centro",
+							"Torito"
+						],
+						"type": "false-group",
+						"explanation": "Pintan una fiesta patronal completa, pero elegirlas rompe tres grupos: el brindis pierde Centro, la pirotecnia pierde Torito y la canción pierde dos palabras."
+					},
+					{
+						"apparentCategory": "Día del Amor y la Amistad",
+						"words": [
+							"Catorce",
+							"Flor",
+							"Abrazos"
+						],
+						"type": "near-miss",
+						"explanation": "La fecha, la flor y los abrazos apuntan al 14 de febrero, pero no hay una cuarta palabra romántica. Abrazos está en la canción; Catorce y Flor esperan un mes."
+					},
+					{
+						"apparentCategory": "El momento exacto de la medianoche",
+						"words": [
+							"Cinco",
+							"Campanas",
+							"Abrazos"
+						],
+						"type": "near-miss",
+						"explanation": "La cuenta regresiva, las campanas y los abrazos piden una cuarta palabra, como las uvas, que no está en el tablero."
+					},
+					{
+						"apparentCategory": "Expresiones con CUESTA: cuesta arriba y cuesta abajo",
+						"words": [
+							"Cuesta",
+							"Arriba",
+							"Abajo"
+						],
+						"type": "red-herring",
+						"explanation": "Cuesta se pega de forma natural a dos pasos del brindis, pero no es uno de ellos. El brindis ya tiene sus cuatro palabras."
+					},
+					{
+						"apparentCategory": "En la letra de «Faltan cinco pa' las doce»",
+						"words": [
+							"Cinco"
+						],
+						"type": "ambiguous",
+						"explanation": "Está en el título y en la letra de la canción, pero no puede moverse ahí: ese grupo ya tiene sus cuatro palabras y ninguna de ellas forma una expresión con un mes que pudiera ocupar su lugar."
+					},
+					{
+						"apparentCategory": "Lo que cuesta dinero o lo que se sube",
+						"words": [
+							"Cuesta"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser una forma del verbo costar, una pendiente junto a Arriba y Abajo, o la famosa cuesta de enero."
+					},
+					{
+						"apparentCategory": "Regalo romántico o relleno de quesadilla",
+						"words": [
+							"Flor"
+						],
+						"type": "ambiguous",
+						"explanation": "Sugiere un ramo junto a Abrazos o comida junto a Cebollitas, pero aquí se completa como Flor de mayo."
+					},
+					{
+						"apparentCategory": "Lugares del pueblo",
+						"words": [
+							"Centro"
+						],
+						"type": "ambiguous",
+						"explanation": "Junto a Iglesia parece el centro del pueblo, pero es el tercer paso del brindis."
+					},
+					{
+						"apparentCategory": "Comida para acompañar los tacos",
+						"words": [
+							"Cebollitas"
+						],
+						"type": "ambiguous",
+						"explanation": "Hace pensar en las cebollitas asadas de la taquería, pero también es el nombre de un cuete."
+					},
+					{
+						"apparentCategory": "Una cantidad cualquiera",
+						"words": [
+							"Catorce"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece un número suelto, quizá de una cuenta regresiva junto a Cinco. Hay que leerlo como el inicio de una fecha: Catorce de febrero."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "Se probó cada palabra contra las cuatro categorías. El único cruce real es Cinco, que también aparece en la canción. Es un señuelo planeado: sin Cinco, el grupo de los meses se queda con tres palabras, y ni Campanas, ni Iglesia, ni Abrazos, ni Viejecita forman una expresión conocida con un mes. El brindis solo admite sus cuatro indicaciones; Cuesta se asocia con Arriba y Abajo, pero no forma parte de la frase. Buscapiés ancla la pirotecnia y obliga a separar los cuatro diminutivos. Los grupos tienen ángulos distintos: un brindis, una canción, la pirotecnia y el calendario. Se repiten solo dos palabras de juegos anteriores: Cuesta y Centro. La letra de la canción y los nombres de pirotecnia se escribieron de memoria, sin consultar una fuente; Cebollitas es el nombre menos difundido y el que más conviene confirmar."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:201:1",
+			"board": [
+				"Abajo",
+				"Abrazos",
+				"Flor",
+				"Arriba",
+				"Brujitas",
+				"Cinco",
+				"Viejecita",
+				"Catorce",
+				"Adentro",
+				"Iglesia",
+				"Buscapiés",
+				"Torito",
+				"Centro",
+				"Cebollitas",
+				"Campanas",
+				"Cuesta"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2358,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 777
+				},
+				"costUsd": 0.053795,
+				"latencyMs": 17810,
+				"requestId": "a3438937-878f-41bb-8f26-baa87be7455f",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"ARRIBA",
+							"ABAJO",
+							"CENTRO",
+							"ADENTRO"
+						],
+						"category": "Brindis: «Arriba, abajo, al centro y pa' dentro»",
+						"explanation": "Son los cuatro pasos del brindis popular que se hace con la copa en la mano.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"BRUJITAS",
+							"BUSCAPIÉS",
+							"TORITO",
+							"CEBOLLITAS"
+						],
+						"category": "Pirotecnia mexicana (cohetes y tronadores)",
+						"explanation": "Son nombres de artefactos pirotécnicos populares en México, típicos de las fiestas decembrinas.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"CUESTA",
+							"CATORCE",
+							"FLOR",
+							"CINCO"
+						],
+						"category": "___ de (mes)",
+						"explanation": "Cuesta de enero, catorce de febrero, flor de mayo y cinco de mayo: cada entrada se completa con «de» más un mes.",
+						"confidence": 0.9,
+						"estimatedDifficulty": "purple"
+					},
+					{
+						"words": [
+							"CAMPANAS",
+							"IGLESIA",
+							"ABRAZOS",
+							"VIEJECITA"
+						],
+						"category": "Palabras de la canción «Faltan cinco pa' las doce»",
+						"explanation": "La letra menciona las campanas de la iglesia que suenan, los abrazos que se confunden sin cesar y la linda viejecita que espera en casa.",
+						"confidence": 0.92,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.92,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"CINCO",
+							"CAMPANAS",
+							"IGLESIA",
+							"ABRAZOS",
+							"VIEJECITA"
+						],
+						"apparentCategory": "Palabras de «Faltan cinco pa' las doce»",
+						"whyRejected": "Son cinco candidatas. CINCO también está en la letra y en el título, pero hace falta para completar el grupo de «de + mes» con CUESTA, CATORCE y FLOR."
+					},
+					{
+						"words": [
+							"CINCO",
+							"CATORCE"
+						],
+						"apparentCategory": "Números",
+						"whyRejected": "Solo hay dos números en el tablero."
+					},
+					{
+						"words": [
+							"CAMPANAS",
+							"ABRAZOS",
+							"CUESTA",
+							"CINCO"
+						],
+						"apparentCategory": "Cosas de Año Nuevo",
+						"whyRejected": "Es una asociación vaga con el tema general y deja sin grupo a FLOR y CATORCE."
+					},
+					{
+						"words": [
+							"FLOR",
+							"CEBOLLITAS",
+							"CAMPANAS"
+						],
+						"apparentCategory": "Plantas o formas vegetales",
+						"whyRejected": "No hay una cuarta entrada clara, y CEBOLLITAS hace falta en pirotecnia."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "CEBOLLITAS",
+						"reason": "Como nombre de cohete es sobre todo mexicano; en otros países se entiende solo como verdura."
+					},
+					{
+						"word": "BRUJITAS",
+						"reason": "Como tronadores que estallan al lanzarlos al suelo, es un uso mexicano; en otros países reciben otros nombres."
+					},
+					{
+						"word": "TORITO",
+						"reason": "El armazón pirotécnico es conocido en México, pero menos en el resto de Latinoamérica."
+					}
+				],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "CINCO encaja en dos grupos, pero la partición es única porque CUESTA, CATORCE y FLOR no tienen otra cuarta entrada posible. En el brindis se dice «al centro» y «pa' dentro», así que ADENTRO es una ligera adaptación. En «___ de (mes)», mayo se repite (flor y cinco). El grupo de la canción exige conocer la letra."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Los pasos del brindis, con la copa en la mano",
+						"solverCategory": "Brindis: «Arriba, abajo, al centro y pa' dentro»",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Nombres de la pirotecnia mexicana",
+						"solverCategory": "Pirotecnia mexicana (cohetes y tronadores)",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "___ de… (y sigue un mes del calendario)",
+						"solverCategory": "___ de (mes)",
+						"solverConfidence": 0.9,
+						"estimatedDifficulty": "purple"
+					},
+					{
+						"difficulty": "green",
+						"category": "En la letra de «Faltan cinco pa' las doce»",
+						"solverCategory": "Palabras de la canción «Faltan cinco pa' las doce»",
+						"solverConfidence": 0.92,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "obscure-word",
+						"difficulty": "blue",
+						"words": [
+							"CEBOLLITAS"
+						],
+						"reason": "Como nombre de cohete es sobre todo mexicano; en otros países se entiende solo como verdura."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "blue",
+						"words": [
+							"BRUJITAS"
+						],
+						"reason": "Como tronadores que estallan al lanzarlos al suelo, es un uso mexicano; en otros países reciben otros nombres."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "blue",
+						"words": [
+							"TORITO"
+						],
+						"reason": "El armazón pirotécnico es conocido en México, pero menos en el resto de Latinoamérica."
+					}
+				],
+				"solverConfidence": 0.92,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1660,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 6659
+				},
+				"costUsd": 0.086914,
+				"latencyMs": 13990,
+				"requestId": "6a923302-f7ef-413a-9268-923e56d8d33a",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 90,
+					"solutionUniqueness": 90,
+					"misdirectionQuality": 83,
+					"categoryOriginality": 85,
+					"difficultyProgression": 82,
+					"vocabularyAccessibility": 85
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Strong puzzle; all four groups can stay. The angles are clearly distinct (a toast, a song, fireworks, the calendar), and the blind solver reached the exact intended partition with no alternative.\n\nUniqueness: CINCO also satisfies the green category as worded, since it is in the title and lyrics of «Faltan cinco pa' las doce». This is a fair planned decoy: CUESTA, CATORCE and FLOR have no other fourth member, and none of CAMPANAS, IGLESIA, ABRAZOS or VIEJECITA forms a set phrase with a month. To remove the overlap from the wording, narrow the title, e.g. «Suenan, se dan o esperan en \"Faltan cinco pa' las doce\"», or exclude words of the title.\n\nMisdirection: the false group of four diminutives (VIEJECITA, TORITO, BRUJITAS, CEBOLLITAS) is excellent because BUSCAPIÉS breaks it. The village-fiesta set (IGLESIA, CAMPANAS, CENTRO, TORITO) and CUESTA with ARRIBA/ABAJO spread interference across groups. Some of the declared single-word ambiguities are thin and add little.\n\nOptional refinements:\n1. Purple: only CUESTA (de enero) is tied directly to New Year, and mayo is used twice (FLOR, CINCO). FLOR is the loosest link to the subject. A replacement completed by another month would help, but only if it is an equally fixed expression and does not weaken uniqueness. CINCO should stay, as it is the key decoy.\n2. Yellow: the toast is usually said «al centro y pa' dentro», so ADENTRO is a slight normalization. It is acceptable; the explanation could quote the popular form.\n3. Blue: CEBOLLITAS is the least widespread firework name, and BRUJITAS and TORITO are Mexican uses. This suits a puzzle about Mexico, and the words themselves are common. Confirm CEBOLLITAS against a source, since the designer wrote it from memory.\n4. Green depends on knowing the lyrics, but the song is a year-end standard and CAMPANAS/IGLESIA offer a fair way in. Check the lyrics against a source before publishing."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 90,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 83,
+					"categoryOriginality": 85,
+					"difficultyProgression": 82,
+					"vocabularyAccessibility": 85
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 88.6,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 22325,
+				"cacheReadInputTokens": 8666,
+				"cacheCreationInputTokens": 30663
+			},
+			"costUsd": 0.693562,
+			"latencyMs": 193113
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1178,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1338
+					},
+					"costUsd": 0.034761,
+					"latencyMs": 11168,
+					"requestId": "6cfa851d-3f3f-438a-924f-c58c5a37ffd0",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Se dicen en voz alta y en orden, justo antes del primer trago."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Cada diciembre las canta alguien que se va corriendo a ver a su mamá."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Divierten a los niños, asustan a los perros y huelen a quemado."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "A todas les falta un final que dura unos treinta días."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1178,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1338
+		},
+		"costUsd": 0.034761,
+		"latencyMs": 11168
+	}
+}
