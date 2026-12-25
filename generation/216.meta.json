@@ -1,0 +1,502 @@
+{
+	"id": 216,
+	"createdAt": "2026-12-25T07:27:20.836Z",
+	"runId": "2026-12-25T07-26-28Z-wf9k",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v1",
+			"clues": "v1"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "ca167a75da7ecf6bf804396307cc99f3069f469b3b903c00112f6ad4613b96a5"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 15,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 15,
+				"categoryOriginality": 5,
+				"difficultyProgression": 5,
+				"vocabularyAccessibility": 40
+			},
+			"misdirection": {
+				"nearMiss": 0,
+				"falseGroup": 0,
+				"ambiguous": 0,
+				"reinterpretation": 0,
+				"crossGroup": 0
+			},
+			"acceptance": {
+				"minTotal": 80,
+				"minPerDimension": {
+					"linguisticValidity": 70,
+					"solutionUniqueness": 70,
+					"misdirectionQuality": 60,
+					"vocabularyAccessibility": 85
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"expectedMiss": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"audience": "kids"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 94,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 6065,
+			"cacheReadInputTokens": 9145,
+			"cacheCreationInputTokens": 8193
+		},
+		"costUsd": 0.188705,
+		"latencyMs": 51769
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T07:26:29.021Z",
+			"finishedAt": "2026-12-25T07:27:10.882Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "79d02be3c92426322744e8df109b2a6ae80f59fcdea3341a14060ab72167b3b1",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2649,
+					"cacheReadInputTokens": 3064,
+					"cacheCreationInputTokens": 2691
+				},
+				"costUsd": 0.075129,
+				"latencyMs": 21388,
+				"requestId": "47bf9120-5663-4695-bf59-43785c9fceaf",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Caracol",
+					"Biberón",
+					"Plastilina",
+					"Gorra",
+					"Cuna",
+					"Hormiga",
+					"Corona",
+					"Cojín",
+					"Araña",
+					"Algodón",
+					"Chupón",
+					"Casco",
+					"Bombón",
+					"Carriola",
+					"Sombrero",
+					"Catarina"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Lo que usa un bebé",
+						"mechanic": "Things used by a baby",
+						"words": [
+							"Biberón",
+							"Chupón",
+							"Cuna",
+							"Carriola"
+						],
+						"explanation": "Los bebés usan estas cosas para comer, dormir, pasear o estar tranquilos."
+					},
+					{
+						"difficulty": "green",
+						"category": "Bichos del jardín",
+						"mechanic": "Small creatures seen in a garden",
+						"words": [
+							"Hormiga",
+							"Araña",
+							"Caracol",
+							"Catarina"
+						],
+						"explanation": "Si buscas entre las plantas del jardín, puedes encontrar estos bichos."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Lo que va en la cabeza",
+						"mechanic": "Things worn on the head",
+						"words": [
+							"Gorra",
+							"Sombrero",
+							"Corona",
+							"Casco"
+						],
+						"explanation": "Todas estas cosas se ponen en la cabeza."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Cosas blanditas",
+						"mechanic": "Things that share a touchable trait: soft and squeezable",
+						"words": [
+							"Plastilina",
+							"Algodón",
+							"Cojín",
+							"Bombón"
+						],
+						"explanation": "Las aprietas con la mano y se aplastan, porque son blanditas."
+					}
+				],
+				"misdirections": [],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.94,
+					"editorialNotes": "Cuatro mundos separados: el bebé de la familia, bichos, lo que va en la cabeza y cosas que se sienten blanditas. Se evitaron «pañal», «peluche» y «gusano» porque también podrían parecer cosas blanditas. Ninguna de las 16 palabras aparece en la lista de palabras ya usadas. No hay pistas falsas y la solución es única."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:216:1",
+			"board": [
+				"Plastilina",
+				"Algodón",
+				"Chupón",
+				"Sombrero",
+				"Cojín",
+				"Biberón",
+				"Bombón",
+				"Casco",
+				"Catarina",
+				"Gorra",
+				"Hormiga",
+				"Carriola",
+				"Caracol",
+				"Cuna",
+				"Araña",
+				"Corona"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1620,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 748
+				},
+				"costUsd": 0.038803,
+				"latencyMs": 12865,
+				"requestId": "77757809-22c7-449d-92f2-b38453c7fb98",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"CHUPÓN",
+							"BIBERÓN",
+							"CARRIOLA",
+							"CUNA"
+						],
+						"category": "Artículos para bebé",
+						"explanation": "Objetos básicos para el cuidado de un bebé.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"SOMBRERO",
+							"CASCO",
+							"GORRA",
+							"CORONA"
+						],
+						"category": "Se ponen en la cabeza",
+						"explanation": "Prendas u objetos que se usan sobre la cabeza.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"CATARINA",
+							"HORMIGA",
+							"CARACOL",
+							"ARAÑA"
+						],
+						"category": "Bichos del jardín",
+						"explanation": "Animales pequeños que suelen encontrarse en un jardín.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"PLASTILINA",
+							"ALGODÓN",
+							"COJÍN",
+							"BOMBÓN"
+						],
+						"category": "Cosas blandas o suaves",
+						"explanation": "Cosas que ceden al apretarlas; bombón en el sentido mexicano de malvavisco.",
+						"confidence": 0.9,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.95,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"ALGODÓN",
+							"CHUPÓN",
+							"BIBERÓN",
+							"BOMBÓN"
+						],
+						"apparentCategory": "Palabras terminadas en -ÓN",
+						"whyRejected": "Son exactamente cuatro, pero al quitar CHUPÓN y BIBERÓN solo quedan CARRIOLA y CUNA como artículos de bebé, y PLASTILINA y COJÍN quedan sin grupo."
+					},
+					{
+						"words": [
+							"ALGODÓN",
+							"BOMBÓN",
+							"CHUPÓN"
+						],
+						"apparentCategory": "Dulces (algodón de azúcar, bombón, chupón de caramelo)",
+						"whyRejected": "No hay un cuarto dulce claro y CHUPÓN hace falta en el grupo de bebé."
+					},
+					{
+						"words": [
+							"COJÍN",
+							"CUNA",
+							"ALGODÓN"
+						],
+						"apparentCategory": "Descanso o ropa de cama",
+						"whyRejected": "Solo hay tres candidatos y la relación es imprecisa; CUNA hace falta en el grupo de bebé."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "CARACOL no es insecto (tampoco ARAÑA), así que la categoría debe llamarse \"bichos\" o \"animales del jardín\", no \"insectos\". CATARINA, CARRIOLA, CHUPÓN y BOMBÓN (malvavisco) son usos muy mexicanos; en otros países BOMBÓN es un chocolate, lo que debilita el grupo de cosas blandas. Ese grupo es el de criterio más subjetivo."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Lo que usa un bebé",
+						"solverCategory": "Artículos para bebé",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Lo que va en la cabeza",
+						"solverCategory": "Se ponen en la cabeza",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Bichos del jardín",
+						"solverCategory": "Bichos del jardín",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Cosas blanditas",
+						"solverCategory": "Cosas blandas o suaves",
+						"solverConfidence": 0.9,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.95,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "264d721de948f1fe5748e91660129df85db68ea5033023bb76cf7d86fc5b336d",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 830,
+					"cacheReadInputTokens": 2311,
+					"cacheCreationInputTokens": 3762
+				},
+				"costUsd": 0.047166,
+				"latencyMs": 7563,
+				"requestId": "a8c47fcb-6eb9-4d40-99cb-df5a5773e1ed",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"unfamiliarEntries": [],
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 95,
+					"solutionUniqueness": 96,
+					"misdirectionQuality": 93,
+					"categoryOriginality": 82,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 93
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups. I checked all 16 entries, and children in Mexico use these words at home, at school or at play. «Biberón» is called «mamila» in some homes, and «Cojín» is said a little less than «almohada», but the class knows both. «Bombón» is the everyday Mexican word for the marshmallow, so it fits «Cosas blanditas» well. «Bichos del jardín» is the right title, because «Araña» and «Caracol» are not insects. The four worlds stay apart. «Chupón», «Biberón», «Algodón» and «Bombón» share the ending -ÓN, but that leaves no complete second solution. «Cosas blanditas» is the most enjoyable group and takes just a little more thought, so it works as purple. No replacements needed."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 95,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 93,
+					"categoryOriginality": 82,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 93
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 94,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 5099,
+				"cacheReadInputTokens": 7429,
+				"cacheCreationInputTokens": 7201
+			},
+			"costUsd": 0.161098,
+			"latencyMs": 41816
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v1",
+					"promptSha256": "cde04c303c648b51fc04860e10970274e6e4e215e3e822cd5d5def89176e20f5",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 966,
+						"cacheReadInputTokens": 1716,
+						"cacheCreationInputTokens": 992
+					},
+					"costUsd": 0.027607,
+					"latencyMs": 9953,
+					"requestId": "6b7b7107-3c4e-4578-87ac-136c3bb67a8b",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Ayudan mucho cuando todavía no sabes caminar."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Búscalos entre las flores, ¡pero no los pises!"
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Póntelos y mírate en el espejo, ¡qué bien te ves!"
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Si los aprietas con los dedos, cambian de forma."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 966,
+			"cacheReadInputTokens": 1716,
+			"cacheCreationInputTokens": 992
+		},
+		"costUsd": 0.027607,
+		"latencyMs": 9953
+	}
+}

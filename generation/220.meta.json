@@ -1,0 +1,1245 @@
+{
+	"id": 220,
+	"createdAt": "2026-12-25T07:29:20.894Z",
+	"runId": "2026-12-25T07-26-17Z-sbeo",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v1",
+			"clues": "v1"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "ca167a75da7ecf6bf804396307cc99f3069f469b3b903c00112f6ad4613b96a5"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "cb1cce09dc88145ec47722aab6134f77ee72b6decb534c9f9a7295e80472ee98"
+		},
+		"subject": {
+			"text": "New Year's Eve and New Year's Day as they are lived in Mexico: the countdown, midnight rituals and superstitions, resolutions, the dinner and the toast, parties, the calendar and the passing of time, and the songs and sayings that see the old year out.\nWithin it, this puzzle is specifically about: A family's New Year's Eve party at home in Mexico, as a child lives it. Good places to start: the people of the family who come and hug you, games and toys to stay awake with your cousins, instruments and singing for the dance, decorations and surprises of the party, dinner and dessert on the table, the vehicles in which relatives arrive. Only pictures that a child names at once in one color at a small size. No fireworks picture, no night sky, no clothes, no bathroom, no pets, no screens, and at most one clock.",
+			"theme": "ano-nuevo",
+			"promptVersion": "v1",
+			"promptSha256": "0c80d954b3d735524e3157d54d19e7745425169d39176cd6a6812f4d347618a8"
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 15,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 15,
+				"categoryOriginality": 5,
+				"difficultyProgression": 5,
+				"vocabularyAccessibility": 40
+			},
+			"misdirection": {
+				"nearMiss": 0,
+				"falseGroup": 0,
+				"ambiguous": 0,
+				"reinterpretation": 0,
+				"crossGroup": 0
+			},
+			"acceptance": {
+				"minTotal": 80,
+				"minPerDimension": {
+					"linguisticValidity": 70,
+					"solutionUniqueness": 70,
+					"misdirectionQuality": 60,
+					"vocabularyAccessibility": 85
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"expectedMiss": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"audience": "kids"
+	},
+	"summary": {
+		"attemptsUsed": 3,
+		"acceptedAttempt": 3,
+		"finalScore": 93.2,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 16,
+			"outputTokens": 21499,
+			"cacheReadInputTokens": 23175,
+			"cacheCreationInputTokens": 31297
+		},
+		"costUsd": 0.685056,
+		"latencyMs": 183107
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T07:26:17.350Z",
+			"finishedAt": "2026-12-25T07:27:27.758Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "79d02be3c92426322744e8df109b2a6ae80f59fcdea3341a14060ab72167b3b1",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 8279,
+					"cacheReadInputTokens": 4243,
+					"cacheCreationInputTokens": 3351
+				},
+				"costUsd": 0.193245,
+				"latencyMs": 70343,
+				"requestId": "1143d632-eeb8-4113-bbd3-496b7b3522f6",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"🍗",
+					"🪀",
+					"🌵",
+					"🎤",
+					"🌹",
+					"🍟",
+					"📻",
+					"🎲",
+					"🎺",
+					"🧩",
+					"🍝",
+					"🌻",
+					"🧸",
+					"🎻",
+					"🍀",
+					"🌭"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Comida para la cena",
+						"mechanic": "Concrete category: savory food for the party dinner",
+						"words": [
+							"🍗",
+							"🍝",
+							"🍟",
+							"🌭"
+						],
+						"explanation": "El pollo, el espagueti, las papas y el hot dog son comida que puedes cenar en la fiesta."
+					},
+					{
+						"difficulty": "green",
+						"category": "Para jugar con tus primos",
+						"mechanic": "Shared use: small toys and games to play indoors",
+						"words": [
+							"🎲",
+							"🧩",
+							"🪀",
+							"🧸"
+						],
+						"explanation": "Con el dado, el rompecabezas, el yoyo y el osito juegas con tus primos sin salir de casa."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Plantas para tu abuelita",
+						"mechanic": "Concrete category: plants one can give as a present",
+						"words": [
+							"🌹",
+							"🌻",
+							"🌵",
+							"🍀"
+						],
+						"explanation": "La rosa, el girasol, el cactus y el trébol son plantas que le puedes regalar a tu abuelita."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Para cantar y bailar",
+						"mechanic": "Shared purpose: things that bring the music to the party",
+						"words": [
+							"🎤",
+							"📻",
+							"🎻",
+							"🎺"
+						],
+						"explanation": "Con el micrófono, la radio, el violín y la trompeta hay música para cantar y bailar."
+					}
+				],
+				"misdirections": [],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.88,
+					"editorialNotes": "La fiesta en casa vista por un niño: la cena, los juegos con los primos, un regalo para la abuelita y la música del baile. Los cuatro mundos (comida, juguetes, plantas y música) no se cruzan. Solo se repite un pictograma del mes, la trompeta, porque los niños la conocen mejor que el acordeón o el saxofón. El grupo de música incluye el micrófono y la radio, así que no es solo una lista de instrumentos. Conviene revisar a 36 píxeles que la radio y el trébol se reconozcan bien."
+				},
+				"labels": [
+					{
+						"glyph": "🍗",
+						"label": "pollo"
+					},
+					{
+						"glyph": "🪀",
+						"label": "yoyo"
+					},
+					{
+						"glyph": "🌵",
+						"label": "cactus"
+					},
+					{
+						"glyph": "🎤",
+						"label": "micrófono"
+					},
+					{
+						"glyph": "🌹",
+						"label": "rosa"
+					},
+					{
+						"glyph": "🍟",
+						"label": "papas"
+					},
+					{
+						"glyph": "📻",
+						"label": "radio"
+					},
+					{
+						"glyph": "🎲",
+						"label": "dado"
+					},
+					{
+						"glyph": "🎺",
+						"label": "trompeta"
+					},
+					{
+						"glyph": "🧩",
+						"label": "rompecabezas"
+					},
+					{
+						"glyph": "🍝",
+						"label": "espagueti"
+					},
+					{
+						"glyph": "🌻",
+						"label": "girasol"
+					},
+					{
+						"glyph": "🧸",
+						"label": "osito"
+					},
+					{
+						"glyph": "🎻",
+						"label": "violín"
+					},
+					{
+						"glyph": "🍀",
+						"label": "trébol"
+					},
+					{
+						"glyph": "🌭",
+						"label": "hot dog"
+					}
+				]
+			},
+			"validation": {
+				"ok": false,
+				"issues": [
+					{
+						"code": "group-reused",
+						"difficulty": "green",
+						"words": [
+							"🎲",
+							"🧩",
+							"🪀",
+							"🧸"
+						],
+						"message": "The four entries of \"Para jugar con tus primos\" (green) were already one group in puzzle #215, \"Juguetes de tu cuarto\". Build this group with others."
+					}
+				]
+			},
+			"boardSeed": null,
+			"board": null,
+			"solver": null,
+			"solverOutput": null,
+			"reconciliation": null,
+			"judge": null,
+			"judgeOutput": null,
+			"score": null,
+			"decision": "rejected-structural",
+			"rejectionReasons": [
+				"[group-reused] The four entries of \"Para jugar con tus primos\" (green) were already one group in puzzle #215, \"Juguetes de tu cuarto\". Build this group with others."
+			],
+			"feedback": "Your previous puzzle failed deterministic validation and was rejected before any editorial review. Fix every problem below.\n\n- [group-reused] The four entries of \"Para jugar con tus primos\" (green) were already one group in puzzle #215, \"Juguetes de tu cuarto\". Build this group with others.\n\nReturn the complete revised puzzle (all 16 entries, four groups, misdirections and validation), not a diff.",
+			"usage": {
+				"inputTokens": 2,
+				"outputTokens": 8279,
+				"cacheReadInputTokens": 4243,
+				"cacheCreationInputTokens": 3351
+			},
+			"costUsd": 0.193245,
+			"latencyMs": 70343
+		},
+		{
+			"attempt": 2,
+			"startedAt": "2026-12-25T07:27:27.793Z",
+			"finishedAt": "2026-12-25T07:28:32.344Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "79d02be3c92426322744e8df109b2a6ae80f59fcdea3341a14060ab72167b3b1",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 3,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 4293,
+					"cacheReadInputTokens": 4243,
+					"cacheCreationInputTokens": 5248
+				},
+				"costUsd": 0.128701,
+				"latencyMs": 35888,
+				"requestId": "b2a269a7-4cfb-420b-be7f-fd4061758f55",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"🍗",
+					"🎳",
+					"🌵",
+					"🎤",
+					"🌹",
+					"🍟",
+					"📻",
+					"🎲",
+					"🎺",
+					"🧩",
+					"🍝",
+					"🌻",
+					"⚽",
+					"🎻",
+					"🪴",
+					"🌭"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Comida para la cena",
+						"mechanic": "Concrete category: savory food for the party dinner",
+						"words": [
+							"🍗",
+							"🍝",
+							"🍟",
+							"🌭"
+						],
+						"explanation": "El pollo, el espagueti, las papas y el hot dog son comida que puedes cenar en la fiesta."
+					},
+					{
+						"difficulty": "green",
+						"category": "Para jugar con tus primos",
+						"mechanic": "Shared use: games and toys to play together",
+						"words": [
+							"🎲",
+							"🧩",
+							"🎳",
+							"⚽"
+						],
+						"explanation": "Con el dado, el rompecabezas, el boliche y el balón te diviertes mucho con tus primos."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Plantas para tu abuelita",
+						"mechanic": "Concrete category: plants one can give as a present",
+						"words": [
+							"🌹",
+							"🌻",
+							"🌵",
+							"🪴"
+						],
+						"explanation": "La rosa, el girasol, el cactus y la maceta son plantas que le puedes regalar a tu abuelita."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Para cantar y bailar",
+						"mechanic": "Shared purpose: things that bring the music to the party",
+						"words": [
+							"🎤",
+							"📻",
+							"🎻",
+							"🎺"
+						],
+						"explanation": "Con el micrófono, la radio, el violín y la trompeta hay música para cantar y bailar."
+					}
+				],
+				"misdirections": [],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.88,
+					"editorialNotes": "La fiesta en casa vista por un niño: la cena, los juegos con los primos, un regalo para la abuelita y la música del baile. En el grupo de juegos salen el yoyo y el osito y entran el boliche y el balón, para no repetir el grupo del puzzle 215. En el grupo de plantas, la maceta sustituye al trébol porque es un regalo más natural y se reconoce mejor. Los cuatro mundos (comida, juegos, plantas y música) no se cruzan. Se repiten siete pictogramas del mes (dado, rompecabezas, balón, rosa, girasol, cactus y trompeta) porque los niños los nombran de inmediato. Conviene revisar a 36 píxeles que la radio y la maceta se reconozcan bien."
+				},
+				"labels": [
+					{
+						"glyph": "🍗",
+						"label": "pollo"
+					},
+					{
+						"glyph": "🎳",
+						"label": "boliche"
+					},
+					{
+						"glyph": "🌵",
+						"label": "cactus"
+					},
+					{
+						"glyph": "🎤",
+						"label": "micrófono"
+					},
+					{
+						"glyph": "🌹",
+						"label": "rosa"
+					},
+					{
+						"glyph": "🍟",
+						"label": "papas"
+					},
+					{
+						"glyph": "📻",
+						"label": "radio"
+					},
+					{
+						"glyph": "🎲",
+						"label": "dado"
+					},
+					{
+						"glyph": "🎺",
+						"label": "trompeta"
+					},
+					{
+						"glyph": "🧩",
+						"label": "rompecabezas"
+					},
+					{
+						"glyph": "🍝",
+						"label": "espagueti"
+					},
+					{
+						"glyph": "🌻",
+						"label": "girasol"
+					},
+					{
+						"glyph": "⚽",
+						"label": "balón"
+					},
+					{
+						"glyph": "🎻",
+						"label": "violín"
+					},
+					{
+						"glyph": "🪴",
+						"label": "maceta"
+					},
+					{
+						"glyph": "🌭",
+						"label": "hot dog"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:215:2",
+			"board": [
+				"🍟",
+				"🎺",
+				"🪴",
+				"🌭",
+				"🌵",
+				"🎻",
+				"🍗",
+				"🌹",
+				"🎤",
+				"🧩",
+				"🌻",
+				"⚽",
+				"🎲",
+				"📻",
+				"🎳",
+				"🍝"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1476,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 790
+				},
+				"costUsd": 0.036259,
+				"latencyMs": 11858,
+				"requestId": "379dfef9-8f9e-4f3c-9aae-5a5f29e73f69",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🍟",
+							"🌭",
+							"🍗",
+							"🍝"
+						],
+						"category": "Comida",
+						"explanation": "Papas fritas, hot dog, pierna de pollo y espagueti: platillos o alimentos preparados.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🪴",
+							"🌵",
+							"🌹",
+							"🌻"
+						],
+						"category": "Plantas",
+						"explanation": "Planta en maceta, cactus, rosa y girasol: todas son plantas.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🧩",
+							"⚽",
+							"🎲",
+							"🎳"
+						],
+						"category": "Juegos",
+						"explanation": "Rompecabezas, futbol, dados y boliche: juegos o pasatiempos para divertirse.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🎺",
+							"🎻",
+							"🎤",
+							"📻"
+						],
+						"category": "Música y sonido",
+						"explanation": "Trompeta, violín, micrófono y radio: objetos con los que se toca, se canta o se escucha música.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "green"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.95,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"🎺",
+							"🎻",
+							"🎤",
+							"🌵"
+						],
+						"apparentCategory": "Mariachi / estampa mexicana",
+						"whyRejected": "El cactus hace falta en el grupo de plantas y la radio se quedaría sin grupo."
+					},
+					{
+						"words": [
+							"🎺",
+							"🎻",
+							"🎤"
+						],
+						"apparentCategory": "Instrumentos musicales",
+						"whyRejected": "Solo hay dos instrumentos en sentido estricto; el micrófono y la radio obligan a ampliar la regla a música y sonido."
+					},
+					{
+						"words": [
+							"🌹",
+							"🌻",
+							"🌵"
+						],
+						"apparentCategory": "Flores",
+						"whyRejected": "Solo la rosa y el girasol son claramente flores; el grupo necesita la regla más amplia de plantas."
+					},
+					{
+						"words": [
+							"⚽",
+							"🎳"
+						],
+						"apparentCategory": "Deportes con pelota o bola",
+						"whyRejected": "Solo hay dos; el rompecabezas y el dado exigen la regla general de juegos."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Cuatro categorías semánticas directas, sin ambigüedad real; el tablero es muy fácil y no tiene un grupo de dificultad azul o morada. La relación con el tema Año Nuevo es débil: ningún pictograma alude directamente a la fecha, salvo como elementos genéricos de fiesta (comida, música, juegos). La radio no es un instrumento, así que conviene titular el grupo \"Música y sonido\" y no \"Instrumentos\"."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Comida para la cena",
+						"solverCategory": "Comida",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Plantas para tu abuelita",
+						"solverCategory": "Plantas",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Para jugar con tus primos",
+						"solverCategory": "Juegos",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Para cantar y bailar",
+						"solverCategory": "Música y sonido",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "green"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.95,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "264d721de948f1fe5748e91660129df85db68ea5033023bb76cf7d86fc5b336d",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1896,
+					"cacheReadInputTokens": 2311,
+					"cacheCreationInputTokens": 5867
+				},
+				"costUsd": 0.085326,
+				"latencyMs": 16775,
+				"requestId": "ef9a81b0-f2e9-4cfd-86fc-1256c3c005e0",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"unfamiliarEntries": [
+					{
+						"entry": "🪴",
+						"reason": "Many children would say «planta», not the label «maceta»: two competing names for one picture, and «planta» is already the name of the group."
+					}
+				],
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [
+					{
+						"difficulty": "blue",
+						"reason": "The explanation says that «la maceta» is a plant, but a maceta is the pot, so it is only true loosely. The link to the party is also forced: a child does not give grandma a cactus at the New Year's Eve dinner."
+					}
+				],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 80,
+					"solutionUniqueness": 96,
+					"misdirectionQuality": 94,
+					"categoryOriginality": 66,
+					"difficultyProgression": 85,
+					"vocabularyAccessibility": 85
+				},
+				"keepGroups": [
+					"yellow",
+					"green"
+				],
+				"feedback": "The board is clear: the solver found all four groups and nothing crosses over. Keep yellow (🍗 🍝 🍟 🌭) and green (🎲 🧩 🎳 ⚽) as they are.\n\nReplace the whole blue group. Many children will call 🪴 «planta», not «maceta», and a maceta is the pot, so «la maceta» is not really a plant. «Plantas para tu abuelita» also has little to do with this party. Changing only the fourth picture would not fix that. A plainer idea that comes from the brief is how the relatives arrive: «En qué llegan tus tíos», with 🚗 carro, 🚌 camión, 🏍 moto and ✈ avión. Do not add 🚕, which looks like 🚗 in one color.\n\nPurple can keep its four pictures, but correct the explanation: for the device, people in Mexico usually say «el radio», not «la radio». Check 📻 at 36 pixels, because some children may say «bocina». If it is not clear, use another music picture that children name at once, such as 🥁 «tambor» or 🎸 «guitarra». Do not use 🎸 next to 🎻, because the two look alike when small."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 80,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 94,
+					"categoryOriginality": 66,
+					"difficultyProgression": 85,
+					"vocabularyAccessibility": 85
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 87.7,
+				"hardRejects": [
+					{
+						"code": "unfamiliar-entry",
+						"detail": "players may not know \"🪴\": Many children would say «planta», not the label «maceta»: two competing names for one picture, and «planta» is already the name of the group."
+					},
+					{
+						"code": "invalid-category",
+						"detail": "blue: The explanation says that «la maceta» is a plant, but a maceta is the pot, so it is only true loosely. The link to the party is also forced: a child does not give grandma a cactus at the New Year's Eve dinner."
+					}
+				],
+				"belowThreshold": [],
+				"accepted": false
+			},
+			"decision": "rejected-hard",
+			"rejectionReasons": [
+				"[unfamiliar-entry] players may not know \"🪴\": Many children would say «planta», not the label «maceta»: two competing names for one picture, and «planta» is already the name of the group.",
+				"[invalid-category] blue: The explanation says that «la maceta» is a plant, but a maceta is the pot, so it is only true loosely. The link to the party is also forced: a child does not give grandma a cactus at the New Year's Eve dinner."
+			],
+			"feedback": "Your previous puzzle was rejected by the editorial pipeline. Revise it according to the findings below.\n\n## Blind solver (saw only the 16 words, nothing else)\nOutcome: exact; solver confidence 0.95.\nMatched intended groups: yellow, blue, green, purple.\n\n## Entries that the players may not know\n- 🪴: Many children would say «planta», not the label «maceta»: two competing names for one picture, and «planta» is already the name of the group.\nReplace every one with something these children say or see every day. When a group has no such entry left, replace the whole group: a plain group is better than a hard word.\n\n## Editorial judge\n- Invalid category \"Plantas para tu abuelita\" (blue): The explanation says that «la maceta» is a plant, but a maceta is the pot, so it is only true loosely. The link to the party is also forced: a child does not give grandma a cactus at the New Year's Eve dinner.\nThe board is clear: the solver found all four groups and nothing crosses over. Keep yellow (🍗 🍝 🍟 🌭) and green (🎲 🧩 🎳 ⚽) as they are.\n\nReplace the whole blue group. Many children will call 🪴 «planta», not «maceta», and a maceta is the pot, so «la maceta» is not really a plant. «Plantas para tu abuelita» also has little to do with this party. Changing only the fourth picture would not fix that. A plainer idea that comes from the brief is how the relatives arrive: «En qué llegan tus tíos», with 🚗 carro, 🚌 camión, 🏍 moto and ✈ avión. Do not add 🚕, which looks like 🚗 in one color.\n\nPurple can keep its four pictures, but correct the explanation: for the device, people in Mexico usually say «el radio», not «la radio». Check 📻 at 36 pixels, because some children may say «bocina». If it is not clear, use another music picture that children name at once, such as 🥁 «tambor» or 🎸 «guitarra». Do not use 🎸 next to 🎻, because the two look alike when small.\n\n## Editorial scores (0-100)\n- linguisticValidity: 80\n- solutionUniqueness: 100\n- misdirectionQuality: 94\n- categoryOriginality: 66\n- difficultyProgression: 85\n- vocabularyAccessibility: 85\nTotal: 87.7 (minimum 80).\n- HARD REJECT [unfamiliar-entry]: players may not know \"🪴\": Many children would say «planta», not the label «maceta»: two competing names for one picture, and «planta» is already the name of the group.\n- HARD REJECT [invalid-category]: blue: The explanation says that «la maceta» is a plant, but a maceta is the pot, so it is only true loosely. The link to the party is also forced: a child does not give grandma a cactus at the New Year's Eve dinner.\n\n## Instructions\nKeep these groups (they worked): \"Comida para la cena\" (yellow), \"Para jugar con tus primos\" (green).\nRework or replace: \"Plantas para tu abuelita\" (blue), \"Para cantar y bailar\" (purple).\nKeep the decoy minimums for this tier (none; at most one entry may seem to fit a second group) and re-run your adversarial self-check for alternative complete solutions.\nReturn the complete revised puzzle (all 16 entries, four groups, misdirections and validation), not a diff.",
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 7665,
+				"cacheReadInputTokens": 8608,
+				"cacheCreationInputTokens": 11905
+			},
+			"costUsd": 0.250286,
+			"latencyMs": 64521
+		},
+		{
+			"attempt": 3,
+			"startedAt": "2026-12-25T07:28:32.381Z",
+			"finishedAt": "2026-12-25T07:29:09.928Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "79d02be3c92426322744e8df109b2a6ae80f59fcdea3341a14060ab72167b3b1",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 5,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2248,
+					"cacheReadInputTokens": 4243,
+					"cacheCreationInputTokens": 8229
+				},
+				"costUsd": 0.111649,
+				"latencyMs": 17352,
+				"requestId": "f175d739-465d-448d-a5c8-661d237a1695",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"🍗",
+					"🚌",
+					"🎤",
+					"🎲",
+					"🎺",
+					"🧩",
+					"🍟",
+					"✈",
+					"🎳",
+					"🎻",
+					"🏍",
+					"🍝",
+					"🚗",
+					"🌭",
+					"⚽",
+					"🥁"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Comida para la cena",
+						"mechanic": "Concrete category: savory food for the party dinner",
+						"words": [
+							"🍗",
+							"🍝",
+							"🍟",
+							"🌭"
+						],
+						"explanation": "El pollo, el espagueti, las papas y el hot dog son comida que puedes cenar en la fiesta."
+					},
+					{
+						"difficulty": "green",
+						"category": "Para jugar con tus primos",
+						"mechanic": "Shared use: games and toys to play together",
+						"words": [
+							"🎲",
+							"🧩",
+							"🎳",
+							"⚽"
+						],
+						"explanation": "Con el dado, el rompecabezas, el boliche y el balón te diviertes mucho con tus primos."
+					},
+					{
+						"difficulty": "blue",
+						"category": "En qué llegan tus tíos",
+						"mechanic": "Shared use: vehicles in which relatives arrive at the party",
+						"words": [
+							"🚗",
+							"🚌",
+							"🏍",
+							"✈"
+						],
+						"explanation": "Tus tíos pueden llegar a la fiesta en carro, en camión, en moto o en avión."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Para cantar y bailar",
+						"mechanic": "Shared purpose: things that bring the live music to the party",
+						"words": [
+							"🎤",
+							"🥁",
+							"🎻",
+							"🎺"
+						],
+						"explanation": "Con el micrófono, el tambor, el violín y la trompeta hay música para cantar y bailar."
+					}
+				],
+				"misdirections": [],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "La fiesta en casa vista por un niño: llegan los tíos, todos cenan, los primos juegan y hay música para bailar. Los grupos amarillo y verde quedan igual. El grupo de plantas se cambia completo por los vehículos en que llegan los tíos. En el grupo de música, el tambor sustituye al radio, porque algunos niños podían decir «bocina». No se usa la guitarra, porque se parece al violín en tamaño pequeño. Los cuatro mundos (comida, juegos, vehículos y música) no se cruzan. Se repiten once pictogramas del mes porque los niños los nombran de inmediato; el pollo, el boliche, el camión, el micrófono y el violín no estaban en la lista."
+				},
+				"labels": [
+					{
+						"glyph": "🍗",
+						"label": "pollo"
+					},
+					{
+						"glyph": "🚌",
+						"label": "camión"
+					},
+					{
+						"glyph": "🎤",
+						"label": "micrófono"
+					},
+					{
+						"glyph": "🎲",
+						"label": "dado"
+					},
+					{
+						"glyph": "🎺",
+						"label": "trompeta"
+					},
+					{
+						"glyph": "🧩",
+						"label": "rompecabezas"
+					},
+					{
+						"glyph": "🍟",
+						"label": "papas"
+					},
+					{
+						"glyph": "✈",
+						"label": "avión"
+					},
+					{
+						"glyph": "🎳",
+						"label": "boliche"
+					},
+					{
+						"glyph": "🎻",
+						"label": "violín"
+					},
+					{
+						"glyph": "🏍",
+						"label": "moto"
+					},
+					{
+						"glyph": "🍝",
+						"label": "espagueti"
+					},
+					{
+						"glyph": "🚗",
+						"label": "carro"
+					},
+					{
+						"glyph": "🌭",
+						"label": "hot dog"
+					},
+					{
+						"glyph": "⚽",
+						"label": "balón"
+					},
+					{
+						"glyph": "🥁",
+						"label": "tambor"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:215:3",
+			"board": [
+				"🚗",
+				"🎺",
+				"🍟",
+				"🌭",
+				"🚌",
+				"🎲",
+				"🍗",
+				"🎳",
+				"⚽",
+				"🥁",
+				"🎻",
+				"🧩",
+				"🍝",
+				"🏍",
+				"🎤",
+				"✈"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1083,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 790
+				},
+				"costUsd": 0.028399,
+				"latencyMs": 9407,
+				"requestId": "b119fb5d-2aa3-495a-bbb7-cc1d1464c057",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🚗",
+							"🚌",
+							"🏍",
+							"✈"
+						],
+						"category": "Medios de transporte",
+						"explanation": "Coche, autobús, motocicleta y avión: vehículos para viajar.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🍟",
+							"🌭",
+							"🍗",
+							"🍝"
+						],
+						"category": "Comida",
+						"explanation": "Papas fritas, hot dog, pollo y espagueti: platillos preparados.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🎺",
+							"🥁",
+							"🎻",
+							"🎤"
+						],
+						"category": "Música (instrumentos y micrófono)",
+						"explanation": "Trompeta, tambor, violín y micrófono: lo que usa un grupo musical en el escenario.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🎲",
+							"🎳",
+							"⚽",
+							"🧩"
+						],
+						"category": "Juegos",
+						"explanation": "Dado, boliche, futbol y rompecabezas: cosas con las que se juega.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.96,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"🎺",
+							"🥁",
+							"🎻",
+							"🎲"
+						],
+						"apparentCategory": "Cosas que se tocan o se tiran en una fiesta",
+						"whyRejected": "El dado no es musical; el micrófono completa mejor el grupo de música y el dado hace falta en juegos."
+					},
+					{
+						"words": [
+							"🎳",
+							"⚽",
+							"🏍"
+						],
+						"apparentCategory": "Deportes",
+						"whyRejected": "Solo boliche y futbol son deportes claros; la moto hace falta en transporte y no hay un cuarto elemento."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [
+					{
+						"words": [
+							"🎺",
+							"🥁",
+							"🎻",
+							"🎤"
+						],
+						"category": "Instrumentos musicales",
+						"reason": "Si la regla se enuncia como «instrumentos», el micrófono no cumple en sentido estricto; conviene «música» o «en el escenario»."
+					}
+				],
+				"notes": "Tablero muy directo: cuatro categorías semánticas casi sin cruces. El tema de Año Nuevo apenas se refleja en los grupos (viajes, cena, música y juegos de la fiesta)."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "blue",
+						"category": "En qué llegan tus tíos",
+						"solverCategory": "Medios de transporte",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Comida para la cena",
+						"solverCategory": "Comida",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Para cantar y bailar",
+						"solverCategory": "Música (instrumentos y micrófono)",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "green",
+						"category": "Para jugar con tus primos",
+						"solverCategory": "Juegos",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "invalid-category",
+						"difficulty": "purple",
+						"words": [
+							"🎺",
+							"🥁",
+							"🎻",
+							"🎤"
+						],
+						"reason": "Instrumentos musicales: Si la regla se enuncia como «instrumentos», el micrófono no cumple en sentido estricto; conviene «música» o «en el escenario»."
+					}
+				],
+				"solverConfidence": 0.96,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "264d721de948f1fe5748e91660129df85db68ea5033023bb76cf7d86fc5b336d",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1099,
+					"cacheReadInputTokens": 2311,
+					"cacheCreationInputTokens": 5830
+				},
+				"costUsd": 0.06909,
+				"latencyMs": 10520,
+				"requestId": "52af48f5-dca9-4d3f-935f-3c4bc527cb49",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"unfamiliarEntries": [],
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 94,
+					"solutionUniqueness": 97,
+					"misdirectionQuality": 95,
+					"categoryOriginality": 80,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 91
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups. Food, games, vehicles and music stay apart, each title gives one plain rule, and the blind solver found all four. The solver's flag on 🎤 does not apply: the title is «Para cantar y bailar», not \"instrumentos\", and a microphone is for singing. The weakest picture is 🎻 «violín»: a few younger children may say «guitarra» at a small size, but the bow helps, children know the violin from mariachis, and it stays in the music group either way. 🚌 may be called «autobús» as well as «camión»; both are everyday words and the group does not change. The groups are fairly everyday, but the titles with «primos» and «tíos» tie them warmly to the family party. No replacement is needed."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 94,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 95,
+					"categoryOriginality": 80,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 91
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 93.2,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 4430,
+				"cacheReadInputTokens": 8608,
+				"cacheCreationInputTokens": 14849
+			},
+			"costUsd": 0.209138,
+			"latencyMs": 37279
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v1",
+					"promptSha256": "cde04c303c648b51fc04860e10970274e6e4e215e3e822cd5d5def89176e20f5",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1125,
+						"cacheReadInputTokens": 1716,
+						"cacheCreationInputTokens": 1192
+					},
+					"costUsd": 0.032387,
+					"latencyMs": 10964,
+					"requestId": "82aa36b8-ee91-40ce-a5fc-a4f736d22c17",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "¿Qué se te antoja cuando te ruge la panza?"
+					},
+					{
+						"difficulty": "green",
+						"clue": "Si te aburres, invita a un amigo y diviértete con esto."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Te llevan a ver a tu abuelita, aunque viva lejos."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "¿Qué necesita una banda para dar un concierto?"
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1125,
+			"cacheReadInputTokens": 1716,
+			"cacheCreationInputTokens": 1192
+		},
+		"costUsd": 0.032387,
+		"latencyMs": 10964
+	}
+}

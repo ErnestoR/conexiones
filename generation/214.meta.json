@@ -1,0 +1,637 @@
+{
+	"id": 214,
+	"createdAt": "2026-12-25T07:26:09.201Z",
+	"runId": "2026-12-25T07-25-00Z-vi5g",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v1",
+			"clues": "v1"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "ca167a75da7ecf6bf804396307cc99f3069f469b3b903c00112f6ad4613b96a5"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 15,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 15,
+				"categoryOriginality": 5,
+				"difficultyProgression": 5,
+				"vocabularyAccessibility": 40
+			},
+			"misdirection": {
+				"nearMiss": 0,
+				"falseGroup": 0,
+				"ambiguous": 0,
+				"reinterpretation": 0,
+				"crossGroup": 0
+			},
+			"acceptance": {
+				"minTotal": 80,
+				"minPerDimension": {
+					"linguisticValidity": 70,
+					"solutionUniqueness": 70,
+					"misdirectionQuality": 60,
+					"vocabularyAccessibility": 85
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"expectedMiss": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"audience": "kids"
+	},
+	"summary": {
+		"attemptsUsed": 2,
+		"acceptedAttempt": 2,
+		"finalScore": 95.8,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 10,
+			"outputTokens": 8040,
+			"cacheReadInputTokens": 12209,
+			"cacheCreationInputTokens": 11253
+		},
+		"costUsd": 0.253306,
+		"latencyMs": 68071
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T07:25:00.914Z",
+			"finishedAt": "2026-12-25T07:25:26.866Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "79d02be3c92426322744e8df109b2a6ae80f59fcdea3341a14060ab72167b3b1",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 3083,
+					"cacheReadInputTokens": 3064,
+					"cacheCreationInputTokens": 2365
+				},
+				"costUsd": 0.081201,
+				"latencyMs": 25855,
+				"requestId": "4ed2ed61-6dd0-4387-b28b-35299808bdb5",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Jugo",
+					"Azul",
+					"Pirata",
+					"Gatito",
+					"Verde",
+					"Limonada",
+					"Pollito",
+					"Princesa",
+					"Refresco",
+					"Morado",
+					"Bruja",
+					"Perrito",
+					"Licuado",
+					"Patito",
+					"Amarillo",
+					"Superhéroe"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Colores del arcoíris",
+						"mechanic": "simple category: rainbow colors",
+						"words": [
+							"Azul",
+							"Verde",
+							"Morado",
+							"Amarillo"
+						],
+						"explanation": "Son colores que ves en el arcoíris."
+					},
+					{
+						"difficulty": "green",
+						"category": "Animales bebés",
+						"mechanic": "simple category: baby animals",
+						"words": [
+							"Gatito",
+							"Pollito",
+							"Perrito",
+							"Patito"
+						],
+						"explanation": "Son animales chiquitos que todavía van a crecer."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Lo que tomas con popote",
+						"mechanic": "shared use: cold drinks you sip with a straw",
+						"words": [
+							"Jugo",
+							"Limonada",
+							"Refresco",
+							"Licuado"
+						],
+						"explanation": "Son bebidas que puedes tomar con un popote."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Disfraces",
+						"mechanic": "shared use: costumes children dress up in",
+						"words": [
+							"Pirata",
+							"Princesa",
+							"Bruja",
+							"Superhéroe"
+						],
+						"explanation": "Te pones el disfraz y juegas a ser uno de ellos."
+					}
+				],
+				"misdirections": [],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.95,
+					"editorialNotes": "Cuatro mundos separados: colores, animales bebés, bebidas y disfraces. El mundo de los cuentos se cambió por disfraces para no repetir «En los cuentos de hadas». Las bebidas son frías y se toman con popote, así que no repiten «Bebidas calientitas». Se evitó «Rosa» porque también es una flor, y «Leche» y «Agua» para no acercarse a los colores. Ninguna palabra aparece en la lista de palabras ya usadas."
+				}
+			},
+			"validation": {
+				"ok": false,
+				"issues": [
+					{
+						"code": "words-reused",
+						"words": [
+							"Azul",
+							"Verde",
+							"Morado",
+							"Amarillo",
+							"Pirata",
+							"Princesa",
+							"Superhéroe"
+						],
+						"message": "7 entries were already used in earlier puzzles, and at most 4 may be: \"Azul\" (#210), \"Verde\" (#210), \"Morado\" (#210), \"Amarillo\" (#210), \"Pirata\" (#210), \"Princesa\" (#210), \"Superhéroe\" (#210). Replace at least 3 of them."
+					}
+				]
+			},
+			"boardSeed": null,
+			"board": null,
+			"solver": null,
+			"solverOutput": null,
+			"reconciliation": null,
+			"judge": null,
+			"judgeOutput": null,
+			"score": null,
+			"decision": "rejected-structural",
+			"rejectionReasons": [
+				"[words-reused] 7 entries were already used in earlier puzzles, and at most 4 may be: \"Azul\" (#210), \"Verde\" (#210), \"Morado\" (#210), \"Amarillo\" (#210), \"Pirata\" (#210), \"Princesa\" (#210), \"Superhéroe\" (#210). Replace at least 3 of them."
+			],
+			"feedback": "Your previous puzzle failed deterministic validation and was rejected before any editorial review. Fix every problem below.\n\n- [words-reused] 7 entries were already used in earlier puzzles, and at most 4 may be: \"Azul\" (#210), \"Verde\" (#210), \"Morado\" (#210), \"Amarillo\" (#210), \"Pirata\" (#210), \"Princesa\" (#210), \"Superhéroe\" (#210). Replace at least 3 of them.\n\nReturn the complete revised puzzle (all 16 entries, four groups, misdirections and validation), not a diff.",
+			"usage": {
+				"inputTokens": 2,
+				"outputTokens": 3083,
+				"cacheReadInputTokens": 3064,
+				"cacheCreationInputTokens": 2365
+			},
+			"costUsd": 0.081201,
+			"latencyMs": 25855
+		},
+		{
+			"attempt": 2,
+			"startedAt": "2026-12-25T07:25:26.962Z",
+			"finishedAt": "2026-12-25T07:26:02.179Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "79d02be3c92426322744e8df109b2a6ae80f59fcdea3341a14060ab72167b3b1",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 3,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2530,
+					"cacheReadInputTokens": 3064,
+					"cacheCreationInputTokens": 3673
+				},
+				"costUsd": 0.080605,
+				"latencyMs": 20733,
+				"requestId": "87efbd7c-37c4-416f-9998-7998588d3234",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Almohada",
+					"Jugo",
+					"Gatito",
+					"Hada",
+					"Refresco",
+					"Pijama",
+					"Perrito",
+					"Mago",
+					"Limonada",
+					"Pollito",
+					"Unicornio",
+					"Cama",
+					"Licuado",
+					"Bruja",
+					"Patito",
+					"Cobija"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Animales bebés",
+						"mechanic": "simple category: baby animals",
+						"words": [
+							"Gatito",
+							"Perrito",
+							"Pollito",
+							"Patito"
+						],
+						"explanation": "Son animales chiquitos que todavía van a crecer."
+					},
+					{
+						"difficulty": "green",
+						"category": "Lo que tomas con popote",
+						"mechanic": "shared use: cold drinks you sip with a straw",
+						"words": [
+							"Jugo",
+							"Refresco",
+							"Limonada",
+							"Licuado"
+						],
+						"explanation": "Son bebidas que puedes tomar con un popote."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Lo que usas para dormir",
+						"mechanic": "shared use: things you use at bedtime",
+						"words": [
+							"Almohada",
+							"Pijama",
+							"Cama",
+							"Cobija"
+						],
+						"explanation": "En la noche las usas para dormir a gusto."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Tienen magia",
+						"mechanic": "shared trait: magical beings from stories",
+						"words": [
+							"Hada",
+							"Mago",
+							"Unicornio",
+							"Bruja"
+						],
+						"explanation": "En los cuentos, todos ellos tienen magia."
+					}
+				],
+				"misdirections": [],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "Se quitaron las siete palabras repetidas. El grupo de colores se cambió por cosas para dormir, porque los colores que todos los niños conocen ya se usaron. El grupo de disfraces se cambió por seres con magia, porque se parecía a «Disfraces para una fiesta». Solo «Cobija» aparece en la lista de palabras ya usadas. «Unicornio» es un animal de cuento, pero no es un bebé, así que no entra con los animales bebés. Los cuatro mundos quedan separados: animales bebés, bebidas, la hora de dormir y la magia."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:212:2",
+			"board": [
+				"Perrito",
+				"Hada",
+				"Gatito",
+				"Almohada",
+				"Refresco",
+				"Mago",
+				"Limonada",
+				"Cama",
+				"Bruja",
+				"Licuado",
+				"Cobija",
+				"Unicornio",
+				"Patito",
+				"Pollito",
+				"Jugo",
+				"Pijama"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1188,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 736
+				},
+				"costUsd": 0.030067,
+				"latencyMs": 9067,
+				"requestId": "f0d7e506-a9a7-4457-a2ad-db86fc34ebef",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"PERRITO",
+							"GATITO",
+							"PATITO",
+							"POLLITO"
+						],
+						"category": "Animalitos (diminutivos)",
+						"explanation": "Los cuatro son nombres de animales en diminutivo con -ITO.",
+						"confidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"REFRESCO",
+							"LIMONADA",
+							"LICUADO",
+							"JUGO"
+						],
+						"category": "Bebidas sin alcohol",
+						"explanation": "Los cuatro son bebidas frías y sin alcohol, comunes en México.",
+						"confidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"ALMOHADA",
+							"CAMA",
+							"COBIJA",
+							"PIJAMA"
+						],
+						"category": "Cosas para dormir",
+						"explanation": "Los cuatro son objetos o prendas que se usan a la hora de dormir.",
+						"confidence": 0.99,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"HADA",
+							"MAGO",
+							"BRUJA",
+							"UNICORNIO"
+						],
+						"category": "Personajes de cuentos fantásticos",
+						"explanation": "Los cuatro son seres mágicos típicos de los cuentos de fantasía.",
+						"confidence": 0.99,
+						"estimatedDifficulty": "green"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.99,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"HADA",
+							"ALMOHADA",
+							"LIMONADA"
+						],
+						"apparentCategory": "Terminan en -ADA",
+						"whyRejected": "Solo hay tres entradas con esa terminación; además, cada una encaja claramente en su grupo semántico."
+					},
+					{
+						"words": [
+							"PERRITO",
+							"GATITO",
+							"UNICORNIO",
+							"POLLITO"
+						],
+						"apparentCategory": "Animales",
+						"whyRejected": "UNICORNIO es una criatura fantástica y no es diminutivo; PATITO completa el grupo de animalitos."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Tablero muy directo: cuatro categorías semánticas sin ambigüedad real. Vocabulario natural en México (COBIJA, LICUADO, REFRESCO, JUGO). Casi no hay pistas falsas ni un grupo de dificultad morada; las dificultades asignadas son relativas."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Animales bebés",
+						"solverCategory": "Animalitos (diminutivos)",
+						"solverConfidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Lo que tomas con popote",
+						"solverCategory": "Bebidas sin alcohol",
+						"solverConfidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Lo que usas para dormir",
+						"solverCategory": "Cosas para dormir",
+						"solverConfidence": 0.99,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Tienen magia",
+						"solverCategory": "Personajes de cuentos fantásticos",
+						"solverConfidence": 0.99,
+						"estimatedDifficulty": "green"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.99,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "264d721de948f1fe5748e91660129df85db68ea5033023bb76cf7d86fc5b336d",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 550,
+					"cacheReadInputTokens": 2311,
+					"cacheCreationInputTokens": 3532
+				},
+				"costUsd": 0.039726,
+				"latencyMs": 5394,
+				"requestId": "21dccb46-6f60-4b9b-b993-7f4020b211cf",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"unfamiliarEntries": [],
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 95,
+					"solutionUniqueness": 98,
+					"misdirectionQuality": 94,
+					"categoryOriginality": 82,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 97
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups. Every entry is a word these children say themselves, and the four worlds stay apart. \"Unicornio\" is the only small surprise: it looks like an animal, but it is not a baby one, and \"Gatito\", \"Perrito\", \"Pollito\", \"Patito\" clearly belong together. \"Bruja\" is fine as a storybook figure beside \"Hada\" and \"Mago\"; it is not scary here. Optional polish: the blue explanation says \"las usas\", but \"Pijama\" and the others are simply things, so \"En la noche usas estas cosas para dormir a gusto\" reads more plainly. No entry needs replacing."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 95,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 94,
+					"categoryOriginality": 82,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 97
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 95.8,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 4268,
+				"cacheReadInputTokens": 7429,
+				"cacheCreationInputTokens": 7941
+			},
+			"costUsd": 0.150398,
+			"latencyMs": 35194
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v1",
+					"promptSha256": "cde04c303c648b51fc04860e10970274e6e4e215e3e822cd5d5def89176e20f5",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 689,
+						"cacheReadInputTokens": 1716,
+						"cacheCreationInputTokens": 947
+					},
+					"costUsd": 0.021707,
+					"latencyMs": 7022,
+					"requestId": "597b33c9-ef0c-485e-bdf4-2c1b47cdc9ed",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Siguen a su mamá porque apenas están creciendo."
+					},
+					{
+						"difficulty": "green",
+						"clue": "¿Qué se te antoja cuando tienes mucha sed?"
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Te esperan en tu cuarto cuando ya tienes sueño."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "En los cuentos hacen cosas que nadie más puede hacer."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 689,
+			"cacheReadInputTokens": 1716,
+			"cacheCreationInputTokens": 947
+		},
+		"costUsd": 0.021707,
+		"latencyMs": 7022
+	}
+}

@@ -1,0 +1,501 @@
+{
+	"id": 221,
+	"createdAt": "2026-12-25T07:30:06.037Z",
+	"runId": "2026-12-25T07-29-16Z-7h23",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v1",
+			"clues": "v1"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "ca167a75da7ecf6bf804396307cc99f3069f469b3b903c00112f6ad4613b96a5"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 15,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 15,
+				"categoryOriginality": 5,
+				"difficultyProgression": 5,
+				"vocabularyAccessibility": 40
+			},
+			"misdirection": {
+				"nearMiss": 0,
+				"falseGroup": 0,
+				"ambiguous": 0,
+				"reinterpretation": 0,
+				"crossGroup": 0
+			},
+			"acceptance": {
+				"minTotal": 80,
+				"minPerDimension": {
+					"linguisticValidity": 70,
+					"solutionUniqueness": 70,
+					"misdirectionQuality": 60,
+					"vocabularyAccessibility": 85
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"expectedMiss": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"audience": "kids"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 93.7,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 5785,
+			"cacheReadInputTokens": 9145,
+			"cacheCreationInputTokens": 8396
+		},
+		"costUsd": 0.184729,
+		"latencyMs": 48998
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T07:29:16.992Z",
+			"finishedAt": "2026-12-25T07:29:59.746Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "79d02be3c92426322744e8df109b2a6ae80f59fcdea3341a14060ab72167b3b1",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 3247,
+					"cacheReadInputTokens": 3064,
+					"cacheCreationInputTokens": 3003
+				},
+				"costUsd": 0.089585,
+				"latencyMs": 26743,
+				"requestId": "8b98ac46-b776-43ba-bc89-985a2411a688",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Flor",
+					"Lotería",
+					"Ojo",
+					"Oso",
+					"Nariz",
+					"Ardilla",
+					"Dominó",
+					"Pasto",
+					"Memorama",
+					"Tierra",
+					"Lobo",
+					"Boca",
+					"Zorro",
+					"Cachete",
+					"Árbol",
+					"Rompecabezas"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Partes de la cara",
+						"mechanic": "body parts found on the face",
+						"words": [
+							"Ojo",
+							"Nariz",
+							"Boca",
+							"Cachete"
+						],
+						"explanation": "Mírate en el espejo: ¡todo esto está en tu cara!"
+					},
+					{
+						"difficulty": "green",
+						"category": "Lo que hay en el jardín",
+						"mechanic": "things you see in a garden",
+						"words": [
+							"Flor",
+							"Pasto",
+							"Árbol",
+							"Tierra"
+						],
+						"explanation": "Sal al jardín y mira bien: ahí ves todo esto."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Animales del bosque",
+						"mechanic": "animals that live in the forest",
+						"words": [
+							"Oso",
+							"Lobo",
+							"Zorro",
+							"Ardilla"
+						],
+						"explanation": "Estos animales viven en el bosque, entre muchos árboles."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Para jugar en la mesa",
+						"mechanic": "games and puzzles played at a table",
+						"words": [
+							"Lotería",
+							"Memorama",
+							"Dominó",
+							"Rompecabezas"
+						],
+						"explanation": "Los pones en la mesa, te sientas y ¡a jugar!"
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Lo que hay en el jardín",
+						"words": [
+							"Ardilla"
+						],
+						"type": "ambiguous",
+						"explanation": "A veces hay una ardilla en el jardín, pero es un animal y va con el oso, el lobo y el zorro."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "Los cuatro mundos de partida dieron ideas propias: el jardín (lo que hay en él), los juguetes (juegos para la mesa), el campamento (animales del bosque) y las cosas en pares (los ojos llevaron a las partes de la cara). Solo «Ardilla» puede parecer de otro grupo, el del jardín; la solución sigue siendo única porque hay exactamente cuatro animales. Solo se repite una palabra de puzzles anteriores: «Boca»."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:219:1",
+			"board": [
+				"Memorama",
+				"Zorro",
+				"Oso",
+				"Boca",
+				"Lobo",
+				"Pasto",
+				"Rompecabezas",
+				"Flor",
+				"Ardilla",
+				"Nariz",
+				"Árbol",
+				"Lotería",
+				"Cachete",
+				"Ojo",
+				"Dominó",
+				"Tierra"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1229,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 742
+				},
+				"costUsd": 0.030935,
+				"latencyMs": 10134,
+				"requestId": "f8cd37af-875b-4bd2-8498-73c34826c714",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"MEMORAMA",
+							"ROMPECABEZAS",
+							"LOTERÍA",
+							"DOMINÓ"
+						],
+						"category": "Juegos de mesa",
+						"explanation": "Los cuatro son juegos de mesa tradicionales y familiares en México.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"ZORRO",
+							"OSO",
+							"LOBO",
+							"ARDILLA"
+						],
+						"category": "Animales del bosque",
+						"explanation": "Los cuatro son mamíferos salvajes típicos del bosque.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"BOCA",
+							"NARIZ",
+							"CACHETE",
+							"OJO"
+						],
+						"category": "Partes de la cara",
+						"explanation": "Las cuatro son partes del rostro.",
+						"confidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"PASTO",
+							"FLOR",
+							"ÁRBOL",
+							"TIERRA"
+						],
+						"category": "Cosas que hay en un jardín",
+						"explanation": "Los cuatro son elementos habituales de un jardín o parque.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.98,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"ZORRO",
+							"LOBO",
+							"ARDILLA",
+							"ÁRBOL"
+						],
+						"apparentCategory": "Cosas que hay en un bosque",
+						"whyRejected": "ÁRBOL, FLOR, PASTO y TIERRA también están en el bosque, pero si ÁRBOL sale del grupo del jardín, este queda con solo tres entradas y OSO queda suelto."
+					},
+					{
+						"words": [
+							"OSO",
+							"OJO"
+						],
+						"apparentCategory": "Palíndromos o palabras que difieren en una letra",
+						"whyRejected": "Solo hay dos palíndromos en el tablero; no se llega a cuatro."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Tablero muy directo: cuatro categorías semánticas literales, casi sin cruces ni juego de palabras. MEMORAMA y LOTERÍA (como juego de mesa) son de uso sobre todo mexicano. ROMPECABEZAS es un pasatiempo más que un juego de mesa en sentido estricto, pero encaja con naturalidad. Las dificultades azul y morada no se justifican con estos grupos."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "purple",
+						"category": "Para jugar en la mesa",
+						"solverCategory": "Juegos de mesa",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Animales del bosque",
+						"solverCategory": "Animales del bosque",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Partes de la cara",
+						"solverCategory": "Partes de la cara",
+						"solverConfidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Lo que hay en el jardín",
+						"solverCategory": "Cosas que hay en un jardín",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.98,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "264d721de948f1fe5748e91660129df85db68ea5033023bb76cf7d86fc5b336d",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 672,
+					"cacheReadInputTokens": 2311,
+					"cacheCreationInputTokens": 3672
+				},
+				"costUsd": 0.043286,
+				"latencyMs": 5831,
+				"requestId": "14389fc6-6791-4105-873e-158141bb9c8f",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"unfamiliarEntries": [],
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 96,
+					"solutionUniqueness": 96,
+					"misdirectionQuality": 84,
+					"categoryOriginality": 77,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 96
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups. I checked all 16 entries and most of the class says every one of them: «Cachete», «Pasto», «Memorama» and «Lotería» are the everyday words in Mexico, and «Zorro», «Lobo» and «Ardilla» are known from stories and parks. Each group follows one plain rule and the titles are short and clear. The purple group is the most enjoyable and very Mexican; «Para jugar en la mesa» is a good title because it also covers «Rompecabezas». The only small overlap is between the garden and the forest: «Ardilla» may be seen in a garden, and «Árbol» also grows in the forest (your blue explanation even mentions «muchos árboles»). It does no harm, because there are exactly four animals. Optional polish: change the blue explanation to «Estos animales viven en el bosque.» so that it does not point to «Árbol». For future puzzles, avoid pairing garden and forest on one board, and look for a fresher idea than parts of the face."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 96,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 84,
+					"categoryOriginality": 77,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 96
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 93.7,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 5148,
+				"cacheReadInputTokens": 7429,
+				"cacheCreationInputTokens": 7417
+			},
+			"costUsd": 0.163806,
+			"latencyMs": 42708
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v1",
+					"promptSha256": "cde04c303c648b51fc04860e10970274e6e4e215e3e822cd5d5def89176e20f5",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 637,
+						"cacheReadInputTokens": 1716,
+						"cacheCreationInputTokens": 979
+					},
+					"costUsd": 0.020923,
+					"latencyMs": 6290,
+					"requestId": "b306607c-68ec-4504-951d-7fc219041109",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "¿Qué ves cuando te miras en el espejo?"
+					},
+					{
+						"difficulty": "green",
+						"clue": "En el parque los riegan con una manguera."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Tienen cuatro patas, cola y mucho pelo."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Si llueve, sácalos y diviértete en casa con tu familia."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 637,
+			"cacheReadInputTokens": 1716,
+			"cacheCreationInputTokens": 979
+		},
+		"costUsd": 0.020923,
+		"latencyMs": 6290
+	}
+}

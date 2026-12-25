@@ -1,0 +1,114 @@
+{
+	"runId": "2026-12-25T07-26-17Z-sbeo",
+	"pipelineVersion": "1.0.0",
+	"startedAt": "2026-12-25T07:26:17.200Z",
+	"finishedAt": "2026-12-25T07:29:20.935Z",
+	"dryRun": false,
+	"mock": false,
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v1",
+			"clues": "v1"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "ca167a75da7ecf6bf804396307cc99f3069f469b3b903c00112f6ad4613b96a5"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "cb1cce09dc88145ec47722aab6134f77ee72b6decb534c9f9a7295e80472ee98"
+		},
+		"subject": {
+			"text": "New Year's Eve and New Year's Day as they are lived in Mexico: the countdown, midnight rituals and superstitions, resolutions, the dinner and the toast, parties, the calendar and the passing of time, and the songs and sayings that see the old year out.\nWithin it, this puzzle is specifically about: A family's New Year's Eve party at home in Mexico, as a child lives it. Good places to start: the people of the family who come and hug you, games and toys to stay awake with your cousins, instruments and singing for the dance, decorations and surprises of the party, dinner and dessert on the table, the vehicles in which relatives arrive. Only pictures that a child names at once in one color at a small size. No fireworks picture, no night sky, no clothes, no bathroom, no pets, no screens, and at most one clock.",
+			"theme": "ano-nuevo",
+			"promptVersion": "v1",
+			"promptSha256": "0c80d954b3d735524e3157d54d19e7745425169d39176cd6a6812f4d347618a8"
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 15,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 15,
+				"categoryOriginality": 5,
+				"difficultyProgression": 5,
+				"vocabularyAccessibility": 40
+			},
+			"misdirection": {
+				"nearMiss": 0,
+				"falseGroup": 0,
+				"ambiguous": 0,
+				"reinterpretation": 0,
+				"crossGroup": 0
+			},
+			"acceptance": {
+				"minTotal": 80,
+				"minPerDimension": {
+					"linguisticValidity": 70,
+					"solutionUniqueness": 70,
+					"misdirectionQuality": 60,
+					"vocabularyAccessibility": 85
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"expectedMiss": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"audience": "kids",
+		"batchSize": 1
+	},
+	"context": {
+		"existingPuzzleCount": 207,
+		"startingId": 215
+	},
+	"results": [
+		{
+			"id": 220,
+			"ok": true,
+			"date": "2026-12-31",
+			"attempts": 3,
+			"score": 93.2,
+			"status": "linguistically-invalid",
+			"costUsd": 0.685056,
+			"puzzlePath": "puzzles/220.json",
+			"metaPath": "generation/220.meta.json",
+			"rejectionReasons": []
+		}
+	],
+	"failures": [],
+	"totals": {
+		"accepted": 1,
+		"failed": 0,
+		"usage": {
+			"inputTokens": 16,
+			"outputTokens": 21499,
+			"cacheReadInputTokens": 23175,
+			"cacheCreationInputTokens": 31297
+		},
+		"costUsd": 0.685056,
+		"latencyMs": 183107
+	}
+}

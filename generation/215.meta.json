@@ -1,0 +1,1035 @@
+{
+	"id": 215,
+	"createdAt": "2026-12-25T07:29:16.169Z",
+	"runId": "2026-12-25T07-26-10Z-dqu3",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v1",
+			"clues": "v1"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "ca167a75da7ecf6bf804396307cc99f3069f469b3b903c00112f6ad4613b96a5"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "cb1cce09dc88145ec47722aab6134f77ee72b6decb534c9f9a7295e80472ee98"
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 15,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 15,
+				"categoryOriginality": 5,
+				"difficultyProgression": 5,
+				"vocabularyAccessibility": 40
+			},
+			"misdirection": {
+				"nearMiss": 0,
+				"falseGroup": 0,
+				"ambiguous": 0,
+				"reinterpretation": 0,
+				"crossGroup": 0
+			},
+			"acceptance": {
+				"minTotal": 80,
+				"minPerDimension": {
+					"linguisticValidity": 70,
+					"solutionUniqueness": 70,
+					"misdirectionQuality": 60,
+					"vocabularyAccessibility": 85
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"expectedMiss": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"audience": "kids"
+	},
+	"summary": {
+		"attemptsUsed": 3,
+		"acceptedAttempt": 3,
+		"finalScore": 92.2,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 12,
+			"outputTokens": 21277,
+			"cacheReadInputTokens": 17667,
+			"cacheCreationInputTokens": 22813
+		},
+		"costUsd": 0.611624,
+		"latencyMs": 184925
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T07:26:10.283Z",
+			"finishedAt": "2026-12-25T07:27:29.005Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "79d02be3c92426322744e8df109b2a6ae80f59fcdea3341a14060ab72167b3b1",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 8874,
+					"cacheReadInputTokens": 3862,
+					"cacheCreationInputTokens": 3289
+				},
+				"costUsd": 0.204572,
+				"latencyMs": 78607,
+				"requestId": "bf1ec053-829d-496d-8afc-c0843b706d8e",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"🐶",
+					"🌭",
+					"🌵",
+					"🎩",
+					"🌹",
+					"👑",
+					"🐢",
+					"🍟",
+					"🧢",
+					"🐱",
+					"🌽",
+					"🌻",
+					"🥪",
+					"🌴",
+					"🎧",
+					"🐰"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Mascotas",
+						"mechanic": "Common pets that live with a family",
+						"words": [
+							"🐶",
+							"🐱",
+							"🐰",
+							"🐢"
+						],
+						"explanation": "El perro, el gato, el conejo y la tortuga pueden vivir contigo y tú los cuidas."
+					},
+					{
+						"difficulty": "green",
+						"category": "Comida salada",
+						"mechanic": "Everyday savory foods",
+						"words": [
+							"🌭",
+							"🍟",
+							"🥪",
+							"🌽"
+						],
+						"explanation": "El hot dog, las papas, el sándwich y el elote son comida salada, no son postres."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Plantas",
+						"mechanic": "Living plants with clear outlines",
+						"words": [
+							"🌵",
+							"🌹",
+							"🌻",
+							"🌴"
+						],
+						"explanation": "El cactus, la rosa, el girasol y la palmera son plantas y necesitan agua y sol."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Te los pones en la cabeza",
+						"mechanic": "Things worn on the head",
+						"words": [
+							"🎩",
+							"👑",
+							"🧢",
+							"🎧"
+						],
+						"explanation": "El sombrero, la corona, la gorra y los audífonos van en tu cabeza."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Plantas",
+						"words": [
+							"🌽"
+						],
+						"type": "ambiguous",
+						"explanation": "El elote sale de una planta, pero aquí va con la comida: sin él, la comida salada se queda con tres."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "Las mascotas salen del primer mundo y las plantas, del parque. El baño y las cosas que se abren y se cierran ya tienen categorías usadas, así que se cambiaron por comida salada y cosas que van en la cabeza. Se repiten cuatro pictogramas del mes, el máximo permitido: conejo, tortuga, corona y gorra. La única ficha que puede dudarse es el elote, y la solución sigue siendo única porque la comida solo tiene cuatro candidatos."
+				},
+				"labels": [
+					{
+						"glyph": "🐶",
+						"label": "perro"
+					},
+					{
+						"glyph": "🐱",
+						"label": "gato"
+					},
+					{
+						"glyph": "🐰",
+						"label": "conejo"
+					},
+					{
+						"glyph": "🐢",
+						"label": "tortuga"
+					},
+					{
+						"glyph": "🌭",
+						"label": "hot dog"
+					},
+					{
+						"glyph": "🍟",
+						"label": "papas"
+					},
+					{
+						"glyph": "🥪",
+						"label": "sándwich"
+					},
+					{
+						"glyph": "🌽",
+						"label": "elote"
+					},
+					{
+						"glyph": "🌵",
+						"label": "cactus"
+					},
+					{
+						"glyph": "🌹",
+						"label": "rosa"
+					},
+					{
+						"glyph": "🌻",
+						"label": "girasol"
+					},
+					{
+						"glyph": "🌴",
+						"label": "palmera"
+					},
+					{
+						"glyph": "🎩",
+						"label": "sombrero"
+					},
+					{
+						"glyph": "👑",
+						"label": "corona"
+					},
+					{
+						"glyph": "🧢",
+						"label": "gorra"
+					},
+					{
+						"glyph": "🎧",
+						"label": "audífonos"
+					}
+				]
+			},
+			"validation": {
+				"ok": false,
+				"issues": [
+					{
+						"code": "category-reused",
+						"difficulty": "yellow",
+						"message": "Category \"Mascotas\" (yellow) was already used in puzzle #215 as \"Mascotas\". Build this group on a different idea."
+					},
+					{
+						"code": "group-reused",
+						"difficulty": "yellow",
+						"words": [
+							"🐶",
+							"🐱",
+							"🐰",
+							"🐢"
+						],
+						"message": "The four entries of \"Mascotas\" (yellow) were already one group in puzzle #215, \"Mascotas\". Build this group with others."
+					},
+					{
+						"code": "words-reused",
+						"words": [
+							"🐶",
+							"🐱",
+							"🐰",
+							"🐢",
+							"🌵",
+							"🌹",
+							"🌻",
+							"👑",
+							"🧢"
+						],
+						"message": "9 entries were already used in earlier puzzles, and at most 4 may be: \"🐶 perro\" (#215), \"🐱 gato\" (#215), \"🐰 conejo\" (#212, #215), \"🐢 tortuga\" (#202, #215), \"🌵 cactus\" (#215), \"🌹 rosa\" (#215), \"🌻 girasol\" (#215), \"👑 corona\" (#203), \"🧢 gorra\" (#199). Replace at least 5 of them."
+					}
+				]
+			},
+			"boardSeed": null,
+			"board": null,
+			"solver": null,
+			"solverOutput": null,
+			"reconciliation": null,
+			"judge": null,
+			"judgeOutput": null,
+			"score": null,
+			"decision": "rejected-structural",
+			"rejectionReasons": [
+				"[category-reused] Category \"Mascotas\" (yellow) was already used in puzzle #215 as \"Mascotas\". Build this group on a different idea.",
+				"[group-reused] The four entries of \"Mascotas\" (yellow) were already one group in puzzle #215, \"Mascotas\". Build this group with others.",
+				"[words-reused] 9 entries were already used in earlier puzzles, and at most 4 may be: \"🐶 perro\" (#215), \"🐱 gato\" (#215), \"🐰 conejo\" (#212, #215), \"🐢 tortuga\" (#202, #215), \"🌵 cactus\" (#215), \"🌹 rosa\" (#215), \"🌻 girasol\" (#215), \"👑 corona\" (#203), \"🧢 gorra\" (#199). Replace at least 5 of them."
+			],
+			"feedback": "Your previous puzzle failed deterministic validation and was rejected before any editorial review. Fix every problem below.\n\n- [category-reused] Category \"Mascotas\" (yellow) was already used in puzzle #215 as \"Mascotas\". Build this group on a different idea.\n- [group-reused] The four entries of \"Mascotas\" (yellow) were already one group in puzzle #215, \"Mascotas\". Build this group with others.\n- [words-reused] 9 entries were already used in earlier puzzles, and at most 4 may be: \"🐶 perro\" (#215), \"🐱 gato\" (#215), \"🐰 conejo\" (#212, #215), \"🐢 tortuga\" (#202, #215), \"🌵 cactus\" (#215), \"🌹 rosa\" (#215), \"🌻 girasol\" (#215), \"👑 corona\" (#203), \"🧢 gorra\" (#199). Replace at least 5 of them.\n\nReturn the complete revised puzzle (all 16 entries, four groups, misdirections and validation), not a diff.",
+			"usage": {
+				"inputTokens": 2,
+				"outputTokens": 8874,
+				"cacheReadInputTokens": 3862,
+				"cacheCreationInputTokens": 3289
+			},
+			"costUsd": 0.204572,
+			"latencyMs": 78607
+		},
+		{
+			"attempt": 2,
+			"startedAt": "2026-12-25T07:27:29.078Z",
+			"finishedAt": "2026-12-25T07:28:13.819Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "79d02be3c92426322744e8df109b2a6ae80f59fcdea3341a14060ab72167b3b1",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 3,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 5262,
+					"cacheReadInputTokens": 3862,
+					"cacheCreationInputTokens": 5246
+				},
+				"costUsd": 0.147988,
+				"latencyMs": 44702,
+				"requestId": "40eaf410-5d0c-4e47-b084-758cad1508a5",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"🌭",
+					"🐘",
+					"📦",
+					"🌊",
+					"🦖",
+					"🧳",
+					"🚿",
+					"🍟",
+					"👜",
+					"🌧",
+					"🥪",
+					"🦒",
+					"⛲",
+					"🌽",
+					"🐋",
+					"🧺"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Comida salada",
+						"mechanic": "Everyday savory foods",
+						"words": [
+							"🌭",
+							"🍟",
+							"🥪",
+							"🌽"
+						],
+						"explanation": "El hot dog, las papas, el sándwich y el elote son comida salada, no son postres."
+					},
+					{
+						"difficulty": "green",
+						"category": "Animales gigantes",
+						"mechanic": "Animals known for being huge",
+						"words": [
+							"🐘",
+							"🦒",
+							"🐋",
+							"🦖"
+						],
+						"explanation": "El elefante, la jirafa, la ballena y el dinosaurio son mucho más grandes que tú."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Para guardar cosas",
+						"mechanic": "Containers you put things in",
+						"words": [
+							"📦",
+							"🧳",
+							"👜",
+							"🧺"
+						],
+						"explanation": "En la caja, la maleta, la bolsa y la canasta puedes meter muchas cosas."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Cosas que te mojan",
+						"mechanic": "Things with water that get you wet",
+						"words": [
+							"🚿",
+							"⛲",
+							"🌊",
+							"🌧"
+						],
+						"explanation": "La regadera, la fuente, la ola y la lluvia tienen agua y te pueden mojar."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Cosas que te mojan",
+						"words": [
+							"🐋"
+						],
+						"type": "ambiguous",
+						"explanation": "La ballena vive en el agua, pero aquí va con los animales gigantes: sin ella, ese grupo se queda con tres."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "Se quitaron los grupos de mascotas, plantas y cosas para la cabeza. Los nuevos son animales gigantes, cosas para guardar y cosas que te mojan; se conserva la comida salada, que no tuvo observaciones. Del baño sale la regadera y del parque, la fuente; de lo que se abre y se cierra salen la caja, la maleta y la bolsa. Se repiten solo tres pictogramas de la lista del mes: elefante, jirafa y regadera. La única ficha que puede dudarse es la ballena, por el agua, pero solo hay cuatro animales en el tablero y la solución es única."
+				},
+				"labels": [
+					{
+						"glyph": "🌭",
+						"label": "hot dog"
+					},
+					{
+						"glyph": "🍟",
+						"label": "papas"
+					},
+					{
+						"glyph": "🥪",
+						"label": "sándwich"
+					},
+					{
+						"glyph": "🌽",
+						"label": "elote"
+					},
+					{
+						"glyph": "🐘",
+						"label": "elefante"
+					},
+					{
+						"glyph": "🦒",
+						"label": "jirafa"
+					},
+					{
+						"glyph": "🐋",
+						"label": "ballena"
+					},
+					{
+						"glyph": "🦖",
+						"label": "dinosaurio"
+					},
+					{
+						"glyph": "📦",
+						"label": "caja"
+					},
+					{
+						"glyph": "🧳",
+						"label": "maleta"
+					},
+					{
+						"glyph": "👜",
+						"label": "bolsa"
+					},
+					{
+						"glyph": "🧺",
+						"label": "canasta"
+					},
+					{
+						"glyph": "🚿",
+						"label": "regadera"
+					},
+					{
+						"glyph": "⛲",
+						"label": "fuente"
+					},
+					{
+						"glyph": "🌊",
+						"label": "ola"
+					},
+					{
+						"glyph": "🌧",
+						"label": "lluvia"
+					}
+				]
+			},
+			"validation": {
+				"ok": false,
+				"issues": [
+					{
+						"code": "words-reused",
+						"words": [
+							"🌭",
+							"🍟",
+							"🌽",
+							"🐘",
+							"🦒",
+							"🚿"
+						],
+						"message": "6 entries were already used in earlier puzzles, and at most 4 may be: \"🌭 hot dog\" (#209), \"🍟 papas\" (#209), \"🌽 elote\" (#209), \"🐘 elefante\" (#201), \"🦒 jirafa\" (#201), \"🚿 regadera\" (#207). Replace at least 2 of them."
+					}
+				]
+			},
+			"boardSeed": null,
+			"board": null,
+			"solver": null,
+			"solverOutput": null,
+			"reconciliation": null,
+			"judge": null,
+			"judgeOutput": null,
+			"score": null,
+			"decision": "rejected-structural",
+			"rejectionReasons": [
+				"[words-reused] 6 entries were already used in earlier puzzles, and at most 4 may be: \"🌭 hot dog\" (#209), \"🍟 papas\" (#209), \"🌽 elote\" (#209), \"🐘 elefante\" (#201), \"🦒 jirafa\" (#201), \"🚿 regadera\" (#207). Replace at least 2 of them."
+			],
+			"feedback": "Your previous puzzle failed deterministic validation and was rejected before any editorial review. Fix every problem below.\n\n- [words-reused] 6 entries were already used in earlier puzzles, and at most 4 may be: \"🌭 hot dog\" (#209), \"🍟 papas\" (#209), \"🌽 elote\" (#209), \"🐘 elefante\" (#201), \"🦒 jirafa\" (#201), \"🚿 regadera\" (#207). Replace at least 2 of them.\n\nReturn the complete revised puzzle (all 16 entries, four groups, misdirections and validation), not a diff.",
+			"usage": {
+				"inputTokens": 2,
+				"outputTokens": 5262,
+				"cacheReadInputTokens": 3862,
+				"cacheCreationInputTokens": 5246
+			},
+			"costUsd": 0.147988,
+			"latencyMs": 44702
+		},
+		{
+			"attempt": 3,
+			"startedAt": "2026-12-25T07:28:13.842Z",
+			"finishedAt": "2026-12-25T07:29:08.159Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "79d02be3c92426322744e8df109b2a6ae80f59fcdea3341a14060ab72167b3b1",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 5,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 3941,
+					"cacheReadInputTokens": 3862,
+					"cacheCreationInputTokens": 7300
+				},
+				"costUsd": 0.138,
+				"latencyMs": 32264,
+				"requestId": "59cbe4e1-de4b-4ae6-abc0-bf4921e19614",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"🍗",
+					"🐘",
+					"📦",
+					"🌊",
+					"🦖",
+					"🧳",
+					"🚿",
+					"🍕",
+					"👜",
+					"🌧",
+					"🥪",
+					"🦒",
+					"⛲",
+					"🍳",
+					"🐋",
+					"🧺"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Comida salada",
+						"mechanic": "Everyday savory foods",
+						"words": [
+							"🍕",
+							"🍗",
+							"🥪",
+							"🍳"
+						],
+						"explanation": "La pizza, el pollo, el sándwich y el huevo son comida salada, no son postres."
+					},
+					{
+						"difficulty": "green",
+						"category": "Animales gigantes",
+						"mechanic": "Animals known for being huge",
+						"words": [
+							"🐘",
+							"🦒",
+							"🐋",
+							"🦖"
+						],
+						"explanation": "El elefante, la jirafa, la ballena y el dinosaurio son mucho más grandes que tú."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Para guardar cosas",
+						"mechanic": "Containers you put things in",
+						"words": [
+							"📦",
+							"🧳",
+							"👜",
+							"🧺"
+						],
+						"explanation": "En la caja, la maleta, la bolsa y la canasta puedes meter muchas cosas."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Cosas que te mojan",
+						"mechanic": "Things with water that get you wet",
+						"words": [
+							"🚿",
+							"⛲",
+							"🌊",
+							"🌧"
+						],
+						"explanation": "La regadera, la fuente, la ola y la lluvia tienen agua y te pueden mojar."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Cosas que te mojan",
+						"words": [
+							"🐋"
+						],
+						"type": "ambiguous",
+						"explanation": "La ballena vive en el agua, pero aquí va con los animales gigantes: sin ella, ese grupo se queda con tres."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "Se cambiaron el hot dog, las papas y el elote por la pizza, el pollo y el huevo. Se repiten cuatro pictogramas de la lista del mes, el máximo permitido: elefante, jirafa, regadera y pizza. Del baño sale la regadera y del parque, la fuente; de lo que se abre y se cierra salen la caja, la maleta y la bolsa. El mundo de las mascotas ya tenía una categoría usada, así que se cambió por animales gigantes. La única ficha que puede dudarse es la ballena, por el agua, pero solo hay cuatro animales en el tablero y la solución es única."
+				},
+				"labels": [
+					{
+						"glyph": "🍕",
+						"label": "pizza"
+					},
+					{
+						"glyph": "🍗",
+						"label": "pollo"
+					},
+					{
+						"glyph": "🥪",
+						"label": "sándwich"
+					},
+					{
+						"glyph": "🍳",
+						"label": "huevo"
+					},
+					{
+						"glyph": "🐘",
+						"label": "elefante"
+					},
+					{
+						"glyph": "🦒",
+						"label": "jirafa"
+					},
+					{
+						"glyph": "🐋",
+						"label": "ballena"
+					},
+					{
+						"glyph": "🦖",
+						"label": "dinosaurio"
+					},
+					{
+						"glyph": "📦",
+						"label": "caja"
+					},
+					{
+						"glyph": "🧳",
+						"label": "maleta"
+					},
+					{
+						"glyph": "👜",
+						"label": "bolsa"
+					},
+					{
+						"glyph": "🧺",
+						"label": "canasta"
+					},
+					{
+						"glyph": "🚿",
+						"label": "regadera"
+					},
+					{
+						"glyph": "⛲",
+						"label": "fuente"
+					},
+					{
+						"glyph": "🌊",
+						"label": "ola"
+					},
+					{
+						"glyph": "🌧",
+						"label": "lluvia"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:215:3",
+			"board": [
+				"📦",
+				"🌧",
+				"🥪",
+				"🍳",
+				"🧳",
+				"🐘",
+				"🍕",
+				"🐋",
+				"🦖",
+				"⛲",
+				"🌊",
+				"🦒",
+				"🍗",
+				"👜",
+				"🚿",
+				"🧺"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1320,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 765
+				},
+				"costUsd": 0.032939,
+				"latencyMs": 11436,
+				"requestId": "055e3261-fb12-4b73-baeb-34f1b39b6188",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🥪",
+							"🍳",
+							"🍕",
+							"🍗"
+						],
+						"category": "Comida",
+						"explanation": "Sándwich, huevo frito, pizza y pierna de pollo: todos son alimentos preparados.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"📦",
+							"🧳",
+							"👜",
+							"🧺"
+						],
+						"category": "Sirven para guardar o llevar cosas",
+						"explanation": "Caja, maleta, bolsa y canasta: todos son recipientes para guardar o transportar objetos.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🐘",
+							"🐋",
+							"🦖",
+							"🦒"
+						],
+						"category": "Animales enormes",
+						"explanation": "Elefante, ballena, tiranosaurio y jirafa: animales conocidos por su gran tamaño.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🌧",
+							"⛲",
+							"🌊",
+							"🚿"
+						],
+						"category": "Agua en movimiento",
+						"explanation": "Lluvia, fuente, ola y regadera: en todos cae, brota o se mueve agua.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.96,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"🐋",
+							"🌊",
+							"⛲",
+							"🚿"
+						],
+						"apparentCategory": "Cosas relacionadas con el agua o que lanzan agua",
+						"whyRejected": "La ballena se asocia con el mar y su chorro, pero sin ella solo quedan tres animales; además, la lluvia quedaría sin grupo."
+					},
+					{
+						"words": [
+							"🧺",
+							"🥪",
+							"🍗",
+							"🍕"
+						],
+						"apparentCategory": "Día de campo o pícnic",
+						"whyRejected": "La canasta hace falta en el grupo de recipientes y el huevo frito quedaría sin grupo."
+					},
+					{
+						"words": [
+							"📦",
+							"🍕",
+							"🧳"
+						],
+						"apparentCategory": "Cosas que se entregan o se transportan",
+						"whyRejected": "Es una asociación vaga, sin una cuarta entrada clara, y rompe los grupos de comida y recipientes."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Tablero muy directo: los cuatro grupos son semánticos y casi no hay cruces, salvo la ballena con el agua y la canasta con la comida. Algunos nombres varían por región (🚿 regadera/ducha, 👜 bolsa/cartera, 🧺 canasta/cesta) y 🍳 puede leerse como huevo o sartén, pero esto no afecta la solución. La dificultad real de todos los grupos es baja."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Comida salada",
+						"solverCategory": "Comida",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Para guardar cosas",
+						"solverCategory": "Sirven para guardar o llevar cosas",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "green",
+						"category": "Animales gigantes",
+						"solverCategory": "Animales enormes",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Cosas que te mojan",
+						"solverCategory": "Agua en movimiento",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.96,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "264d721de948f1fe5748e91660129df85db68ea5033023bb76cf7d86fc5b336d",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1083,
+					"cacheReadInputTokens": 2311,
+					"cacheCreationInputTokens": 5049
+				},
+				"costUsd": 0.062522,
+				"latencyMs": 9907,
+				"requestId": "78103b08-7662-421f-a44c-dcc5250b285f",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"unfamiliarEntries": [],
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 94,
+					"solutionUniqueness": 96,
+					"misdirectionQuality": 88,
+					"categoryOriginality": 82,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 91
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups. The worlds stay apart, each rule is simple and can be seen in the pictures, and the solver found every group. \"Animales gigantes\" and \"Cosas que te mojan\" are the most fun for children. The only small surprise is 🐋 (ballena), which suggests water, but there are only four animals, so it settles itself. 🧺 (canasta) may hint at a picnic, but it clearly holds things. The weakest picture is 🍳 (huevo): it shows an egg in a pan, so a few children may say \"sartén\". Most will say \"huevo\", and it still points to food, so it does not block the puzzle. Optional polish: shorten the title \"Comida salada\" to \"Comida\", since there is no sweet food on the board to contrast with, and drop \"no son postres\" from the explanation."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 94,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 88,
+					"categoryOriginality": 82,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 91
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 92.2,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 6344,
+				"cacheReadInputTokens": 8227,
+				"cacheCreationInputTokens": 13114
+			},
+			"costUsd": 0.233461,
+			"latencyMs": 53607
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v1",
+					"promptSha256": "cde04c303c648b51fc04860e10970274e6e4e215e3e822cd5d5def89176e20f5",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 797,
+						"cacheReadInputTokens": 1716,
+						"cacheCreationInputTokens": 1164
+					},
+					"costUsd": 0.025603,
+					"latencyMs": 8009,
+					"requestId": "f09d7645-bb22-4d02-9eda-8e77686684bd",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "¿Qué se te antoja cuando te ruge la panza?"
+					},
+					{
+						"difficulty": "green",
+						"clue": "Junto a ellos, hasta tu papá se vería chiquito."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Te ayudan a llevar tus juguetes a otro lado."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "¡Trae una toalla, la vas a necesitar para secarte!"
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 797,
+			"cacheReadInputTokens": 1716,
+			"cacheCreationInputTokens": 1164
+		},
+		"costUsd": 0.025603,
+		"latencyMs": 8009
+	}
+}
