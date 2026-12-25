@@ -1,0 +1,571 @@
+{
+	"id": 201,
+	"createdAt": "2026-12-25T06:50:36.037Z",
+	"runId": "2026-12-25T06-47-51Z-9wu5",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 19029,
+			"cacheReadInputTokens": 8075,
+			"cacheCreationInputTokens": 26331
+		},
+		"costUsd": 0.592867,
+		"latencyMs": 164436
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T06:47:51.512Z",
+			"finishedAt": "2026-12-25T06:50:22.918Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 15706,
+					"cacheReadInputTokens": 3574,
+					"cacheCreationInputTokens": 24239
+				},
+				"costUsd": 0.508755,
+				"latencyMs": 136108,
+				"requestId": "fa678745-1e54-4582-b37c-e116f6f15661",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Despedir",
+					"Sortear",
+					"Conciliar",
+					"Contratar",
+					"Esquivar",
+					"Fijar",
+					"Liquidar",
+					"Quitar",
+					"Acordar",
+					"Velar",
+					"Rehuir",
+					"Capacitar",
+					"Espantar",
+					"Reclutar",
+					"Burlar",
+					"Eludir"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Evitar un problema",
+						"mechanic": "Conexión semántica: verbos con un sentido en común",
+						"words": [
+							"Esquivar",
+							"Eludir",
+							"Sortear",
+							"Rehuir"
+						],
+						"explanation": "Los cuatro verbos expresan la idea de evitar algo: se puede esquivar, eludir, sortear o rehuir un problema."
+					},
+					{
+						"difficulty": "green",
+						"category": "Tareas de Recursos Humanos",
+						"mechanic": "Conexión contextual: acciones de un mismo departamento",
+						"words": [
+							"Reclutar",
+							"Contratar",
+							"Capacitar",
+							"Liquidar"
+						],
+						"explanation": "Son tareas de Recursos Humanos, desde que alguien llega a la empresa hasta que se va: reclutar, contratar, capacitar y liquidar (pagarle su liquidación)."
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ el sueño",
+						"mechanic": "Expresiones que se completan con las mismas palabras",
+						"words": [
+							"Conciliar",
+							"Velar",
+							"Espantar",
+							"Quitar"
+						],
+						"explanation": "Conciliar el sueño es lograr dormirse; velar el sueño, cuidar a quien duerme; espantar el sueño, despabilar; y quitar el sueño, preocupar mucho."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Con SE al final, significan otra cosa",
+						"mechanic": "Transformación gramatical: el pronombre SE cambia el significado del verbo",
+						"words": [
+							"Acordar",
+							"Despedir",
+							"Fijar",
+							"Burlar"
+						],
+						"explanation": "Acordar es pactar, pero acordarse es recordar. Despedir es correr a alguien del trabajo, pero despedirse es decir adiós. Fijar es dejar algo firme, pero fijarse es poner atención. Burlar es evadir, pero burlarse es reírse de alguien."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Dejar atrás a un rival en la cancha",
+						"words": [
+							"Burlar",
+							"Esquivar",
+							"Sortear"
+						],
+						"type": "near-miss",
+						"explanation": "Los tres sirven para narrar una jugada, pero falta «driblar». Además, Burlar pertenece al grupo morado."
+					},
+					{
+						"apparentCategory": "Llegar a un trato",
+						"words": [
+							"Acordar",
+							"Conciliar",
+							"Contratar"
+						],
+						"type": "near-miss",
+						"explanation": "Los tres hablan de poner de acuerdo a dos partes, pero no hay un cuarto como «negociar» o «pactar», y cada uno va en un grupo distinto."
+					},
+					{
+						"apparentCategory": "Dejar a alguien sin su puesto",
+						"words": [
+							"Despedir",
+							"Liquidar",
+							"Quitar"
+						],
+						"type": "near-miss",
+						"explanation": "Se despide, se liquida o se quita a alguien de su puesto, pero falta «cesar». Las tres palabras son de grupos diferentes."
+					},
+					{
+						"apparentCategory": "___ la mirada",
+						"words": [
+							"Fijar",
+							"Quitar",
+							"Esquivar",
+							"Rehuir"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro frases existen, pero elegirlas juntas rompe tres grupos: Fijar es del morado, Quitar del azul, y Esquivar y Rehuir del amarillo."
+					},
+					{
+						"apparentCategory": "Lo que hace una empresa con su personal",
+						"words": [
+							"Contratar",
+							"Capacitar",
+							"Liquidar",
+							"Despedir"
+						],
+						"type": "false-group",
+						"explanation": "Es un grupo muy convincente, pero deja fuera a Reclutar, que no cabe en ningún otro lado, y le quita al morado una palabra indispensable."
+					},
+					{
+						"apparentCategory": "Recursos Humanos, un velorio o un verbo con SE",
+						"words": [
+							"Despedir"
+						],
+						"type": "ambiguous",
+						"explanation": "Se despide a un empleado y también a un difunto, pero aquí importa cómo cambia al decir «despedirse»."
+					},
+					{
+						"apparentCategory": "Evitar algo o un verbo con SE",
+						"words": [
+							"Burlar"
+						],
+						"type": "ambiguous",
+						"explanation": "Burlar la vigilancia es evadirla, así que parece el quinto miembro del amarillo. El morado lo necesita por «burlarse»."
+					},
+					{
+						"apparentCategory": "Pagar una deuda, vender en rebaja o terminar una relación laboral",
+						"words": [
+							"Liquidar"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede sonar a deudas o a rebajas, pero aquí se trata de pagarle su liquidación a un empleado."
+					},
+					{
+						"apparentCategory": "Resolver un conflicto o lograr dormir",
+						"words": [
+							"Conciliar"
+						],
+						"type": "ambiguous",
+						"explanation": "Junto a Acordar parece hablar de negociaciones, pero completa «conciliar el sueño»."
+					},
+					{
+						"apparentCategory": "Hacer una rifa o evitar un obstáculo",
+						"words": [
+							"Sortear"
+						],
+						"type": "ambiguous",
+						"explanation": "Lo primero que viene a la mente es un sorteo, pero sortear también es evitar con habilidad."
+					},
+					{
+						"apparentCategory": "Pactar algo",
+						"words": [
+							"Acordar"
+						],
+						"type": "reinterpretation",
+						"explanation": "Hay que dejar de buscarle sinónimos y probarle una terminación: con SE deja de ser «pactar» y se vuelve «recordar»."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.88,
+					"editorialNotes": "Las 16 entradas son infinitivos, así que la forma de la palabra no delata ningún grupo. Burlar cabe en el amarillo y Despedir en el verde, pero el morado necesita a ambos: ninguna palabra del amarillo ni del verde cambia de significado al agregarle SE. Los casos más cercanos son Quitar y Espantar («quitarse», «espantarse»), que conservan la idea básica de apartar y asustar; además, si alguno saliera del azul, ninguna otra entrada completaría con naturalidad «___ el sueño». Se descartó Evadir porque «evadirse» también cambia de sentido, y Evitar porque «evitar el sueño» podía competir en el azul. Solo un grupo consiste en completar una frase."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:201:1",
+			"board": [
+				"Eludir",
+				"Capacitar",
+				"Fijar",
+				"Esquivar",
+				"Velar",
+				"Burlar",
+				"Liquidar",
+				"Despedir",
+				"Rehuir",
+				"Contratar",
+				"Quitar",
+				"Conciliar",
+				"Sortear",
+				"Espantar",
+				"Reclutar",
+				"Acordar"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1942,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 756
+				},
+				"costUsd": 0.045307,
+				"latencyMs": 15210,
+				"requestId": "4fa436d7-6865-4dbb-a4d5-0d917044ae6f",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"CONCILIAR",
+							"VELAR",
+							"QUITAR",
+							"ESPANTAR"
+						],
+						"category": "___ el sueño",
+						"explanation": "Todos forman expresiones con «el sueño»: conciliar, velar, quitar y espantar el sueño.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"ELUDIR",
+							"ESQUIVAR",
+							"REHUIR",
+							"SORTEAR"
+						],
+						"category": "Evitar algo",
+						"explanation": "Sinónimos de evitar o evadir un obstáculo, problema o responsabilidad.",
+						"confidence": 0.92,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"CAPACITAR",
+							"LIQUIDAR",
+							"CONTRATAR",
+							"RECLUTAR"
+						],
+						"category": "Acciones de Recursos Humanos",
+						"explanation": "Acciones de una empresa respecto a su personal; liquidar es pagar el finiquito o la indemnización al terminar la relación laboral.",
+						"confidence": 0.9,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"FIJAR",
+							"ACORDAR",
+							"BURLAR",
+							"DESPEDIR"
+						],
+						"category": "Verbos que cambian de significado con «-se»",
+						"explanation": "Fijar/fijarse (prestar atención), acordar/acordarse (recordar), burlar/burlarse (mofarse), despedir/despedirse (decir adiós).",
+						"confidence": 0.88,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.91,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"ELUDIR",
+							"ESQUIVAR",
+							"REHUIR",
+							"SORTEAR",
+							"BURLAR"
+						],
+						"apparentCategory": "Evitar algo",
+						"whyRejected": "Hay cinco candidatos. BURLAR (burlar la vigilancia) se necesita en el grupo de «-se», donde burlarse cambia claramente de sentido."
+					},
+					{
+						"words": [
+							"CAPACITAR",
+							"LIQUIDAR",
+							"CONTRATAR",
+							"RECLUTAR",
+							"DESPEDIR"
+						],
+						"apparentCategory": "Acciones de Recursos Humanos",
+						"whyRejected": "Hay cinco candidatos. DESPEDIR encaja mejor en el grupo de «-se» (despedirse = decir adiós); los otros cuatro no tienen un cambio tan claro."
+					},
+					{
+						"words": [
+							"FIJAR",
+							"ACORDAR",
+							"CONTRATAR",
+							"LIQUIDAR"
+						],
+						"apparentCategory": "Términos de un trato o pago (precio, contrato, deuda)",
+						"whyRejected": "La relación es vaga y deja sin completar los grupos de Recursos Humanos y de «-se»."
+					},
+					{
+						"words": [
+							"CONCILIAR",
+							"ACORDAR",
+							"FIJAR"
+						],
+						"apparentCategory": "Llegar a un acuerdo",
+						"whyRejected": "Solo hay tres candidatos, FIJAR es débil y CONCILIAR se necesita para «el sueño»."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "La regla de «-se» es algo abierta: otros verbos del tablero también admiten forma pronominal (QUITARSE, ESPANTARSE), pero sin un cambio de sentido tan marcado. Los cuatro elegidos comparten además un complemento con preposición (fijarse en; acordarse, burlarse y despedirse de). Los grupos de cinco candidatos se resuelven por descarte."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "blue",
+						"category": "___ el sueño",
+						"solverCategory": "___ el sueño",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Evitar un problema",
+						"solverCategory": "Evitar algo",
+						"solverConfidence": 0.92,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Tareas de Recursos Humanos",
+						"solverCategory": "Acciones de Recursos Humanos",
+						"solverConfidence": 0.9,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Con SE al final, significan otra cosa",
+						"solverCategory": "Verbos que cambian de significado con «-se»",
+						"solverConfidence": 0.88,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.91,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 17648,
+				"cacheReadInputTokens": 5628,
+				"cacheCreationInputTokens": 24995
+			},
+			"costUsd": 0.554062,
+			"latencyMs": 151318
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1381,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1336
+					},
+					"costUsd": 0.038805,
+					"latencyMs": 13118,
+					"requestId": "5dc59bfe-7b67-4519-b246-5f59b1b42285",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Se hace con las preguntas incómodas de la tía en plena cena familiar."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Desde la vacante hasta el último cheque, alguien en la oficina se ocupa."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "A los cuatro les falta algo que llega de noche y se va con un café."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Ponles una colita de dos letras y verás que ya hablan de algo muy distinto."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1381,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1336
+		},
+		"costUsd": 0.038805,
+		"latencyMs": 13118
+	}
+}
