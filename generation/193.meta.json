@@ -1,0 +1,733 @@
+{
+	"id": 193,
+	"createdAt": "2026-12-25T01:59:14.955Z",
+	"runId": "2026-12-25T01-54-07Z-llxt",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v2",
+			"promptSha256": "72f53423a80fa3f3d64e17d6adb317f3782619c694e935c7ca924d82bab77fc2"
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 88.9,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 34767,
+			"cacheReadInputTokens": 12125,
+			"cacheCreationInputTokens": 23710
+		},
+		"costUsd": 0.887477,
+		"latencyMs": 307157
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T01:54:07.738Z",
+			"finishedAt": "2026-12-25T01:59:01.732Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 28544,
+					"cacheReadInputTokens": 5456,
+					"cacheCreationInputTokens": 13937
+				},
+				"costUsd": 0.683475,
+				"latencyMs": 252428,
+				"requestId": "649c98ca-f9a1-404b-b018-85451e1bba5a",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"🥓",
+					"🚓",
+					"🍰",
+					"🗽",
+					"🧷",
+					"🥑",
+					"🚇",
+					"🥩",
+					"🏙",
+					"📦",
+					"🍅",
+					"🚑",
+					"🥬",
+					"🏗",
+					"🎗",
+					"🥯"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Se le ponen a una hamburguesa",
+						"mechanic": "Categoría semántica visual",
+						"words": [
+							"🥓",
+							"🥑",
+							"🍅",
+							"🥬"
+						],
+						"explanation": "Tocino, aguacate, jitomate (o tomate) y lechuga: lo que se le agrega a una hamburguesa para que quede completa."
+					},
+					{
+						"difficulty": "green",
+						"category": "En un viaje a Nueva York",
+						"mechanic": "Conjunto cultural",
+						"words": [
+							"🗽",
+							"🚇",
+							"🏙",
+							"🥯"
+						],
+						"explanation": "La Estatua de la Libertad, el metro, los rascacielos y un bagel para desayunar: cuatro clásicos de una visita a Nueva York."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Llegan después de un choque",
+						"mechanic": "Contexto común y doble significado",
+						"words": [
+							"🚓",
+							"🚑",
+							"🏗",
+							"🧷"
+						],
+						"explanation": "Después de un choque llegan la patrulla, la ambulancia, la grúa (la que remolca el coche, no la de construcción) y el seguro (el del auto, no el que prende la ropa)."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Corte de ___",
+						"mechanic": "Completar la expresión",
+						"words": [
+							"📦",
+							"🎗",
+							"🥩",
+							"🍰"
+						],
+						"explanation": "Corte de caja (al cerrar el negocio), corte de listón (en una inauguración), corte de carne (en la carnicería) y corte de pastel (en una boda)."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Lo básico de una hamburguesa",
+						"words": [
+							"🥩",
+							"🥓",
+							"🍅",
+							"🥬"
+						],
+						"type": "false-group",
+						"explanation": "Carne, tocino, jitomate y lechuga arman una hamburguesa, pero así el aguacate se queda sin grupo y a «Corte de ___» le falta la carne."
+					},
+					{
+						"apparentCategory": "Fiesta de cumpleaños",
+						"words": [
+							"🍰",
+							"📦",
+							"🎗"
+						],
+						"type": "near-miss",
+						"explanation": "Pastel, caja y listón hacen pensar en un regalo y una fiesta, pero no hay globo, vela ni otra pieza que complete el cuarteto."
+					},
+					{
+						"apparentCategory": "Medios de transporte",
+						"words": [
+							"🚓",
+							"🚑",
+							"🚇"
+						],
+						"type": "near-miss",
+						"explanation": "Patrulla, ambulancia y metro son vehículos de pasajeros, pero no hay un cuarto: el metro pertenece al viaje a Nueva York."
+					},
+					{
+						"apparentCategory": "Ingrediente de hamburguesa o Corte de ___",
+						"words": [
+							"🥩"
+						],
+						"type": "ambiguous",
+						"explanation": "La carne parece el centro de la hamburguesa, pero se necesita para «corte de carne»."
+					},
+					{
+						"apparentCategory": "Comida o Corte de ___",
+						"words": [
+							"🍰"
+						],
+						"type": "ambiguous",
+						"explanation": "El pastel puede ir con la comida o con una fiesta, pero completa «corte de pastel»."
+					},
+					{
+						"apparentCategory": "Construcción de edificios o choque",
+						"words": [
+							"🏗"
+						],
+						"type": "ambiguous",
+						"explanation": "La grúa parece ir con los rascacielos, pero aquí cuenta la que se lleva el coche."
+					},
+					{
+						"apparentCategory": "Costura o choque",
+						"words": [
+							"🧷"
+						],
+						"type": "ambiguous",
+						"explanation": "El seguro parece ir con el listón entre las cosas de costura, pero también es el que cubre los daños del auto."
+					},
+					{
+						"apparentCategory": "Calles de Nueva York o choque",
+						"words": [
+							"🚓"
+						],
+						"type": "ambiguous",
+						"explanation": "La patrulla podría verse en las calles de Nueva York, pero hace falta en el choque."
+					},
+					{
+						"apparentCategory": "Objeto para prender la ropa",
+						"words": [
+							"🧷"
+						],
+						"type": "reinterpretation",
+						"explanation": "Hay que dejar de ver el objeto y leer su nombre: «seguro» también es el del coche."
+					},
+					{
+						"apparentCategory": "La gran ciudad en obras",
+						"words": [
+							"🏗",
+							"🏙"
+						],
+						"type": "red-herring",
+						"explanation": "La grúa y los rascacielos parecen parte del mismo paisaje urbano, pero son de grupos distintos."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.86,
+					"editorialNotes": "La carne también cabe en la hamburguesa, pero ninguno de los cuatro ingredientes amarillos completa «Corte de ___», así que la partición queda forzada. La patrulla podría verse en Nueva York, pero ni la estatua, ni el metro, ni los rascacielos, ni el bagel llegan después de un choque. La grúa y el seguro dependen de dobles significados cotidianos en México. Solo se repiten dos elementos del mes: la carne, por pictograma y nombre, y el pastel, por nombre."
+				},
+				"labels": [
+					{
+						"glyph": "🥓",
+						"label": "tocino"
+					},
+					{
+						"glyph": "🚓",
+						"label": "patrulla"
+					},
+					{
+						"glyph": "🍰",
+						"label": "pastel"
+					},
+					{
+						"glyph": "🗽",
+						"label": "estatua"
+					},
+					{
+						"glyph": "🧷",
+						"label": "seguro"
+					},
+					{
+						"glyph": "🥑",
+						"label": "aguacate"
+					},
+					{
+						"glyph": "🚇",
+						"label": "metro"
+					},
+					{
+						"glyph": "🥩",
+						"label": "carne"
+					},
+					{
+						"glyph": "🏙",
+						"label": "rascacielos"
+					},
+					{
+						"glyph": "📦",
+						"label": "caja"
+					},
+					{
+						"glyph": "🍅",
+						"label": "jitomate"
+					},
+					{
+						"glyph": "🚑",
+						"label": "ambulancia"
+					},
+					{
+						"glyph": "🥬",
+						"label": "lechuga"
+					},
+					{
+						"glyph": "🏗",
+						"label": "grúa"
+					},
+					{
+						"glyph": "🎗",
+						"label": "listón"
+					},
+					{
+						"glyph": "🥯",
+						"label": "bagel"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:193:1",
+			"board": [
+				"🏙",
+				"🍅",
+				"🏗",
+				"🚇",
+				"🧷",
+				"🚑",
+				"🍰",
+				"🥩",
+				"🗽",
+				"🎗",
+				"🥑",
+				"📦",
+				"🥯",
+				"🥓",
+				"🚓",
+				"🥬"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 3575,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 766
+				},
+				"costUsd": 0.078047,
+				"latencyMs": 30617,
+				"requestId": "f4d29637-d27a-4ac5-a6b3-832a06efda4d",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🏙",
+							"🚇",
+							"🗽",
+							"🥯"
+						],
+						"category": "Íconos de Nueva York",
+						"explanation": "Rascacielos, metro, Estatua de la Libertad y bagel: elementos emblemáticos de Nueva York.",
+						"confidence": 0.9,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🍅",
+							"🥑",
+							"🥓",
+							"🥬"
+						],
+						"category": "Ingredientes de un sándwich (BLT con aguacate)",
+						"explanation": "Jitomate, aguacate, tocino y lechuga: lo que lleva un sándwich BLT con aguacate.",
+						"confidence": 0.75,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🏗",
+							"🧷",
+							"🚑",
+							"🚓"
+						],
+						"category": "Lo que llega a un choque",
+						"explanation": "Grúa, seguro, ambulancia y patrulla. Se apoya en los nombres: 'grúa' (de construcción / de arrastre) y 'seguro' (alfiler / aseguradora).",
+						"confidence": 0.92,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"🍰",
+							"🥩",
+							"🎗",
+							"📦"
+						],
+						"category": "Cosas que se cortan",
+						"explanation": "Se corta el pastel, la carne (un 'corte'), el listón en una inauguración y la caja o el cartón con cúter. Es el grupo menos seguro: la caja encaja con menos naturalidad.",
+						"confidence": 0.5,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.68,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"🚇",
+							"🚑",
+							"🚓",
+							"🏗"
+						],
+						"apparentCategory": "Vehículos y transporte",
+						"whyRejected": "El metro hace falta en Nueva York, y el seguro 🧷 solo encaja con grúa, ambulancia y patrulla."
+					},
+					{
+						"words": [
+							"🍅",
+							"🥑",
+							"🥓",
+							"🥬",
+							"🥩"
+						],
+						"apparentCategory": "Ingredientes de hamburguesa o sándwich",
+						"whyRejected": "Son cinco candidatos. La carne es la que mejor pasa al grupo de lo que se corta, y los otros cuatro forman un BLT con aguacate."
+					},
+					{
+						"words": [
+							"🎗",
+							"📦",
+							"🍰"
+						],
+						"apparentCategory": "Regalo o cumpleaños",
+						"whyRejected": "Solo hay tres entradas; ninguna otra completa el grupo con naturalidad."
+					},
+					{
+						"words": [
+							"🏙",
+							"🏗",
+							"🚇"
+						],
+						"apparentCategory": "Ciudad y construcción",
+						"whyRejected": "No hay una cuarta entrada clara, y la grúa hace falta en el grupo del choque."
+					},
+					{
+						"words": [
+							"🗽",
+							"🥯",
+							"🚇",
+							"🍰"
+						],
+						"apparentCategory": "Nueva York (con cheesecake)",
+						"whyRejected": "El pastel es genérico y desplazaría a 🏙, que no encaja en ningún otro grupo."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "🥯",
+						"reason": "El bagel puede confundirse con una dona o una rosca, y es menos cotidiano en parte de Latinoamérica."
+					},
+					{
+						"word": "🧷",
+						"reason": "'Seguro' es el nombre usual en México, pero en otros países se dice 'gancho', 'imperdible' o 'alfiler de gancho', y se pierde el doble sentido."
+					},
+					{
+						"word": "🎗",
+						"reason": "Puede leerse como listón, cinta, lazo o moño; 'listón' es sobre todo mexicano."
+					}
+				],
+				"unnaturalExpressions": [],
+				"invalidCategories": [
+					{
+						"words": [
+							"🍰",
+							"🥩",
+							"🎗",
+							"📦"
+						],
+						"category": "Cosas que se cortan",
+						"reason": "Si esta es la regla prevista, es demasiado amplia: el jitomate, el aguacate, la lechuga, el tocino y el bagel también se cortan, y la caja más bien se abre."
+					}
+				],
+				"notes": "Los grupos de Nueva York y del choque son sólidos. La duda principal es la regla que une 🍰, 🎗 y 📦, y si su cuarta entrada es 🥩 u otro alimento; cambiar 🥩 por 🥑 o 🍅 daría variantes menos limpias, no soluciones distintas."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "green",
+						"category": "En un viaje a Nueva York",
+						"solverCategory": "Íconos de Nueva York",
+						"solverConfidence": 0.9,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Se le ponen a una hamburguesa",
+						"solverCategory": "Ingredientes de un sándwich (BLT con aguacate)",
+						"solverConfidence": 0.75,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Llegan después de un choque",
+						"solverCategory": "Lo que llega a un choque",
+						"solverConfidence": 0.92,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Corte de ___",
+						"solverCategory": "Cosas que se cortan",
+						"solverConfidence": 0.5,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "invalid-category",
+						"difficulty": "purple",
+						"words": [
+							"🍰",
+							"🥩",
+							"🎗",
+							"📦"
+						],
+						"reason": "Cosas que se cortan: Si esta es la regla prevista, es demasiado amplia: el jitomate, el aguacate, la lechuga, el tocino y el bagel también se cortan, y la caja más bien se abre."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "green",
+						"words": [
+							"🥯"
+						],
+						"reason": "El bagel puede confundirse con una dona o una rosca, y es menos cotidiano en parte de Latinoamérica."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "blue",
+						"words": [
+							"🧷"
+						],
+						"reason": "'Seguro' es el nombre usual en México, pero en otros países se dice 'gancho', 'imperdible' o 'alfiler de gancho', y se pierde el doble sentido."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"🎗"
+						],
+						"reason": "Puede leerse como listón, cinta, lazo o moño; 'listón' es sobre todo mexicano."
+					}
+				],
+				"solverConfidence": 0.68,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1243,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 7582
+				},
+				"costUsd": 0.085958,
+				"latencyMs": 10891,
+				"requestId": "937ec72b-ceca-4b4e-8a33-cbbfedd8d097",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 90,
+					"solutionUniqueness": 88,
+					"misdirectionQuality": 83,
+					"categoryOriginality": 84,
+					"difficultyProgression": 87,
+					"vocabularyAccessibility": 85
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Strong medium-tier pictogram puzzle; all four groups can stay.\n\nPurple: the solver's invalid-category flag targets its own guessed rule (\"Cosas que se cortan\"), not the intended \"Corte de ___\". «Corte de caja», «corte de listón», «corte de carne» and «corte de pastel» are all recognizable in Mexico. «Corte de pastel» is the softest, since people also say «partir el pastel», but it is standard in wedding and party programs. The solver found the four tiles without finding the expression, which suits a purple that becomes clear on the reveal.\n\nUniqueness: 🥩 also fits \"Se le ponen a una hamburguesa\", so yellow has five candidates. Swapping 🥩 with 🥑 would require «corte de aguacate», which exists as a harvesting term but is not an everyday set phrase, so it is not a fair alternative solution. Optional improvement: replace 🥑 with a burger topping that has no «corte de» reading, such as 🧀 or 🧅, to close this gap completely.\n\nBlue: the best group. 🏗 and 🧷 both need a natural change of meaning («grúa», «seguro»), while 🚓 and 🚑 anchor the theme. «Seguro» for the safety pin is mainly Mexican, but the other three carry the group.\n\nGreen: clear and well anchored by 🗽. 🥯 could be read as a dona or rosca, but the New York context resolves it.\n\nMisdirection: the false burger four (🥩, 🥓, 🍅, 🥬), the vehicle set (🚓, 🚑, 🚇, plus 🏗) and the gift/party trio (🍰, 📦, 🎗) spread interference across all the groups. No mandatory changes."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 90,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 83,
+					"categoryOriginality": 84,
+					"difficultyProgression": 87,
+					"vocabularyAccessibility": 85
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 88.9,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 33362,
+				"cacheReadInputTokens": 9678,
+				"cacheCreationInputTokens": 22285
+			},
+			"costUsd": 0.84748,
+			"latencyMs": 293936
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1405,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1425
+					},
+					"costUsd": 0.039997,
+					"latencyMs": 13221,
+					"requestId": "d48babde-bd93-4dd5-8f08-353859d9ee7a",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Van entre dos panes, pero ninguno es el protagonista."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Con maleta, cámara y algo de inglés, los disfrutas todos el mismo día."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Ojalá nunca te toque esperarlos a media calle, junto a tu coche."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "A sus nombres les falta delante lo que grita un director de cine."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1405,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1425
+		},
+		"costUsd": 0.039997,
+		"latencyMs": 13221
+	}
+}
