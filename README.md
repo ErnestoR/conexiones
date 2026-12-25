@@ -15,6 +15,7 @@ Juega en <https://ernestor.github.io/conexiones/>.
 - La racha cuenta días: basta con ganar uno de los rompecabezas del día.
 - Al ganar se oye estallar un cañón de confeti y después una melodía corta. El botón del altavoz, junto a **¿Cómo se juega?** y en la pantalla final, apaga o enciende el sonido.
 - Algunos rompecabezas son especiales de **pictogramas**: las 16 fichas son dibujos en lugar de palabras. Los grupos se arman por lo que muestran o por sus nombres en español, que aparecen al terminar.
+- La carita junto al título abre la sección para **niños**, con un rompecabezas más fácil cada día, de palabras o de dibujos, y un calendario para jugar los de otros días. No cuenta para las estadísticas ni para la racha. El título regresa al juego de siempre.
 - En fechas especiales, como **Navidad**, los rompecabezas del día son temáticos: llevan el ícono de su tema y se distinguen en el archivo y en el calendario.
 
 ## Instalar en el teléfono
