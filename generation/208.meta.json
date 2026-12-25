@@ -1,7 +1,7 @@
 {
 	"id": 208,
-	"createdAt": "2026-12-25T07:11:06.694Z",
-	"runId": "2026-12-25T07-08-44Z-p2m0",
+	"createdAt": "2026-12-25T07:17:55.111Z",
+	"runId": "2026-12-25T07-14-49Z-6gys",
 	"pipelineVersion": "1.0.0",
 	"config": {
 		"provider": "claude-code",
@@ -23,7 +23,7 @@
 			"judge": "medium",
 			"clues": "high"
 		},
-		"judgeMode": "on-uncertainty",
+		"judgeMode": "always",
 		"maxAttempts": 3,
 		"difficulty": {
 			"tier": "hard",
@@ -35,7 +35,12 @@
 			"promptVersion": null,
 			"promptSha256": null
 		},
-		"subject": null,
+		"subject": {
+			"text": "no single subject. This is an ordinary puzzle, so the four groups do not have to belong to one world; the rule about four corners of one subject does not apply. It is the revision of a finished puzzle. Keep these three groups with exactly these categories, colors and words:\n- yellow, \"Posiciones del cuerpo\": Agachado, Hincado, Parado, Sentado\n- green, \"Elogia de más para quedar bien\": Adulador, Arrastrado, Lambiscón, Zalamero\n- purple, \"El ___ de… (al título le falta el lugar)\": Barbero, Flautista, Jorobado, Mercader\nDesign only a new blue group of four new words, at the hard tier: a true double meaning, an idiom or an expression used in Mexico, and no letter trick. It must have nothing to do with clothes, trousers or skirts, and it must not be \"Lentes de ___\", \"Hoja de ___\", \"La ley de ___\", things with a lid, things with cells, videos, Greek myths or summer heat, because that day's other puzzles have those. Keep the traps alive: at least two or three of its words should also look like occupations (next to Barbero, Flautista and Mercader), like body positions, or like words for a flatterer, but none may truly satisfy another category. Test the four new words against the three kept categories, and the twelve kept words against the new one, so that there is exactly one solution. Keep every word cheerful or neutral.",
+			"theme": null,
+			"promptVersion": "v1",
+			"promptSha256": "89e2e62e7fa1550d5d1eb290d902642c0bef008808934f7358f926ab76ba84be"
+		},
 		"scoring": {
 			"weights": {
 				"linguisticValidity": 25,
@@ -71,23 +76,23 @@
 	"summary": {
 		"attemptsUsed": 1,
 		"acceptedAttempt": 1,
-		"finalScore": 100,
+		"finalScore": 90.6,
 		"reconciliationStatus": "exact",
-		"judgeInvoked": false,
+		"judgeInvoked": true,
 		"usage": {
-			"inputTokens": 6,
-			"outputTokens": 16990,
-			"cacheReadInputTokens": 8075,
-			"cacheCreationInputTokens": 33112
+			"inputTokens": 10,
+			"outputTokens": 20773,
+			"cacheReadInputTokens": 13560,
+			"cacheCreationInputTokens": 43250
 		},
-		"costUsd": 0.606335,
-		"latencyMs": 142306
+		"costUsd": 0.764212,
+		"latencyMs": 185124
 	},
 	"attempts": [
 		{
 			"attempt": 1,
-			"startedAt": "2026-12-25T07:08:44.331Z",
-			"finishedAt": "2026-12-25T07:10:54.432Z",
+			"startedAt": "2026-12-25T07:14:49.920Z",
+			"finishedAt": "2026-12-25T07:17:36.820Z",
 			"architect": {
 				"role": "architect",
 				"requestedModel": "claude-opus-5-6",
@@ -99,13 +104,13 @@
 				"servedModel": "claude-opus-5-6",
 				"usage": {
 					"inputTokens": 2,
-					"outputTokens": 14161,
-					"cacheReadInputTokens": 3574,
-					"cacheCreationInputTokens": 31077
+					"outputTokens": 15727,
+					"cacheReadInputTokens": 4444,
+					"cacheCreationInputTokens": 32523
 				},
-				"costUsd": 0.532559,
-				"latencyMs": 117870,
-				"requestId": "be36d893-1c19-4d9f-8057-4d714d57f143",
+				"costUsd": 0.575621,
+				"latencyMs": 141020,
+				"requestId": "777523b4-5549-4437-911e-abff6d9263dd",
 				"stopReason": "tool_use",
 				"error": null
 			},
@@ -113,64 +118,64 @@
 				"language": "es-MX",
 				"difficulty": "hard",
 				"words": [
-					"Barbero",
-					"Hincado",
-					"Pescador",
-					"Arrastrado",
-					"Cargo",
-					"Zalamero",
-					"Jorobado",
-					"Sentado",
-					"Flautista",
+					"Pastor",
 					"Agachado",
+					"Barbero",
+					"Zalamero",
+					"Sentado",
+					"Mercader",
+					"Arrastrado",
+					"Albañil",
+					"Flautista",
+					"Gobernador",
+					"Hincado",
 					"Adulador",
-					"Vaquero",
-					"Lambiscón",
-					"Acampanado",
 					"Parado",
-					"Mercader"
+					"Lambiscón",
+					"Diabla",
+					"Jorobado"
 				],
 				"groups": [
 					{
 						"difficulty": "yellow",
 						"category": "Posiciones del cuerpo",
-						"mechanic": "Conexión semántica directa, con intrusos de la misma terminación",
+						"mechanic": "Conexión semántica directa",
 						"words": [
 							"Agachado",
 							"Hincado",
 							"Parado",
 							"Sentado"
 						],
-						"explanation": "Son cuatro posiciones que puede adoptar cualquier persona: agachado, hincado (de rodillas), parado (de pie) y sentado."
+						"explanation": "Son cuatro maneras de tener el cuerpo: agachado, hincado (de rodillas), parado (de pie) y sentado."
 					},
 					{
 						"difficulty": "green",
 						"category": "Elogia de más para quedar bien",
-						"mechanic": "Sinónimos y coloquialismos",
+						"mechanic": "Sinónimos, algunos coloquiales en México",
 						"words": [
 							"Adulador",
 							"Arrastrado",
 							"Lambiscón",
 							"Zalamero"
 						],
-						"explanation": "Las cuatro palabras describen a quien se deshace en halagos para ganarse a alguien, por ejemplo, al jefe."
+						"explanation": "Así se le dice a quien reparte halagos por conveniencia. «Lambiscón» y «arrastrado» son las formas más coloquiales en México."
 					},
 					{
 						"difficulty": "blue",
-						"category": "Pantalón ___",
-						"mechanic": "Completar una expresión: palabras con otro sentido después de «pantalón»",
+						"category": "Le dan apellido a unos tacos, huevos o camarones",
+						"mechanic": "Doble sentido: personas y personajes que en el menú mexicano nombran una preparación",
 						"words": [
-							"Acampanado",
-							"Cargo",
-							"Pescador",
-							"Vaquero"
+							"Albañil",
+							"Diabla",
+							"Gobernador",
+							"Pastor"
 						],
-						"explanation": "Pantalón acampanado (ancho abajo), pantalón cargo (con bolsas a los lados), pantalón pescador (a media pierna) y pantalón vaquero (de mezclilla)."
+						"explanation": "Huevos al albañil, camarones a la diabla, tacos gobernador y tacos al pastor. Parecen personas, pero aquí se piden en la mesa."
 					},
 					{
 						"difficulty": "purple",
 						"category": "El ___ de… (al título le falta el lugar)",
-						"mechanic": "Referencias culturales: títulos famosos incompletos",
+						"mechanic": "Títulos famosos incompletos",
 						"words": [
 							"Barbero",
 							"Flautista",
@@ -182,18 +187,27 @@
 				],
 				"misdirections": [
 					{
-						"apparentCategory": "Oficios",
+						"apparentCategory": "Oficios de antes",
 						"words": [
 							"Barbero",
 							"Flautista",
-							"Pescador",
-							"Vaquero"
+							"Mercader"
 						],
-						"type": "false-group",
-						"explanation": "Los cuatro son oficios, y Mercader también podría entrar, pero no existe un grupo de oficios: unos completan títulos famosos y otros son tipos de pantalón."
+						"type": "near-miss",
+						"explanation": "Los tres son oficios y parece que el cuarto es Pastor, pero Pastor hace falta en los platillos. El cuarto de este grupo es Jorobado, que no es un oficio: lo que los une es el título."
 					},
 					{
-						"apparentCategory": "Le hacen la barba al jefe",
+						"apparentCategory": "Con el cuerpo encorvado o doblado",
+						"words": [
+							"Agachado",
+							"Hincado",
+							"Jorobado"
+						],
+						"type": "near-miss",
+						"explanation": "Jorobado parece una postura más, pero las posiciones del cuerpo ya tienen sus cuatro y sin él queda incompleto el grupo de los títulos."
+					},
+					{
+						"apparentCategory": "Elogia de más para quedar bien",
 						"words": [
 							"Adulador",
 							"Barbero",
@@ -201,54 +215,26 @@
 							"Zalamero"
 						],
 						"type": "false-group",
-						"explanation": "En México, «barbero» también es quien adula. Si se usa aquí, Arrastrado queda fuera y el grupo de los títulos se queda sin su cuarto elemento."
+						"explanation": "En México, «barbero» también es quien halaga por interés, así que el grupo es defendible. No funciona porque Arrastrado se quedaría sin lugar y a los títulos les faltaría uno: ninguna otra entrada completa «El ___ de…» con un lugar."
 					},
 					{
-						"apparentCategory": "Terminan en -ERO",
+						"apparentCategory": "Trabajos y cargos",
 						"words": [
+							"Albañil",
 							"Barbero",
-							"Vaquero",
-							"Zalamero"
+							"Gobernador",
+							"Mercader"
 						],
-						"type": "near-miss",
-						"explanation": "Parecen una serie por su terminación, pero no hay una cuarta palabra que termine igual y cada una pertenece a un grupo distinto."
+						"type": "false-group",
+						"explanation": "Hay seis entradas que nombran trabajos o cargos: tres van en los platillos y tres en los títulos. Juntar cuatro de ellas rompe los dos grupos y deja sueltas a Diabla y a Jorobado."
 					},
 					{
-						"apparentCategory": "Con el cuerpo cerca del suelo",
-						"words": [
-							"Agachado",
-							"Arrastrado",
-							"Hincado"
-						],
-						"type": "near-miss",
-						"explanation": "Las tres sugieren estar abajo, pero falta una cuarta, y Arrastrado se usa aquí en su sentido de adulador."
-					},
-					{
-						"apparentCategory": "Posturas que terminan en -ADO",
-						"words": [
-							"Acampanado",
-							"Agachado",
-							"Arrastrado",
-							"Jorobado"
-						],
-						"type": "red-herring",
-						"explanation": "La terminación compartida invita a juntarlas como posturas, pero hay una en cada grupo."
-					},
-					{
-						"apparentCategory": "Oficio, adulador o título famoso",
+						"apparentCategory": "Oficio, adulador o personaje de título",
 						"words": [
 							"Barbero"
 						],
 						"type": "ambiguous",
-						"explanation": "Puede ser quien corta el cabello, quien adula o el personaje de Sevilla."
-					},
-					{
-						"apparentCategory": "Postura o título famoso",
-						"words": [
-							"Jorobado"
-						],
-						"type": "ambiguous",
-						"explanation": "Parece describir cómo está el cuerpo, pero es el personaje de Notre Dame."
+						"explanation": "Es un oficio, un adulador en el habla mexicana y el personaje de El barbero de Sevilla. Solo este último sentido permite completar los cuatro grupos."
 					},
 					{
 						"apparentCategory": "Posición del cuerpo o adulador",
@@ -256,70 +242,79 @@
 							"Arrastrado"
 						],
 						"type": "ambiguous",
-						"explanation": "Puede ser quien va por el suelo o, coloquialmente, quien se humilla para quedar bien."
+						"explanation": "Junto a Agachado e Hincado parece una forma de estar en el piso, pero aquí es quien se rebaja para quedar bien."
 					},
 					{
-						"apparentCategory": "Oficio o pantalón",
+						"apparentCategory": "Postura o personaje de título",
 						"words": [
-							"Pescador"
+							"Jorobado"
 						],
 						"type": "ambiguous",
-						"explanation": "Es quien vive de la pesca y también el pantalón que llega a media pierna."
+						"explanation": "Termina igual que las posiciones y describe una espalda, pero no es una posición que se adopte: es el personaje de Notre Dame."
 					},
 					{
-						"apparentCategory": "Músico o título famoso",
+						"apparentCategory": "Oficio, personaje de cuento o platillo",
 						"words": [
-							"Flautista"
+							"Pastor"
 						],
 						"type": "ambiguous",
-						"explanation": "Se lee primero como oficio musical, pero completa el título del cuento de Hamelín."
+						"explanation": "Combina con Flautista y Mercader como oficio de cuento, pero no completa un título famoso con un lugar. Sí completa los tacos al pastor."
 					},
 					{
-						"apparentCategory": "Puesto de trabajo o cobro en la tarjeta",
+						"apparentCategory": "Cargo público o platillo",
 						"words": [
-							"Cargo"
+							"Gobernador"
 						],
-						"type": "reinterpretation",
-						"explanation": "Parece un sustantivo relacionado con el trabajo o el dinero, pero hay que leerlo como complemento de «pantalón»."
+						"type": "ambiguous",
+						"explanation": "Se lee como un cargo, y hasta suena parecido a Adulador, pero da nombre a los tacos gobernador, de camarón con queso."
 					},
 					{
-						"apparentCategory": "Trabajador del rancho",
+						"apparentCategory": "Personaje de pastorela",
 						"words": [
-							"Vaquero"
+							"Diabla"
 						],
 						"type": "reinterpretation",
-						"explanation": "Deja de ser una persona y pasa a describir una prenda: pantalón vaquero."
+						"explanation": "Parece un personaje suelto, sin oficio ni postura. Hay que leerla dentro de la expresión «a la diabla», como los camarones, y eso revela el grupo."
+					},
+					{
+						"apparentCategory": "Personajes de una pastorela",
+						"words": [
+							"Diabla",
+							"Pastor"
+						],
+						"type": "red-herring",
+						"explanation": "Hacen pensar en una pastorela, pero no hay más personajes para completarla. Están juntos por el menú."
 					}
 				],
 				"validation": {
 					"uniqueWords": 16,
 					"alternativeCompleteSolutionsFound": 0,
-					"confidence": 0.9,
-					"editorialNotes": "El engaño central son cinco oficios aparentes (Barbero, Flautista, Mercader, Pescador y Vaquero) que no forman grupo. La terminación -ADO aparece en los cuatro grupos. Barbero también cabe entre los aduladores y Jorobado se acerca a las posiciones del cuerpo, pero ambos son indispensables en los títulos: ninguna otra entrada completa una obra conocida con un lugar. Acampanado solo encaja con «pantalón» y sirve de pista para reinterpretar Cargo, Pescador y Vaquero. No se encontró otra partición completa. El morado se basa en referencias culturales muy conocidas, sin trucos de letras."
+					"confidence": 0.88,
+					"editorialNotes": "Se conservan sin cambios los grupos amarillo, verde y morado; solo el azul es nuevo. Prueba de las cuatro palabras nuevas: Albañil, Diabla, Gobernador y Pastor no son posiciones del cuerpo, no significan adulador y no completan un título famoso del tipo «El ___ de» más un lugar. Prueba de las doce conservadas: ninguna nombra una preparación conocida de tacos, huevos o camarones. El único cruce real es Barbero, que en México también es adulador; no puede moverse porque ninguna otra entrada completaría los títulos. Albañil, Gobernador y Pastor mantienen viva la trampa de los oficios junto a Barbero, Flautista y Mercader, y Diabla es la pista que la rompe. El azul no usa trucos de letras. Pastor es la única palabra ya usada en rompecabezas anteriores. Punto por revisar: ya existen «Taco de ___» y «Huevos ___»; este grupo se distingue porque reúne a personas y personajes que dan nombre a platillos distintos."
 				}
 			},
 			"validation": {
 				"ok": true,
 				"issues": []
 			},
-			"boardSeed": "conexiones:207:1",
+			"boardSeed": "conexiones:208:1",
 			"board": [
-				"Mercader",
-				"Barbero",
-				"Zalamero",
-				"Agachado",
-				"Lambiscón",
-				"Flautista",
-				"Pescador",
-				"Arrastrado",
-				"Parado",
-				"Vaquero",
 				"Adulador",
-				"Jorobado",
 				"Sentado",
-				"Cargo",
-				"Acampanado",
-				"Hincado"
+				"Agachado",
+				"Zalamero",
+				"Flautista",
+				"Hincado",
+				"Arrastrado",
+				"Jorobado",
+				"Pastor",
+				"Lambiscón",
+				"Barbero",
+				"Albañil",
+				"Parado",
+				"Diabla",
+				"Mercader",
+				"Gobernador"
 			],
 			"solver": {
 				"role": "solver",
@@ -332,13 +327,13 @@
 				"servedModel": "claude-opus-5-6",
 				"usage": {
 					"inputTokens": 2,
-					"outputTokens": 1595,
+					"outputTokens": 2119,
 					"cacheReadInputTokens": 2054,
-					"cacheCreationInputTokens": 754
+					"cacheCreationInputTokens": 756
 				},
-				"costUsd": 0.038351,
-				"latencyMs": 12175,
-				"requestId": "e4bce74e-8d07-4dea-824e-1c4b49b95f05",
+				"costUsd": 0.048847,
+				"latencyMs": 15921,
+				"requestId": "148cabc9-7d99-41c3-bf79-1370c85ef39a",
 				"stopReason": "tool_use",
 				"error": null
 			},
@@ -346,106 +341,115 @@
 				"solution": [
 					{
 						"words": [
-							"AGACHADO",
-							"PARADO",
 							"SENTADO",
-							"HINCADO"
+							"AGACHADO",
+							"HINCADO",
+							"PARADO"
 						],
 						"category": "Posturas del cuerpo",
-						"explanation": "Participios que describen la posición corporal de una persona.",
-						"confidence": 0.97,
+						"explanation": "Participios que describen la posición corporal de una persona; 'parado' con el sentido latinoamericano de 'de pie'.",
+						"confidence": 0.95,
 						"estimatedDifficulty": "yellow"
 					},
 					{
 						"words": [
+							"ADULADOR",
 							"ZALAMERO",
 							"LAMBISCÓN",
-							"ARRASTRADO",
-							"ADULADOR"
+							"ARRASTRADO"
 						],
-						"category": "Persona que halaga por interés",
-						"explanation": "Sinónimos de adulador; 'lambiscón' y 'arrastrado' son coloquiales.",
-						"confidence": 0.95,
+						"category": "Persona servil que halaga por interés",
+						"explanation": "Sinónimos de adulador; 'lambiscón' y 'arrastrado' son de uso coloquial en México.",
+						"confidence": 0.93,
 						"estimatedDifficulty": "green"
 					},
 					{
 						"words": [
-							"PESCADOR",
-							"VAQUERO",
-							"CARGO",
-							"ACAMPANADO"
+							"FLAUTISTA",
+							"JOROBADO",
+							"BARBERO",
+							"MERCADER"
 						],
-						"category": "Tipos de pantalón",
-						"explanation": "Todos completan 'pantalón ___': pescador, vaquero, cargo, acampanado.",
+						"category": "Personajes de títulos que se completan con un lugar (El ___ de...)",
+						"explanation": "El flautista de Hamelín, El jorobado de Notre Dame, El barbero de Sevilla, El mercader de Venecia.",
 						"confidence": 0.97,
 						"estimatedDifficulty": "blue"
 					},
 					{
 						"words": [
-							"MERCADER",
-							"BARBERO",
-							"FLAUTISTA",
-							"JOROBADO"
+							"PASTOR",
+							"ALBAÑIL",
+							"DIABLA",
+							"GOBERNADOR"
 						],
-						"category": "Personajes de títulos: 'El ___ de (lugar)'",
-						"explanation": "El mercader de Venecia, El barbero de Sevilla, El flautista de Hamelín, El jorobado de Notre Dame.",
-						"confidence": 0.97,
+						"category": "Estilos de platillos mexicanos",
+						"explanation": "Tacos al pastor, huevos al albañil, camarones a la diabla, tacos gobernador.",
+						"confidence": 0.95,
 						"estimatedDifficulty": "purple"
 					}
 				],
 				"complete": true,
-				"overallConfidence": 0.96,
+				"overallConfidence": 0.95,
 				"alternativeCompleteSolutions": [],
 				"redHerrings": [
 					{
 						"words": [
-							"MERCADER",
-							"BARBERO",
-							"FLAUTISTA",
-							"PESCADOR",
-							"VAQUERO"
-						],
-						"apparentCategory": "Oficios",
-						"whyRejected": "Son cinco candidatos; PESCADOR y VAQUERO son necesarios para los pantalones, y MERCADER, BARBERO y FLAUTISTA para los títulos con lugar."
-					},
-					{
-						"words": [
-							"BARBERO",
+							"ADULADOR",
 							"ZALAMERO",
 							"LAMBISCÓN",
-							"ADULADOR",
-							"ARRASTRADO"
+							"BARBERO"
 						],
 						"apparentCategory": "Aduladores",
-						"whyRejected": "En México 'barbero' también significa adulador, pero hace falta en 'El barbero de Sevilla'; sin él, ese grupo queda con tres."
+						"whyRejected": "'Barbero' significa adulador en México, pero se necesita para El barbero de Sevilla: sin él, el grupo de títulos queda con solo tres entradas. ARRASTRADO ocupa su lugar."
 					},
 					{
 						"words": [
-							"JOROBADO",
-							"AGACHADO",
-							"PARADO",
 							"SENTADO",
-							"HINCADO"
-						],
-						"apparentCategory": "Posturas del cuerpo",
-						"whyRejected": "JOROBADO describe más un rasgo físico que una postura y es necesario para 'El jorobado de Notre Dame'."
-					},
-					{
-						"words": [
-							"ARRASTRADO",
 							"AGACHADO",
 							"HINCADO",
-							"SENTADO",
+							"JOROBADO"
+						],
+						"apparentCategory": "Posturas del cuerpo",
+						"whyRejected": "'Jorobado' es sobre todo una condición física y se necesita para El jorobado de Notre Dame; PARADO completa las posturas."
+					},
+					{
+						"words": [
+							"AGACHADO",
+							"HINCADO",
+							"ARRASTRADO",
 							"PARADO"
 						],
-						"apparentCategory": "Posiciones o participios en -ADO",
-						"whyRejected": "ARRASTRADO no es propiamente una postura y completa el grupo de los aduladores."
+						"apparentCategory": "Posturas o participios en -ADO",
+						"whyRejected": "Hay seis participios en -ADO; 'arrastrado' describe más un movimiento que una postura y hace falta entre los aduladores."
+					},
+					{
+						"words": [
+							"PASTOR",
+							"BARBERO",
+							"ALBAÑIL",
+							"MERCADER"
+						],
+						"apparentCategory": "Oficios",
+						"whyRejected": "También caben FLAUTISTA y GOBERNADOR, y DIABLA queda sin grupo si no es con los platillos."
 					}
 				],
-				"obscureWords": [],
+				"obscureWords": [
+					{
+						"word": "LAMBISCÓN",
+						"reason": "Muy común en México, pero poco conocida en parte de Sudamérica."
+					},
+					{
+						"word": "ALBAÑIL",
+						"reason": "La palabra es común, pero su uso culinario (huevos o salsa al albañil) es regional de México."
+					},
+					{
+						"word": "GOBERNADOR",
+						"reason": "La palabra es común, pero los tacos gobernador son poco conocidos fuera de México."
+					}
+				],
 				"unnaturalExpressions": [],
 				"invalidCategories": [],
-				"notes": "Partición única. BARBERO (adulador en México) y JOROBADO son los cruces principales. 'Vaquero' como pantalón es menos usual en México que 'de mezclilla', pero se entiende. 'Arrastrado' como adulador es coloquial y algo menos exacto que los otros tres. 'Parado' como 'de pie' es el uso latinoamericano. Notre Dame es una catedral y no una ciudad, así que conviene formular la regla como 'lugar'."
+				"notes": "La partición parece única: FLAUTISTA y MERCADER obligan a usar JOROBADO y BARBERO en los títulos, y así ARRASTRADO pasa a los aduladores. Detalle menor: en los platillos la construcción varía ('al pastor', 'al albañil', 'a la diabla', pero 'tacos gobernador' sin preposición), por lo que conviene que la categoría hable de estilos de platillos y no de 'a la / al ___'. ADULADOR casi nombra su propia categoría."
 			},
 			"reconciliation": {
 				"status": "exact",
@@ -454,28 +458,28 @@
 						"difficulty": "yellow",
 						"category": "Posiciones del cuerpo",
 						"solverCategory": "Posturas del cuerpo",
-						"solverConfidence": 0.97,
+						"solverConfidence": 0.95,
 						"estimatedDifficulty": "yellow"
 					},
 					{
 						"difficulty": "green",
 						"category": "Elogia de más para quedar bien",
-						"solverCategory": "Persona que halaga por interés",
-						"solverConfidence": 0.95,
+						"solverCategory": "Persona servil que halaga por interés",
+						"solverConfidence": 0.93,
 						"estimatedDifficulty": "green"
-					},
-					{
-						"difficulty": "blue",
-						"category": "Pantalón ___",
-						"solverCategory": "Tipos de pantalón",
-						"solverConfidence": 0.97,
-						"estimatedDifficulty": "blue"
 					},
 					{
 						"difficulty": "purple",
 						"category": "El ___ de… (al título le falta el lugar)",
-						"solverCategory": "Personajes de títulos: 'El ___ de (lugar)'",
+						"solverCategory": "Personajes de títulos que se completan con un lugar (El ___ de...)",
 						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Le dan apellido a unos tacos, huevos o camarones",
+						"solverCategory": "Estilos de platillos mexicanos",
+						"solverConfidence": 0.95,
 						"estimatedDifficulty": "purple"
 					}
 				],
@@ -484,31 +488,96 @@
 				"solverSolutionIsIntended": true,
 				"alternativeSolutions": [],
 				"discardedAlternatives": 0,
-				"linguisticFlags": [],
-				"solverConfidence": 0.96,
+				"linguisticFlags": [
+					{
+						"kind": "obscure-word",
+						"difficulty": "green",
+						"words": [
+							"LAMBISCÓN"
+						],
+						"reason": "Muy común en México, pero poco conocida en parte de Sudamérica."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "blue",
+						"words": [
+							"ALBAÑIL"
+						],
+						"reason": "La palabra es común, pero su uso culinario (huevos o salsa al albañil) es regional de México."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "blue",
+						"words": [
+							"GOBERNADOR"
+						],
+						"reason": "La palabra es común, pero los tacos gobernador son poco conocidos fuera de México."
+					}
+				],
+				"solverConfidence": 0.95,
 				"expectedMisses": [],
 				"warnings": []
 			},
-			"judge": null,
-			"judgeOutput": null,
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1125,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 7052
+				},
+				"costUsd": 0.079358,
+				"latencyMs": 9893,
+				"requestId": "d2e349e5-fd36-47b7-bf9d-79d331146b3f",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 95,
+					"misdirectionQuality": 88,
+					"categoryOriginality": 84,
+					"difficultyProgression": 84,
+					"vocabularyAccessibility": 87
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups; no word needs replacing.\n\nBlue: the new group meets the commission. \"Huevos al albañil\", \"camarones a la diabla\", \"tacos gobernador\" and \"tacos al pastor\" are all real Mexican dishes, and the group is a true change of interpretation with no letter trick. \"Albañil\", \"Gobernador\" and \"Pastor\" extend the occupations trap set by \"Barbero\", \"Flautista\" and \"Mercader\". \"Diabla\" is the fair clue that breaks it. None of the four is a body position, a word for a flatterer or a famous \"El ___ de [lugar]\" title, and none of the twelve kept words names a well-known dish of this kind.\n\nUniqueness: \"Barbero\" does mean flatterer in Mexico, but purple cannot be completed without it. \"Arrastrado\" and \"Jorobado\" brush against the body positions, but moving either one leaves green or purple with three words. The blind solver found the same partition and no alternative.\n\nOptional polish:\n1. The construction varies (\"al pastor\", \"al albañil\", \"a la diabla\", but \"gobernador\" with no preposition). The current title handles this well, so do not reword it as \"A la / al ___\".\n2. The title \"Le dan apellido a unos tacos, huevos o camarones\" is playful but slightly wordy. \"Personajes que dan nombre a platillos\" would be a shorter option.\n3. \"Albañil\" and \"Gobernador\" as dishes are mainly known in Mexico. That is acceptable for this brief, and the explanation should keep giving the full dish names.\n4. \"Adulador\" nearly names its own category, which makes green a little easy, but that group is fixed by the commission."
+			},
 			"score": {
 				"dimensions": {
-					"linguisticValidity": 100,
+					"linguisticValidity": 93,
 					"solutionUniqueness": 100,
-					"misdirectionQuality": 100,
-					"categoryOriginality": 100,
-					"difficultyProgression": 100,
-					"vocabularyAccessibility": 100
+					"misdirectionQuality": 88,
+					"categoryOriginality": 84,
+					"difficultyProgression": 84,
+					"vocabularyAccessibility": 87
 				},
 				"sources": {
-					"linguisticValidity": "heuristic",
+					"linguisticValidity": "judge",
 					"solutionUniqueness": "heuristic",
-					"misdirectionQuality": "heuristic",
-					"categoryOriginality": "heuristic",
-					"difficultyProgression": "heuristic",
-					"vocabularyAccessibility": "heuristic"
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
 				},
-				"total": 100,
+				"total": 90.6,
 				"hardRejects": [],
 				"belowThreshold": [],
 				"accepted": true
@@ -517,13 +586,13 @@
 			"rejectionReasons": [],
 			"feedback": null,
 			"usage": {
-				"inputTokens": 4,
-				"outputTokens": 15756,
-				"cacheReadInputTokens": 5628,
-				"cacheCreationInputTokens": 31831
+				"inputTokens": 6,
+				"outputTokens": 18971,
+				"cacheReadInputTokens": 8666,
+				"cacheCreationInputTokens": 40331
 			},
-			"costUsd": 0.57091,
-			"latencyMs": 130045
+			"costUsd": 0.703826,
+			"latencyMs": 166834
 		}
 	],
 	"clues": {
@@ -540,44 +609,82 @@
 					"servedModel": "claude-opus-5-6",
 					"usage": {
 						"inputTokens": 2,
-						"outputTokens": 1234,
+						"outputTokens": 1352,
 						"cacheReadInputTokens": 2447,
-						"cacheCreationInputTokens": 1281
+						"cacheCreationInputTokens": 1268
 					},
-					"costUsd": 0.035425,
-					"latencyMs": 12261,
-					"requestId": "53420c1f-cadf-423b-b590-5ad6213e4b7f",
+					"costUsd": 0.037681,
+					"latencyMs": 13091,
+					"requestId": "9f3d292d-8327-4dfc-bb05-96a3068560f9",
 					"stopReason": "tool_use",
 					"error": null
 				},
 				"clues": [
 					{
 						"difficulty": "yellow",
-						"clue": "Según la fila que te toque, así te acomodas para la foto de la escuela."
+						"clue": "Así se acomoda la gente para que todos quepan en la foto."
 					},
 					{
 						"difficulty": "green",
-						"clue": "Ninguno usa tijeras, pero todos le ríen al jefe hasta los chistes malos."
+						"clue": "Al jefe le festejan hasta los chistes malos, y ninguno trae tijeras."
 					},
 					{
 						"difficulty": "blue",
-						"clue": "Les falta delante algo que te pones una pierna a la vez."
+						"clue": "Suenan a gente, pero si se los dices al mesero, te trae de comer."
 					},
 					{
 						"difficulty": "purple",
-						"clue": "Sus historias te suenan: pregúntate de dónde es cada personaje."
+						"clue": "Cada uno tiene su historia famosa, pero falta decir de dónde es."
+					}
+				],
+				"rejected": [
+					{
+						"difficulty": "purple",
+						"clue": "Cada uno tiene su historia famosa, pero falta decir de dónde es.",
+						"issues": [
+							"says \"falta\", which gives away the category \"El ___ de… (al título le falta el lugar)\""
+						]
+					}
+				]
+			},
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 3,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 450,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1651
+					},
+					"costUsd": 0.022705,
+					"latencyMs": 5199,
+					"requestId": "a0597c63-04a3-4aca-83bc-b00240a7ed2c",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "purple",
+						"clue": "Sus historias te pasean por media Europa sin que sueltes el libro."
 					}
 				],
 				"rejected": []
 			}
 		],
 		"usage": {
-			"inputTokens": 2,
-			"outputTokens": 1234,
-			"cacheReadInputTokens": 2447,
-			"cacheCreationInputTokens": 1281
+			"inputTokens": 4,
+			"outputTokens": 1802,
+			"cacheReadInputTokens": 4894,
+			"cacheCreationInputTokens": 2919
 		},
-		"costUsd": 0.035425,
-		"latencyMs": 12261
+		"costUsd": 0.060386,
+		"latencyMs": 18290
 	}
 }
