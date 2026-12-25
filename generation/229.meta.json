@@ -1,0 +1,513 @@
+{
+	"id": 229,
+	"createdAt": "2026-12-25T07:35:09.871Z",
+	"runId": "2026-12-25T07-34-10Z-24q7",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v1",
+			"clues": "v1"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "ca167a75da7ecf6bf804396307cc99f3069f469b3b903c00112f6ad4613b96a5"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 15,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 15,
+				"categoryOriginality": 5,
+				"difficultyProgression": 5,
+				"vocabularyAccessibility": 40
+			},
+			"misdirection": {
+				"nearMiss": 0,
+				"falseGroup": 0,
+				"ambiguous": 0,
+				"reinterpretation": 0,
+				"crossGroup": 0
+			},
+			"acceptance": {
+				"minTotal": 80,
+				"minPerDimension": {
+					"linguisticValidity": 70,
+					"solutionUniqueness": 70,
+					"misdirectionQuality": 60,
+					"vocabularyAccessibility": 85
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"expectedMiss": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"audience": "kids"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 93.3,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 6973,
+			"cacheReadInputTokens": 9145,
+			"cacheCreationInputTokens": 9492
+		},
+		"costUsd": 0.217257,
+		"latencyMs": 59408
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T07:34:10.404Z",
+			"finishedAt": "2026-12-25T07:35:00.871Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "79d02be3c92426322744e8df109b2a6ae80f59fcdea3341a14060ab72167b3b1",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 4071,
+					"cacheReadInputTokens": 3064,
+					"cacheCreationInputTokens": 3895
+				},
+				"costUsd": 0.113201,
+				"latencyMs": 33536,
+				"requestId": "7bdf28f6-7636-45a8-bcf2-ad0f8a51d11c",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Cuna",
+					"Gorra",
+					"Pez",
+					"Algodón",
+					"Casco",
+					"Mamila",
+					"Peluche",
+					"Víbora",
+					"Carriola",
+					"Corona",
+					"Caracol",
+					"Esponja",
+					"Sombrero",
+					"Cojín",
+					"Chupón",
+					"Gusano"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Lo que va en la cabeza",
+						"mechanic": "things worn on the head",
+						"words": [
+							"Gorra",
+							"Sombrero",
+							"Casco",
+							"Corona"
+						],
+						"explanation": "Todo esto te lo pones en la cabeza."
+					},
+					{
+						"difficulty": "green",
+						"category": "Cosas para un bebé",
+						"mechanic": "everyday things a baby uses",
+						"words": [
+							"Cuna",
+							"Carriola",
+							"Mamila",
+							"Chupón"
+						],
+						"explanation": "Los bebés usan estas cosas cuando son chiquitos."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Cosas suaves y blanditas",
+						"mechanic": "shared trait you can touch: soft",
+						"words": [
+							"Peluche",
+							"Cojín",
+							"Algodón",
+							"Esponja"
+						],
+						"explanation": "Las aprietas con la mano y se sienten blanditas."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Animales sin patas",
+						"mechanic": "shared visible trait: animals with no legs",
+						"words": [
+							"Víbora",
+							"Gusano",
+							"Caracol",
+							"Pez"
+						],
+						"explanation": "No tienen patas, pero sí se mueven: unos se arrastran y otro nada."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Cosas para un bebé",
+						"words": [
+							"Peluche"
+						],
+						"type": "ambiguous",
+						"explanation": "Un bebé también puede tener un peluche, pero la cuna, la carriola, la mamila y el chupón ya completan ese grupo, y ninguno de ellos es suave y blandito."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "Los cuatro mundos dados sirvieron de punto de partida: de los bichos salió «Animales sin patas», de la ropa «Lo que va en la cabeza», de la familia «Cosas para un bebé» y de lo suave «Cosas suaves y blanditas». Solo «Peluche» puede parecer de otro grupo (el del bebé), y la solución sigue siendo única. Se dejó fuera «Pañal» porque también es suave. Se usa «Mamila», la palabra común en México. Solo «Pez» ya había salido en puzzles anteriores."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:229:1",
+			"board": [
+				"Chupón",
+				"Corona",
+				"Cojín",
+				"Gorra",
+				"Pez",
+				"Gusano",
+				"Cuna",
+				"Carriola",
+				"Casco",
+				"Algodón",
+				"Peluche",
+				"Sombrero",
+				"Mamila",
+				"Esponja",
+				"Víbora",
+				"Caracol"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1387,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 742
+				},
+				"costUsd": 0.034095,
+				"latencyMs": 10863,
+				"requestId": "334bc400-d4af-4784-8530-e3d1e5ef8112",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"CHUPÓN",
+							"CUNA",
+							"CARRIOLA",
+							"MAMILA"
+						],
+						"category": "Cosas de bebé",
+						"explanation": "Artículos típicos para el cuidado de un bebé.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"CORONA",
+							"GORRA",
+							"CASCO",
+							"SOMBRERO"
+						],
+						"category": "Se ponen en la cabeza",
+						"explanation": "Prendas u objetos que se llevan sobre la cabeza.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"COJÍN",
+							"ALGODÓN",
+							"PELUCHE",
+							"ESPONJA"
+						],
+						"category": "Cosas suaves o blandas",
+						"explanation": "Objetos o materiales característicamente suaves y mullidos al tacto.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"PEZ",
+							"GUSANO",
+							"VÍBORA",
+							"CARACOL"
+						],
+						"category": "Animales sin patas",
+						"explanation": "Animales que carecen de patas.",
+						"confidence": 0.94,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.96,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"ESPONJA",
+							"PEZ",
+							"CARACOL",
+							"GUSANO"
+						],
+						"apparentCategory": "Animales (la esponja marina también es un animal sin patas)",
+						"whyRejected": "Si ESPONJA pasa a los animales, el grupo de cosas suaves se queda con tres entradas y ni PEZ, GUSANO, VÍBORA ni CARACOL lo completan de forma natural."
+					},
+					{
+						"words": [
+							"PELUCHE",
+							"CUNA",
+							"CHUPÓN",
+							"MAMILA",
+							"CARRIOLA"
+						],
+						"apparentCategory": "Cosas de bebé",
+						"whyRejected": "PELUCHE se asocia con bebés, pero hay cuatro artículos más específicos y PELUCHE hace falta en el grupo de cosas suaves."
+					},
+					{
+						"words": [
+							"ESPONJA",
+							"CARACOL",
+							"PEZ"
+						],
+						"apparentCategory": "Bob Esponja / fondo del mar",
+						"whyRejected": "Solo hay tres entradas claras; no hay una cuarta que cumpla la misma regla."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Tablero claro y con partición prácticamente única. CARRIOLA, MAMILA y CHUPÓN son de uso mexicano; en otros países se dice coche/cochecito, biberón/mamadera y chupete. \"Suave\" es una propiedad algo subjetiva, pero las cuatro entradas son ejemplos típicos. ESPONJA es la única ambigüedad real (también es un animal sin patas)."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "green",
+						"category": "Cosas para un bebé",
+						"solverCategory": "Cosas de bebé",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Lo que va en la cabeza",
+						"solverCategory": "Se ponen en la cabeza",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Cosas suaves y blanditas",
+						"solverCategory": "Cosas suaves o blandas",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Animales sin patas",
+						"solverCategory": "Animales sin patas",
+						"solverConfidence": 0.94,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.96,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "264d721de948f1fe5748e91660129df85db68ea5033023bb76cf7d86fc5b336d",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 674,
+					"cacheReadInputTokens": 2311,
+					"cacheCreationInputTokens": 3882
+				},
+				"costUsd": 0.045006,
+				"latencyMs": 6011,
+				"requestId": "c4ed6626-25cf-40bd-bc0c-f39f0a3dac4a",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"unfamiliarEntries": [],
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 95,
+					"solutionUniqueness": 96,
+					"misdirectionQuality": 85,
+					"categoryOriginality": 84,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 94
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups. The words are everyday ones for children in Mexico, and \"Carriola\", \"Mamila\" and \"Chupón\" are the right local choices. Each title gives one plain rule that a child can see or touch. Only \"Peluche\" seems to fit a second group (baby things), and the four baby items are clearer, so it is a fair small surprise. Leaving out \"Pañal\" was right. \"Esponja\" as a sea animal is an adult idea and will not confuse children. \"Cojín\" is the least frequent word on the board, but children know it from the sofa at home. No replacements needed."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 95,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 85,
+					"categoryOriginality": 84,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 94
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 93.3,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 6132,
+				"cacheReadInputTokens": 7429,
+				"cacheCreationInputTokens": 8519
+			},
+			"costUsd": 0.192302,
+			"latencyMs": 50410
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v1",
+					"promptSha256": "cde04c303c648b51fc04860e10970274e6e4e215e3e822cd5d5def89176e20f5",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 841,
+						"cacheReadInputTokens": 1716,
+						"cacheCreationInputTokens": 973
+					},
+					"costUsd": 0.024955,
+					"latencyMs": 8998,
+					"requestId": "5dd681e3-97e4-459b-918e-e94987b72eb3",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Si te pones uno, te puedes despeinar."
+					},
+					{
+						"difficulty": "green",
+						"clue": "¿Qué usabas antes de aprender a caminar?"
+					},
+					{
+						"difficulty": "blue",
+						"clue": "¡Qué rico se siente apretarlos con la mano!"
+					},
+					{
+						"difficulty": "purple",
+						"clue": "¿Quiénes no pueden ponerse zapatos?"
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 841,
+			"cacheReadInputTokens": 1716,
+			"cacheCreationInputTokens": 973
+		},
+		"costUsd": 0.024955,
+		"latencyMs": 8998
+	}
+}
