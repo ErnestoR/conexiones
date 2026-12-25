@@ -1,0 +1,1069 @@
+{
+	"id": 200,
+	"createdAt": "2026-12-25T06:56:10.265Z",
+	"runId": "2026-12-25T06-50-23Z-fime",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 2,
+		"acceptedAttempt": 2,
+		"finalScore": 93,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 14,
+			"outputTokens": 38650,
+			"cacheReadInputTokens": 42149,
+			"cacheCreationInputTokens": 39633
+		},
+		"costUsd": 1.098551,
+		"latencyMs": 345958
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T06:50:24.105Z",
+			"finishedAt": "2026-12-25T06:54:37.769Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 17506,
+					"cacheReadInputTokens": 27684,
+					"cacheCreationInputTokens": 0
+				},
+				"costUsd": 0.355665,
+				"latencyMs": 156128,
+				"requestId": "ce981ada-f96b-42d2-9d0c-7ebdfa864c33",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Victoria",
+					"Cadete",
+					"Silvestre",
+					"Pacífico",
+					"Tecate",
+					"Sereno",
+					"Chapala",
+					"Marina",
+					"Manso",
+					"Bohemia",
+					"Cebú",
+					"Superior",
+					"Nocturna",
+					"Titicaca",
+					"Calmado",
+					"Beca"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Tranquilo, sin ganas de pleito",
+						"mechanic": "Sinónimos; una de las palabras se disfraza de nombre propio",
+						"words": [
+							"Pacífico",
+							"Sereno",
+							"Manso",
+							"Calmado"
+						],
+						"explanation": "Los cuatro adjetivos describen a alguien tranquilo. Pacífico no es aquí ni el océano ni la cerveza, y Sereno no es el vigilante nocturno."
+					},
+					{
+						"difficulty": "green",
+						"category": "Nombres de lagos",
+						"mechanic": "Nombres propios geográficos escondidos en palabras comunes",
+						"words": [
+							"Superior",
+							"Victoria",
+							"Chapala",
+							"Titicaca"
+						],
+						"explanation": "Lago Superior (Estados Unidos y Canadá), lago Victoria (África), lago de Chapala (México) y lago Titicaca (Perú y Bolivia)."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Vida ___",
+						"mechanic": "Palabras que completan una expresión común",
+						"words": [
+							"Bohemia",
+							"Silvestre",
+							"Marina",
+							"Nocturna"
+						],
+						"explanation": "Vida bohemia, vida silvestre, vida marina y vida nocturna."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Suenan como letras deletreadas",
+						"mechanic": "Juego fonético: cada palabra se forma al decir en voz alta los nombres de varias letras",
+						"words": [
+							"Tecate",
+							"Cadete",
+							"Cebú",
+							"Beca"
+						],
+						"explanation": "Dilas letra por letra: T-K-T (te-ca-te), K-D-T (ca-de-te), C-B-U (ce-be-u no: ce-bú se oye en C-BU) y B-K (be-ca)."
+					}
+				],
+				"misdirections": [],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.5,
+					"editorialNotes": "Borrador."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:199:1",
+			"board": [
+				"Marina",
+				"Cadete",
+				"Pacífico",
+				"Manso",
+				"Nocturna",
+				"Tecate",
+				"Titicaca",
+				"Victoria",
+				"Beca",
+				"Silvestre",
+				"Bohemia",
+				"Calmado",
+				"Sereno",
+				"Cebú",
+				"Chapala",
+				"Superior"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 8277,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 742
+				},
+				"costUsd": 0.171895,
+				"latencyMs": 79760,
+				"requestId": "b0dcda9b-a9a0-47ee-8c5f-48fccda78d24",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"PACÍFICO",
+							"MANSO",
+							"CALMADO",
+							"SERENO"
+						],
+						"category": "Tranquilo, apacible",
+						"explanation": "Los cuatro son adjetivos sinónimos de 'tranquilo'.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"TITICACA",
+							"VICTORIA",
+							"CHAPALA",
+							"SUPERIOR"
+						],
+						"category": "Lagos",
+						"explanation": "Lago Titicaca, lago Victoria, lago de Chapala y lago Superior.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"MARINA",
+							"NOCTURNA",
+							"SILVESTRE",
+							"BOHEMIA"
+						],
+						"category": "Vida ___",
+						"explanation": "Vida marina, vida nocturna, vida silvestre y vida bohemia.",
+						"confidence": 0.92,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"CADETE",
+							"TECATE",
+							"BECA",
+							"CEBÚ"
+						],
+						"category": "Contienen sílabas que son nombres de letras (be, ce, de, te)",
+						"explanation": "BE-ca (B), CE-bú (C), ca-DE-te (D, y también T) y TE-ca-te (T). El grupo sale por eliminación y la regla es la mejor que encontré, pero no es segura.",
+						"confidence": 0.5,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.88,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"PACÍFICO",
+							"TECATE",
+							"VICTORIA",
+							"BOHEMIA",
+							"SUPERIOR"
+						],
+						"apparentCategory": "Cervezas mexicanas",
+						"whyRejected": "Hay cinco candidatas y cada una hace falta en otro grupo. Si se usan VICTORIA y SUPERIOR como cervezas, TITICACA y CHAPALA se quedan sin grupo de lagos."
+					},
+					{
+						"words": [
+							"MARINA",
+							"NOCTURNA",
+							"SILVESTRE"
+						],
+						"apparentCategory": "Fauna ___",
+						"whyRejected": "Solo hay tres claras; 'vida' admite además BOHEMIA."
+					},
+					{
+						"words": [
+							"MARINA",
+							"VICTORIA",
+							"SILVESTRE"
+						],
+						"apparentCategory": "Nombres de pila",
+						"whyRejected": "No hay una cuarta entrada clara, y las tres encajan mejor en otros grupos."
+					},
+					{
+						"words": [
+							"CADETE",
+							"MARINA",
+							"SERENO"
+						],
+						"apparentCategory": "Cuerpos militares o de vigilancia",
+						"whyRejected": "Solo hay tres y la relación es imprecisa."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "CEBÚ",
+						"reason": "Es una raza bovina conocida en zonas ganaderas de Latinoamérica, algo menos familiar para el público urbano. Dificultad leve."
+					}
+				],
+				"unnaturalExpressions": [],
+				"invalidCategories": [
+					{
+						"words": [
+							"CADETE",
+							"TECATE",
+							"BECA",
+							"CEBÚ"
+						],
+						"category": "Contienen sílabas que son nombres de letras",
+						"reason": "Es la regla que inferí, y es poco exclusiva: SUPERIOR contiene 'pe' y SERENO contiene 'ere'. Además, las sílabas 'ca' y 'bú' no son nombres de letras, y la posición de la sílaba varía en CADETE. Si la regla prevista es otra, no es evidente para el jugador."
+					}
+				],
+				"notes": "La partición queda casi forzada por los lagos, los sinónimos de tranquilo y 'vida ___'. La duda principal es la regla exacta del cuarto grupo. Las cervezas son una pista falsa fuerte y bien construida."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Tranquilo, sin ganas de pleito",
+						"solverCategory": "Tranquilo, apacible",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Nombres de lagos",
+						"solverCategory": "Lagos",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Vida ___",
+						"solverCategory": "Vida ___",
+						"solverConfidence": 0.92,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Suenan como letras deletreadas",
+						"solverCategory": "Contienen sílabas que son nombres de letras (be, ce, de, te)",
+						"solverConfidence": 0.5,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "invalid-category",
+						"difficulty": "purple",
+						"words": [
+							"CADETE",
+							"TECATE",
+							"BECA",
+							"CEBÚ"
+						],
+						"reason": "Contienen sílabas que son nombres de letras: Es la regla que inferí, y es poco exclusiva: SUPERIOR contiene 'pe' y SERENO contiene 'ere'. Además, las sílabas 'ca' y 'bú' no son nombres de letras, y la posición de la sílaba varía en CADETE. Si la regla prevista es otra, no es evidente para el jugador."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"CEBÚ"
+						],
+						"reason": "Es una raza bovina conocida en zonas ganaderas de Latinoamérica, algo menos familiar para el público urbano. Dificultad leve."
+					}
+				],
+				"solverConfidence": 0.88,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2022,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 3715
+				},
+				"costUsd": 0.070602,
+				"latencyMs": 17714,
+				"requestId": "f723f0d3-edc7-49a6-b05b-d00e20db9793",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [
+					{
+						"difficulty": "purple",
+						"reason": "CEBÚ does not satisfy the stated rule. Spelling C-B-U aloud gives \"ce-be-u\", not \"cebú\", and \"bú\" is not the name of any letter. The designer's own explanation concedes this (\"ce-be-u no\"). The other three members work: TECATE = T-K-T, CADETE = K-D-T, BECA = B-K."
+					}
+				],
+				"inconsistentTransformations": [
+					{
+						"difficulty": "purple",
+						"reason": "TECATE, CADETE and BECA split completely into Spanish letter names (te-ca-te, ca-de-te, be-ca). CEBÚ yields only one letter name (ce) plus the leftover syllable \"bú\", so the transformation holds for three of the four words."
+					}
+				],
+				"scores": {
+					"linguisticValidity": 48,
+					"solutionUniqueness": 92,
+					"misdirectionQuality": 80,
+					"categoryOriginality": 68,
+					"difficultyProgression": 66,
+					"vocabularyAccessibility": 93
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue"
+				],
+				"feedback": "Keep yellow, green and blue. All three are natural and correct, and the blind solver found them with high confidence.\n\nREQUIRED FIX (purple): the idea is good, but CEBÚ breaks the rule. C-B-U is read \"ce-be-u\", not \"cebú\", and \"bú\" is not a letter name. Your own explanation admits this. Keep TECATE (T-K-T), CADETE (K-D-T) and BECA (B-K), and replace CEBÚ with a word made entirely of Spanish letter names, such as PECA (P-K) or CEDE (C-D). PECA is the better option because it is a noun like the others. Rewrite the explanation so every word is broken down cleanly, and state the rule precisely: \"Se forman solo con nombres de letras\". The solver reached this group only by elimination, at 0.5 confidence, and could not state the exact rule. An exact fourth member should make the rule discoverable.\n\nKEEP THE BEER DECOY: PACÍFICO, TECATE, VICTORIA, BOHEMIA and SUPERIOR all read as Mexican beers and are spread across all four groups. It is the puzzle's best feature and does not produce a second valid partition. Do not replace any of these five words. The \"misdirections\" field is empty, so declare this decoy there, along with the weaker trio MARINA / VICTORIA / SILVESTRE (first names).\n\nOPTIONAL: TITICACA and CHAPALA are unmistakable lakes, so green falls quickly for a hard puzzle. Replacing one of them with a lake whose name has another common meaning would add interference, provided the partition stays unique. Also correct green's mechanic text: \"escondidos en palabras comunes\" fits SUPERIOR and VICTORIA, but not TITICACA or CHAPALA."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 48,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 80,
+					"categoryOriginality": 68,
+					"difficultyProgression": 66,
+					"vocabularyAccessibility": 93
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 74.1,
+				"hardRejects": [
+					{
+						"code": "invalid-category",
+						"detail": "purple: CEBÚ does not satisfy the stated rule. Spelling C-B-U aloud gives \"ce-be-u\", not \"cebú\", and \"bú\" is not the name of any letter. The designer's own explanation concedes this (\"ce-be-u no\"). The other three members work: TECATE = T-K-T, CADETE = K-D-T, BECA = B-K."
+					},
+					{
+						"code": "inconsistent-transformation",
+						"detail": "purple: TECATE, CADETE and BECA split completely into Spanish letter names (te-ca-te, ca-de-te, be-ca). CEBÚ yields only one letter name (ce) plus the leftover syllable \"bú\", so the transformation holds for three of the four words."
+					}
+				],
+				"belowThreshold": [
+					"linguisticValidity 48 < 60"
+				],
+				"accepted": false
+			},
+			"decision": "rejected-hard",
+			"rejectionReasons": [
+				"[invalid-category] purple: CEBÚ does not satisfy the stated rule. Spelling C-B-U aloud gives \"ce-be-u\", not \"cebú\", and \"bú\" is not the name of any letter. The designer's own explanation concedes this (\"ce-be-u no\"). The other three members work: TECATE = T-K-T, CADETE = K-D-T, BECA = B-K.",
+				"[inconsistent-transformation] purple: TECATE, CADETE and BECA split completely into Spanish letter names (te-ca-te, ca-de-te, be-ca). CEBÚ yields only one letter name (ce) plus the leftover syllable \"bú\", so the transformation holds for three of the four words.",
+				"linguisticValidity 48 < 60"
+			],
+			"feedback": "Your previous puzzle was rejected by the editorial pipeline. Revise it according to the findings below.\n\n## Blind solver (saw only the 16 words, nothing else)\nOutcome: linguistically-invalid; solver confidence 0.88.\nMatched intended groups: yellow, green, blue, purple.\n\n## Linguistic flags from the solver\n- invalid-category in \"Suenan como letras deletreadas\" (purple): CADETE, TECATE, BECA, CEBÚ — Contienen sílabas que son nombres de letras: Es la regla que inferí, y es poco exclusiva: SUPERIOR contiene 'pe' y SERENO contiene 'ere'. Además, las sílabas 'ca' y 'bú' no son nombres de letras, y la posición de la sílaba varía en CADETE. Si la regla prevista es otra, no es evidente para el jugador.\n- obscure-word in \"Suenan como letras deletreadas\" (purple): CEBÚ — Es una raza bovina conocida en zonas ganaderas de Latinoamérica, algo menos familiar para el público urbano. Dificultad leve.\n\n## Editorial judge\n- Invalid category \"Suenan como letras deletreadas\" (purple): CEBÚ does not satisfy the stated rule. Spelling C-B-U aloud gives \"ce-be-u\", not \"cebú\", and \"bú\" is not the name of any letter. The designer's own explanation concedes this (\"ce-be-u no\"). The other three members work: TECATE = T-K-T, CADETE = K-D-T, BECA = B-K.\n- Inconsistent transformation in \"Suenan como letras deletreadas\" (purple): TECATE, CADETE and BECA split completely into Spanish letter names (te-ca-te, ca-de-te, be-ca). CEBÚ yields only one letter name (ce) plus the leftover syllable \"bú\", so the transformation holds for three of the four words.\nKeep yellow, green and blue. All three are natural and correct, and the blind solver found them with high confidence.\n\nREQUIRED FIX (purple): the idea is good, but CEBÚ breaks the rule. C-B-U is read \"ce-be-u\", not \"cebú\", and \"bú\" is not a letter name. Your own explanation admits this. Keep TECATE (T-K-T), CADETE (K-D-T) and BECA (B-K), and replace CEBÚ with a word made entirely of Spanish letter names, such as PECA (P-K) or CEDE (C-D). PECA is the better option because it is a noun like the others. Rewrite the explanation so every word is broken down cleanly, and state the rule precisely: \"Se forman solo con nombres de letras\". The solver reached this group only by elimination, at 0.5 confidence, and could not state the exact rule. An exact fourth member should make the rule discoverable.\n\nKEEP THE BEER DECOY: PACÍFICO, TECATE, VICTORIA, BOHEMIA and SUPERIOR all read as Mexican beers and are spread across all four groups. It is the puzzle's best feature and does not produce a second valid partition. Do not replace any of these five words. The \"misdirections\" field is empty, so declare this decoy there, along with the weaker trio MARINA / VICTORIA / SILVESTRE (first names).\n\nOPTIONAL: TITICACA and CHAPALA are unmistakable lakes, so green falls quickly for a hard puzzle. Replacing one of them with a lake whose name has another common meaning would add interference, provided the partition stays unique. Also correct green's mechanic text: \"escondidos en palabras comunes\" fits SUPERIOR and VICTORIA, but not TITICACA or CHAPALA.\n\n## Editorial scores (0-100)\n- linguisticValidity: 48\n- solutionUniqueness: 100\n- misdirectionQuality: 80\n- categoryOriginality: 68\n- difficultyProgression: 66\n- vocabularyAccessibility: 93\nTotal: 74.1 (minimum 70).\n- HARD REJECT [invalid-category]: purple: CEBÚ does not satisfy the stated rule. Spelling C-B-U aloud gives \"ce-be-u\", not \"cebú\", and \"bú\" is not the name of any letter. The designer's own explanation concedes this (\"ce-be-u no\"). The other three members work: TECATE = T-K-T, CADETE = K-D-T, BECA = B-K.\n- HARD REJECT [inconsistent-transformation]: purple: TECATE, CADETE and BECA split completely into Spanish letter names (te-ca-te, ca-de-te, be-ca). CEBÚ yields only one letter name (ce) plus the leftover syllable \"bú\", so the transformation holds for three of the four words.\n- Below threshold: linguisticValidity 48 < 60\n\n## Instructions\nKeep these groups (they worked): \"Tranquilo, sin ganas de pleito\" (yellow), \"Nombres de lagos\" (green), \"Vida ___\" (blue).\nRework or replace: \"Suenan como letras deletreadas\" (purple).\nKeep the decoy minimums for this tier (at least 2 near-miss, 1 false-group, 4 ambiguous, 1 reinterpretation; at least 2 decoys whose words span two or more intended groups) and re-run your adversarial self-check for alternative complete solutions.\nReturn the complete revised puzzle (all 16 entries, four groups, misdirections and validation), not a diff.",
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 27805,
+				"cacheReadInputTokens": 31906,
+				"cacheCreationInputTokens": 4457
+			},
+			"costUsd": 0.598162,
+			"latencyMs": 253602
+		},
+		{
+			"attempt": 2,
+			"startedAt": "2026-12-25T06:54:37.807Z",
+			"finishedAt": "2026-12-25T06:55:57.805Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 3,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 6463,
+					"cacheReadInputTokens": 3574,
+					"cacheCreationInputTokens": 27724
+				},
+				"costUsd": 0.351775,
+				"latencyMs": 54301,
+				"requestId": "c3621f1c-4f58-471f-bb52-62feaa713c3c",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Victoria",
+					"Cadete",
+					"Silvestre",
+					"Pacífico",
+					"Tecate",
+					"Sereno",
+					"Como",
+					"Marina",
+					"Manso",
+					"Bohemia",
+					"Peca",
+					"Superior",
+					"Nocturna",
+					"Chapala",
+					"Calmado",
+					"Beca"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Tranquilo, sin ganas de pleito",
+						"mechanic": "Sinónimos; dos de ellos se disfrazan de otra cosa (una cerveza u océano y un vigilante nocturno)",
+						"words": [
+							"Pacífico",
+							"Sereno",
+							"Manso",
+							"Calmado"
+						],
+						"explanation": "Los cuatro adjetivos describen a alguien tranquilo. Aquí Pacífico no es el océano ni la cerveza, y Sereno no es el vigilante nocturno."
+					},
+					{
+						"difficulty": "green",
+						"category": "Nombres de lagos",
+						"mechanic": "Nombres geográficos; tres de ellos (Superior, Victoria y Como) tienen además otro significado muy común",
+						"words": [
+							"Superior",
+							"Victoria",
+							"Chapala",
+							"Como"
+						],
+						"explanation": "Lago Superior (Estados Unidos y Canadá), lago Victoria (África), lago de Chapala (México) y lago de Como (Italia)."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Vida ___",
+						"mechanic": "Palabras que completan una expresión común",
+						"words": [
+							"Bohemia",
+							"Silvestre",
+							"Marina",
+							"Nocturna"
+						],
+						"explanation": "Vida bohemia, vida silvestre, vida marina y vida nocturna."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Se forman solo con nombres de letras",
+						"mechanic": "Juego fonético: al decir en voz alta los nombres de ciertas letras, una tras otra, se oye la palabra completa, sin que sobre ninguna sílaba",
+						"words": [
+							"Tecate",
+							"Cadete",
+							"Beca",
+							"Peca"
+						],
+						"explanation": "Di las letras en voz alta: T-K-T suena «tecate», K-D-T suena «cadete», B-K suena «beca» y P-K suena «peca»."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Cervezas mexicanas",
+						"words": [
+							"Pacífico",
+							"Tecate",
+							"Victoria",
+							"Bohemia"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro son marcas de cerveza, y Superior es una quinta. Cada una de estas cuatro pertenece a un grupo distinto, así que juntarlas deja incompletos los cuatro grupos."
+					},
+					{
+						"apparentCategory": "Verbos conjugados en presente",
+						"words": [
+							"Como",
+							"Peca",
+							"Beca",
+							"Marina"
+						],
+						"type": "false-group",
+						"explanation": "Yo como, ella peca, la escuela beca, el chef marina; también cabe «yo sereno». Elegirlas deja sin completar los lagos, «Vida ___» y las palabras hechas con nombres de letras."
+					},
+					{
+						"apparentCategory": "Nombres de persona",
+						"words": [
+							"Marina",
+							"Victoria",
+							"Silvestre"
+						],
+						"type": "near-miss",
+						"explanation": "Los tres son nombres propios comunes, pero no hay un cuarto claro. Victoria es un lago; Marina y Silvestre completan «Vida ___»."
+					},
+					{
+						"apparentCategory": "Municipios de México",
+						"words": [
+							"Tecate",
+							"Chapala",
+							"Victoria"
+						],
+						"type": "near-miss",
+						"explanation": "Tecate está en Baja California, Chapala en Jalisco y Victoria en Tamaulipas. Falta el cuarto, y Tecate se necesita por su sonido."
+					},
+					{
+						"apparentCategory": "En las fuerzas armadas",
+						"words": [
+							"Cadete",
+							"Marina",
+							"Superior"
+						],
+						"type": "near-miss",
+						"explanation": "El cadete, la Marina y el superior al que se obedece sugieren un grupo militar, pero cada palabra va en un grupo diferente. Victoria tienta como cuarta, aunque es un resultado y no un cargo ni una institución."
+					},
+					{
+						"apparentCategory": "Relacionadas con la noche",
+						"words": [
+							"Nocturna",
+							"Bohemia",
+							"Sereno"
+						],
+						"type": "near-miss",
+						"explanation": "La bohemia y el sereno evocan la noche, pero no hay una cuarta palabra. Sereno es aquí sinónimo de tranquilo."
+					},
+					{
+						"apparentCategory": "Cerveza, océano o carácter tranquilo",
+						"words": [
+							"Pacífico"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede leerse como marca de cerveza, como océano o como adjetivo. Solo el adjetivo completa un grupo."
+					},
+					{
+						"apparentCategory": "Cerveza, rango o lago",
+						"words": [
+							"Superior"
+						],
+						"type": "ambiguous",
+						"explanation": "Es una cerveza, un jefe militar y un adjetivo, pero aquí es uno de los Grandes Lagos."
+					},
+					{
+						"apparentCategory": "Cerveza, nombre de mujer, municipio o lago",
+						"words": [
+							"Victoria"
+						],
+						"type": "ambiguous",
+						"explanation": "Encaja en varios señuelos a la vez, pero su grupo es el de los lagos."
+					},
+					{
+						"apparentCategory": "Nombre de mujer, fuerza armada, verbo o «vida marina»",
+						"words": [
+							"Marina"
+						],
+						"type": "ambiguous",
+						"explanation": "Tiene cuatro lecturas posibles. La que completa un grupo es «vida marina»."
+					},
+					{
+						"apparentCategory": "Vigilante nocturno, verbo o tranquilo",
+						"words": [
+							"Sereno"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser el vigilante de la noche o «yo sereno», pero funciona como adjetivo."
+					},
+					{
+						"apparentCategory": "Verbo comer o palabra para comparar",
+						"words": [
+							"Como"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece una forma de «comer» o una palabra gramatical, pero hay que leerla como nombre propio: el lago de Como, en Italia."
+					},
+					{
+						"apparentCategory": "Una cerveza, un estudiante militar, un apoyo escolar y una mancha en la piel",
+						"words": [
+							"Tecate",
+							"Cadete",
+							"Beca",
+							"Peca"
+						],
+						"type": "reinterpretation",
+						"explanation": "Sus significados no tienen nada en común. Hay que olvidarlos y escuchar las palabras como letras: T-K-T, K-D-T, B-K y P-K."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "Se cambió Cebú por Peca: ahora las cuatro palabras moradas se dividen por completo en nombres de letras (te-ca-te, ca-de-te, be-ca, pe-ca) y ninguna otra entrada cumple la regla. Se cambió Titicaca por Como, un lago cuyo nombre tiene otro sentido cotidiano, y Chapala queda como ancla del grupo verde. Se corrigió la mecánica de ese grupo. Se conservan las cinco cervezas. Revisión de soluciones alternativas: cualquier grupo de cuatro cervezas usa Victoria o Superior y deja los lagos incompletos. Los verbos conjugados (Como, Peca, Beca, Marina, Sereno) siempre quitan al menos dos piezas a otros grupos que no tienen reemplazo. No se encontró otra partición completa. Victoria y Peca ya aparecieron en puzzles anteriores, dentro del máximo de dos."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:199:2",
+			"board": [
+				"Superior",
+				"Beca",
+				"Tecate",
+				"Victoria",
+				"Silvestre",
+				"Manso",
+				"Peca",
+				"Nocturna",
+				"Cadete",
+				"Sereno",
+				"Calmado",
+				"Como",
+				"Pacífico",
+				"Marina",
+				"Bohemia",
+				"Chapala"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1937,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 737
+				},
+				"costUsd": 0.045055,
+				"latencyMs": 14705,
+				"requestId": "259cb7e9-fed3-4ae9-afab-8aceec2294d1",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"MANSO",
+							"SERENO",
+							"CALMADO",
+							"PACÍFICO"
+						],
+						"category": "Tranquilo, apacible",
+						"explanation": "Cuatro adjetivos sinónimos de tranquilo.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"SUPERIOR",
+							"VICTORIA",
+							"COMO",
+							"CHAPALA"
+						],
+						"category": "Lagos",
+						"explanation": "Lago Superior (Norteamérica), lago Victoria (África), lago de Como (Italia) y lago de Chapala (México).",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"SILVESTRE",
+							"NOCTURNA",
+							"MARINA",
+							"BOHEMIA"
+						],
+						"category": "Vida ___",
+						"explanation": "Vida silvestre, vida nocturna, vida marina y vida bohemia.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"BECA",
+							"PECA",
+							"CADETE",
+							"TECATE"
+						],
+						"category": "Formadas solo por nombres de letras",
+						"explanation": "Se leen como letras deletreadas: be-ka (B,K), pe-ka (P,K), ka-de-te (K,D,T) y te-ka-te (T,K,T).",
+						"confidence": 0.94,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.96,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"SUPERIOR",
+							"TECATE",
+							"VICTORIA",
+							"BOHEMIA",
+							"PACÍFICO"
+						],
+						"apparentCategory": "Cervezas mexicanas",
+						"whyRejected": "Hay cinco candidatas y cada una hace falta en otro grupo: SUPERIOR y VICTORIA son lagos, TECATE son nombres de letras, BOHEMIA va con vida y PACÍFICO con tranquilo. Usar cuatro como grupo deja los demás incompletos."
+					},
+					{
+						"words": [
+							"CADETE",
+							"MARINA",
+							"SUPERIOR",
+							"VICTORIA"
+						],
+						"apparentCategory": "Ámbito militar",
+						"whyRejected": "Asociación vaga, sin una regla única; MARINA se necesita para vida y SUPERIOR y VICTORIA para lagos."
+					},
+					{
+						"words": [
+							"VICTORIA",
+							"MARINA",
+							"SILVESTRE"
+						],
+						"apparentCategory": "Nombres de pila",
+						"whyRejected": "Solo hay tres nombres claros, y cada uno se necesita en otro grupo."
+					},
+					{
+						"words": [
+							"TECATE",
+							"CHAPALA",
+							"VICTORIA"
+						],
+						"apparentCategory": "Localidades mexicanas",
+						"whyRejected": "Falta una cuarta entrada clara; CHAPALA y VICTORIA encajan como lagos y TECATE como nombres de letras."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "COMO",
+						"reason": "El lago de Como es conocido, pero sin contexto la entrada se lee primero como conjunción o verbo; dificultad razonable."
+					}
+				],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "El grupo de letras funciona por sonido: la sílaba «ca» equivale al nombre de la letra K (ka), no a su grafía. Las cervezas son un señuelo de cinco entradas repartido entre los cuatro grupos. No encontré otra partición completa defendible."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Tranquilo, sin ganas de pleito",
+						"solverCategory": "Tranquilo, apacible",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Nombres de lagos",
+						"solverCategory": "Lagos",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Vida ___",
+						"solverCategory": "Vida ___",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Se forman solo con nombres de letras",
+						"solverCategory": "Formadas solo por nombres de letras",
+						"solverConfidence": 0.94,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "obscure-word",
+						"difficulty": "green",
+						"words": [
+							"COMO"
+						],
+						"reason": "El lago de Como es conocido, pero sin contexto la entrada se lee primero como conjunción o verbo; dificultad razonable."
+					}
+				],
+				"solverConfidence": 0.96,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1210,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 5421
+				},
+				"costUsd": 0.06801,
+				"latencyMs": 10891,
+				"requestId": "1f1f92e5-11ae-4040-90e7-e8321e492db4",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 96,
+					"solutionUniqueness": 97,
+					"misdirectionQuality": 91,
+					"categoryOriginality": 84,
+					"difficultyProgression": 87,
+					"vocabularyAccessibility": 95
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Strong hard-tier puzzle; keep all four groups.\n\n- Purple: the letter-name rule is applied consistently. \"TECATE\" (T-K-T), \"CADETE\" (K-D-T), \"BECA\" (B-K) and \"PECA\" (P-K) each divide completely into letter names, and no other entry on the board qualifies. It requires a real shift from meaning to sound.\n- Beer decoy: \"SUPERIOR\", \"TECATE\", \"VICTORIA\", \"BOHEMIA\" and \"PACÍFICO\" form a convincing five-word lure spread across all four groups. No choice of four beers leaves a complete partition, so the intended solution is unique.\n- Secondary decoys: the present-tense verbs (\"COMO\", \"PECA\", \"BECA\", \"MARINA\"), the first names and the military trio add interference without creating a second solution.\n- Green: \"COMO\" is a fair reinterpretation, and \"CHAPALA\" anchors the group for Mexican players.\n- Blue: all four \"Vida ___\" expressions are natural and common. The fill-in mechanic is familiar, and \"SILVESTRE\" and \"NOCTURNA\" make it fairly quick to spot.\n- Yellow: accessible through \"MANSO\" and \"CALMADO\", while \"PACÍFICO\" and \"SERENO\" still tempt elsewhere.\n\nOptional polish only: the blind solver found everything with high confidence, so if a revision is made for other reasons, a less transparent blue anchor than \"SILVESTRE\" or \"NOCTURNA\" would raise the difficulty slightly. No replacement is required."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 96,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 91,
+					"categoryOriginality": 84,
+					"difficultyProgression": 87,
+					"vocabularyAccessibility": 95
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 93,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 9610,
+				"cacheReadInputTokens": 7796,
+				"cacheCreationInputTokens": 33882
+			},
+			"costUsd": 0.46484,
+			"latencyMs": 79897
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1235,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1294
+					},
+					"costUsd": 0.035549,
+					"latencyMs": 12459,
+					"requestId": "23ab33c4-e124-47c1-a982-f93863b4fc47",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Así es quien cuenta hasta diez y ni así levanta la voz."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Puedes pasear en lancha por los cuatro y volver sin sal en la piel."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "A las cuatro les falta lo mismo, y dicen que los gatos tienen siete."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Dilas en voz alta: en un mensaje podrías escribirlas con dos o tres teclas."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1235,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1294
+		},
+		"costUsd": 0.035549,
+		"latencyMs": 12459
+	}
+}
