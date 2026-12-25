@@ -50,7 +50,12 @@ import { DifficultyIndicator } from "./DifficultyIndicator";
 import { EndScreen } from "./EndScreen";
 import { HelpPanel } from "./HelpPanel";
 import { Mistakes } from "./Mistakes";
-import { BOUNCE_TOTAL_MS, MOTION, TIP_GUARD_MS } from "./motion";
+import {
+	BOUNCE_TOTAL_MS,
+	LOSS_END_SCREEN_MS,
+	MOTION,
+	TIP_GUARD_MS,
+} from "./motion";
 import { SoundSwitch } from "./SoundSwitch";
 import { ThemeMark } from "./ThemeMark";
 import { TipList } from "./TipList";
@@ -106,6 +111,8 @@ export function Game({
 	);
 	const [celebrating, setCelebrating] = useState(false);
 	const [showEnd, setShowEnd] = useState(false);
+	/** After a loss, with every group in its bar: the end screen opens by itself unless the player does something else first. */
+	const [endPending, setEndPending] = useState(false);
 	const [stats, setStats] = useState<Stats | null>(null);
 	const [soundOn, setSoundOn] = useState(true);
 	const reduced = useReducedMotion();
@@ -122,6 +129,7 @@ export function Game({
 	const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
 	const winSound = useRef<WinSound | null>(null);
 	const tipPanel = useRef<HTMLDivElement>(null);
+	const help = useRef<HTMLDetailsElement>(null);
 	const lastTipAt = useRef(Number.NEGATIVE_INFINITY);
 
 	/** Runs `fn` after `ms`, or right away when there is nothing to wait for. */
@@ -229,6 +237,44 @@ export function Game({
 		setShowEnd(true);
 	};
 
+	/** `Ver resultado`: opens the end screen now. A reveal still under way ends at once, so the board behind is whole. */
+	const openEndNow = () => {
+		for (const t of timers.current) clearTimeout(t);
+		setToast(null);
+		setCollapse(null);
+		setRevealed(unsolvedGroups(state));
+		setEndPending(false);
+		openEnd();
+	};
+
+	/** Brings `Ver resultado` into view when it appears, at a loss or when the end screen closes: on a short phone it is under the fold. */
+	const showEndButton = useCallback(
+		(button: HTMLButtonElement | null) =>
+			button?.scrollIntoView({
+				block: "nearest",
+				behavior: reduced ? "instant" : "smooth",
+			}),
+		[reduced],
+	);
+
+	useEffect(() => {
+		if (!endPending) return;
+		const timer = setTimeout(() => {
+			setEndPending(false);
+			// Not over the help, if the player is reading it.
+			if (!help.current?.open) setShowEnd(true);
+		}, LOSS_END_SCREEN_MS);
+		const cancelIfAway = () => {
+			if (document.visibilityState === "hidden") setEndPending(false);
+		};
+		cancelIfAway();
+		document.addEventListener("visibilitychange", cancelIfAway);
+		return () => {
+			clearTimeout(timer);
+			document.removeEventListener("visibilitychange", cancelIfAway);
+		};
+	}, [endPending]);
+
 	/** Total time of a collapse; zero under reduced motion, where the bar just appears. */
 	const collapseMs = reduced ? 0 : MOTION.move + MOTION.merge;
 
@@ -254,11 +300,12 @@ export function Game({
 		}, collapseMs);
 	};
 
-	/** After a loss, collapses the remaining groups one by one, easiest first. */
+	/** After a loss, collapses the remaining groups one by one, easiest first, and leaves them in sight for a while. */
 	const revealRemaining = (final: GameState) => {
+		const remaining = unsolvedGroups(final);
 		let visible = board(final);
 		let at = 0;
-		for (const group of unsolvedGroups(final)) {
+		for (const group of remaining) {
 			const words = raiseToTopRow(visible, group.words);
 			visible = words.slice(GROUP_SIZE);
 			const rest = visible;
@@ -266,11 +313,11 @@ export function Game({
 				collapseGroup(group, words, "reveal", () => {
 					setRevealed((current) => [...current, group]);
 					setRevealOrder(rest);
+					if (group === remaining.at(-1)) setEndPending(true);
 				});
 			}, at);
 			at += collapseMs + MOTION.revealGap;
 		}
-		later(openEnd, at + 300);
 	};
 
 	const onSubmit = () => {
@@ -315,6 +362,7 @@ export function Game({
 			if (outcome.kind === "one-away") showToast("¡Casi!");
 			if (outcome.status === "lost") {
 				finish(next);
+				setBusy(false);
 				later(() => revealRemaining(next), reduced ? 0 : MOTION.shake + 250);
 				return;
 			}
@@ -437,17 +485,28 @@ export function Game({
 					tips={visibleTips}
 				/>
 			</div>
+			{/* Remounted once saved progress is in, so an old loss is not read out as new. */}
+			<p
+				className="sr-only"
+				key={loaded ? "over" : "over-loading"}
+				role="status"
+			>
+				{gameStatus === "lost"
+					? "Fin de la partida: ya no te quedan errores. Estos son los grupos."
+					: null}
+			</p>
 			{!playing && !showEnd && !busy ? (
 				<button
-					className="mx-auto rounded-full border border-stone-900 px-4 py-2 text-sm font-semibold hover:bg-stone-200 dark:border-stone-100 dark:hover:bg-stone-800"
-					onClick={() => setShowEnd(true)}
+					className="mx-auto scroll-mb-[max(1rem,env(safe-area-inset-bottom))] rounded-full border border-stone-900 px-4 py-2 text-sm font-semibold hover:bg-stone-200 dark:border-stone-100 dark:hover:bg-stone-800"
+					onClick={openEndNow}
+					ref={showEndButton}
 					type="button"
 				>
 					Ver resultado
 				</button>
 			) : null}
 			<div className="flex items-start gap-2">
-				<HelpPanel />
+				<HelpPanel ref={help} />
 				<SoundSwitch
 					className="border border-stone-200 dark:border-stone-800"
 					on={soundOn}

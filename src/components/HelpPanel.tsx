@@ -1,8 +1,12 @@
+import type { Ref } from "react";
 import { InstallHelp } from "./InstallHelp";
 
-export function HelpPanel() {
+export function HelpPanel({ ref }: { ref: Ref<HTMLDetailsElement> }) {
 	return (
-		<details className="flex-1 rounded-lg border border-stone-200 px-4 py-3 text-sm dark:border-stone-800">
+		<details
+			className="flex-1 rounded-lg border border-stone-200 px-4 py-3 text-sm dark:border-stone-800"
+			ref={ref}
+		>
 			<summary className="cursor-pointer font-semibold">
 				¿Cómo se juega?
 			</summary>

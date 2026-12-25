@@ -14,6 +14,9 @@ export const MOTION = {
 	endScreenDelay: 1100,
 } as const;
 
+/** After a loss, how long the four groups stay in sight before the end screen opens by itself. Reduced motion does not change it. */
+export const LOSS_END_SCREEN_MS = 20_000;
+
 /** How long a submitted guess bounces before its result shows. */
 export const BOUNCE_TOTAL_MS = MOTION.bounceStep * 3 + MOTION.bounce;
 
