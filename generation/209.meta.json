@@ -1,0 +1,666 @@
+{
+	"id": 209,
+	"createdAt": "2026-12-25T07:18:06.425Z",
+	"runId": "2026-12-25T07-15-33Z-6ttu",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 86.8,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 17864,
+			"cacheReadInputTokens": 10243,
+			"cacheCreationInputTokens": 79854
+		},
+		"costUsd": 0.998193,
+		"latencyMs": 152708
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T07:15:33.637Z",
+			"finishedAt": "2026-12-25T07:17:54.162Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 14021,
+					"cacheReadInputTokens": 3574,
+					"cacheCreationInputTokens": 72539
+				},
+				"costUsd": 0.861455,
+				"latencyMs": 119217,
+				"requestId": "3bb6056f-5134-4175-8488-3a94d31b0a85",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Gato",
+					"Caballito",
+					"Costra",
+					"Rifa",
+					"Termo",
+					"Vaquita",
+					"Llave",
+					"Alambre",
+					"Tanda",
+					"Sincronizada",
+					"Jarrito",
+					"Arroba",
+					"Mulita",
+					"Asterisco",
+					"Colecta",
+					"Tarro"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Recipientes para beber",
+						"mechanic": "Conexión semántica con un significado secundario (Caballito)",
+						"words": [
+							"Tarro",
+							"Jarrito",
+							"Termo",
+							"Caballito"
+						],
+						"explanation": "De todos se bebe: la cerveza en tarro, el café de olla en jarrito, la bebida caliente en termo y el tequila en caballito."
+					},
+					{
+						"difficulty": "green",
+						"category": "Formas de juntar dinero entre varios",
+						"mechanic": "Conexión cultural y coloquial",
+						"words": [
+							"Vaquita",
+							"Tanda",
+							"Rifa",
+							"Colecta"
+						],
+						"explanation": "En la vaquita todos cooperan, en la tanda cada quien recibe el dinero en su turno, en la rifa se venden boletos y en la colecta se reúnen donativos."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Signos escritos",
+						"mechanic": "Significados secundarios de palabras comunes",
+						"words": [
+							"Gato",
+							"Llave",
+							"Arroba",
+							"Asterisco"
+						],
+						"explanation": "Cada palabra nombra un signo: gato (#), llave ({ }), arroba (@) y asterisco (*)."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Otro significado en la taquería",
+						"mechanic": "Reinterpretación: palabras de otros ámbitos que también son platillos",
+						"words": [
+							"Mulita",
+							"Costra",
+							"Alambre",
+							"Sincronizada"
+						],
+						"explanation": "En la taquería, la mulita lleva carne y queso entre dos tortillas; la costra es de queso dorado; el alambre es carne asada con pimiento y cebolla, y la sincronizada lleva jamón y queso entre tortillas de harina."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Animales",
+						"words": [
+							"Gato",
+							"Caballito",
+							"Vaquita",
+							"Mulita"
+						],
+						"type": "false-group",
+						"explanation": "Son cuatro animales, pero cada uno pertenece a un grupo distinto. Elegirlos juntos deja los cuatro grupos con solo tres palabras."
+					},
+					{
+						"apparentCategory": "Diminutivos",
+						"words": [
+							"Caballito",
+							"Jarrito",
+							"Vaquita",
+							"Mulita"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro terminan en -ito o -ita, pero se reparten entre los recipientes, las formas de juntar dinero y la taquería."
+					},
+					{
+						"apparentCategory": "En la caja de herramientas",
+						"words": [
+							"Gato",
+							"Llave",
+							"Alambre"
+						],
+						"type": "near-miss",
+						"explanation": "El gato hidráulico, la llave y el alambre invitan a buscar una cuarta herramienta, como las pinzas, que no está. Gato y Llave son signos, y Alambre es un platillo."
+					},
+					{
+						"apparentCategory": "Animalitos del rancho",
+						"words": [
+							"Caballito",
+							"Vaquita",
+							"Mulita"
+						],
+						"type": "near-miss",
+						"explanation": "Falta un cuarto animalito de rancho, como un burrito o un borreguito. Los tres nombran otra cosa en México."
+					},
+					{
+						"apparentCategory": "Una noche en la cantina",
+						"words": [
+							"Tarro",
+							"Caballito",
+							"Tanda"
+						],
+						"type": "red-herring",
+						"explanation": "Una tanda de tragos parece ir con el tarro y el caballito, pero aquí la tanda es la forma de ahorrar en grupo."
+					},
+					{
+						"apparentCategory": "Animal, juego, herramienta o signo",
+						"words": [
+							"Gato",
+							"Llave"
+						],
+						"type": "red-herring",
+						"explanation": "Juntas evocan el taller mecánico, y esa lectura esconde que ambas también se escriben: # y { }."
+					},
+					{
+						"apparentCategory": "Animal o vaso para tequila",
+						"words": [
+							"Caballito"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece ir con los animales o los diminutivos, pero es el vasito en el que se sirve el tequila."
+					},
+					{
+						"apparentCategory": "Animal o cooperación",
+						"words": [
+							"Vaquita"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece un animal, incluso la vaquita marina, pero también es el dinero que se junta entre varios."
+					},
+					{
+						"apparentCategory": "Mascota, juego, herramienta o signo",
+						"words": [
+							"Gato"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser el animal, el juego de cruces y círculos, la herramienta para levantar el auto o el signo #."
+					},
+					{
+						"apparentCategory": "Unidad de peso o signo",
+						"words": [
+							"Arroba"
+						],
+						"type": "ambiguous",
+						"explanation": "Es una antigua medida de peso, pero aquí es el signo @."
+					},
+					{
+						"apparentCategory": "Material de ferretería o platillo",
+						"words": [
+							"Alambre"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece ir con la llave y el gato en el taller, pero también se pide en la taquería."
+					},
+					{
+						"apparentCategory": "Natación sincronizada",
+						"words": [
+							"Sincronizada"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece un adjetivo que acompaña a la natación, pero hay que leerlo como sustantivo: una sincronizada de jamón con queso."
+					},
+					{
+						"apparentCategory": "Lo que queda tras un raspón",
+						"words": [
+							"Costra"
+						],
+						"type": "reinterpretation",
+						"explanation": "Primero se piensa en una herida, pero en la taquería es una capa de queso dorado."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "La trampa central es un animal en cada grupo: Caballito, Vaquita, Gato y Mulita. Si se eligen juntos, los demás grupos quedan con tres palabras y no hay solución completa. Los diminutivos y las herramientas refuerzan el engaño entre grupos. No encontré otra partición completa defendible. Gato y Llave son las únicas palabras ya usadas en puzzles anteriores. Los significados de la taquería, el caballito, la vaquita y la tanda son de uso común en México; fuera del país, el grupo morado puede costar más trabajo."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:209:1",
+			"board": [
+				"Termo",
+				"Sincronizada",
+				"Mulita",
+				"Tanda",
+				"Costra",
+				"Vaquita",
+				"Gato",
+				"Colecta",
+				"Jarrito",
+				"Caballito",
+				"Llave",
+				"Rifa",
+				"Tarro",
+				"Alambre",
+				"Arroba",
+				"Asterisco"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1567,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 739
+				},
+				"costUsd": 0.037671,
+				"latencyMs": 12219,
+				"requestId": "e68600ae-f6cb-4931-acd5-75239ff2633e",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"SINCRONIZADA",
+							"MULITA",
+							"COSTRA",
+							"ALAMBRE"
+						],
+						"category": "Especialidades de taquería (además del taco)",
+						"explanation": "Platillos típicos del menú de una taquería mexicana: sincronizada, mulita, costra de queso y alambre.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"TANDA",
+							"VAQUITA",
+							"COLECTA",
+							"RIFA"
+						],
+						"category": "Formas de juntar dinero entre varios",
+						"explanation": "Mecanismos colectivos para reunir dinero: tanda, vaquita, colecta y rifa.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"TERMO",
+							"JARRITO",
+							"CABALLITO",
+							"TARRO"
+						],
+						"category": "Recipientes para beber",
+						"explanation": "Recipientes para bebidas: termo (café), jarrito (café de olla o cantarito), caballito (tequila) y tarro (cerveza).",
+						"confidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"GATO",
+							"LLAVE",
+							"ARROBA",
+							"ASTERISCO"
+						],
+						"category": "Símbolos del teclado",
+						"explanation": "Nombres de signos: gato (#), llave ({ }), arroba (@) y asterisco (*).",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"MULITA",
+							"VAQUITA",
+							"GATO",
+							"CABALLITO"
+						],
+						"apparentCategory": "Animales",
+						"whyRejected": "Cada uno hace falta en otro grupo: sin ellos, taquería, dinero, símbolos y recipientes quedan con solo tres entradas cada uno."
+					},
+					{
+						"words": [
+							"MULITA",
+							"VAQUITA",
+							"JARRITO",
+							"CABALLITO"
+						],
+						"apparentCategory": "Diminutivos en -ito/-ita",
+						"whyRejected": "Deja incompletos los grupos de taquería y dinero, y a los recipientes con solo dos entradas."
+					},
+					{
+						"words": [
+							"GATO",
+							"LLAVE",
+							"ALAMBRE"
+						],
+						"apparentCategory": "Herramientas y ferretería",
+						"whyRejected": "Solo hay tres candidatos claros; ALAMBRE es un material y se necesita en taquería."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "MULITA",
+						"reason": "Como platillo (dos tortillas con queso y carne) es conocida sobre todo en México, en especial en el norte; puede ser opaca en otros países."
+					},
+					{
+						"word": "COSTRA",
+						"reason": "El sentido de taco con costra de queso es propio de taquerías mexicanas."
+					},
+					{
+						"word": "TANDA",
+						"reason": "Como ahorro rotativo es de uso mexicano; en otros países se llama junta, susu, cundina, etc."
+					},
+					{
+						"word": "CABALLITO",
+						"reason": "Como vaso tequilero es principalmente mexicano."
+					}
+				],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Tablero de solución única y bien construido, con el señuelo de animales repartido uno por grupo. Detalles menores: LLAVE suele nombrarse en plural como signo ({ }), y en la RIFA se juntan fondos mediante un sorteo, a diferencia de las otras tres. El registro es marcadamente mexicano."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "purple",
+						"category": "Otro significado en la taquería",
+						"solverCategory": "Especialidades de taquería (además del taco)",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "green",
+						"category": "Formas de juntar dinero entre varios",
+						"solverCategory": "Formas de juntar dinero entre varios",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Recipientes para beber",
+						"solverCategory": "Recipientes para beber",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Signos escritos",
+						"solverCategory": "Símbolos del teclado",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"MULITA"
+						],
+						"reason": "Como platillo (dos tortillas con queso y carne) es conocida sobre todo en México, en especial en el norte; puede ser opaca en otros países."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"COSTRA"
+						],
+						"reason": "El sentido de taco con costra de queso es propio de taquerías mexicanas."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "green",
+						"words": [
+							"TANDA"
+						],
+						"reason": "Como ahorro rotativo es de uso mexicano; en otros países se llama junta, susu, cundina, etc."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "yellow",
+						"words": [
+							"CABALLITO"
+						],
+						"reason": "Como vaso tequilero es principalmente mexicano."
+					}
+				],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1030,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 5298
+				},
+				"costUsd": 0.063426,
+				"latencyMs": 9011,
+				"requestId": "1421354a-734d-45a3-98ab-52991b3c4321",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 96,
+					"misdirectionQuality": 85,
+					"categoryOriginality": 74,
+					"difficultyProgression": 70,
+					"vocabularyAccessibility": 84
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Sound puzzle with a single defensible solution. The best feature is the false group of four animals (GATO, CABALLITO, VAQUITA, MULITA), with exactly one in each intended group, reinforced by the diminutives (CABALLITO, JARRITO, VAQUITA, MULITA) and the tools trio (GATO, LLAVE, ALAMBRE). Choosing the animals leaves every other group with three words, so the trap is fair and cannot complete a partition.\n\nWeak points, in order of priority:\n1. Difficulty ceiling: for a hard puzzle, purple is too direct. SINCRONIZADA is almost only a dish for Mexican players and, together with COSTRA and ALAMBRE, reveals the taquería quickly. The blind solver solved everything with 0.97 confidence and rated purple as green. If revising, replace SINCRONIZADA with a dish or taquería term that has a stronger everyday meaning (for example GRINGA, CAMPECHANO or VOLCÁN), checking that it creates no second solution.\n2. Mechanics: all four groups are semantic, with secondary meanings as the only twist. The hard tier allows letter transformations, hidden words, reversals or grammatical reinterpretation in blue or purple; using one would add variety and raise the ceiling. If you do so, preserve the one-animal-per-group structure.\n3. Purple title: 'Otro significado en la taquería' is vague. Prefer 'Platillos de taquería' or 'Se piden en la taquería'.\n4. Minor precision: LLAVE as a sign is usually named in the plural ('llaves', { }), though the singular is valid. RIFA raises money through a prize draw, and TANDA is rotating savings, so the green title works only in its current broad wording; keep it broad.\n5. Register: MULITA, COSTRA, TANDA and CABALLITO depend on Mexican senses. This is acceptable for the target register and the words themselves are common, but avoid adding more Mexico-only senses.\n\nKeep yellow, green and blue as they are; purple is valid and worth keeping, with at most the SINCRONIZADA swap."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 85,
+					"categoryOriginality": 74,
+					"difficultyProgression": 70,
+					"vocabularyAccessibility": 84
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 86.8,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 16618,
+				"cacheReadInputTokens": 7796,
+				"cacheCreationInputTokens": 78576
+			},
+			"costUsd": 0.962552,
+			"latencyMs": 140447
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1246,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1278
+					},
+					"costUsd": 0.035641,
+					"latencyMs": 12261,
+					"requestId": "6a8ccadf-415b-45dd-bc29-e1932b60df1a",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Elegir uno depende de si se te antoja café, cerveza o tequila."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Para que funcionen, cada quien tiene que poner de su bolsillo."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Los tienes en el teclado, pero ninguno sirve para deletrear tu nombre."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Junto al trompo de pastor, estas palabras dan hambre y piden salsa."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1246,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1278
+		},
+		"costUsd": 0.035641,
+		"latencyMs": 12261
+	}
+}
