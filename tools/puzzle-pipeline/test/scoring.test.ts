@@ -6,6 +6,7 @@ import {
 	scoreCategoryOriginality,
 	scoreMisdirectionQuality,
 } from "../src/evaluation/scoring.js";
+import { buildEditorialFeedback } from "../src/generation/feedback.js";
 import {
 	SAMPLE_JUDGE_OUTPUT_APPROVE,
 	SAMPLE_SOLVER_OUTPUT_EXACT,
@@ -52,6 +53,7 @@ const baseConfig: ScoringConfig = {
 		alternativeCompleteSolution: true,
 		invalidCategory: true,
 		inconsistentTransformation: true,
+		expectedMiss: false,
 		trustSolverFlagsWithoutJudge: true,
 	},
 };
@@ -98,6 +100,47 @@ describe("scoreCandidate", () => {
 		]);
 		expect(result.dimensions.solutionUniqueness).toBe(0);
 		expect(result.accepted).toBe(false);
+	});
+
+	it("hard-rejects a second solution that only the judge found, and the retry hears which", () => {
+		const second = {
+			groups: alternativeSolver.solution.map(({ words }) => words),
+			explanation: "Both halves are instruments.",
+		};
+		for (const [listed, detail] of [
+			[
+				[second],
+				`Both halves are instruments.: [${second.groups[0]?.join(", ")}]`,
+			],
+			[[], "The judge confirmed a second solution."],
+		] as const) {
+			const judge: JudgeOutput = {
+				...SAMPLE_JUDGE_OUTPUT_APPROVE,
+				alternativeSolutionConfirmed: true,
+				confirmedAlternativeSolutions: [...listed],
+			};
+			const result = score({ judge });
+			expect(result.accepted).toBe(false);
+			expect(result.dimensions.solutionUniqueness).toBe(0);
+			expect(result.hardRejects.map((reject) => reject.code)).toEqual([
+				"alternative-complete-solution",
+			]);
+			expect(
+				buildEditorialFeedback({
+					candidate,
+					reconciliation: reconcile(
+						candidate.groups,
+						board,
+						SAMPLE_SOLVER_OUTPUT_EXACT,
+					),
+					solver: SAMPLE_SOLVER_OUTPUT_EXACT,
+					judge,
+					score: result,
+					minTotal: 70,
+					misdirection: baseConfig.misdirection,
+				}),
+			).toContain(detail);
+		}
 	});
 
 	it("does not hard-reject an alternative the judge rejects, but caps uniqueness", () => {

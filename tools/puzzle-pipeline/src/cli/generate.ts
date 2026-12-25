@@ -41,6 +41,7 @@ import {
 } from "../provider/select.js";
 import type { StructuredCompletionProvider } from "../provider/types.js";
 import {
+	AudienceSchema,
 	DifficultyTierSchema,
 	TILE_KINDS,
 	TileKindSchema,
@@ -56,10 +57,13 @@ pass --replace-all.
 Options:
   --count <n>            Puzzles to generate (default: config.batchSize)
   --max-attempts <n>     Architect attempts per puzzle (default: config.maxAttempts)
+  --audience kids        Puzzles for primary school children: always easy, one a day of their own, with their
+                         own prompts, a judge on every puzzle, and repeats counted among kids puzzles only.
+                         Goes with --tiles, --date, --from, --count, --theme and --subject
   --difficulty <tier>    easy | medium | hard for the whole batch (default: config.output.difficulty)
-  --tiles <kind>         text | pictogram: every tile one emoji glyph with a Spanish label; always medium (default: config.output.tiles)
+  --tiles <kind>         text | pictogram: every tile one emoji glyph with a Spanish label; always medium, or easy for kids (default: config.output.tiles)
   --from <YYYY-MM-DD>    Each puzzle gets the first day from here on that has none of its type (easy, medium,
-                         hard or pictogram), leaving out the days kept for themes (default: today)
+                         hard, pictogram or kids), leaving out the days kept for themes (default: today)
   --date <YYYY-MM-DD>    The day of the puzzle instead. One puzzle only (--count is 1)
   --theme <id>           A puzzle about a theme of src/data/themes.json (navidad, ano-nuevo, dia-de-reyes, ...),
                          which players see. Needs --date
@@ -161,6 +165,7 @@ async function main(): Promise<number> {
 		options: {
 			count: { type: "string" },
 			"max-attempts": { type: "string" },
+			audience: { type: "string" },
 			difficulty: { type: "string" },
 			tiles: { type: "string" },
 			theme: { type: "string" },
@@ -200,6 +205,20 @@ async function main(): Promise<number> {
 	);
 	if (maxAttempts !== undefined) {
 		overrides.maxAttempts = maxAttempts;
+	}
+	if (values.audience !== undefined) {
+		const audience = AudienceSchema.safeParse(values.audience);
+		if (!audience.success) {
+			throw new ConfigError(
+				`--audience can only be kids, got "${values.audience}". Without it, puzzles are for everybody.`,
+			);
+		}
+		if (values["replace-all"]) {
+			throw new ConfigError(
+				"--replace-all replaces every puzzle, so it cannot be combined with --audience.",
+			);
+		}
+		overrides.audience = audience.data;
 	}
 	if (values.difficulty !== undefined) {
 		const tier = DifficultyTierSchema.safeParse(values.difficulty);
@@ -274,7 +293,7 @@ async function main(): Promise<number> {
 	}
 	const prompts = loadPrompts(config);
 	console.log(
-		`Difficulty tier: ${config.output.difficulty} (prompt ${prompts.difficulty.name}.${prompts.difficulty.version})`,
+		`${config.output.audience ? `Audience: ${config.output.audience}` : `Difficulty tier: ${config.output.difficulty}`} (prompt ${prompts.difficulty.name}.${prompts.difficulty.version})`,
 	);
 	if (prompts.tiles) {
 		console.log(

@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { z } from "zod";
+import { AudienceSchema } from "../schema/puzzle.js";
 import { categoryKey } from "../validation/normalize.js";
 import { repoPath } from "./output.js";
 import { toJsonText } from "./puzzles.js";
@@ -11,6 +12,8 @@ const RejectedIdeasSchema = z.array(
 		/** A category, or an idea in a few words. */
 		idea: z.string().trim().min(1),
 		reason: z.string().trim().min(1),
+		/** Whose puzzles do without it: the ordinary ones when it is absent. */
+		audience: AudienceSchema.optional(),
 	}),
 );
 export type RejectedIdea = z.infer<typeof RejectedIdeasSchema>[number];
@@ -51,7 +54,9 @@ export async function addRejectedIdea(
 		);
 	}
 	const others = (await readRejectedIdeas(generationDir)).filter(
-		({ idea }) => categoryKey(idea) !== categoryKey(added.idea),
+		({ idea, audience }) =>
+			audience !== added.audience ||
+			categoryKey(idea) !== categoryKey(added.idea),
 	);
 	const file = rejectedIdeasPath(generationDir);
 	const temporary = `${file}.${randomUUID()}.tmp`;

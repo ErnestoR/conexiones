@@ -8,6 +8,7 @@ import {
 	listPuzzleFiles,
 	writeCluesToFile,
 } from "../persistence/puzzles.js";
+import { loadPrompt } from "../prompts.js";
 import { addCost } from "../provider/pricing.js";
 import { addUsage, EMPTY_USAGE } from "../provider/types.js";
 import { type Difficulty, PuzzleSchema } from "../schema/puzzle.js";
@@ -49,6 +50,13 @@ export async function backfillClues(
 		}
 	}
 	const themes: ThemeList = THEMES;
+	const kids = {
+		clues: loadPrompt(
+			config.packageDir,
+			"clues.kids",
+			config.audiences.kids.promptVersions.clues,
+		),
+	};
 	const log: ClueRunLog = {
 		runId: `${createRunId(startedAt)}-clues`,
 		startedAt: startedAt.toISOString(),
@@ -80,7 +88,7 @@ export async function backfillClues(
 			continue;
 		}
 		const result = await writeClues(
-			deps,
+			puzzle.audience ? { ...deps, prompts: kids } : deps,
 			puzzle,
 			orders,
 			puzzle.theme ? (themes[puzzle.theme]?.name ?? null) : null,

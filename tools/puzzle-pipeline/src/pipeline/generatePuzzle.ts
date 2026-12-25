@@ -1,4 +1,5 @@
 import type { ResolvedConfig } from "../config.js";
+import { startingWorlds } from "../days.js";
 import { dropEmptyDecoys } from "../evaluation/decoys.js";
 import { buildJudgeRequest, shouldInvokeJudge } from "../evaluation/judge.js";
 import {
@@ -120,6 +121,7 @@ export function snapshotConfig(
 				: null,
 		scoring: config.scoring,
 		shuffleSeedSalt: config.shuffleSeedSalt,
+		...(config.output.audience ? { audience: config.output.audience } : {}),
 	};
 }
 
@@ -277,6 +279,7 @@ export async function generatePuzzle(
 				commission: config.commission,
 				used: plan.used,
 				maxReusedWords,
+				worlds: startingWorlds(config, plan.date),
 				priorAttempts,
 				output: config.output,
 				misdirection: config.scoring.misdirection,
@@ -400,6 +403,7 @@ export async function generatePuzzle(
 					role: config.roles.judge,
 					prompt: prompts.judge,
 					tier: config.output.difficulty,
+					audience: config.output.audience,
 					difficultyPrompt: prompts.difficulty,
 					tilesPrompt: prompts.tiles,
 					subjectPrompt: prompts.subject,
@@ -421,6 +425,21 @@ export async function generatePuzzle(
 				record.rejectionReasons = [judgeCall.error.message];
 				logger.warn(
 					`${label} attempt ${attemptNumber}: judge failed fatally (${judgeCall.error.message})`,
+				);
+				finish();
+				continue;
+			} else if (config.output.audience) {
+				// Nobody else looks for words that the players may not know.
+				record.decision = judgeCall.outputError
+					? "invalid-output"
+					: "provider-error";
+				record.rejectionReasons = [judgeCall.error.message];
+				record.feedback = buildEvaluationUnavailableFeedback(
+					judgeCall.error.message,
+				);
+				priorAttempts.push({ candidate, feedback: record.feedback });
+				logger.warn(
+					`${label} attempt ${attemptNumber}: judge failed (${judgeCall.error.message}); a kids puzzle needs its verdict`,
 				);
 				finish();
 				continue;
@@ -449,6 +468,7 @@ export async function generatePuzzle(
 			const puzzle: Puzzle = {
 				id: input.id,
 				language: config.output.language,
+				...(config.output.audience ? { audience: config.output.audience } : {}),
 				difficulty: config.output.difficulty,
 				tiles: config.output.tiles,
 				...(config.commission?.theme

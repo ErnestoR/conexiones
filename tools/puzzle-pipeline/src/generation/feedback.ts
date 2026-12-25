@@ -133,6 +133,15 @@ export function buildEditorialFeedback(input: EditorialFeedbackInput): string {
 			);
 		}
 	}
+	const unfamiliar = judge?.unfamiliarEntries ?? [];
+	if (unfamiliar.length > 0) {
+		lines.push(
+			"",
+			"## Entries that the players may not know",
+			...unfamiliar.map(({ entry, reason }) => `- ${entry}: ${reason}`),
+			"Replace every one with something these children say or see every day. When a group has no such entry left, replace the whole group: a plain group is better than a hard word.",
+		);
+	}
 	if (judge) {
 		lines.push("", "## Editorial judge");
 		for (const invalid of judge.invalidCategories) {
