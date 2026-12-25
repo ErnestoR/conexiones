@@ -1,0 +1,815 @@
+{
+	"id": 255,
+	"createdAt": "2026-12-25T07:35:39.819Z",
+	"runId": "2026-12-25T07-32-38Z-r7le",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v1",
+			"clues": "v1"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "ca167a75da7ecf6bf804396307cc99f3069f469b3b903c00112f6ad4613b96a5"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "cb1cce09dc88145ec47722aab6134f77ee72b6decb534c9f9a7295e80472ee98"
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 15,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 15,
+				"categoryOriginality": 5,
+				"difficultyProgression": 5,
+				"vocabularyAccessibility": 40
+			},
+			"misdirection": {
+				"nearMiss": 0,
+				"falseGroup": 0,
+				"ambiguous": 0,
+				"reinterpretation": 0,
+				"crossGroup": 0
+			},
+			"acceptance": {
+				"minTotal": 80,
+				"minPerDimension": {
+					"linguisticValidity": 70,
+					"solutionUniqueness": 70,
+					"misdirectionQuality": 60,
+					"vocabularyAccessibility": 85
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"expectedMiss": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"audience": "kids"
+	},
+	"summary": {
+		"attemptsUsed": 2,
+		"acceptedAttempt": 2,
+		"finalScore": 92.2,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 10,
+			"outputTokens": 20495,
+			"cacheReadInputTokens": 13805,
+			"cacheCreationInputTokens": 17783
+		},
+		"costUsd": 0.554964,
+		"latencyMs": 180971
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T07:32:38.627Z",
+			"finishedAt": "2026-12-25T07:34:38.738Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "79d02be3c92426322744e8df109b2a6ae80f59fcdea3341a14060ab72167b3b1",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 13555,
+					"cacheReadInputTokens": 3862,
+					"cacheCreationInputTokens": 4340
+				},
+				"costUsd": 0.3066,
+				"latencyMs": 120041,
+				"requestId": "0d86ada4-62f5-4144-aa55-2481c2c28902",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"🐈",
+					"⛱",
+					"💎",
+					"🦴",
+					"💍",
+					"🧀",
+					"🐿",
+					"🦀",
+					"🥕",
+					"🐻",
+					"🌴",
+					"🪙",
+					"🩴",
+					"🏆",
+					"🍌",
+					"🐕"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Animales peludos",
+						"mechanic": "animals that share a visible trait: fur",
+						"words": [
+							"🐈",
+							"🐕",
+							"🐻",
+							"🐿"
+						],
+						"explanation": "El gato, el perro, el oso y la ardilla tienen pelo en todo el cuerpo."
+					},
+					{
+						"difficulty": "green",
+						"category": "Lo que ves en la arena",
+						"mechanic": "things found on the sand at the beach",
+						"words": [
+							"⛱",
+							"🌴",
+							"🦀",
+							"🩴"
+						],
+						"explanation": "En la arena de la playa ves una sombrilla, una palmera, un cangrejo y una chancla."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Brillan como un tesoro",
+						"mechanic": "shiny objects, like a treasure",
+						"words": [
+							"💎",
+							"💍",
+							"🪙",
+							"🏆"
+						],
+						"explanation": "El diamante, el anillo, la moneda y el trofeo brillan mucho, como un tesoro."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Comida de animales",
+						"mechanic": "favorite foods of well-known animals",
+						"words": [
+							"🦴",
+							"🥕",
+							"🍌",
+							"🧀"
+						],
+						"explanation": "El perro quiere su hueso, el conejo su zanahoria, el chango su plátano y el ratón su queso."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Animales peludos",
+						"words": [
+							"🦀"
+						],
+						"type": "ambiguous",
+						"explanation": "El cangrejo también es un animal, pero no tiene pelo: vive en la arena de la playa."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "Solo se repiten cuatro pictogramas del mes: palmera, zanahoria, plátano y queso. El cangrejo es la única pieza que puede parecer de otro grupo, pero no tiene pelo. La lonchera se cambió porque su comida se cruzaba con la comida de animales, y las cosas calientes porque ya tienen grupos en otros puzzles; en su lugar van los animales peludos y las cosas que brillan. El hueso es la pista para ver que la comida es de animales."
+				},
+				"labels": [
+					{
+						"glyph": "🐈",
+						"label": "gato"
+					},
+					{
+						"glyph": "🐕",
+						"label": "perro"
+					},
+					{
+						"glyph": "🐻",
+						"label": "oso"
+					},
+					{
+						"glyph": "🐿",
+						"label": "ardilla"
+					},
+					{
+						"glyph": "⛱",
+						"label": "sombrilla"
+					},
+					{
+						"glyph": "🌴",
+						"label": "palmera"
+					},
+					{
+						"glyph": "🦀",
+						"label": "cangrejo"
+					},
+					{
+						"glyph": "🩴",
+						"label": "chancla"
+					},
+					{
+						"glyph": "💎",
+						"label": "diamante"
+					},
+					{
+						"glyph": "💍",
+						"label": "anillo"
+					},
+					{
+						"glyph": "🪙",
+						"label": "moneda"
+					},
+					{
+						"glyph": "🏆",
+						"label": "trofeo"
+					},
+					{
+						"glyph": "🦴",
+						"label": "hueso"
+					},
+					{
+						"glyph": "🥕",
+						"label": "zanahoria"
+					},
+					{
+						"glyph": "🍌",
+						"label": "plátano"
+					},
+					{
+						"glyph": "🧀",
+						"label": "queso"
+					}
+				]
+			},
+			"validation": {
+				"ok": false,
+				"issues": [
+					{
+						"code": "words-reused",
+						"words": [
+							"🌴",
+							"🦀",
+							"💍",
+							"🥕",
+							"🍌",
+							"🧀"
+						],
+						"message": "6 entries were already used in earlier puzzles, and at most 4 may be: \"🌴 palmera\" (#267), \"🦀 cangrejo\" (#257), \"💍 anillo\" (#257), \"🥕 zanahoria\" (#261), \"🍌 plátano\" (#279), \"🧀 queso\" (#261). Replace at least 2 of them."
+					}
+				]
+			},
+			"boardSeed": null,
+			"board": null,
+			"solver": null,
+			"solverOutput": null,
+			"reconciliation": null,
+			"judge": null,
+			"judgeOutput": null,
+			"score": null,
+			"decision": "rejected-structural",
+			"rejectionReasons": [
+				"[words-reused] 6 entries were already used in earlier puzzles, and at most 4 may be: \"🌴 palmera\" (#267), \"🦀 cangrejo\" (#257), \"💍 anillo\" (#257), \"🥕 zanahoria\" (#261), \"🍌 plátano\" (#279), \"🧀 queso\" (#261). Replace at least 2 of them."
+			],
+			"feedback": "Your previous puzzle failed deterministic validation and was rejected before any editorial review. Fix every problem below.\n\n- [words-reused] 6 entries were already used in earlier puzzles, and at most 4 may be: \"🌴 palmera\" (#267), \"🦀 cangrejo\" (#257), \"💍 anillo\" (#257), \"🥕 zanahoria\" (#261), \"🍌 plátano\" (#279), \"🧀 queso\" (#261). Replace at least 2 of them.\n\nReturn the complete revised puzzle (all 16 entries, four groups, misdirections and validation), not a diff.",
+			"usage": {
+				"inputTokens": 2,
+				"outputTokens": 13555,
+				"cacheReadInputTokens": 3862,
+				"cacheCreationInputTokens": 4340
+			},
+			"costUsd": 0.3066,
+			"latencyMs": 120041
+		},
+		{
+			"attempt": 2,
+			"startedAt": "2026-12-25T07:34:38.802Z",
+			"finishedAt": "2026-12-25T07:35:25.145Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "79d02be3c92426322744e8df109b2a6ae80f59fcdea3341a14060ab72167b3b1",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 3,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2804,
+					"cacheReadInputTokens": 3862,
+					"cacheCreationInputTokens": 6266
+				},
+				"costUsd": 0.106988,
+				"latencyMs": 23099,
+				"requestId": "498b35b0-9df2-4b63-a8d4-f272bd0556c1",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"🐈",
+					"⛱",
+					"🏅",
+					"🦴",
+					"🪙",
+					"🍯",
+					"🐿",
+					"🦀",
+					"🥕",
+					"🐻",
+					"🌴",
+					"💎",
+					"🩴",
+					"🏆",
+					"🍌",
+					"🐕"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Animales peludos",
+						"mechanic": "animals that share a visible trait: fur",
+						"words": [
+							"🐈",
+							"🐕",
+							"🐻",
+							"🐿"
+						],
+						"explanation": "El gato, el perro, el oso y la ardilla tienen mucho pelo."
+					},
+					{
+						"difficulty": "green",
+						"category": "Lo que ves en la arena",
+						"mechanic": "things found on the sand at the beach",
+						"words": [
+							"⛱",
+							"🌴",
+							"🦀",
+							"🩴"
+						],
+						"explanation": "En la arena de la playa ves una sombrilla, una palmera, un cangrejo y una chancla."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Brillan como un tesoro",
+						"mechanic": "shiny objects, like a treasure",
+						"words": [
+							"💎",
+							"🏅",
+							"🪙",
+							"🏆"
+						],
+						"explanation": "El diamante, la medalla, la moneda y el trofeo brillan mucho, como un tesoro."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Comida de animales",
+						"mechanic": "foods that well-known animals like",
+						"words": [
+							"🦴",
+							"🥕",
+							"🍌",
+							"🍯"
+						],
+						"explanation": "El perro quiere su hueso, el conejo su zanahoria, el chango su plátano y el oso su miel."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Animales peludos",
+						"words": [
+							"🦀"
+						],
+						"type": "ambiguous",
+						"explanation": "El cangrejo también es un animal, pero no tiene pelo: vive en la arena de la playa."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "Se cambiaron dos entradas repetidas: el anillo por la medalla y el queso por la miel. Ahora solo se repiten cuatro pictogramas del mes: palmera, cangrejo, zanahoria y plátano. El cangrejo es la única pieza que puede parecer de otro grupo, pero no tiene pelo. La lonchera se cambió porque su comida se cruzaba con la comida de animales, y las cosas calientes porque ya tienen grupos en otros puzzles. El hueso es la pista para ver que la comida es de animales."
+				},
+				"labels": [
+					{
+						"glyph": "🐈",
+						"label": "gato"
+					},
+					{
+						"glyph": "🐕",
+						"label": "perro"
+					},
+					{
+						"glyph": "🐻",
+						"label": "oso"
+					},
+					{
+						"glyph": "🐿",
+						"label": "ardilla"
+					},
+					{
+						"glyph": "⛱",
+						"label": "sombrilla"
+					},
+					{
+						"glyph": "🌴",
+						"label": "palmera"
+					},
+					{
+						"glyph": "🦀",
+						"label": "cangrejo"
+					},
+					{
+						"glyph": "🩴",
+						"label": "chancla"
+					},
+					{
+						"glyph": "💎",
+						"label": "diamante"
+					},
+					{
+						"glyph": "🏅",
+						"label": "medalla"
+					},
+					{
+						"glyph": "🪙",
+						"label": "moneda"
+					},
+					{
+						"glyph": "🏆",
+						"label": "trofeo"
+					},
+					{
+						"glyph": "🦴",
+						"label": "hueso"
+					},
+					{
+						"glyph": "🥕",
+						"label": "zanahoria"
+					},
+					{
+						"glyph": "🍌",
+						"label": "plátano"
+					},
+					{
+						"glyph": "🍯",
+						"label": "miel"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:227:2",
+			"board": [
+				"🐈",
+				"🏅",
+				"🍯",
+				"🌴",
+				"🐻",
+				"🪙",
+				"💎",
+				"🐿",
+				"🏆",
+				"🐕",
+				"⛱",
+				"🍌",
+				"🥕",
+				"🦀",
+				"🩴",
+				"🦴"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1714,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 766
+				},
+				"costUsd": 0.040827,
+				"latencyMs": 13404,
+				"requestId": "6770df1d-6c4b-4c0d-a7b4-f675f6c8d671",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🐈",
+							"🐻",
+							"🐿",
+							"🐕"
+						],
+						"category": "Mamíferos",
+						"explanation": "Gato, oso, ardilla y perro son mamíferos; el cangrejo, el otro animal del tablero, no lo es.",
+						"confidence": 0.93,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🌴",
+							"⛱",
+							"🦀",
+							"🩴"
+						],
+						"category": "Cosas que se ven en la playa",
+						"explanation": "Palmera, sombrilla, cangrejo y chancla son elementos típicos de la playa.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🏅",
+							"🪙",
+							"💎",
+							"🏆"
+						],
+						"category": "Objetos valiosos (tesoros y premios)",
+						"explanation": "Medalla, moneda, diamante y trofeo son objetos de valor o recompensas que se ganan o se atesoran.",
+						"confidence": 0.92,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"🍯",
+							"🍌",
+							"🥕",
+							"🦴"
+						],
+						"category": "Comida favorita estereotípica de un animal",
+						"explanation": "Miel (oso), plátano (mono), zanahoria (conejo) y hueso (perro) son los alimentos que la caricatura atribuye a cada animal.",
+						"confidence": 0.93,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.93,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"🐈",
+							"🐻",
+							"🐿",
+							"🐕",
+							"🦀"
+						],
+						"apparentCategory": "Animales",
+						"whyRejected": "Son cinco; el cangrejo hace falta en la playa, que sin él solo tiene tres elementos."
+					},
+					{
+						"words": [
+							"🏅",
+							"🪙",
+							"🏆",
+							"🍯"
+						],
+						"apparentCategory": "Cosas doradas o de oro",
+						"whyRejected": "El diamante quedaría sin grupo, y la miel hace falta entre las comidas de animales."
+					},
+					{
+						"words": [
+							"🐕",
+							"🦴",
+							"🐻",
+							"🍯"
+						],
+						"apparentCategory": "Animales con su comida (perro y hueso, oso y miel)",
+						"whyRejected": "Son dos parejas, no una regla común; además dejaría incompletos los grupos de mamíferos y de comidas."
+					},
+					{
+						"words": [
+							"🍯",
+							"🍌",
+							"🥕"
+						],
+						"apparentCategory": "Alimentos para personas",
+						"whyRejected": "Solo hay tres claros; el hueso obliga a leer el grupo como comida favorita de animales."
+					},
+					{
+						"words": [
+							"🌴",
+							"🍌"
+						],
+						"apparentCategory": "Cosas tropicales",
+						"whyRejected": "No se llega a cuatro entradas con esa regla."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Los nombres varían por región (plátano/banana, chancla/ojota, sombrilla/quitasol), pero ningún grupo depende del nombre exacto. La categoría de objetos valiosos es la más laxa: mezcla premios (medalla, trofeo) con riquezas (moneda, diamante). Si el grupo de animales se titula solo «Animales», el cangrejo también cabría, aunque la partición sigue siendo única porque la playa lo necesita."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Animales peludos",
+						"solverCategory": "Mamíferos",
+						"solverConfidence": 0.93,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Lo que ves en la arena",
+						"solverCategory": "Cosas que se ven en la playa",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Brillan como un tesoro",
+						"solverCategory": "Objetos valiosos (tesoros y premios)",
+						"solverConfidence": 0.92,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Comida de animales",
+						"solverCategory": "Comida favorita estereotípica de un animal",
+						"solverConfidence": 0.93,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.93,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "264d721de948f1fe5748e91660129df85db68ea5033023bb76cf7d86fc5b336d",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1040,
+					"cacheReadInputTokens": 2311,
+					"cacheCreationInputTokens": 5243
+				},
+				"costUsd": 0.063214,
+				"latencyMs": 9755,
+				"requestId": "654c7885-b17f-486c-a695-a9f86b96b69a",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"unfamiliarEntries": [],
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 95,
+					"misdirectionQuality": 85,
+					"categoryOriginality": 84,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 92
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups. Every picture is an everyday thing with a name that children in Mexico say themselves, and the solver found the exact solution with no alternative. 🦀 is the only entry that seems to fit a second group, and «Animales peludos» settles it, because a crab has no fur. «Comida de animales» is a fun last step: 🦴 is the clue that the food is for animals, and the explanation names each animal. Optional polish: «Brillan como un tesoro» is the loosest title, and «Cosas que brillan» would be plainer. 🪙 is the least distinct drawing in one color, so check it at 36 pixels, though 💎, 🏅 and 🏆 make its group clear. No replacement is needed."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 85,
+					"categoryOriginality": 84,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 92
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 92.2,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 5558,
+				"cacheReadInputTokens": 8227,
+				"cacheCreationInputTokens": 12275
+			},
+			"costUsd": 0.211029,
+			"latencyMs": 46258
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v1",
+					"promptSha256": "cde04c303c648b51fc04860e10970274e6e4e215e3e822cd5d5def89176e20f5",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1382,
+						"cacheReadInputTokens": 1716,
+						"cacheCreationInputTokens": 1168
+					},
+					"costUsd": 0.037335,
+					"latencyMs": 14672,
+					"requestId": "35176019-6ef4-4fea-b482-8924e88559fe",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Tienen cuatro patas y su cuerpo es suavecito."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Búscalos donde haces castillos, cerca del mar."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "A un pirata le gustaría guardarlos en su cofre."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "¿Qué se le antoja a quien tiene hocico y cola?"
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1382,
+			"cacheReadInputTokens": 1716,
+			"cacheCreationInputTokens": 1168
+		},
+		"costUsd": 0.037335,
+		"latencyMs": 14672
+	}
+}

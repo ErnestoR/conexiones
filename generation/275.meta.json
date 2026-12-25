@@ -1,0 +1,572 @@
+{
+	"id": 275,
+	"createdAt": "2026-12-25T07:20:59.437Z",
+	"runId": "2026-12-25T07-20-03Z-1tgr",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v1",
+			"clues": "v1"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "ca167a75da7ecf6bf804396307cc99f3069f469b3b903c00112f6ad4613b96a5"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "cb1cce09dc88145ec47722aab6134f77ee72b6decb534c9f9a7295e80472ee98"
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 15,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 15,
+				"categoryOriginality": 5,
+				"difficultyProgression": 5,
+				"vocabularyAccessibility": 40
+			},
+			"misdirection": {
+				"nearMiss": 0,
+				"falseGroup": 0,
+				"ambiguous": 0,
+				"reinterpretation": 0,
+				"crossGroup": 0
+			},
+			"acceptance": {
+				"minTotal": 80,
+				"minPerDimension": {
+					"linguisticValidity": 70,
+					"solutionUniqueness": 70,
+					"misdirectionQuality": 60,
+					"vocabularyAccessibility": 85
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"expectedMiss": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"audience": "kids"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 94.5,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 6268,
+			"cacheReadInputTokens": 7223,
+			"cacheCreationInputTokens": 10820
+		},
+		"costUsd": 0.213396,
+		"latencyMs": 55643
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T07:20:03.197Z",
+			"finishedAt": "2026-12-25T07:20:52.642Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "79d02be3c92426322744e8df109b2a6ae80f59fcdea3341a14060ab72167b3b1",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 3953,
+					"cacheReadInputTokens": 1142,
+					"cacheCreationInputTokens": 4058
+				},
+				"costUsd": 0.11176,
+				"latencyMs": 33464,
+				"requestId": "6d8c295c-cc15-4830-a4a2-f921f972c6dd",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"🧢",
+					"🎸",
+					"🐌",
+					"✈",
+					"🥁",
+					"🦋",
+					"🚂",
+					"👖",
+					"🕷",
+					"⛵",
+					"🧦",
+					"🎹",
+					"🚁",
+					"👗",
+					"🎺",
+					"🐜"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Animales muy chiquitos",
+						"mechanic": "tiny animals",
+						"words": [
+							"🐌",
+							"🦋",
+							"🕷",
+							"🐜"
+						],
+						"explanation": "El caracol, la mariposa, la araña y la hormiga son animales muy chiquitos."
+					},
+					{
+						"difficulty": "green",
+						"category": "Ropa que te pones",
+						"mechanic": "things you wear",
+						"words": [
+							"🧢",
+							"👖",
+							"🧦",
+							"👗"
+						],
+						"explanation": "La gorra, el pantalón, los calcetines y el vestido son ropa que te pones."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Te subes para viajar",
+						"mechanic": "vehicles that carry people",
+						"words": [
+							"✈",
+							"🚂",
+							"⛵",
+							"🚁"
+						],
+						"explanation": "Al avión, al tren, al barco y al helicóptero te subes para ir a otro lugar."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Para tocar música",
+						"mechanic": "musical instruments, played with the hands",
+						"words": [
+							"🎸",
+							"🥁",
+							"🎹",
+							"🎺"
+						],
+						"explanation": "Con la guitarra, el tambor, el piano y la trompeta puedes tocar música."
+					}
+				],
+				"misdirections": [],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.96,
+					"editorialNotes": "Los cuatro grupos vienen de mundos separados: animales, ropa, transportes e instrumentos. Solo tres dibujos vuelan (avión, helicóptero y mariposa), así que no se forma un grupo de cosas que vuelan. El tren entra en lugar de otro vehículo de aire o de agua para evitar ese cruce y no repetir dos barcos parecidos."
+				},
+				"labels": [
+					{
+						"glyph": "🧢",
+						"label": "gorra"
+					},
+					{
+						"glyph": "🎸",
+						"label": "guitarra"
+					},
+					{
+						"glyph": "🐌",
+						"label": "caracol"
+					},
+					{
+						"glyph": "✈",
+						"label": "avión"
+					},
+					{
+						"glyph": "🥁",
+						"label": "tambor"
+					},
+					{
+						"glyph": "🦋",
+						"label": "mariposa"
+					},
+					{
+						"glyph": "🚂",
+						"label": "tren"
+					},
+					{
+						"glyph": "👖",
+						"label": "pantalón"
+					},
+					{
+						"glyph": "🕷",
+						"label": "araña"
+					},
+					{
+						"glyph": "⛵",
+						"label": "barco"
+					},
+					{
+						"glyph": "🧦",
+						"label": "calcetines"
+					},
+					{
+						"glyph": "🎹",
+						"label": "piano"
+					},
+					{
+						"glyph": "🚁",
+						"label": "helicóptero"
+					},
+					{
+						"glyph": "👗",
+						"label": "vestido"
+					},
+					{
+						"glyph": "🎺",
+						"label": "trompeta"
+					},
+					{
+						"glyph": "🐜",
+						"label": "hormiga"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:196:1",
+			"board": [
+				"⛵",
+				"🐜",
+				"🎹",
+				"🐌",
+				"🧦",
+				"🦋",
+				"🎸",
+				"🕷",
+				"🥁",
+				"✈",
+				"👖",
+				"🧢",
+				"🚂",
+				"👗",
+				"🎺",
+				"🚁"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1122,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 764
+				},
+				"costUsd": 0.028971,
+				"latencyMs": 9108,
+				"requestId": "726b0dff-e119-4ff9-8f3a-43b9f840ecff",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🎹",
+							"🎸",
+							"🥁",
+							"🎺"
+						],
+						"category": "Instrumentos musicales",
+						"explanation": "Piano/teclado, guitarra, tambor y trompeta son instrumentos musicales.",
+						"confidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🧦",
+							"👖",
+							"🧢",
+							"👗"
+						],
+						"category": "Prendas de vestir",
+						"explanation": "Calcetines, pantalón, gorra y vestido son cosas que se visten.",
+						"confidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"⛵",
+							"✈",
+							"🚂",
+							"🚁"
+						],
+						"category": "Medios de transporte",
+						"explanation": "Velero, avión, tren/locomotora y helicóptero son vehículos para transportarse.",
+						"confidence": 0.99,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🐜",
+							"🐌",
+							"🦋",
+							"🕷"
+						],
+						"category": "Bichos (animales pequeños invertebrados)",
+						"explanation": "Hormiga, caracol, mariposa y araña son bichos o invertebrados pequeños, comunes en el jardín.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "green"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.98,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"✈",
+							"🚁",
+							"🦋"
+						],
+						"apparentCategory": "Cosas que vuelan",
+						"whyRejected": "Solo hay tres entradas claras; ninguna otra vuela, y separarlas rompería los grupos de transporte y de bichos."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [
+					{
+						"words": [
+							"🐜",
+							"🐌",
+							"🦋",
+							"🕷"
+						],
+						"category": "Insectos",
+						"reason": "Si la categoría se titulara «Insectos» sería incorrecta: la araña es un arácnido y el caracol un molusco. «Bichos» o «Invertebrados» sí es válido."
+					}
+				],
+				"notes": "Tablero muy directo: cuatro categorías semánticas sin solapamientos reales y sin grupo de dificultad azul o morada. Algunos pictogramas admiten varios nombres (🎹 piano/teclado, 🥁 tambor/batería, 🚂 tren/locomotora, ⛵ velero/barco), pero eso no afecta la solución."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "purple",
+						"category": "Para tocar música",
+						"solverCategory": "Instrumentos musicales",
+						"solverConfidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Ropa que te pones",
+						"solverCategory": "Prendas de vestir",
+						"solverConfidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Te subes para viajar",
+						"solverCategory": "Medios de transporte",
+						"solverConfidence": 0.99,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Animales muy chiquitos",
+						"solverCategory": "Bichos (animales pequeños invertebrados)",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "green"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "invalid-category",
+						"difficulty": "yellow",
+						"words": [
+							"🐜",
+							"🐌",
+							"🦋",
+							"🕷"
+						],
+						"reason": "Insectos: Si la categoría se titulara «Insectos» sería incorrecta: la araña es un arácnido y el caracol un molusco. «Bichos» o «Invertebrados» sí es válido."
+					}
+				],
+				"solverConfidence": 0.98,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "264d721de948f1fe5748e91660129df85db68ea5033023bb76cf7d86fc5b336d",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 589,
+					"cacheReadInputTokens": 2311,
+					"cacheCreationInputTokens": 4845
+				},
+				"costUsd": 0.05101,
+				"latencyMs": 6277,
+				"requestId": "436f73bc-74ae-4ae5-b4f9-53608d1561f1",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"unfamiliarEntries": [],
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 94,
+					"solutionUniqueness": 98,
+					"misdirectionQuality": 95,
+					"categoryOriginality": 74,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 95
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups. Every picture has a clear outline and a name that children in Mexico say themselves, and the four worlds (tiny animals, clothes, vehicles, instruments) stay apart. Only three things fly (✈, 🚁, 🦋), so no fifth group forms. The solver's flag about «Insectos» does not apply: the title is «Animales muy chiquitos», which is true for 🐌 and 🕷 too. 🎹 may be called «teclado» by a few children, but it still clearly goes with the music group. Optional polish: «Ropa que te pones» is a little redundant; «Cosas que te pones» is plainer and fits 🧢 better. The groups are familiar rather than surprising, which is fine for this level."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 94,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 95,
+					"categoryOriginality": 74,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 95
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 94.5,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 5664,
+				"cacheReadInputTokens": 5507,
+				"cacheCreationInputTokens": 9667
+			},
+			"costUsd": 0.191741,
+			"latencyMs": 48849
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v1",
+					"promptSha256": "cde04c303c648b51fc04860e10970274e6e4e215e3e822cd5d5def89176e20f5",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 604,
+						"cacheReadInputTokens": 1716,
+						"cacheCreationInputTokens": 1153
+					},
+					"costUsd": 0.021655,
+					"latencyMs": 6794,
+					"requestId": "b448e26f-4418-4e06-b8cc-72c50264f9a6",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Búscalos en el jardín, entre las hojas y las flores."
+					},
+					{
+						"difficulty": "green",
+						"clue": "¿Qué sacas del clóset en la mañana?"
+					},
+					{
+						"difficulty": "blue",
+						"clue": "¿Cómo llegas a una playa que está muy lejos?"
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Cuando suenan en una fiesta, dan ganas de bailar."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 604,
+			"cacheReadInputTokens": 1716,
+			"cacheCreationInputTokens": 1153
+		},
+		"costUsd": 0.021655,
+		"latencyMs": 6794
+	}
+}
