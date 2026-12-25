@@ -33,11 +33,14 @@ export function LockedPuzzle({
 			<div className="flex w-full flex-col items-center gap-3 rounded-2xl border border-dashed border-stone-300 px-6 py-12 dark:border-stone-700">
 				<ProgressMark className="size-10" result="locked" />
 				<p className="font-semibold text-balance">
-					Se abre a la medianoche, al empezar el {longDayName(puzzle.date)}.
+					Se abre {kids ? "" : "a la medianoche, al empezar "}el{" "}
+					{longDayName(puzzle.date)}.
 				</p>
-				<p className="text-sm text-balance text-stone-600 dark:text-stone-400">
-					Si dejas esta página abierta, aparecerá aquí.
-				</p>
+				{kids ? null : (
+					<p className="text-sm text-balance text-stone-600 dark:text-stone-400">
+						Si dejas esta página abierta, aparecerá aquí.
+					</p>
+				)}
 			</div>
 			<Link
 				className="rounded-full border border-stone-900 px-4 py-2.5 text-sm font-semibold hover:bg-stone-200 dark:border-stone-100 dark:hover:bg-stone-800"
