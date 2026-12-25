@@ -1,0 +1,633 @@
+{
+	"id": 199,
+	"createdAt": "2026-12-25T06:55:55.282Z",
+	"runId": "2026-12-25T06-53-12Z-97sm",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 85.4,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 18493,
+			"cacheReadInputTokens": 10243,
+			"cacheCreationInputTokens": 32070
+		},
+		"costUsd": 0.628501,
+		"latencyMs": 162673
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T06:53:12.548Z",
+			"finishedAt": "2026-12-25T06:55:36.324Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 13904,
+					"cacheReadInputTokens": 3574,
+					"cacheCreationInputTokens": 24877
+				},
+				"costUsd": 0.477819,
+				"latencyMs": 122554,
+				"requestId": "363cf4be-aee3-4fa9-be04-db8277485ca1",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Kayak",
+					"Sangría",
+					"Clavado",
+					"Centrífuga",
+					"Tiro",
+					"Motriz",
+					"Radar",
+					"Negrita",
+					"Laboral",
+					"Volado",
+					"Subrayado",
+					"Aérea",
+					"Cursiva",
+					"Rotor",
+					"Bruta",
+					"Palomazo"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Formato de texto en un documento",
+						"mechanic": "Campo semántico con significados secundarios",
+						"words": [
+							"Negrita",
+							"Cursiva",
+							"Subrayado",
+							"Sangría"
+						],
+						"explanation": "Son opciones para dar formato a un texto. La sangría es el espacio con el que empieza un párrafo, no solo una bebida con vino."
+					},
+					{
+						"difficulty": "green",
+						"category": "Fuerza ___",
+						"mechanic": "Completar una expresión común",
+						"words": [
+							"Bruta",
+							"Laboral",
+							"Motriz",
+							"Centrífuga"
+						],
+						"explanation": "Todas completan una expresión con FUERZA: fuerza bruta, fuerza laboral, fuerza motriz y fuerza centrífuga."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Aventarse un ___",
+						"mechanic": "Expresiones coloquiales mexicanas",
+						"words": [
+							"Volado",
+							"Clavado",
+							"Palomazo",
+							"Tiro"
+						],
+						"explanation": "En México te avientas un volado (cara o cruz con una moneda), un clavado (al agua), un palomazo (tocar o cantar de improviso) o un tiro (una pelea)."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Palíndromos: se leen igual al derecho y al revés",
+						"mechanic": "Estructura de la palabra: palíndromos",
+						"words": [
+							"Aérea",
+							"Kayak",
+							"Radar",
+							"Rotor"
+						],
+						"explanation": "Lee sus letras de derecha a izquierda y obtienes la misma palabra: A-E-R-E-A, K-A-Y-A-K, R-A-D-A-R y R-O-T-O-R."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Fuerza ___",
+						"words": [
+							"Aérea",
+							"Bruta",
+							"Laboral",
+							"Motriz"
+						],
+						"type": "false-group",
+						"explanation": "«Fuerza aérea» es una expresión perfecta, así que hay cinco candidatas para cuatro lugares. Si se elige Aérea, Centrífuga se queda sin grupo y los palíndromos se quedan en tres."
+					},
+					{
+						"apparentCategory": "Disciplinas olímpicas",
+						"words": [
+							"Kayak",
+							"Clavado",
+							"Tiro"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres remiten a los Juegos Olímpicos, pero no hay una cuarta disciplina. Clavado y Tiro completan «Aventarse un ___», y Kayak es un palíndromo."
+					},
+					{
+						"apparentCategory": "Mundo de la aviación",
+						"words": [
+							"Aérea",
+							"Radar",
+							"Rotor"
+						],
+						"type": "near-miss",
+						"explanation": "Parecen hablar de aviones y helicópteros, y Volado se ofrece como cuarta. Pero un volado se echa con una moneda, y a las otras tres las une su forma de escribirse."
+					},
+					{
+						"apparentCategory": "Palabras terminadas en -ADO",
+						"words": [
+							"Subrayado",
+							"Volado",
+							"Clavado"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres parecen participios, pero no existe una cuarta en el tablero. Subrayado es un formato de texto; Volado y Clavado son cosas que uno se avienta."
+					},
+					{
+						"apparentCategory": "Motores y máquinas",
+						"words": [
+							"Rotor",
+							"Motriz",
+							"Centrífuga"
+						],
+						"type": "red-herring",
+						"explanation": "Suenan a mecánica y a cosas que giran, pero Motriz y Centrífuga completan «Fuerza ___», y Rotor es un palíndromo."
+					},
+					{
+						"apparentCategory": "Fuerza ___ o aviación",
+						"words": [
+							"Aérea"
+						],
+						"type": "ambiguous",
+						"explanation": "Encaja en «fuerza aérea» y en el tema de la aviación, pero su lugar está entre los palíndromos."
+					},
+					{
+						"apparentCategory": "Bebidas o sangre",
+						"words": [
+							"Sangría"
+						],
+						"type": "ambiguous",
+						"explanation": "Hace pensar en la bebida con vino y fruta, o en la sangre, antes que en el espacio al inicio de un párrafo."
+					},
+					{
+						"apparentCategory": "Deportes, armas o futbol",
+						"words": [
+							"Tiro"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser un disparo, una disciplina olímpica o un remate a gol. Aquí es una pelea: «aventarse un tiro»."
+					},
+					{
+						"apparentCategory": "Participio o deporte acuático",
+						"words": [
+							"Clavado"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede leerse como «fijado con clavos», como formato en -ADO junto a Subrayado o como deporte junto a Kayak."
+					},
+					{
+						"apparentCategory": "Aparatos o fuerzas de la física",
+						"words": [
+							"Centrífuga"
+						],
+						"type": "ambiguous",
+						"explanation": "Es una máquina que gira, lo que la acerca a Rotor, y también un tipo de fuerza."
+					},
+					{
+						"apparentCategory": "Embarcaciones",
+						"words": [
+							"Kayak"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece un transporte o un deporte, pero hay que dejar de pensar en el agua y fijarse en sus letras, que se leen igual en ambos sentidos."
+					},
+					{
+						"apparentCategory": "Algo que voló",
+						"words": [
+							"Volado"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece una forma del verbo volar, pero funciona como sustantivo: el juego de cara o cruz con una moneda."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "La palabra bisagra es Aérea: completa «Fuerza ___» con total naturalidad, pero ninguna de las otras cuatro candidatas a ese grupo es un palíndromo, así que la solución queda forzada. Se comprobó que solo hay cuatro palíndromos entre las 16 entradas; la tilde de Aérea no altera la lectura de sus letras. Volado, Clavado, Palomazo y Tiro son las únicas que completan «Aventarse un ___», y el formato de texto solo admite sus cuatro miembros. Las pistas falsas (Juegos Olímpicos, aviación, terminación en -ADO y máquinas) cruzan los cuatro grupos. De la lista de palabras ya usadas solo se repite Tiro."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:199:1",
+			"board": [
+				"Palomazo",
+				"Kayak",
+				"Negrita",
+				"Subrayado",
+				"Tiro",
+				"Aérea",
+				"Centrífuga",
+				"Laboral",
+				"Rotor",
+				"Clavado",
+				"Volado",
+				"Sangría",
+				"Cursiva",
+				"Radar",
+				"Motriz",
+				"Bruta"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1703,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 751
+				},
+				"costUsd": 0.040487,
+				"latencyMs": 12831,
+				"requestId": "8a144873-7c2a-4559-a4b1-857515d9de8c",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"NEGRITA",
+							"SUBRAYADO",
+							"CURSIVA",
+							"SANGRÍA"
+						],
+						"category": "Formato de texto en un procesador",
+						"explanation": "Las cuatro son opciones de formato en programas como Word: negrita, subrayado, cursiva y sangría.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"CENTRÍFUGA",
+							"LABORAL",
+							"MOTRIZ",
+							"BRUTA"
+						],
+						"category": "Fuerza ___",
+						"explanation": "Fuerza centrífuga, fuerza laboral, fuerza motriz y fuerza bruta son expresiones establecidas.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"PALOMAZO",
+							"TIRO",
+							"CLAVADO",
+							"VOLADO"
+						],
+						"category": "Echarse un ___ (México)",
+						"explanation": "Echarse un palomazo (tocar de improviso), un tiro (pelear), un clavado (zambullirse) y un volado (lanzar la moneda al aire).",
+						"confidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"KAYAK",
+							"ROTOR",
+							"RADAR",
+							"AÉREA"
+						],
+						"category": "Palíndromos",
+						"explanation": "Se leen igual al derecho y al revés; en AÉREA la tilde cae en la primera E, pero la secuencia de letras es simétrica.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.96,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"AÉREA",
+							"CENTRÍFUGA",
+							"LABORAL",
+							"MOTRIZ",
+							"BRUTA"
+						],
+						"apparentCategory": "Fuerza ___",
+						"whyRejected": "Hay cinco candidatas; AÉREA debe salir porque es el único cuarto palíndromo disponible junto a KAYAK, ROTOR y RADAR."
+					},
+					{
+						"words": [
+							"KAYAK",
+							"CLAVADO",
+							"TIRO"
+						],
+						"apparentCategory": "Deportes",
+						"whyRejected": "Solo hay tres, el deporte suele llamarse 'clavados' en plural, y KAYAK se necesita en los palíndromos."
+					},
+					{
+						"words": [
+							"AÉREA",
+							"RADAR",
+							"ROTOR",
+							"VOLADO"
+						],
+						"apparentCategory": "Aviación",
+						"whyRejected": "VOLADO no es un término propio de aviación y la asociación es vaga; además, dejaría a KAYAK sin grupo."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "PALOMAZO",
+						"reason": "Mexicanismo (actuación musical improvisada); común en México, poco conocido en otros países."
+					},
+					{
+						"word": "VOLADO",
+						"reason": "El sentido de lanzar una moneda al aire es propio de México; en otros países se dice 'cara o cruz', 'cara o sello', etc."
+					}
+				],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Partición única: AÉREA es la palabra puente entre 'Fuerza ___' y los palíndromos. El palíndromo AÉREA exige ignorar la tilde, convención habitual en español. SANGRÍA es formato de párrafo más que de carácter, pero cabe en 'formato de texto'. El grupo 'Echarse un ___' depende del español mexicano."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Formato de texto en un documento",
+						"solverCategory": "Formato de texto en un procesador",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Fuerza ___",
+						"solverCategory": "Fuerza ___",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Aventarse un ___",
+						"solverCategory": "Echarse un ___ (México)",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Palíndromos: se leen igual al derecho y al revés",
+						"solverCategory": "Palíndromos",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "obscure-word",
+						"difficulty": "blue",
+						"words": [
+							"PALOMAZO"
+						],
+						"reason": "Mexicanismo (actuación musical improvisada); común en México, poco conocido en otros países."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "blue",
+						"words": [
+							"VOLADO"
+						],
+						"reason": "El sentido de lanzar una moneda al aire es propio de México; en otros países se dice 'cara o cruz', 'cara o sello', etc."
+					}
+				],
+				"solverConfidence": 0.96,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 931,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 5176
+				},
+				"costUsd": 0.06047,
+				"latencyMs": 8331,
+				"requestId": "6d43c7b7-8143-4bbb-9803-2d6152128a89",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 95,
+					"solutionUniqueness": 97,
+					"misdirectionQuality": 73,
+					"categoryOriginality": 72,
+					"difficultyProgression": 76,
+					"vocabularyAccessibility": 86
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "The partition is sound and unique. AÉREA is an excellent hinge: it completes \"fuerza aérea\" naturally, but it is the only available fourth palindrome, so CENTRÍFUGA, LABORAL, MOTRIZ and BRUTA are forced into green. All four groups are valid and worth keeping. \"Aventarse un volado / clavado / palomazo / tiro\" is natural Mexican Spanish and the freshest set on the board. Ignoring the accent in AÉREA is the normal convention for Spanish palindromes.\n\nWeaknesses for the hard tier:\n1) Purple is easy to spot. KAYAK, RADAR and ROTOR are the textbook palindromes, and seeing them together gives the mechanic away. If you revise, replace one or two with less emblematic palindromes that also have a strong surface meaning tied to another group (for example \"Reconocer\", \"Salas\", \"Oso\", \"Somos\"), and recheck uniqueness.\n2) Yellow has little interference. NEGRITA, CURSIVA, SUBRAYADO and SANGRÍA have no real competitor on the board, so the group falls immediately. A word elsewhere that plausibly reads as text formatting would help.\n3) Several declared decoys are weak. The -ADO trio, the machines set and the aviation set with VOLADO are loose associations. The working misdirections are the five candidates for \"Fuerza ___\" and the sports trio KAYAK, CLAVADO, TIRO. A second hinge word between blue and another group would spread the interference better.\n4) PALOMAZO and VOLADO are Mexican in this sense. They suit the Mexican register, but players elsewhere in Latin America may need elimination, so do not add more regionalisms.\n\nAny revision should be limited to the purple entries and one extra decoy for yellow. Leave green and blue as they are."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 95,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 73,
+					"categoryOriginality": 72,
+					"difficultyProgression": 76,
+					"vocabularyAccessibility": 86
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 85.4,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 16538,
+				"cacheReadInputTokens": 7796,
+				"cacheCreationInputTokens": 30804
+			},
+			"costUsd": 0.578776,
+			"latencyMs": 143716
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1955,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1266
+					},
+					"costUsd": 0.049725,
+					"latencyMs": 18957,
+					"requestId": "26f291e3-60ba-4641-a0fc-41b555f86d7d",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Están a un clic cuando escribes una tarea en la computadora."
+					},
+					{
+						"difficulty": "green",
+						"clue": "A todas les falta lo que exige un frasco bien cerrado, y ninguna es militar."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Di en voz alta cómo te animas a cada uno en México: el verbo se repite."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Recórrelas desde la última letra: el viaje de regreso no cambia nada."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1955,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1266
+		},
+		"costUsd": 0.049725,
+		"latencyMs": 18957
+	}
+}
