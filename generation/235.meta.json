@@ -1,0 +1,571 @@
+{
+	"id": 235,
+	"createdAt": "2026-12-25T06:28:35.668Z",
+	"runId": "2026-12-25T06-26-17Z-hnpm",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 15732,
+			"cacheReadInputTokens": 8075,
+			"cacheCreationInputTokens": 22653
+		},
+		"costUsd": 0.497503,
+		"latencyMs": 138287
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T06:26:17.329Z",
+			"finishedAt": "2026-12-25T06:28:19.509Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 12261,
+					"cacheReadInputTokens": 3574,
+					"cacheCreationInputTokens": 20674
+				},
+				"costUsd": 0.411335,
+				"latencyMs": 106185,
+				"requestId": "1e7adedb-7cd4-47a6-a0f3-fa3f405b7658",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Rallar",
+					"Silbar",
+					"Moler",
+					"Volar",
+					"Fregar",
+					"Bajar",
+					"Morder",
+					"Cazar",
+					"Tararear",
+					"Grabar",
+					"Bailar",
+					"Jorobar",
+					"Cocer",
+					"Lamer",
+					"Fastidiar",
+					"Tumbar"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Se hacen con la boca",
+						"mechanic": "Conexión semántica",
+						"words": [
+							"Silbar",
+							"Tararear",
+							"Morder",
+							"Lamer"
+						],
+						"explanation": "Las cuatro son acciones que se hacen con la boca: silbar y tararear producen sonido; morder y lamer, no."
+					},
+					{
+						"difficulty": "green",
+						"category": "Dar lata a alguien",
+						"mechanic": "Sinónimos coloquiales con significados secundarios",
+						"words": [
+							"Moler",
+							"Fregar",
+							"Jorobar",
+							"Fastidiar"
+						],
+						"explanation": "Los cuatro significan molestar: «¡ya deja de moler!», «¡cómo friegas!», «¡no me jorobes!», «¡no me fastidies!»."
+					},
+					{
+						"difficulty": "blue",
+						"category": "En México también significan «robar»",
+						"mechanic": "Significado coloquial inesperado de verbos comunes",
+						"words": [
+							"Volar",
+							"Bajar",
+							"Bailar",
+							"Tumbar"
+						],
+						"explanation": "Me volaron la cartera, me bajaron el celular, me bailaron quinientos pesos, me tumbaron la lana: en todos los casos, me robaron."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Suenan igual que otro verbo",
+						"mechanic": "Homófonos en el español de México",
+						"words": [
+							"Cocer",
+							"Cazar",
+							"Rallar",
+							"Grabar"
+						],
+						"explanation": "Al oído no se distinguen de otro verbo que se escribe distinto: cocer y coser, cazar y casar, rallar y rayar, grabar y gravar."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Lo que haces con una canción",
+						"words": [
+							"Silbar",
+							"Tararear",
+							"Bailar",
+							"Grabar"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro acciones van perfecto con una canción, pero pertenecen a tres grupos distintos. Elegirlas deja incompletos el amarillo, el azul y el morado."
+					},
+					{
+						"apparentCategory": "Pasos de una receta",
+						"words": [
+							"Moler",
+							"Rallar",
+							"Cocer"
+						],
+						"type": "near-miss",
+						"explanation": "Se antoja buscar un cuarto paso, como picar o freír, pero no está. Fregar ronda la cocina, aunque es para los trastes y no para la receta."
+					},
+					{
+						"apparentCategory": "Lo que hace un gato",
+						"words": [
+							"Cazar",
+							"Morder",
+							"Lamer"
+						],
+						"type": "near-miss",
+						"explanation": "Parecen acciones de un felino, pero faltan maullar, arañar o ronronear. Cazar está aquí por cómo suena."
+					},
+					{
+						"apparentCategory": "Su única vocal es la A",
+						"words": [
+							"Bajar",
+							"Cazar",
+							"Rallar",
+							"Grabar"
+						],
+						"type": "false-group",
+						"explanation": "Es un patrón de letras real que reúne exactamente a cuatro entradas, pero Bajar se necesita en el grupo de robar y Cocer se quedaría sin lugar."
+					},
+					{
+						"apparentCategory": "Verbos terminados en -ER",
+						"words": [
+							"Moler",
+							"Morder",
+							"Cocer",
+							"Lamer"
+						],
+						"type": "false-group",
+						"explanation": "Son los únicos cuatro verbos en -ER del tablero, pero vienen de tres grupos distintos y separarlos así impide completar los demás."
+					},
+					{
+						"apparentCategory": "Música o robo",
+						"words": [
+							"Bailar"
+						],
+						"type": "ambiguous",
+						"explanation": "Sugiere música y fiesta, pero «me bailaron la cartera» lo lleva al grupo de robar."
+					},
+					{
+						"apparentCategory": "Música u homófonos",
+						"words": [
+							"Grabar"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece ir con las acciones de una canción, pero lo que cuenta es que suena igual que gravar."
+					},
+					{
+						"apparentCategory": "Cocina o molestia",
+						"words": [
+							"Moler"
+						],
+						"type": "ambiguous",
+						"explanation": "Se muelen el café y el chile, pero también se muele a la gente con insistencia."
+					},
+					{
+						"apparentCategory": "Limpieza, molestia o robo",
+						"words": [
+							"Fregar"
+						],
+						"type": "ambiguous",
+						"explanation": "Se friegan los trastes y se friega al prójimo. En el habla coloquial también puede acercarse a robar, pero el grupo de molestar no se completa sin él."
+					},
+					{
+						"apparentCategory": "Música o acciones de la boca",
+						"words": [
+							"Silbar"
+						],
+						"type": "ambiguous",
+						"explanation": "Se puede silbar una canción, pero su grupo reúne acciones de la boca, sean musicales o no."
+					},
+					{
+						"apparentCategory": "Preparar comida",
+						"words": [
+							"Cocer"
+						],
+						"type": "reinterpretation",
+						"explanation": "Se lee como verbo de cocina, pero hay que escucharlo: suena igual que coser, el de la aguja y el hilo."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "Las 16 entradas son infinitivos, así que la forma gramatical no delata ningún grupo. La canción cruza amarillo, azul y morado; la cocina cruza verde y morado. Los homófonos valen con la pronunciación mexicana y latinoamericana (seseo y yeísmo), y en los cuatro casos la pareja también es un verbo. Ninguna otra entrada tiene un verbo homófono. Fregar puede usarse coloquialmente como robar, pero solo hay cuatro verbos que signifiquen molestar, por lo que debe quedarse en el verde y el azul se resuelve con Volar, Bajar, Bailar y Tumbar. Se probaron como alternativas los grupos de la canción, la cocina, el gato, la vocal única y la terminación -ER: ninguno permite una partición completa."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:196:1",
+			"board": [
+				"Bailar",
+				"Lamer",
+				"Rallar",
+				"Silbar",
+				"Jorobar",
+				"Tararear",
+				"Cocer",
+				"Morder",
+				"Cazar",
+				"Volar",
+				"Fregar",
+				"Moler",
+				"Bajar",
+				"Fastidiar",
+				"Grabar",
+				"Tumbar"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2010,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 737
+				},
+				"costUsd": 0.046515,
+				"latencyMs": 15944,
+				"requestId": "3c02bbcf-d144-4ebe-8b74-3d07af1157da",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"JOROBAR",
+							"FREGAR",
+							"MOLER",
+							"FASTIDIAR"
+						],
+						"category": "Molestar, dar lata",
+						"explanation": "Los cuatro son sinónimos coloquiales de molestar o importunar a alguien.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"LAMER",
+							"SILBAR",
+							"TARAREAR",
+							"MORDER"
+						],
+						"category": "Acciones que se hacen con la boca",
+						"explanation": "Son acciones realizadas con la boca, los labios, la lengua o los dientes.",
+						"confidence": 0.94,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"RALLAR",
+							"COCER",
+							"CAZAR",
+							"GRABAR"
+						],
+						"category": "Verbos con homófono (en español latinoamericano)",
+						"explanation": "Suenan igual que otro verbo de distinta grafía: rallar/rayar, cocer/coser, cazar/casar, grabar/gravar.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"BAILAR",
+							"VOLAR",
+							"BAJAR",
+							"TUMBAR"
+						],
+						"category": "Robar, en lenguaje coloquial mexicano",
+						"explanation": "Todos pueden significar robar o quitar algo: 'me bailaron / volaron / bajaron / tumbaron la cartera'.",
+						"confidence": 0.93,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.95,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"BAILAR",
+							"SILBAR",
+							"TARAREAR",
+							"GRABAR"
+						],
+						"apparentCategory": "Música",
+						"whyRejected": "GRABAR se necesita para los homófonos y BAILAR para 'robar'; sin SILBAR ni TARAREAR no se completa el grupo de la boca."
+					},
+					{
+						"words": [
+							"SILBAR",
+							"JOROBAR",
+							"GRABAR",
+							"TUMBAR"
+						],
+						"apparentCategory": "Terminan en 'BAR'",
+						"whyRejected": "Son exactamente cuatro, pero al separarlos quedan incompletos los homófonos (RALLAR, COCER, CAZAR) y los sinónimos de molestar (FREGAR, MOLER, FASTIDIAR)."
+					},
+					{
+						"words": [
+							"RALLAR",
+							"COCER",
+							"MOLER",
+							"FREGAR"
+						],
+						"apparentCategory": "Tareas de cocina",
+						"whyRejected": "RALLAR y COCER son necesarios como homófonos; MOLER y FREGAR, como sinónimos de molestar."
+					},
+					{
+						"words": [
+							"VOLAR",
+							"CAZAR",
+							"MORDER",
+							"LAMER"
+						],
+						"apparentCategory": "Acciones de animales",
+						"whyRejected": "Regla vaga; CAZAR hace falta en los homófonos y VOLAR en 'robar'."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "COCER/coser y CAZAR/casar solo son homófonos con seseo, y RALLAR/rayar con yeísmo: válido en casi toda Latinoamérica. BAILAR y TUMBAR como 'robar' son usos regionales, sobre todo mexicanos, y pueden costar a jugadores de otros países. FREGAR también podría rozar 'robar', pero su sentido claro aquí es molestar."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "green",
+						"category": "Dar lata a alguien",
+						"solverCategory": "Molestar, dar lata",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Se hacen con la boca",
+						"solverCategory": "Acciones que se hacen con la boca",
+						"solverConfidence": 0.94,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Suenan igual que otro verbo",
+						"solverCategory": "Verbos con homófono (en español latinoamericano)",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "blue",
+						"category": "En México también significan «robar»",
+						"solverCategory": "Robar, en lenguaje coloquial mexicano",
+						"solverConfidence": 0.93,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.95,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 14271,
+				"cacheReadInputTokens": 5628,
+				"cacheCreationInputTokens": 21411
+			},
+			"costUsd": 0.45785,
+			"latencyMs": 122129
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1461,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1242
+					},
+					"costUsd": 0.039653,
+					"latencyMs": 16158,
+					"requestId": "64e9b0e9-9efd-4b8c-939a-e3b8bf53b9c4",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Con la anestesia del dentista, qué difícil hacer cualquiera de las cuatro."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Usas estos verbos para reclamarle a quien ya te colmó la paciencia."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Cuando a tu cartera le pasa algo así en el metro, despídete de ella."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Díctalas sin dar contexto y más de uno escribirá otra acción."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1461,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1242
+		},
+		"costUsd": 0.039653,
+		"latencyMs": 16158
+	}
+}

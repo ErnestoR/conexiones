@@ -1,0 +1,675 @@
+{
+	"id": 224,
+	"createdAt": "2026-12-25T07:05:10.392Z",
+	"runId": "2026-12-25T07-02-07Z-zufa",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 88.1,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 20085,
+			"cacheReadInputTokens": 10243,
+			"cacheCreationInputTokens": 53353
+		},
+		"costUsd": 0.830605,
+		"latencyMs": 182576
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T07:02:07.735Z",
+			"finishedAt": "2026-12-25T07:04:53.806Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 14987,
+					"cacheReadInputTokens": 3574,
+					"cacheCreationInputTokens": 45680
+				},
+				"costUsd": 0.665903,
+				"latencyMs": 136842,
+				"requestId": "7863fe0c-af0a-46bd-b58e-9e6d7fdbc304",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Huesuda",
+					"Macana",
+					"Esbelta",
+					"Jura",
+					"Raquítica",
+					"Tamarindo",
+					"Parca",
+					"Carpeta",
+					"Chota",
+					"Flaca",
+					"Cacerola",
+					"Delgada",
+					"Guadaña",
+					"Tira",
+					"Escuálida",
+					"Pelona"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Así es quien tiene pocas carnes",
+						"mechanic": "Conexión semántica: adjetivos con significado cercano",
+						"words": [
+							"Delgada",
+							"Esbelta",
+							"Escuálida",
+							"Raquítica"
+						],
+						"explanation": "Las cuatro describen a alguien de poco peso, del elogio (esbelta) a la preocupación (raquítica). Flaca y Huesuda también cabrían, pero hacen falta en otro grupo."
+					},
+					{
+						"difficulty": "green",
+						"category": "Apodos mexicanos de la Muerte",
+						"mechanic": "Referencia cultural: adjetivos comunes que funcionan como nombre propio",
+						"words": [
+							"Flaca",
+							"Huesuda",
+							"Parca",
+							"Pelona"
+						],
+						"explanation": "En México, a la Muerte se le dice la Flaca, la Huesuda, la Parca o la Pelona."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Policías, en jerga mexicana",
+						"mechanic": "Lenguaje coloquial: segundo significado de palabras comunes",
+						"words": [
+							"Chota",
+							"Jura",
+							"Tamarindo",
+							"Tira"
+						],
+						"explanation": "«¡Ahí viene la chota!», o la tira, o la jura. A los policías de tránsito se les apodó tamarindos por el color café de su uniforme."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Súmales ZO y aparece otra palabra",
+						"mechanic": "Transformación estructural: agregar las letras ZO al final, sin cambiar nada más",
+						"words": [
+							"Cacerola",
+							"Carpeta",
+							"Guadaña",
+							"Macana"
+						],
+						"explanation": "Cacerolazo (protesta a golpe de cazuelas), carpetazo (dar por cerrado un asunto), guadañazo (golpe de guadaña) y macanazo (golpe de macana)."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "La Muerte y lo que lleva en la mano",
+						"words": [
+							"Parca",
+							"Pelona",
+							"Huesuda"
+						],
+						"type": "near-miss",
+						"explanation": "Tras ver a estas tres, Guadaña parece la cuarta natural, pero es su herramienta y no un apodo. La cuarta es Flaca, escondida entre los adjetivos de delgadez."
+					},
+					{
+						"apparentCategory": "La policía y su equipo",
+						"words": [
+							"Tira",
+							"Chota",
+							"Jura"
+						],
+						"type": "near-miss",
+						"explanation": "Macana se ofrece como cuarta, pero es un objeto que hace falta en el grupo morado. La que falta es Tamarindo, que parece simple comida."
+					},
+					{
+						"apparentCategory": "Muy delgada",
+						"words": [
+							"Flaca",
+							"Huesuda",
+							"Esbelta",
+							"Escuálida"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro describen a alguien delgado, pero usar Flaca o Huesuda aquí deja a la Muerte sin sus cuatro apodos."
+					},
+					{
+						"apparentCategory": "La Muerte con su guadaña",
+						"words": [
+							"Parca",
+							"Pelona",
+							"Huesuda",
+							"Guadaña"
+						],
+						"type": "false-group",
+						"explanation": "Es una imagen muy reconocible, pero sin Guadaña el grupo morado se queda con tres palabras."
+					},
+					{
+						"apparentCategory": "Cosas de policías",
+						"words": [
+							"Tira",
+							"Chota",
+							"Jura",
+							"Macana"
+						],
+						"type": "false-group",
+						"explanation": "Macana pertenece al mundo policiaco, pero al elegirla Tamarindo queda sin grupo y el morado queda incompleto."
+					},
+					{
+						"apparentCategory": "Rasgos físicos de una persona",
+						"words": [
+							"Pelona",
+							"Flaca",
+							"Huesuda",
+							"Delgada"
+						],
+						"type": "red-herring",
+						"explanation": "Todas describen el aspecto de alguien, pero mezclan los apodos de la Muerte con los adjetivos de delgadez."
+					},
+					{
+						"apparentCategory": "En la comandancia",
+						"words": [
+							"Chota",
+							"Macana",
+							"Carpeta"
+						],
+						"type": "red-herring",
+						"explanation": "La carpeta de investigación y la macana sugieren una escena policiaca que cruza los grupos azul y morado."
+					},
+					{
+						"apparentCategory": "Delgadez o apodo de la Muerte",
+						"words": [
+							"Flaca"
+						],
+						"type": "ambiguous",
+						"explanation": "Es el sinónimo más común de delgada, pero también un apodo de la Muerte."
+					},
+					{
+						"apparentCategory": "Delgadez o apodo de la Muerte",
+						"words": [
+							"Huesuda"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede describir a alguien a quien se le marcan los huesos o nombrar a la Muerte."
+					},
+					{
+						"apparentCategory": "Policía o palabra que admite ZO",
+						"words": [
+							"Macana"
+						],
+						"type": "ambiguous",
+						"explanation": "Remite al policía que la porta, pero aquí importa que se convierte en macanazo."
+					},
+					{
+						"apparentCategory": "Muerte o palabra que admite ZO",
+						"words": [
+							"Guadaña"
+						],
+						"type": "ambiguous",
+						"explanation": "Es el atributo clásico de la Muerte, pero aquí importa que se convierte en guadañazo."
+					},
+					{
+						"apparentCategory": "Comida o policía",
+						"words": [
+							"Tamarindo"
+						],
+						"type": "ambiguous",
+						"explanation": "Junto a Cacerola sugiere la cocina, pero también fue el apodo de los policías de tránsito."
+					},
+					{
+						"apparentCategory": "Objeto de oficina",
+						"words": [
+							"Carpeta"
+						],
+						"type": "reinterpretation",
+						"explanation": "Hay que dejar de verla como objeto y leerla como el inicio de carpetazo."
+					},
+					{
+						"apparentCategory": "Utensilio de cocina",
+						"words": [
+							"Cacerola"
+						],
+						"type": "reinterpretation",
+						"explanation": "No importa lo que se guisa en ella, sino la palabra que forma al sumarle ZO: cacerolazo."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "La solución se apoya en restricciones cruzadas. Hay seis palabras para la delgadez, pero la Muerte solo tiene cuatro apodos posibles, así que Flaca y Huesuda quedan obligadas. Guadaña y Macana atraen hacia la Muerte y la policía, pero solo cuatro entradas forman otra palabra de uso real al sumarles ZO, y ambas son indispensables. Tamarindo es la entrada azul menos evidente: es un apodo tradicional de los policías de tránsito, y no encaja en ningún otro grupo. Se probaron los intercambios entre grupos y todos dejan alguno incompleto."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:206:1",
+			"board": [
+				"Huesuda",
+				"Parca",
+				"Jura",
+				"Tamarindo",
+				"Cacerola",
+				"Raquítica",
+				"Pelona",
+				"Escuálida",
+				"Chota",
+				"Tira",
+				"Flaca",
+				"Macana",
+				"Carpeta",
+				"Delgada",
+				"Guadaña",
+				"Esbelta"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2110,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 745
+				},
+				"costUsd": 0.048579,
+				"latencyMs": 16401,
+				"requestId": "867b01a7-1659-4d41-a730-a70fb6d38011",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"RAQUÍTICA",
+							"ESCUÁLIDA",
+							"DELGADA",
+							"ESBELTA"
+						],
+						"category": "Adjetivos para una mujer de poco peso",
+						"explanation": "Los cuatro adjetivos describen un cuerpo delgado, con matices que van de lo elogioso (esbelta) a lo enfermizo (raquítica, escuálida).",
+						"confidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"HUESUDA",
+							"PARCA",
+							"PELONA",
+							"FLACA"
+						],
+						"category": "Apodos de la Muerte",
+						"explanation": "En México se llama a la Muerte la Huesuda, la Parca, la Pelona y la Flaca.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"JURA",
+							"TAMARINDO",
+							"CHOTA",
+							"TIRA"
+						],
+						"category": "Nombres coloquiales de la policía en México",
+						"explanation": "La jura, la chota y la tira son la policía; tamarindo era el agente de tránsito, por el color café de su uniforme.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"CACEROLA",
+							"MACANA",
+							"CARPETA",
+							"GUADAÑA"
+						],
+						"category": "Palabras que forman otra con el sufijo -AZO",
+						"explanation": "Cacerolazo, macanazo, carpetazo y guadañazo: golpe o acción hecha con el objeto.",
+						"confidence": 0.92,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.95,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"FLACA",
+							"HUESUDA",
+							"DELGADA",
+							"ESBELTA",
+							"RAQUÍTICA",
+							"ESCUÁLIDA"
+						],
+						"apparentCategory": "Mujer delgada",
+						"whyRejected": "Hay seis candidatas. FLACA y HUESUDA son necesarias para completar los apodos de la Muerte junto con PARCA y PELONA."
+					},
+					{
+						"words": [
+							"GUADAÑA",
+							"PARCA",
+							"HUESUDA",
+							"PELONA",
+							"FLACA"
+						],
+						"apparentCategory": "La Muerte",
+						"whyRejected": "GUADAÑA es el atributo de la Muerte, no un apodo, y se necesita para el grupo de -AZO."
+					},
+					{
+						"words": [
+							"MACANA",
+							"JURA",
+							"CHOTA",
+							"TIRA",
+							"TAMARINDO"
+						],
+						"apparentCategory": "Policía",
+						"whyRejected": "MACANA es el arma del policía, no un nombre para él, y forma macanazo."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "TAMARINDO",
+						"reason": "Como apodo del agente de tránsito es mexicano y algo anticuado; los jóvenes y los hablantes de otros países pueden no conocerlo."
+					},
+					{
+						"word": "JURA",
+						"reason": "Como nombre de la policía es jerga regional, poco conocida fuera de México y algunas zonas cercanas."
+					}
+				],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"GUADAÑA"
+						],
+						"reason": "Guadañazo es una formación válida, pero bastante menos común que cacerolazo, macanazo o carpetazo."
+					}
+				],
+				"invalidCategories": [],
+				"notes": "La partición parece única: PARCA y PELONA obligan a usar HUESUDA y FLACA como apodos de la Muerte. Detalle menor: TAMARINDO designa a un agente de tránsito, mientras que JURA, CHOTA y TIRA designan a la policía en general. El sufijo -azo tampoco tiene el mismo sentido en los cuatro casos: cacerolazo es una protesta y carpetazo suele usarse en «dar carpetazo»."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Así es quien tiene pocas carnes",
+						"solverCategory": "Adjetivos para una mujer de poco peso",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Apodos mexicanos de la Muerte",
+						"solverCategory": "Apodos de la Muerte",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Policías, en jerga mexicana",
+						"solverCategory": "Nombres coloquiales de la policía en México",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Súmales ZO y aparece otra palabra",
+						"solverCategory": "Palabras que forman otra con el sufijo -AZO",
+						"solverConfidence": 0.92,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "purple",
+						"words": [
+							"GUADAÑA"
+						],
+						"reason": "Guadañazo es una formación válida, pero bastante menos común que cacerolazo, macanazo o carpetazo."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "blue",
+						"words": [
+							"TAMARINDO"
+						],
+						"reason": "Como apodo del agente de tránsito es mexicano y algo anticuado; los jóvenes y los hablantes de otros países pueden no conocerlo."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "blue",
+						"words": [
+							"JURA"
+						],
+						"reason": "Como nombre de la policía es jerga regional, poco conocida fuera de México y algunas zonas cercanas."
+					}
+				],
+				"solverConfidence": 0.95,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1365,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 5582
+				},
+				"costUsd": 0.072398,
+				"latencyMs": 12749,
+				"requestId": "ac54daab-3914-41a1-bf72-a4508e8bd975",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 91,
+					"solutionUniqueness": 96,
+					"misdirectionQuality": 86,
+					"categoryOriginality": 77,
+					"difficultyProgression": 82,
+					"vocabularyAccessibility": 84
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "All four groups are sound and can be kept.\n\nUniqueness: \"Parca\" and \"Pelona\" fit only the Death group, which forces \"Flaca\" and \"Huesuda\" out of the six thinness adjectives. \"Tamarindo\" fits only the police group, so \"Macana\" cannot replace any police word. \"Guadaña\" and \"Macana\" are both needed to complete the ZO group.\n\nMisdirection: this is the puzzle's main strength. \"Guadaña\" pulls toward Death, \"Macana\" toward the police, and \"Flaca\"/\"Huesuda\" toward thinness, so interference reaches all four groups.\n\nPurple: the transformation is consistent, since adding ZO without other changes gives \"cacerolazo\", \"carpetazo\", \"guadañazo\" and \"macanazo\". \"Guadañazo\" is the least common but is transparent and correctly formed; keep it, because \"Guadaña\" is an essential decoy. The weakness is that all four rely on the ordinary suffix -azo, so the group is more a familiar derivation than a surprising wordplay. The blind solver found it with high confidence, which puts it slightly below the ceiling of the hard tier.\n\nBlue: \"Tamarindo\" is dated and refers specifically to traffic police, while \"Chota\", \"Jura\" and \"Tira\" mean the police in general. The explanation already says so, and the category label is broad enough to cover it. \"Jura\" and \"Tamarindo\" are Mexican slang that may be unfamiliar elsewhere in Latin America, but the words themselves are common and the category is explicitly Mexican.\n\nOptional polish: in the green mechanic, do not describe all four as common adjectives becoming names, because \"Parca\" as Death comes from the mythological Parcas. If you revise for more difficulty, change only the purple mechanic, and keep \"Guadaña\" and \"Macana\" as cross-group decoys."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 91,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 86,
+					"categoryOriginality": 77,
+					"difficultyProgression": 82,
+					"vocabularyAccessibility": 84
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 88.1,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 18462,
+				"cacheReadInputTokens": 7796,
+				"cacheCreationInputTokens": 52007
+			},
+			"costUsd": 0.78688,
+			"latencyMs": 165992
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1623,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1346
+					},
+					"costUsd": 0.043725,
+					"latencyMs": 16584,
+					"requestId": "544e2957-86d1-4ff2-9101-800604fa58f2",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Van del piropo al susto de la abuela, y ninguna se usa como apodo."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Nombres de confianza para alguien que, tarde o temprano, nos visita a todos."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Si en la calle avisan que ahí viene, hasta el más acelerado se porta bien."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Les falta un pedacito al final para sonar a trancazo."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1623,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1346
+		},
+		"costUsd": 0.043725,
+		"latencyMs": 16584
+	}
+}

@@ -1,0 +1,567 @@
+{
+	"id": 250,
+	"createdAt": "2026-12-25T06:59:44.909Z",
+	"runId": "2026-12-25T06-57-38Z-qawp",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 14541,
+			"cacheReadInputTokens": 8075,
+			"cacheCreationInputTokens": 30433
+		},
+		"costUsd": 0.535923,
+		"latencyMs": 126241
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T06:57:38.608Z",
+			"finishedAt": "2026-12-25T06:59:27.861Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 11467,
+					"cacheReadInputTokens": 3574,
+					"cacheCreationInputTokens": 28446
+				},
+				"costUsd": 0.457631,
+				"latencyMs": 98618,
+				"requestId": "2e585a50-c143-4816-a230-91c99473ebf2",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Ciento",
+					"Dólar",
+					"Capaz",
+					"Operativo",
+					"Pistola",
+					"Quizá",
+					"Nervioso",
+					"Supuesto",
+					"Decimal",
+					"Nada",
+					"Inflación",
+					"Chance",
+					"Adrenalina",
+					"A lo mejor",
+					"Inmune",
+					"Poco"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "«Tal vez», dicho de otro modo",
+						"mechanic": "Sinónimos coloquiales, con palabras que tienen otro significado más visible",
+						"words": [
+							"Quizá",
+							"Chance",
+							"Capaz",
+							"A lo mejor"
+						],
+						"explanation": "Las cuatro expresan posibilidad: «quizá llueve», «chance y llueve», «capaz que llueve», «a lo mejor llueve»."
+					},
+					{
+						"difficulty": "green",
+						"category": "Sistema ___",
+						"mechanic": "Palabras que completan una expresión después de una palabra faltante",
+						"words": [
+							"Operativo",
+							"Decimal",
+							"Nervioso",
+							"Inmune"
+						],
+						"explanation": "Sistema operativo, sistema decimal, sistema nervioso y sistema inmune."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Se disparan (y no siempre con gatillo)",
+						"mechanic": "Sentido literal y sentidos figurados de un mismo verbo",
+						"words": [
+							"Pistola",
+							"Adrenalina",
+							"Inflación",
+							"Dólar"
+						],
+						"explanation": "Se dispara una pistola, pero también se disparan la adrenalina con un susto, la inflación cuando suben los precios y el dólar cuando se encarece de golpe."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Por ___ (frases hechas)",
+						"mechanic": "Reinterpretación: cantidades y adjetivos que forman una locución con una preposición",
+						"words": [
+							"Supuesto",
+							"Ciento",
+							"Nada",
+							"Poco"
+						],
+						"explanation": "Por supuesto (claro que sí), por ciento (%), por nada (respuesta a «gracias») y por poco (casi)."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "En un reporte financiero",
+						"words": [
+							"Inflación",
+							"Dólar",
+							"Ciento",
+							"Decimal"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro caben en una nota de economía llena de cifras, pero elegirlas desarma tres grupos: Inflación y Dólar se disparan, Ciento va con «por» y Decimal va con «sistema»."
+					},
+					{
+						"apparentCategory": "Números y cantidades",
+						"words": [
+							"Ciento",
+							"Nada",
+							"Poco",
+							"Decimal"
+						],
+						"type": "false-group",
+						"explanation": "Parecen hablar de cuánto hay, pero Decimal completa «sistema ___». El cuarto lugar es de Supuesto, que no tiene nada de cantidad."
+					},
+					{
+						"apparentCategory": "En la nota policiaca",
+						"words": [
+							"Operativo",
+							"Pistola",
+							"Supuesto"
+						],
+						"type": "near-miss",
+						"explanation": "Un operativo, una pistola y un supuesto culpable arman la noticia, pero falta una cuarta palabra clara y cada una pertenece a un grupo distinto."
+					},
+					{
+						"apparentCategory": "Cómo es o cómo está una persona",
+						"words": [
+							"Capaz",
+							"Nervioso",
+							"Inmune"
+						],
+						"type": "near-miss",
+						"explanation": "Son tres adjetivos que describen a alguien, pero no hay un cuarto: Capaz funciona aquí como «tal vez» y los otros dos completan «sistema ___»."
+					},
+					{
+						"apparentCategory": "Reacciones y defensas del cuerpo",
+						"words": [
+							"Adrenalina",
+							"Nervioso",
+							"Inmune"
+						],
+						"type": "near-miss",
+						"explanation": "Remiten al cuerpo humano, pero falta la cuarta: la adrenalina se dispara, mientras que Nervioso e Inmune completan «sistema ___»."
+					},
+					{
+						"apparentCategory": "Adjetivo de persona o expresión de duda",
+						"words": [
+							"Capaz"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede describir a alguien competente o significar «tal vez», como en «capaz que no viene»."
+					},
+					{
+						"apparentCategory": "Acción policiaca o tipo de sistema",
+						"words": [
+							"Operativo"
+						],
+						"type": "ambiguous",
+						"explanation": "Como sustantivo es un despliegue de la policía; como adjetivo acompaña a «sistema»."
+					},
+					{
+						"apparentCategory": "Números o tipo de sistema",
+						"words": [
+							"Decimal"
+						],
+						"type": "ambiguous",
+						"explanation": "Encaja con las cifras y las cantidades, pero se necesita para completar «sistema decimal»."
+					},
+					{
+						"apparentCategory": "Algo sin confirmar o frase con «por»",
+						"words": [
+							"Supuesto"
+						],
+						"type": "ambiguous",
+						"explanation": "Sugiere algo dudoso, cercano a «tal vez», pero con «por» expresa justo lo contrario: seguridad."
+					},
+					{
+						"apparentCategory": "Oportunidad o posibilidad",
+						"words": [
+							"Chance"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser una oportunidad («dame chance») o una forma de decir «tal vez» («chance y sí voy»)."
+					},
+					{
+						"apparentCategory": "Cantidad, verbo nadar o respuesta de cortesía",
+						"words": [
+							"Nada"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece una cantidad o una forma del verbo nadar, pero hay que leerla dentro de «por nada», la respuesta a «gracias»."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "Las 16 entradas son únicas y ninguna aparece en la lista de palabras usadas. El grupo amarillo se apoya en Quizá y A lo mejor, que son inequívocas; Chance y Capaz exigen notar su uso coloquial. El señuelo principal es el de las cifras: Ciento, Nada, Poco y Decimal parecen un grupo, pero Decimal es indispensable para «sistema ___» y Supuesto solo cabe en «por ___». Tampoco funciona el grupo financiero, porque deja a Pistola y Adrenalina sin compañeras. Se probaron agrupaciones de economía, policía, cuerpo humano, adjetivos y cantidades, y ninguna permite completar las otras tres. Todas las expresiones son de uso común en México."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:205:1",
+			"board": [
+				"Quizá",
+				"Decimal",
+				"Dólar",
+				"Nada",
+				"Poco",
+				"Adrenalina",
+				"Inmune",
+				"Operativo",
+				"Ciento",
+				"Capaz",
+				"Pistola",
+				"Chance",
+				"Inflación",
+				"Nervioso",
+				"Supuesto",
+				"A lo mejor"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1402,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 752
+				},
+				"costUsd": 0.034475,
+				"latencyMs": 10576,
+				"requestId": "41ee28bb-659e-41b8-ad83-284699c53d23",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"QUIZÁ",
+							"CAPAZ",
+							"CHANCE",
+							"A LO MEJOR"
+						],
+						"category": "Formas de decir «tal vez»",
+						"explanation": "Las cuatro expresan posibilidad o duda; «capaz» y «chance» son usos coloquiales en México y Latinoamérica.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"DECIMAL",
+							"INMUNE",
+							"OPERATIVO",
+							"NERVIOSO"
+						],
+						"category": "Sistema ___",
+						"explanation": "Sistema decimal, sistema inmune, sistema operativo y sistema nervioso.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"NADA",
+							"POCO",
+							"CIENTO",
+							"SUPUESTO"
+						],
+						"category": "Por ___",
+						"explanation": "Por nada, por poco, por ciento y por supuesto.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"DÓLAR",
+							"ADRENALINA",
+							"PISTOLA",
+							"INFLACIÓN"
+						],
+						"category": "Cosas que se disparan",
+						"explanation": "Una pistola se dispara literalmente; el dólar, la inflación y la adrenalina se disparan en sentido figurado, al subir de golpe.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"DÓLAR",
+							"INFLACIÓN",
+							"CIENTO",
+							"DECIMAL"
+						],
+						"apparentCategory": "Economía, números y porcentajes",
+						"whyRejected": "No hay una regla única: dos son términos económicos y dos numéricos. Además, CIENTO se necesita en «Por ___» y DECIMAL en «Sistema ___»."
+					},
+					{
+						"words": [
+							"NADA",
+							"POCO",
+							"CIENTO"
+						],
+						"apparentCategory": "Cantidades",
+						"whyRejected": "Falta una cuarta entrada clara; las tres encajan con SUPUESTO en «Por ___»."
+					},
+					{
+						"words": [
+							"ADRENALINA",
+							"NERVIOSO",
+							"INMUNE"
+						],
+						"apparentCategory": "Cuerpo humano y biología",
+						"whyRejected": "Solo hay tres y mezclan sustantivo y adjetivos; NERVIOSO e INMUNE completan «Sistema ___»."
+					},
+					{
+						"words": [
+							"PISTOLA",
+							"OPERATIVO",
+							"ADRENALINA"
+						],
+						"apparentCategory": "Acción policiaca",
+						"whyRejected": "Asociación vaga y sin cuarta entrada; OPERATIVO completa «Sistema ___»."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Partición única y limpia. «Capaz» y «chance» con el sentido de «tal vez» son coloquiales y su uso varía por país, pero resultan naturales en México. En el grupo de «se disparan», PISTOLA es el único sentido literal, lo que funciona como giro deliberado."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "«Tal vez», dicho de otro modo",
+						"solverCategory": "Formas de decir «tal vez»",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Sistema ___",
+						"solverCategory": "Sistema ___",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Por ___ (frases hechas)",
+						"solverCategory": "Por ___",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Se disparan (y no siempre con gatillo)",
+						"solverCategory": "Cosas que se disparan",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 12869,
+				"cacheReadInputTokens": 5628,
+				"cacheCreationInputTokens": 29198
+			},
+			"costUsd": 0.492106,
+			"latencyMs": 109194
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1672,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1235
+					},
+					"costUsd": 0.043817,
+					"latencyMs": 17047,
+					"requestId": "9087f406-e250-455e-9560-3fdf5567af4a",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Así contestas una invitación cuando no quieres comprometerte."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Les falta delante eso que siempre se cae cuando vas al banco."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Un mismo verbo hace tronar a una y subir de golpe a las demás."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Para pedir con cortesía usas dos palabras: la primera les falta a todas."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1672,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1235
+		},
+		"costUsd": 0.043817,
+		"latencyMs": 17047
+	}
+}

@@ -1,0 +1,110 @@
+{
+	"runId": "2026-12-25T07-14-49Z-6gys",
+	"pipelineVersion": "1.0.0",
+	"startedAt": "2026-12-25T07:14:49.874Z",
+	"finishedAt": "2026-12-25T07:17:55.187Z",
+	"dryRun": false,
+	"mock": false,
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": {
+			"text": "no single subject. This is an ordinary puzzle, so the four groups do not have to belong to one world; the rule about four corners of one subject does not apply. It is the revision of a finished puzzle. Keep these three groups with exactly these categories, colors and words:\n- yellow, \"Posiciones del cuerpo\": Agachado, Hincado, Parado, Sentado\n- green, \"Elogia de más para quedar bien\": Adulador, Arrastrado, Lambiscón, Zalamero\n- purple, \"El ___ de… (al título le falta el lugar)\": Barbero, Flautista, Jorobado, Mercader\nDesign only a new blue group of four new words, at the hard tier: a true double meaning, an idiom or an expression used in Mexico, and no letter trick. It must have nothing to do with clothes, trousers or skirts, and it must not be \"Lentes de ___\", \"Hoja de ___\", \"La ley de ___\", things with a lid, things with cells, videos, Greek myths or summer heat, because that day's other puzzles have those. Keep the traps alive: at least two or three of its words should also look like occupations (next to Barbero, Flautista and Mercader), like body positions, or like words for a flatterer, but none may truly satisfy another category. Test the four new words against the three kept categories, and the twelve kept words against the new one, so that there is exactly one solution. Keep every word cheerful or neutral.",
+			"theme": null,
+			"promptVersion": "v1",
+			"promptSha256": "89e2e62e7fa1550d5d1eb290d902642c0bef008808934f7358f926ab76ba84be"
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"batchSize": 1
+	},
+	"context": {
+		"existingPuzzleCount": 200,
+		"startingId": 210
+	},
+	"results": [
+		{
+			"id": 210,
+			"ok": true,
+			"date": "2026-12-20",
+			"attempts": 1,
+			"score": 90.6,
+			"status": "exact",
+			"costUsd": 0.764212,
+			"puzzlePath": "puzzles/210.json",
+			"metaPath": "generation/210.meta.json",
+			"rejectionReasons": []
+		}
+	],
+	"failures": [],
+	"totals": {
+		"accepted": 1,
+		"failed": 0,
+		"usage": {
+			"inputTokens": 10,
+			"outputTokens": 20773,
+			"cacheReadInputTokens": 13560,
+			"cacheCreationInputTokens": 43250
+		},
+		"costUsd": 0.764212,
+		"latencyMs": 185124
+	}
+}

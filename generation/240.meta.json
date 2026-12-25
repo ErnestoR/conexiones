@@ -1,0 +1,633 @@
+{
+	"id": 240,
+	"createdAt": "2026-12-25T07:08:16.723Z",
+	"runId": "2026-12-25T07-05-29Z-h4y8",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 89.1,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 19465,
+			"cacheReadInputTokens": 10243,
+			"cacheCreationInputTokens": 41283
+		},
+		"costUsd": 0.721645,
+		"latencyMs": 167341
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T07:05:29.323Z",
+			"finishedAt": "2026-12-25T07:07:58.503Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 12683,
+					"cacheReadInputTokens": 3574,
+					"cacheCreationInputTokens": 33973
+				},
+				"costUsd": 0.526167,
+				"latencyMs": 108995,
+				"requestId": "49c5465a-bbf3-4b5c-8c66-83cbe15757ee",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Templanza",
+					"Lupa",
+					"Calendario",
+					"Saldo",
+					"Dentadura",
+					"Enciclopedia",
+					"Paciencia",
+					"Calzador",
+					"Oráculo",
+					"Prudencia",
+					"Cuentagotas",
+					"Anteojos",
+					"Manzanitas",
+					"Fortaleza",
+					"Cartelera",
+					"Humildad"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Virtudes",
+						"mechanic": "Conexión semántica directa, con una quinta candidata que pertenece a otro grupo",
+						"words": [
+							"Prudencia",
+							"Templanza",
+							"Humildad",
+							"Paciencia"
+						],
+						"explanation": "Las cuatro son virtudes de una persona. Fortaleza también lo es, pero aquí se necesita como construcción."
+					},
+					{
+						"difficulty": "green",
+						"category": "Se consultan para salir de dudas",
+						"mechanic": "Objetos muy distintos que comparten una misma acción",
+						"words": [
+							"Oráculo",
+							"Saldo",
+							"Cartelera",
+							"Enciclopedia"
+						],
+						"explanation": "Se consulta el oráculo para conocer el destino, el saldo para saber cuánto dinero queda, la cartelera para elegir película y la enciclopedia para aprender un dato."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Con ___: objetos en frases hechas",
+						"mechanic": "Objetos que completan una expresión después de la palabra CON",
+						"words": [
+							"Calzador",
+							"Cuentagotas",
+							"Lupa",
+							"Manzanitas"
+						],
+						"explanation": "Algo entra con calzador (a la fuerza), se da con cuentagotas (muy poco a poco), se revisa con lupa (a detalle) y se explica con manzanitas (de la forma más sencilla)."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Pueden tener puente, cada uno a su modo",
+						"mechanic": "Distintos significados de una palabra oculta: PUENTE",
+						"words": [
+							"Fortaleza",
+							"Calendario",
+							"Anteojos",
+							"Dentadura"
+						],
+						"explanation": "La fortaleza tiene puente levadizo; el calendario, puentes de días de descanso; los anteojos, el puente que se apoya en la nariz; y la dentadura, un puente dental."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Virtudes cardinales",
+						"words": [
+							"Prudencia",
+							"Templanza",
+							"Fortaleza"
+						],
+						"type": "near-miss",
+						"explanation": "Son tres de las cuatro virtudes cardinales, pero falta Justicia. Además, Fortaleza va en el grupo del puente."
+					},
+					{
+						"apparentCategory": "Para leer la letra chiquita",
+						"words": [
+							"Lupa",
+							"Anteojos",
+							"Enciclopedia"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres evocan una tarde de lectura, pero no hay una cuarta y cada una pertenece a un grupo distinto."
+					},
+					{
+						"apparentCategory": "Cosas en el buró del abuelo",
+						"words": [
+							"Anteojos",
+							"Dentadura",
+							"Lupa",
+							"Cuentagotas"
+						],
+						"type": "false-group",
+						"explanation": "La escena es muy convincente, pero mezcla dos objetos con puente y dos objetos de frases con CON. Elegirla deja incompletos ambos grupos."
+					},
+					{
+						"apparentCategory": "Virtudes",
+						"words": [
+							"Fortaleza",
+							"Prudencia",
+							"Humildad",
+							"Paciencia"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro son virtudes, pero usar Fortaleza aquí deja a Templanza sin lugar y al grupo del puente con solo tres entradas."
+					},
+					{
+						"apparentCategory": "Se consultan",
+						"words": [
+							"Calendario",
+							"Cartelera",
+							"Saldo",
+							"Enciclopedia"
+						],
+						"type": "false-group",
+						"explanation": "El calendario también se consulta, pero entonces Oráculo queda sin grupo y falta una entrada con puente."
+					},
+					{
+						"apparentCategory": "Virtud o construcción",
+						"words": [
+							"Fortaleza"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece una virtud más, pero también es un edificio protegido, con su puente levadizo."
+					},
+					{
+						"apparentCategory": "Algo que se consulta o algo que tiene puentes",
+						"words": [
+							"Calendario"
+						],
+						"type": "ambiguous",
+						"explanation": "Se consulta para ver una fecha, pero también se revisa para descubrir los puentes del año."
+					},
+					{
+						"apparentCategory": "Objeto para ver mejor o parte de una frase",
+						"words": [
+							"Lupa"
+						],
+						"type": "ambiguous",
+						"explanation": "Hace pareja natural con Anteojos y con Enciclopedia, pero aquí completa «revisar con lupa»."
+					},
+					{
+						"apparentCategory": "Virtud o complemento de CON",
+						"words": [
+							"Paciencia"
+						],
+						"type": "ambiguous",
+						"explanation": "«Con paciencia» suena natural, pero la paciencia no es un objeto: su lugar está entre las virtudes."
+					},
+					{
+						"apparentCategory": "Cosa del abuelo o parte de una frase",
+						"words": [
+							"Calzador"
+						],
+						"type": "ambiguous",
+						"explanation": "Podría estar junto a la dentadura y los anteojos del abuelo, pero aquí completa «entrar con calzador»."
+					},
+					{
+						"apparentCategory": "Fruta en diminutivo",
+						"words": [
+							"Manzanitas"
+						],
+						"type": "reinterpretation",
+						"explanation": "No hay más fruta en el tablero: hay que leerla dentro de la expresión mexicana «explicar con manzanitas», que da la clave del grupo azul."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "El grupo morado fija la solución: solo Fortaleza, Calendario, Anteojos y Dentadura pueden tener un puente. Por eso Fortaleza no puede quedarse con las virtudes ni Calendario con lo que se consulta, aunque ambas encajen ahí. La palabra «objetos» del título azul deja fuera a «con paciencia» y «con prudencia». La escena del abuelo cruza los grupos azul y morado, y Manzanitas es la pieza que la rompe. No se encontró otra partición completa. Solo Lupa aparece en la lista de palabras ya usadas."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:205:1",
+			"board": [
+				"Prudencia",
+				"Saldo",
+				"Manzanitas",
+				"Anteojos",
+				"Dentadura",
+				"Cuentagotas",
+				"Enciclopedia",
+				"Oráculo",
+				"Calendario",
+				"Humildad",
+				"Calzador",
+				"Templanza",
+				"Lupa",
+				"Cartelera",
+				"Fortaleza",
+				"Paciencia"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 3621,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 769
+				},
+				"costUsd": 0.078991,
+				"latencyMs": 28825,
+				"requestId": "db1c7eeb-aacb-49a3-9f16-74017990fa43",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"PRUDENCIA",
+							"HUMILDAD",
+							"TEMPLANZA",
+							"PACIENCIA"
+						],
+						"category": "Virtudes",
+						"explanation": "Las cuatro son virtudes morales. FORTALEZA también lo es, pero se necesita en el grupo de los puentes.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"SALDO",
+							"ENCICLOPEDIA",
+							"ORÁCULO",
+							"CARTELERA"
+						],
+						"category": "Cosas que se consultan",
+						"explanation": "Se consulta el saldo, la enciclopedia, el oráculo y la cartelera. CALENDARIO también encaja, pero se necesita en el grupo de los puentes.",
+						"confidence": 0.94,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"MANZANITAS",
+							"CUENTAGOTAS",
+							"CALZADOR",
+							"LUPA"
+						],
+						"category": "Con ___ (locuciones figuradas de modo)",
+						"explanation": "Explicar con manzanitas, dar con cuentagotas, meter con calzador, mirar con lupa.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"ANTEOJOS",
+							"DENTADURA",
+							"FORTALEZA",
+							"CALENDARIO"
+						],
+						"category": "Cosas que pueden tener puente",
+						"explanation": "Puente de los anteojos (sobre la nariz), puente dental, puente levadizo de la fortaleza y puente (días feriados unidos al fin de semana) en el calendario.",
+						"confidence": 0.92,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.93,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"PRUDENCIA",
+							"TEMPLANZA",
+							"FORTALEZA"
+						],
+						"apparentCategory": "Virtudes cardinales",
+						"whyRejected": "Falta JUSTICIA en el tablero. El grupo es de virtudes en general, y FORTALEZA se usa en su sentido de construcción con puente levadizo."
+					},
+					{
+						"words": [
+							"ANTEOJOS",
+							"DENTADURA",
+							"LUPA",
+							"CALZADOR"
+						],
+						"apparentCategory": "Objetos asociados a los abuelos o ayudas para personas mayores",
+						"whyRejected": "Es una asociación vaga. LUPA y CALZADOR se necesitan con MANZANITAS y CUENTAGOTAS para completar «con ___»."
+					},
+					{
+						"words": [
+							"ENCICLOPEDIA",
+							"ORÁCULO",
+							"CARTELERA",
+							"CALENDARIO"
+						],
+						"apparentCategory": "Cosas que se consultan",
+						"whyRejected": "Hay cinco candidatas. SALDO no encaja en ningún otro grupo, mientras que CALENDARIO puede tener puentes."
+					},
+					{
+						"words": [
+							"ANTEOJOS",
+							"ORÁCULO",
+							"DENTADURA"
+						],
+						"apparentCategory": "Partes del cuerpo contenidas en la palabra (OJOS, CULO, DENT-)",
+						"whyRejected": "DENTADURA no contiene una parte del cuerpo completa en español y no hay una cuarta palabra clara."
+					},
+					{
+						"words": [
+							"PACIENCIA",
+							"HUMILDAD"
+						],
+						"apparentCategory": "Números ocultos (CIEN, MIL)",
+						"whyRejected": "Solo hay dos casos en el tablero."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"MANZANITAS"
+						],
+						"reason": "«Explicar con manzanitas» es natural en México, pero puede ser menos conocida en otros países de Latinoamérica."
+					}
+				],
+				"invalidCategories": [],
+				"notes": "Virtudes y cosas que se consultan tienen cinco candidatas cada una. La ambigüedad se resuelve con el grupo de «puente», que toma FORTALEZA y CALENDARIO. En ese grupo la relación varía: es una parte física en los anteojos y la fortaleza, una prótesis en la dentadura y un sentido figurado en el calendario. Aun así, la regla se sostiene."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Virtudes",
+						"solverCategory": "Virtudes",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Se consultan para salir de dudas",
+						"solverCategory": "Cosas que se consultan",
+						"solverConfidence": 0.94,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Con ___: objetos en frases hechas",
+						"solverCategory": "Con ___ (locuciones figuradas de modo)",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Pueden tener puente, cada uno a su modo",
+						"solverCategory": "Cosas que pueden tener puente",
+						"solverConfidence": 0.92,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "blue",
+						"words": [
+							"MANZANITAS"
+						],
+						"reason": "«Explicar con manzanitas» es natural en México, pero puede ser menos conocida en otros países de Latinoamérica."
+					}
+				],
+				"solverConfidence": 0.93,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1248,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 5212
+				},
+				"costUsd": 0.067098,
+				"latencyMs": 11302,
+				"requestId": "981e2629-96d1-4e92-9a8f-324820954d90",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 91,
+					"solutionUniqueness": 94,
+					"misdirectionQuality": 82,
+					"categoryOriginality": 82,
+					"difficultyProgression": 81,
+					"vocabularyAccessibility": 95
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups; no replacement is required.\n\nUniqueness: \"Fortaleza\" fits the virtues and \"Calendario\" fits the things you consult, but \"Anteojos\" and \"Dentadura\" need both of them to complete the \"puente\" group. No other entry has a natural \"puente\", so the partition is forced. \"Con paciencia\" and \"con prudencia\" are possible, but they are literal, and taking either one breaks yellow.\n\nBlue: this is the strongest group. \"Con calzador\", \"con cuentagotas\", \"con lupa\" and \"con manzanitas\" are all natural figurative phrases. The solver's flag on \"Manzanitas\" is not a defect: \"explicar con manzanitas\" is everyday Mexican usage and fits the game's register, though it is less familiar in some other countries. The title would be more precise if it stressed figurative use, e.g. \"Con ___, en sentido figurado\", which also excludes \"con paciencia\" more clearly than \"objetos\" does.\n\nPurple: \"puente\" is a good polysemous link that requires reinterpreting \"Fortaleza\" and \"Calendario\". \"Dentadura\" is the loosest member, since a \"puente\" is a dental prosthesis attached to teeth, but it is fair.\n\nMisdirection: the five-candidate pools in yellow and green, the cardinal-virtue trio and the grandfather's nightstand scene (\"Anteojos\", \"Dentadura\", \"Lupa\", \"Cuentagotas\") spread interference across all four groups. The \"Enciclopedia\" / \"Lupa\" / \"Anteojos\" trio is weak.\n\nOptional improvements: the blind solver completed the board with high confidence, so it sits at the gentler end of hard. There is no letter-level wordplay, which is acceptable but limits variety of mechanics. If revising, add one more entry that crosses into purple or blue rather than using rarer vocabulary, and recheck uniqueness."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 91,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 82,
+					"categoryOriginality": 82,
+					"difficultyProgression": 81,
+					"vocabularyAccessibility": 95
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 89.1,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 17552,
+				"cacheReadInputTokens": 7796,
+				"cacheCreationInputTokens": 39954
+			},
+			"costUsd": 0.672256,
+			"latencyMs": 149122
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1913,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1329
+					},
+					"costUsd": 0.049389,
+					"latencyMs": 18219,
+					"requestId": "875be0c0-8bb0-41c5-9d2a-dce98543109a",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Se notan en tu forma de ser, y ninguna tiene murallas."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Te dan respuestas, aunque no sobre qué día cae tu cumpleaños."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Con estas cosas explicas, revisas, sueltas o encajas algo sin tenerlas en la mano."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "En todos cabe algo que une dos orillas, aunque no haya río."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1913,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1329
+		},
+		"costUsd": 0.049389,
+		"latencyMs": 18219
+	}
+}

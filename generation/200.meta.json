@@ -1,0 +1,584 @@
+{
+	"id": 200,
+	"createdAt": "2026-12-25T06:43:50.007Z",
+	"runId": "2026-12-25T06-41-35Z-lrwq",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 15467,
+			"cacheReadInputTokens": 8075,
+			"cacheCreationInputTokens": 25145
+		},
+		"costUsd": 0.512139,
+		"latencyMs": 133895
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T06:41:36.055Z",
+			"finishedAt": "2026-12-25T06:43:27.416Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 11590,
+					"cacheReadInputTokens": 3574,
+					"cacheCreationInputTokens": 23063
+				},
+				"costUsd": 0.417027,
+				"latencyMs": 100598,
+				"requestId": "6b54c343-2c6e-4773-84c8-f8f4b385a5af",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Puesto",
+					"Refrán",
+					"Lento",
+					"Vacante",
+					"Máxima",
+					"Currículum",
+					"Dicho",
+					"Largo",
+					"Cubierto",
+					"Andante",
+					"Adagio",
+					"Solicitud",
+					"Presto",
+					"Aspirante",
+					"Hecho",
+					"Proverbio"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Buscando trabajo",
+						"mechanic": "Asociación semántica",
+						"words": [
+							"Vacante",
+							"Aspirante",
+							"Currículum",
+							"Solicitud"
+						],
+						"explanation": "Todo proceso para conseguir empleo los tiene: una vacante, un aspirante, su currículum y la solicitud que llena."
+					},
+					{
+						"difficulty": "green",
+						"category": "Frases que encierran sabiduría",
+						"mechanic": "Asociación semántica con significados secundarios",
+						"words": [
+							"Refrán",
+							"Proverbio",
+							"Adagio",
+							"Máxima"
+						],
+						"explanation": "Los cuatro nombran una frase breve que transmite una enseñanza. «Adagio» no es solo un término musical y «máxima» no es solo lo contrario de «mínima»."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Marcan la velocidad de la música",
+						"mechanic": "Significado secundario de palabras comunes",
+						"words": [
+							"Largo",
+							"Lento",
+							"Andante",
+							"Presto"
+						],
+						"explanation": "Son indicaciones de tempo en una partitura: largo y lento son pausados, andante va a paso tranquilo y presto es muy rápido."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Participios irregulares",
+						"mechanic": "Reinterpretación gramatical",
+						"words": [
+							"Dicho",
+							"Hecho",
+							"Puesto",
+							"Cubierto"
+						],
+						"explanation": "Parecen sustantivos (un refrán, un suceso, un empleo, un tenedor), pero son formas verbales: he dicho (decir), he hecho (hacer), he puesto (poner) y he cubierto (cubrir). Ninguno termina en -ado ni en -ido."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Frases populares",
+						"words": [
+							"Refrán",
+							"Proverbio",
+							"Máxima",
+							"Dicho"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro son sinónimos, pero sin «Dicho» el grupo de los participios se queda con tres. «Adagio» es quien completa las frases."
+					},
+					{
+						"apparentCategory": "Términos de una partitura",
+						"words": [
+							"Adagio",
+							"Andante",
+							"Largo",
+							"Lento"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro son tempos musicales, pero «Adagio» hace falta entre las frases con sabiduría y «Presto» quedaría sin grupo."
+					},
+					{
+						"apparentCategory": "En una oferta de empleo",
+						"words": [
+							"Puesto",
+							"Vacante",
+							"Aspirante",
+							"Solicitud"
+						],
+						"type": "false-group",
+						"explanation": "El aspirante manda su solicitud para la vacante de un puesto, pero «Currículum» quedaría sin grupo y faltaría un participio irregular."
+					},
+					{
+						"apparentCategory": "Terminan en -ANTE",
+						"words": [
+							"Vacante",
+							"Aspirante",
+							"Andante"
+						],
+						"type": "near-miss",
+						"explanation": "Comparten la terminación, pero no hay una cuarta palabra en -ANTE: dos son del trabajo y una es de la música."
+					},
+					{
+						"apparentCategory": "Cómo está una plaza de trabajo: vacante o cubierta",
+						"words": [
+							"Vacante",
+							"Puesto",
+							"Cubierto"
+						],
+						"type": "near-miss",
+						"explanation": "Un puesto puede estar vacante o cubierto, pero no hay una cuarta palabra que complete la idea."
+					},
+					{
+						"apparentCategory": "Del dicho al hecho hay mucho trecho",
+						"words": [
+							"Dicho",
+							"Hecho",
+							"Refrán",
+							"Proverbio"
+						],
+						"type": "red-herring",
+						"explanation": "El refrán famoso une a «Dicho» y «Hecho» y empuja a buscarlos entre las frases populares, pero lo que comparten es la gramática."
+					},
+					{
+						"apparentCategory": "Empleo o lugar de venta",
+						"words": [
+							"Puesto"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser un cargo laboral, un local de tacos o el participio de «poner»."
+					},
+					{
+						"apparentCategory": "Música o sabiduría popular",
+						"words": [
+							"Adagio"
+						],
+						"type": "ambiguous",
+						"explanation": "Es un tempo musical y también una sentencia breve; aquí cuenta la segunda acepción."
+					},
+					{
+						"apparentCategory": "Refrán o verbo",
+						"words": [
+							"Dicho"
+						],
+						"type": "ambiguous",
+						"explanation": "Como sustantivo es sinónimo de refrán; como forma verbal es el participio de «decir»."
+					},
+					{
+						"apparentCategory": "Límite, temperatura o frase",
+						"words": [
+							"Máxima"
+						],
+						"type": "ambiguous",
+						"explanation": "Sugiere velocidad o temperatura máxima, sobre todo junto a «Lento», pero también es una frase que guía la conducta."
+					},
+					{
+						"apparentCategory": "Caballero o música",
+						"words": [
+							"Andante"
+						],
+						"type": "ambiguous",
+						"explanation": "Recuerda al caballero andante y rima con «Vacante» y «Aspirante», pero aquí es un tempo."
+					},
+					{
+						"apparentCategory": "Utensilio de mesa",
+						"words": [
+							"Cubierto"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece un tenedor o una cuchara, pero hay que leerlo como verbo: «he cubierto»."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "Tres grupos tienen un quinto candidato: «Puesto» en el trabajo, «Dicho» en las frases y «Adagio» en la música. La solución se cierra en cadena: solo hay cuatro participios irregulares en el tablero, así que «Dicho» y «Puesto» van ahí; sin «Dicho», las frases necesitan a «Adagio», y la música queda con sus cuatro tempos. Si se manda «Adagio» a la música y «Dicho» a las frases, sobra un tempo que no es participio y no encaja con «Hecho», «Puesto» y «Cubierto». Se descartó «Escrito» porque, junto con «Puesto», «Cubierto» y «Presto» o «Lento», abría una solución alterna de palabras terminadas en -TO. Ningún grupo consiste en completar una frase y todas las palabras son de uso común."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:200:1",
+			"board": [
+				"Largo",
+				"Lento",
+				"Vacante",
+				"Máxima",
+				"Refrán",
+				"Puesto",
+				"Andante",
+				"Currículum",
+				"Proverbio",
+				"Solicitud",
+				"Cubierto",
+				"Aspirante",
+				"Hecho",
+				"Dicho",
+				"Adagio",
+				"Presto"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1510,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 750
+				},
+				"costUsd": 0.036619,
+				"latencyMs": 10707,
+				"requestId": "8bf6cd85-b349-4fd9-8640-236574286641",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"VACANTE",
+							"CURRÍCULUM",
+							"SOLICITUD",
+							"ASPIRANTE"
+						],
+						"category": "Búsqueda de empleo",
+						"explanation": "Elementos de un proceso de contratación: la vacante, el currículum, la solicitud y el aspirante.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"MÁXIMA",
+							"REFRÁN",
+							"PROVERBIO",
+							"ADAGIO"
+						],
+						"category": "Sentencias populares",
+						"explanation": "Sinónimos de frase breve que transmite una enseñanza.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"LARGO",
+							"LENTO",
+							"ANDANTE",
+							"PRESTO"
+						],
+						"category": "Tempos musicales",
+						"explanation": "Indicaciones italianas de velocidad en una partitura.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"PUESTO",
+							"CUBIERTO",
+							"HECHO",
+							"DICHO"
+						],
+						"category": "Participios irregulares",
+						"explanation": "Participios irregulares de poner, cubrir, hacer y decir; todos funcionan también como sustantivos.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"LARGO",
+							"LENTO",
+							"ANDANTE",
+							"PRESTO",
+							"ADAGIO"
+						],
+						"apparentCategory": "Tempos musicales",
+						"whyRejected": "Hay cinco candidatos; ADAGIO se necesita en el grupo de sentencias, porque DICHO debe ir con los participios."
+					},
+					{
+						"words": [
+							"MÁXIMA",
+							"REFRÁN",
+							"PROVERBIO",
+							"DICHO",
+							"ADAGIO"
+						],
+						"apparentCategory": "Sentencias populares",
+						"whyRejected": "Hay cinco candidatos; DICHO es indispensable para completar los participios irregulares."
+					},
+					{
+						"words": [
+							"VACANTE",
+							"PUESTO",
+							"CURRÍCULUM",
+							"SOLICITUD",
+							"ASPIRANTE"
+						],
+						"apparentCategory": "Búsqueda de empleo",
+						"whyRejected": "Hay cinco candidatos; PUESTO es indispensable para completar los participios irregulares."
+					},
+					{
+						"words": [
+							"VACANTE",
+							"ANDANTE",
+							"ASPIRANTE"
+						],
+						"apparentCategory": "Palabras terminadas en -ANTE",
+						"whyRejected": "Solo hay tres entradas con esa terminación."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Solución única por deducción: solo hay cuatro participios irregulares (PUESTO, CUBIERTO, HECHO, DICHO), lo que fija DICHO y PUESTO y obliga a ADAGIO a ir con las sentencias. LENTO como tempo es algo menos distintivo por ser también adjetivo común, pero es válido."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Buscando trabajo",
+						"solverCategory": "Búsqueda de empleo",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Frases que encierran sabiduría",
+						"solverCategory": "Sentencias populares",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Marcan la velocidad de la música",
+						"solverCategory": "Tempos musicales",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Participios irregulares",
+						"solverCategory": "Participios irregulares",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 13100,
+				"cacheReadInputTokens": 5628,
+				"cacheCreationInputTokens": 23813
+			},
+			"costUsd": 0.453646,
+			"latencyMs": 111305
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 2367,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1332
+					},
+					"costUsd": 0.058493,
+					"latencyMs": 22590,
+					"requestId": "5dfbfedf-6239-497e-b9d7-512818c1d5c3",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Dejan de hacer falta en cuanto llega la primera quincena."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Aconsejan como las abuelas, aunque uno suene a concierto y otra a termómetro."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Lo mismo describen a un caballero que le llevan el paso a una orquesta."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Parecen cosas, pero con un he delante cuentan algo que ya pasó."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 2367,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1332
+		},
+		"costUsd": 0.058493,
+		"latencyMs": 22590
+	}
+}

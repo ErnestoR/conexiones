@@ -1,0 +1,577 @@
+{
+	"id": 213,
+	"createdAt": "2026-12-25T07:06:59.075Z",
+	"runId": "2026-12-25T07-04-31Z-m4wu",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 16707,
+			"cacheReadInputTokens": 8075,
+			"cacheCreationInputTokens": 29602
+		},
+		"costUsd": 0.572595,
+		"latencyMs": 147004
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T07:04:32.001Z",
+			"finishedAt": "2026-12-25T07:06:47.894Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 13991,
+					"cacheReadInputTokens": 3574,
+					"cacheCreationInputTokens": 27658
+				},
+				"costUsd": 0.501807,
+				"latencyMs": 123518,
+				"requestId": "fcdd4099-1a64-4d05-9a98-b3e2db35375d",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Bomba",
+					"Newton",
+					"Padre",
+					"Navaja",
+					"Suave",
+					"Pascal",
+					"Detector",
+					"Curie",
+					"Señales",
+					"Tesla",
+					"Perrón",
+					"Infante",
+					"Chido",
+					"Páramo",
+					"Cortina",
+					"Einstein"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Científicos famosos",
+						"mechanic": "Conexión semántica directa, con un quinto candidato que pertenece a otro grupo",
+						"words": [
+							"Newton",
+							"Curie",
+							"Tesla",
+							"Einstein"
+						],
+						"explanation": "Isaac Newton, Marie Curie, Nikola Tesla y Albert Einstein son grandes nombres de la ciencia. Pascal también lo es, pero aquí hace falta en otro grupo."
+					},
+					{
+						"difficulty": "green",
+						"category": "Genial, dicho a la mexicana",
+						"mechanic": "Significados coloquiales de palabras comunes",
+						"words": [
+							"Padre",
+							"Suave",
+							"Chido",
+							"Perrón"
+						],
+						"explanation": "En México, si algo está padre, suave, chido o perrón, está buenísimo."
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ de humo",
+						"mechanic": "Palabras que completan una expresión",
+						"words": [
+							"Bomba",
+							"Cortina",
+							"Señales",
+							"Detector"
+						],
+						"explanation": "Bomba de humo, cortina de humo, señales de humo y detector de humo."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Pedro ___",
+						"mechanic": "Palabras que se reinterpretan como apellido de un Pedro famoso, real o de ficción",
+						"words": [
+							"Infante",
+							"Páramo",
+							"Navaja",
+							"Pascal"
+						],
+						"explanation": "Pedro Infante, ídolo del cine mexicano; Pedro Páramo, la novela de Juan Rulfo; Pedro Navaja, el personaje de la canción de Rubén Blades; y Pedro Pascal, el actor chileno."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Unidades de medida que llevan el nombre de un científico",
+						"words": [
+							"Newton",
+							"Pascal",
+							"Tesla",
+							"Curie"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro son unidades de física: fuerza, presión, campo magnético y radiactividad. Pero elegirlas deja a Einstein sin grupo y a «Pedro ___» con solo tres palabras."
+					},
+					{
+						"apparentCategory": "La era nuclear",
+						"words": [
+							"Curie",
+							"Einstein",
+							"Bomba",
+							"Detector"
+						],
+						"type": "false-group",
+						"explanation": "Radiactividad, energía atómica, bomba nuclear y detector de radiación parecen un grupo, pero mezclan a dos científicos con dos palabras que van antes de «de humo»."
+					},
+					{
+						"apparentCategory": "En una revisión de seguridad",
+						"words": [
+							"Navaja",
+							"Bomba",
+							"Detector"
+						],
+						"type": "near-miss",
+						"explanation": "El detector de metales busca navajas y bombas, pero no hay una cuarta palabra: Navaja es el apellido de un Pedro y las otras dos se completan con «de humo»."
+					},
+					{
+						"apparentCategory": "En la carretera",
+						"words": [
+							"Tesla",
+							"Señales",
+							"Bomba"
+						],
+						"type": "near-miss",
+						"explanation": "Un auto Tesla, las señales de tránsito y la bomba de gasolina sugieren un viaje, pero falta la cuarta palabra y las tres están repartidas en dos grupos."
+					},
+					{
+						"apparentCategory": "Científicos o unidades de medida",
+						"words": [
+							"Pascal"
+						],
+						"type": "ambiguous",
+						"explanation": "Blaise Pascal fue científico y el pascal mide la presión, pero aquí se necesita al actor Pedro Pascal."
+					},
+					{
+						"apparentCategory": "Marcas de autos",
+						"words": [
+							"Tesla"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser un auto, una unidad de medida o el inventor. Aquí cuenta el inventor."
+					},
+					{
+						"apparentCategory": "Explosivos o máquinas para mover líquidos",
+						"words": [
+							"Bomba"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser un arma, una bomba de agua o de gasolina. Aquí es una bomba de humo."
+					},
+					{
+						"apparentCategory": "Familia o clero",
+						"words": [
+							"Padre"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser un papá o un sacerdote. Aquí es el adjetivo mexicano: «está padre»."
+					},
+					{
+						"apparentCategory": "Texturas",
+						"words": [
+							"Suave"
+						],
+						"type": "ambiguous",
+						"explanation": "Invita a buscar palabras como áspero o liso, pero aquí significa que algo está muy bien."
+					},
+					{
+						"apparentCategory": "Padre e hijo",
+						"words": [
+							"Padre",
+							"Infante"
+						],
+						"type": "red-herring",
+						"explanation": "Parecen hablar de una familia, pero uno es un elogio coloquial y el otro, un apellido."
+					},
+					{
+						"apparentCategory": "Paisajes",
+						"words": [
+							"Páramo"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece un terreno frío y desolado, pero hay que leerlo como el apellido del personaje de Juan Rulfo."
+					},
+					{
+						"apparentCategory": "Un perro grande",
+						"words": [
+							"Perrón"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece el aumentativo de perro, pero en México es un adjetivo para algo buenísimo."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "La clave es que hay cinco científicos posibles. Solo Pascal funciona después de «Pedro», y ese grupo no tiene otro candidato, así que los otros cuatro científicos quedan fijos. El falso grupo de unidades de medida deja a Einstein sin lugar. Bomba, Cortina, Señales y Detector son las únicas entradas que forman una expresión conocida con «de humo», y Padre, Suave, Chido y Perrón son las únicas que en México funcionan como adjetivo para decir «genial». El morado no usa trucos de letras: depende de referencias de cine, literatura y música. No se encontró otra solución completa."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:205:1",
+			"board": [
+				"Newton",
+				"Suave",
+				"Detector",
+				"Navaja",
+				"Pascal",
+				"Cortina",
+				"Perrón",
+				"Padre",
+				"Páramo",
+				"Tesla",
+				"Bomba",
+				"Curie",
+				"Señales",
+				"Chido",
+				"Infante",
+				"Einstein"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1621,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 741
+				},
+				"costUsd": 0.038767,
+				"latencyMs": 12306,
+				"requestId": "d081f202-422c-4376-9e32-b9907eea1448",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"SUAVE",
+							"PERRÓN",
+							"PADRE",
+							"CHIDO"
+						],
+						"category": "Jerga mexicana para decir que algo es genial",
+						"explanation": "Los cuatro son adjetivos coloquiales mexicanos que significan 'muy bueno' o 'estupendo'.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"NEWTON",
+							"TESLA",
+							"CURIE",
+							"EINSTEIN"
+						],
+						"category": "Apellidos de científicos célebres",
+						"explanation": "Isaac Newton, Nikola Tesla, Marie Curie y Albert Einstein. Pascal también encajaría, pero se necesita en el grupo de los Pedros.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"DETECTOR",
+							"CORTINA",
+							"BOMBA",
+							"SEÑALES"
+						],
+						"category": "___ de humo",
+						"explanation": "Detector de humo, cortina de humo, bomba de humo y señales de humo.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"NAVAJA",
+							"PASCAL",
+							"PÁRAMO",
+							"INFANTE"
+						],
+						"category": "Pedro ___",
+						"explanation": "Pedro Navaja (canción de Rubén Blades), Pedro Pascal (actor), Pedro Páramo (novela de Juan Rulfo) y Pedro Infante (actor y cantante).",
+						"confidence": 0.98,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.98,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"NEWTON",
+							"PASCAL",
+							"TESLA",
+							"CURIE"
+						],
+						"apparentCategory": "Unidades de medida con nombre de científicos",
+						"whyRejected": "Dejaría a EINSTEIN sin grupo y a 'Pedro ___' con solo tres entradas (NAVAJA, PÁRAMO, INFANTE)."
+					},
+					{
+						"words": [
+							"NEWTON",
+							"PASCAL",
+							"TESLA",
+							"CURIE",
+							"EINSTEIN"
+						],
+						"apparentCategory": "Científicos célebres",
+						"whyRejected": "Son cinco candidatos; PASCAL es el único que también completa 'Pedro ___'."
+					},
+					{
+						"words": [
+							"PADRE",
+							"INFANTE",
+							"SEÑALES"
+						],
+						"apparentCategory": "Familia o personas (PADRE, INFANTE, SEÑAL como 'señor')",
+						"whyRejected": "Solo PADRE e INFANTE se relacionan de verdad; no hay cuatro entradas con una regla precisa."
+					},
+					{
+						"words": [
+							"BOMBA",
+							"SUAVE",
+							"PADRE",
+							"CHIDO"
+						],
+						"apparentCategory": "Expresiones de aprobación ('pasarla bomba')",
+						"whyRejected": "BOMBA funciona solo en la locución 'pasarla bomba' y se necesita en '___ de humo'; PERRÓN quedaría sin grupo."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Partición única. PASCAL es el cruce principal entre científicos y Pedros. Si la categoría se planteara como 'unidades de medida', EINSTEIN sería problemático por ser una unidad poco conocida; conviene formularla como 'científicos'. PERRÓN y CHIDO son jerga marcadamente mexicana, y SUAVE en este sentido puede resultar menos evidente fuera de México."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "green",
+						"category": "Genial, dicho a la mexicana",
+						"solverCategory": "Jerga mexicana para decir que algo es genial",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Científicos famosos",
+						"solverCategory": "Apellidos de científicos célebres",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ de humo",
+						"solverCategory": "___ de humo",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Pedro ___",
+						"solverCategory": "Pedro ___",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.98,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 15612,
+				"cacheReadInputTokens": 5628,
+				"cacheCreationInputTokens": 28399
+			},
+			"costUsd": 0.540574,
+			"latencyMs": 135824
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1095,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1203
+					},
+					"costUsd": 0.032021,
+					"latencyMs": 11180,
+					"requestId": "ef1681d9-95a7-4b32-a88d-bcdc35a5d436",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Sin sus ideas, la clase de física sería mucho más corta."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Te salen del alma cuando un cuate te cuenta un buen plan."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Les falta algo que sube de la fogata y hace llorar los ojos."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Son tocayos, y te suenan del cine, de una novela y hasta de una salsa."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1095,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1203
+		},
+		"costUsd": 0.032021,
+		"latencyMs": 11180
+	}
+}

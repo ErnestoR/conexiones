@@ -1,0 +1,576 @@
+{
+	"id": 246,
+	"createdAt": "2026-12-25T06:37:46.785Z",
+	"runId": "2026-12-25T06-34-18Z-jaqc",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 23401,
+			"cacheReadInputTokens": 8075,
+			"cacheCreationInputTokens": 24965
+		},
+		"costUsd": 0.669379,
+		"latencyMs": 208145
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T06:34:18.586Z",
+			"finishedAt": "2026-12-25T06:37:30.679Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 20092,
+					"cacheReadInputTokens": 3574,
+					"cacheCreationInputTokens": 22920
+				},
+				"costUsd": 0.585923,
+				"latencyMs": 179803,
+				"requestId": "df373a75-d535-4ebf-841f-5c68c452d39b",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Coro",
+					"Gemelo",
+					"Velo",
+					"Oasis",
+					"Máscara",
+					"Bíceps",
+					"Trapecio",
+					"Perito",
+					"Glúteo",
+					"Careta",
+					"Antifaz",
+					"Brindis",
+					"Foro",
+					"Pasamontañas",
+					"Diafragma",
+					"Capucha"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Para ocultar la cara",
+						"mechanic": "Conexión semántica por función",
+						"words": [
+							"Antifaz",
+							"Máscara",
+							"Velo",
+							"Capucha"
+						],
+						"explanation": "Las cuatro prendas o accesorios sirven para esconder el rostro, por completo o en parte."
+					},
+					{
+						"difficulty": "green",
+						"category": "Músculos",
+						"mechanic": "Conexión semántica con segundos significados",
+						"words": [
+							"Trapecio",
+							"Gemelo",
+							"Glúteo",
+							"Diafragma"
+						],
+						"explanation": "Los cuatro son músculos: el trapecio está entre el cuello y la espalda, el gemelo en la pantorrilla, el glúteo en la cadera y el diafragma bajo los pulmones. Trapecio, gemelo y diafragma también tienen otra vida en la geometría o el circo, en la familia y en la fotografía."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Se escriben igual en singular y en plural",
+						"mechanic": "Propiedad gramatical: sustantivos invariables en número",
+						"words": [
+							"Oasis",
+							"Bíceps",
+							"Brindis",
+							"Pasamontañas"
+						],
+						"explanation": "Solo cambia el artículo: el oasis y los oasis, el bíceps y los bíceps, el brindis y los brindis, el pasamontañas y los pasamontañas."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Con RR en lugar de R son otra palabra",
+						"mechanic": "Transformación ortográfica y sonora: duplicar la única R",
+						"words": [
+							"Careta",
+							"Coro",
+							"Foro",
+							"Perito"
+						],
+						"explanation": "Al duplicar su R, careta se vuelve carreta, coro se vuelve corro, foro se vuelve forro y perito se vuelve perrito."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "En el teatro",
+						"words": [
+							"Careta",
+							"Coro",
+							"Foro",
+							"Máscara"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro evocan el teatro, sobre todo el griego. Pero si se eligen juntas, Perito se queda sin compañeras y el grupo de la cara pierde a Máscara."
+					},
+					{
+						"apparentCategory": "Para ocultar la cara",
+						"words": [
+							"Antifaz",
+							"Careta",
+							"Máscara",
+							"Pasamontañas"
+						],
+						"type": "false-group",
+						"explanation": "Hay seis entradas que ocultan la cara. Careta hace falta para duplicar la R y Pasamontañas para el grupo de los invariables; elegirlas aquí deja a Velo y Capucha sin lugar."
+					},
+					{
+						"apparentCategory": "Músculos",
+						"words": [
+							"Bíceps",
+							"Gemelo",
+							"Glúteo",
+							"Trapecio"
+						],
+						"type": "false-group",
+						"explanation": "Todos son músculos, pero Diafragma quedaría suelto y faltaría un sustantivo invariable. Bíceps es el único de los cinco músculos que no cambia en plural."
+					},
+					{
+						"apparentCategory": "En una boda",
+						"words": [
+							"Velo",
+							"Brindis",
+							"Coro"
+						],
+						"type": "near-miss",
+						"explanation": "El velo de la novia, el brindis y el coro de la iglesia piden un cuarto elemento, como los anillos, que no está. Cada palabra va a un grupo distinto."
+					},
+					{
+						"apparentCategory": "En la investigación de un asalto",
+						"words": [
+							"Pasamontañas",
+							"Capucha",
+							"Perito"
+						],
+						"type": "near-miss",
+						"explanation": "El asaltante encubierto y el experto que examina la escena sugieren un caso policiaco, pero no hay una cuarta pista. Las tres palabras van a grupos distintos."
+					},
+					{
+						"apparentCategory": "Para ocultar la cara o en el teatro",
+						"words": [
+							"Careta"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece sinónimo directo de Máscara y también utilería teatral, pero su lugar depende de la R que se convierte en RR."
+					},
+					{
+						"apparentCategory": "Músculos",
+						"words": [
+							"Bíceps"
+						],
+						"type": "ambiguous",
+						"explanation": "Es el músculo más famoso del tablero, pero aquí importa que se escribe igual en singular y en plural."
+					},
+					{
+						"apparentCategory": "Para ocultar la cara",
+						"words": [
+							"Pasamontañas"
+						],
+						"type": "ambiguous",
+						"explanation": "Cumple de sobra con ocultar el rostro, pero hace falta entre las palabras que no cambian en plural."
+					},
+					{
+						"apparentCategory": "En el teatro",
+						"words": [
+							"Máscara"
+						],
+						"type": "ambiguous",
+						"explanation": "Es símbolo del teatro y combina con Foro y Coro, aunque pertenece al grupo de lo que oculta la cara."
+					},
+					{
+						"apparentCategory": "En una boda",
+						"words": [
+							"Velo"
+						],
+						"type": "ambiguous",
+						"explanation": "Con Brindis y Coro hace pensar en una novia, pero aquí cuenta como prenda que cubre el rostro."
+					},
+					{
+						"apparentCategory": "Figuras geométricas o números de circo",
+						"words": [
+							"Trapecio"
+						],
+						"type": "red-herring",
+						"explanation": "Invita a buscar otras figuras o más elementos de circo, pero aquí es un músculo."
+					},
+					{
+						"apparentCategory": "Experto que declara en un juicio",
+						"words": [
+							"Perito"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece una profesión, pero hay que fijarse en su ortografía: con doble R se vuelve perrito."
+					},
+					{
+						"apparentCategory": "Lugar para espectáculos",
+						"words": [
+							"Foro"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece un escenario, pero lo que cuenta es su R: al duplicarla aparece forro."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "La solución es única. Antifaz, Máscara, Velo y Capucha no son músculos, cambian en plural y no forman otra palabra con RR, así que solo caben en amarillo. Trapecio, Gemelo, Glúteo y Diafragma solo caben en verde. Eso obliga a Careta a ir a morado y a Bíceps y Pasamontañas a ir a azul. Las cuatro transformaciones del grupo morado siguen la misma regla, sin cambios de tilde: carreta, corro, forro y perrito. Los cuatro sustantivos del grupo azul son invariables en plural. Las pistas falsas de la cara, los músculos, el teatro y la boda cruzan al menos dos grupos cada una. Solo Máscara y Velo aparecieron en acertijos anteriores."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:198:1",
+			"board": [
+				"Velo",
+				"Máscara",
+				"Brindis",
+				"Bíceps",
+				"Capucha",
+				"Diafragma",
+				"Oasis",
+				"Perito",
+				"Careta",
+				"Trapecio",
+				"Pasamontañas",
+				"Antifaz",
+				"Foro",
+				"Gemelo",
+				"Coro",
+				"Glúteo"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1619,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 751
+				},
+				"costUsd": 0.038807,
+				"latencyMs": 12237,
+				"requestId": "fd54bba0-09da-4ffd-8e71-1c84bbb8e894",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"VELO",
+							"MÁSCARA",
+							"CAPUCHA",
+							"ANTIFAZ"
+						],
+						"category": "Cosas que cubren la cara o la cabeza",
+						"explanation": "Prendas u objetos que ocultan total o parcialmente el rostro o la cabeza.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"DIAFRAGMA",
+							"TRAPECIO",
+							"GEMELO",
+							"GLÚTEO"
+						],
+						"category": "Músculos",
+						"explanation": "Los cuatro son nombres de músculos del cuerpo humano.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"BRINDIS",
+							"BÍCEPS",
+							"OASIS",
+							"PASAMONTAÑAS"
+						],
+						"category": "Sustantivos invariables en plural",
+						"explanation": "Tienen la misma forma en singular y plural: el/los brindis, el/los bíceps, el/los oasis, el/los pasamontañas.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"PERITO",
+							"CARETA",
+							"FORO",
+							"CORO"
+						],
+						"category": "Forman otra palabra al cambiar R por RR",
+						"explanation": "PERITO→PERRITO, CARETA→CARRETA, FORO→FORRO, CORO→CORRO.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.96,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"CARETA",
+							"PASAMONTAÑAS",
+							"MÁSCARA",
+							"ANTIFAZ"
+						],
+						"apparentCategory": "Cosas que cubren la cara",
+						"whyRejected": "Hay seis candidatos; CARETA se necesita para R→RR y PASAMONTAÑAS para los invariables, pues esos grupos no tienen otro cuarto miembro."
+					},
+					{
+						"words": [
+							"BÍCEPS",
+							"TRAPECIO",
+							"GEMELO",
+							"GLÚTEO"
+						],
+						"apparentCategory": "Músculos",
+						"whyRejected": "Hay cinco músculos; BÍCEPS es necesario en el grupo de sustantivos invariables junto con BRINDIS, OASIS y PASAMONTAÑAS."
+					},
+					{
+						"words": [
+							"FORO",
+							"CORO",
+							"TRAPECIO"
+						],
+						"apparentCategory": "Espectáculo o escenario",
+						"whyRejected": "No hay un cuarto miembro claro y la relación es imprecisa."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Partición única: BRINDIS y OASIS obligan a usar BÍCEPS y PASAMONTAÑAS; PERITO, FORO y CORO obligan a usar CARETA. Detalles menores: CAPUCHA cubre sobre todo la cabeza, no la cara, por lo que conviene un título amplio; GEMELO como músculo suele usarse en plural, y en México es más común \"pantorrilla\" o \"chamorro\", aunque se entiende."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Para ocultar la cara",
+						"solverCategory": "Cosas que cubren la cara o la cabeza",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Músculos",
+						"solverCategory": "Músculos",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Se escriben igual en singular y en plural",
+						"solverCategory": "Sustantivos invariables en plural",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Con RR en lugar de R son otra palabra",
+						"solverCategory": "Forman otra palabra al cambiar R por RR",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.96,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 21711,
+				"cacheReadInputTokens": 5628,
+				"cacheCreationInputTokens": 23671
+			},
+			"costUsd": 0.62473,
+			"latencyMs": 192040
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1690,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1294
+					},
+					"costUsd": 0.044649,
+					"latencyMs": 16105,
+					"requestId": "77775a91-c85f-4565-8aa6-e082878ed34e",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Los llevan una novia, un monje, el Zorro y un luchador, cada quien el suyo."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Naciste con los cuatro, aunque uno suene a circo y otro a cámara de fotos."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Pasa de uno a dos y verás que a estas palabras ni se les nota."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Dilas en voz alta con ruido de motor, y una hasta se pondrá a ladrar."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1690,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1294
+		},
+		"costUsd": 0.044649,
+		"latencyMs": 16105
+	}
+}

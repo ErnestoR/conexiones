@@ -1,0 +1,626 @@
+{
+	"id": 209,
+	"createdAt": "2026-12-25T07:01:04.170Z",
+	"runId": "2026-12-25T06-58-32Z-g9g4",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 87.1,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 17494,
+			"cacheReadInputTokens": 10243,
+			"cacheCreationInputTokens": 33222
+		},
+		"costUsd": 0.617737,
+		"latencyMs": 151397
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T06:58:32.716Z",
+			"finishedAt": "2026-12-25T07:00:52.021Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 13393,
+					"cacheReadInputTokens": 3574,
+					"cacheCreationInputTokens": 26184
+				},
+				"costUsd": 0.478055,
+				"latencyMs": 115397,
+				"requestId": "59d944d8-ef81-43c0-90bd-0647527c31cd",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Candado",
+					"Territorio",
+					"Umbral",
+					"Calvicie",
+					"Tope",
+					"Trono",
+					"Patillas",
+					"Ritmo",
+					"Hoyuelos",
+					"Perilla",
+					"Distancia",
+					"Frontera",
+					"Tendencia",
+					"Límite",
+					"Apellido",
+					"Mostacho"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Hasta aquí y no más",
+						"mechanic": "Conexión semántica: palabras que nombran el punto que no se rebasa",
+						"words": [
+							"Límite",
+							"Tope",
+							"Frontera",
+							"Umbral"
+						],
+						"explanation": "Las cuatro nombran el punto donde algo termina o ya no se puede pasar: el límite de crédito, el tope de gastos, la frontera de lo permitido, el umbral del dolor."
+					},
+					{
+						"difficulty": "green",
+						"category": "Estilos de barba y bigote",
+						"mechanic": "Significados secundarios de palabras comunes",
+						"words": [
+							"Candado",
+							"Perilla",
+							"Patillas",
+							"Mostacho"
+						],
+						"explanation": "El candado rodea la boca, la perilla cubre solo la barbilla, las patillas bajan junto a las orejas y el mostacho es un bigote grande y tupido."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Marcar (el) ___",
+						"mechanic": "Palabras que completan una expresión con el mismo verbo",
+						"words": [
+							"Ritmo",
+							"Territorio",
+							"Distancia",
+							"Tendencia"
+						],
+						"explanation": "Se dice marcar el ritmo, marcar territorio, marcar distancia y marcar tendencia."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Se heredan (y no todo por testamento)",
+						"mechanic": "Doble sentido del verbo «heredar»: por ley, por linaje o por genética",
+						"words": [
+							"Trono",
+							"Apellido",
+							"Calvicie",
+							"Hoyuelos"
+						],
+						"explanation": "El trono pasa al sucesor, el apellido pasa a los hijos, y la calvicie y los hoyuelos vienen de familia."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "En una puerta",
+						"words": [
+							"Candado",
+							"Perilla",
+							"Umbral",
+							"Tope"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro se encuentran en una puerta, pero elegirlas deja incompletos el grupo de los límites y el de la barba y el bigote."
+					},
+					{
+						"apparentCategory": "En un mapa",
+						"words": [
+							"Territorio",
+							"Frontera",
+							"Límite",
+							"Distancia"
+						],
+						"type": "false-group",
+						"explanation": "Parecen vocabulario de geografía, pero dos nombran un punto que no se rebasa y las otras dos completan una expresión con «marcar»."
+					},
+					{
+						"apparentCategory": "Rasgos de la cara y la cabeza",
+						"words": [
+							"Calvicie",
+							"Hoyuelos",
+							"Patillas",
+							"Mostacho"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro sirven para describir a una persona, pero solo patillas y mostacho son vello facial; las otras dos se heredan."
+					},
+					{
+						"apparentCategory": "En un reino",
+						"words": [
+							"Trono",
+							"Territorio",
+							"Frontera"
+						],
+						"type": "near-miss",
+						"explanation": "El trono, el territorio y la frontera hacen pensar en un reino, pero falta una cuarta palabra, como corona, y cada una pertenece a un grupo distinto."
+					},
+					{
+						"apparentCategory": "Al manejar",
+						"words": [
+							"Tope",
+							"Límite",
+							"Distancia"
+						],
+						"type": "near-miss",
+						"explanation": "El tope de la calle, el límite de velocidad y la distancia entre autos forman un trío claro, pero no hay una cuarta palabra del mismo tema."
+					},
+					{
+						"apparentCategory": "Marcar ___ o hasta aquí y no más",
+						"words": [
+							"Límite"
+						],
+						"type": "ambiguous",
+						"explanation": "También se puede marcar un límite, pero sin esta palabra el grupo amarillo se queda con solo tres."
+					},
+					{
+						"apparentCategory": "Partes de una puerta o vello facial",
+						"words": [
+							"Perilla"
+						],
+						"type": "ambiguous",
+						"explanation": "En México es sobre todo la pieza que se gira para abrir la puerta, pero también es la barba que cubre solo la barbilla."
+					},
+					{
+						"apparentCategory": "Entrada de una casa o punto que no se rebasa",
+						"words": [
+							"Umbral"
+						],
+						"type": "ambiguous",
+						"explanation": "Es la parte de abajo de la entrada, pero también el punto límite, como en el umbral del dolor."
+					},
+					{
+						"apparentCategory": "En la calle, en la puerta o punto máximo",
+						"words": [
+							"Tope"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser el de la calle, el que detiene una puerta o el máximo permitido."
+					},
+					{
+						"apparentCategory": "Herencia, mapa o expresión con «marcar»",
+						"words": [
+							"Territorio"
+						],
+						"type": "ambiguous",
+						"explanation": "Un monarca podría heredarlo y aparece en los mapas, pero aquí completa «marcar territorio»."
+					},
+					{
+						"apparentCategory": "Cosas para cerrar",
+						"words": [
+							"Candado"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece un objeto de seguridad, pero hay que leerlo como en la expresión «barba de candado»."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.88,
+					"editorialNotes": "La trampa principal es la puerta: candado, perilla, umbral y tope forman un grupo convincente que rompe el amarillo y el verde. Límite también puede completar «marcar», pero el amarillo no tiene reemplazo para esa palabra. Territorio también podría heredarse, pero entonces «marcar» necesitaría a Límite y el amarillo quedaría con tres. Calvicie y hoyuelos se confunden con el grupo de barba y bigote, aunque ninguno es vello facial. No se encontró otra partición completa. Solo Frontera aparece en la lista de palabras ya usadas. El morado se basa en el doble sentido de «heredar», sin trucos de letras."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:201:1",
+			"board": [
+				"Tope",
+				"Patillas",
+				"Calvicie",
+				"Límite",
+				"Territorio",
+				"Hoyuelos",
+				"Mostacho",
+				"Apellido",
+				"Umbral",
+				"Perilla",
+				"Tendencia",
+				"Ritmo",
+				"Frontera",
+				"Distancia",
+				"Candado",
+				"Trono"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1714,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 749
+				},
+				"costUsd": 0.040691,
+				"latencyMs": 13556,
+				"requestId": "5140ef85-6655-444c-a00a-e10716f1b029",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"PATILLAS",
+							"MOSTACHO",
+							"PERILLA",
+							"CANDADO"
+						],
+						"category": "Estilos de vello facial",
+						"explanation": "Todas son formas de llevar la barba, el bigote o el vello de la cara; el candado es la barba que rodea la boca.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"TOPE",
+							"LÍMITE",
+							"UMBRAL",
+							"FRONTERA"
+						],
+						"category": "Punto que marca hasta dónde se llega",
+						"explanation": "Sinónimos o casi sinónimos de límite, en sentido físico o figurado.",
+						"confidence": 0.94,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"TERRITORIO",
+							"TENDENCIA",
+							"RITMO",
+							"DISTANCIA"
+						],
+						"category": "Marcar ___",
+						"explanation": "Expresiones usuales con el verbo marcar: marcar territorio, marcar tendencia, marcar el ritmo, marcar distancia.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"CALVICIE",
+							"HOYUELOS",
+							"APELLIDO",
+							"TRONO"
+						],
+						"category": "Cosas que se heredan",
+						"explanation": "Se reciben de los padres o antepasados, por genética (calvicie, hoyuelos), por filiación (apellido) o por sucesión (trono).",
+						"confidence": 0.95,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.95,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"CALVICIE",
+							"HOYUELOS",
+							"PATILLAS",
+							"MOSTACHO",
+							"PERILLA"
+						],
+						"apparentCategory": "Rasgos de la cara y la cabeza / pelo",
+						"whyRejected": "Calvicie y hoyuelos no son estilos de vello facial; ambos se necesitan en el grupo de lo que se hereda, y candado completa el de vello facial."
+					},
+					{
+						"words": [
+							"LÍMITE",
+							"FRONTERA",
+							"TERRITORIO",
+							"DISTANCIA"
+						],
+						"apparentCategory": "Geografía o espacio",
+						"whyRejected": "La relación es vaga y deja a TOPE y UMBRAL sin grupo; territorio y distancia encajan con precisión en 'marcar ___'."
+					},
+					{
+						"words": [
+							"LÍMITE",
+							"TERRITORIO",
+							"RITMO",
+							"TENDENCIA",
+							"DISTANCIA"
+						],
+						"apparentCategory": "Marcar ___",
+						"whyRejected": "También se dice 'marcar un límite', pero LÍMITE hace falta con TOPE, UMBRAL y FRONTERA, que no tienen otro cuarto integrante."
+					},
+					{
+						"words": [
+							"TERRITORIO",
+							"TRONO",
+							"APELLIDO"
+						],
+						"apparentCategory": "Herencia de la nobleza",
+						"whyRejected": "Un territorio puede heredarse, pero sacarlo de 'marcar ___' obligaría a mover LÍMITE o FRONTERA y rompería el grupo de límites."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "PERILLA",
+						"reason": "Como barba de mentón es comprensible, pero en México es más habitual 'piocha' o 'barba de chivo'; perilla suele evocar la manija de una puerta. Dificultad leve."
+					}
+				],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Partición única según mi análisis. LÍMITE y FRONTERA también admiten 'marcar', y TERRITORIO admite 'heredar', pero el grupo de límites solo se completa con TOPE, LÍMITE, UMBRAL y FRONTERA. 'Marcar el ritmo' suele llevar artículo, a diferencia de 'marcar territorio' o 'marcar tendencia'; es una irregularidad menor."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "green",
+						"category": "Estilos de barba y bigote",
+						"solverCategory": "Estilos de vello facial",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Hasta aquí y no más",
+						"solverCategory": "Punto que marca hasta dónde se llega",
+						"solverConfidence": 0.94,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Marcar (el) ___",
+						"solverCategory": "Marcar ___",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Se heredan (y no todo por testamento)",
+						"solverCategory": "Cosas que se heredan",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "obscure-word",
+						"difficulty": "green",
+						"words": [
+							"PERILLA"
+						],
+						"reason": "Como barba de mentón es comprensible, pero en México es más habitual 'piocha' o 'barba de chivo'; perilla suele evocar la manija de una puerta. Dificultad leve."
+					}
+				],
+				"solverConfidence": 0.95,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1177,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 5052
+				},
+				"costUsd": 0.064398,
+				"latencyMs": 10296,
+				"requestId": "e9a3159b-331b-4801-9ccd-b02bbcaac92a",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 92,
+					"solutionUniqueness": 94,
+					"misdirectionQuality": 80,
+					"categoryOriginality": 76,
+					"difficultyProgression": 73,
+					"vocabularyAccessibility": 94
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "The puzzle is valid and has a single defensible solution. LÍMITE (and loosely FRONTERA) can follow \"marcar\", and TERRITORIO can be inherited, but TOPE, UMBRAL, LÍMITE and FRONTERA have no substitute, so no second partition completes.\n\nStrengths:\n- The door false group (CANDADO, PERILLA, UMBRAL, TOPE) is excellent: concrete, natural and split across yellow and green.\n- The face/head set (CALVICIE, HOYUELOS, PATILLAS, MOSTACHO) interferes well between green and purple.\n- The purple idea, the several senses of \"heredar\", is fresh and fair.\n\nWeaknesses for the hard tier:\n- The blind solver found all four groups with about 0.95 confidence. Every group is semantic or a fixed phrase, and none uses letter-level or structural wordplay, so the ceiling is a little low.\n- PATILLAS and MOSTACHO are unambiguous facial hair and give green away quickly.\n- The map decoy (TERRITORIO, FRONTERA, LÍMITE, DISTANCIA) is loose.\n- The article varies in blue: \"marcar el ritmo\" against \"marcar tendencia\". The title \"Marcar (el) ___\" covers this, so it is only a minor blemish.\n- PERILLA as a beard is less common in Mexico than \"piocha\" or \"barba de chivo\", but it is understandable, and its door-knob sense is what makes the decoy work.\n\nIf revising:\n- Keep yellow and green together so the door trap survives.\n- Keep the purple concept. To raise the ceiling, swap one transparent purple member, such as CALVICIE or APELLIDO, for an inheritable item that also fits another group's surface theme, or turn blue into a structural mechanic.\n- Do not add another word that naturally follows \"marcar\" or that means a limit, because that could break uniqueness."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 92,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 80,
+					"categoryOriginality": 76,
+					"difficultyProgression": 73,
+					"vocabularyAccessibility": 94
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 87.1,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 16284,
+				"cacheReadInputTokens": 7796,
+				"cacheCreationInputTokens": 31985
+			},
+			"costUsd": 0.583144,
+			"latencyMs": 139249
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1210,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1237
+					},
+					"costUsd": 0.034593,
+					"latencyMs": 12148,
+					"requestId": "813aac30-1d5a-4748-95f8-a46005df019b",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Un pasito de sobra y ya te pasaste."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Se dejan crecer con paciencia y se les da forma con navaja."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Les falta un verbo que también sirve para los goles y los teléfonos."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Si te tocan, agradéceselo o reclámaselo a tus abuelos."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1210,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1237
+		},
+		"costUsd": 0.034593,
+		"latencyMs": 12148
+	}
+}

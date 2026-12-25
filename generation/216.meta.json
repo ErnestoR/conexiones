@@ -1,0 +1,646 @@
+{
+	"id": 216,
+	"createdAt": "2026-12-25T06:24:42.751Z",
+	"runId": "2026-12-25T06-22-29Z-2c4t",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 86.6,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 15284,
+			"cacheReadInputTokens": 30532,
+			"cacheCreationInputTokens": 7163
+		},
+		"costUsd": 0.369123,
+		"latencyMs": 133342
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T06:22:29.350Z",
+			"finishedAt": "2026-12-25T06:24:31.197Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 11019,
+					"cacheReadInputTokens": 23863,
+					"cacheCreationInputTokens": 0
+				},
+				"costUsd": 0.225161,
+				"latencyMs": 94841,
+				"requestId": "16da1d83-365e-4954-9e19-7bcb9faae711",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Lento",
+					"Recto",
+					"Ahogado",
+					"Volado",
+					"Agudo",
+					"Clavado",
+					"Cruzado",
+					"Alegre",
+					"Embobado",
+					"Llano",
+					"Entonado",
+					"Amigo",
+					"Obtuso",
+					"Tomado",
+					"Nuevo",
+					"Flechado"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Tipos de ángulo",
+						"mechanic": "Categoría semántica con palabras de doble sentido",
+						"words": [
+							"Recto",
+							"Agudo",
+							"Obtuso",
+							"Llano"
+						],
+						"explanation": "Son ángulos según su medida: el agudo mide menos de 90°, el recto mide 90°, el obtuso está entre 90° y 180°, y el llano mide 180°."
+					},
+					{
+						"difficulty": "green",
+						"category": "Con unas copas de más",
+						"mechanic": "Expresiones coloquiales",
+						"words": [
+							"Tomado",
+							"Alegre",
+							"Ahogado",
+							"Entonado"
+						],
+						"explanation": "Todas describen a alguien que bebió: desde quien anda alegre o entonado hasta quien ya está tomado o, de plano, ahogado."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Así anda quien está muy enamorado",
+						"mechanic": "Significados secundarios y coloquiales",
+						"words": [
+							"Clavado",
+							"Volado",
+							"Flechado",
+							"Embobado"
+						],
+						"explanation": "Quien se enamora anda clavado o volado, quedó flechado por Cupido o lo traen embobado."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Fuego ___",
+						"mechanic": "Palabras que completan una expresión con la misma palabra antes",
+						"words": [
+							"Cruzado",
+							"Amigo",
+							"Lento",
+							"Nuevo"
+						],
+						"explanation": "Fuego cruzado (disparos desde varios lados), fuego amigo (el que viene del propio bando), fuego lento (para cocinar con calma) y Fuego Nuevo (la ceremonia mexica que se celebraba cada 52 años)."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Golpes de boxeo",
+						"words": [
+							"Recto",
+							"Volado",
+							"Cruzado"
+						],
+						"type": "near-miss",
+						"explanation": "Los tres son golpes de boxeo, pero no hay gancho ni jab que complete el cuarteto. Cada uno pertenece a un grupo distinto."
+					},
+					{
+						"apparentCategory": "Le cuesta entender las cosas",
+						"words": [
+							"Obtuso",
+							"Lento",
+							"Embobado"
+						],
+						"type": "near-miss",
+						"explanation": "Los tres pueden describir a alguien poco despierto, pero falta el cuarto. Se reparten entre los ángulos, el fuego y los enamorados."
+					},
+					{
+						"apparentCategory": "Para describir una canción o una voz",
+						"words": [
+							"Agudo",
+							"Lento",
+							"Alegre",
+							"Entonado"
+						],
+						"type": "false-group",
+						"explanation": "Un sonido agudo, un ritmo lento, una melodía alegre y un cantante entonado forman un cuarteto creíble, pero elegirlo deja incompletos los ángulos, el fuego y las copas de más."
+					},
+					{
+						"apparentCategory": "Con unas copas de más",
+						"words": [
+							"Cruzado",
+							"Tomado",
+							"Ahogado",
+							"Entonado"
+						],
+						"type": "false-group",
+						"explanation": "En México también anda «cruzado» quien mezcló bebidas u otras sustancias. Si se usa aquí, Alegre queda sin grupo y Fuego ___ se queda con tres."
+					},
+					{
+						"apparentCategory": "Golpe de boxeo, persona que mezcló bebidas o caballero medieval",
+						"words": [
+							"Cruzado"
+						],
+						"type": "ambiguous",
+						"explanation": "Tiene varias lecturas fuertes, pero solo hace falta en «fuego cruzado»."
+					},
+					{
+						"apparentCategory": "Golpe de boxeo, moneda al aire o enamorado",
+						"words": [
+							"Volado"
+						],
+						"type": "ambiguous",
+						"explanation": "Hace pensar en echar un volado o en un golpe, pero aquí describe a quien anda enamorado."
+					},
+					{
+						"apparentCategory": "Salto a la alberca o enamorado",
+						"words": [
+							"Clavado"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece un salto a la alberca, sobre todo junto a Ahogado, pero aquí describe a quien trae a alguien metido en la cabeza."
+					},
+					{
+						"apparentCategory": "Sonido, persona ingeniosa o ángulo",
+						"words": [
+							"Agudo"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede describir una voz o una mente brillante, pero pertenece a los ángulos."
+					},
+					{
+						"apparentCategory": "Terreno plano, trato sencillo o ángulo",
+						"words": [
+							"Llano"
+						],
+						"type": "ambiguous",
+						"explanation": "Sugiere un paisaje o una persona sencilla, pero es el ángulo de 180°."
+					},
+					{
+						"apparentCategory": "Personas cercanas",
+						"words": [
+							"Amigo"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece un sustantivo que nombra a una persona, pero funciona como adjetivo dentro de la expresión «fuego amigo»."
+					},
+					{
+						"apparentCategory": "Peligros en la alberca",
+						"words": [
+							"Clavado",
+							"Ahogado"
+						],
+						"type": "red-herring",
+						"explanation": "Juntos sugieren una escena en la alberca, pero uno está enamorado y el otro bebió de más."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "Las 16 entradas pueden leerse como adjetivos, así que la forma gramatical no delata ningún grupo. Los cuatro ángulos son las únicas entradas que cumplen esa regla, y lo mismo ocurre con los cuatro complementos de «Fuego ___». Cruzado también cabe entre las copas de más, pero sin él Fuego ___ se queda con tres, y eso fija la solución. Los tres golpes de boxeo caen en tres grupos distintos y el falso cuarteto musical rompe otros tres. No se encontró otra partición completa defendible."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:196:1",
+			"board": [
+				"Flechado",
+				"Llano",
+				"Lento",
+				"Recto",
+				"Ahogado",
+				"Agudo",
+				"Cruzado",
+				"Obtuso",
+				"Amigo",
+				"Clavado",
+				"Alegre",
+				"Tomado",
+				"Volado",
+				"Entonado",
+				"Nuevo",
+				"Embobado"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1991,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 742
+				},
+				"costUsd": 0.046175,
+				"latencyMs": 15561,
+				"requestId": "a58b627b-8360-4c26-9f3c-6c02c2a44ed0",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"LLANO",
+							"RECTO",
+							"AGUDO",
+							"OBTUSO"
+						],
+						"category": "Tipos de ángulo",
+						"explanation": "Ángulo llano (180°), recto (90°), agudo (menos de 90°) y obtuso (entre 90° y 180°).",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"AHOGADO",
+							"ALEGRE",
+							"TOMADO",
+							"ENTONADO"
+						],
+						"category": "Bajo los efectos del alcohol",
+						"explanation": "Adjetivos coloquiales para quien ha bebido, desde un poco (alegre, entonado) hasta mucho (ahogado).",
+						"confidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"FLECHADO",
+							"CLAVADO",
+							"VOLADO",
+							"EMBOBADO"
+						],
+						"category": "Muy enamorado",
+						"explanation": "Adjetivos coloquiales para quien está prendado de alguien.",
+						"confidence": 0.94,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"LENTO",
+							"CRUZADO",
+							"AMIGO",
+							"NUEVO"
+						],
+						"category": "Fuego ___",
+						"explanation": "Fuego lento (cocina), fuego cruzado, fuego amigo (militar) y Fuego Nuevo (ceremonia mexica).",
+						"confidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.95,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"CRUZADO",
+							"TOMADO",
+							"AHOGADO",
+							"ENTONADO"
+						],
+						"apparentCategory": "Bajo los efectos del alcohol",
+						"whyRejected": "En México, 'cruzado' es quien mezcló alcohol y drogas o distintas bebidas, pero se necesita para 'fuego cruzado'; ALEGRE quedaría sin grupo."
+					},
+					{
+						"words": [
+							"FLECHADO",
+							"AHOGADO",
+							"CRUZADO",
+							"CLAVADO",
+							"TOMADO",
+							"VOLADO",
+							"ENTONADO",
+							"EMBOBADO"
+						],
+						"apparentCategory": "Participios terminados en -ADO",
+						"whyRejected": "Son ocho entradas; la terminación es solo un rasgo superficial y se reparten entre ebriedad, enamoramiento y fuego."
+					},
+					{
+						"words": [
+							"LENTO",
+							"OBTUSO",
+							"EMBOBADO"
+						],
+						"apparentCategory": "Torpe o corto de entendimiento",
+						"whyRejected": "Solo hay tres candidatos y OBTUSO es indispensable para los ángulos."
+					},
+					{
+						"words": [
+							"LENTO",
+							"ALEGRE",
+							"AGUDO"
+						],
+						"apparentCategory": "Términos musicales",
+						"whyRejected": "Mezcla tempo con altura del sonido, y no hay un cuarto elemento claro."
+					},
+					{
+						"words": [
+							"CLAVADO",
+							"VOLADO",
+							"CRUZADO"
+						],
+						"apparentCategory": "Deportes, golpes o lanzamientos",
+						"whyRejected": "No hay una regla única precisa ni un cuarto elemento."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "LLANO",
+						"reason": "Como tipo de ángulo es correcto, aunque algunos hablantes recuerdan más 'ángulo plano' o 'colineal'."
+					},
+					{
+						"word": "NUEVO",
+						"reason": "'Fuego Nuevo' es una referencia mexica, conocida en México pero menos en otros países de Latinoamérica."
+					}
+				],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "'Volado' y 'clavado' como enamorado, y 'ahogado' como muy ebrio, son usos coloquiales sobre todo mexicanos. 'Fuego lento' suele aparecer como 'a fuego lento'. CRUZADO es el principal distractor, pero la partición parece única."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Tipos de ángulo",
+						"solverCategory": "Tipos de ángulo",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Con unas copas de más",
+						"solverCategory": "Bajo los efectos del alcohol",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Así anda quien está muy enamorado",
+						"solverCategory": "Muy enamorado",
+						"solverConfidence": 0.94,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Fuego ___",
+						"solverCategory": "Fuego ___",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "obscure-word",
+						"difficulty": "yellow",
+						"words": [
+							"LLANO"
+						],
+						"reason": "Como tipo de ángulo es correcto, aunque algunos hablantes recuerdan más 'ángulo plano' o 'colineal'."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"NUEVO"
+						],
+						"reason": "'Fuego Nuevo' es una referencia mexica, conocida en México pero menos en otros países de Latinoamérica."
+					}
+				],
+				"solverConfidence": 0.95,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1212,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 5167
+				},
+				"costUsd": 0.066018,
+				"latencyMs": 11387,
+				"requestId": "4a973b22-c7e7-4dbd-9dd3-72d294a5b498",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 90,
+					"solutionUniqueness": 94,
+					"misdirectionQuality": 82,
+					"categoryOriginality": 74,
+					"difficultyProgression": 77,
+					"vocabularyAccessibility": 89
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "The puzzle is sound and has a single defensible solution. All four groups can be kept.\n\nStrengths:\n- \"Recto / Volado / Cruzado\" (boxing punches) is an excellent near-miss trio, because each word belongs to a different group.\n- \"Cruzado\" fits the drinking group convincingly in Mexico. It is still forced into \"Fuego ___\", because no other entry completes that phrase and \"Alegre\" has no other home.\n- \"Agudo / Lento / Alegre / Entonado\" is a plausible musical false group that breaks three intended groups. \"Obtuso / Lento / Embobado\" adds further interference.\n\nWeaknesses, none of them fatal:\n1. The puzzle is at the soft end of the hard tier. The blind solver solved it completely with 0.95 confidence. The angles are the only strict set and fall immediately, and purple is a standard fill-in-the-blank. If you revise, make blue or purple structurally less transparent (hidden words, an accent change or a letter transformation) while preserving the boxing trio and the \"Cruzado\" overlap.\n2. Green and blue are both \"colloquial states of a person\" sets, made mostly of -ado participles, so their mechanics feel similar. Replacing one of them with a different mechanic would improve variety. If only one is replaced, blue is the better candidate, but keep \"Volado\" on the board for the boxing decoy.\n3. \"Embobado\" and \"Flechado\" signal infatuation quite directly. A member with a stronger literal second meaning would hide blue better.\n4. \"Fuego Nuevo\" is well known in Mexico but less so elsewhere in Latin America. It is acceptable because the other three members make the pattern clear. \"Volado\", \"Clavado\" and \"Ahogado\" also lean on Mexican colloquial senses, which suits the register.\n5. \"Llano\" is correct as an angle, although some players know it as \"ángulo plano\". No change is needed."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 90,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 82,
+					"categoryOriginality": 74,
+					"difficultyProgression": 77,
+					"vocabularyAccessibility": 89
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 86.6,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 14222,
+				"cacheReadInputTokens": 28085,
+				"cacheCreationInputTokens": 5909
+			},
+			"costUsd": 0.337354,
+			"latencyMs": 121789
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1062,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1254
+					},
+					"costUsd": 0.031769,
+					"latencyMs": 11553,
+					"requestId": "e795b177-7f40-40d6-80fe-eac7777a669d",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Los conociste en la escuela, con el juego de geometría en la mochila."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Después de tanto brindis, así salen algunos de la boda."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Basta una mirada de esa persona para que suspires y quedes así."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Ponles delante algo que calienta, alumbra y, si te descuidas, quema."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1062,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1254
+		},
+		"costUsd": 0.031769,
+		"latencyMs": 11553
+	}
+}

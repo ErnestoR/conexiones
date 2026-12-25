@@ -1,0 +1,550 @@
+{
+	"id": 241,
+	"createdAt": "2026-12-25T06:57:26.205Z",
+	"runId": "2026-12-25T06-55-05Z-ep3h",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 16028,
+			"cacheReadInputTokens": 8075,
+			"cacheCreationInputTokens": 27548
+		},
+		"costUsd": 0.542583,
+		"latencyMs": 140747
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T06:55:05.378Z",
+			"finishedAt": "2026-12-25T06:57:13.638Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 13114,
+					"cacheReadInputTokens": 3574,
+					"cacheCreationInputTokens": 25438
+				},
+				"costUsd": 0.466507,
+				"latencyMs": 115274,
+				"requestId": "1f76bc41-7043-42cb-a2d9-2ac8750b90ad",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Trabalenguas",
+					"Viñeta",
+					"Mafalda",
+					"Reojo",
+					"Tintín",
+					"Bruces",
+					"Sangría",
+					"Albur",
+					"Negrita",
+					"Adivinanza",
+					"Regañadientes",
+					"Condorito",
+					"Vilo",
+					"Kalimán",
+					"Palíndromo",
+					"Margen"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Juegos hechos con palabras",
+						"mechanic": "Conexión semántica",
+						"words": [
+							"Trabalenguas",
+							"Adivinanza",
+							"Palíndromo",
+							"Albur"
+						],
+						"explanation": "En los cuatro se juega con el lenguaje: el trabalenguas enreda la pronunciación, la adivinanza esconde una respuesta, el palíndromo se lee igual al derecho y al revés, y el albur juega con el doble sentido."
+					},
+					{
+						"difficulty": "green",
+						"category": "Protagonizan su propia historieta",
+						"mechanic": "Referencia cultural",
+						"words": [
+							"Mafalda",
+							"Condorito",
+							"Kalimán",
+							"Tintín"
+						],
+						"explanation": "Los cuatro son personajes que dan nombre a su historieta: Mafalda es de Argentina, Condorito de Chile, Kalimán de México y Tintín de Bélgica."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Para dar formato a un texto",
+						"mechanic": "Significado secundario de palabras comunes",
+						"words": [
+							"Sangría",
+							"Negrita",
+							"Viñeta",
+							"Margen"
+						],
+						"explanation": "Aquí la sangría no se bebe y la viñeta no es de un cómic: son el espacio al inicio de un párrafo, la letra de trazo grueso, el símbolo que marca cada punto de una lista y el espacio en blanco alrededor de la página."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Solo se usan en una frase hecha",
+						"mechanic": "Reinterpretación: palabras que no aparecen solas, sino dentro de una locución fija",
+						"words": [
+							"Reojo",
+							"Regañadientes",
+							"Bruces",
+							"Vilo"
+						],
+						"explanation": "Nadie tiene «un reojo» ni compra «un vilo». Estas palabras viven dentro de una expresión: mirar de reojo, aceptar a regañadientes, caer de bruces y estar en vilo."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Esconden una parte del cuerpo",
+						"words": [
+							"Reojo",
+							"Regañadientes",
+							"Trabalenguas"
+						],
+						"type": "near-miss",
+						"explanation": "Se ven OJO, DIENTES y LENGUA, pero ninguna otra entrada esconde una parte del cuerpo. Trabalenguas es un juego de palabras y las otras dos pertenecen a frases hechas."
+					},
+					{
+						"apparentCategory": "Suenan a vino y a brindis",
+						"words": [
+							"Sangría",
+							"Viñeta",
+							"Tintín"
+						],
+						"type": "near-miss",
+						"explanation": "La sangría se prepara con vino, viñeta recuerda a la viña y tintín es el sonido de las copas al chocar. No hay una cuarta: dos son términos de formato y la otra es un personaje."
+					},
+					{
+						"apparentCategory": "El mundo de las historietas",
+						"words": [
+							"Viñeta",
+							"Mafalda",
+							"Kalimán",
+							"Tintín"
+						],
+						"type": "false-group",
+						"explanation": "Las historietas se dibujan en viñetas, así que las cuatro combinan. Pero elegirlas deja a Condorito sin grupo y al formato de texto con solo tres entradas."
+					},
+					{
+						"apparentCategory": "Historietas nacidas en América Latina",
+						"words": [
+							"Mafalda",
+							"Condorito",
+							"Kalimán"
+						],
+						"type": "red-herring",
+						"explanation": "Argentina, Chile y México invitan a buscar un cuarto personaje latinoamericano, pero la conexión es más amplia: falta Tintín, que es belga."
+					},
+					{
+						"apparentCategory": "Historietas o formato de texto",
+						"words": [
+							"Viñeta"
+						],
+						"type": "ambiguous",
+						"explanation": "Es cada recuadro de una historieta y también el símbolo que encabeza los puntos de una lista."
+					},
+					{
+						"apparentCategory": "Bebidas o formato de texto",
+						"words": [
+							"Sangría"
+						],
+						"type": "ambiguous",
+						"explanation": "Se piensa primero en la bebida con vino y fruta, pero también es el espacio con que empieza un párrafo."
+					},
+					{
+						"apparentCategory": "Partes del cuerpo escondidas o juegos de palabras",
+						"words": [
+							"Trabalenguas"
+						],
+						"type": "ambiguous",
+						"explanation": "Contiene LENGUA, como Reojo contiene OJO y Regañadientes contiene DIENTES, pero su lugar está entre los juegos de palabras."
+					},
+					{
+						"apparentCategory": "Sonido de un brindis o personaje",
+						"words": [
+							"Tintín"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede leerse como el choque de dos copas, junto a Sangría, o como el reportero de las historietas."
+					},
+					{
+						"apparentCategory": "Términos sobre textos o juegos de palabras",
+						"words": [
+							"Palíndromo"
+						],
+						"type": "ambiguous",
+						"explanation": "Como depende de las letras escritas, parece ir con Negrita y Margen, pero no es una opción de formato, sino un juego con el lenguaje."
+					},
+					{
+						"apparentCategory": "Nombres de héroes de historieta",
+						"words": [
+							"Bruces"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece el plural de Bruce, como Bruce Wayne, y tienta a sumarlo a los personajes. Hay que leerlo dentro de la expresión «caer de bruces»."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "Las trampas cruzan los cuatro grupos: Trabalenguas une el amarillo con el morado, Viñeta une el azul con el verde, y Bruces tienta desde el morado hacia el verde. Revisé las particiones alternativas: si Viñeta entra con las historietas, sobra un personaje y el azul se queda con tres. Las partes del cuerpo escondidas solo suman tres. En el morado, las cuatro palabras cumplen la misma regla con locuciones de uso corriente en México: de reojo, a regañadientes, de bruces y en vilo. Margen también aparece en «al margen», pero se usa sola con normalidad, así que no cabe en ese grupo. Ninguna entrada está en la lista de palabras ya usadas."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:203:1",
+			"board": [
+				"Vilo",
+				"Mafalda",
+				"Kalimán",
+				"Adivinanza",
+				"Viñeta",
+				"Negrita",
+				"Reojo",
+				"Bruces",
+				"Albur",
+				"Trabalenguas",
+				"Margen",
+				"Condorito",
+				"Sangría",
+				"Regañadientes",
+				"Tintín",
+				"Palíndromo"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1665,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 758
+				},
+				"costUsd": 0.039783,
+				"latencyMs": 12907,
+				"requestId": "5837508f-0215-46c8-abe3-2f01077740d8",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"MAFALDA",
+							"KALIMÁN",
+							"CONDORITO",
+							"TINTÍN"
+						],
+						"category": "Personajes de historieta",
+						"explanation": "Los cuatro son protagonistas que dan título a su propia historieta: Mafalda (Argentina), Kalimán (México), Condorito (Chile) y Tintín (Bélgica).",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"ADIVINANZA",
+							"ALBUR",
+							"TRABALENGUAS",
+							"PALÍNDROMO"
+						],
+						"category": "Juegos de palabras",
+						"explanation": "Los cuatro son formas de juego verbal o de ingenio con el lenguaje.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"VIÑETA",
+							"NEGRITA",
+							"MARGEN",
+							"SANGRÍA"
+						],
+						"category": "Elementos de formato de un texto",
+						"explanation": "Son opciones de formato en un procesador de texto: viñetas, negritas, márgenes y sangría.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"VILO",
+							"REOJO",
+							"BRUCES",
+							"REGAÑADIENTES"
+						],
+						"category": "Palabras que solo se usan en locuciones con preposición",
+						"explanation": "Casi no existen fuera de una locución adverbial fija: en vilo, de reojo, de bruces, a regañadientes.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"VIÑETA",
+							"MAFALDA",
+							"KALIMÁN",
+							"CONDORITO",
+							"TINTÍN"
+						],
+						"apparentCategory": "Mundo del cómic",
+						"whyRejected": "VIÑETA es el recuadro de una historieta, no un personaje, y hace falta para completar el grupo de formato de texto."
+					},
+					{
+						"words": [
+							"REOJO",
+							"REGAÑADIENTES",
+							"TRABALENGUAS"
+						],
+						"apparentCategory": "Partes de la cabeza o la boca ocultas (ojo, dientes, lenguas)",
+						"whyRejected": "Solo hay tres entradas; ninguna otra contiene claramente una parte del cuerpo."
+					},
+					{
+						"words": [
+							"MARGEN",
+							"VILO",
+							"REOJO",
+							"BRUCES",
+							"REGAÑADIENTES"
+						],
+						"apparentCategory": "Locuciones con preposición (al margen)",
+						"whyRejected": "MARGEN es un sustantivo de uso independiente, a diferencia de las otras cuatro, y pertenece al formato de texto."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Tablero limpio y con partición única. ALBUR es un juego verbal muy mexicano; en otros países puede entenderse más como 'azar' o 'riesgo'. La preposición varía en el grupo de locuciones (en, de, a), por lo que la regla debe formularse como 'palabras que solo viven en una locución', no como una preposición común."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "green",
+						"category": "Protagonizan su propia historieta",
+						"solverCategory": "Personajes de historieta",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Juegos hechos con palabras",
+						"solverCategory": "Juegos de palabras",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Para dar formato a un texto",
+						"solverCategory": "Elementos de formato de un texto",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Solo se usan en una frase hecha",
+						"solverCategory": "Palabras que solo se usan en locuciones con preposición",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 14779,
+				"cacheReadInputTokens": 5628,
+				"cacheCreationInputTokens": 26196
+			},
+			"costUsd": 0.50629,
+			"latencyMs": 128181
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1249,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1352
+					},
+					"costUsd": 0.036293,
+					"latencyMs": 12566,
+					"requestId": "779ca64d-da3d-42bc-9775-61476276b471",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "En la sobremesa nunca falta quien presuma su ingenio con algo así."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Su nombre va en la portada y su vida se cuenta cuadro por cuadro."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Están a un clic cuando quieres que tu tarea impresa se vea bien."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Sin una palabrita delante suenan raro; con ella, las has oído mil veces."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1249,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1352
+		},
+		"costUsd": 0.036293,
+		"latencyMs": 12566
+	}
+}

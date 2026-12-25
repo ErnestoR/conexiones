@@ -1,0 +1,609 @@
+{
+	"id": 247,
+	"createdAt": "2026-12-25T06:48:18.822Z",
+	"runId": "2026-12-25T06-46-10Z-lco3",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 87.9,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 14576,
+			"cacheReadInputTokens": 10243,
+			"cacheCreationInputTokens": 33024
+		},
+		"costUsd": 0.557793,
+		"latencyMs": 128207
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T06:46:10.550Z",
+			"finishedAt": "2026-12-25T06:48:07.657Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 10790,
+					"cacheReadInputTokens": 3574,
+					"cacheCreationInputTokens": 26282
+				},
+				"costUsd": 0.426779,
+				"latencyMs": 94739,
+				"requestId": "8649f7ca-c4e8-4954-ade6-a143f41cf873",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Altar",
+					"Sermón",
+					"Cuervo",
+					"Lote",
+					"Centenario",
+					"Postor",
+					"Acto",
+					"Conferencia",
+					"Martillo",
+					"Patrón",
+					"Discurso",
+					"Puesto",
+					"Monólogo",
+					"Comunión",
+					"Puja",
+					"Cazadores"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Una persona habla y el público escucha",
+						"mechanic": "Conexión semántica",
+						"words": [
+							"Discurso",
+							"Conferencia",
+							"Sermón",
+							"Monólogo"
+						],
+						"explanation": "En los cuatro casos, alguien toma la palabra ante un público: en un discurso, una conferencia, un sermón o un monólogo."
+					},
+					{
+						"difficulty": "green",
+						"category": "En una subasta",
+						"mechanic": "Conexión contextual",
+						"words": [
+							"Lote",
+							"Puja",
+							"Postor",
+							"Martillo"
+						],
+						"explanation": "Se presenta el lote, sube la puja, gana el mejor postor y el martillo cierra la venta."
+					},
+					{
+						"difficulty": "blue",
+						"category": "También son marcas de tequila",
+						"mechanic": "Palabras comunes reinterpretadas como nombres de marca",
+						"words": [
+							"Patrón",
+							"Cuervo",
+							"Centenario",
+							"Cazadores"
+						],
+						"explanation": "Un jefe, un ave, un aniversario y unos hombres que cazan comparten algo en la cantina: Patrón, Cuervo, Centenario y Cazadores son marcas de tequila."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Vuelven con su EX: EX___ forma otra palabra",
+						"mechanic": "Agregar EX al inicio para formar otra palabra",
+						"words": [
+							"Altar",
+							"Comunión",
+							"Acto",
+							"Puesto"
+						],
+						"explanation": "Con EX al inicio, se convierten en EXALTAR, EXCOMUNIÓN, EXACTO y EXPUESTO."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "En la iglesia",
+						"words": [
+							"Altar",
+							"Comunión",
+							"Sermón",
+							"Patrón"
+						],
+						"type": "false-group",
+						"explanation": "El altar, la comunión, el sermón y el santo patrón forman un grupo muy creíble, pero elegirlos rompe tres grupos: Sermón va con quienes hablan en público, Patrón con los tequilas, y Altar y Comunión esperan a su EX."
+					},
+					{
+						"apparentCategory": "En una ceremonia conmemorativa",
+						"words": [
+							"Acto",
+							"Discurso",
+							"Centenario"
+						],
+						"type": "near-miss",
+						"explanation": "Un acto oficial con discurso para celebrar un centenario suena perfecto, pero no hay una cuarta palabra clara y cada una pertenece a un grupo distinto."
+					},
+					{
+						"apparentCategory": "Compra y venta",
+						"words": [
+							"Puesto",
+							"Lote",
+							"Postor"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres evocan el comercio, pero el puesto es del mercado y no de la subasta: en realidad necesita EX para formar EXPUESTO."
+					},
+					{
+						"apparentCategory": "Jefe, santo protector o molde de costura",
+						"words": [
+							"Patrón"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede sugerir el trabajo, la iglesia o la costura, pero aquí es una marca de tequila."
+					},
+					{
+						"apparentCategory": "Parte de la misa o discurso ante un público",
+						"words": [
+							"Sermón"
+						],
+						"type": "ambiguous",
+						"explanation": "Se siente cómodo junto a Altar y Comunión, pero hace falta entre las formas de hablar ante un público."
+					},
+					{
+						"apparentCategory": "Empleo, local del mercado o lugar en una competencia",
+						"words": [
+							"Puesto"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece pedir compañía del trabajo, como Patrón, o del comercio, como Lote, pero su grupo depende de cómo se escribe."
+					},
+					{
+						"apparentCategory": "Aniversario o moneda de oro",
+						"words": [
+							"Centenario"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser una celebración de cien años o la moneda mexicana de oro, valiosa como para subastarse, pero aquí es una marca de tequila."
+					},
+					{
+						"apparentCategory": "Herramienta u objeto de un juez",
+						"words": [
+							"Martillo"
+						],
+						"type": "ambiguous",
+						"explanation": "Hace pensar en la caja de herramientas o en un tribunal, pero aquí anuncia que el lote quedó vendido."
+					},
+					{
+						"apparentCategory": "Parte de una obra de teatro",
+						"words": [
+							"Acto"
+						],
+						"type": "reinterpretation",
+						"explanation": "Junto a Monólogo parece hablar de teatro, pero hay que olvidar su significado y fijarse en su forma: con EX al inicio se vuelve EXACTO."
+					},
+					{
+						"apparentCategory": "En el bosque, de cacería",
+						"words": [
+							"Cuervo",
+							"Cazadores"
+						],
+						"type": "red-herring",
+						"explanation": "Invitan a buscar animales o escenas de caza, pero lo que comparten es la etiqueta de una botella."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "La trampa central es la iglesia: Altar, Comunión, Sermón y Patrón parecen un grupo completo, pero quitan piezas a tres grupos. Sin Sermón solo quedan tres formas de hablar ante un público, y sin Patrón solo quedan tres tequilas. Puesto se acerca a la subasta por el lado del comercio, pero Martillo no cabe en ningún otro grupo. Las cuatro transformaciones moradas usan la misma regla y dan palabras de uso común: exaltar, excomunión, exacto y expuesto. El prefijo ex- también admite «expatrón», pero Patrón es indispensable para completar los tequilas y ninguna de las cuatro palabras moradas cabe en otro grupo. Centenario se comercializa como Gran Centenario y Cuervo como José Cuervo; ambas se piden con el nombre corto. Solo Martillo aparece en la lista de palabras ya usadas."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:201:1",
+			"board": [
+				"Conferencia",
+				"Postor",
+				"Acto",
+				"Discurso",
+				"Cuervo",
+				"Puesto",
+				"Martillo",
+				"Comunión",
+				"Monólogo",
+				"Puja",
+				"Cazadores",
+				"Patrón",
+				"Sermón",
+				"Centenario",
+				"Lote",
+				"Altar"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1731,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 749
+				},
+				"costUsd": 0.041031,
+				"latencyMs": 13581,
+				"requestId": "0d03ad3d-d458-4930-afed-eed333340770",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"CONFERENCIA",
+							"DISCURSO",
+							"MONÓLOGO",
+							"SERMÓN"
+						],
+						"category": "Exposiciones orales de una sola persona",
+						"explanation": "Formas de hablar ante un público en las que una persona lleva la palabra.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"POSTOR",
+							"MARTILLO",
+							"PUJA",
+							"LOTE"
+						],
+						"category": "Elementos de una subasta",
+						"explanation": "El postor hace una puja por un lote y el martillo cierra la venta.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"CUERVO",
+							"CAZADORES",
+							"PATRÓN",
+							"CENTENARIO"
+						],
+						"category": "Marcas de tequila",
+						"explanation": "José Cuervo, Cazadores, Patrón y Gran Centenario son marcas de tequila.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"ACTO",
+							"PUESTO",
+							"COMUNIÓN",
+							"ALTAR"
+						],
+						"category": "Forman otra palabra al anteponer EX-",
+						"explanation": "EXACTO, EXPUESTO, EXCOMUNIÓN, EXALTAR.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"SERMÓN",
+							"COMUNIÓN",
+							"ALTAR",
+							"PATRÓN"
+						],
+						"apparentCategory": "Religión / misa católica",
+						"whyRejected": "PATRÓN (santo patrón) encaja de forma más floja, y usar estas cuatro deja incompletos los grupos de tequilas, discursos y EX-."
+					},
+					{
+						"words": [
+							"POSTOR",
+							"PUESTO",
+							"ACTO"
+						],
+						"apparentCategory": "Forman otra palabra al anteponer IM- (IMPOSTOR, IMPUESTO)",
+						"whyRejected": "IMACTO no existe (sería IMPACTO, con IMP-) y no hay cuatro entradas que cumplan la regla."
+					},
+					{
+						"words": [
+							"ACTO",
+							"MONÓLOGO",
+							"DISCURSO"
+						],
+						"apparentCategory": "Teatro",
+						"whyRejected": "Solo ACTO y MONÓLOGO son claramente teatrales; no hay una cuarta entrada."
+					},
+					{
+						"words": [
+							"PUESTO",
+							"PATRÓN",
+							"CONFERENCIA"
+						],
+						"apparentCategory": "Trabajo / oficina",
+						"whyRejected": "Relación vaga y sin una cuarta entrada clara."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "PUJA",
+						"reason": "Término especializado de subastas; en México es más habitual «oferta», aunque un adulto educado lo entiende."
+					}
+				],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Partición única y sólida. CUERVO y CENTENARIO son formas abreviadas de José Cuervo y Gran Centenario, de uso común. Las marcas de tequila pueden ser menos conocidas fuera de México. En EX-, las palabras resultantes son válidas, aunque EX- no funciona como prefijo productivo en todas."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Una persona habla y el público escucha",
+						"solverCategory": "Exposiciones orales de una sola persona",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "En una subasta",
+						"solverCategory": "Elementos de una subasta",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "También son marcas de tequila",
+						"solverCategory": "Marcas de tequila",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Vuelven con su EX: EX___ forma otra palabra",
+						"solverCategory": "Forman otra palabra al anteponer EX-",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "obscure-word",
+						"difficulty": "green",
+						"words": [
+							"PUJA"
+						],
+						"reason": "Término especializado de subastas; en México es más habitual «oferta», aunque un adulto educado lo entiende."
+					}
+				],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 941,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 4803
+				},
+				"costUsd": 0.057686,
+				"latencyMs": 8723,
+				"requestId": "46ab9eb4-6aed-428d-9d53-a183f01cd013",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 95,
+					"solutionUniqueness": 96,
+					"misdirectionQuality": 78,
+					"categoryOriginality": 77,
+					"difficultyProgression": 80,
+					"vocabularyAccessibility": 90
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "All four groups are valid and the partition is unique. EXALTAR, EXCOMUNIÓN, EXACTO and EXPUESTO are common words formed by one consistent rule, and none of the four purple entries fits another intended group. EXPATRÓN is possible, but PATRÓN is needed to complete the tequilas, so it does not create a second solution.\n\nStrengths: the church set ALTAR, COMUNIÓN, SERMÓN, PATRÓN is a convincing false group of four that draws on yellow, blue and purple. The tequila group makes good use of ordinary words reinterpreted as brands.\n\nWeaknesses for the hard tier:\n1. Green is almost isolated. PUJA, POSTOR and MARTILLO have little pull elsewhere, and PUESTO is only a loose commercial decoy, so the auction group falls quickly and shrinks the board. If revising, replace one green entry with an auction word that also fits the church, theatre or work readings.\n2. The secondary decoys are thin. ACTO, DISCURSO, CENTENARIO is a loose ceremony trio, and the theatre reading rests mainly on ACTO and MONÓLOGO. One more theatre-leaning entry would make it a real near-miss, provided it does not complete a fourth valid group.\n3. Yellow and green are familiar semantic sets. Only blue and purple bring fresh mechanics.\n\nMinor points: CUERVO and CENTENARIO are short forms of José Cuervo and Gran Centenario, which is natural usage; mention the full names in the explanation. The brands are less familiar outside Mexico but fair for this audience. PUJA is slightly specialised yet understandable beside POSTOR and LOTE. 'Un aniversario' is an acceptable gloss for CENTENARIO.\n\nNo replacement is required. Keep all four groups; the changes above are optional polish."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 95,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 78,
+					"categoryOriginality": 77,
+					"difficultyProgression": 80,
+					"vocabularyAccessibility": 90
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 87.9,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 13462,
+				"cacheReadInputTokens": 7796,
+				"cacheCreationInputTokens": 31834
+			},
+			"costUsd": 0.525496,
+			"latencyMs": 117043
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1114,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1190
+					},
+					"costUsd": 0.032297,
+					"latencyMs": 11164,
+					"requestId": "b517ce4f-2a53-40f8-a70e-83dca5b40c32",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Con un solo micrófono basta, y ojalá nadie se duerma."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Te los encuentras donde levantar la mano puede salir carísimo."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Pídelos en una cantina y nadie te va a mirar raro."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Ponles delante un viejo amor y verás cómo cambian."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1114,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1190
+		},
+		"costUsd": 0.032297,
+		"latencyMs": 11164
+	}
+}
