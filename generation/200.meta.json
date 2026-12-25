@@ -1,0 +1,698 @@
+{
+	"id": 200,
+	"createdAt": "2026-12-25T06:42:33.083Z",
+	"runId": "2026-12-25T06-39-09Z-h2nn",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 90,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 10,
+			"outputTokens": 22826,
+			"cacheReadInputTokens": 12690,
+			"cacheCreationInputTokens": 31674
+		},
+		"costUsd": 0.71249,
+		"latencyMs": 203474
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T06:39:09.555Z",
+			"finishedAt": "2026-12-25T06:42:08.925Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 17298,
+					"cacheReadInputTokens": 3574,
+					"cacheCreationInputTokens": 22509
+				},
+				"costUsd": 0.526755,
+				"latencyMs": 152940,
+				"requestId": "9cfcd41e-d022-481b-92d6-abb1334511a3",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Memo",
+					"Sticker",
+					"Nene",
+					"Escuincle",
+					"Documento",
+					"Bobo",
+					"Chamaco",
+					"Poncho",
+					"Pepe",
+					"Mocoso",
+					"Chava",
+					"Audio",
+					"Morro",
+					"Nacho",
+					"Encuesta",
+					"Meme"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Se mandan por WhatsApp",
+						"mechanic": "Conexión semántica de la vida cotidiana",
+						"words": [
+							"Sticker",
+							"Audio",
+							"Encuesta",
+							"Documento"
+						],
+						"explanation": "Los cuatro se pueden enviar en un chat de WhatsApp: un sticker, un audio, una encuesta o un documento. El meme también se manda, pero hace falta en otro grupo."
+					},
+					{
+						"difficulty": "green",
+						"category": "Así le dicen a un niño en México",
+						"mechanic": "Habla coloquial mexicana",
+						"words": [
+							"Chamaco",
+							"Escuincle",
+							"Morro",
+							"Mocoso"
+						],
+						"explanation": "Son cuatro maneras coloquiales de llamar a un niño en México, unas con cariño y otras con regaño."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Como apodo, son Ignacio, Alfonso, Guillermo y Salvador",
+						"mechanic": "Palabras comunes reinterpretadas como apodos de nombres propios",
+						"words": [
+							"Nacho",
+							"Poncho",
+							"Memo",
+							"Chava"
+						],
+						"explanation": "Parecen una botana, una prenda, un aviso de oficina y una muchacha, pero también son apodos: Nacho es Ignacio, Poncho es Alfonso, Memo es Guillermo y Chava es Salvador."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Una misma sílaba, dos veces",
+						"mechanic": "Patrón estructural: la palabra se forma repitiendo una sílaba",
+						"words": [
+							"Meme",
+							"Nene",
+							"Pepe",
+							"Bobo"
+						],
+						"explanation": "Olvida lo que significan y léelas por sílabas: ME-ME, NE-NE, PE-PE y BO-BO."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Papeleo de oficina",
+						"words": [
+							"Memo",
+							"Documento",
+							"Encuesta"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres suenan a trabajo de oficina, pero no hay una cuarta. Memo es en realidad el apodo de Guillermo, y las otras dos se mandan por WhatsApp."
+					},
+					{
+						"apparentCategory": "Insultos leves",
+						"words": [
+							"Bobo",
+							"Memo",
+							"Mocoso"
+						],
+						"type": "near-miss",
+						"explanation": "Bobo y memo significan «tonto», y mocoso se usa como regaño. Falta una cuarta palabra clara, y cada una pertenece a un grupo distinto."
+					},
+					{
+						"apparentCategory": "Gente joven, dicho de manera coloquial",
+						"words": [
+							"Nene",
+							"Chava",
+							"Chamaco",
+							"Escuincle"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro nombran a alguien de corta edad, pero si se eligen juntas, Morro y Mocoso se quedan sin grupo. Además, faltaría una sílaba repetida y el apodo de Salvador."
+					},
+					{
+						"apparentCategory": "Apodos de hombre",
+						"words": [
+							"Pepe",
+							"Nacho",
+							"Memo",
+							"Poncho"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro son apodos auténticos, pero usar Pepe aquí deja incompleto el grupo de las sílabas repetidas y a Chava sin lugar."
+					},
+					{
+						"apparentCategory": "Se mandan por WhatsApp",
+						"words": [
+							"Meme",
+							"Sticker",
+							"Audio",
+							"Encuesta"
+						],
+						"type": "false-group",
+						"explanation": "Todo esto se manda en un chat, pero si Meme entra aquí, Documento se queda fuera y el grupo morado pierde una de sus cuatro palabras."
+					},
+					{
+						"apparentCategory": "Se mandan por WhatsApp / Una misma sílaba, dos veces",
+						"words": [
+							"Meme"
+						],
+						"type": "ambiguous",
+						"explanation": "Es de lo que más se comparte en un chat, pero también es una sílaba repetida: ME-ME."
+					},
+					{
+						"apparentCategory": "Así le dicen a un niño en México / Una misma sílaba, dos veces",
+						"words": [
+							"Nene"
+						],
+						"type": "ambiguous",
+						"explanation": "Significa «niño», pero lo decisivo es su forma: NE-NE."
+					},
+					{
+						"apparentCategory": "Apodos / Una misma sílaba, dos veces",
+						"words": [
+							"Pepe"
+						],
+						"type": "ambiguous",
+						"explanation": "Es el apodo de José, así que parece ir con Nacho y Memo, pero hace falta como PE-PE."
+					},
+					{
+						"apparentCategory": "Gente joven / Apodos",
+						"words": [
+							"Chava"
+						],
+						"type": "ambiguous",
+						"explanation": "En México una chava es una muchacha, pero Chava también es el apodo de Salvador."
+					},
+					{
+						"apparentCategory": "Papeleo de oficina / Insultos leves / Apodos",
+						"words": [
+							"Memo"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser un aviso de oficina, un sinónimo de «tonto» o el apodo de Guillermo. Además, solo una letra lo separa de Meme."
+					},
+					{
+						"apparentCategory": "Un insulto leve",
+						"words": [
+							"Bobo"
+						],
+						"type": "reinterpretation",
+						"explanation": "No importa su significado, sino su forma: hay que leerla como BO-BO. Es la única del grupo morado que no cabe en ninguno de los otros tres, y por eso es la pista clave."
+					},
+					{
+						"apparentCategory": "Una prenda de vestir",
+						"words": [
+							"Poncho"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece ropa para el frío, pero hay que leerla como nombre propio: el apodo de Alfonso."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "Cada uno de los otros tres grupos tiene una quinta candidata legítima que pertenece al morado: Meme parece de WhatsApp, Nene parece ir con los niños y Pepe parece ir con los apodos. Bobo es el ancla, porque no cabe en ninguno de esos grupos y solo se completa con Meme, Nene y Pepe. Eso obliga a una solución única. Chava también podría pasar por gente joven, pero sin ella los apodos se quedan sin cuarta palabra, porque Pepe ya está comprometida. Se revisaron como alternativas los grupos de insultos, oficina, gente joven y apodos con Pepe, y ninguno permite repartir las 16 palabras. Las cuatro palabras del morado cumplen la misma regla sin excepciones ni diferencias de acento."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:200:1",
+			"board": [
+				"Nacho",
+				"Poncho",
+				"Sticker",
+				"Mocoso",
+				"Chamaco",
+				"Pepe",
+				"Memo",
+				"Encuesta",
+				"Escuincle",
+				"Documento",
+				"Bobo",
+				"Audio",
+				"Nene",
+				"Meme",
+				"Morro",
+				"Chava"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1771,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 736
+				},
+				"costUsd": 0.041727,
+				"latencyMs": 12884,
+				"requestId": "01a1df43-5c2d-4b27-b941-bcd77ace969a",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"STICKER",
+							"ENCUESTA",
+							"DOCUMENTO",
+							"AUDIO"
+						],
+						"category": "Cosas que se envían en un chat de WhatsApp",
+						"explanation": "Los cuatro son tipos de contenido que la aplicación permite adjuntar o enviar en una conversación.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"MOCOSO",
+							"CHAMACO",
+							"ESCUINCLE",
+							"MORRO"
+						],
+						"category": "Formas coloquiales de decir niño",
+						"explanation": "Sustantivos coloquiales, usados en México, para referirse a un niño o muchacho.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"NACHO",
+							"PONCHO",
+							"MEMO",
+							"CHAVA"
+						],
+						"category": "Apodos de nombres propios (hipocorísticos)",
+						"explanation": "Nacho = Ignacio, Poncho = Alfonso, Memo = Guillermo, Chava = Salvador.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"PEPE",
+							"BOBO",
+							"NENE",
+							"MEME"
+						],
+						"category": "Palabras formadas por una sílaba repetida",
+						"explanation": "PE-PE, BO-BO, NE-NE, ME-ME: cada palabra es la misma sílaba escrita dos veces.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"NACHO",
+							"PONCHO",
+							"PEPE",
+							"MEMO",
+							"CHAVA"
+						],
+						"apparentCategory": "Apodos de nombres propios",
+						"whyRejected": "Hay cinco candidatos; PEPE se necesita en el grupo de sílaba repetida, que solo tiene cuatro integrantes posibles."
+					},
+					{
+						"words": [
+							"MOCOSO",
+							"CHAMACO",
+							"ESCUINCLE",
+							"MORRO",
+							"NENE",
+							"CHAVA"
+						],
+						"apparentCategory": "Formas de decir niño o joven",
+						"whyRejected": "Hay seis candidatos; NENE se necesita en sílaba repetida y CHAVA (además, femenino) completa los apodos como Salvador."
+					},
+					{
+						"words": [
+							"STICKER",
+							"ENCUESTA",
+							"DOCUMENTO",
+							"AUDIO",
+							"MEME"
+						],
+						"apparentCategory": "Cosas que se envían por WhatsApp",
+						"whyRejected": "Hay cinco candidatos; MEME se necesita en sílaba repetida."
+					},
+					{
+						"words": [
+							"BOBO",
+							"MOCOSO",
+							"NENE"
+						],
+						"apparentCategory": "Insultos o burlas por inmadurez",
+						"whyRejected": "Solo reúne tres entradas y la conexión es imprecisa; BOBO solo encaja bien en sílaba repetida."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "ESCUINCLE",
+						"reason": "Mexicanismo muy conocido en México, pero posiblemente desconocido en otras partes de Latinoamérica."
+					},
+					{
+						"word": "MORRO",
+						"reason": "El sentido de 'niño o muchacho' es sobre todo mexicano; en otros países significa hocico, cerro u otra cosa."
+					},
+					{
+						"word": "CHAVA",
+						"reason": "Como apodo de Salvador es principalmente mexicano; fuera de México puede no reconocerse."
+					}
+				],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Solución única: BOBO solo encaja en sílaba repetida, lo que obliga a incluir PEPE, NENE y MEME y resuelve los demás traslapes. MEMO no cumple esa regla (ME-MO)."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Se mandan por WhatsApp",
+						"solverCategory": "Cosas que se envían en un chat de WhatsApp",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "green",
+						"category": "Así le dicen a un niño en México",
+						"solverCategory": "Formas coloquiales de decir niño",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Como apodo, son Ignacio, Alfonso, Guillermo y Salvador",
+						"solverCategory": "Apodos de nombres propios (hipocorísticos)",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Una misma sílaba, dos veces",
+						"solverCategory": "Palabras formadas por una sílaba repetida",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "obscure-word",
+						"difficulty": "green",
+						"words": [
+							"ESCUINCLE"
+						],
+						"reason": "Mexicanismo muy conocido en México, pero posiblemente desconocido en otras partes de Latinoamérica."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "green",
+						"words": [
+							"MORRO"
+						],
+						"reason": "El sentido de 'niño o muchacho' es sobre todo mexicano; en otros países significa hocico, cerro u otra cosa."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "blue",
+						"words": [
+							"CHAVA"
+						],
+						"reason": "Como apodo de Salvador es principalmente mexicano; fuera de México puede no reconocerse."
+					}
+				],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1425,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 5479
+				},
+				"costUsd": 0.072774,
+				"latencyMs": 13494,
+				"requestId": "8ebe8172-1ba8-4065-8689-cb01087df25a",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 96,
+					"solutionUniqueness": 96,
+					"misdirectionQuality": 87,
+					"categoryOriginality": 77,
+					"difficultyProgression": 80,
+					"vocabularyAccessibility": 90
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Strong, fair puzzle; all four groups can be kept.\n\nUniqueness: \"Bobo\" fits only the repeated-syllable group, and only \"Meme\", \"Nene\" and \"Pepe\" can join it. The insult reading (\"Bobo\", \"Memo\", \"Mocoso\") does not extend to a full partition, because it leaves the WhatsApp set with five candidates and the child set one short.\n\nMisdirection: \"Meme\", \"Nene\" and \"Pepe\" each work as a legitimate fifth member of a different group. \"Chava\" also pulls toward young people and \"Memo\" toward office or insults. The false groups of four are convincing and the interference reaches every group.\n\nLanguage: all four rules hold without exceptions. \"Escuincle\", \"Morro\" and \"Chava\" (Salvador) are mainly Mexican, but the green category says so explicitly, and they are everyday words there. Consider signalling the Mexican usage in the blue title too, for example \"Apodos en México de Ignacio, Alfonso, Guillermo y Salvador\".\n\nOptional improvements, not blockers:\n1. Purple is mild for the hard tier. The doubled syllable is visible on the board, and the blind solver solved everything with 0.97 confidence. If you revise, a less visible structural rule would raise the ceiling, but keep the design in which each purple word is a decoy for another group.\n2. Yellow and green are familiar semantic sets, and nicknames are a common Connections theme. The freshness comes mostly from how the groups interlock, so any replacement must preserve the \"Meme\", \"Nene\" and \"Pepe\" overlaps and a single anchor like \"Bobo\"."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 96,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 87,
+					"categoryOriginality": 77,
+					"difficultyProgression": 80,
+					"vocabularyAccessibility": 90
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 90,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 20494,
+				"cacheReadInputTokens": 7796,
+				"cacheCreationInputTokens": 28724
+			},
+			"costUsd": 0.641256,
+			"latencyMs": 179318
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1690,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1282
+					},
+					"costUsd": 0.044553,
+					"latencyMs": 16739,
+					"requestId": "9cded86b-85aa-44c6-bb75-b3ceb60ca9d5",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Cada uno tiene su propio botón en el chat de la familia."
+					},
+					{
+						"difficulty": "green",
+						"clue": "En México, ¿a quién regaña la vecina si le rompen la ventana de un pelotazo?"
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Son palabras comunes, pero dilas en una fiesta y más de un tío voltea."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Olvida qué significan y léelas en voz alta: todas traen eco."
+					}
+				],
+				"rejected": [
+					{
+						"difficulty": "green",
+						"clue": "En México, ¿a quién regaña la vecina si le rompen la ventana de un pelotazo?",
+						"issues": [
+							"says \"México\", which gives away the category \"Así le dicen a un niño en México\""
+						]
+					}
+				]
+			},
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 3,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 642,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1668
+					},
+					"costUsd": 0.026681,
+					"latencyMs": 7417,
+					"requestId": "eacdd7f3-f873-44c6-a67c-db88fc0d0f43",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "green",
+						"clue": "Se los grita el vecino a quienes tocan el timbre y salen corriendo."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 4,
+			"outputTokens": 2332,
+			"cacheReadInputTokens": 4894,
+			"cacheCreationInputTokens": 2950
+		},
+		"costUsd": 0.071234,
+		"latencyMs": 24156
+	}
+}
