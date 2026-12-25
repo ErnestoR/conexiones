@@ -1,0 +1,635 @@
+{
+	"id": 203,
+	"createdAt": "2026-12-25T06:58:03.949Z",
+	"runId": "2026-12-25T06-55-03Z-39qa",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 88,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 20309,
+			"cacheReadInputTokens": 10243,
+			"cacheCreationInputTokens": 32126
+		},
+		"costUsd": 0.665269,
+		"latencyMs": 179995
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T06:55:03.900Z",
+			"finishedAt": "2026-12-25T06:57:46.007Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 15783,
+					"cacheReadInputTokens": 3574,
+					"cacheCreationInputTokens": 25054
+				},
+				"costUsd": 0.516815,
+				"latencyMs": 139204,
+				"requestId": "06e5b2dc-313d-43be-a1c8-5ea68cf34058",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Mero",
+					"Medallón",
+					"Poro",
+					"Cupo",
+					"Excusado",
+					"Garantía",
+					"Rugiste",
+					"Gargantilla",
+					"Responsabilidad",
+					"Coladera",
+					"Argolla",
+					"Chole",
+					"Dije",
+					"Llovió",
+					"Edición",
+					"Arteria"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "En el aparador de una joyería",
+						"mechanic": "Conexión semántica",
+						"words": [
+							"Dije",
+							"Medallón",
+							"Argolla",
+							"Gargantilla"
+						],
+						"explanation": "Las cuatro son piezas de joyería: el dije y el medallón cuelgan de una cadena, la argolla va en el dedo y la gargantilla, pegada al cuello."
+					},
+					{
+						"difficulty": "green",
+						"category": "___ limitado/a",
+						"mechanic": "Palabras que completan una expresión común",
+						"words": [
+							"Cupo",
+							"Edición",
+							"Garantía",
+							"Responsabilidad"
+						],
+						"explanation": "Cupo limitado, edición limitada, garantía limitada y responsabilidad limitada (la de las empresas «S. de R. L.»)."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Se tapan y hay que destaparlos",
+						"mechanic": "Un mismo verbo aplicado a cosas muy distintas",
+						"words": [
+							"Poro",
+							"Arteria",
+							"Coladera",
+							"Excusado"
+						],
+						"explanation": "El poro se tapa con grasa, la arteria con colesterol, la coladera con basura y el excusado con demasiado papel."
+					},
+					{
+						"difficulty": "purple",
+						"category": "¡Ya ___! (expresiones muy mexicanas)",
+						"mechanic": "Frases coloquiales hechas a las que les falta la primera palabra",
+						"words": [
+							"Mero",
+							"Chole",
+							"Llovió",
+							"Rugiste"
+						],
+						"explanation": "«Ya mero» (falta poco), «ya chole» (¡qué hartazgo!), «ya llovió» (pasó hace mucho) y «ya rugiste» (trato hecho)."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Verbos en pasado",
+						"words": [
+							"Dije",
+							"Cupo",
+							"Llovió",
+							"Rugiste"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro son pretéritos correctos: de decir, caber, llover y rugir. Pero Dije hace falta en la joyería y Cupo en «cupo limitado»; si se juntan, esos dos grupos quedan incompletos."
+					},
+					{
+						"apparentCategory": "Ingredientes de una cena elegante",
+						"words": [
+							"Poro",
+							"Mero",
+							"Medallón"
+						],
+						"type": "near-miss",
+						"explanation": "El poro es verdura, el mero es pescado y el medallón es un corte de carne. No hay un cuarto alimento, y cada palabra pertenece a un grupo distinto."
+					},
+					{
+						"apparentCategory": "Lenguaje de abogados y contratos",
+						"words": [
+							"Responsabilidad",
+							"Garantía",
+							"Excusado"
+						],
+						"type": "near-miss",
+						"explanation": "Excusado también significa «libre de una obligación» y parece acompañar a las otras dos, pero falta la cuarta palabra: aquí es el mueble del baño."
+					},
+					{
+						"apparentCategory": "Pescados",
+						"words": [
+							"Mero"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser un pescado o parte de un platillo, pero aquí completa «ya mero»."
+					},
+					{
+						"apparentCategory": "Verduras o partes de la piel",
+						"words": [
+							"Poro"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser la verdura para la sopa o el orificio de la piel; aquí vale el de la piel, porque se tapa."
+					},
+					{
+						"apparentCategory": "Calles importantes o vasos sanguíneos",
+						"words": [
+							"Arteria"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser una avenida principal o un conducto del cuerpo; la solución pide pensar en algo que se obstruye."
+					},
+					{
+						"apparentCategory": "Utensilios para colar o desagües de la calle",
+						"words": [
+							"Coladera"
+						],
+						"type": "ambiguous",
+						"explanation": "En México nombra tanto el utensilio para colar como el desagüe; el segundo es el que se tapa y hay que destapar."
+					},
+					{
+						"apparentCategory": "Joyas o formas del verbo decir",
+						"words": [
+							"Dije"
+						],
+						"type": "ambiguous",
+						"explanation": "Se lee como «yo dije», y hasta como «¡ya dije!», pero es el adorno que cuelga de una cadena."
+					},
+					{
+						"apparentCategory": "Suena a anatomía",
+						"words": [
+							"Poro",
+							"Arteria",
+							"Gargantilla"
+						],
+						"type": "red-herring",
+						"explanation": "Poro y Arteria sí son del cuerpo, y Gargantilla recuerda a la garganta, pero es una joya."
+					},
+					{
+						"apparentCategory": "Lo que hace un león",
+						"words": [
+							"Rugiste"
+						],
+						"type": "reinterpretation",
+						"explanation": "No importa el rugido: hay que dejar de leerlo como un verbo suelto y verlo dentro de «ya rugiste», que cierra un trato."
+					},
+					{
+						"apparentCategory": "Apodo de Soledad",
+						"words": [
+							"Chole"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece el apodo de una persona, pero funciona como parte de la expresión de hartazgo «ya chole»."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "El engaño central son los cuatro pretéritos (Dije, Cupo, Llovió, Rugiste), repartidos en tres grupos. «Ya dije» y «ya cupo» también se pueden decir, pero no abren otra solución: sin Dije la joyería se queda con tres piezas, sin Cupo «limitado/a» se queda con tres palabras, y Mero y Chole no caben en ningún otro grupo. Medallón, Poro y Mero sugieren comida sin llegar a cuatro. El grupo morado usa expresiones coloquiales mexicanas de uso diario, por lo que puede costar más a jugadores de otros países. Ninguna de las 16 palabras aparece en la lista de palabras ya usadas."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:203:1",
+			"board": [
+				"Rugiste",
+				"Cupo",
+				"Garantía",
+				"Medallón",
+				"Coladera",
+				"Arteria",
+				"Mero",
+				"Llovió",
+				"Gargantilla",
+				"Dije",
+				"Excusado",
+				"Edición",
+				"Poro",
+				"Chole",
+				"Responsabilidad",
+				"Argolla"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1781,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 755
+				},
+				"costUsd": 0.042079,
+				"latencyMs": 14014,
+				"requestId": "d368a0af-eea1-40c3-8f46-f52a92b889c7",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"MEDALLÓN",
+							"GARGANTILLA",
+							"DIJE",
+							"ARGOLLA"
+						],
+						"category": "Joyería",
+						"explanation": "Las cuatro son piezas de joyería o adornos personales.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"CUPO",
+							"GARANTÍA",
+							"EDICIÓN",
+							"RESPONSABILIDAD"
+						],
+						"category": "___ limitado/a",
+						"explanation": "Cupo limitado, garantía limitada, edición limitada, responsabilidad limitada.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"COLADERA",
+							"ARTERIA",
+							"EXCUSADO",
+							"PORO"
+						],
+						"category": "Cosas que se tapan",
+						"explanation": "Conductos o aberturas que pueden taparse u obstruirse: la coladera, la arteria, el excusado y el poro.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"RUGISTE",
+							"MERO",
+							"LLOVIÓ",
+							"CHOLE"
+						],
+						"category": "Ya ___ (expresiones mexicanas)",
+						"explanation": "Ya rugiste, ya mero, ya llovió, ya chole: expresiones coloquiales mexicanas que empiezan con «ya».",
+						"confidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"RUGISTE",
+							"LLOVIÓ",
+							"DIJE",
+							"CUPO"
+						],
+						"apparentCategory": "Verbos en pretérito",
+						"whyRejected": "Los cuatro son pretéritos válidos (rugir, llover, decir, caber), pero sin DIJE la joyería queda con tres, sin CUPO «limitado/a» queda con tres, y MERO y CHOLE quedan sin grupo."
+					},
+					{
+						"words": [
+							"RUGISTE",
+							"LLOVIÓ",
+							"CHOLE",
+							"MERO",
+							"DIJE"
+						],
+						"apparentCategory": "Ya ___",
+						"whyRejected": "«Ya dije» es posible, pero es menos fija como expresión y DIJE es necesaria para completar la joyería."
+					},
+					{
+						"words": [
+							"GARGANTILLA",
+							"ARTERIA",
+							"PORO"
+						],
+						"apparentCategory": "Anatomía",
+						"whyRejected": "GARGANTILLA solo evoca «garganta»; no hay un cuarto elemento anatómico."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "CHOLE",
+						"reason": "Se usa casi solo en la expresión mexicana «ya chole»; puede ser desconocida fuera de México."
+					},
+					{
+						"word": "RUGISTE",
+						"reason": "«Ya rugiste» es coloquial mexicano; la palabra es común, pero la expresión es poco conocida en otros países."
+					},
+					{
+						"word": "COLADERA",
+						"reason": "Con el sentido de alcantarilla o desagüe es sobre todo mexicana."
+					}
+				],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Partición única y sólida. DIJE y CUPO funcionan como cruces hacia los verbos en pretérito. El grupo «Ya ___» exige conocer el registro coloquial mexicano. CUPO y las otras tres difieren en género (limitado/limitada), sin afectar la regla."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "En el aparador de una joyería",
+						"solverCategory": "Joyería",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "___ limitado/a",
+						"solverCategory": "___ limitado/a",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Se tapan y hay que destaparlos",
+						"solverCategory": "Cosas que se tapan",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "¡Ya ___! (expresiones muy mexicanas)",
+						"solverCategory": "Ya ___ (expresiones mexicanas)",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"CHOLE"
+						],
+						"reason": "Se usa casi solo en la expresión mexicana «ya chole»; puede ser desconocida fuera de México."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"RUGISTE"
+						],
+						"reason": "«Ya rugiste» es coloquial mexicano; la palabra es común, pero la expresión es poco conocida en otros países."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "blue",
+						"words": [
+							"COLADERA"
+						],
+						"reason": "Con el sentido de alcantarilla o desagüe es sobre todo mexicana."
+					}
+				],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 979,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 5082
+				},
+				"costUsd": 0.060678,
+				"latencyMs": 8836,
+				"requestId": "84a910ec-292b-497e-9e3e-f40601f264ad",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 94,
+					"solutionUniqueness": 95,
+					"misdirectionQuality": 80,
+					"categoryOriginality": 80,
+					"difficultyProgression": 80,
+					"vocabularyAccessibility": 85
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Strong puzzle with a unique solution; all four groups are worth keeping. The blind solver reproduced the partition exactly and found no alternative.\n\nStrengths:\n- The preterite false group (DIJE, CUPO, LLOVIÓ, RUGISTE) is excellent: four genuine preterites spread over three intended groups. It requires rereading DIJE as a noun and CUPO as a noun. It cannot complete a partition, because MERO and CHOLE have no other home and yellow and green would each be left with three words.\n- PORO, MERO, MEDALLÓN is a good food near-miss across three groups.\n- Purple uses authentic, fixed Mexican expressions: «ya mero», «ya chole», «ya llovió», «ya rugiste».\n\nOptional improvements, none blocking:\n1. Yellow and green are quite direct for the hard tier. GARANTÍA, EDICIÓN and RESPONSABILIDAD point quickly to «limitado/a», and GARGANTILLA has little pull elsewhere. If revising, swap one of these for a word with a real second reading, without creating a fifth candidate for another group.\n2. CHOLE is almost exclusively tied to «ya chole», so it gives purple away to Mexican players and is opaque to others. A more polysemous completion of «Ya ___» would hide the group better and be more accessible.\n3. The blue title «Se tapan y hay que destaparlos» fits COLADERA and EXCUSADO best; «Se tapan» or «Cosas que se tapan» is cleaner and covers PORO and ARTERIA equally well.\n4. The legal near-miss (RESPONSABILIDAD, GARANTÍA, EXCUSADO) is weak, since two of its words already share the green group. Do not count it as a main decoy.\n5. «Ya dije» is possible but not a comparable set phrase, and DIJE is needed in yellow, so no change is required. Avoid adding any other word that completes «Ya ___» naturally."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 94,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 80,
+					"categoryOriginality": 80,
+					"difficultyProgression": 80,
+					"vocabularyAccessibility": 85
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 88,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 18543,
+				"cacheReadInputTokens": 7796,
+				"cacheCreationInputTokens": 30891
+			},
+			"costUsd": 0.619572,
+			"latencyMs": 162054
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1766,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1235
+					},
+					"costUsd": 0.045697,
+					"latencyMs": 17941,
+					"requestId": "9a2adc34-8ccf-4277-b04a-242e4bddee2e",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Caben en una cajita de terciopelo y hacen brillar un aniversario."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Les falta una palabra al final, la que avisa que hasta ahí llegan."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Si algo deja de fluir, te toca llamar al plomero o al doctor."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Ponles antes una palabrita de dos letras y oirás a tu tía más platicadora."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1766,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1235
+		},
+		"costUsd": 0.045697,
+		"latencyMs": 17941
+	}
+}
