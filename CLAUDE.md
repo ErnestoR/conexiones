@@ -55,6 +55,7 @@ src/
 scripts/              validate-puzzles.ts, schedule-puzzles.ts, smoke.ts, build-pictogram-font.ts, build-pictogram-coverage.ts, build-theme-icons.ts, build-icons.ts, build-offline.ts (last step of the build), pages-server.ts (a local GitHub Pages for the smoke test), spoilers.ts (keeps puzzle texts out of the smoke test's failure log)
 public/               favicon.svg and icons/ (written by build-icons.ts), manifest.webmanifest
 licenses/             third-party licenses: Noto Emoji (SIL OFL 1.1)
+docs/                 adr/ (decision records), deploy.md (publishing although a test fails, retrying), images/ (the README's screenshots, light and dark; only invented puzzles, never a real one)
 .claude/              settings and hooks, plus skills/verify-conexiones (how agents drive the real build)
 .github/workflows/    ci.yml: `pnpm check` and `pnpm build` on every pull request and on every push except to `main`; full-tests.yml: one build, every smoke part on it and the generator's `check`, on pull requests, where they block nothing, and called by the deploy, which publishes that build only if they pass (docs/adr/0010); deploy.yml: Pages deploy on push to main, or by hand, with or without the full tests; a newer push cancels a run of the same pull request, and a deploy until it publishes (docs/adr/0013)
 ```
