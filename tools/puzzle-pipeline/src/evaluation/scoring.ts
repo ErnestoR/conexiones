@@ -9,7 +9,11 @@ import {
 import { type ArchitectOutput, GROUP_COUNT } from "../schema/puzzle.js";
 import type { SolverOutput } from "../schema/solver.js";
 import { countDecoys } from "./decoys.js";
-import type { ReconciliationResult } from "./reconcile.js";
+import {
+	canonicalPartitionKey,
+	isValidPartition,
+	type ReconciliationResult,
+} from "./reconcile.js";
 
 export type HardRejectCode =
 	| "alternative-complete-solution"
@@ -59,22 +63,55 @@ function clamp(value: number): number {
 	return Math.max(0, Math.min(100, Math.round(value)));
 }
 
-export function isAlternativeConfirmed(
-	input: Pick<ScoringInput, "reconciliation" | "judge" | "config">,
-): boolean {
-	if (input.judge) {
-		// Also when the solver proposed none: the judge looks for one too.
-		return input.judge.alternativeSolutionConfirmed;
+type AlternativeInput = Pick<
+	ScoringInput,
+	"candidate" | "reconciliation" | "judge" | "config"
+>;
+
+/**
+ * The second solutions that the judge lists and the solver did not propose.
+ * One that is not a complete split of the board, or is the intended solution
+ * again, is left out.
+ */
+function judgeOnlyAlternatives({
+	candidate,
+	reconciliation,
+	judge,
+}: AlternativeInput): JudgeOutput["confirmedAlternativeSolutions"] {
+	const intended = candidate.groups.map((group) => group.words);
+	const known = new Set([
+		canonicalPartitionKey(intended),
+		...reconciliation.alternativeSolutions.map((entry) => entry.partitionKey),
+	]);
+	return (judge?.confirmedAlternativeSolutions ?? []).filter(({ groups }) => {
+		const key = canonicalPartitionKey(groups);
+		if (!isValidPartition(groups, intended.flat()) || known.has(key)) {
+			return false;
+		}
+		known.add(key);
+		return true;
+	});
+}
+
+/**
+ * Whether the puzzle has a second solution. The judge's word counts also when
+ * the solver proposed none, unless every solution that it lists is no second one.
+ */
+export function isAlternativeConfirmed(input: AlternativeInput): boolean {
+	const { reconciliation, judge, config } = input;
+	const proposed = reconciliation.alternativeSolutions.length > 0;
+	if (!judge) {
+		return proposed && config.hardReject.trustSolverFlagsWithoutJudge;
 	}
 	return (
-		input.reconciliation.alternativeSolutions.length > 0 &&
-		input.config.hardReject.trustSolverFlagsWithoutJudge
+		judge.alternativeSolutionConfirmed &&
+		(proposed ||
+			judge.confirmedAlternativeSolutions.length === 0 ||
+			judgeOnlyAlternatives(input).length > 0)
 	);
 }
 
-export function scoreSolutionUniqueness(
-	input: Pick<ScoringInput, "reconciliation" | "judge" | "config">,
-): number {
+export function scoreSolutionUniqueness(input: AlternativeInput): number {
 	const { reconciliation } = input;
 	if (isAlternativeConfirmed(input)) {
 		return 0;
@@ -221,15 +258,18 @@ function collectHardRejects(input: ScoringInput): HardReject[] {
 					.join(" | ")}`,
 			});
 		}
-		if (judge && reconciliation.alternativeSolutions.length === 0) {
-			const found = judge.confirmedAlternativeSolutions.map(
-				({ explanation, groups }) =>
-					`${explanation}: ${groups.map((words) => `[${words.join(", ")}]`).join(" | ")}`,
-			);
+		for (const { explanation, groups } of judgeOnlyAlternatives(input)) {
 			rejects.push({
 				code: "alternative-complete-solution",
-				detail:
-					`The judge confirmed a second solution. ${found.join(" ")}`.trim(),
+				detail: `The judge found a second solution. ${explanation}: ${groups
+					.map((words) => `[${words.join(", ")}]`)
+					.join(" | ")}`,
+			});
+		}
+		if (rejects.length === 0) {
+			rejects.push({
+				code: "alternative-complete-solution",
+				detail: "The judge confirmed a second solution without listing it.",
 			});
 		}
 	}

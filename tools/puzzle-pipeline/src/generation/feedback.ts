@@ -1,6 +1,7 @@
 import type { MisdirectionExpectations } from "../config.js";
 import type { ReconciliationResult } from "../evaluation/reconcile.js";
 import type { EditorialScore } from "../evaluation/scoring.js";
+import { normalizeEntry } from "../game.js";
 import type { ProviderOutputError } from "../provider/types.js";
 import type { JudgeOutput } from "../schema/judge.js";
 import {
@@ -170,7 +171,8 @@ export function buildEditorialFeedback(input: EditorialFeedbackInput): string {
 		lines.push(`- Below threshold: ${shortfall}`);
 	}
 
-	const keep = judge?.keepGroups.length
+	// An empty list is an answer too: the judge would keep none.
+	const worked = judge
 		? judge.keepGroups
 		: reconciliation.matchedGroups
 				.map((group) => group.difficulty)
@@ -180,6 +182,23 @@ export function buildEditorialFeedback(input: EditorialFeedbackInput): string {
 							(flag) => flag.difficulty === difficulty,
 						),
 				);
+	const unknown = new Set(unfamiliar.map(({ entry }) => normalizeEntry(entry)));
+	const labels = new Map(
+		candidate.labels?.map(({ glyph, label }) => [glyph, label]),
+	);
+	const keep = worked.filter(
+		(difficulty) =>
+			!candidate.groups.some(
+				(group) =>
+					group.difficulty === difficulty &&
+					group.words.some((word) => {
+						const label = labels.get(word) ?? word;
+						return [word, label, `${word} ${label}`].some((name) =>
+							unknown.has(normalizeEntry(name)),
+						);
+					}),
+			),
+	);
 	const replace = DIFFICULTIES.filter(
 		(difficulty) => !keep.includes(difficulty),
 	);

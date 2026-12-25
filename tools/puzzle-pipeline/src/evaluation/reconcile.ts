@@ -61,14 +61,16 @@ export interface ReconciliationResult {
 	solverConfidence: number;
 	/** Groups the tier expects the blind solver to find (`EXPECTED_SOLVED`) that it missed. */
 	expectedMisses: Difficulty[];
-	/** One line per expected miss: surfaced to the log, the judge and the architect's feedback, never a reject. */
+	/** One line per expected miss: surfaced to the log, the judge and the architect's feedback. Whether it rejects is up to `scoring.hardReject.expectedMiss`. */
 	warnings: string[];
 }
 
 /**
  * Which intended groups the blind solver is expected to find at each tier.
- * Missing one is a warning and a difficulty-progression penalty, never a
- * reject: an unsolved purple on a hard puzzle is by design.
+ * Missing one is a warning and a difficulty-progression penalty. On an ordinary
+ * puzzle it is never a reject; on a kids puzzle it always is
+ * (`scoring.hardReject.expectedMiss`). An unsolved purple on a hard puzzle is
+ * by design.
  */
 export const EXPECTED_SOLVED: Record<DifficultyTier, readonly Difficulty[]> = {
 	easy: ["yellow", "green", "blue", "purple"],
