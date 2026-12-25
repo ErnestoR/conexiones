@@ -1,0 +1,566 @@
+{
+	"id": 199,
+	"createdAt": "2026-12-25T06:48:56.400Z",
+	"runId": "2026-12-25T06-46-57Z-u0lj",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 13648,
+			"cacheReadInputTokens": 8075,
+			"cacheCreationInputTokens": 25680
+		},
+		"costUsd": 0.480039,
+		"latencyMs": 118420
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T06:46:57.914Z",
+			"finishedAt": "2026-12-25T06:48:44.901Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 10891,
+					"cacheReadInputTokens": 3574,
+					"cacheCreationInputTokens": 23682
+				},
+				"costUsd": 0.407999,
+				"latencyMs": 94316,
+				"requestId": "372911f5-f052-4505-8685-647b529d8625",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Presente",
+					"Pobre",
+					"Cortado",
+					"Ruedo",
+					"Pasado",
+					"Carga",
+					"Simple",
+					"Detalle",
+					"Viejo",
+					"Obsequio",
+					"Futuro",
+					"Mohoso",
+					"Andadas",
+					"Podrido",
+					"Cortesía",
+					"Puro"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Comida que ya se echó a perder",
+						"mechanic": "Conexión semántica",
+						"words": [
+							"Podrido",
+							"Mohoso",
+							"Cortado",
+							"Pasado"
+						],
+						"explanation": "Así está lo que ya no conviene comer: un huevo podrido, un pan mohoso, un yogur cortado, un mango pasado."
+					},
+					{
+						"difficulty": "green",
+						"category": "Otras formas de decir «regalo»",
+						"mechanic": "Sinónimos con segundos significados",
+						"words": [
+							"Obsequio",
+							"Presente",
+							"Detalle",
+							"Cortesía"
+						],
+						"explanation": "Todo esto se da sin cobrar: un obsequio, un presente, un detalle para alguien querido o una cortesía de la casa."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Volver al ___, a la ___ o a las ___",
+						"mechanic": "Completar una expresión conocida",
+						"words": [
+							"Futuro",
+							"Ruedo",
+							"Carga",
+							"Andadas"
+						],
+						"explanation": "«Volver al futuro» (la película), volver al ruedo (regresar a la actividad), volver a la carga (insistir) y volver a las andadas (recaer en las viejas mañas)."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Cambian de sentido antes del sustantivo",
+						"mechanic": "Reinterpretación gramatical: la posición del adjetivo cambia su significado",
+						"words": [
+							"Viejo",
+							"Pobre",
+							"Puro",
+							"Simple"
+						],
+						"explanation": "Un viejo amigo no es un amigo viejo; un pobre hombre no es un hombre pobre; puro aire no es aire puro; y una simple pregunta no es una pregunta simple."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Pasado, presente y futuro",
+						"words": [
+							"Pasado",
+							"Presente",
+							"Futuro"
+						],
+						"type": "near-miss",
+						"explanation": "El trío más famoso del tiempo salta a la vista, pero no tiene un cuarto miembro claro y cada palabra pertenece a un grupo distinto."
+					},
+					{
+						"apparentCategory": "Vienen de verbos de movimiento",
+						"words": [
+							"Ruedo",
+							"Andadas",
+							"Pasado"
+						],
+						"type": "near-miss",
+						"explanation": "Remiten a rodar, andar y pasar, pero no hay una cuarta palabra que siga el patrón: Pasado describe comida y las otras dos completan frases con «volver»."
+					},
+					{
+						"apparentCategory": "Tiempos verbales de la clase de inglés",
+						"words": [
+							"Pasado",
+							"Presente",
+							"Futuro",
+							"Simple"
+						],
+						"type": "false-group",
+						"explanation": "Pasado simple, presente simple, futuro simple: las cuatro combinan muy bien, pero elegirlas le quita una pieza a cada uno de los cuatro grupos."
+					},
+					{
+						"apparentCategory": "Así está el pan que ya nadie quiere",
+						"words": [
+							"Viejo",
+							"Podrido",
+							"Mohoso",
+							"Pasado"
+						],
+						"type": "false-group",
+						"explanation": "Viejo también describe la comida que ya no está fresca, pero si se usa aquí, Cortado se queda sin grupo y falta un adjetivo en el morado."
+					},
+					{
+						"apparentCategory": "Comida en mal estado, el tiempo o «volver al pasado»",
+						"words": [
+							"Pasado"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser una época, un tiempo verbal, un destino al que se vuelve o la fruta demasiado madura."
+					},
+					{
+						"apparentCategory": "Regalo, el tiempo o «volver al presente»",
+						"words": [
+							"Presente"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser el ahora, un tiempo verbal, la respuesta al pasar lista o un regalo."
+					},
+					{
+						"apparentCategory": "Comida que ya no está fresca o adjetivo que cambia de sentido",
+						"words": [
+							"Viejo"
+						],
+						"type": "ambiguous",
+						"explanation": "Encaja con el pan de hace días, pero se necesita en el morado: viejo amigo y amigo viejo."
+					},
+					{
+						"apparentCategory": "Tiempo verbal o adjetivo que cambia de sentido",
+						"words": [
+							"Simple"
+						],
+						"type": "ambiguous",
+						"explanation": "Se asocia con el presente simple, pero lo que importa es su posición: simple pregunta y pregunta simple."
+					},
+					{
+						"apparentCategory": "Tipo de café o comida echada a perder",
+						"words": [
+							"Cortado"
+						],
+						"type": "ambiguous",
+						"explanation": "Hace pensar en un café cortado o en algo partido con tijeras, pero aquí es lo que le pasa a un lácteo que se echó a perder."
+					},
+					{
+						"apparentCategory": "Tabaco para fumar",
+						"words": [
+							"Puro"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece un objeto, el puro que se fuma, pero debe leerse como adjetivo: puro aire no es lo mismo que aire puro."
+					},
+					{
+						"apparentCategory": "Forma del verbo rodar",
+						"words": [
+							"Ruedo"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece un verbo en primera persona, «yo ruedo», pero es el sustantivo de la frase «volver al ruedo»."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "El eje del engaño es pasado, presente y futuro: cada palabra vive en un grupo distinto y Simple refuerza la pista falsa de los tiempos verbales. Se probó Viejo como comida en mal estado, pero ni Podrido, ni Mohoso, ni Cortado, ni Pasado pueden reemplazarlo en el morado. También se probaron «volver al pasado» y «volver al presente»: son frases posibles, pero Ruedo, Carga, Andadas y Futuro no tienen otro grupo, así que la partición es única. Se descartó Rancio porque también cambia de sentido antes del sustantivo («rancio abolengo») y habría creado una segunda solución. Todas las palabras son de uso común; la dificultad está en releerlas."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:199:1",
+			"board": [
+				"Carga",
+				"Pobre",
+				"Podrido",
+				"Cortado",
+				"Andadas",
+				"Viejo",
+				"Cortesía",
+				"Presente",
+				"Simple",
+				"Ruedo",
+				"Futuro",
+				"Pasado",
+				"Mohoso",
+				"Puro",
+				"Detalle",
+				"Obsequio"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1609,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 741
+				},
+				"costUsd": 0.038527,
+				"latencyMs": 12606,
+				"requestId": "d42e9d95-faca-49f3-8a38-7c49bab7e564",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"CORTESÍA",
+							"PRESENTE",
+							"DETALLE",
+							"OBSEQUIO"
+						],
+						"category": "Regalos",
+						"explanation": "Sinónimos de regalo o atención que se ofrece a alguien.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"PODRIDO",
+							"CORTADO",
+							"PASADO",
+							"MOHOSO"
+						],
+						"category": "Alimentos en mal estado",
+						"explanation": "Adjetivos para comida o bebida echada a perder: fruta podrida o pasada, leche cortada, pan mohoso.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"CARGA",
+							"ANDADAS",
+							"RUEDO",
+							"FUTURO"
+						],
+						"category": "Volver a/al/a la/a las ___",
+						"explanation": "Volver a la carga, volver a las andadas, volver al ruedo, Volver al futuro (película).",
+						"confidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"POBRE",
+							"VIEJO",
+							"SIMPLE",
+							"PURO"
+						],
+						"category": "Adjetivos que cambian de significado según vayan antes o después del sustantivo",
+						"explanation": "Pobre hombre / hombre pobre; viejo amigo / amigo viejo; simple pregunta / pregunta simple; puro aire / aire puro.",
+						"confidence": 0.94,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.96,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"PRESENTE",
+							"FUTURO",
+							"PASADO"
+						],
+						"apparentCategory": "Tiempos verbales o cronológicos",
+						"whyRejected": "Solo hay tres; SIMPLE podría evocar el 'pasado simple', pero no es un tiempo por sí solo. Cada palabra hace falta en otro grupo."
+					},
+					{
+						"words": [
+							"PODRIDO",
+							"MOHOSO",
+							"PASADO",
+							"VIEJO"
+						],
+						"apparentCategory": "Alimentos en mal estado",
+						"whyRejected": "VIEJO (pan viejo) encaja a medias, pero CORTADO no tendría otro grupo y VIEJO es necesario entre los adjetivos que cambian de sentido."
+					},
+					{
+						"words": [
+							"CORTADO",
+							"PURO",
+							"SIMPLE"
+						],
+						"apparentCategory": "Formas de pedir café o bebidas",
+						"whyRejected": "Solo hay tres candidatos y la relación es imprecisa."
+					},
+					{
+						"words": [
+							"CARGA",
+							"ANDADAS",
+							"RUEDO",
+							"PASADO"
+						],
+						"apparentCategory": "Volver a ___",
+						"whyRejected": "'Volver al pasado' es posible, pero FUTURO quedaría sin grupo; 'Volver al futuro' es el título fijo."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Partición aparentemente única. ANDADAS solo es natural en 'volver a las andadas', lo que delata ese grupo. En México 'Volver al futuro' es el título usual de la película; en España es 'Regreso al futuro'. El artículo varía en el grupo de 'volver', pero la regla se mantiene."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "green",
+						"category": "Otras formas de decir «regalo»",
+						"solverCategory": "Regalos",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Comida que ya se echó a perder",
+						"solverCategory": "Alimentos en mal estado",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Volver al ___, a la ___ o a las ___",
+						"solverCategory": "Volver a/al/a la/a las ___",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Cambian de sentido antes del sustantivo",
+						"solverCategory": "Adjetivos que cambian de significado según vayan antes o después del sustantivo",
+						"solverConfidence": 0.94,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.96,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 12500,
+				"cacheReadInputTokens": 5628,
+				"cacheCreationInputTokens": 24423
+			},
+			"costUsd": 0.446526,
+			"latencyMs": 106922
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1148,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1257
+					},
+					"costUsd": 0.033513,
+					"latencyMs": 11498,
+					"requestId": "c641d719-e26e-46a8-a6e7-d65a4045172c",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Si el refri huele raro, seguro que algo adentro ya está así."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Llegan a tus manos sin que saques la cartera, y toca dar las gracias."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Les falta algo delante: lo que promete hacer quien se despide."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Ponlas de un lado y del otro de la palabra hombre: no dicen lo mismo."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1148,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1257
+		},
+		"costUsd": 0.033513,
+		"latencyMs": 11498
+	}
+}
