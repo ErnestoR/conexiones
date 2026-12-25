@@ -1,0 +1,678 @@
+{
+	"id": 198,
+	"createdAt": "2026-12-25T06:36:05.860Z",
+	"runId": "2026-12-25T06-33-06Z-73xw",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 90.8,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 10,
+			"outputTokens": 20540,
+			"cacheReadInputTokens": 12690,
+			"cacheCreationInputTokens": 31028
+		},
+		"costUsd": 0.661602,
+		"latencyMs": 178928
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T06:33:06.871Z",
+			"finishedAt": "2026-12-25T06:35:32.155Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 13279,
+					"cacheReadInputTokens": 3574,
+					"cacheCreationInputTokens": 21715
+				},
+				"costUsd": 0.440023,
+				"latencyMs": 112751,
+				"requestId": "4c6c6fdd-df74-4809-a107-eaeb4ec80e19",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Verde",
+					"Congreso",
+					"Sagaz",
+					"Nacimiento",
+					"Astuto",
+					"Defunción",
+					"Vivo",
+					"Sociedad",
+					"Independencia",
+					"Listo",
+					"Aspirina",
+					"Ingenioso",
+					"Matrimonio",
+					"Perspicaz",
+					"Divorcio",
+					"Malo"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "De mente ágil",
+						"mechanic": "Sinónimos: adjetivos para alguien inteligente y hábil",
+						"words": [
+							"Astuto",
+							"Sagaz",
+							"Perspicaz",
+							"Ingenioso"
+						],
+						"explanation": "Los cuatro describen a quien piensa rápido y no se deja engañar. «Listo» y «Vivo» también caben, pero hacen falta en otro grupo."
+					},
+					{
+						"difficulty": "green",
+						"category": "Acta de ___",
+						"mechanic": "Completar una expresión común",
+						"words": [
+							"Nacimiento",
+							"Defunción",
+							"Divorcio",
+							"Independencia"
+						],
+						"explanation": "Acta de nacimiento, acta de defunción, acta de divorcio y Acta de Independencia. Las tres primeras se tramitan en el Registro Civil; la cuarta la firmó todo un país."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Se disuelven (y no siempre en agua)",
+						"mechanic": "Distintos sentidos de un mismo verbo",
+						"words": [
+							"Matrimonio",
+							"Congreso",
+							"Sociedad",
+							"Aspirina"
+						],
+						"explanation": "Un juez disuelve un matrimonio, un gobierno disuelve el Congreso, los socios disuelven una sociedad y la aspirina se disuelve en un vaso de agua."
+					},
+					{
+						"difficulty": "purple",
+						"category": "No es lo mismo SERLO que ESTARLO",
+						"mechanic": "Ambigüedad gramatical: el adjetivo cambia de significado con «ser» o con «estar»",
+						"words": [
+							"Listo",
+							"Vivo",
+							"Verde",
+							"Malo"
+						],
+						"explanation": "Ser listo es ser inteligente y estar listo es estar preparado; ser vivo es ser astuto y estar vivo es tener vida; ser verde es tener ese color y estar verde es no haber madurado; ser malo es tener maldad y estar malo es estar enfermo o echado a perder."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Trámites del Registro Civil",
+						"words": [
+							"Nacimiento",
+							"Matrimonio",
+							"Divorcio",
+							"Defunción"
+						],
+						"type": "false-group",
+						"explanation": "Es el cuarteto más natural del tablero, y todos completan «acta de ___». Pero si se elige, «Independencia» se queda sin grupo y a lo que se disuelve le falta su cuarto elemento."
+					},
+					{
+						"apparentCategory": "Sinónimos de «inteligente»",
+						"words": [
+							"Listo",
+							"Vivo",
+							"Astuto",
+							"Sagaz"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro son sinónimos válidos, pero al usar «Listo» y «Vivo» aquí, «Verde» y «Malo» ya no pueden completar un grupo."
+					},
+					{
+						"apparentCategory": "Así puede ser un chiste",
+						"words": [
+							"Ingenioso",
+							"Verde",
+							"Malo"
+						],
+						"type": "near-miss",
+						"explanation": "Hay chistes ingeniosos, chistes verdes y chistes malos, pero no aparece un cuarto, como «negro» o «blanco». El trío mezcla los grupos amarillo y morado."
+					},
+					{
+						"apparentCategory": "Derecho familiar",
+						"words": [
+							"Matrimonio",
+							"Divorcio",
+							"Sociedad"
+						],
+						"type": "near-miss",
+						"explanation": "La sociedad conyugal une a «Sociedad» con «Matrimonio» y «Divorcio», pero falta un cuarto término, como «pensión» o «custodia». El trío mezcla los grupos verde y azul."
+					},
+					{
+						"apparentCategory": "En la vida de un país",
+						"words": [
+							"Congreso",
+							"Independencia",
+							"Sociedad"
+						],
+						"type": "near-miss",
+						"explanation": "Suenan a clase de civismo, pero no está la cuarta, que podría ser «Constitución». El trío mezcla los grupos verde y azul."
+					},
+					{
+						"apparentCategory": "Acta de ___",
+						"words": [
+							"Matrimonio"
+						],
+						"type": "ambiguous",
+						"explanation": "Completa perfectamente «acta de matrimonio», pero también es un vínculo que se disuelve, y solo ahí resulta indispensable."
+					},
+					{
+						"apparentCategory": "De mente ágil",
+						"words": [
+							"Listo"
+						],
+						"type": "ambiguous",
+						"explanation": "Es sinónimo de inteligente con «ser», pero significa preparado con «estar»."
+					},
+					{
+						"apparentCategory": "De mente ágil",
+						"words": [
+							"Vivo"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser sinónimo de astuto o describir a quien tiene vida; ese doble sentido lo lleva al grupo morado."
+					},
+					{
+						"apparentCategory": "Reuniones o instituciones",
+						"words": [
+							"Congreso"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser un encuentro de especialistas o el Poder Legislativo; aquí importa que se puede disolver."
+					},
+					{
+						"apparentCategory": "Navidad",
+						"words": [
+							"Nacimiento"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser el conjunto de figuras navideñas, el inicio de la vida o el complemento de «acta de ___»."
+					},
+					{
+						"apparentCategory": "Fechas y episodios de la historia de México",
+						"words": [
+							"Independencia"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece un episodio histórico, pero hay que leerla como parte de una expresión: Acta de Independencia."
+					},
+					{
+						"apparentCategory": "Colores",
+						"words": [
+							"Verde"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece solo un color, pero hay que fijarse en la gramática: con «estar» significa que algo no ha madurado."
+					},
+					{
+						"apparentCategory": "Medicinas",
+						"words": [
+							"Aspirina"
+						],
+						"type": "red-herring",
+						"explanation": "Invita a buscar otros remedios que no existen en el tablero; la pista está en lo que le pasa en un vaso de agua."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "La solución se cierra por necesidad. Solo «Listo», «Vivo», «Verde» y «Malo» cambian claramente de significado con «ser» o «estar», así que el grupo amarillo debe quedarse con «Astuto», «Sagaz», «Perspicaz» e «Ingenioso». «Matrimonio» completa «acta de ___», pero ninguna de las cuatro palabras del grupo verde se disuelve, por lo que tiene que ir en el azul. Las trampas principales son el cuarteto del Registro Civil y los seis posibles sinónimos de «inteligente». Los tríos de chistes, derecho familiar y vida de un país cruzan grupos distintos. Todo el vocabulario es cotidiano: la dificultad está en releer las palabras. De la lista de palabras ya usadas solo se repite «Nacimiento»."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:198:1",
+			"board": [
+				"Perspicaz",
+				"Sagaz",
+				"Sociedad",
+				"Congreso",
+				"Ingenioso",
+				"Independencia",
+				"Matrimonio",
+				"Malo",
+				"Listo",
+				"Nacimiento",
+				"Aspirina",
+				"Astuto",
+				"Verde",
+				"Defunción",
+				"Vivo",
+				"Divorcio"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2660,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 762
+				},
+				"costUsd": 0.059715,
+				"latencyMs": 21357,
+				"requestId": "5ec272eb-5c7d-4b22-8c17-31697a37b9de",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"PERSPICAZ",
+							"SAGAZ",
+							"INGENIOSO",
+							"ASTUTO"
+						],
+						"category": "Que tiene agudeza mental",
+						"explanation": "Adjetivos casi sinónimos que describen a una persona de inteligencia despierta.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"NACIMIENTO",
+							"DEFUNCIÓN",
+							"DIVORCIO",
+							"INDEPENDENCIA"
+						],
+						"category": "Acta de ___",
+						"explanation": "Acta de nacimiento, acta de defunción, acta de divorcio y Acta de Independencia.",
+						"confidence": 0.94,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"MALO",
+							"LISTO",
+							"VERDE",
+							"VIVO"
+						],
+						"category": "Cambian de significado con «ser» o «estar»",
+						"explanation": "Ser malo/estar malo (enfermo o en mal estado), ser listo/estar listo (preparado), ser verde/estar verde (inmaduro), ser vivo (astuto)/estar vivo (con vida).",
+						"confidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"SOCIEDAD",
+							"CONGRESO",
+							"MATRIMONIO",
+							"ASPIRINA"
+						],
+						"category": "Cosas que se disuelven",
+						"explanation": "Se disuelve una sociedad, un congreso, un matrimonio (legalmente) y una aspirina (en agua).",
+						"confidence": 0.94,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.95,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"NACIMIENTO",
+							"MATRIMONIO",
+							"DEFUNCIÓN",
+							"DIVORCIO"
+						],
+						"apparentCategory": "Actas del Registro Civil",
+						"whyRejected": "Deja a INDEPENDENCIA con SOCIEDAD, CONGRESO y ASPIRINA, sin regla común: la independencia no se disuelve. MATRIMONIO hace falta en ese grupo."
+					},
+					{
+						"words": [
+							"LISTO",
+							"VIVO",
+							"ASTUTO",
+							"SAGAZ"
+						],
+						"apparentCategory": "Sinónimos de inteligente o astuto",
+						"whyRejected": "Hay seis candidatos (también PERSPICAZ e INGENIOSO); LISTO y VIVO son necesarios para acompañar a MALO y VERDE en el grupo de ser/estar."
+					},
+					{
+						"words": [
+							"SOCIEDAD",
+							"CONGRESO",
+							"INDEPENDENCIA"
+						],
+						"apparentCategory": "Política e instituciones",
+						"whyRejected": "No hay una cuarta entrada clara y ASPIRINA quedaría sin grupo."
+					},
+					{
+						"words": [
+							"SOCIEDAD",
+							"MATRIMONIO",
+							"DIVORCIO"
+						],
+						"apparentCategory": "Términos jurídicos o de derecho civil",
+						"whyRejected": "Categoría demasiado vaga, que no permite completar los demás grupos."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"MALO"
+						],
+						"reason": "«Estar malo» por «estar enfermo» es más propio de España, aunque «estar malo» por «en mal estado» se entiende en Latinoamérica."
+					}
+				],
+				"invalidCategories": [],
+				"notes": "Solución única. MATRIMONIO encaja en «Acta de ___» y en «se disuelven», pero INDEPENDENCIA solo encaja en actas. LISTO y VIVO encajan como sinónimos de astuto, pero MALO y VERDE los exigen. El Acta de Independencia es un documento histórico, no del Registro Civil, así que conviene formular la categoría como «Acta de ___»."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "De mente ágil",
+						"solverCategory": "Que tiene agudeza mental",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Acta de ___",
+						"solverCategory": "Acta de ___",
+						"solverConfidence": 0.94,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "No es lo mismo SERLO que ESTARLO",
+						"solverCategory": "Cambian de significado con «ser» o «estar»",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Se disuelven (y no siempre en agua)",
+						"solverCategory": "Cosas que se disuelven",
+						"solverConfidence": 0.94,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "purple",
+						"words": [
+							"MALO"
+						],
+						"reason": "«Estar malo» por «estar enfermo» es más propio de España, aunque «estar malo» por «en mal estado» se entiende en Latinoamérica."
+					}
+				],
+				"solverConfidence": 0.95,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1220,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 5445
+				},
+				"costUsd": 0.068402,
+				"latencyMs": 11117,
+				"requestId": "e724a331-1499-4740-920a-e085ffd81090",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 92,
+					"solutionUniqueness": 96,
+					"misdirectionQuality": 87,
+					"categoryOriginality": 84,
+					"difficultyProgression": 80,
+					"vocabularyAccessibility": 98
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups; no word needs replacing.\n\nUniqueness: the partition is forced. «Verde» and «Malo» only work with «Listo» and «Vivo» (ser/estar), which fixes yellow. «Aspirina», «Sociedad» and «Congreso» need «Matrimonio», because neither «Independencia» nor the other «acta de ___» entries dissolve. «Actas de congreso» exists, but moving «Congreso» to green leaves blue without a fourth member.\n\nMisdirection: the Registro Civil quartet («Nacimiento», «Matrimonio», «Divorcio», «Defunción») is an excellent false group of four, and the six candidates for \"clever\" create real interference between yellow and purple. The joke trio («Ingenioso», «Verde», «Malo») is a good extra. The «Derecho familiar» and «En la vida de un país» trios are weaker and vaguer.\n\nThe «Malo» flag does not invalidate purple. «Estar malo» meaning spoiled or in bad condition is understood across Latin America, and only the \"ill\" sense leans toward Spain. Suggested edit to the purple explanation: lead with the food sense, e.g. «ser malo es tener maldad y estar malo es estar echado a perder», and drop or play down «enfermo».\n\nProgression: yellow is accessible and the difficulty comes from connections, not vocabulary. The puzzle sits at the gentler end of hard: the blind solver solved it fully with high confidence, and rated the «se disuelven» group harder than the ser/estar group. Swapping the blue and purple labels is optional. If a revision is made for other reasons, a less familiar connection or a letter-based mechanic in blue or purple would raise the ceiling, but this is not required."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 92,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 87,
+					"categoryOriginality": 84,
+					"difficultyProgression": 80,
+					"vocabularyAccessibility": 98
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 90.8,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 17159,
+				"cacheReadInputTokens": 7796,
+				"cacheCreationInputTokens": 27922
+			},
+			"costUsd": 0.56814,
+			"latencyMs": 145225
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 2549,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1353
+					},
+					"costUsd": 0.062301,
+					"latencyMs": 24471,
+					"requestId": "66af8f93-a495-4eee-87f4-57a2d76cf687",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Halagos sin doble sentido para quien todo lo pesca al vuelo."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Todas dejan un papel oficial, hasta la de un país, y en ninguna se lanza el ramo."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Para acabar con una basta un vaso de agua; para las demás hace falta una firma."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Dilas de alguien con un verbo y luego con otro: el chisme cambia por completo."
+					}
+				],
+				"rejected": [
+					{
+						"difficulty": "blue",
+						"clue": "Para acabar con una basta un vaso de agua; para las demás hace falta una firma.",
+						"issues": [
+							"says \"agua\", which gives away the category \"Se disuelven (y no siempre en agua)\""
+						]
+					}
+				]
+			},
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 3,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 832,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1753
+					},
+					"costUsd": 0.031161,
+					"latencyMs": 9232,
+					"requestId": "98993d62-f070-4919-b9a5-ce4d1b3c6016",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "blue",
+						"clue": "Un mismo verbo les pone fin, ya sea con una firma o con una cucharita."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 4,
+			"outputTokens": 3381,
+			"cacheReadInputTokens": 4894,
+			"cacheCreationInputTokens": 3106
+		},
+		"costUsd": 0.093462,
+		"latencyMs": 33703
+	}
+}
