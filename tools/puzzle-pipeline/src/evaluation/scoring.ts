@@ -62,13 +62,14 @@ function clamp(value: number): number {
 export function isAlternativeConfirmed(
 	input: Pick<ScoringInput, "reconciliation" | "judge" | "config">,
 ): boolean {
-	if (input.reconciliation.alternativeSolutions.length === 0) {
-		return false;
-	}
 	if (input.judge) {
+		// Also when the solver proposed none: the judge looks for one too.
 		return input.judge.alternativeSolutionConfirmed;
 	}
-	return input.config.hardReject.trustSolverFlagsWithoutJudge;
+	return (
+		input.reconciliation.alternativeSolutions.length > 0 &&
+		input.config.hardReject.trustSolverFlagsWithoutJudge
+	);
 }
 
 export function scoreSolutionUniqueness(
@@ -218,6 +219,17 @@ function collectHardRejects(input: ScoringInput): HardReject[] {
 				detail: `${alternative.explanation || "Alternative partition"}: ${alternative.groups
 					.map((group) => `${group.category} [${group.words.join(", ")}]`)
 					.join(" | ")}`,
+			});
+		}
+		if (judge && reconciliation.alternativeSolutions.length === 0) {
+			const found = judge.confirmedAlternativeSolutions.map(
+				({ explanation, groups }) =>
+					`${explanation}: ${groups.map((words) => `[${words.join(", ")}]`).join(" | ")}`,
+			);
+			rejects.push({
+				code: "alternative-complete-solution",
+				detail:
+					`The judge confirmed a second solution. ${found.join(" ")}`.trim(),
 			});
 		}
 	}
