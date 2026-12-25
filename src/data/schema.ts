@@ -42,10 +42,25 @@ export type TileKind = (typeof TILE_KINDS)[number];
 /** Pictogram puzzles are always published at this tier. */
 export const PICTOGRAM_TIER = "medium" satisfies DifficultyTier;
 
+/** Whom a puzzle is for, when it is not for everybody. A file without `audience` is an ordinary puzzle. */
+export const AUDIENCES = ["kids"] as const;
+export type Audience = (typeof AUDIENCES)[number];
+
+/** Kids puzzles are always published at this tier, also with pictograms. */
+export const KIDS_TIER = "easy" satisfies DifficultyTier;
+
+export function isKids({
+	audience,
+}: {
+	audience?: Audience | undefined;
+}): boolean {
+	return audience === "kids";
+}
+
 /** The first day of the calendar. An earlier date is a slip, such as the wrong year. */
 export const FIRST_DATE = "2026-12-01";
 
-/** The kinds of puzzle a day can have, at most one of each, in the order a day plays them. */
+/** The kinds of ordinary puzzle a day can have, at most one of each, in the order a day plays them. */
 export const PUZZLE_TYPES = [...DIFFICULTY_TIERS, "pictogram"] as const;
 export type PuzzleType = (typeof PUZZLE_TYPES)[number];
 
@@ -56,7 +71,7 @@ export const DAILY_TYPES = [
 	"pictogram",
 ] as const satisfies readonly PuzzleType[];
 
-/** A pictogram puzzle's type is `pictogram`, never its tier. */
+/** An ordinary puzzle's type. A pictogram puzzle's is `pictogram`, never its tier. */
 export function puzzleType({
 	difficulty,
 	tiles = "text",
@@ -65,6 +80,17 @@ export function puzzleType({
 	tiles?: TileKind | undefined;
 }): PuzzleType {
 	return tiles === "pictogram" ? tiles : difficulty;
+}
+
+/** Everything a day has at most one of: the ordinary types and one kids puzzle, with words or pictograms. */
+export const DAY_TYPES = [...PUZZLE_TYPES, "kids"] as const;
+export type DayType = (typeof DAY_TYPES)[number];
+
+/** The place that a puzzle takes in its day. A kids puzzle never takes the day's easy or pictogram one. */
+export function dayType(
+	puzzle: Parameters<typeof puzzleType>[0] & Parameters<typeof isKids>[0],
+): DayType {
+	return isKids(puzzle) ? "kids" : puzzleType(puzzle);
 }
 
 /** What the archive can be narrowed to, in chip order. Unlike a type, a tier's filter lists its pictogram puzzles too. */
@@ -107,6 +133,13 @@ export const misdirectionSchema = z.object({
 const puzzleBase = z.object({
 	id: z.number().int().positive(),
 	language: text,
+	/** Marks a kids puzzle. */
+	audience: z
+		.enum(AUDIENCES, {
+			error: ({ input }) =>
+				`${JSON.stringify(input)} is not ${AUDIENCES.join(" or ")}; a puzzle for everybody has no audience`,
+		})
+		.optional(),
 	difficulty: z.enum(DIFFICULTY_TIERS),
 	/** Marks a themed puzzle (see `themes.json`). */
 	theme: z
@@ -457,7 +490,13 @@ export function validatePuzzleFile(
 	}))
 		fail(message);
 
-	if (puzzle.tiles === "pictogram" && puzzle.difficulty !== PICTOGRAM_TIER)
+	if (isKids(puzzle)) {
+		if (puzzle.difficulty !== KIDS_TIER)
+			fail(`kids puzzles are always ${KIDS_TIER}; got ${puzzle.difficulty}`);
+	} else if (
+		puzzle.tiles === "pictogram" &&
+		puzzle.difficulty !== PICTOGRAM_TIER
+	)
 		fail(
 			`pictogram puzzles are always ${PICTOGRAM_TIER}; got ${puzzle.difficulty}`,
 		);
@@ -491,7 +530,7 @@ export function validatePuzzleFiles(
 			});
 		seenIds.set(parsed.data.id, file);
 		const { id, date } = parsed.data;
-		const type = puzzleType(parsed.data);
+		const type = dayType(parsed.data);
 		// Placeholders are never played beside the real puzzles, so they share no day with them.
 		const day = `${date} ${type} ${isPlaceholderId(id)}`;
 		const taken = seenDays.get(day);

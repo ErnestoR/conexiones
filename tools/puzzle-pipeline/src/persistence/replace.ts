@@ -3,13 +3,14 @@ import {
 	existsSync,
 	mkdirSync,
 	readdirSync,
+	readFileSync,
 	renameSync,
 	rmSync,
 	writeFileSync,
 } from "node:fs";
 import path from "node:path";
 import { REPO_ROOT } from "../config.js";
-import { filenameForId } from "../game.js";
+import { filenameForId, isKids } from "../game.js";
 import type { RunLog } from "../pipeline/types.js";
 import { listMetaFiles, puzzleMetaPath, runLogPath } from "./metadata.js";
 import { type OutputDirs, repoPath } from "./output.js";
@@ -21,9 +22,11 @@ const RESTORE = `git restore ${UNDO_PATHS}`;
 /** From the repo root, brings the old set back after a swap. */
 export const UNDO_SWAP = `${RESTORE} && git clean -f ${UNDO_PATHS}`;
 
-/** What `--replace-all` takes out. Placeholders (900-999) and run logs are never part of it. */
+/** What `--replace-all` takes out: the ordinary puzzles. Kids puzzles, placeholders (900-999) and run logs are never part of it. */
 export interface PublishedSet {
 	puzzleIds: number[];
+	/** The kids puzzles, which stay under their numbers. */
+	kidsIds: number[];
 	/** Every puzzle file and every meta file, including a meta file whose puzzle is gone. */
 	files: string[];
 }
@@ -33,10 +36,24 @@ export async function readPublishedSet(
 ): Promise<PublishedSet> {
 	const puzzles = await listPuzzleFiles(dirs.puzzlesDir);
 	const metaFiles = await listMetaFiles(dirs.generationDir);
+	const kidsIds = puzzles
+		.filter((file) => isKidsFile(file.path))
+		.map((file) => file.id);
+	const replaced = ({ id }: { id: number }) => !kidsIds.includes(id);
 	return {
-		puzzleIds: puzzles.map((file) => file.id),
-		files: [...puzzles, ...metaFiles].map((file) => file.path),
+		puzzleIds: puzzles.filter(replaced).map((file) => file.id),
+		kidsIds,
+		files: [...puzzles, ...metaFiles].filter(replaced).map((file) => file.path),
 	};
+}
+
+/** A file that is not JSON is no kids puzzle: it goes out with the rest, and git has it. */
+function isKidsFile(file: string): boolean {
+	try {
+		return isKids(JSON.parse(readFileSync(file, "utf8")));
+	} catch {
+		return false;
+	}
 }
 
 /**

@@ -1,11 +1,11 @@
 import { dateOf, dayOf } from "../game/daily.ts";
-import type { PuzzleType } from "./schema.ts";
+import type { DayType } from "./schema.ts";
 import { themeOfDay } from "./themes.ts";
 
 /** A puzzle's place in the calendar. */
 export interface Scheduled {
 	date: string;
-	type: PuzzleType;
+	type: DayType;
 }
 
 /**
@@ -14,7 +14,7 @@ export interface Scheduled {
  */
 export function nextFreeDate(
 	taken: Iterable<Scheduled>,
-	type: PuzzleType,
+	type: DayType,
 	from: string,
 ): string {
 	const dates = new Set<string>();

@@ -1,0 +1,1060 @@
+{
+	"id": 261,
+	"createdAt": "2026-12-25T07:28:01.760Z",
+	"runId": "2026-12-25T07-25-11Z-lk9e",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v1",
+			"clues": "v1"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "ca167a75da7ecf6bf804396307cc99f3069f469b3b903c00112f6ad4613b96a5"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "cb1cce09dc88145ec47722aab6134f77ee72b6decb534c9f9a7295e80472ee98"
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 15,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 15,
+				"categoryOriginality": 5,
+				"difficultyProgression": 5,
+				"vocabularyAccessibility": 40
+			},
+			"misdirection": {
+				"nearMiss": 0,
+				"falseGroup": 0,
+				"ambiguous": 0,
+				"reinterpretation": 0,
+				"crossGroup": 0
+			},
+			"acceptance": {
+				"minTotal": 80,
+				"minPerDimension": {
+					"linguisticValidity": 70,
+					"solutionUniqueness": 70,
+					"misdirectionQuality": 60,
+					"vocabularyAccessibility": 85
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"expectedMiss": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"audience": "kids"
+	},
+	"summary": {
+		"attemptsUsed": 3,
+		"acceptedAttempt": 3,
+		"finalScore": 92.8,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 12,
+			"outputTokens": 19789,
+			"cacheReadInputTokens": 17667,
+			"cacheCreationInputTokens": 22024
+		},
+		"costUsd": 0.575552,
+		"latencyMs": 169950
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T07:25:11.392Z",
+			"finishedAt": "2026-12-25T07:26:08.054Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "79d02be3c92426322744e8df109b2a6ae80f59fcdea3341a14060ab72167b3b1",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 6547,
+					"cacheReadInputTokens": 3862,
+					"cacheCreationInputTokens": 2942
+				},
+				"costUsd": 0.155256,
+				"latencyMs": 56615,
+				"requestId": "9a310496-a7a1-4033-967a-74e9368a73fc",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"🐈",
+					"🎒",
+					"🍦",
+					"🧤",
+					"🧊",
+					"👟",
+					"🐟",
+					"⛺",
+					"👀",
+					"🍫",
+					"🔥",
+					"🐕",
+					"🐇",
+					"🔦",
+					"🛼",
+					"⛄"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Mascotas para cuidar",
+						"mechanic": "Concrete category: common pets",
+						"words": [
+							"🐕",
+							"🐈",
+							"🐇",
+							"🐟"
+						],
+						"explanation": "El perro, el gato, el conejo y el pez pueden vivir en tu casa y tú los cuidas."
+					},
+					{
+						"difficulty": "green",
+						"category": "En el campamento",
+						"mechanic": "Things found at a campsite",
+						"words": [
+							"⛺",
+							"🔦",
+							"🎒",
+							"🔥"
+						],
+						"explanation": "Cuando vas a acampar hay una casa de campaña, una linterna, una mochila y fuego."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Se derriten con el calor",
+						"mechanic": "Shared visible trait: things that melt",
+						"words": [
+							"🍦",
+							"🧊",
+							"⛄",
+							"🍫"
+						],
+						"explanation": "Con mucho calor, el helado, el hielo, el muñeco de nieve y el chocolate se derriten."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Van de dos en dos",
+						"mechanic": "Shared trait: things that come in pairs",
+						"words": [
+							"🧤",
+							"👟",
+							"🛼",
+							"👀"
+						],
+						"explanation": "Los guantes, los tenis, los patines y los ojos siempre son dos: ¡uno de cada lado!"
+					}
+				],
+				"misdirections": [],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.92,
+					"editorialNotes": "Cuatro mundos separados: mascotas, campamento, cosas que se derriten y cosas que van en pares. No hay pistas falsas. Se repiten solo cuatro dibujos del mes: pez, linterna, mochila y chocolate. El dibujo menos obvio es el hielo; conviene revisar que el cubo se distinga bien en blanco y negro."
+				},
+				"labels": [
+					{
+						"glyph": "🐈",
+						"label": "gato"
+					},
+					{
+						"glyph": "🎒",
+						"label": "mochila"
+					},
+					{
+						"glyph": "🍦",
+						"label": "helado"
+					},
+					{
+						"glyph": "🧤",
+						"label": "guantes"
+					},
+					{
+						"glyph": "🧊",
+						"label": "hielo"
+					},
+					{
+						"glyph": "👟",
+						"label": "tenis"
+					},
+					{
+						"glyph": "🐟",
+						"label": "pez"
+					},
+					{
+						"glyph": "⛺",
+						"label": "casa de campaña"
+					},
+					{
+						"glyph": "👀",
+						"label": "ojos"
+					},
+					{
+						"glyph": "🍫",
+						"label": "chocolate"
+					},
+					{
+						"glyph": "🔥",
+						"label": "fuego"
+					},
+					{
+						"glyph": "🐕",
+						"label": "perro"
+					},
+					{
+						"glyph": "🐇",
+						"label": "conejo"
+					},
+					{
+						"glyph": "🔦",
+						"label": "linterna"
+					},
+					{
+						"glyph": "🛼",
+						"label": "patines"
+					},
+					{
+						"glyph": "⛄",
+						"label": "muñeco de nieve"
+					}
+				]
+			},
+			"validation": {
+				"ok": false,
+				"issues": [
+					{
+						"code": "category-reused",
+						"difficulty": "blue",
+						"message": "Category \"Se derriten con el calor\" (blue) was already used in puzzle #267 as \"Se derriten con el calor\". Build this group on a different idea."
+					},
+					{
+						"code": "words-reused",
+						"words": [
+							"🐇",
+							"🐟",
+							"🔦",
+							"🎒",
+							"🍦",
+							"⛄",
+							"🍫"
+						],
+						"message": "7 entries were already used in earlier puzzles, and at most 4 may be: \"🐇 conejo\" (#267), \"🐟 pez\" (#271), \"🔦 linterna\" (#279), \"🎒 mochila\" (#279), \"🍦 helado\" (#267), \"⛄ muñeco de nieve\" (#267), \"🍫 chocolate\" (#277, #267). Replace at least 3 of them."
+					}
+				]
+			},
+			"boardSeed": null,
+			"board": null,
+			"solver": null,
+			"solverOutput": null,
+			"reconciliation": null,
+			"judge": null,
+			"judgeOutput": null,
+			"score": null,
+			"decision": "rejected-structural",
+			"rejectionReasons": [
+				"[category-reused] Category \"Se derriten con el calor\" (blue) was already used in puzzle #267 as \"Se derriten con el calor\". Build this group on a different idea.",
+				"[words-reused] 7 entries were already used in earlier puzzles, and at most 4 may be: \"🐇 conejo\" (#267), \"🐟 pez\" (#271), \"🔦 linterna\" (#279), \"🎒 mochila\" (#279), \"🍦 helado\" (#267), \"⛄ muñeco de nieve\" (#267), \"🍫 chocolate\" (#277, #267). Replace at least 3 of them."
+			],
+			"feedback": "Your previous puzzle failed deterministic validation and was rejected before any editorial review. Fix every problem below.\n\n- [category-reused] Category \"Se derriten con el calor\" (blue) was already used in puzzle #267 as \"Se derriten con el calor\". Build this group on a different idea.\n- [words-reused] 7 entries were already used in earlier puzzles, and at most 4 may be: \"🐇 conejo\" (#267), \"🐟 pez\" (#271), \"🔦 linterna\" (#279), \"🎒 mochila\" (#279), \"🍦 helado\" (#267), \"⛄ muñeco de nieve\" (#267), \"🍫 chocolate\" (#277, #267). Replace at least 3 of them.\n\nReturn the complete revised puzzle (all 16 entries, four groups, misdirections and validation), not a diff.",
+			"usage": {
+				"inputTokens": 2,
+				"outputTokens": 6547,
+				"cacheReadInputTokens": 3862,
+				"cacheCreationInputTokens": 2942
+			},
+			"costUsd": 0.155256,
+			"latencyMs": 56615
+		},
+		{
+			"attempt": 2,
+			"startedAt": "2026-12-25T07:26:08.089Z",
+			"finishedAt": "2026-12-25T07:27:04.072Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "79d02be3c92426322744e8df109b2a6ae80f59fcdea3341a14060ab72167b3b1",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 3,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 6659,
+					"cacheReadInputTokens": 3862,
+					"cacheCreationInputTokens": 4934
+				},
+				"costUsd": 0.173432,
+				"latencyMs": 55814,
+				"requestId": "7be94e21-0f75-4dd2-b4eb-a17e6b1189bf",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"🐕",
+					"⛺",
+					"🥛",
+					"🧤",
+					"🧊",
+					"👟",
+					"🐢",
+					"🔥",
+					"🐈",
+					"🎒",
+					"👀",
+					"🧃",
+					"🛼",
+					"🥕",
+					"🔦",
+					"🐇"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Mascotas para cuidar",
+						"mechanic": "Concrete category: common pets",
+						"words": [
+							"🐕",
+							"🐈",
+							"🐇",
+							"🐢"
+						],
+						"explanation": "El perro, el gato, el conejo y la tortuga pueden vivir en tu casa y tú los cuidas."
+					},
+					{
+						"difficulty": "green",
+						"category": "En el campamento",
+						"mechanic": "Things found at a campsite",
+						"words": [
+							"⛺",
+							"🔥",
+							"🔦",
+							"🎒"
+						],
+						"explanation": "Cuando vas a acampar hay una casa de campaña, fuego, una linterna y una mochila."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Lo que hay en el refri",
+						"mechanic": "Shared place: things kept in the fridge",
+						"words": [
+							"🥛",
+							"🧃",
+							"🥕",
+							"🧊"
+						],
+						"explanation": "Abres el refri y ahí están la leche, el jugo, la zanahoria y el hielo, ¡todo bien frío!"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Van de dos en dos",
+						"mechanic": "Shared trait: things that come in pairs",
+						"words": [
+							"🧤",
+							"👟",
+							"🛼",
+							"👀"
+						],
+						"explanation": "Te pones dos guantes, dos tenis o dos patines, ¡y también tienes dos ojos!"
+					}
+				],
+				"misdirections": [],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.92,
+					"editorialNotes": "El grupo azul ahora es «Lo que hay en el refri», en lugar de las cosas que se derriten. Se repiten solo cuatro dibujos del mes: conejo, tortuga, linterna y mochila. Se quitó el pez porque también podría parecer comida del refri. El conejo y la zanahoria se relacionan, pero cada uno cabe en un solo grupo. Conviene revisar que el hielo y la leche se distingan bien en blanco y negro."
+				},
+				"labels": [
+					{
+						"glyph": "🐕",
+						"label": "perro"
+					},
+					{
+						"glyph": "⛺",
+						"label": "casa de campaña"
+					},
+					{
+						"glyph": "🥛",
+						"label": "leche"
+					},
+					{
+						"glyph": "🧤",
+						"label": "guantes"
+					},
+					{
+						"glyph": "🧊",
+						"label": "hielo"
+					},
+					{
+						"glyph": "👟",
+						"label": "tenis"
+					},
+					{
+						"glyph": "🐢",
+						"label": "tortuga"
+					},
+					{
+						"glyph": "🔥",
+						"label": "fuego"
+					},
+					{
+						"glyph": "🐈",
+						"label": "gato"
+					},
+					{
+						"glyph": "🎒",
+						"label": "mochila"
+					},
+					{
+						"glyph": "👀",
+						"label": "ojos"
+					},
+					{
+						"glyph": "🧃",
+						"label": "jugo"
+					},
+					{
+						"glyph": "🛼",
+						"label": "patines"
+					},
+					{
+						"glyph": "🥕",
+						"label": "zanahoria"
+					},
+					{
+						"glyph": "🔦",
+						"label": "linterna"
+					},
+					{
+						"glyph": "🐇",
+						"label": "conejo"
+					}
+				]
+			},
+			"validation": {
+				"ok": false,
+				"issues": [
+					{
+						"code": "group-reused",
+						"difficulty": "yellow",
+						"words": [
+							"🐕",
+							"🐈",
+							"🐇",
+							"🐢"
+						],
+						"message": "The four entries of \"Mascotas para cuidar\" (yellow) were already one group in puzzle #263, \"Mascotas\". Build this group with others."
+					},
+					{
+						"code": "words-reused",
+						"words": [
+							"🐕",
+							"🐈",
+							"🐇",
+							"🐢",
+							"🔦",
+							"🎒"
+						],
+						"message": "6 entries were already used in earlier puzzles, and at most 4 may be: \"🐕 perro\" (#263), \"🐈 gato\" (#263), \"🐇 conejo\" (#267, #263), \"🐢 tortuga\" (#271, #263), \"🔦 linterna\" (#279), \"🎒 mochila\" (#279). Replace at least 2 of them."
+					}
+				]
+			},
+			"boardSeed": null,
+			"board": null,
+			"solver": null,
+			"solverOutput": null,
+			"reconciliation": null,
+			"judge": null,
+			"judgeOutput": null,
+			"score": null,
+			"decision": "rejected-structural",
+			"rejectionReasons": [
+				"[group-reused] The four entries of \"Mascotas para cuidar\" (yellow) were already one group in puzzle #263, \"Mascotas\". Build this group with others.",
+				"[words-reused] 6 entries were already used in earlier puzzles, and at most 4 may be: \"🐕 perro\" (#263), \"🐈 gato\" (#263), \"🐇 conejo\" (#267, #263), \"🐢 tortuga\" (#271, #263), \"🔦 linterna\" (#279), \"🎒 mochila\" (#279). Replace at least 2 of them."
+			],
+			"feedback": "Your previous puzzle failed deterministic validation and was rejected before any editorial review. Fix every problem below.\n\n- [group-reused] The four entries of \"Mascotas para cuidar\" (yellow) were already one group in puzzle #263, \"Mascotas\". Build this group with others.\n- [words-reused] 6 entries were already used in earlier puzzles, and at most 4 may be: \"🐕 perro\" (#263), \"🐈 gato\" (#263), \"🐇 conejo\" (#267, #263), \"🐢 tortuga\" (#271, #263), \"🔦 linterna\" (#279), \"🎒 mochila\" (#279). Replace at least 2 of them.\n\nReturn the complete revised puzzle (all 16 entries, four groups, misdirections and validation), not a diff.",
+			"usage": {
+				"inputTokens": 2,
+				"outputTokens": 6659,
+				"cacheReadInputTokens": 3862,
+				"cacheCreationInputTokens": 4934
+			},
+			"costUsd": 0.173432,
+			"latencyMs": 55814
+		},
+		{
+			"attempt": 3,
+			"startedAt": "2026-12-25T07:27:04.204Z",
+			"finishedAt": "2026-12-25T07:27:53.559Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "79d02be3c92426322744e8df109b2a6ae80f59fcdea3341a14060ab72167b3b1",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 5,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 3130,
+					"cacheReadInputTokens": 3862,
+					"cacheCreationInputTokens": 6707
+				},
+				"costUsd": 0.117036,
+				"latencyMs": 26462,
+				"requestId": "b4f28bbb-5a90-4e9f-b3d1-b74a408cc2e5",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"🐸",
+					"⛺",
+					"🥛",
+					"🧤",
+					"🧀",
+					"👟",
+					"🦘",
+					"🔥",
+					"👀",
+					"🧃",
+					"🎒",
+					"🐒",
+					"🔦",
+					"🐇",
+					"🛼",
+					"🥕"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Animales que saltan",
+						"mechanic": "Shared action: animals that jump",
+						"words": [
+							"🐸",
+							"🦘",
+							"🐇",
+							"🐒"
+						],
+						"explanation": "La rana, el canguro, el conejo y el chango dan saltos, ¡y muy grandes!"
+					},
+					{
+						"difficulty": "green",
+						"category": "En el campamento",
+						"mechanic": "Things found at a campsite",
+						"words": [
+							"⛺",
+							"🔥",
+							"🔦",
+							"🎒"
+						],
+						"explanation": "Cuando vas a acampar hay una casa de campaña, fuego, una linterna y una mochila."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Lo que hay en el refri",
+						"mechanic": "Shared place: food and drinks kept in the fridge",
+						"words": [
+							"🥛",
+							"🧃",
+							"🥕",
+							"🧀"
+						],
+						"explanation": "Abres el refri y ahí están la leche, el jugo, la zanahoria y el queso."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Van de dos en dos",
+						"mechanic": "Shared trait: things that come in pairs",
+						"words": [
+							"🧤",
+							"👟",
+							"🛼",
+							"👀"
+						],
+						"explanation": "Te pones dos guantes, dos tenis o dos patines, ¡y también tienes dos ojos!"
+					}
+				],
+				"misdirections": [],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "El grupo amarillo ahora es «Animales que saltan», en lugar de las mascotas. Se repiten solo cuatro dibujos del mes: conejo, linterna, mochila y queso. En el refri, el queso reemplaza al hielo porque su dibujo se reconoce mejor en blanco y negro. El conejo y la zanahoria se relacionan, pero cada uno cabe en un solo grupo. Algunos niños dicen «mono» en vez de «chango»; el grupo se entiende igual."
+				},
+				"labels": [
+					{
+						"glyph": "🐸",
+						"label": "rana"
+					},
+					{
+						"glyph": "⛺",
+						"label": "casa de campaña"
+					},
+					{
+						"glyph": "🥛",
+						"label": "leche"
+					},
+					{
+						"glyph": "🧤",
+						"label": "guantes"
+					},
+					{
+						"glyph": "🧀",
+						"label": "queso"
+					},
+					{
+						"glyph": "👟",
+						"label": "tenis"
+					},
+					{
+						"glyph": "🦘",
+						"label": "canguro"
+					},
+					{
+						"glyph": "🔥",
+						"label": "fuego"
+					},
+					{
+						"glyph": "👀",
+						"label": "ojos"
+					},
+					{
+						"glyph": "🧃",
+						"label": "jugo"
+					},
+					{
+						"glyph": "🎒",
+						"label": "mochila"
+					},
+					{
+						"glyph": "🐒",
+						"label": "chango"
+					},
+					{
+						"glyph": "🔦",
+						"label": "linterna"
+					},
+					{
+						"glyph": "🐇",
+						"label": "conejo"
+					},
+					{
+						"glyph": "🛼",
+						"label": "patines"
+					},
+					{
+						"glyph": "🥕",
+						"label": "zanahoria"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:212:3",
+			"board": [
+				"⛺",
+				"🦘",
+				"🐇",
+				"🧀",
+				"🥛",
+				"🛼",
+				"🧃",
+				"👟",
+				"🧤",
+				"🐸",
+				"🥕",
+				"🎒",
+				"🐒",
+				"🔦",
+				"👀",
+				"🔥"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1623,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 765
+				},
+				"costUsd": 0.038999,
+				"latencyMs": 12509,
+				"requestId": "93c857b7-4148-4b02-a80c-1208e92453b5",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🦘",
+							"🐇",
+							"🐸",
+							"🐒"
+						],
+						"category": "Animales que saltan",
+						"explanation": "Canguro, conejo, rana y chango/mono: son los únicos cuatro animales del tablero y todos se desplazan a saltos o brincos.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"⛺",
+							"🎒",
+							"🔦",
+							"🔥"
+						],
+						"category": "Cosas para ir de campamento",
+						"explanation": "Casa de campaña/carpa, mochila, linterna y fogata: elementos típicos de un campamento.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🧀",
+							"🥛",
+							"🧃",
+							"🥕"
+						],
+						"category": "Alimentos y bebidas del refrigerador o la lonchera",
+						"explanation": "Queso, leche, jugo y zanahoria: los únicos cuatro alimentos o bebidas del tablero.",
+						"confidence": 0.9,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🛼",
+							"👟",
+							"🧤",
+							"👀"
+						],
+						"category": "Vienen en pares",
+						"explanation": "Patines, tenis, guantes y ojos: cosas que se tienen o se usan de dos en dos.",
+						"confidence": 0.93,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.93,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"🎒",
+							"👟",
+							"🧤",
+							"🛼"
+						],
+						"apparentCategory": "Cosas que se llevan puestas",
+						"whyRejected": "La mochila hace falta en el grupo de campamento y los ojos quedarían sin grupo."
+					},
+					{
+						"words": [
+							"🎒",
+							"🧃",
+							"🥛",
+							"🥕"
+						],
+						"apparentCategory": "Cosas que un niño lleva a la escuela",
+						"whyRejected": "Regla imprecisa; dejaría el queso sin grupo y el campamento con solo tres elementos."
+					},
+					{
+						"words": [
+							"🐇",
+							"🥕",
+							"👀"
+						],
+						"apparentCategory": "Asociaciones con la zanahoria (conejo, buena vista)",
+						"whyRejected": "Son asociaciones sueltas, sin una regla única ni un cuarto elemento."
+					},
+					{
+						"words": [
+							"🎒",
+							"👟",
+							"🔦",
+							"⛺"
+						],
+						"apparentCategory": "Equipo de excursionismo",
+						"whyRejected": "Los tenis completan el grupo de pares y la fogata quedaría sin grupo."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [
+					{
+						"words": [
+							"🛼",
+							"👟",
+							"🧤",
+							"👀"
+						],
+						"category": "Vienen en pares",
+						"reason": "La regla es válida, pero 🛼 y 👟 muestran una sola pieza; hay que pensar en el objeto y no en la cantidad dibujada."
+					},
+					{
+						"words": [
+							"🦘",
+							"🐇",
+							"🐸",
+							"🐒"
+						],
+						"category": "Animales que saltan",
+						"reason": "Ligera debilidad: el mono se asocia más con trepar que con saltar, aunque también salta de rama en rama. Con la regla amplia «animales» no hay problema."
+					}
+				],
+				"notes": "Tablero limpio, con una sola partición defendible. Algunos nombres varían por región (carpa/casa de campaña, tenis/zapatillas, chango/mono, rana/sapo, fuego/fogata), pero los grupos dependen del significado y no de la palabra exacta. No se halló un juego de palabras que compita con la solución."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Animales que saltan",
+						"solverCategory": "Animales que saltan",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "En el campamento",
+						"solverCategory": "Cosas para ir de campamento",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Lo que hay en el refri",
+						"solverCategory": "Alimentos y bebidas del refrigerador o la lonchera",
+						"solverConfidence": 0.9,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Van de dos en dos",
+						"solverCategory": "Vienen en pares",
+						"solverConfidence": 0.93,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "invalid-category",
+						"difficulty": "purple",
+						"words": [
+							"🛼",
+							"👟",
+							"🧤",
+							"👀"
+						],
+						"reason": "Vienen en pares: La regla es válida, pero 🛼 y 👟 muestran una sola pieza; hay que pensar en el objeto y no en la cantidad dibujada."
+					},
+					{
+						"kind": "invalid-category",
+						"difficulty": "yellow",
+						"words": [
+							"🦘",
+							"🐇",
+							"🐸",
+							"🐒"
+						],
+						"reason": "Animales que saltan: Ligera debilidad: el mono se asocia más con trepar que con saltar, aunque también salta de rama en rama. Con la regla amplia «animales» no hay problema."
+					}
+				],
+				"solverConfidence": 0.93,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "264d721de948f1fe5748e91660129df85db68ea5033023bb76cf7d86fc5b336d",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1048,
+					"cacheReadInputTokens": 2311,
+					"cacheCreationInputTokens": 5519
+				},
+				"costUsd": 0.065582,
+				"latencyMs": 10350,
+				"requestId": "516f69fd-9efc-4dee-97bb-6251c566fd89",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"unfamiliarEntries": [],
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 92,
+					"solutionUniqueness": 95,
+					"misdirectionQuality": 90,
+					"categoryOriginality": 84,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 92
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups. The worlds stay apart, every picture shows an everyday thing, and the blind solver found the intended solution with no alternative.\n\nThe two solver flags do not invalidate a group:\n- «Animales que saltan»: children know that a chango jumps from branch to branch, and 🐒 is one of only four animals on the board. It is the weakest jumper of the four, and some children say «mono», but they mean the same animal.\n- «Van de dos en dos»: 👟 and 🛼 may be drawn as a single piece, but every child puts on two. 👀 is a nice small surprise.\n\nMinor notes, no change required:\n- 🥛 may look like a glass of water in one color, but it still belongs in «Lo que hay en el refri».\n- Some children say «lámpara» for 🔦, but they know the object and its place at a campsite.\n- 🎒 also suggests school, but no other group accepts it.\n- Optional: the yellow explanation could end more simply with «dan saltos», since «muy grandes» fits the chango and the conejo less well."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 92,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 90,
+					"categoryOriginality": 84,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 92
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 92.8,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 5801,
+				"cacheReadInputTokens": 8227,
+				"cacheCreationInputTokens": 12991
+			},
+			"costUsd": 0.221617,
+			"latencyMs": 49321
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v1",
+					"promptSha256": "cde04c303c648b51fc04860e10970274e6e4e215e3e822cd5d5def89176e20f5",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 782,
+						"cacheReadInputTokens": 1716,
+						"cacheCreationInputTokens": 1157
+					},
+					"costUsd": 0.025247,
+					"latencyMs": 8200,
+					"requestId": "3d88ab22-f925-4c0c-82f3-18f6c239cbdc",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "¡Con sus patas llegan muy alto!"
+					},
+					{
+						"difficulty": "green",
+						"clue": "¿Qué usas para pasar la noche en el bosque?"
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Búscalos en la cocina cuando tienes hambre o sed."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Llevas uno a la derecha y otro a la izquierda."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 782,
+			"cacheReadInputTokens": 1716,
+			"cacheCreationInputTokens": 1157
+		},
+		"costUsd": 0.025247,
+		"latencyMs": 8200
+	}
+}

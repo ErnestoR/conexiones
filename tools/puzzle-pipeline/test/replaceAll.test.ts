@@ -223,6 +223,7 @@ describe("runReplaceAll", () => {
 		expect(result.message).toContain(
 			"Replaced 4 puzzles (001-004) with 2 puzzles (001-002).",
 		);
+		expect(result.message).toContain("commit or move any newer puzzles");
 
 		const after = await publishedFiles(dirs);
 		expect(Object.keys(after.puzzles)).toEqual([
@@ -263,6 +264,42 @@ describe("runReplaceAll", () => {
 		git(dirs, "restore", "puzzles", "generation");
 		git(dirs, "clean", "-qf", "puzzles", "generation");
 		expect(await publishedFiles(dirs)).toEqual(before);
+	});
+
+	it("leaves the kids puzzles where they are, and refuses a batch that needs their numbers", async () => {
+		const dirs = await publishedRepo();
+		await seedPuzzle(dirs.puzzlesDir, 3, { puzzle: { audience: "kids" } });
+		git(dirs, "commit", "-aqm", "a kids puzzle");
+		const before = await publishedFiles(dirs);
+
+		const messages: string[] = [];
+		const log = (message: string) => messages.push(message);
+		const logger = { ...silentLogger, info: log, warn: log };
+		await expect(
+			confirmReplacement(testConfig(dirs), confirmOptions({ count: 3 })),
+		).rejects.toThrow("the number of kids puzzle 003, which stays");
+		await confirmReplacement(
+			testConfig(dirs),
+			confirmOptions({ count: 3, dryRun: true, logger }),
+		);
+		expect(messages.join()).toMatch(
+			/3 puzzles \(001, 002, 004\).*The kids puzzles stay \(003\).*would refuse/,
+		);
+
+		const result = await replace(dirs, architect(accepted));
+		expect(result.replaced).toBe(true);
+		const after = await publishedFiles(dirs);
+		expect(Object.keys(after.puzzles)).toEqual([
+			"001.json",
+			"002.json",
+			"003.json",
+			"901.json",
+		]);
+		expect(after.puzzles["003.json"]).toBe(before.puzzles["003.json"]);
+		expect(after.generation["003.meta.json"]).toBe(
+			before.generation["003.meta.json"],
+		);
+		expect(after.generation).not.toHaveProperty("004.meta.json");
 	});
 
 	it("swaps although an idea was turned down during the run, and the undo keeps that idea", async () => {

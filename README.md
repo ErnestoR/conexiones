@@ -1,20 +1,21 @@
 # Conexiones
 
-Versión en español del juego de palabras _Connections_: agrupa 16 palabras en 4 grupos de 4. Cada día se abren rompecabezas nuevos a la medianoche y los dos jugadores reciben los mismos, así que pueden comparar resultados con el botón **Compartir**.
+Versión en español del juego de palabras _Connections_: agrupa 16 palabras o imágenes en 4 grupos de 4. Cada día se abren rompecabezas nuevos a la medianoche y los dos jugadores reciben los mismos, así que pueden comparar resultados con el botón **Compartir**.
 
 Juega en <https://ernestor.github.io/conexiones/>.
 
 ## Cómo se juega
 
-- Toca cuatro palabras y pulsa **Enviar**. Si forman un grupo, se agrupan en una barra de color.
-- Tienes cuatro errores. Si tres de cuatro palabras son correctas verás **¡Casi!**.
-- Si te atoras, pulsa **Pista**. Hay tres por partida y cada una dice más: una idea, dos palabras que van juntas y el nombre de un grupo. No cuentan como errores; al final y al compartir se ve cuántas usaste.
+- Toca cuatro fichas y pulsa **Enviar**. Si forman un grupo, se agrupan en una barra de color.
+- Tienes cuatro errores. Si tres de las cuatro son correctas verás **¡Casi!**.
+- Si te atoras, pulsa **Pista**. Hay tres por partida y cada una dice más: una idea, dos fichas que van juntas y el nombre de un grupo. No cuentan como errores; al final y al compartir se ve cuántas usaste.
 - Los colores indican la dificultad: amarillo (fácil), verde, azul y morado (difícil).
 - Un día puede tener varios rompecabezas: fácil, media, difícil y de pictogramas. Arriba del tablero se cambia de uno a otro.
 - En **Archivo** hay un calendario con tus resultados de cada día, la lista de los rompecabezas que ya se abrieron y un botón **Aleatorio**. Los de días que no han llegado están bloqueados hasta la medianoche.
 - La racha cuenta días: basta con ganar uno de los rompecabezas del día.
 - Al ganar se oye estallar un cañón de confeti y después una melodía corta. El botón del altavoz, junto a **¿Cómo se juega?** y en la pantalla final, apaga o enciende el sonido.
 - Algunos rompecabezas son especiales de **pictogramas**: las 16 fichas son dibujos en lugar de palabras. Los grupos se arman por lo que muestran o por sus nombres en español, que aparecen al terminar.
+- La carita junto al título abre la sección para **niños**, con un rompecabezas más fácil cada día, de palabras o de dibujos, y un calendario para jugar los de otros días. No cuenta para las estadísticas ni para la racha. El título regresa al juego de siempre.
 - En fechas especiales, como **Navidad**, los rompecabezas del día son temáticos: llevan el ícono de su tema y se distinguen en el archivo y en el calendario.
 
 ## Instalar en el teléfono

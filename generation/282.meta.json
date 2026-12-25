@@ -1,0 +1,510 @@
+{
+	"id": 282,
+	"createdAt": "2026-12-25T07:32:08.140Z",
+	"runId": "2026-12-25T07-30-59Z-xjxw",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v1",
+			"clues": "v1"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "ca167a75da7ecf6bf804396307cc99f3069f469b3b903c00112f6ad4613b96a5"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 15,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 15,
+				"categoryOriginality": 5,
+				"difficultyProgression": 5,
+				"vocabularyAccessibility": 40
+			},
+			"misdirection": {
+				"nearMiss": 0,
+				"falseGroup": 0,
+				"ambiguous": 0,
+				"reinterpretation": 0,
+				"crossGroup": 0
+			},
+			"acceptance": {
+				"minTotal": 80,
+				"minPerDimension": {
+					"linguisticValidity": 70,
+					"solutionUniqueness": 70,
+					"misdirectionQuality": 60,
+					"vocabularyAccessibility": 85
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"expectedMiss": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"audience": "kids"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 93.9,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 7917,
+			"cacheReadInputTokens": 9145,
+			"cacheCreationInputTokens": 9099
+		},
+		"costUsd": 0.232993,
+		"latencyMs": 68222
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T07:30:59.867Z",
+			"finishedAt": "2026-12-25T07:31:56.078Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "79d02be3c92426322744e8df109b2a6ae80f59fcdea3341a14060ab72167b3b1",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 4747,
+					"cacheReadInputTokens": 3064,
+					"cacheCreationInputTokens": 3534
+				},
+				"costUsd": 0.123833,
+				"latencyMs": 39621,
+				"requestId": "ecad375b-74f0-4b7b-a6c6-ed142d92920b",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Viento",
+					"Feliz",
+					"Dibujo",
+					"Manos",
+					"Cansado",
+					"Lluvia",
+					"Ropa",
+					"Letra",
+					"Calor",
+					"Aburrido",
+					"Página",
+					"Dientes",
+					"Nieve",
+					"Trastes",
+					"Enojado",
+					"Cuento"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Cómo te sientes",
+						"mechanic": "Simple category: everyday feelings that show on your face",
+						"words": [
+							"Feliz",
+							"Enojado",
+							"Cansado",
+							"Aburrido"
+						],
+						"explanation": "Así te puedes sentir, y se te nota en la cara."
+					},
+					{
+						"difficulty": "green",
+						"category": "Cosas que lavas",
+						"mechanic": "Shared action: things children wash with water",
+						"words": [
+							"Manos",
+							"Dientes",
+							"Ropa",
+							"Trastes"
+						],
+						"explanation": "Todo esto lo lavas con agua para que quede muy limpio."
+					},
+					{
+						"difficulty": "blue",
+						"category": "El clima",
+						"mechanic": "Simple category: kinds of weather",
+						"words": [
+							"Lluvia",
+							"Viento",
+							"Nieve",
+							"Calor"
+						],
+						"explanation": "Unos días hay lluvia o viento, y otros días hay nieve o calor."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Lo que hay en un libro",
+						"mechanic": "Things you find inside a book",
+						"words": [
+							"Letra",
+							"Dibujo",
+							"Página",
+							"Cuento"
+						],
+						"explanation": "Abre un libro y vas a encontrar todo esto."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Cómo te sientes",
+						"words": [
+							"Calor"
+						],
+						"type": "ambiguous",
+						"explanation": "El calor también se siente, pero va con la lluvia, el viento y la nieve porque es parte del clima."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "Los cuatro grupos salen de los mundos pedidos: la cara (lo que sientes y se te nota), lo que se moja (lo que lavas), el clima y los libros. Solo «Calor» puede parecer de otro grupo, pero el clima se queda con tres palabras sin él, así que hay una sola solución. No se repite ninguna palabra de la lista de usadas. «Nieve» también es un postre en México, pero no hay ningún grupo de comida en el tablero."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:224:1",
+			"board": [
+				"Ropa",
+				"Manos",
+				"Viento",
+				"Página",
+				"Enojado",
+				"Nieve",
+				"Feliz",
+				"Dientes",
+				"Cansado",
+				"Cuento",
+				"Letra",
+				"Calor",
+				"Dibujo",
+				"Trastes",
+				"Aburrido",
+				"Lluvia"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1380,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 738
+				},
+				"costUsd": 0.033923,
+				"latencyMs": 11046,
+				"requestId": "24d5d8fa-cdf5-414d-b929-e77d15186c2b",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"ROPA",
+							"MANOS",
+							"DIENTES",
+							"TRASTES"
+						],
+						"category": "Cosas que se lavan",
+						"explanation": "Todas completan de forma natural la expresión 'lavarse/lavar ___': lavar la ropa, lavarse las manos, lavarse los dientes, lavar los trastes.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"VIENTO",
+							"NIEVE",
+							"CALOR",
+							"LLUVIA"
+						],
+						"category": "Clima / fenómenos del tiempo",
+						"explanation": "Los cuatro son sustantivos que describen condiciones meteorológicas.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"ENOJADO",
+							"FELIZ",
+							"CANSADO",
+							"ABURRIDO"
+						],
+						"category": "Estados de ánimo (cómo te sientes)",
+						"explanation": "Los cuatro son adjetivos que responden a '¿cómo estás?' o '¿cómo te sientes?'.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"PÁGINA",
+							"CUENTO",
+							"LETRA",
+							"DIBUJO"
+						],
+						"category": "Cosas que hay en un libro (infantil)",
+						"explanation": "Un libro, sobre todo infantil, contiene páginas, cuentos, letras y dibujos.",
+						"confidence": 0.93,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"VIENTO",
+							"CUENTO",
+							"DIENTES"
+						],
+						"apparentCategory": "Palabras de sonido parecido (diptongo + -NT-)",
+						"whyRejected": "Solo hay tres, no comparten una regla exacta y cada una es necesaria en su grupo semántico."
+					},
+					{
+						"words": [
+							"LETRA",
+							"MANOS",
+							"DIBUJO"
+						],
+						"apparentCategory": "Escritura y trabajo a mano",
+						"whyRejected": "No hay una cuarta entrada clara y MANOS es necesaria en el grupo de cosas que se lavan."
+					},
+					{
+						"words": [
+							"CUENTO",
+							"DIBUJO",
+							"CANSADO"
+						],
+						"apparentCategory": "Formas verbales (cuento, dibujo, cansado)",
+						"whyRejected": "CUENTO y DIBUJO son primera persona del presente, pero CANSADO es participio; no hay cuatro con la misma forma."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Tablero muy directo, con categorías semánticas y casi sin cruces. TRASTES es un uso mexicano y centroamericano; en otros países se dice 'platos' o 'loza'. CANSADO es más un estado físico que una emoción, por lo que conviene titular el grupo 'cómo te sientes'. NIEVE también significa helado en México, pero no genera otro grupo. El grupo del libro es el menos preciso, aunque se entiende bien."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "green",
+						"category": "Cosas que lavas",
+						"solverCategory": "Cosas que se lavan",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "El clima",
+						"solverCategory": "Clima / fenómenos del tiempo",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Cómo te sientes",
+						"solverCategory": "Estados de ánimo (cómo te sientes)",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Lo que hay en un libro",
+						"solverCategory": "Cosas que hay en un libro (infantil)",
+						"solverConfidence": 0.93,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "264d721de948f1fe5748e91660129df85db68ea5033023bb76cf7d86fc5b336d",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 580,
+					"cacheReadInputTokens": 2311,
+					"cacheCreationInputTokens": 3865
+				},
+				"costUsd": 0.04299,
+				"latencyMs": 5495,
+				"requestId": "20c0c9f0-07d9-4bb6-991b-f1b78e5c7608",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"unfamiliarEntries": [],
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 94,
+					"solutionUniqueness": 97,
+					"misdirectionQuality": 86,
+					"categoryOriginality": 80,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 96
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups. I checked all 16 entries, and these children say every one of them at home or at school; \"Trastes\" is the everyday word in Mexico. \"Cosas que lavas\" is the best group: concrete and part of daily life. The only overlap is \"Calor\", which can also be something you feel, but \"Feliz\", \"Enojado\", \"Cansado\" and \"Aburrido\" already fill that group and the weather needs \"Calor\", so there is one solution. \"Nieve\" is also a dessert in Mexico, but no food group competes for it. Optional polish: \"Cuento\" is the least exact member of \"Lo que hay en un libro\", because a child may think of a cuento as the book itself; the group still reads clearly, so no change is required."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 94,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 86,
+					"categoryOriginality": 80,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 96
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 93.9,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 6707,
+				"cacheReadInputTokens": 7429,
+				"cacheCreationInputTokens": 8137
+			},
+			"costUsd": 0.200746,
+			"latencyMs": 56162
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v1",
+					"promptSha256": "cde04c303c648b51fc04860e10970274e6e4e215e3e822cd5d5def89176e20f5",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1210,
+						"cacheReadInputTokens": 1716,
+						"cacheCreationInputTokens": 962
+					},
+					"costUsd": 0.032247,
+					"latencyMs": 12060,
+					"requestId": "651a4ac4-b0a9-40f3-a18a-0ea3db2b87e1",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Tus amigos lo notan al ver tu cara."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Cuando se ensucian, les toca agua y espuma."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Antes de ir al parque, mira cómo está el cielo."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "¿Qué tienes enfrente cuando te pones a leer?"
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1210,
+			"cacheReadInputTokens": 1716,
+			"cacheCreationInputTokens": 962
+		},
+		"costUsd": 0.032247,
+		"latencyMs": 12060
+	}
+}

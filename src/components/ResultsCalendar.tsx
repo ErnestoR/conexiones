@@ -13,7 +13,12 @@ import {
 import { currentDate, dateOf, isOpen, puzzlesOn } from "~/game/daily";
 import { isFinished, type Progress } from "~/game/progress";
 import { typeName } from "./difficulty";
-import { ProgressMark, RESULT_NAMES, type Result } from "./ProgressMark";
+import {
+	KIDS_RESULT_NAMES,
+	ProgressMark,
+	RESULT_NAMES,
+	type Result,
+} from "./ProgressMark";
 import { ThemeMark } from "./ThemeMark";
 import { themeLabel, themeTint } from "./theme";
 
@@ -45,6 +50,8 @@ interface ResultsCalendarProps {
 	/** The month it shows (`shownMonth`). */
 	month: Month;
 	onMonth: (month: Month) => void;
+	/** The calendar of the kids section: one puzzle a day, with a larger mark, and links that stay in the section. */
+	kids?: boolean;
 }
 
 /** One month of results: every puzzle of every day, by its place, and a way into the days that have opened. */
@@ -54,8 +61,11 @@ export function ResultsCalendar({
 	today,
 	month,
 	onMonth,
+	kids = false,
 }: ResultsCalendarProps) {
-	const now = monthOf(dateOf(today));
+	const names = kids ? KIDS_RESULT_NAMES : RESULT_NAMES;
+	/** The archive goes on to the current month, also when it has no puzzle yet; the kids calendar does not. */
+	const now = kids ? undefined : monthOf(dateOf(today));
 	const dates = puzzles.map(({ date }) => date);
 	const shown = puzzles.filter(({ date }) => monthOf(date) === month);
 	const hasHard = shown.some((puzzle) => puzzleType(puzzle) === "hard");
@@ -115,6 +125,7 @@ export function ResultsCalendar({
 											day={puzzlesOn(shown, date)}
 											isDaily={date === daily}
 											isToday={date === dateOf(today)}
+											kids={kids}
 											progressOf={progressOf}
 											today={today}
 										/>
@@ -132,14 +143,16 @@ export function ResultsCalendar({
 				{RESULTS.map((result) => (
 					<li className="flex items-center gap-1" key={result}>
 						<ProgressMark result={result} />
-						{RESULT_NAMES[result]}
+						{names[result]}
 					</li>
 				))}
 			</ul>
-			<p className="mt-1 text-center text-xs text-balance text-stone-600 dark:text-stone-400">
-				En cada día, arriba: fácil y media; abajo: pictogramas
-				{hasHard ? " y difícil" : ""}.
-			</p>
+			{kids ? null : (
+				<p className="mt-1 text-center text-xs text-balance text-stone-600 dark:text-stone-400">
+					En cada día, arriba: fácil y media; abajo: pictogramas
+					{hasHard ? " y difícil" : ""}.
+				</p>
+			)}
 		</section>
 	);
 }
@@ -149,6 +162,7 @@ function Day({
 	day,
 	isDaily,
 	isToday,
+	kids,
 	progressOf,
 	today,
 }: {
@@ -157,6 +171,7 @@ function Day({
 	/** Its puzzles are the ones on the home page. */
 	isDaily: boolean;
 	isToday: boolean;
+	kids: boolean;
 	progressOf: (puzzle: Puzzle) => Progress;
 	today: number;
 }) {
@@ -167,9 +182,10 @@ function Day({
 	const label = [
 		isToday ? `${dayName(date)}, hoy` : dayName(date),
 		...(theme ? [themeLabel(theme)] : []),
-		...day.map(
-			(puzzle) =>
-				`${typeName(puzzleType(puzzle))}: ${RESULT_NAMES[resultOf(puzzle)].toLowerCase()}`,
+		...day.map((puzzle) =>
+			kids
+				? KIDS_RESULT_NAMES[resultOf(puzzle)]
+				: `${typeName(puzzleType(puzzle))}: ${RESULT_NAMES[resultOf(puzzle)].toLowerCase()}`,
 		),
 		...(day.length === 0 ? ["Sin rompecabezas"] : []),
 	].join(". ");
@@ -184,10 +200,14 @@ function Day({
 				</span>
 				{theme ? <ThemeMark small theme={theme} /> : null}
 			</span>
-			<span className="mx-auto grid grid-cols-2 gap-x-1.5 gap-y-1">
+			<span
+				className={`mx-auto grid gap-x-1.5 gap-y-1 ${kids ? "" : "grid-cols-2"}`}
+			>
 				{day.map((puzzle) => (
 					<ProgressMark
-						className={`size-3.5 ${PLACES[puzzleType(puzzle)]}`}
+						className={
+							kids ? "size-7" : `size-3.5 ${PLACES[puzzleType(puzzle)]}`
+						}
 						key={puzzle.id}
 						result={resultOf(puzzle)}
 					/>
@@ -214,14 +234,14 @@ function Day({
 	};
 	const start = day.find((puzzle) => !isFinished(progressOf(puzzle))) ?? day[0];
 	return isDaily ? (
-		<Link {...link} to="/">
+		<Link {...link} to={kids ? "/ninos" : "/"}>
 			{face}
 		</Link>
 	) : (
 		<Link
 			{...link}
 			params={{ id: String((start as Puzzle).id) }}
-			to="/rompecabezas/$id"
+			to={kids ? "/ninos/$id" : "/rompecabezas/$id"}
 		>
 			{face}
 		</Link>

@@ -34,6 +34,8 @@ export function tileClasses(selected: boolean, pictogram: boolean): string {
  * What a tile shows: its glyph drawn large in the pictogram font, in the tile's
  * text color, or its word at the usual size, or at the largest one that fits the
  * tile (`100cqw`, its width inside the padding) when the word is too long for it.
+ * The lines of several words are balanced, which keeps the first one clear of the
+ * bulb on the tile's corner.
  */
 export function TileFace({
 	word,
@@ -51,7 +53,7 @@ export function TileFace({
 	const { ems, tight } = measureEntry(word);
 	return (
 		<span
-			className={`text-center text-[length:min(0.875rem,100cqw/var(--ems))] sm:text-[length:min(1rem,100cqw/var(--ems))] ${tight ? "tracking-tight" : ""}`}
+			className={`text-center text-balance text-[length:min(0.875rem,100cqw/var(--ems))] sm:text-[length:min(1rem,100cqw/var(--ems))] ${tight ? "tracking-tight" : ""}`}
 			style={{ "--ems": ems } as CSSProperties}
 		>
 			{word}

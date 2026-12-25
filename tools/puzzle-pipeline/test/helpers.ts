@@ -72,12 +72,17 @@ export function publishedPuzzle(id: number): Puzzle {
 export async function seedPuzzle(
 	puzzlesDir: string,
 	id: number,
-	{ notes = "seed", date }: { notes?: string; date?: string } = {},
+	{
+		notes = "seed",
+		date,
+		puzzle: patch,
+	}: { notes?: string; date?: string; puzzle?: Partial<Puzzle> } = {},
 ): Promise<void> {
 	await mkdir(puzzlesDir, { recursive: true });
 	const base = publishedPuzzle(id);
 	const puzzle: Puzzle = {
 		...base,
+		...patch,
 		...(date === undefined ? {} : { date }),
 		validation: { ...base.validation, editorialNotes: notes },
 	};

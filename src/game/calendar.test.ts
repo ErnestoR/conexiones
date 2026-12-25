@@ -80,6 +80,14 @@ describe("the months of the archive", () => {
 		expect(has("2026-10", "2026-10")).toBe(false);
 	});
 
+	it("end with the last puzzle when the current month does not count", () => {
+		expect(hasMonth(dates, "2026-11")).toBe(false);
+		expect(hasMonth(dates, "2026-12")).toBe(true);
+		expect(hasMonth(dates, "2027-01")).toBe(true);
+		expect(hasMonth(dates, "2027-02")).toBe(true);
+		expect(hasMonth(dates, "2027-03")).toBe(false);
+	});
+
 	it("start with the current one, unless another is asked for", () => {
 		expect(shown(undefined, "2026-12-24")).toBe("2026-12");
 		expect(shown(undefined, "2027-02-03")).toBe("2027-02");

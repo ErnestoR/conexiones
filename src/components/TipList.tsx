@@ -1,5 +1,6 @@
 import { type Puzzle, pictogramLabels } from "~/data/schema";
 import type { Tip } from "~/game/tips";
+import { entryName } from "./entryName";
 import { TipIcon } from "./TipIcon";
 
 /** Describes the two marked tiles to screen readers (`Tile`). */
@@ -15,7 +16,7 @@ function TipText({ tip, puzzle }: { tip: Tip; puzzle: Puzzle }) {
 			return (
 				<p id={PAIR_TIP_ID}>
 					{labels
-						? "Los dos pictogramas marcados van juntos"
+						? `Los dos ${entryName(puzzle)} marcados van juntos`
 						: "Las dos palabras marcadas van juntas"}
 					{/* The board shows which two; a screen reader has to hear them. */}
 					<span className="sr-only">: {names}</span>.

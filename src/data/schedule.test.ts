@@ -16,6 +16,12 @@ describe("nextFreeDate", () => {
 		expect(nextFreeDate(TAKEN, "hard", "2026-12-02")).toBe("2026-12-02");
 	});
 
+	it("gives kids puzzles days of their own", () => {
+		const taken: Scheduled[] = [...TAKEN, { type: "kids", date: "2026-12-01" }];
+		expect(nextFreeDate(taken, "kids", "2026-12-01")).toBe("2026-12-02");
+		expect(nextFreeDate(taken, "medium", "2026-12-01")).toBe("2026-12-01");
+	});
+
 	it("leaves the days kept for a theme alone", () => {
 		expect(nextFreeDate([], "easy", "2026-12-24")).toBe("2026-12-26");
 		expect(nextFreeDate([], "easy", "2026-12-31")).toBe("2027-01-02");

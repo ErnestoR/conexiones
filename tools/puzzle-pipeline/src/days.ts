@@ -2,10 +2,10 @@ import { z } from "zod";
 import type { ResolvedConfig } from "./config.js";
 import { ConfigError } from "./config.js";
 import {
+	type DayType,
+	dayType,
 	FIRST_DATE,
 	nextFreeDate,
-	type PuzzleType,
-	puzzleType,
 	type Scheduled,
 } from "./game.js";
 import type { Puzzle } from "./schema/puzzle.js";
@@ -67,33 +67,51 @@ export function resolveDays(flags: DayFlags, today: string): Days {
 	return { on: date };
 }
 
+/**
+ * One world of each list for the puzzle of a day, so that puzzles made at the
+ * same time, which cannot see each other, start from different ideas. None on
+ * an ordinary run, nor when a subject already says where the groups come from.
+ */
+export function startingWorlds(
+	{ audiences, commission, output }: ResolvedConfig,
+	date: string,
+): string[] {
+	if (!output.audience || commission) {
+		return [];
+	}
+	const day = Date.parse(date) / 86_400_000;
+	return audiences[output.audience].worlds.map(
+		(list) => list[day % list.length] as string,
+	);
+}
+
 /** The type of every puzzle in a batch. */
-export function batchType({ output }: ResolvedConfig): PuzzleType {
-	return puzzleType(output);
+export function batchType({ output }: ResolvedConfig): DayType {
+	return dayType(output);
 }
 
 function scheduled(puzzles: readonly Puzzle[]): Scheduled[] {
 	return puzzles.flatMap((puzzle) =>
-		puzzle.date ? [{ date: puzzle.date, type: puzzleType(puzzle) }] : [],
+		puzzle.date ? [{ date: puzzle.date, type: dayType(puzzle) }] : [],
 	);
 }
 
 /** The puzzle that already has the day of a `--date` run, if there is one. */
 function holderOf(
 	days: Days,
-	type: PuzzleType,
+	type: DayType,
 	puzzles: readonly Puzzle[],
 ): Puzzle | undefined {
 	return puzzles.find(
 		(puzzle) =>
-			"on" in days && puzzle.date === days.on && puzzleType(puzzle) === type,
+			"on" in days && puzzle.date === days.on && dayType(puzzle) === type,
 	);
 }
 
 /** The day for the next puzzle of a type, given the ones that have theirs; null when the one day asked for is taken. */
 export function pickDate(
 	days: Days,
-	type: PuzzleType,
+	type: DayType,
 	puzzles: readonly Puzzle[],
 ): string | null {
 	if ("on" in days) {
@@ -105,7 +123,7 @@ export function pickDate(
 /** Stops a run whose day is taken before it pays for a model call; `pnpm validate:puzzles` would refuse the result. */
 export function assertDateIsFree(
 	days: Days,
-	type: PuzzleType,
+	type: DayType,
 	published: readonly Puzzle[],
 ): void {
 	const taken = holderOf(days, type, published);

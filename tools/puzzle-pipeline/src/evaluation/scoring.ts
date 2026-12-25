@@ -9,13 +9,19 @@ import {
 import { type ArchitectOutput, GROUP_COUNT } from "../schema/puzzle.js";
 import type { SolverOutput } from "../schema/solver.js";
 import { countDecoys } from "./decoys.js";
-import type { ReconciliationResult } from "./reconcile.js";
+import { entryFinder } from "./entries.js";
+import {
+	canonicalPartitionKey,
+	type ReconciliationResult,
+} from "./reconcile.js";
 
 export type HardRejectCode =
 	| "alternative-complete-solution"
 	| "invalid-category"
 	| "invalid-expression"
-	| "inconsistent-transformation";
+	| "inconsistent-transformation"
+	| "unfamiliar-entry"
+	| "group-not-found";
 
 export interface HardReject {
 	code: HardRejectCode;
@@ -57,21 +63,59 @@ function clamp(value: number): number {
 	return Math.max(0, Math.min(100, Math.round(value)));
 }
 
-export function isAlternativeConfirmed(
-	input: Pick<ScoringInput, "reconciliation" | "judge" | "config">,
-): boolean {
-	if (input.reconciliation.alternativeSolutions.length === 0) {
-		return false;
-	}
-	if (input.judge) {
-		return input.judge.alternativeSolutionConfirmed;
-	}
-	return input.config.hardReject.trustSolverFlagsWithoutJudge;
+type AlternativeInput = Pick<
+	ScoringInput,
+	"candidate" | "reconciliation" | "judge" | "config"
+>;
+
+/**
+ * The second solutions that the judge lists and the solver did not propose, in
+ * the board's spelling where an entry can be told. Only the intended solution
+ * is left out: a list with an entry that is not on the board, or without all
+ * of them, is a careless answer and still the judge's word.
+ */
+function judgeOnlyAlternatives({
+	candidate,
+	reconciliation,
+	judge,
+}: AlternativeInput): JudgeOutput["confirmedAlternativeSolutions"] {
+	const find = entryFinder(candidate);
+	const known = new Set([
+		canonicalPartitionKey(candidate.groups.map((group) => group.words)),
+		...reconciliation.alternativeSolutions.map((entry) => entry.partitionKey),
+	]);
+	return (judge?.confirmedAlternativeSolutions ?? [])
+		.map(({ explanation, groups }) => ({
+			explanation,
+			groups: groups.map((words) => words.map((word) => find(word) ?? word)),
+		}))
+		.filter(({ groups }) => {
+			const key = canonicalPartitionKey(groups);
+			const isNew = !known.has(key);
+			known.add(key);
+			return isNew;
+		});
 }
 
-export function scoreSolutionUniqueness(
-	input: Pick<ScoringInput, "reconciliation" | "judge" | "config">,
-): number {
+/**
+ * Whether the puzzle has a second solution. The judge's word counts also when
+ * the solver proposed none, unless all that it lists is the intended solution.
+ */
+export function isAlternativeConfirmed(input: AlternativeInput): boolean {
+	const { reconciliation, judge, config } = input;
+	const proposed = reconciliation.alternativeSolutions.length > 0;
+	if (!judge) {
+		return proposed && config.hardReject.trustSolverFlagsWithoutJudge;
+	}
+	return (
+		judge.alternativeSolutionConfirmed &&
+		(proposed ||
+			judge.confirmedAlternativeSolutions.length === 0 ||
+			judgeOnlyAlternatives(input).length > 0)
+	);
+}
+
+export function scoreSolutionUniqueness(input: AlternativeInput): number {
 	const { reconciliation } = input;
 	if (isAlternativeConfirmed(input)) {
 		return 0;
@@ -217,6 +261,36 @@ function collectHardRejects(input: ScoringInput): HardReject[] {
 					.map((group) => `${group.category} [${group.words.join(", ")}]`)
 					.join(" | ")}`,
 			});
+		}
+		for (const { explanation, groups } of judgeOnlyAlternatives(input)) {
+			rejects.push({
+				code: "alternative-complete-solution",
+				detail: `The judge found a second solution. ${explanation}: ${groups
+					.map((words) => `[${words.join(", ")}]`)
+					.join(" | ")}`,
+			});
+		}
+		if (rejects.length === 0) {
+			rejects.push({
+				code: "alternative-complete-solution",
+				detail: "The judge confirmed a second solution without listing it.",
+			});
+		}
+	}
+	for (const { entry, reason } of judge?.unfamiliarEntries ?? []) {
+		rejects.push({
+			code: "unfamiliar-entry",
+			detail: `players may not know "${entry}": ${reason}`,
+		});
+	}
+	if (config.hardReject.expectedMiss) {
+		for (const { difficulty, category } of reconciliation.missedGroups) {
+			if (reconciliation.expectedMisses.includes(difficulty)) {
+				rejects.push({
+					code: "group-not-found",
+					detail: `${difficulty}: the blind solver did not find "${category}"`,
+				});
+			}
 		}
 	}
 	if (config.hardReject.invalidCategory) {

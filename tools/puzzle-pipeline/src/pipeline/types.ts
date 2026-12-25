@@ -6,6 +6,7 @@ import type { ClueOutput } from "../schema/clues.js";
 import type { JudgeOutput } from "../schema/judge.js";
 import type {
 	ArchitectOutput,
+	Audience,
 	Difficulty,
 	DifficultyTier,
 	Puzzle,
@@ -135,6 +136,8 @@ export interface GenerationConfigSnapshot {
 	/** The tier's effective scoring (base merged with `tiers.<tier>.scoring`). */
 	scoring: ScoringConfig;
 	shuffleSeedSalt: string;
+	/** Whom the puzzle is for; absent on an ordinary one. `difficulty.promptVersion` is then the one of its level. */
+	audience?: Audience;
 }
 
 /** `generation/NNN.meta.json`: all editorial metadata for one published puzzle. */

@@ -117,11 +117,15 @@ describe("the files", () => {
 		const dir = folder(
 			puzzle(1, { tiles: "pictogram", date: "2026-12-01" }),
 			puzzle(2, { theme: "navidad" }),
+			puzzle(3, { audience: "kids", tiles: "pictogram" }),
+			puzzle(4, { audience: "kids", difficulty: "easy" }),
 			puzzle(901),
 		);
 		expect(readEntries(dir)).toEqual([
 			entry(1, "2026-12-01", { type: "pictogram" }),
 			entry(2, null, { type: "medium", themed: true }),
+			entry(3, null, { type: "kids" }),
+			entry(4, null, { type: "kids" }),
 		]);
 	});
 
@@ -159,6 +163,20 @@ describe("calendar", () => {
 			"2026-12-30  easy #1  medium #2  pictogram #3",
 			"2026-12-31  missing easy, medium, pictogram  (kept for Año Nuevo)",
 			"1 of 3 days complete. Missing: 2 easy, 2 medium, 2 pictogram.",
+		]);
+	});
+
+	it("shows the kids puzzles, and never misses one", () => {
+		const lines = calendar([
+			entry(1, "2026-12-30", { type: "kids" }),
+			entry(2, "2026-12-31"),
+			entry(3, "2026-12-31", { type: "medium" }),
+			entry(4, "2026-12-31", { type: "pictogram" }),
+		]);
+		expect(lines).toEqual([
+			"2026-12-30  kids #1  missing easy, medium, pictogram",
+			"2026-12-31  easy #2  medium #3  pictogram #4  (kept for Año Nuevo)",
+			"1 of 2 days complete. Missing: 1 easy, 1 medium, 1 pictogram.",
 		]);
 	});
 

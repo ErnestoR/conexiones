@@ -37,11 +37,11 @@ pnpm reject-idea "<idea>" "<reason>"       # an idea that you turned down, so th
 pnpm publish-puzzles                       # git add puzzles/ generation/, commit "feat(puzzles): add puzzles NNN-NNN", push current branch
 ```
 
-1. **Generate.** Each puzzle gets up to `--max-attempts` (default 3) architect attempts. A candidate is accepted only if it passes the deterministic validation (structure, [room on a small phone](#the-games-rules) and [repeats](#no-repeats)), the blind solver does not find a defensible alternative complete solution, no category or expression is judged invalid, and the weighted score reaches `scoring.acceptance.minTotal`. Then its four [clues](#clues) are written. Rejected candidates are never written; the CLI exits non-zero if any puzzle failed and prints token usage and estimated cost for the batch.
+1. **Generate.** Each puzzle gets up to `--max-attempts` (default 3) architect attempts. A candidate is accepted only if it passes the deterministic validation (structure, [room on a small phone](#the-games-rules) and [repeats](#no-repeats)), neither the blind solver nor the judge finds a defensible second solution, no category or expression is judged invalid, and the weighted score reaches `scoring.acceptance.minTotal`. Then its four [clues](#clues) are written. Rejected candidates are never written; the CLI exits non-zero if any puzzle failed and prints token usage and estimated cost for the batch.
 2. **Review.** Open the new `puzzles/NNN.json` files and play them (`pnpm dev` at the repo root, `/conexiones/rompecabezas/NNN`). `generation/NNN.meta.json` has every attempt: provider, prompts and model versions, the solver's report, reconciliation, judge verdict, scores, feedback sent back, usage, cost and latency. If you reject a puzzle by hand, delete its file and its meta file, never renumber, and when the idea itself was the problem run `pnpm reject-idea` ([Rejected ideas](#rejected-ideas)).
 3. **Publish.** `pnpm publish-puzzles` stages only `puzzles/` and `generation/`, commits with the puzzle numbers and pushes the current branch (never force). It refuses on `main`, which takes changes only through a pull request: `git switch -c <name>` takes your new files along. It lists every file as `added`, `changed` or `deleted` first; `--dry-run` stops there. Open a pull request and merge it to deploy. Each puzzle opens on the date in its file, so merge before the first of them (see [Dates](#dates)).
 
-Other flags: `--difficulty easy|medium|hard` (one tier per batch, default `output.difficulty`); `--tiles text|pictogram` (default `output.tiles`; `pictogram` forces the medium tier and rejects any other `--difficulty`); `--from` and `--date` (see [Dates](#dates)); `--theme` and `--subject` (see [Themed puzzles](#themed-puzzles)); `--provider anthropic-sdk|claude-code|auto`; `--replace-all` and `--yes` (see [Adding and replacing](#adding-and-replacing)); `--dry-run` runs everything and writes nothing; `--mock` replays fixture responses with no API calls (implies `--dry-run`; fixtures are checked for repeats against each other, not against `puzzles/`); `--model`, `--architect-model`, `--solver-model`, `--judge-model` (the clue writer's model is in `config.json`, or `write-clues --model`), `--judge-mode always|on-uncertainty|never`; `--config <path>`.
+Other flags: `--audience kids` (see [Kids puzzles](#kids-puzzles)); `--difficulty easy|medium|hard` (one tier per batch, default `output.difficulty`); `--tiles text|pictogram` (default `output.tiles`; `pictogram` forces the medium tier and rejects any other `--difficulty`); `--from` and `--date` (see [Dates](#dates)); `--theme` and `--subject` (see [Themed puzzles](#themed-puzzles)); `--provider anthropic-sdk|claude-code|auto`; `--replace-all` and `--yes` (see [Adding and replacing](#adding-and-replacing)); `--dry-run` runs everything and writes nothing; `--mock` replays fixture responses with no API calls (implies `--dry-run`; fixtures are checked for repeats against each other, not against `puzzles/`); `--model`, `--architect-model`, `--solver-model`, `--judge-model` (the clue writer's model is in `config.json`, or `write-clues --model`), `--judge-mode always|on-uncertainty|never`; `--config <path>`.
 
 ## The game's rules
 
@@ -81,7 +81,7 @@ A program cannot tell whether a clue helps. Read them with the board in front of
 
 ## Dates
 
-Every puzzle has a `date`: the day it opens, at midnight where each player is ([why](../../docs/adr/0014-each-puzzle-has-its-date-and-opens-at-midnight.md)). A day has at most one puzzle of each type: `easy`, `medium`, `hard` and `pictogram`. A pictogram puzzle counts as `pictogram`, not as medium. Easy, medium and pictogram make a day complete; a hard one is extra.
+Every puzzle has a `date`: the day it opens, at midnight where each player is ([why](../../docs/adr/0014-each-puzzle-has-its-date-and-opens-at-midnight.md)). A day has at most one puzzle of each type: `easy`, `medium`, `hard` and `pictogram`. A pictogram puzzle counts as `pictogram`, not as medium. Easy, medium and pictogram make a day complete; a hard one is extra. A kids puzzle, with words or pictures, has a place of its own next to them (`kids`), and a day without one lacks nothing.
 
 **New puzzles get theirs from `pnpm generate`,** before the first model call:
 
@@ -159,17 +159,17 @@ They combine with `--difficulty`, `--tiles pictogram`, `--mock`, `--dry-run` and
 
 **Adding is the default.** A run continues after the highest number that has a puzzle or a meta file (900-999 ignored, gaps left alone) and creates files without ever overwriting one. If a file with that number appears while a puzzle is being generated, the puzzle takes the next free number and the log says so.
 
-**`--replace-all` swaps the whole set** for the new batch, numbered from 001. It combines with `--difficulty`, `--tiles`, `--from`, `--subject`, `--dry-run` and `--mock`.
+**`--replace-all` swaps the whole set of ordinary puzzles** for the new batch, numbered from 001. [Kids puzzles](#kids-puzzles) stay as they are, with their numbers, so a batch that would reach the first of those is refused. It combines with `--difficulty`, `--tiles`, `--from`, `--subject`, `--dry-run` and `--mock`.
 
 1. It says how many puzzles will go and asks. `--yes` skips the question; without a terminal and without `--yes` it refuses.
 2. It refuses while `puzzles/` or `generation/` has uncommitted changes, because git is what brings the old set back.
 3. It generates into `.staging/<run>/` (gitignored, `paths.staging`). The set being replaced still counts as earlier puzzles, so the new one does not repeat it.
-4. Only when all `--count` puzzles are accepted does it remove the old puzzles and their meta files and move the new ones in. Placeholders 900-999 and old run logs stay. To undo before publishing, from the repo root: `git restore puzzles generation ':!generation/rejected-ideas.json' && git clean -f puzzles generation ':!generation/rejected-ideas.json'`, which keeps the [ideas rejected](#rejected-ideas) during the run.
+4. Only when all `--count` puzzles are accepted does it remove the old puzzles and their meta files and move the new ones in. Kids puzzles, placeholders 900-999 and old run logs stay. To undo before publishing, from the repo root: `git restore puzzles generation ':!generation/rejected-ideas.json' && git clean -f puzzles generation ':!generation/rejected-ideas.json'`, which keeps the [ideas rejected](#rejected-ideas) during the run. Commit or move any newer puzzles before you undo: it also deletes those that are not committed.
 
-The batch runs to the end even when a puzzle fails. If any was not accepted, if an error or Ctrl-C cut the run short, or if the published files changed meanwhile, the old set stays as it was, the accepted puzzles stay in `.staging/<run>/`, and the command prints that path and exits non-zero. To go ahead with those anyway, from the repo root:
+The batch runs to the end even when a puzzle fails. If any was not accepted, if an error or Ctrl-C cut the run short, or if the published files changed meanwhile, the old set stays as it was, the accepted puzzles stay in `.staging/<run>/`, and the command prints that path and exits non-zero. To go ahead with those anyway, from the repo root (the first line leaves the kids puzzles in place):
 
 ```sh
-rm puzzles/[0-8]*.json generation/[0-8]*.meta.json
+grep -L '"audience": "kids"' puzzles/[0-8]*.json generation/[0-8]*.meta.json | xargs rm
 cp -R tools/puzzle-pipeline/.staging/<run>/{puzzles,generation} .
 ```
 
@@ -203,7 +203,7 @@ Only new candidates are checked; the committed puzzles stay valid. The blind sol
 pnpm reject-idea "<the category as it was written, or the idea in a few words>" "<what is wrong with it>"
 ```
 
-The same idea again gets the new reason. It needs letters or digits, because that is what ideas are compared by. The architect of every kind of puzzle receives the list with the reasons, next to the used categories, and a run that is already going reads it again before each attempt. A category that is on the list, compared as above, is rejected as `[idea-rejected]`; close variants are up to the architect. `pnpm publish-puzzles` commits the list with the puzzles. It is public, so never write in it an answer of a puzzle that stays.
+The same idea again gets the new reason. It needs letters or digits, because that is what ideas are compared by. An idea that is wrong for kids puzzles needs `--audience kids`: they have a list of their own in the same file, and neither kind sees the other's. The architect of every other kind of puzzle receives the list with the reasons, next to the used categories, and a run that is already going reads it again before each attempt. A category that is on the list, compared as above, is rejected as `[idea-rejected]`; close variants are up to the architect. `pnpm publish-puzzles` commits the list with the puzzles. It is public, so never write in it an answer of a puzzle that stays.
 
 ### Pictures by month
 
@@ -226,7 +226,7 @@ A puzzle without a date is in no month: only its categories and its groups count
 | `medium` | Yellow and green semantic or cultural; blue and purple from idioms, fill-ins and secondary meanings; at most one structural-wordplay group, in purple; the brief's full misdirection minimum; a regionalism only in purple.                                                             | Base scoring.                                                                                                                                  | yellow, green, blue     |
 | `hard`   | The brief unchanged: full mechanics (letter transformations, hidden words, anagrams, accents), full misdirection.                                                                                                                                                                       | Base scoring.                                                                                                                                  | yellow                  |
 
-A group the tier expects the solver to find that the solver misses (`EXPECTED_SOLVED` in `src/evaluation/reconcile.ts`) becomes a warning in the log, the judge request and the architect's retry feedback, and costs 15 points of `difficultyProgression`; it is never a hard reject, so an unsolved purple on a hard puzzle stays acceptable. The judge (`prompts/judge.v2.md`) receives the tier and its addendum and scores misdirection and progression against that bar rather than the hardest one. To change what a tier asks for, add `prompts/difficulty.<tier>.v2.md` and point `tiers.<tier>.promptVersion` at it; to change how it is scored, edit `tiers.<tier>.scoring` (any subset of `weights`, `misdirection`, `acceptance`, `hardReject`).
+A group the tier expects the solver to find that the solver misses (`EXPECTED_SOLVED` in `src/evaluation/reconcile.ts`) becomes a warning in the log, the judge request and the architect's retry feedback, and costs 15 points of `difficultyProgression`. On these tiers it is never a hard reject, so an unsolved purple on a hard puzzle stays acceptable; on a [kids puzzle](#kids-puzzles) it always is. The judge (`prompts/judge.v2.md`) receives the tier and its addendum and scores misdirection and progression against that bar rather than the hardest one. To change what a tier asks for, add `prompts/difficulty.<tier>.v2.md` and point `tiers.<tier>.promptVersion` at it; to change how it is scored, edit `tiers.<tier>.scoring` (any subset of `weights`, `misdirection`, `acceptance`, `hardReject`).
 
 ## Pictogram puzzles
 
@@ -242,6 +242,30 @@ A group the tier expects the solver to find that the solver misses (`EXPECTED_SO
 
 A text run rejects any entry that contains a pictogram (`pictogram-in-text`): puzzles never mix words and pictures.
 
+## Kids puzzles
+
+`--audience kids` makes puzzles for primary school children who read on their own but do not know many words yet: four plain groups, everyday words, no trap. The file gets `"audience": "kids"` and is always `easy`, also with pictograms.
+
+```sh
+pnpm generate --audience kids --tiles pictogram --date 2026-12-01                # pictures
+pnpm generate --audience kids --tiles text --date 2026-12-02                     # words
+pnpm generate --audience kids --tiles text --theme navidad --date 2026-12-24     # a holiday, with words or pictures
+pnpm generate --audience kids --tiles text --from 2026-12-02 --count 3           # the first three days without one
+```
+
+What changes, all of it under `audiences.kids` in `config.json`:
+
+- **Prompts.** `prompts/<name>.kids.vN.md` takes the place of the architect's, the judge's and the clue writer's prompt, and of the pictogram and subject addenda; `difficulty.kids` is the level, instead of a tier. The blind solver keeps the usual prompt and is not told whom the puzzle is for. `write-clues` uses the kids prompt on a kids puzzle by itself.
+- **The judge reads every one** (`--judge-mode` cannot turn it off, and a puzzle whose judge call fails is not accepted). It lists each word or picture that the players may not know in `unfamiliarEntries`. One is enough to reject the puzzle (`[unfamiliar-entry]`), and the retry hears which and why.
+- **The solver has to find all four groups.** One it misses rejects the puzzle (`[group-not-found]`; `scoring.hardReject.expectedMiss`).
+- **Scoring.** Common words are 40% of it, at least 85 points of 100. `misdirectionQuality` means clarity here: 100 when no entry seems to fit a second group, and at least 60 is needed. The total has to reach 80.
+- **Repeats** count among kids puzzles only: they do not see the ordinary ones, nor the other way round. No category comes back, and at most `maxReusedWords` entries (4) do, instead of 2. The rest is as [above](#no-repeats), also for pictures: they count within the month, and a themed puzzle may reuse any number.
+- **Starting worlds.** Runs at once cannot see each other's puzzles, and with simple words they would all begin with the same ideas. So each day gets one world from each list of `worlds`, by its date, and the architect starts there. It may leave one that does not work. A puzzle with a theme or a subject gets none.
+
+Read each puzzle before you publish it, one question per tile: would a child say this word, or name this picture the same way? If not, delete the puzzle and its meta file and generate the day again. Read the four clues for hard words too: they are written after the judge has finished, so nobody else has looked. `pnpm write-clues --puzzle <n> --group <difficulty> --feedback "..."` writes one again.
+
+**To make many at once,** start several runs in the same copy of the repo, each with its own `--date`. They check each other's puzzles when they save ([Dates](#dates)). Runs in different copies cannot: their numbers clash and their categories may repeat.
+
 ## Configuration (`config.json`)
 
 | Key                                           | Meaning                                                                                                                                                                                     |
@@ -251,6 +275,7 @@ A text run rejects any entry that contains a pictogram (`pictogram-in-text`): pu
 | `roles.<architect\|solver\|judge\|clues>`     | `model`, `effort`, `maxTokens`, `promptVersion` (file `prompts/<role>.<version>.md`); judge also has `mode`                                                                                 |
 | `output.difficulty`, `tiers.<tier>`           | Default tier for `--difficulty`; per tier, `promptVersion` of the addendum and an optional partial `scoring` merged over the base                                                           |
 | `output.tiles`, `tiles.pictogram`             | Default kind for `--tiles` (`text`); `promptVersion` of the pictogram addendum `prompts/tiles.pictogram.<version>.md`                                                                       |
+| `audiences.kids`                              | Used instead of the ordinary settings with `--audience kids`: `promptVersions`, `maxReusedWords`, `scoring` over the base one, `worlds` ([Kids puzzles](#kids-puzzles))                     |
 | `subject.promptVersion`                       | Version of `prompts/subject.<version>.md`, used on a run with `--theme` or `--subject`                                                                                                      |
 | `scoring.weights`                             | Percent weights per dimension (linguistic validity, solution uniqueness, misdirection quality, category originality, difficulty progression, vocabulary accessibility)                      |
 | `scoring.misdirection`                        | Decoys of each kind (`nearMiss`, `falseGroup`, `ambiguous`, `reinterpretation`, `crossGroup`) that earn full misdirection marks; zero drops a kind; also the minimums told to the architect |

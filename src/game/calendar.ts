@@ -18,16 +18,17 @@ export function nextMonth(month: Month, step: 1 | -1 = 1): Month {
 	return first.toISOString().slice(0, 7);
 }
 
-/** Whether the archive goes as far as a month: from the first one with a puzzle to the last, or to the current one when that is later. */
+/** Whether a calendar goes as far as a month: from the first one with a puzzle to the last or, in the archive, to the current one (`now`) when that is later. */
 export function hasMonth(
 	dates: readonly string[],
 	month: Month,
-	now: Month,
+	now?: Month,
 ): boolean {
 	const months = dates.map(monthOf);
 	return (
 		months.some((other) => other <= month) &&
-		(month <= now || months.some((other) => other >= month))
+		((now !== undefined && month <= now) ||
+			months.some((other) => other >= month))
 	);
 }
 

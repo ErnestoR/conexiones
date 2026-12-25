@@ -189,8 +189,8 @@ export async function writeCluesToFile(
 
 /**
  * Writes `puzzles/NNN.json` with keys in the order the app documents. A text
- * puzzle carries neither `tiles` nor `labels`, and only a themed puzzle a
- * `theme`, so existing files keep their shape.
+ * puzzle carries neither `tiles` nor `labels`, only a themed puzzle a `theme`,
+ * and only a kids puzzle an `audience`, so existing files keep their shape.
  */
 export async function writePuzzleFile(
 	puzzlesDir: string,
@@ -200,6 +200,7 @@ export async function writePuzzleFile(
 	const ordered: Record<string, unknown> = {
 		id: puzzle.id,
 		language: puzzle.language,
+		...(puzzle.audience ? { audience: puzzle.audience } : {}),
 		difficulty: puzzle.difficulty,
 		...(puzzle.tiles === "pictogram" ? { tiles: puzzle.tiles } : {}),
 		...(puzzle.theme ? { theme: puzzle.theme } : {}),
