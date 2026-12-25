@@ -1,0 +1,564 @@
+{
+	"id": 200,
+	"createdAt": "2026-12-25T06:51:51.156Z",
+	"runId": "2026-12-25T06-49-13Z-83jx",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 17385,
+			"cacheReadInputTokens": 8075,
+			"cacheCreationInputTokens": 26249
+		},
+		"costUsd": 0.559331,
+		"latencyMs": 157822
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T06:49:13.124Z",
+			"finishedAt": "2026-12-25T06:51:40.148Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 10970,
+					"cacheReadInputTokens": 3574,
+					"cacheCreationInputTokens": 24302
+				},
+				"costUsd": 0.414539,
+				"latencyMs": 96433,
+				"requestId": "8184601e-be83-4a74-8fd3-c6501fe8cdb0",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Nave",
+					"Garza",
+					"Satélite",
+					"Cima",
+					"Láctea",
+					"Falda",
+					"Campanario",
+					"Ombligo",
+					"Cumbre",
+					"Oral",
+					"Mamá",
+					"Altar",
+					"Coca-Cola",
+					"Cúpula",
+					"Ladera",
+					"Aérea"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Partes de una montaña",
+						"mechanic": "Conexión semántica con una palabra de doble sentido",
+						"words": [
+							"Cima",
+							"Cumbre",
+							"Ladera",
+							"Falda"
+						],
+						"explanation": "Las cuatro nombran zonas de una montaña. La falda es su parte baja, no la prenda, y la cumbre no es aquí una reunión de presidentes."
+					},
+					{
+						"difficulty": "green",
+						"category": "Partes de una catedral",
+						"mechanic": "Conexión contextual con significados secundarios",
+						"words": [
+							"Nave",
+							"Altar",
+							"Cúpula",
+							"Campanario"
+						],
+						"explanation": "Son espacios o elementos de una catedral. La nave es el espacio alargado que se recorre desde la entrada hacia el altar, no un vehículo espacial."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Vía ___",
+						"mechanic": "Completar una expresión con la misma palabra inicial",
+						"words": [
+							"Satélite",
+							"Láctea",
+							"Oral",
+							"Aérea"
+						],
+						"explanation": "Transmisión vía satélite, la Vía Láctea, medicina por vía oral y correo por vía aérea: todas se completan con VÍA."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Lo que se cree una persona presumida",
+						"mechanic": "Frases coloquiales de las que solo queda el sustantivo",
+						"words": [
+							"Garza",
+							"Ombligo",
+							"Mamá",
+							"Coca-Cola"
+						],
+						"explanation": "De alguien presumido se dice que se cree la divina garza, el ombligo del mundo, la mamá de los pollitos o la última Coca-Cola del desierto."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "En el espacio exterior",
+						"words": [
+							"Nave",
+							"Satélite",
+							"Láctea"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres llevan a pensar en el espacio, pero no hay un cuarto elemento claro. Nave pertenece a la catedral; Satélite y Láctea completan «vía»."
+					},
+					{
+						"apparentCategory": "Cosas que vuelan",
+						"words": [
+							"Garza",
+							"Nave",
+							"Satélite"
+						],
+						"type": "near-miss",
+						"explanation": "Un ave, una nave y un satélite andan por los aires. Aérea parece completar la serie, pero es un adjetivo y no algo que vuele. Las tres palabras van a grupos distintos."
+					},
+					{
+						"apparentCategory": "Lo que está en lo más alto",
+						"words": [
+							"Cima",
+							"Cumbre",
+							"Cúpula",
+							"Campanario"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro son partes altas de una montaña o de un edificio. Elegirlas juntas deja incompletas tanto la montaña como la catedral."
+					},
+					{
+						"apparentCategory": "Vehículos, el espacio o partes de una catedral",
+						"words": [
+							"Nave"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser una nave espacial, un barco o, en México, un auto llamativo. Aquí es el espacio interior de una catedral."
+					},
+					{
+						"apparentCategory": "Ropa o partes de una montaña",
+						"words": [
+							"Falda"
+						],
+						"type": "ambiguous",
+						"explanation": "Primero se piensa en la prenda, pero también es la parte baja de una montaña."
+					},
+					{
+						"apparentCategory": "Reuniones de alto nivel o partes de una montaña",
+						"words": [
+							"Cumbre"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser un encuentro de mandatarios, y así se acerca a Cúpula en el terreno del poder. Aquí es lo más alto de una montaña."
+					},
+					{
+						"apparentCategory": "Dirigentes de un partido o partes de una catedral",
+						"words": [
+							"Cúpula"
+						],
+						"type": "ambiguous",
+						"explanation": "También se llama cúpula al grupo que dirige una organización. Aquí es la bóveda de una catedral."
+					},
+					{
+						"apparentCategory": "Exámenes, la boca o ___ con «vía»",
+						"words": [
+							"Oral"
+						],
+						"type": "ambiguous",
+						"explanation": "Sugiere un examen o la higiene de la boca, pero aquí indica la vía por la que se toma una medicina."
+					},
+					{
+						"apparentCategory": "Objetos que giran alrededor de un planeta",
+						"words": [
+							"Satélite"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece un objeto espacial, pero hay que leerlo como el final de la expresión «vía satélite»."
+					},
+					{
+						"apparentCategory": "Aves",
+						"words": [
+							"Garza"
+						],
+						"type": "reinterpretation",
+						"explanation": "No importa el animal, sino la frase «se cree la divina garza», con la que se describe a alguien presumido."
+					},
+					{
+						"apparentCategory": "Embarazo y nacimiento",
+						"words": [
+							"Mamá",
+							"Ombligo"
+						],
+						"type": "red-herring",
+						"explanation": "Juntas hacen pensar en un bebé y desvían la atención de las frases sobre presumidos."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.88,
+					"editorialNotes": "La trampa central es la altura: Cima, Cumbre, Cúpula y Campanario forman un cuarteto creíble que rompe dos grupos a la vez. Nave une el espacio con la catedral, y Satélite y Láctea refuerzan esa pista falsa antes de revelarse como finales de «vía». El grupo morado reúne cuatro sustantivos sin relación aparente que cobran sentido al recordar cómo se habla de alguien presumido. Se buscaron particiones alternativas: Ladera y Falda solo caben en la montaña, Altar solo en la catedral, y Oral, Láctea y Aérea solo se unen con «vía», así que no se encontró otra solución completa."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:200:1",
+			"board": [
+				"Satélite",
+				"Láctea",
+				"Cima",
+				"Campanario",
+				"Nave",
+				"Mamá",
+				"Oral",
+				"Ladera",
+				"Altar",
+				"Falda",
+				"Coca-Cola",
+				"Cumbre",
+				"Ombligo",
+				"Garza",
+				"Cúpula",
+				"Aérea"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 5413,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 744
+				},
+				"costUsd": 0.114631,
+				"latencyMs": 50382,
+				"requestId": "2e25122d-90b1-4a1e-87aa-9a0e8d60a18b",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"CIMA",
+							"LADERA",
+							"FALDA",
+							"CUMBRE"
+						],
+						"category": "Partes de una montaña",
+						"explanation": "Las cuatro nombran zonas de un monte: la parte alta (cima, cumbre) y los costados o la parte baja (ladera, falda).",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"CAMPANARIO",
+							"NAVE",
+							"ALTAR",
+							"CÚPULA"
+						],
+						"category": "Partes de una iglesia",
+						"explanation": "Los cuatro son elementos arquitectónicos o espacios de un templo.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"SATÉLITE",
+							"LÁCTEA",
+							"ORAL",
+							"AÉREA"
+						],
+						"category": "Vía ___",
+						"explanation": "Se completan con «vía» antepuesta: vía satélite, Vía Láctea, vía oral, vía aérea.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"MAMÁ",
+							"COCA-COLA",
+							"OMBLIGO",
+							"GARZA"
+						],
+						"category": "Creerse... (expresiones para alguien presumido)",
+						"explanation": "Palabra clave de cada expresión: creerse la mamá de los pollitos (o de Tarzán), la última Coca-Cola del desierto, el ombligo del mundo, la divina garza.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"CIMA",
+							"CUMBRE",
+							"CÚPULA",
+							"CAMPANARIO"
+						],
+						"apparentCategory": "Puntos o partes más altas",
+						"whyRejected": "Deja a LADERA y FALDA sin grupo completo, y a NAVE y ALTAR sin suficientes partes de iglesia."
+					},
+					{
+						"words": [
+							"SATÉLITE",
+							"NAVE",
+							"LÁCTEA"
+						],
+						"apparentCategory": "Espacio exterior",
+						"whyRejected": "Solo hay tres entradas y LÁCTEA necesita «Vía»; NAVE hace falta en la iglesia."
+					},
+					{
+						"words": [
+							"CÚPULA",
+							"CUMBRE",
+							"CIMA"
+						],
+						"apparentCategory": "Élite, dirigencia o máximo nivel",
+						"whyRejected": "No hay una cuarta entrada clara y rompe los grupos de montaña e iglesia."
+					},
+					{
+						"words": [
+							"NAVE",
+							"AÉREA",
+							"SATÉLITE",
+							"GARZA"
+						],
+						"apparentCategory": "Cosas que vuelan",
+						"whyRejected": "AÉREA es adjetivo, no algo que vuela, y el grupo rompe «Vía ___»."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Partición única a mi juicio. En el grupo «Creerse...» las entradas son solo el sustantivo clave de cada frase; «la divina garza» es sobre todo mexicana y puede resultar menos conocida en otros países. «Mamá» admite variantes (de los pollitos, de Tarzán)."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Partes de una montaña",
+						"solverCategory": "Partes de una montaña",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Partes de una catedral",
+						"solverCategory": "Partes de una iglesia",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Vía ___",
+						"solverCategory": "Vía ___",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Lo que se cree una persona presumida",
+						"solverCategory": "Creerse... (expresiones para alguien presumido)",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 16383,
+				"cacheReadInputTokens": 5628,
+				"cacheCreationInputTokens": 25046
+			},
+			"costUsd": 0.52917,
+			"latencyMs": 146815
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1002,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1203
+					},
+					"costUsd": 0.030161,
+					"latencyMs": 11007,
+					"requestId": "c012c117-e739-4abf-8193-2927cd407cab",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Se conocen mejor con botas, mochila y buenos pulmones."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Búscalos un domingo, donde se habla bajito y huele a incienso."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Les falta algo delante, y sin eso el tren no llega a ningún lado."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Seguro conoces a alguien que se siente todo eso y ni saluda."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1002,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1203
+		},
+		"costUsd": 0.030161,
+		"latencyMs": 11007
+	}
+}
