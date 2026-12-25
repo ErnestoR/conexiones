@@ -17,6 +17,7 @@ For primary school children in Mexico who read on their own but do not know many
 - One simple rule per group, and the title says it. Everything is what it is: words keep their first, everyday meaning.
 - None of these: sayings, idioms, fill-in-the-blank, double meanings, wordplay with letters or sounds, facts one has to have studied, brands, names of characters, films or famous people, politics, religious doctrine, romance, alcohol or anything else for adults.
 - Nothing sad, violent, scary or unkind. No weapons, illness, death, punishment or mockery.
+- The four entries of a group are four different things. Never two names of almost the same thing, such as «carro» and «camioneta».
 - Do not use groups that depend on taste or on each family («cosas ricas», «lo que desayunas»), nor vague ones («cosas de la casa»).
 - Titles are short and plain. No technical word: «Animales con alas», not «Aves»; «Ropa para el frío», not «Prendas de abrigo».
 
