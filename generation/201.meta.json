@@ -1,0 +1,567 @@
+{
+	"id": 201,
+	"createdAt": "2026-12-25T07:00:32.689Z",
+	"runId": "2026-12-25T06-58-31Z-vctx",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 14084,
+			"cacheReadInputTokens": 8075,
+			"cacheCreationInputTokens": 28164
+		},
+		"costUsd": 0.508631,
+		"latencyMs": 120545
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T06:58:32.077Z",
+			"finishedAt": "2026-12-25T07:00:19.994Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 11498,
+					"cacheReadInputTokens": 3574,
+					"cacheCreationInputTokens": 26184
+				},
+				"costUsd": 0.440155,
+				"latencyMs": 97971,
+				"requestId": "283156d5-f203-4b6a-ae09-f393217087e1",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Positivo",
+					"Resolución",
+					"Brillo",
+					"Cielo",
+					"Sentencia",
+					"Modestia",
+					"Balón",
+					"Contraste",
+					"Duda",
+					"Saturación",
+					"Testimonio",
+					"Veredicto",
+					"Nitidez",
+					"Incógnita",
+					"Fallo",
+					"Profeta"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Ajustes al editar una foto",
+						"mechanic": "Conexión semántica",
+						"words": [
+							"Brillo",
+							"Contraste",
+							"Saturación",
+							"Nitidez"
+						],
+						"explanation": "Son los controles que mueves para retocar una foto en el celular o en la computadora."
+					},
+					{
+						"difficulty": "green",
+						"category": "Así se le llama a la decisión de un juez",
+						"mechanic": "Conexión contextual con significados secundarios",
+						"words": [
+							"Fallo",
+							"Sentencia",
+							"Veredicto",
+							"Resolución"
+						],
+						"explanation": "Las cuatro nombran lo que se decide en un tribunal. «Fallo» no es aquí un error, ni «resolución» la calidad de una imagen."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Falso/a ___",
+						"mechanic": "Palabras que completan una expresión común",
+						"words": [
+							"Modestia",
+							"Positivo",
+							"Testimonio",
+							"Profeta"
+						],
+						"explanation": "Falsa modestia, falso positivo, falso testimonio y falso profeta."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Se despejan, cada uno a su manera",
+						"mechanic": "Un mismo verbo con sentidos distintos",
+						"words": [
+							"Incógnita",
+							"Duda",
+							"Cielo",
+							"Balón"
+						],
+						"explanation": "La incógnita se despeja en una ecuación; la duda, con una respuesta; el cielo, cuando se van las nubes; y el balón, cuando la defensa lo aleja de la portería."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "En la clase de matemáticas",
+						"words": [
+							"Incógnita",
+							"Positivo",
+							"Resolución"
+						],
+						"type": "near-miss",
+						"explanation": "La incógnita, el número positivo y la resolución de un problema apuntan a las matemáticas, pero no hay una cuarta palabra y cada una pertenece a un grupo distinto."
+					},
+					{
+						"apparentCategory": "En estudios médicos",
+						"words": [
+							"Positivo",
+							"Contraste",
+							"Saturación"
+						],
+						"type": "near-miss",
+						"explanation": "Un resultado positivo, una tomografía con contraste y la saturación de oxígeno sugieren medicina, pero falta la cuarta."
+					},
+					{
+						"apparentCategory": "Vocabulario religioso",
+						"words": [
+							"Profeta",
+							"Testimonio",
+							"Cielo"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres suenan a sermón, pero no hay una cuarta clara: dos completan «falso/a ___» y el cielo se despeja."
+					},
+					{
+						"apparentCategory": "Calidad de una imagen",
+						"words": [
+							"Brillo",
+							"Contraste",
+							"Nitidez",
+							"Resolución"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro describen una imagen, pero elegirlas deja a «Saturación» sin grupo y a las decisiones del juez con solo tres palabras."
+					},
+					{
+						"apparentCategory": "Lo que se escucha en un juicio",
+						"words": [
+							"Testimonio",
+							"Veredicto",
+							"Sentencia",
+							"Fallo"
+						],
+						"type": "false-group",
+						"explanation": "Todas se oyen en un tribunal, pero el testimonio lo da un testigo y no es una decisión. Elegirlas deja a «Resolución» sin lugar y a «Falso/a ___» con solo tres."
+					},
+					{
+						"apparentCategory": "Imagen, matemáticas o tribunales",
+						"words": [
+							"Resolución"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser la calidad de una pantalla, la solución de un problema o lo que decide un juez."
+					},
+					{
+						"apparentCategory": "Tribunales, religión o «falso/a ___»",
+						"words": [
+							"Testimonio"
+						],
+						"type": "ambiguous",
+						"explanation": "Se da ante un juez o en una iglesia, pero aquí completa «falso testimonio»."
+					},
+					{
+						"apparentCategory": "Medicina, matemáticas o fotografía",
+						"words": [
+							"Positivo"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser un resultado médico, un número o lo contrario de un negativo fotográfico, pero aquí completa «falso positivo»."
+					},
+					{
+						"apparentCategory": "Fotografía o medicina",
+						"words": [
+							"Contraste"
+						],
+						"type": "ambiguous",
+						"explanation": "Es un ajuste de imagen y también la sustancia que se usa en algunos estudios médicos."
+					},
+					{
+						"apparentCategory": "Tribunales o algo que se despeja",
+						"words": [
+							"Duda"
+						],
+						"type": "ambiguous",
+						"explanation": "La «duda razonable» la acerca al juicio, pero no es una decisión: es algo que se despeja."
+					},
+					{
+						"apparentCategory": "Un error",
+						"words": [
+							"Fallo"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece sinónimo de equivocación, pero hay que leerlo como la decisión de un tribunal."
+					},
+					{
+						"apparentCategory": "Una virtud",
+						"words": [
+							"Modestia"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece una cualidad de las personas, pero hay que leerla como parte de una frase hecha: «falsa modestia»."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "El cruce central es «Resolución», que parece un ajuste de imagen pero hace falta en el grupo del juez, porque «Saturación» solo cabe en el de la foto. «Testimonio» parece del juicio, pero no es una decisión, y «Falso/a ___» no se completa sin esa palabra. El morado no usa trucos de letras: se apoya en cuatro sentidos cotidianos del verbo «despejar». Solo se repiten dos palabras de rompecabezas anteriores: «Cielo» y «Balón». Se probaron los grupos falsos de imagen y de juicio, y ninguno permite completar los otros tres."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:201:1",
+			"board": [
+				"Contraste",
+				"Veredicto",
+				"Cielo",
+				"Brillo",
+				"Positivo",
+				"Balón",
+				"Resolución",
+				"Duda",
+				"Nitidez",
+				"Sentencia",
+				"Profeta",
+				"Modestia",
+				"Saturación",
+				"Testimonio",
+				"Fallo",
+				"Incógnita"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1316,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 757
+				},
+				"costUsd": 0.032795,
+				"latencyMs": 9880,
+				"requestId": "1015e5cd-3a21-4e66-9179-ff451d9612ef",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"CONTRASTE",
+							"BRILLO",
+							"NITIDEZ",
+							"SATURACIÓN"
+						],
+						"category": "Ajustes de imagen",
+						"explanation": "Parámetros que se modifican al editar una foto o configurar una pantalla.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"VEREDICTO",
+							"SENTENCIA",
+							"FALLO",
+							"RESOLUCIÓN"
+						],
+						"category": "Decisiones judiciales",
+						"explanation": "Términos para la decisión que emite un juez, tribunal o jurado.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"CIELO",
+							"BALÓN",
+							"DUDA",
+							"INCÓGNITA"
+						],
+						"category": "Cosas que se despejan",
+						"explanation": "Se despeja el cielo, el balón (en el futbol), una duda y una incógnita (en álgebra).",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"POSITIVO",
+							"PROFETA",
+							"MODESTIA",
+							"TESTIMONIO"
+						],
+						"category": "Falso/a ___",
+						"explanation": "Falso positivo, falso profeta, falsa modestia, falso testimonio.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"CONTRASTE",
+							"BRILLO",
+							"NITIDEZ",
+							"RESOLUCIÓN"
+						],
+						"apparentCategory": "Características de imagen o pantalla",
+						"whyRejected": "RESOLUCIÓN también encaja con la imagen, pero el grupo judicial solo tiene otras tres entradas (VEREDICTO, SENTENCIA, FALLO) y la necesita; SATURACIÓN no tiene otro grupo."
+					},
+					{
+						"words": [
+							"VEREDICTO",
+							"SENTENCIA",
+							"FALLO",
+							"TESTIMONIO"
+						],
+						"apparentCategory": "Términos de un juicio",
+						"whyRejected": "TESTIMONIO no es una decisión judicial, sino una declaración, y se necesita para «falso testimonio»."
+					},
+					{
+						"words": [
+							"DUDA",
+							"INCÓGNITA",
+							"RESOLUCIÓN"
+						],
+						"apparentCategory": "Incertidumbre o problemas por resolver",
+						"whyRejected": "No hay una cuarta entrada clara y RESOLUCIÓN no cumple la misma regla que las otras dos."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Partición única: RESOLUCIÓN es el cruce principal entre imagen y justicia, y se resuelve por conteo. MODESTIA exige la forma femenina «falsa», variación de género menor y aceptable."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Ajustes al editar una foto",
+						"solverCategory": "Ajustes de imagen",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Así se le llama a la decisión de un juez",
+						"solverCategory": "Decisiones judiciales",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Se despejan, cada uno a su manera",
+						"solverCategory": "Cosas que se despejan",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Falso/a ___",
+						"solverCategory": "Falso/a ___",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 12814,
+				"cacheReadInputTokens": 5628,
+				"cacheCreationInputTokens": 26941
+			},
+			"costUsd": 0.47295,
+			"latencyMs": 107851
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1270,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1223
+					},
+					"costUsd": 0.035681,
+					"latencyMs": 12694,
+					"requestId": "fbd08ba5-e0d0-4ad8-8e9d-c67ce277f839",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Les subes o les bajas tantito antes de presumir tus vacaciones."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Llegan al final, cuando ya hablaron los abogados de los dos lados."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "A todos les falta la misma palabra delante, y con ella ya no les crees."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Un mismo verbo les queda a todos: en la cancha, en clase o tras la lluvia."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1270,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1223
+		},
+		"costUsd": 0.035681,
+		"latencyMs": 12694
+	}
+}
