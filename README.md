@@ -1,6 +1,6 @@
 # Conexiones
 
-**16 palabras o dibujos, 4 grupos escondidos.** Conexiones es la versión en español del juego de palabras _Connections_. Hay rompecabezas nuevos cada día, los mismos para todos, así que puedes comparar tu resultado con el de quien quieras. Se juega en el navegador, gratis y sin registrarse.
+**16 palabras o imágenes, 4 grupos escondidos.** Conexiones es la versión en español del juego de palabras _Connections_. Hay rompecabezas nuevos cada día, los mismos para todos, así que puedes comparar tu resultado con el de quien quieras. Se juega en el navegador, gratis y sin registrarse.
 
 <p align="center">
   <strong><a href="https://ernestor.github.io/conexiones/">▶ Juega en ernestor.github.io/conexiones</a></strong>
@@ -19,12 +19,12 @@
 2. Si forman un grupo, se juntan en una barra de color. Del más fácil al más difícil: 🟨 amarillo, 🟩 verde, 🟦 azul y 🟪 morado.
 3. Si solo tres van juntas, verás **¡Casi!**. Al cuarto error se acaba la partida.
 
-Cuidado: algunas palabras parecen encajar en más de un grupo.
+Cuidado: algunas fichas parecen encajar en más de un grupo.
 
 ## Qué ofrece
 
 - **Cuatro rompecabezas al día:** uno fácil, uno de dificultad media, uno difícil y uno de pictogramas. Se abren a la medianoche de donde estés y ya no se cierran.
-- **Pictogramas:** 16 dibujos en lugar de palabras. Se agrupan por lo que muestran o por su nombre en español, que aparece al terminar.
+- **Pictogramas:** 16 imágenes en lugar de palabras. Se agrupan por lo que muestran o por su nombre en español, que aparece al terminar.
 - **Tres pistas por partida:** una idea, dos fichas que van juntas y el nombre de un grupo. No cuentan como errores, pero al final se ve cuántas usaste.
 - **Confeti y melodía al ganar.** El botón del altavoz apaga o enciende el sonido.
 - **Compartir:** manda tu partida en cuadritos de colores, sin revelar ninguna palabra.
@@ -38,7 +38,7 @@ Cuidado: algunas palabras parecen encajar en más de un grupo.
     <td align="center" valign="top" width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="docs/images/pictograms-dark.webp">
-        <img src="docs/images/pictograms.webp" width="260" alt="Rompecabezas de pictogramas: fichas con dibujos de una campana, una jeringa, una muela, una piña y otros, con el reloj, la brújula y el nopal seleccionados.">
+        <img src="docs/images/pictograms.webp" width="260" alt="Rompecabezas de pictogramas: fichas con imágenes de una campana, una jeringa, una muela, una piña y otros, con el reloj, la brújula y el nopal seleccionados.">
       </picture>
       <br><strong>Pictogramas</strong>
     </td>
