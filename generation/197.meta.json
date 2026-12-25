@@ -1,0 +1,867 @@
+{
+	"id": 197,
+	"createdAt": "2026-12-25T06:47:24.723Z",
+	"runId": "2026-12-25T06-43-14Z-jw46",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": {
+			"text": "Christmas as it is lived in Mexico: posadas and their customs, the nativity scene, Christmas Eve dinner, the sweets and drinks of the season, villancicos and other Christmas songs, decorations, presents, films, characters and sayings.\nWithin it, this puzzle is specifically about: Christmas Eve in Mexico. Leave out: what is done to the Niño Dios, films, song lyrics, wrapping presents, making tamales, a group of prayers, a group of sayings with a missing noun, and phrases with \"ponerse\". Other puzzles have them. The purple group must be real wordplay on words of the season or a true double meaning, and at least two of its words must look like members of the other groups until they are reinterpreted. Do not use any of these words: Arrullar, Acostar, Vestir, Levantar, Burro, Lomo, Pasta, Hojas, Moños, Pilas.",
+			"theme": "navidad",
+			"promptVersion": "v1",
+			"promptSha256": "89e2e62e7fa1550d5d1eb290d902642c0bef008808934f7358f926ab76ba84be"
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 2,
+		"acceptedAttempt": 2,
+		"finalScore": 87.8,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 10,
+			"outputTokens": 28861,
+			"cacheReadInputTokens": 15557,
+			"cacheCreationInputTokens": 58862
+		},
+		"costUsd": 1.051268,
+		"latencyMs": 250504
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T06:43:14.076Z",
+			"finishedAt": "2026-12-25T06:46:19.881Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 21007,
+					"cacheReadInputTokens": 4444,
+					"cacheCreationInputTokens": 23357
+				},
+				"costUsd": 0.607893,
+				"latencyMs": 185735,
+				"requestId": "3bbdc72c-d7b8-45af-bbe3-49f3247604e2",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Chirimoya",
+					"Nochebuena",
+					"Gorrón",
+					"Ciruela",
+					"Colado",
+					"Castaña",
+					"Maceta",
+					"Musgo",
+					"Tocino",
+					"Pegoste",
+					"Muérdago",
+					"Coco",
+					"Oyamel",
+					"Azotea",
+					"Pasas",
+					"Paracaidista"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Plantas que adornan la casa en diciembre",
+						"mechanic": "Conexión semántica con una palabra de doble lectura",
+						"words": [
+							"Nochebuena",
+							"Musgo",
+							"Muérdago",
+							"Oyamel"
+						],
+						"explanation": "La nochebuena da color a la sala, el musgo cubre el suelo del nacimiento, el muérdago se cuelga en la puerta y el oyamel es uno de los árboles de Navidad naturales de México. Aquí «Nochebuena» es la planta, no la noche."
+					},
+					{
+						"difficulty": "green",
+						"category": "Van en el relleno del pavo",
+						"mechanic": "Conexión culinaria",
+						"words": [
+							"Ciruela",
+							"Castaña",
+							"Pasas",
+							"Tocino"
+						],
+						"explanation": "Son ingredientes clásicos del relleno dulce y salado del pavo que se hornea para la cena del 24."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Nadie los invitó a la cena, pero llegaron",
+						"mechanic": "Significados coloquiales mexicanos",
+						"words": [
+							"Gorrón",
+							"Colado",
+							"Paracaidista",
+							"Pegoste"
+						],
+						"explanation": "En México, así se le dice a quien se aparece en una reunión sin invitación: el gorrón come de gorra, el colado se cuela, el paracaidista cae de la nada y el pegoste llega pegado a otro invitado."
+					},
+					{
+						"difficulty": "purple",
+						"category": "«¡Cuidado con el palo de la piñata!»: la cabeza, dicho a la mexicana",
+						"mechanic": "Doble sentido coloquial",
+						"words": [
+							"Coco",
+							"Maceta",
+							"Azotea",
+							"Chirimoya"
+						],
+						"explanation": "Las cuatro son formas coloquiales de decir «cabeza»: te patina el coco, te dan en la maceta, andas mal de la azotea o te duele la chirimoya. Es lo que hay que proteger cuando alguien le pega a la piñata con los ojos vendados."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Frutas",
+						"words": [
+							"Coco",
+							"Chirimoya",
+							"Ciruela",
+							"Pasas"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro son fruta, fresca o seca, pero juntarlas deja a Castaña y Tocino sin dos ingredientes del relleno, y a Maceta y Azotea sin dos formas de decir «cabeza»."
+					},
+					{
+						"apparentCategory": "Lo que traes del vivero en diciembre",
+						"words": [
+							"Maceta",
+							"Nochebuena",
+							"Musgo",
+							"Oyamel"
+						],
+						"type": "false-group",
+						"explanation": "Parece un cuarteto perfecto, pero deja fuera a Muérdago, que no cabe en ningún otro grupo. La maceta es el recipiente, no una planta, y hace falta para decir «cabeza»."
+					},
+					{
+						"apparentCategory": "La llegada de Santa",
+						"words": [
+							"Azotea",
+							"Gorrón",
+							"Paracaidista"
+						],
+						"type": "near-miss",
+						"explanation": "Un gorro enorme, alguien que cae del cielo y el techo donde aterriza el trineo: la escena está casi completa, pero no hay una cuarta palabra. Gorrón y Paracaidista son invitados sin invitación, y Azotea es la cabeza."
+					},
+					{
+						"apparentCategory": "Fruta seca para los postres",
+						"words": [
+							"Ciruela",
+							"Pasas",
+							"Coco"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres se compran secas para la repostería, pero falta la cuarta: la chirimoya se come fresca y la castaña no es fruta deshidratada. Coco no va en el relleno del pavo."
+					},
+					{
+						"apparentCategory": "Frutas o ingredientes de la cena",
+						"words": [
+							"Coco"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede leerse como fruta o como ingrediente de un postre, pero aquí es la cabeza, como en «te patina el coco»."
+					},
+					{
+						"apparentCategory": "Adornos con plantas",
+						"words": [
+							"Maceta"
+						],
+						"type": "ambiguous",
+						"explanation": "Es donde viene plantada la nochebuena, así que parece del grupo de adornos. Pero no es una planta, y ese grupo ya tiene sus cuatro."
+					},
+					{
+						"apparentCategory": "Preparación del ponche o del atole",
+						"words": [
+							"Colado"
+						],
+						"type": "ambiguous",
+						"explanation": "Sugiere una bebida pasada por el colador, pero aquí es la persona que se cuela en la cena."
+					},
+					{
+						"apparentCategory": "Color de cabello o árbol",
+						"words": [
+							"Castaña"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede llevar al cabello, por su color, o a los árboles, junto a Oyamel. Su lugar es el relleno del pavo."
+					},
+					{
+						"apparentCategory": "Fruta de temporada",
+						"words": [
+							"Chirimoya"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece fruta para la mesa junto a Ciruela y Coco, pero no va en el relleno del pavo: es otra manera de decir «cabeza»."
+					},
+					{
+						"apparentCategory": "Lo que se lleva en la cabeza",
+						"words": [
+							"Gorrón"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece el aumentativo de «gorro» e invita a pensar en Santa o en la cabeza. Hay que leerlo como quien come y bebe a costa de los demás."
+					},
+					{
+						"apparentCategory": "Lugar de la casa",
+						"words": [
+							"Azotea"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece el sitio desde donde se jala la cuerda de la piñata. Hay que leerla en sentido figurado: la parte más alta de una persona."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.88,
+					"editorialNotes": "Se probó cada palabra contra las cuatro categorías. Muérdago, Musgo, Oyamel y Nochebuena son las únicas plantas de adorno; Maceta es un recipiente y no cumple la regla. Tocino solo cabe en el relleno, y Ciruela, Castaña y Pasas no son formas de decir «cabeza» ni nombres para un invitado. Coco y Chirimoya son fruta, pero no ingredientes habituales del relleno del pavo. Gorrón, Colado, Paracaidista y Pegoste solo comparten el sentido de llegar sin invitación. Ningún intercambio de dos palabras entre grupos conserva ambas reglas. Los cuatro grupos tienen ángulos distintos: adornos, cocina, invitados y doble sentido. Solo Coco y Maceta aparecen en la lista de palabras ya usadas, dentro del máximo de dos."
+				}
+			},
+			"validation": {
+				"ok": false,
+				"issues": [
+					{
+						"code": "text-too-long",
+						"difficulty": "purple",
+						"message": "Category \"«¡Cuidado con el palo de la piñata!»: la cabeza, dicho a la mexicana\" (purple) takes 3 lines on a small phone, and only 2 fit. Say the same in about 40 characters."
+					}
+				]
+			},
+			"boardSeed": null,
+			"board": null,
+			"solver": null,
+			"solverOutput": null,
+			"reconciliation": null,
+			"judge": null,
+			"judgeOutput": null,
+			"score": null,
+			"decision": "rejected-structural",
+			"rejectionReasons": [
+				"[text-too-long] Category \"«¡Cuidado con el palo de la piñata!»: la cabeza, dicho a la mexicana\" (purple) takes 3 lines on a small phone, and only 2 fit. Say the same in about 40 characters."
+			],
+			"feedback": "Your previous puzzle failed deterministic validation and was rejected before any editorial review. Fix every problem below.\n\n- [text-too-long] Category \"«¡Cuidado con el palo de la piñata!»: la cabeza, dicho a la mexicana\" (purple) takes 3 lines on a small phone, and only 2 fit. Say the same in about 40 characters.\n\nReturn the complete revised puzzle (all 16 entries, four groups, misdirections and validation), not a diff.",
+			"usage": {
+				"inputTokens": 2,
+				"outputTokens": 21007,
+				"cacheReadInputTokens": 4444,
+				"cacheCreationInputTokens": 23357
+			},
+			"costUsd": 0.607893,
+			"latencyMs": 185735
+		},
+		{
+			"attempt": 2,
+			"startedAt": "2026-12-25T06:46:19.906Z",
+			"finishedAt": "2026-12-25T06:47:07.728Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 3,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 3490,
+					"cacheReadInputTokens": 4444,
+					"cacheCreationInputTokens": 26691
+				},
+				"costUsd": 0.284225,
+				"latencyMs": 25819,
+				"requestId": "94bf8090-a396-4cb3-b7d2-44fa2ad1a58d",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Chirimoya",
+					"Nochebuena",
+					"Gorrón",
+					"Ciruela",
+					"Colado",
+					"Castaña",
+					"Maceta",
+					"Musgo",
+					"Tocino",
+					"Pegoste",
+					"Muérdago",
+					"Coco",
+					"Oyamel",
+					"Azotea",
+					"Pasas",
+					"Paracaidista"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Plantas que adornan la casa en diciembre",
+						"mechanic": "Conexión semántica con una palabra de doble lectura",
+						"words": [
+							"Nochebuena",
+							"Musgo",
+							"Muérdago",
+							"Oyamel"
+						],
+						"explanation": "La nochebuena da color a la sala, el musgo cubre el suelo del nacimiento, el muérdago se cuelga en la puerta y el oyamel es uno de los árboles de Navidad naturales de México. Aquí «Nochebuena» es la planta, no la noche."
+					},
+					{
+						"difficulty": "green",
+						"category": "Van en el relleno del pavo",
+						"mechanic": "Conexión culinaria",
+						"words": [
+							"Ciruela",
+							"Castaña",
+							"Pasas",
+							"Tocino"
+						],
+						"explanation": "Son ingredientes clásicos del relleno dulce y salado del pavo que se hornea para la cena del 24."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Nadie los invitó a la cena, pero llegaron",
+						"mechanic": "Significados coloquiales mexicanos",
+						"words": [
+							"Gorrón",
+							"Colado",
+							"Paracaidista",
+							"Pegoste"
+						],
+						"explanation": "En México, así se le dice a quien se aparece en una reunión sin invitación: el gorrón come de gorra, el colado se cuela, el paracaidista cae de la nada y el pegoste llega pegado a otro invitado."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Cabeza, en broma: ¡aguas con la piñata!",
+						"mechanic": "Doble sentido coloquial",
+						"words": [
+							"Coco",
+							"Maceta",
+							"Azotea",
+							"Chirimoya"
+						],
+						"explanation": "Las cuatro son formas coloquiales de decir «cabeza»: te patina el coco, te dan en la maceta, andas mal de la azotea o te duele la chirimoya. Es lo que hay que proteger cuando alguien le pega a la piñata con los ojos vendados."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Frutas",
+						"words": [
+							"Coco",
+							"Chirimoya",
+							"Ciruela",
+							"Pasas"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro son fruta, fresca o seca, pero juntarlas deja a Castaña y Tocino sin dos ingredientes del relleno, y a Maceta y Azotea sin dos formas de decir «cabeza»."
+					},
+					{
+						"apparentCategory": "Lo que traes del vivero en diciembre",
+						"words": [
+							"Maceta",
+							"Nochebuena",
+							"Musgo",
+							"Oyamel"
+						],
+						"type": "false-group",
+						"explanation": "Parece un cuarteto perfecto, pero deja fuera a Muérdago, que no cabe en ningún otro grupo. La maceta es el recipiente, no una planta, y hace falta para decir «cabeza»."
+					},
+					{
+						"apparentCategory": "La llegada de Santa",
+						"words": [
+							"Azotea",
+							"Gorrón",
+							"Paracaidista"
+						],
+						"type": "near-miss",
+						"explanation": "Un gorro enorme, alguien que cae del cielo y el techo donde aterriza el trineo: la escena está casi completa, pero no hay una cuarta palabra. Gorrón y Paracaidista son invitados sin invitación, y Azotea es la cabeza."
+					},
+					{
+						"apparentCategory": "Fruta seca para los postres",
+						"words": [
+							"Ciruela",
+							"Pasas",
+							"Coco"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres se compran secas para la repostería, pero falta la cuarta: la chirimoya se come fresca y la castaña no es fruta deshidratada. Coco no va en el relleno del pavo."
+					},
+					{
+						"apparentCategory": "Frutas o ingredientes de la cena",
+						"words": [
+							"Coco"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede leerse como fruta o como ingrediente de un postre, pero aquí es la cabeza, como en «te patina el coco»."
+					},
+					{
+						"apparentCategory": "Adornos con plantas",
+						"words": [
+							"Maceta"
+						],
+						"type": "ambiguous",
+						"explanation": "Es donde viene plantada la nochebuena, así que parece del grupo de adornos. Pero no es una planta, y ese grupo ya tiene sus cuatro."
+					},
+					{
+						"apparentCategory": "Preparación del ponche o del atole",
+						"words": [
+							"Colado"
+						],
+						"type": "ambiguous",
+						"explanation": "Sugiere una bebida pasada por el colador, pero aquí es la persona que se cuela en la cena."
+					},
+					{
+						"apparentCategory": "Color de cabello o árbol",
+						"words": [
+							"Castaña"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede llevar al cabello, por su color, o a los árboles, junto a Oyamel. Su lugar es el relleno del pavo."
+					},
+					{
+						"apparentCategory": "Fruta de temporada",
+						"words": [
+							"Chirimoya"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece fruta para la mesa junto a Ciruela y Coco, pero no va en el relleno del pavo: es otra manera de decir «cabeza»."
+					},
+					{
+						"apparentCategory": "Lo que se lleva en la cabeza",
+						"words": [
+							"Gorrón"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece el aumentativo de «gorro» e invita a pensar en Santa o en la cabeza. Hay que leerlo como quien come y bebe a costa de los demás."
+					},
+					{
+						"apparentCategory": "Lugar de la casa",
+						"words": [
+							"Azotea"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece el sitio desde donde se jala la cuerda de la piñata. Hay que leerla en sentido figurado: la parte más alta de una persona."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.88,
+					"editorialNotes": "Se acortó el título del grupo morado a 39 caracteres; las palabras y los grupos no cambian. Se probó cada palabra contra las cuatro categorías. Muérdago, Musgo, Oyamel y Nochebuena son las únicas plantas de adorno; Maceta es un recipiente y no cumple la regla. Tocino solo cabe en el relleno, y Ciruela, Castaña y Pasas no son formas de decir «cabeza» ni nombres para un invitado. Coco y Chirimoya son fruta, pero no ingredientes habituales del relleno del pavo. Gorrón, Colado, Paracaidista y Pegoste comparten el sentido de llegar sin invitación. Ningún intercambio de dos palabras entre grupos conserva ambas reglas. Los cuatro grupos tienen ángulos distintos: adornos, cocina, invitados y doble sentido. Solo Coco y Maceta aparecen en la lista de palabras ya usadas, dentro del máximo de dos."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:197:2",
+			"board": [
+				"Castaña",
+				"Nochebuena",
+				"Gorrón",
+				"Pasas",
+				"Coco",
+				"Tocino",
+				"Azotea",
+				"Musgo",
+				"Oyamel",
+				"Colado",
+				"Paracaidista",
+				"Ciruela",
+				"Muérdago",
+				"Pegoste",
+				"Maceta",
+				"Chirimoya"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1557,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 776
+				},
+				"costUsd": 0.037767,
+				"latencyMs": 12317,
+				"requestId": "639224a8-3e58-420b-8ca9-87bab2c0e2e0",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"NOCHEBUENA",
+							"MUSGO",
+							"OYAMEL",
+							"MUÉRDAGO"
+						],
+						"category": "Plantas que decoran en Navidad",
+						"explanation": "Vegetación típica de la decoración navideña: flor de nochebuena, musgo del nacimiento, oyamel como árbol y muérdago colgado.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"CASTAÑA",
+							"PASAS",
+							"TOCINO",
+							"CIRUELA"
+						],
+						"category": "Ingredientes del relleno del pavo",
+						"explanation": "Ingredientes habituales del relleno del pavo navideño.",
+						"confidence": 0.93,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"GORRÓN",
+							"COLADO",
+							"PARACAIDISTA",
+							"PEGOSTE"
+						],
+						"category": "Quien llega a la fiesta sin invitación",
+						"explanation": "Formas coloquiales de llamar a quien se presenta o se pega sin ser invitado.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"COCO",
+							"AZOTEA",
+							"MACETA",
+							"CHIRIMOYA"
+						],
+						"category": "La cabeza, coloquialmente",
+						"explanation": "Sustantivos usados en el habla coloquial mexicana para referirse a la cabeza.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.95,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"COCO",
+							"CIRUELA",
+							"CHIRIMOYA",
+							"CASTAÑA",
+							"PASAS"
+						],
+						"apparentCategory": "Frutas y frutos",
+						"whyRejected": "COCO y CHIRIMOYA hacen falta para completar 'cabeza' con AZOTEA y MACETA; sin ellas ese grupo no se cierra y TOCINO queda sin lugar."
+					},
+					{
+						"words": [
+							"MACETA",
+							"NOCHEBUENA",
+							"MUSGO",
+							"AZOTEA"
+						],
+						"apparentCategory": "Plantas y jardín en casa",
+						"whyRejected": "MACETA es un recipiente y AZOTEA un lugar, no plantas; ambas funcionan mejor como sinónimos de cabeza."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "CHIRIMOYA",
+						"reason": "La fruta es conocida, pero su uso como 'cabeza' es coloquial y algo anticuado; menos claro fuera de México."
+					},
+					{
+						"word": "OYAMEL",
+						"reason": "Mexicanismo de origen náhuatl; común en México, poco conocido en el resto de Latinoamérica."
+					},
+					{
+						"word": "PEGOSTE",
+						"reason": "Coloquialismo regional, sobre todo de México y Centroamérica."
+					}
+				],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Partición muy sólida. PEGOSTE es más bien quien se pega a otros que quien llega sin invitación, pero encaja bien en el uso mexicano. PASAS está en plural mientras CASTAÑA y CIRUELA van en singular: inconsistencia menor. PARACAIDISTA también significa en México quien ocupa un terreno ajeno, sin afectar la solución."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Plantas que adornan la casa en diciembre",
+						"solverCategory": "Plantas que decoran en Navidad",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Van en el relleno del pavo",
+						"solverCategory": "Ingredientes del relleno del pavo",
+						"solverConfidence": 0.93,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Nadie los invitó a la cena, pero llegaron",
+						"solverCategory": "Quien llega a la fiesta sin invitación",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Cabeza, en broma: ¡aguas con la piñata!",
+						"solverCategory": "La cabeza, coloquialmente",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"CHIRIMOYA"
+						],
+						"reason": "La fruta es conocida, pero su uso como 'cabeza' es coloquial y algo anticuado; menos claro fuera de México."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "yellow",
+						"words": [
+							"OYAMEL"
+						],
+						"reason": "Mexicanismo de origen náhuatl; común en México, poco conocido en el resto de Latinoamérica."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "blue",
+						"words": [
+							"PEGOSTE"
+						],
+						"reason": "Coloquialismo regional, sobre todo de México y Centroamérica."
+					}
+				],
+				"solverConfidence": 0.95,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1093,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 6662
+				},
+				"costUsd": 0.075598,
+				"latencyMs": 9639,
+				"requestId": "fa5f195e-ff08-4125-93a3-c3542fb7b8b2",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 91,
+					"solutionUniqueness": 95,
+					"misdirectionQuality": 80,
+					"categoryOriginality": 82,
+					"difficultyProgression": 80,
+					"vocabularyAccessibility": 87
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Strong, provable puzzle. The blind solver reached the exact partition and no alternative complete partition holds up: \\\"Azotea\\\" and \\\"Maceta\\\" only close with \\\"Coco\\\" and \\\"Chirimoya\\\", and \\\"Tocino\\\" only fits the turkey stuffing.\n\nKeep all four groups. Purple is the best one: a true double meaning in which \\\"Coco\\\" and \\\"Chirimoya\\\" pose as food, \\\"Maceta\\\" as part of the plant group and \\\"Azotea\\\" as a place in the house. Blue is natural Mexican usage and fits a Christmas Eve dinner well.\n\nOptional refinements:\n1. Blue: \\\"Pegoste\\\" is the loosest member, since it mainly means someone who clings to others rather than someone who arrives uninvited. The explanation (arrives stuck to another guest) covers it, but keep that wording. Blue also has little interference with the other groups: \\\"Gorrón\\\", \\\"Colado\\\", \\\"Paracaidista\\\" and \\\"Pegoste\\\" are recognised together quickly, which makes it easy for a hard-tier blue.\n2. Misdirection: the fruit set (\\\"Coco\\\", \\\"Chirimoya\\\", \\\"Ciruela\\\", \\\"Pasas\\\", plus \\\"Castaña\\\") and the nursery set (\\\"Maceta\\\", \\\"Nochebuena\\\", \\\"Musgo\\\", \\\"Oyamel\\\") are convincing. The \\\"llegada de Santa\\\" trio is weak, because \\\"Gorrón\\\" does not really read as a big hat. Drop that claim or replace it with a real near-miss that involves blue.\n3. Purple title: \\\"Cabeza, en broma: ¡aguas con la piñata!\\\" links to the subject through the piñata, not through the words themselves. That is acceptable, but keep the piñata reference because it carries the link.\n4. Green: \\\"Pasas\\\" is plural while \\\"Ciruela\\\" and \\\"Castaña\\\" are singular. This is minor and natural in recipes. The category should stay worded as turkey stuffing, not as fruit or dinner ingredients, so that \\\"Coco\\\" and \\\"Chirimoya\\\" remain excluded.\n5. Vocabulary: \\\"Oyamel\\\" and the head sense of \\\"Chirimoya\\\" are Mexican and less known elsewhere, but fair for a puzzle about Mexico."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 91,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 80,
+					"categoryOriginality": 82,
+					"difficultyProgression": 80,
+					"vocabularyAccessibility": 87
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 87.8,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 6140,
+				"cacheReadInputTokens": 8666,
+				"cacheCreationInputTokens": 34129
+			},
+			"costUsd": 0.39759,
+			"latencyMs": 47775
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1714,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1376
+					},
+					"costUsd": 0.045785,
+					"latencyMs": 16994,
+					"requestId": "eaa2bf4c-3d69-4843-9b4f-926deb11565b",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Necesitaron sol y agua antes de lucirse en la sala."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Se hornean bien guardados y salen a la luz con el primer corte."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "No les guardaste silla, pero ya van por el segundo plato."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Entre cuates, son nombres de algo que siempre traes y a veces pierdes."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1714,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1376
+		},
+		"costUsd": 0.045785,
+		"latencyMs": 16994
+	}
+}
