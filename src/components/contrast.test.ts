@@ -7,10 +7,20 @@ import { SECONDARY_CLASS } from "./Controls";
 import { PICTOGRAM_CLASS, TIER_CLASSES, UNLIT_CLASS } from "./difficulty";
 import { RESULT_CLASSES } from "./ProgressMark";
 import { TIP_DISC_CLASS, tileClasses } from "./Tile";
-import { type Mode, PLAIN_ROW, type RowState, rowWash } from "./theme";
+import {
+	DAY_ROWS,
+	DAY_TITLE,
+	type Mode,
+	PLAIN_ROW,
+	type RowState,
+	rowWash,
+	TODAY_TINT,
+} from "./theme";
 
 /** WCAG 1.4.11: icons and marks against what is painted behind them. */
 const MINIMUM = 3;
+/** WCAG 1.4.3: text. */
+const TEXT_MINIMUM = 4.5;
 /** The page's background, in `__root.tsx`. */
 const PAGE = "bg-stone-50 dark:bg-stone-900";
 
@@ -97,7 +107,7 @@ function contrast(a: Color, b: Color): number {
 const MODES: Mode[] = ["light", "dark"];
 const STATES: RowState[] = ["rest", "hover"];
 
-/** Every background an archive row can have in a mode, the bare page included. */
+/** Every background an archive row can have in a mode, the bare page included. Today's rows have the same ones: the tint around them stays outside. */
 function rowBackgrounds(mode: Mode): [string, Color][] {
 	const page = classColor(PAGE, mode);
 	return [
@@ -116,12 +126,13 @@ function expectReadable(
 	what: string,
 	color: Color,
 	backgrounds: [string, Color][],
+	minimum = MINIMUM,
 ) {
 	for (const [where, background] of backgrounds)
 		expect(
 			contrast(color, background),
 			`${what} on ${where}`,
-		).toBeGreaterThanOrEqual(MINIMUM);
+		).toBeGreaterThanOrEqual(minimum);
 }
 
 describe.each(MODES)("in %s mode, at least 3:1", (mode) => {
@@ -145,6 +156,19 @@ describe.each(MODES)("in %s mode, at least 3:1", (mode) => {
 
 	it("the pictogram icon", () => {
 		expectReadable("the icon", classColor(PICTOGRAM_CLASS, mode), rows);
+	});
+
+	it("the archive's day titles, at least 4.5:1, and the rows under them", () => {
+		expectReadable(
+			"a day's title",
+			classColor(DAY_TITLE, mode),
+			[
+				["the page", classColor(PAGE, mode)],
+				["today's tint", classColor(TODAY_TINT, mode)],
+			],
+			TEXT_MINIMUM,
+		);
+		expect(classColor(DAY_ROWS, mode)).toEqual(classColor(PAGE, mode));
 	});
 
 	it("the calendar's marks, on every kind of day", () => {

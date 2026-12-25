@@ -3,6 +3,7 @@ import { type Puzzle, type PuzzleType, puzzleType } from "~/data/schema";
 import { themeOfDay } from "~/data/themes";
 import {
 	dayName,
+	hasMonth,
 	type Month,
 	monthName,
 	monthOf,
@@ -41,8 +42,8 @@ interface ResultsCalendarProps {
 	progressOf: (puzzle: Puzzle) => Progress;
 	/** Number of the player's local day. */
 	today: number;
-	/** The month asked for. One without puzzles shows the current month. */
-	month: Month | undefined;
+	/** The month it shows (`shownMonth`). */
+	month: Month;
 	onMonth: (month: Month) => void;
 }
 
@@ -51,16 +52,11 @@ export function ResultsCalendar({
 	puzzles,
 	progressOf,
 	today,
-	month: asked,
+	month,
 	onMonth,
 }: ResultsCalendarProps) {
 	const now = monthOf(dateOf(today));
-	const months = puzzles.map(({ date }) => monthOf(date)).sort();
-	const first = months[0] ?? now;
-	const last = [...months, now].sort().at(-1) as Month;
-	const inRange = (month: Month) => month >= first && month <= last;
-	// A clock set before the first puzzle opens the calendar where it begins.
-	const month = asked && inRange(asked) ? asked : inRange(now) ? now : first;
+	const dates = puzzles.map(({ date }) => date);
 	const shown = puzzles.filter(({ date }) => monthOf(date) === month);
 	const hasHard = shown.some((puzzle) => puzzleType(puzzle) === "hard");
 	const daily = currentDate(puzzles, today);
@@ -69,7 +65,7 @@ export function ResultsCalendar({
 		<button
 			aria-label={name}
 			className="size-10 rounded-full text-xl hover:bg-stone-200 disabled:cursor-not-allowed disabled:opacity-30 dark:hover:bg-stone-800"
-			disabled={!inRange(nextMonth(month, by))}
+			disabled={!hasMonth(dates, nextMonth(month, by), now)}
 			onClick={() => onMonth(nextMonth(month, by))}
 			type="button"
 		>

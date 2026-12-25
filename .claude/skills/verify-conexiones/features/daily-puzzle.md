@@ -11,7 +11,7 @@ Each puzzle opens on the `date` in its file, at midnight where the player is, an
 - Locked puzzle: its number, meter, theme and `Se abre a la medianoche, al empezar el …`. The board takes its place at midnight, without loading. No built page has a puzzle's words, locked or not.
 - Home page at midnight: the board stays, and `¡Ya se abrieron los del …!` with a `Jugar` button appears. Coming back to an open app shows the new day by itself (`useDayInPlay`).
 - Streak: the first win of the day adds one; a loss resets it only once the day has nothing left to win.
-- `Hoy` badge in the archive on every puzzle dated today.
+- `Hoy` badge in the archive on the title of today's puzzles, and a tint around them.
 
 ## How to get to it (user POV)
 

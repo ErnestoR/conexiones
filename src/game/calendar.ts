@@ -1,4 +1,5 @@
-import { dateOf, dayOf } from "./daily.ts";
+import type { Puzzle } from "../data/schema.ts";
+import { currentDate, dateOf, dayOf } from "./daily.ts";
 
 /** A calendar month, written `2026-12`. */
 export type Month = string;
@@ -15,6 +16,35 @@ export function nextMonth(month: Month, step: 1 | -1 = 1): Month {
 	const first = new Date(`${month}-01`);
 	first.setUTCMonth(first.getUTCMonth() + step);
 	return first.toISOString().slice(0, 7);
+}
+
+/** Whether the archive goes as far as a month: from the first one with a puzzle to the last, or to the current one when that is later. */
+export function hasMonth(
+	dates: readonly string[],
+	month: Month,
+	now: Month,
+): boolean {
+	const months = dates.map(monthOf);
+	return (
+		months.some((other) => other <= month) &&
+		(month <= now || months.some((other) => other >= month))
+	);
+}
+
+/**
+ * The month the archive shows: the one asked for, if it goes that far, also when
+ * nothing is open in it. Otherwise the one of the latest puzzles that are open,
+ * which are the home page's, or of the first ones while none is.
+ */
+export function shownMonth(
+	puzzles: readonly Pick<Puzzle, "date">[],
+	asked: Month | undefined,
+	today: number,
+): Month {
+	const dates = puzzles.map(({ date }) => date);
+	const now = dateOf(today);
+	if (asked !== undefined && hasMonth(dates, asked, monthOf(now))) return asked;
+	return monthOf(currentDate(puzzles, today) ?? dates.sort()[0] ?? now);
 }
 
 /** The weeks of a month, Sunday first as on a Mexican calendar; null where the week belongs to another month. */
