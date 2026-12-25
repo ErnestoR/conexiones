@@ -1,0 +1,575 @@
+{
+	"id": 198,
+	"createdAt": "2026-12-25T07:20:57.797Z",
+	"runId": "2026-12-25T07-19-47Z-6wmb",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v1",
+			"clues": "v1"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "ca167a75da7ecf6bf804396307cc99f3069f469b3b903c00112f6ad4613b96a5"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "cb1cce09dc88145ec47722aab6134f77ee72b6decb534c9f9a7295e80472ee98"
+		},
+		"subject": {
+			"text": "Christmas as it is lived in Mexico: posadas and their customs, the nativity scene, Christmas Eve dinner, the sweets and drinks of the season, villancicos and other Christmas songs, decorations, presents, films, characters and sayings.",
+			"theme": "navidad",
+			"promptVersion": "v1",
+			"promptSha256": "0c80d954b3d735524e3157d54d19e7745425169d39176cd6a6812f4d347618a8"
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 15,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 15,
+				"categoryOriginality": 5,
+				"difficultyProgression": 5,
+				"vocabularyAccessibility": 40
+			},
+			"misdirection": {
+				"nearMiss": 0,
+				"falseGroup": 0,
+				"ambiguous": 0,
+				"reinterpretation": 0,
+				"crossGroup": 0
+			},
+			"acceptance": {
+				"minTotal": 80,
+				"minPerDimension": {
+					"linguisticValidity": 70,
+					"solutionUniqueness": 70,
+					"misdirectionQuality": 60,
+					"vocabularyAccessibility": 85
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"expectedMiss": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"audience": "kids"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 94.3,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 7837,
+			"cacheReadInputTokens": 7223,
+			"cacheCreationInputTokens": 12003
+		},
+		"costUsd": 0.25424,
+		"latencyMs": 69640
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T07:19:48.033Z",
+			"finishedAt": "2026-12-25T07:20:46.399Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "79d02be3c92426322744e8df109b2a6ae80f59fcdea3341a14060ab72167b3b1",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 4713,
+					"cacheReadInputTokens": 1142,
+					"cacheCreationInputTokens": 4463
+				},
+				"costUsd": 0.1302,
+				"latencyMs": 40550,
+				"requestId": "485f8e3f-29c1-4d75-a97e-68cbabcbbe66",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"🐫",
+					"🍭",
+					"🎄",
+					"⚽",
+					"🥜",
+					"🔔",
+					"🚲",
+					"🐑",
+					"🎀",
+					"🐄",
+					"🍬",
+					"🤖",
+					"🍫",
+					"🛹",
+					"🐓",
+					"⭐"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Lo que comes de la piñata",
+						"mechanic": "treats to eat that fall from a piñata",
+						"words": [
+							"🍬",
+							"🍭",
+							"🥜",
+							"🍫"
+						],
+						"explanation": "Se rompe la piñata y corres por un dulce, una paleta, un cacahuate y un chocolate."
+					},
+					{
+						"difficulty": "green",
+						"category": "Regalos para jugar",
+						"mechanic": "presents children play with",
+						"words": [
+							"⚽",
+							"🚲",
+							"🤖",
+							"🛹"
+						],
+						"explanation": "Con un balón, una bicicleta, un robot y una patineta juegas todo el día."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Animales del nacimiento",
+						"mechanic": "animal figures in a Mexican nativity scene",
+						"words": [
+							"🐑",
+							"🐄",
+							"🐫",
+							"🐓"
+						],
+						"explanation": "En el nacimiento puedes poner un borrego, una vaca, un camello y un gallo."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Adornos que pones en casa",
+						"mechanic": "decorations put up at home for the season",
+						"words": [
+							"🎄",
+							"🔔",
+							"⭐",
+							"🎀"
+						],
+						"explanation": "La casa se ve muy bonita con un árbol, una campana, una estrella y un moño."
+					}
+				],
+				"misdirections": [],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "Cuatro mundos separados: comida, juguetes, animales y adornos. Los únicos animales del tablero son los del nacimiento y lo único que se come está en la piñata. El título de la piñata habla de comer para dejar fuera los juguetes pequeños. Se evitaron la ropa de frío, porque los calcetines también se cuelgan de adorno, y el oso de peluche, porque parece un animal. Algunos niños dirán «oveja» por borrego o «pelota» por balón, pero el grupo no cambia."
+				},
+				"labels": [
+					{
+						"glyph": "🐫",
+						"label": "camello"
+					},
+					{
+						"glyph": "🍭",
+						"label": "paleta"
+					},
+					{
+						"glyph": "🎄",
+						"label": "árbol"
+					},
+					{
+						"glyph": "⚽",
+						"label": "balón"
+					},
+					{
+						"glyph": "🥜",
+						"label": "cacahuate"
+					},
+					{
+						"glyph": "🔔",
+						"label": "campana"
+					},
+					{
+						"glyph": "🚲",
+						"label": "bicicleta"
+					},
+					{
+						"glyph": "🐑",
+						"label": "borrego"
+					},
+					{
+						"glyph": "🎀",
+						"label": "moño"
+					},
+					{
+						"glyph": "🐄",
+						"label": "vaca"
+					},
+					{
+						"glyph": "🍬",
+						"label": "dulce"
+					},
+					{
+						"glyph": "🤖",
+						"label": "robot"
+					},
+					{
+						"glyph": "🍫",
+						"label": "chocolate"
+					},
+					{
+						"glyph": "🛹",
+						"label": "patineta"
+					},
+					{
+						"glyph": "🐓",
+						"label": "gallo"
+					},
+					{
+						"glyph": "⭐",
+						"label": "estrella"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:196:1",
+			"board": [
+				"🐫",
+				"🍫",
+				"⭐",
+				"🍬",
+				"🤖",
+				"🍭",
+				"🎄",
+				"🥜",
+				"🔔",
+				"🐑",
+				"🚲",
+				"⚽",
+				"🐄",
+				"🛹",
+				"🎀",
+				"🐓"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1316,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 788
+				},
+				"costUsd": 0.033043,
+				"latencyMs": 10545,
+				"requestId": "09f73f54-7d74-44a2-969e-5a454437682a",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🤖",
+							"🚲",
+							"⚽",
+							"🛹"
+						],
+						"category": "Juguetes que se piden a Santa o a los Reyes Magos",
+						"explanation": "Robot, bicicleta, balón y patineta son regalos infantiles clásicos de Navidad.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🐫",
+							"🐑",
+							"🐄",
+							"🐓"
+						],
+						"category": "Animales del nacimiento",
+						"explanation": "Camello, oveja, vaca y gallo son figuras habituales del nacimiento o pesebre.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🍫",
+							"🍬",
+							"🍭",
+							"🥜"
+						],
+						"category": "Lo que trae el aguinaldo o bolo (dulces y cacahuates)",
+						"explanation": "Chocolate, caramelo, paleta y cacahuates llenan las bolsitas de dulces y las piñatas de las posadas.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"⭐",
+							"🎄",
+							"🔔",
+							"🎀"
+						],
+						"category": "Adornos navideños",
+						"explanation": "Estrella, árbol, campana y moño son decoraciones típicas de Navidad.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.95,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"⭐",
+							"🔔",
+							"🎀",
+							"🍭"
+						],
+						"apparentCategory": "Cosas que se cuelgan en el árbol de Navidad",
+						"whyRejected": "La paleta hace falta en el grupo de dulces; sin ella quedarían solo tres golosinas, y el árbol no cabe en ningún otro grupo."
+					},
+					{
+						"words": [
+							"⭐",
+							"🐫",
+							"🐑",
+							"🐄"
+						],
+						"apparentCategory": "Elementos del nacimiento",
+						"whyRejected": "La estrella de Belén encaja en la escena, pero no es un animal; el gallo quedaría sin grupo."
+					},
+					{
+						"words": [
+							"🍫",
+							"🍬",
+							"🍭",
+							"🎀"
+						],
+						"apparentCategory": "Dulces y envoltura de regalo",
+						"whyRejected": "El moño no es comestible y el cacahuate quedaría sin grupo."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Tablero limpio, con una sola partición defendible. El árbol es más bien el soporte de los adornos que un adorno colgante, así que conviene una categoría amplia como \"adornos o decoración navideña\". El cacahuate no es un dulce en sentido estricto; funciona mejor con la regla del aguinaldo, bolo o piñata que con \"dulces\". El gallo es menos central en el nacimiento, aunque habitual en los latinoamericanos y ligado a la Misa de Gallo."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "green",
+						"category": "Regalos para jugar",
+						"solverCategory": "Juguetes que se piden a Santa o a los Reyes Magos",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Animales del nacimiento",
+						"solverCategory": "Animales del nacimiento",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Lo que comes de la piñata",
+						"solverCategory": "Lo que trae el aguinaldo o bolo (dulces y cacahuates)",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Adornos que pones en casa",
+						"solverCategory": "Adornos navideños",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.95,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "264d721de948f1fe5748e91660129df85db68ea5033023bb76cf7d86fc5b336d",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 749,
+					"cacheReadInputTokens": 2311,
+					"cacheCreationInputTokens": 5573
+				},
+				"costUsd": 0.060034,
+				"latencyMs": 7151,
+				"requestId": "6f893d86-fe80-4227-8207-de8932def28f",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"unfamiliarEntries": [],
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 94,
+					"solutionUniqueness": 96,
+					"misdirectionQuality": 93,
+					"categoryOriginality": 85,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 94
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups. Treats, toys, animals and decorations stay well apart, every picture is something children in Mexico name themselves, and the blind solver found the exact solution. «Lo que comes de la piñata» and «Animales del nacimiento» give the board a real Mexican Christmas feel.\n\nSmall notes, none of which requires a change:\n- 🐑 may be called «oveja» instead of «borrego», and ⚽ «pelota» instead of «balón». The group stays the same either way.\n- ⭐ can also appear in a nativity scene, but the title asks for animals, so it does not compete.\n- 🐓 is the least expected animal of the nativity scene, but it is the only place it can go."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 94,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 93,
+					"categoryOriginality": 85,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 94
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 94.3,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 6778,
+				"cacheReadInputTokens": 5507,
+				"cacheCreationInputTokens": 10824
+			},
+			"costUsd": 0.223277,
+			"latencyMs": 58246
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v1",
+					"promptSha256": "cde04c303c648b51fc04860e10970274e6e4e215e3e822cd5d5def89176e20f5",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1059,
+						"cacheReadInputTokens": 1716,
+						"cacheCreationInputTokens": 1179
+					},
+					"costUsd": 0.030963,
+					"latencyMs": 11394,
+					"requestId": "88f13e2d-1a93-46e6-9d82-9c44d67ac272",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Caen al piso y todos corren a llenar su bolsita."
+					},
+					{
+						"difficulty": "green",
+						"clue": "¿Qué te gustaría estrenar con tus amigos en el patio?"
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Tienen patas y están cerquita del Niño Dios."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "¡Qué bonita y brillante se ve la sala con todo esto!"
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1059,
+			"cacheReadInputTokens": 1716,
+			"cacheCreationInputTokens": 1179
+		},
+		"costUsd": 0.030963,
+		"latencyMs": 11394
+	}
+}
