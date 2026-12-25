@@ -1,0 +1,642 @@
+{
+	"id": 197,
+	"createdAt": "2026-12-25T06:31:00.751Z",
+	"runId": "2026-12-25T06-28-55Z-nj3l",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 89.1,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 14191,
+			"cacheReadInputTokens": 10243,
+			"cacheCreationInputTokens": 28167
+		},
+		"costUsd": 0.511237,
+		"latencyMs": 125442
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T06:28:55.255Z",
+			"finishedAt": "2026-12-25T06:30:44.999Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 9300,
+					"cacheReadInputTokens": 3574,
+					"cacheCreationInputTokens": 20970
+				},
+				"costUsd": 0.354483,
+				"latencyMs": 83520,
+				"requestId": "5be28948-a04a-48e9-8676-5c547758c591",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Errar",
+					"Callejón",
+					"Bache",
+					"Deambular",
+					"Cascarón",
+					"Merodear",
+					"Asta",
+					"Vereda",
+					"Callejear",
+					"Clóset",
+					"Sendero",
+					"Atajo",
+					"Brecha",
+					"Ojear",
+					"Vagar",
+					"Montón"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Vías para ir a pie",
+						"mechanic": "Conexión semántica",
+						"words": [
+							"Vereda",
+							"Sendero",
+							"Brecha",
+							"Callejón"
+						],
+						"explanation": "Las cuatro son vías de paso, del campo o de la ciudad. En México, una brecha es también un camino de tierra."
+					},
+					{
+						"difficulty": "green",
+						"category": "Andar de aquí para allá",
+						"mechanic": "Verbos de significado cercano",
+						"words": [
+							"Vagar",
+							"Deambular",
+							"Callejear",
+							"Merodear"
+						],
+						"explanation": "Los cuatro verbos describen a quien anda dando vueltas por un lugar o de un sitio a otro."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Salir del ___",
+						"mechanic": "Completar una expresión",
+						"words": [
+							"Clóset",
+							"Bache",
+							"Cascarón",
+							"Montón"
+						],
+						"explanation": "Salir del clóset (hacer pública la orientación sexual), salir del bache (superar una mala racha), salir del cascarón (empezar a conocer el mundo) y salir del montón (destacar entre los demás)."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Con H al inicio suenan igual, pero son otra palabra",
+						"mechanic": "Homófonos: agregar una H muda al inicio",
+						"words": [
+							"Asta",
+							"Atajo",
+							"Errar",
+							"Ojear"
+						],
+						"explanation": "Asta → hasta, atajo → hatajo (un hatajo de mentiras), errar → herrar (poner herraduras) y ojear → hojear (pasar las hojas). La H cambia el significado, pero no el sonido."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Andar sin rumbo",
+						"words": [
+							"Errar",
+							"Vagar",
+							"Deambular",
+							"Callejear"
+						],
+						"type": "false-group",
+						"explanation": "Errar también significa andar vagando, así que el cuarteto es defendible. Pero deja fuera a Merodear, que no cabe en ningún otro grupo, y al grupo de la H le quita una pieza."
+					},
+					{
+						"apparentCategory": "Caminos",
+						"words": [
+							"Atajo",
+							"Vereda",
+							"Sendero",
+							"Brecha"
+						],
+						"type": "false-group",
+						"explanation": "Un atajo también es un camino, pero si se elige aquí, Callejón se queda sin grupo y falta una palabra que admita la H muda."
+					},
+					{
+						"apparentCategory": "Parecen aumentativos: terminan en -ÓN",
+						"words": [
+							"Callejón",
+							"Cascarón",
+							"Montón"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres comparten la terminación, pero no hay una cuarta. Callejón es una vía y las otras dos completan «Salir del ___»."
+					},
+					{
+						"apparentCategory": "Verbos terminados en -EAR",
+						"words": [
+							"Ojear",
+							"Callejear",
+							"Merodear"
+						],
+						"type": "near-miss",
+						"explanation": "Tres verbos comparten la terminación, pero no hay un cuarto: Vagar, Errar y Deambular no terminan en -EAR. Ojear no describe un recorrido, sino una mirada."
+					},
+					{
+						"apparentCategory": "Equivocarse o andar sin rumbo",
+						"words": [
+							"Errar"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede leerse como fallar o como vagar, lo que lo acerca al grupo verde, pero su lugar depende de su parecido con «herrar»."
+					},
+					{
+						"apparentCategory": "Vías para ir a pie",
+						"words": [
+							"Atajo"
+						],
+						"type": "ambiguous",
+						"explanation": "Por su significado encaja con los caminos, pero hace falta para el grupo de la H gracias a «hatajo»."
+					},
+					{
+						"apparentCategory": "Salir del ___",
+						"words": [
+							"Callejón"
+						],
+						"type": "ambiguous",
+						"explanation": "El «callejón sin salida» invita a ponerlo con las expresiones de salir, pero es una de las cuatro vías."
+					},
+					{
+						"apparentCategory": "Cosas del camino",
+						"words": [
+							"Bache"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece ir con las calles y los caminos, pero es un hoyo en la vía, no una vía. Aquí funciona como mala racha: salir del bache."
+					},
+					{
+						"apparentCategory": "Huecos y aberturas",
+						"words": [
+							"Brecha",
+							"Bache"
+						],
+						"type": "red-herring",
+						"explanation": "Ambas pueden nombrar un hueco, pero Brecha es aquí un camino de tierra y Bache completa una expresión."
+					},
+					{
+						"apparentCategory": "El palo de la bandera",
+						"words": [
+							"Asta"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece un objeto sin compañeros. Hay que dejar de ver la bandera y escuchar la palabra: suena igual que «hasta»."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.92,
+					"editorialNotes": "Hay cinco candidatas para los caminos (con Atajo) y cinco para los verbos de andar (con Errar). El grupo morado resuelve ambos excesos, porque solo Asta, Atajo, Errar y Ojear forman otra palabra de igual sonido al agregar una H inicial. Ni Asta ni Ojear encajan en otro grupo, y sirven como pista de entrada. Clóset, Cascarón y Montón solo encajan en «Salir del ___»; Bache los completa, pues no es una vía. Aunque Callejón tiente por «callejón sin salida», moverlo dejaría a los caminos sin una solución completa. Hatajo es la palabra menos común, pero se reconoce en frases como «un hatajo de mentiras»."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:197:1",
+			"board": [
+				"Clóset",
+				"Asta",
+				"Merodear",
+				"Deambular",
+				"Montón",
+				"Ojear",
+				"Brecha",
+				"Cascarón",
+				"Bache",
+				"Vagar",
+				"Errar",
+				"Callejón",
+				"Vereda",
+				"Callejear",
+				"Sendero",
+				"Atajo"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2061,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 748
+				},
+				"costUsd": 0.047623,
+				"latencyMs": 15195,
+				"requestId": "9087d70f-4fd9-412b-9638-c38392cd4a7a",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"MERODEAR",
+							"DEAMBULAR",
+							"VAGAR",
+							"CALLEJEAR"
+						],
+						"category": "Andar sin rumbo fijo",
+						"explanation": "Verbos que significan caminar o ir de un lado a otro sin destino determinado.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"BRECHA",
+							"VEREDA",
+							"SENDERO",
+							"CALLEJÓN"
+						],
+						"category": "Vías de paso estrechas",
+						"explanation": "Caminos o pasos angostos por los que se transita.",
+						"confidence": 0.93,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"CLÓSET",
+							"MONTÓN",
+							"CASCARÓN",
+							"BACHE"
+						],
+						"category": "Salir del ___",
+						"explanation": "Completan expresiones figuradas: salir del clóset, salir del montón, salir del cascarón, salir del bache.",
+						"confidence": 0.94,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"ASTA",
+							"OJEAR",
+							"ERRAR",
+							"ATAJO"
+						],
+						"category": "Homófonos con H inicial",
+						"explanation": "Al agregar una H inicial forman otra palabra que suena igual: hasta, hojear, herrar, hatajo.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.96,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"MERODEAR",
+							"DEAMBULAR",
+							"VAGAR",
+							"CALLEJEAR",
+							"ERRAR"
+						],
+						"apparentCategory": "Andar sin rumbo fijo",
+						"whyRejected": "Son cinco candidatos; ERRAR se necesita en el grupo de homófonos con H (herrar), que solo tiene cuatro miembros posibles."
+					},
+					{
+						"words": [
+							"BRECHA",
+							"VEREDA",
+							"SENDERO",
+							"ATAJO",
+							"CALLEJÓN"
+						],
+						"apparentCategory": "Caminos o vías de paso",
+						"whyRejected": "Son cinco candidatos; ATAJO se necesita en el grupo de homófonos con H (hatajo)."
+					},
+					{
+						"words": [
+							"CLÓSET",
+							"MONTÓN",
+							"CASCARÓN",
+							"BACHE",
+							"CALLEJÓN"
+						],
+						"apparentCategory": "Salir del ___",
+						"whyRejected": "\"Salir del callejón (sin salida)\" es posible, pero CALLEJÓN hace falta como cuarto camino una vez que ATAJO pasa a los homófonos."
+					},
+					{
+						"words": [
+							"MONTÓN",
+							"CASCARÓN",
+							"CALLEJÓN"
+						],
+						"apparentCategory": "Palabras terminadas en -ÓN",
+						"whyRejected": "Solo hay tres entradas con esa terminación."
+					},
+					{
+						"words": [
+							"CALLEJÓN",
+							"CALLEJEAR",
+							"BACHE",
+							"VEREDA"
+						],
+						"apparentCategory": "La calle",
+						"whyRejected": "Asociación temática vaga que mezcla verbo y sustantivos y rompe los demás grupos."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "ATAJO",
+						"reason": "La palabra es común, pero su homófono \"hatajo\" (hato pequeño, montón) es poco conocido y suele escribirse \"atajo\", grafía que también se admite."
+					}
+				],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"MONTÓN"
+						],
+						"reason": "\"Salir del montón\" se entiende, pero es menos fija que \"ser del montón\" o \"salirse del montón\"."
+					}
+				],
+				"invalidCategories": [],
+				"notes": "Partición única: solo ASTA, OJEAR, ERRAR y ATAJO admiten el homófono con H, lo que resuelve los demás cruces. Matices: MERODEAR implica rondar, a menudo con malas intenciones; VEREDA significa \"acera\" en parte de Sudamérica; BRECHA como camino es un uso sobre todo mexicano; CALLEJÓN es urbano, a diferencia de los otros tres caminos."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "green",
+						"category": "Andar de aquí para allá",
+						"solverCategory": "Andar sin rumbo fijo",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Vías para ir a pie",
+						"solverCategory": "Vías de paso estrechas",
+						"solverConfidence": 0.93,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Salir del ___",
+						"solverCategory": "Salir del ___",
+						"solverConfidence": 0.94,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Con H al inicio suenan igual, pero son otra palabra",
+						"solverCategory": "Homófonos con H inicial",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "blue",
+						"words": [
+							"MONTÓN"
+						],
+						"reason": "\"Salir del montón\" se entiende, pero es menos fija que \"ser del montón\" o \"salirse del montón\"."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"ATAJO"
+						],
+						"reason": "La palabra es común, pero su homófono \"hatajo\" (hato pequeño, montón) es poco conocido y suele escribirse \"atajo\", grafía que también se admite."
+					}
+				],
+				"solverConfidence": 0.96,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1218,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 5193
+				},
+				"costUsd": 0.066346,
+				"latencyMs": 10976,
+				"requestId": "71a036ca-581f-46d6-a43d-03bf17041c17",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 91,
+					"solutionUniqueness": 96,
+					"misdirectionQuality": 86,
+					"categoryOriginality": 77,
+					"difficultyProgression": 84,
+					"vocabularyAccessibility": 92
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups; no replacement is required.\n\nUniqueness: only \"Asta\", \"Atajo\", \"Errar\" and \"Ojear\" become another word with the same sound when an initial H is added. That forces \"Errar\" out of the wandering verbs and \"Atajo\" out of the paths. Moving \"Callejón\" to \"Salir del ___\" leaves the paths one short, because \"Bache\" is a hole in the road, not a road.\n\nLinguistic flags: neither one invalidates a group.\n- \"Salir del montón\" is understandable and natural in the sense of standing out, though less fixed than \"ser del montón\". If you want a firmer blue entry, \"Salir del apuro\" or \"Salir del paso\" are more idiomatic. \"Paso\" would add path interference, so recheck uniqueness if you use it.\n- \"Hatajo\" is the least familiar hidden word, and \"atajo\" is also an accepted spelling for that sense. The entry on the board is common and \"un hatajo de mentiras\" is recognizable, so the transformation holds. Keep that example in the explanation.\n\nMisdirection: strong for the hard tier. There are two plausible false groups of four (paths with \"Atajo\", wandering verbs with \"Errar\"), plus the -ÓN and -EAR trios and the pull of \"Callejón\" and \"Bache\" across groups. \"Asta\" and \"Ojear\" are fair entry points to purple.\n\nOptional improvements:\n- Yellow and green both draw on walking and paths. This helps the interference but makes the two semantic groups feel similar.\n- Adding a silent H is a familiar mechanic, and the blind solver found it with high confidence, so purple sits at the gentler end of hard. A less familiar mechanic would raise the ceiling in future puzzles.\n- \"Brecha\" as a dirt road is mainly Mexican usage. Keep the note in the explanation."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 91,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 86,
+					"categoryOriginality": 77,
+					"difficultyProgression": 84,
+					"vocabularyAccessibility": 92
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 89.1,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 12579,
+				"cacheReadInputTokens": 7796,
+				"cacheCreationInputTokens": 26911
+			},
+			"costUsd": 0.468452,
+			"latencyMs": 109691
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1612,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1256
+					},
+					"costUsd": 0.042785,
+					"latencyMs": 15751,
+					"requestId": "d20dd185-297b-4b23-9a9f-8bf754228287",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Dejan pasar a tus zapatos, pero no prometen que llegues antes."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Puedes pasar así la tarde, gastando suela sin prisa y sin equivocarte."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Cuesta dejarlos atrás, pero después la vida se ve distinta."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Tu oído no notaría la letra que les cambiaría el sentido."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1612,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1256
+		},
+		"costUsd": 0.042785,
+		"latencyMs": 15751
+	}
+}
