@@ -1,0 +1,788 @@
+{
+	"id": 223,
+	"createdAt": "2026-12-25T07:30:59.342Z",
+	"runId": "2026-12-25T07-28-35Z-13pj",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v1",
+			"clues": "v1"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "ca167a75da7ecf6bf804396307cc99f3069f469b3b903c00112f6ad4613b96a5"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "cb1cce09dc88145ec47722aab6134f77ee72b6decb534c9f9a7295e80472ee98"
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 15,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 15,
+				"categoryOriginality": 5,
+				"difficultyProgression": 5,
+				"vocabularyAccessibility": 40
+			},
+			"misdirection": {
+				"nearMiss": 0,
+				"falseGroup": 0,
+				"ambiguous": 0,
+				"reinterpretation": 0,
+				"crossGroup": 0
+			},
+			"acceptance": {
+				"minTotal": 80,
+				"minPerDimension": {
+					"linguisticValidity": 70,
+					"solutionUniqueness": 70,
+					"misdirectionQuality": 60,
+					"vocabularyAccessibility": 85
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"expectedMiss": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"audience": "kids"
+	},
+	"summary": {
+		"attemptsUsed": 2,
+		"acceptedAttempt": 2,
+		"finalScore": 94.4,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 10,
+			"outputTokens": 17039,
+			"cacheReadInputTokens": 13805,
+			"cacheCreationInputTokens": 16270
+		},
+		"costUsd": 0.47374,
+		"latencyMs": 144080
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T07:28:35.099Z",
+			"finishedAt": "2026-12-25T07:29:51.461Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "79d02be3c92426322744e8df109b2a6ae80f59fcdea3341a14060ab72167b3b1",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 9125,
+					"cacheReadInputTokens": 3862,
+					"cacheCreationInputTokens": 3748
+				},
+				"costUsd": 0.213264,
+				"latencyMs": 76291,
+				"requestId": "3e5c9469-648b-4254-9555-5b09b81204c9",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"🦁",
+					"🛒",
+					"🥑",
+					"🎧",
+					"📦",
+					"🦈",
+					"📻",
+					"🧅",
+					"🍅",
+					"💻",
+					"🧳",
+					"🦖",
+					"📱",
+					"🌶",
+					"🐊",
+					"👜"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Animales con dientes grandes",
+						"mechanic": "animals sharing a visible trait",
+						"words": [
+							"🦁",
+							"🦈",
+							"🦖",
+							"🐊"
+						],
+						"explanation": "El león, el tiburón, el dinosaurio y el cocodrilo tienen dientes muy grandes."
+					},
+					{
+						"difficulty": "green",
+						"category": "Para hacer guacamole",
+						"mechanic": "ingredients of one familiar dish",
+						"words": [
+							"🥑",
+							"🍅",
+							"🧅",
+							"🌶"
+						],
+						"explanation": "El guacamole se hace con aguacate, jitomate, cebolla y chile."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Para llevar cosas adentro",
+						"mechanic": "objects with the same use: carrying things inside",
+						"words": [
+							"🛒",
+							"🧳",
+							"👜",
+							"📦"
+						],
+						"explanation": "En el carrito del súper, la maleta, la bolsa y la caja metes cosas para llevarlas."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Para oír canciones",
+						"mechanic": "objects with the same use: listening to songs",
+						"words": [
+							"🎧",
+							"📻",
+							"📱",
+							"💻"
+						],
+						"explanation": "Con los audífonos, el radio, el celular y la computadora puedes oír tus canciones."
+					}
+				],
+				"misdirections": [],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "Los cuatro grupos vienen de mundos separados: animales, comida, objetos para cargar y música. Del mundo de las verduras sale el guacamole; del de la música, oír canciones; del de las ruedas, el carrito del súper, dentro de un grupo de cosas para llevar. El mundo de cabeza y pies se cambió por animales, porque sus ideas ya se usaron en otros tableros. Se repiten solo cuatro pictogramas del mes: aguacate, cocodrilo, celular y computadora. Ninguna ficha encaja en un segundo grupo."
+				},
+				"labels": [
+					{
+						"glyph": "🦁",
+						"label": "león"
+					},
+					{
+						"glyph": "🛒",
+						"label": "carrito del súper"
+					},
+					{
+						"glyph": "🥑",
+						"label": "aguacate"
+					},
+					{
+						"glyph": "🎧",
+						"label": "audífonos"
+					},
+					{
+						"glyph": "📦",
+						"label": "caja"
+					},
+					{
+						"glyph": "🦈",
+						"label": "tiburón"
+					},
+					{
+						"glyph": "📻",
+						"label": "radio"
+					},
+					{
+						"glyph": "🧅",
+						"label": "cebolla"
+					},
+					{
+						"glyph": "🍅",
+						"label": "jitomate"
+					},
+					{
+						"glyph": "💻",
+						"label": "computadora"
+					},
+					{
+						"glyph": "🧳",
+						"label": "maleta"
+					},
+					{
+						"glyph": "🦖",
+						"label": "dinosaurio"
+					},
+					{
+						"glyph": "📱",
+						"label": "celular"
+					},
+					{
+						"glyph": "🌶",
+						"label": "chile"
+					},
+					{
+						"glyph": "🐊",
+						"label": "cocodrilo"
+					},
+					{
+						"glyph": "👜",
+						"label": "bolsa"
+					}
+				]
+			},
+			"validation": {
+				"ok": false,
+				"issues": [
+					{
+						"code": "words-reused",
+						"words": [
+							"🦖",
+							"🐊",
+							"🥑",
+							"🧳",
+							"👜",
+							"📦"
+						],
+						"message": "6 entries were already used in earlier puzzles, and at most 4 may be: \"🦖 dinosaurio\" (#215), \"🐊 cocodrilo\" (#201), \"🥑 aguacate\" (#208), \"🧳 maleta\" (#215), \"👜 bolsa\" (#215), \"📦 caja\" (#215). Replace at least 2 of them."
+					}
+				]
+			},
+			"boardSeed": null,
+			"board": null,
+			"solver": null,
+			"solverOutput": null,
+			"reconciliation": null,
+			"judge": null,
+			"judgeOutput": null,
+			"score": null,
+			"decision": "rejected-structural",
+			"rejectionReasons": [
+				"[words-reused] 6 entries were already used in earlier puzzles, and at most 4 may be: \"🦖 dinosaurio\" (#215), \"🐊 cocodrilo\" (#201), \"🥑 aguacate\" (#208), \"🧳 maleta\" (#215), \"👜 bolsa\" (#215), \"📦 caja\" (#215). Replace at least 2 of them."
+			],
+			"feedback": "Your previous puzzle failed deterministic validation and was rejected before any editorial review. Fix every problem below.\n\n- [words-reused] 6 entries were already used in earlier puzzles, and at most 4 may be: \"🦖 dinosaurio\" (#215), \"🐊 cocodrilo\" (#201), \"🥑 aguacate\" (#208), \"🧳 maleta\" (#215), \"👜 bolsa\" (#215), \"📦 caja\" (#215). Replace at least 2 of them.\n\nReturn the complete revised puzzle (all 16 entries, four groups, misdirections and validation), not a diff.",
+			"usage": {
+				"inputTokens": 2,
+				"outputTokens": 9125,
+				"cacheReadInputTokens": 3862,
+				"cacheCreationInputTokens": 3748
+			},
+			"costUsd": 0.213264,
+			"latencyMs": 76291
+		},
+		{
+			"attempt": 2,
+			"startedAt": "2026-12-25T07:29:51.510Z",
+			"finishedAt": "2026-12-25T07:30:49.925Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "79d02be3c92426322744e8df109b2a6ae80f59fcdea3341a14060ab72167b3b1",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 3,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 4655,
+					"cacheReadInputTokens": 3862,
+					"cacheCreationInputTokens": 5518
+				},
+				"costUsd": 0.138024,
+				"latencyMs": 39006,
+				"requestId": "0770cf23-d959-40f9-910e-1ec0a9ab077b",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"🦈",
+					"🍦",
+					"👂",
+					"🥑",
+					"🍅",
+					"🐅",
+					"⛄",
+					"👃",
+					"🕯",
+					"👄",
+					"🌶",
+					"🦁",
+					"🦶",
+					"🧅",
+					"🐊",
+					"🍫"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Partes de tu cuerpo",
+						"mechanic": "parts of the body",
+						"words": [
+							"👂",
+							"👃",
+							"👄",
+							"🦶"
+						],
+						"explanation": "La oreja, la nariz, la boca y el pie son partes de tu cuerpo."
+					},
+					{
+						"difficulty": "green",
+						"category": "Animales con dientes grandes",
+						"mechanic": "animals sharing a visible trait",
+						"words": [
+							"🦁",
+							"🦈",
+							"🐅",
+							"🐊"
+						],
+						"explanation": "El león, el tiburón, el tigre y el cocodrilo tienen dientes muy grandes."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Para hacer guacamole",
+						"mechanic": "ingredients of one familiar dish",
+						"words": [
+							"🥑",
+							"🍅",
+							"🧅",
+							"🌶"
+						],
+						"explanation": "El guacamole se hace con aguacate, jitomate, cebolla y chile."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Se derriten con el calor",
+						"mechanic": "things that melt when they get hot",
+						"words": [
+							"🍦",
+							"⛄",
+							"🍫",
+							"🕯"
+						],
+						"explanation": "El helado, el muñeco de nieve, el chocolate y la vela se derriten con el calor."
+					}
+				],
+				"misdirections": [],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "Se corrigió la repetición: ahora solo hay cuatro pictogramas ya usados (aguacate, cocodrilo, chocolate y vela). Salieron el dinosaurio, la maleta, la bolsa y la caja. El grupo de cosas para llevar se cambió porque se parecía a «Para guardar cosas», y el de oír canciones porque sus aparatos se acercaban a una idea ya rechazada. Del mundo de las verduras sale el guacamole; del de cabeza y pies, las partes del cuerpo. Los mundos de música y ruedas se cambiaron por animales y cosas que se derriten. El helado y el chocolate son comida, pero no van en el guacamole, así que hay una sola solución."
+				},
+				"labels": [
+					{
+						"glyph": "🦈",
+						"label": "tiburón"
+					},
+					{
+						"glyph": "🍦",
+						"label": "helado"
+					},
+					{
+						"glyph": "👂",
+						"label": "oreja"
+					},
+					{
+						"glyph": "🥑",
+						"label": "aguacate"
+					},
+					{
+						"glyph": "🍅",
+						"label": "jitomate"
+					},
+					{
+						"glyph": "🐅",
+						"label": "tigre"
+					},
+					{
+						"glyph": "⛄",
+						"label": "muñeco de nieve"
+					},
+					{
+						"glyph": "👃",
+						"label": "nariz"
+					},
+					{
+						"glyph": "🕯",
+						"label": "vela"
+					},
+					{
+						"glyph": "👄",
+						"label": "boca"
+					},
+					{
+						"glyph": "🌶",
+						"label": "chile"
+					},
+					{
+						"glyph": "🦁",
+						"label": "león"
+					},
+					{
+						"glyph": "🦶",
+						"label": "pie"
+					},
+					{
+						"glyph": "🧅",
+						"label": "cebolla"
+					},
+					{
+						"glyph": "🐊",
+						"label": "cocodrilo"
+					},
+					{
+						"glyph": "🍫",
+						"label": "chocolate"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:219:2",
+			"board": [
+				"🦶",
+				"🍅",
+				"🌶",
+				"🍦",
+				"👄",
+				"🐊",
+				"🦁",
+				"🍫",
+				"🐅",
+				"🦈",
+				"🥑",
+				"👂",
+				"🧅",
+				"🕯",
+				"⛄",
+				"👃"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1519,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 764
+				},
+				"costUsd": 0.036911,
+				"latencyMs": 11940,
+				"requestId": "4132527f-1b1b-4b91-89b4-b0a28f6d7f5c",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🍅",
+							"🌶",
+							"🥑",
+							"🧅"
+						],
+						"category": "Ingredientes del guacamole",
+						"explanation": "Jitomate/tomate, chile, aguacate y cebolla son ingredientes clásicos del guacamole.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🦶",
+							"👄",
+							"👂",
+							"👃"
+						],
+						"category": "Partes del cuerpo",
+						"explanation": "Pie, boca, oreja y nariz son partes del cuerpo humano.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🐊",
+							"🦁",
+							"🐅",
+							"🦈"
+						],
+						"category": "Grandes depredadores",
+						"explanation": "Cocodrilo, león, tigre y tiburón son animales carnívoros, peligrosos y de grandes dientes.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🍦",
+							"🍫",
+							"🕯",
+							"⛄"
+						],
+						"category": "Cosas que se derriten",
+						"explanation": "Helado, chocolate, vela y muñeco de nieve se derriten con el calor.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"🍅",
+							"🌶",
+							"🥑",
+							"🍫"
+						],
+						"apparentCategory": "Palabras de origen náhuatl (tomate, chile, aguacate, chocolate)",
+						"whyRejected": "Dejaría fuera a la cebolla, que no se derrite ni encaja en los otros grupos; además, el grupo de cosas que se derriten quedaría con solo tres."
+					},
+					{
+						"words": [
+							"👄",
+							"🦁",
+							"🐅"
+						],
+						"apparentCategory": "Clubes de fútbol (Boca, León, Tigre)",
+						"whyRejected": "Solo hay tres candidatos claros, y usarlos rompe los grupos de partes del cuerpo y de depredadores."
+					},
+					{
+						"words": [
+							"🍦",
+							"🍫",
+							"🍅",
+							"🥑",
+							"🧅",
+							"🌶"
+						],
+						"apparentCategory": "Alimentos",
+						"whyRejected": "Son seis candidatos; se separan con precisión entre ingredientes del guacamole y cosas que se derriten."
+					},
+					{
+						"words": [
+							"🍦",
+							"⛄"
+						],
+						"apparentCategory": "Cosas frías",
+						"whyRejected": "Solo hay dos candidatos; ambos encajan en cosas que se derriten."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Tablero limpio, con partición única. Los nombres varían por región (jitomate/tomate, chile/ají, aguacate/palta, oreja/oído, helado/nieve), pero la solución se basa en lo que muestran las imágenes y no se ve afectada. El grupo del guacamole también podría titularse «ingredientes de salsa o pico de gallo», con las mismas cuatro entradas."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "blue",
+						"category": "Para hacer guacamole",
+						"solverCategory": "Ingredientes del guacamole",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Partes de tu cuerpo",
+						"solverCategory": "Partes del cuerpo",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Animales con dientes grandes",
+						"solverCategory": "Grandes depredadores",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Se derriten con el calor",
+						"solverCategory": "Cosas que se derriten",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "264d721de948f1fe5748e91660129df85db68ea5033023bb76cf7d86fc5b336d",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 802,
+					"cacheReadInputTokens": 2311,
+					"cacheCreationInputTokens": 5076
+				},
+				"costUsd": 0.057118,
+				"latencyMs": 7427,
+				"requestId": "43819729-b30d-4ebd-a315-bbfe37645af0",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"unfamiliarEntries": [],
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 95,
+					"solutionUniqueness": 97,
+					"misdirectionQuality": 92,
+					"categoryOriginality": 85,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 94
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups. Every picture shows something these children name themselves, and the four worlds stay apart. «Para hacer guacamole» is familiar from the family table, and «Se derriten con el calor» is a concrete rule that takes just a little more thought. 🍦 and 🍫 are food, but they clearly do not go in guacamole, so the solution stays unique. Small notes, none blocking: 👄 may be called «labios» and 🍅 «tomate» by some children, but both still land in the right group. In one color, 🧅 is the least distinct picture, though 🥑, 🍅 and 🌶 make it clear. No replacement needed."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 95,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 92,
+					"categoryOriginality": 85,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 94
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 94.4,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 6976,
+				"cacheReadInputTokens": 8227,
+				"cacheCreationInputTokens": 11358
+			},
+			"costUsd": 0.232053,
+			"latencyMs": 58373
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v1",
+					"promptSha256": "cde04c303c648b51fc04860e10970274e6e4e215e3e822cd5d5def89176e20f5",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 938,
+						"cacheReadInputTokens": 1716,
+						"cacheCreationInputTokens": 1164
+					},
+					"costUsd": 0.028423,
+					"latencyMs": 9416,
+					"requestId": "653e3be6-0f43-473b-926d-3f5210c88b8d",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Párate frente al espejo y mírate de arriba abajo."
+					},
+					{
+						"difficulty": "green",
+						"clue": "¡Cuidado, te pueden dar una mordida enorme!"
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Todo se mezcla en un plato y se come con totopos."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Si los dejas mucho rato al sol, pierden su forma."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 938,
+			"cacheReadInputTokens": 1716,
+			"cacheCreationInputTokens": 1164
+		},
+		"costUsd": 0.028423,
+		"latencyMs": 9416
+	}
+}

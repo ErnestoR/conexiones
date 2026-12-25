@@ -1,0 +1,831 @@
+{
+	"id": 222,
+	"createdAt": "2026-12-25T07:30:53.771Z",
+	"runId": "2026-12-25T07-29-18Z-grs4",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v1",
+			"clues": "v1"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "ca167a75da7ecf6bf804396307cc99f3069f469b3b903c00112f6ad4613b96a5"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 15,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 15,
+				"categoryOriginality": 5,
+				"difficultyProgression": 5,
+				"vocabularyAccessibility": 40
+			},
+			"misdirection": {
+				"nearMiss": 0,
+				"falseGroup": 0,
+				"ambiguous": 0,
+				"reinterpretation": 0,
+				"crossGroup": 0
+			},
+			"acceptance": {
+				"minTotal": 80,
+				"minPerDimension": {
+					"linguisticValidity": 70,
+					"solutionUniqueness": 70,
+					"misdirectionQuality": 60,
+					"vocabularyAccessibility": 85
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"expectedMiss": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"audience": "kids"
+	},
+	"summary": {
+		"attemptsUsed": 2,
+		"acceptedAttempt": 2,
+		"finalScore": 95.3,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 16,
+			"outputTokens": 10981,
+			"cacheReadInputTokens": 18290,
+			"cacheCreationInputTokens": 18011
+		},
+		"costUsd": 0.36743,
+		"latencyMs": 95237
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T07:29:18.324Z",
+			"finishedAt": "2026-12-25T07:30:13.365Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "79d02be3c92426322744e8df109b2a6ae80f59fcdea3341a14060ab72167b3b1",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 4060,
+					"cacheReadInputTokens": 3064,
+					"cacheCreationInputTokens": 3125
+				},
+				"costUsd": 0.106821,
+				"latencyMs": 34440,
+				"requestId": "0546f791-9fad-4653-a740-b1f89d719414",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Gato",
+					"Jamón",
+					"Ojos",
+					"Radio",
+					"Queso",
+					"Hámster",
+					"Bocina",
+					"Nariz",
+					"Tortuga",
+					"Aguacate",
+					"Cejas",
+					"Celular",
+					"Mayonesa",
+					"Pez",
+					"Audífonos",
+					"Cachetes"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Mascotas para tener en casa",
+						"mechanic": "Concrete category: common pets",
+						"words": [
+							"Gato",
+							"Hámster",
+							"Tortuga",
+							"Pez"
+						],
+						"explanation": "Son animales que pueden vivir en tu casa, y tú les das de comer."
+					},
+					{
+						"difficulty": "green",
+						"category": "Partes de la cara",
+						"mechanic": "Concrete category: parts of the face",
+						"words": [
+							"Ojos",
+							"Nariz",
+							"Cejas",
+							"Cachetes"
+						],
+						"explanation": "Mírate en el espejo: ¡todo esto está en tu cara!"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Lo que le pones a una torta",
+						"mechanic": "Shared use: common torta fillings",
+						"words": [
+							"Jamón",
+							"Queso",
+							"Aguacate",
+							"Mayonesa"
+						],
+						"explanation": "Abres el pan, pones todo esto y ya tienes una torta para el recreo."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Para oír canciones",
+						"mechanic": "Shared function: things you listen to songs with",
+						"words": [
+							"Radio",
+							"Bocina",
+							"Celular",
+							"Audífonos"
+						],
+						"explanation": "Con todo esto puedes oír las canciones que te gustan."
+					}
+				],
+				"misdirections": [],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.95,
+					"editorialNotes": "Cuatro mundos separados: mascotas, cara, torta y canciones. Ninguna palabra cabe en dos grupos y hay una sola solución. Solo se repiten dos palabras de juegos anteriores: Queso y Celular. El mundo de las ruedas se cambió por el cuerpo, porque sus ideas claras ya se usaron (te subes y tienen ruedas, van por la calle, partes de un carro). El grupo de música trata de aparatos para oír canciones, no de instrumentos, para no repetir «Para tocar música»."
+				}
+			},
+			"validation": {
+				"ok": false,
+				"issues": [
+					{
+						"code": "category-reused",
+						"difficulty": "green",
+						"message": "Category \"Partes de la cara\" (green) was already used in puzzle #221 as \"Partes de la cara\". Build this group on a different idea."
+					}
+				]
+			},
+			"boardSeed": "conexiones:220:1",
+			"board": [
+				"Pez",
+				"Cachetes",
+				"Audífonos",
+				"Queso",
+				"Jamón",
+				"Ojos",
+				"Cejas",
+				"Hámster",
+				"Tortuga",
+				"Radio",
+				"Aguacate",
+				"Gato",
+				"Nariz",
+				"Bocina",
+				"Celular",
+				"Mayonesa"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1117,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 740
+				},
+				"costUsd": 0.028679,
+				"latencyMs": 8625,
+				"requestId": "91a96579-287e-486a-90c3-8f8c39549ff0",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"CACHETES",
+							"OJOS",
+							"CEJAS",
+							"NARIZ"
+						],
+						"category": "Partes de la cara",
+						"explanation": "Las cuatro son partes visibles del rostro.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"PEZ",
+							"HÁMSTER",
+							"TORTUGA",
+							"GATO"
+						],
+						"category": "Mascotas",
+						"explanation": "Animales que comúnmente se tienen como mascota en casa.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"QUESO",
+							"JAMÓN",
+							"AGUACATE",
+							"MAYONESA"
+						],
+						"category": "Ingredientes de una torta o sándwich",
+						"explanation": "Ingredientes típicos de una torta mexicana o un sándwich.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"AUDÍFONOS",
+							"RADIO",
+							"BOCINA",
+							"CELULAR"
+						],
+						"category": "Aparatos para escuchar música o audio",
+						"explanation": "Dispositivos electrónicos que reproducen sonido.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"RADIO",
+							"OJOS",
+							"NARIZ",
+							"CEJAS",
+							"CACHETES"
+						],
+						"apparentCategory": "Partes del cuerpo",
+						"whyRejected": "RADIO es también un hueso del antebrazo, pero no es parte de la cara, y se necesita en el grupo de audio."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Tablero muy directo: cuatro categorías semánticas casi sin cruces ni juego de palabras; no hay un grupo de dificultad realmente morada. CELULAR es el miembro menos específico del grupo de audio, pero encaja. Vocabulario natural en México (CACHETES, BOCINA, AUDÍFONOS, CELULAR)."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "green",
+						"category": "Partes de la cara",
+						"solverCategory": "Partes de la cara",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Mascotas para tener en casa",
+						"solverCategory": "Mascotas",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Lo que le pones a una torta",
+						"solverCategory": "Ingredientes de una torta o sándwich",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Para oír canciones",
+						"solverCategory": "Aparatos para escuchar música o audio",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "264d721de948f1fe5748e91660129df85db68ea5033023bb76cf7d86fc5b336d",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 519,
+					"cacheReadInputTokens": 2311,
+					"cacheCreationInputTokens": 3449
+				},
+				"costUsd": 0.038442,
+				"latencyMs": 5003,
+				"requestId": "0c64fdf4-b647-4ba3-a986-d4ba86e5d86d",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"unfamiliarEntries": [],
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 95,
+					"solutionUniqueness": 99,
+					"misdirectionQuality": 97,
+					"categoryOriginality": 80,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 95
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups. Pets, face, torta and songs are separate worlds, and every entry fits only its own group. All 16 words are ones children in Mexico say themselves; \"Cachetes\", \"Bocina\" and \"Audífonos\" are the right everyday Mexican words. \"Radio\" is the least used by children today, but they know it from the car and from home, so it can stay. The torta group is the most fun because it comes from recess. Optional polish: shorten \"Mascotas para tener en casa\" to \"Mascotas\". No replacements needed."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 95,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 97,
+					"categoryOriginality": 80,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 95
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 95.2,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "rejected-structural",
+			"rejectionReasons": [
+				"[category-reused] Category \"Partes de la cara\" (green) was already used in puzzle #221 as \"Partes de la cara\". Build this group on a different idea."
+			],
+			"feedback": "Your previous puzzle failed deterministic validation and was rejected before any editorial review. Fix every problem below.\n\n- [category-reused] Category \"Partes de la cara\" (green) was already used in puzzle #221 as \"Partes de la cara\". Build this group on a different idea.\n\nReturn the complete revised puzzle (all 16 entries, four groups, misdirections and validation), not a diff.",
+			"usage": {
+				"inputTokens": 8,
+				"outputTokens": 6390,
+				"cacheReadInputTokens": 9145,
+				"cacheCreationInputTokens": 8301
+			},
+			"costUsd": 0.196069,
+			"latencyMs": 54885
+		},
+		{
+			"attempt": 2,
+			"startedAt": "2026-12-25T07:30:13.386Z",
+			"finishedAt": "2026-12-25T07:30:46.383Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "79d02be3c92426322744e8df109b2a6ae80f59fcdea3341a14060ab72167b3b1",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 3,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2305,
+					"cacheReadInputTokens": 3064,
+					"cacheCreationInputTokens": 4501
+				},
+				"costUsd": 0.082729,
+				"latencyMs": 19169,
+				"requestId": "3d929368-579c-4ef7-b616-81bca416ebf0",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Gato",
+					"Jamón",
+					"Domingo",
+					"Radio",
+					"Queso",
+					"Hámster",
+					"Bocina",
+					"Lunes",
+					"Tortuga",
+					"Aguacate",
+					"Sábado",
+					"Celular",
+					"Mayonesa",
+					"Pez",
+					"Audífonos",
+					"Martes"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Mascotas para tener en casa",
+						"mechanic": "Concrete category: common pets",
+						"words": [
+							"Gato",
+							"Hámster",
+							"Tortuga",
+							"Pez"
+						],
+						"explanation": "Son animales que pueden vivir en tu casa, y tú los cuidas."
+					},
+					{
+						"difficulty": "green",
+						"category": "Días de la semana",
+						"mechanic": "Concrete category: days of the week",
+						"words": [
+							"Lunes",
+							"Martes",
+							"Sábado",
+							"Domingo"
+						],
+						"explanation": "Son días de la semana: unos vas a la escuela y otros descansas."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Lo que le pones a una torta",
+						"mechanic": "Shared use: common torta fillings",
+						"words": [
+							"Jamón",
+							"Queso",
+							"Aguacate",
+							"Mayonesa"
+						],
+						"explanation": "Abres el pan, pones todo esto y ya tienes una torta para el recreo."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Para oír canciones",
+						"mechanic": "Shared function: things you listen to songs with",
+						"words": [
+							"Radio",
+							"Bocina",
+							"Celular",
+							"Audífonos"
+						],
+						"explanation": "Con todo esto puedes oír las canciones que te gustan."
+					}
+				],
+				"misdirections": [],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.95,
+					"editorialNotes": "Se quitó el grupo «Partes de la cara», que ya se había usado, y se cambió por «Días de la semana», una idea nueva que los niños dicen todos los días. Los cuatro mundos están separados: mascotas, días, torta y canciones. Ninguna palabra cabe en dos grupos y hay una sola solución. Solo se repite una palabra de juegos anteriores: Celular. El mundo de las ruedas se cambió por otro porque sus ideas claras ya se usaron. El grupo de música trata de aparatos para oír canciones, no de instrumentos, para no repetir «Para tocar música»."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:220:2",
+			"board": [
+				"Queso",
+				"Radio",
+				"Aguacate",
+				"Lunes",
+				"Mayonesa",
+				"Pez",
+				"Sábado",
+				"Hámster",
+				"Jamón",
+				"Gato",
+				"Domingo",
+				"Bocina",
+				"Tortuga",
+				"Audífonos",
+				"Martes",
+				"Celular"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1042,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 741
+				},
+				"costUsd": 0.027187,
+				"latencyMs": 8313,
+				"requestId": "a47e24ee-2da4-4379-b071-6de9491e7b4e",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"LUNES",
+							"MARTES",
+							"SÁBADO",
+							"DOMINGO"
+						],
+						"category": "Días de la semana",
+						"explanation": "Los cuatro son nombres de días de la semana.",
+						"confidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"PEZ",
+							"HÁMSTER",
+							"GATO",
+							"TORTUGA"
+						],
+						"category": "Mascotas",
+						"explanation": "Animales que comúnmente se tienen como mascotas en casa.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"QUESO",
+							"AGUACATE",
+							"MAYONESA",
+							"JAMÓN"
+						],
+						"category": "Ingredientes de una torta o sándwich",
+						"explanation": "Ingredientes típicos con los que se prepara una torta o un sándwich.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"RADIO",
+							"BOCINA",
+							"AUDÍFONOS",
+							"CELULAR"
+						],
+						"category": "Aparatos para escuchar música o audio",
+						"explanation": "Dispositivos que reproducen sonido y se usan para escuchar música.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.98,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"MARTES",
+							"PEZ",
+							"GATO",
+							"TORTUGA"
+						],
+						"apparentCategory": "Animales (la marta, plural 'martas', se parece a MARTES, que además es el género zoológico)",
+						"whyRejected": "Lectura muy rebuscada; MARTES es necesario para completar los días de la semana y HÁMSTER quedaría sin grupo."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Partición única y muy directa: cuatro categorías semánticas sin cruces reales, por lo que el tablero resulta muy fácil. CELULAR es el miembro menos prototípico de su grupo, pero encaja. BOCINA con el sentido de 'altavoz' es uso natural en México; en otros países se dice 'parlante'."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "green",
+						"category": "Días de la semana",
+						"solverCategory": "Días de la semana",
+						"solverConfidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Mascotas para tener en casa",
+						"solverCategory": "Mascotas",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Lo que le pones a una torta",
+						"solverCategory": "Ingredientes de una torta o sándwich",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Para oír canciones",
+						"solverCategory": "Aparatos para escuchar música o audio",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.98,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "264d721de948f1fe5748e91660129df85db68ea5033023bb76cf7d86fc5b336d",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 562,
+					"cacheReadInputTokens": 2311,
+					"cacheCreationInputTokens": 3486
+				},
+				"costUsd": 0.039598,
+				"latencyMs": 5483,
+				"requestId": "7c8e4aa9-fb82-43bc-a53d-284bcb6808b0",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"unfamiliarEntries": [],
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 94,
+					"solutionUniqueness": 99,
+					"misdirectionQuality": 98,
+					"categoryOriginality": 80,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 95
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups. The worlds stay apart, every entry fits only its own group, and the blind solver found all four. All 16 words are ones children in Mexico say at home or at school; \"RADIO\" is the least used today, but they know it from the car and from home. The torta group is lively and very Mexican, and \"BOCINA\" and \"AUDÍFONOS\" are the right Mexican words. The days of the week are the most school-like group, but they are clear and fine here. Optional polish: shorten the yellow title to «Mascotas», and make the green explanation smoother: «Son días de la semana: unos días vas a la escuela y otros descansas.» No entry needs replacing."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 94,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 98,
+					"categoryOriginality": 80,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 95
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 95.3,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 3909,
+				"cacheReadInputTokens": 7429,
+				"cacheCreationInputTokens": 8728
+			},
+			"costUsd": 0.149514,
+			"latencyMs": 32965
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v1",
+					"promptSha256": "cde04c303c648b51fc04860e10970274e6e4e215e3e822cd5d5def89176e20f5",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 682,
+						"cacheReadInputTokens": 1716,
+						"cacheCreationInputTokens": 982
+					},
+					"costUsd": 0.021847,
+					"latencyMs": 7387,
+					"requestId": "5393e5cd-17f2-42be-b5d6-b6e0278f440c",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Necesitan que les des comida y mucho cariño."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Búscalos en el calendario de tu salón."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "¡Qué rico saben adentro de un pan!"
+					},
+					{
+						"difficulty": "purple",
+						"clue": "¿Y si les subes el volumen para bailar?"
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 682,
+			"cacheReadInputTokens": 1716,
+			"cacheCreationInputTokens": 982
+		},
+		"costUsd": 0.021847,
+		"latencyMs": 7387
+	}
+}
