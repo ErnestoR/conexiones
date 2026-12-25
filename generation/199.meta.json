@@ -1,0 +1,663 @@
+{
+	"id": 199,
+	"createdAt": "2026-12-25T06:36:37.035Z",
+	"runId": "2026-12-25T06-34-37Z-tevq",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 88.7,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 14108,
+			"cacheReadInputTokens": 10243,
+			"cacheCreationInputTokens": 29555
+		},
+		"costUsd": 0.520681,
+		"latencyMs": 119698
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T06:34:37.283Z",
+			"finishedAt": "2026-12-25T06:36:25.595Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 9777,
+					"cacheReadInputTokens": 3574,
+					"cacheCreationInputTokens": 21851
+				},
+				"costUsd": 0.371071,
+				"latencyMs": 81817,
+				"requestId": "5d3ab528-c617-45df-8fac-5f7dc007c2a3",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Bañarse",
+					"Pelarse",
+					"Doblarse",
+					"Frotarse",
+					"Arrugarse",
+					"Lavarse",
+					"Pintarse",
+					"Peinarse",
+					"Largarse",
+					"Maquillarse",
+					"Estrecharse",
+					"Rajarse",
+					"Ensuciarse",
+					"Achicarse",
+					"Rasurarse",
+					"Esfumarse"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Arreglarse para salir",
+						"mechanic": "Conexión semántica directa, con interferencia de verbos de aseo que pertenecen a otros grupos",
+						"words": [
+							"Bañarse",
+							"Peinarse",
+							"Rasurarse",
+							"Maquillarse"
+						],
+						"explanation": "Son pasos comunes del arreglo personal antes de salir de casa. Hay otros verbos que parecen caber aquí, pero hacen falta en otros grupos."
+					},
+					{
+						"difficulty": "green",
+						"category": "Irse de un lugar, dicho de otro modo",
+						"mechanic": "Sinónimos coloquiales",
+						"words": [
+							"Largarse",
+							"Esfumarse",
+							"Pelarse",
+							"Pintarse"
+						],
+						"explanation": "Las cuatro son formas de decir que alguien se va: «se largó», «se esfumó», «se peló» y «se pintó» (o «se pintó de colores»)."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Flaquear ante un reto",
+						"mechanic": "Significados figurados de verbos que parecen describir cambios físicos",
+						"words": [
+							"Rajarse",
+							"Arrugarse",
+							"Achicarse",
+							"Doblarse"
+						],
+						"explanation": "En sentido figurado, todos describen a quien no aguanta la presión: se raja, se arruga, se achica o se dobla. Por algo dicen que Jalisco nunca se raja."
+					},
+					{
+						"difficulty": "purple",
+						"category": "___ las manos",
+						"mechanic": "Verbos que completan una expresión con las mismas palabras finales",
+						"words": [
+							"Lavarse",
+							"Frotarse",
+							"Ensuciarse",
+							"Estrecharse"
+						],
+						"explanation": "Lavarse las manos es desentenderse de algo; frotárselas, saborear lo que viene; ensuciárselas, meterse en algo turbio; y estrechárselas, saludarse o cerrar un trato."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Lo que le pasa a la ropa",
+						"words": [
+							"Ensuciarse",
+							"Lavarse",
+							"Arrugarse",
+							"Doblarse"
+						],
+						"type": "false-group",
+						"explanation": "La ropa se ensucia, se lava, se arruga y se dobla: parece un grupo perfecto. Pero elegirlo deja incompletos «___ las manos» y «Flaquear ante un reto», con dos palabras menos cada uno."
+					},
+					{
+						"apparentCategory": "Frente al espejo",
+						"words": [
+							"Peinarse",
+							"Maquillarse",
+							"Pintarse",
+							"Rasurarse"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro se hacen frente al espejo, pero si Pintarse entra aquí, Bañarse se queda sin grupo y a las formas de irse les falta una."
+					},
+					{
+						"apparentCategory": "En la regadera",
+						"words": [
+							"Bañarse",
+							"Lavarse",
+							"Frotarse"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres van juntas bajo el agua, pero falta Enjabonarse. Lavarse y Frotarse esperan un complemento: las manos."
+					},
+					{
+						"apparentCategory": "Ocupar menos espacio",
+						"words": [
+							"Achicarse",
+							"Estrecharse",
+							"Doblarse"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres sugieren reducir el tamaño, pero falta Encogerse. Achicarse y Doblarse hablan de flaquear, y Estrecharse va con las manos."
+					},
+					{
+						"apparentCategory": "En la barbería",
+						"words": [
+							"Pelarse",
+							"Peinarse",
+							"Rasurarse"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres remiten a la barbería, pero falta una cuarta, como Teñirse. Además, Pelarse aquí significa irse."
+					},
+					{
+						"apparentCategory": "Arreglarse para salir",
+						"words": [
+							"Pintarse",
+							"Maquillarse"
+						],
+						"type": "red-herring",
+						"explanation": "Parecen sinónimos inseparables, pero solo Maquillarse es del arreglo personal: Pintarse va con las formas de irse."
+					},
+					{
+						"apparentCategory": "Arreglo personal o irse",
+						"words": [
+							"Pintarse"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser maquillarse o, en el habla mexicana, irse de un lugar."
+					},
+					{
+						"apparentCategory": "Corte de cabello o irse",
+						"words": [
+							"Pelarse"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser cortarse el cabello o escaparse a toda prisa."
+					},
+					{
+						"apparentCategory": "Aseo, ropa o frase hecha",
+						"words": [
+							"Lavarse"
+						],
+						"type": "ambiguous",
+						"explanation": "Cabe en el aseo personal y en el ciclo de la ropa, pero completa «lavarse las manos»."
+					},
+					{
+						"apparentCategory": "Ropa o falta de firmeza",
+						"words": [
+							"Doblarse"
+						],
+						"type": "ambiguous",
+						"explanation": "Hace pensar en ropa recién lavada, pero también se dobla quien cede ante la presión."
+					},
+					{
+						"apparentCategory": "Reducir el tamaño o saludarse",
+						"words": [
+							"Estrecharse"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece sinónimo de hacerse más angosto, como Achicarse, pero también es lo que hacen dos personas con las manos."
+					},
+					{
+						"apparentCategory": "Ropa sin planchar o piel con los años",
+						"words": [
+							"Arrugarse"
+						],
+						"type": "reinterpretation",
+						"explanation": "Hay que dejar de pensar en telas o en la piel y leerlo en sentido figurado: arrugarse es acobardarse."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "Las 16 entradas son verbos terminados en -arse, así que la forma no da ninguna pista. Se revisaron los intercambios más tentadores. Pintarse, Pelarse y Lavarse podrían entrar en el arreglo personal, pero solo hay cuatro verbos para «irse», y ni Bañarse, ni Peinarse, ni Rasurarse, ni Maquillarse pueden ocupar esos lugares o completar con naturalidad «___ las manos». El grupo falso de la ropa toma dos palabras del azul y dos del morado, por lo que impide completar ambos. Se descartó Abrirse porque puede significar tanto irse como echarse para atrás, y Perfumarse porque podría competir en el grupo morado. No se encontró otra partición completa defendible."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:199:1",
+			"board": [
+				"Achicarse",
+				"Frotarse",
+				"Bañarse",
+				"Rasurarse",
+				"Doblarse",
+				"Lavarse",
+				"Pintarse",
+				"Esfumarse",
+				"Estrecharse",
+				"Arrugarse",
+				"Rajarse",
+				"Maquillarse",
+				"Peinarse",
+				"Ensuciarse",
+				"Pelarse",
+				"Largarse"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1874,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 767
+				},
+				"costUsd": 0.044035,
+				"latencyMs": 14049,
+				"requestId": "386d04a8-a377-45ae-8209-26057db9c54b",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"BAÑARSE",
+							"RASURARSE",
+							"MAQUILLARSE",
+							"PEINARSE"
+						],
+						"category": "Arreglo personal frente al espejo o en el baño",
+						"explanation": "Verbos reflexivos de la rutina diaria de aseo y arreglo personal.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"PINTARSE",
+							"ESFUMARSE",
+							"PELARSE",
+							"LARGARSE"
+						],
+						"category": "Irse (coloquial)",
+						"explanation": "Todos significan marcharse o desaparecer de un lugar; PINTARSE y PELARSE tienen ese sentido en el habla coloquial mexicana.",
+						"confidence": 0.94,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"ACHICARSE",
+							"DOBLARSE",
+							"ARRUGARSE",
+							"RAJARSE"
+						],
+						"category": "Acobardarse o echarse para atrás",
+						"explanation": "Verbos que en sentido figurado significan perder el valor, ceder o desistir.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"FROTARSE",
+							"LAVARSE",
+							"ESTRECHARSE",
+							"ENSUCIARSE"
+						],
+						"category": "___ las manos",
+						"explanation": "Todos forman una expresión habitual con «las manos»: frotarse, lavarse, estrecharse y ensuciarse las manos.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.95,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"BAÑARSE",
+							"LAVARSE",
+							"RASURARSE",
+							"PEINARSE",
+							"MAQUILLARSE",
+							"PINTARSE",
+							"PELARSE"
+						],
+						"apparentCategory": "Aseo y arreglo personal",
+						"whyRejected": "Hay siete candidatos. LAVARSE hace falta para «las manos», y PINTARSE y PELARSE para «irse», grupos que sin ellos no llegan a cuatro."
+					},
+					{
+						"words": [
+							"ACHICARSE",
+							"ESTRECHARSE",
+							"ARRUGARSE",
+							"DOBLARSE"
+						],
+						"apparentCategory": "Cambios de tamaño o forma (ropa o tela)",
+						"whyRejected": "La regla es imprecisa, y ESTRECHARSE es necesaria para «las manos»."
+					},
+					{
+						"words": [
+							"RAJARSE",
+							"PELARSE",
+							"LARGARSE",
+							"ESFUMARSE"
+						],
+						"apparentCategory": "Irse",
+						"whyRejected": "RAJARSE significa irse en Argentina y otros países, pero sin ella «acobardarse» queda con solo tres entradas."
+					},
+					{
+						"words": [
+							"PINTARSE",
+							"LAVARSE",
+							"FROTARSE",
+							"ENSUCIARSE"
+						],
+						"apparentCategory": "___ las manos / la cara",
+						"whyRejected": "«Pintarse las manos» es posible, pero no es expresión fija, y PINTARSE es necesaria para «irse»."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "PINTARSE",
+						"reason": "El sentido de «irse» es coloquial y sobre todo mexicano («pintarse de colores»); puede resultar desconocido en otros países."
+					},
+					{
+						"word": "PELARSE",
+						"reason": "El sentido de «irse» o «huir» es coloquial y regional, aunque común en México."
+					}
+				],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"ESTRECHARSE"
+						],
+						"reason": "«Estrecharse las manos» es natural, pero recíproco (dos personas), a diferencia de los otros tres, que son reflexivos. Es un matiz menor."
+					}
+				],
+				"invalidCategories": [],
+				"notes": "Partición única y sólida. DOBLARSE es la entrada menos exacta de su grupo, pues tiende más a «ceder» que a «acobardarse», pero es defendible."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Arreglarse para salir",
+						"solverCategory": "Arreglo personal frente al espejo o en el baño",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Irse de un lugar, dicho de otro modo",
+						"solverCategory": "Irse (coloquial)",
+						"solverConfidence": 0.94,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Flaquear ante un reto",
+						"solverCategory": "Acobardarse o echarse para atrás",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "___ las manos",
+						"solverCategory": "___ las manos",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "purple",
+						"words": [
+							"ESTRECHARSE"
+						],
+						"reason": "«Estrecharse las manos» es natural, pero recíproco (dos personas), a diferencia de los otros tres, que son reflexivos. Es un matiz menor."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "green",
+						"words": [
+							"PINTARSE"
+						],
+						"reason": "El sentido de «irse» es coloquial y sobre todo mexicano («pintarse de colores»); puede resultar desconocido en otros países."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "green",
+						"words": [
+							"PELARSE"
+						],
+						"reason": "El sentido de «irse» o «huir» es coloquial y regional, aunque común en México."
+					}
+				],
+				"solverConfidence": 0.95,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1366,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 5574
+				},
+				"costUsd": 0.072354,
+				"latencyMs": 12393,
+				"requestId": "6e60a336-1b1d-4ece-b70f-b30c2889c654",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 92,
+					"solutionUniqueness": 94,
+					"misdirectionQuality": 87,
+					"categoryOriginality": 76,
+					"difficultyProgression": 78,
+					"vocabularyAccessibility": 91
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Strong, publishable board; keep all four groups. The blind solver found the exact intended partition, and no alternative holds up. \"Rajarse\" can mean \"irse\" in Argentina, but moving it leaves blue with three words. \"Pintarse\" fits yellow, but then \"Irse\" is one short and \"Bañarse\" has no other home. \"Pintarse las manos\" is possible but not a set expression, and \"Pintarse\" is needed in green.\n\nLinguistic flags: none is disqualifying. \"Estrecharse las manos\" is reciprocal rather than reflexive, but it is fully natural and the rule only asks for a completed expression. \"Pintarse\" and \"Pelarse\" as \"irse\" are colloquial and mainly Mexican, which suits the register, and the words themselves are familiar. \"Doblarse\" is the loosest blue member, closer to \"ceder\" than \"acobardarse\", but \"Flaquear ante un reto\" covers it.\n\nMisdirection: this is the best feature. The uniform -arse forms hide the structure. The laundry set (\"Ensuciarse\", \"Lavarse\", \"Arrugarse\", \"Doblarse\") is a convincing false four across blue and purple, and the grooming pull on \"Pintarse\", \"Pelarse\", \"Lavarse\" and \"Frotarse\" spreads interference across green and purple.\n\nOptional improvements if revised:\n1. The ceiling is a little low for hard. Three groups are semantic, and purple is a common fill-in phrase with no letter-level mechanic. The solver reached every group with about 0.95 confidence. A less guessable purple would raise the ceiling, but do not lose the laundry false group to get it.\n2. If blue is touched, \"Doblarse\" is the word to reconsider for precision, though replacing it breaks the laundry false four, so keeping it is preferable.\n3. Do not add \"Rajarse\"-like words that also mean \"irse\" (e.g. \"Abrirse\"), since they would threaten uniqueness."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 92,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 87,
+					"categoryOriginality": 76,
+					"difficultyProgression": 78,
+					"vocabularyAccessibility": 91
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 88.7,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 13017,
+				"cacheReadInputTokens": 7796,
+				"cacheCreationInputTokens": 28192
+			},
+			"costUsd": 0.48746,
+			"latencyMs": 108259
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1091,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1363
+					},
+					"costUsd": 0.033221,
+					"latencyMs": 11439,
+					"requestId": "154ef1a7-6ddc-465f-82ea-628a5760cc38",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Tu cita llega en una hora: ¿qué te falta hacer?"
+					},
+					{
+						"difficulty": "green",
+						"clue": "Llega la cuenta y, de pronto, hay una silla vacía."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Mucho hablar, pero al subir al ring le tiemblan las piernas."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Quedaron a medias: les falta justo lo que usas para aplaudir."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1091,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1363
+		},
+		"costUsd": 0.033221,
+		"latencyMs": 11439
+	}
+}
