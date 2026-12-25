@@ -1,0 +1,834 @@
+{
+	"id": 212,
+	"createdAt": "2026-12-25T07:25:23.908Z",
+	"runId": "2026-12-25T07-23-00Z-thc2",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v1",
+			"clues": "v1"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "ca167a75da7ecf6bf804396307cc99f3069f469b3b903c00112f6ad4613b96a5"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "cb1cce09dc88145ec47722aab6134f77ee72b6decb534c9f9a7295e80472ee98"
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 15,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 15,
+				"categoryOriginality": 5,
+				"difficultyProgression": 5,
+				"vocabularyAccessibility": 40
+			},
+			"misdirection": {
+				"nearMiss": 0,
+				"falseGroup": 0,
+				"ambiguous": 0,
+				"reinterpretation": 0,
+				"crossGroup": 0
+			},
+			"acceptance": {
+				"minTotal": 80,
+				"minPerDimension": {
+					"linguisticValidity": 70,
+					"solutionUniqueness": 70,
+					"misdirectionQuality": 60,
+					"vocabularyAccessibility": 85
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"expectedMiss": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"audience": "kids"
+	},
+	"summary": {
+		"attemptsUsed": 2,
+		"acceptedAttempt": 2,
+		"finalScore": 91.9,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 10,
+			"outputTokens": 16216,
+			"cacheReadInputTokens": 13805,
+			"cacheCreationInputTokens": 14001
+		},
+		"costUsd": 0.439128,
+		"latencyMs": 142628
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T07:23:01.104Z",
+			"finishedAt": "2026-12-25T07:23:48.289Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "79d02be3c92426322744e8df109b2a6ae80f59fcdea3341a14060ab72167b3b1",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 5511,
+					"cacheReadInputTokens": 3862,
+					"cacheCreationInputTokens": 2297
+				},
+				"costUsd": 0.129376,
+				"latencyMs": 47127,
+				"requestId": "20f97e8e-00ee-495b-8d68-d28b20f42283",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"🍕",
+					"🦌",
+					"🪜",
+					"🚦",
+					"🐻",
+					"🧹",
+					"🏠",
+					"🌮",
+					"🧣",
+					"🏍",
+					"🍔",
+					"🐿",
+					"🚑",
+					"🍿",
+					"🐰",
+					"📏"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Se comen con las manos",
+						"mechanic": "Foods eaten by hand",
+						"words": [
+							"🍕",
+							"🌮",
+							"🍔",
+							"🍿"
+						],
+						"explanation": "La pizza, el taco, la hamburguesa y las palomitas se comen con las manos."
+					},
+					{
+						"difficulty": "green",
+						"category": "Animales del bosque",
+						"mechanic": "Animals that live in the forest",
+						"words": [
+							"🐻",
+							"🦌",
+							"🐿",
+							"🐰"
+						],
+						"explanation": "El oso, el venado, la ardilla y el conejo pueden vivir en el bosque, entre los árboles."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Lo que ves en la calle",
+						"mechanic": "Things seen on a town street",
+						"words": [
+							"🚦",
+							"🏠",
+							"🏍",
+							"🚑"
+						],
+						"explanation": "Cuando sales a la calle puedes ver un semáforo, una casa, una moto y una ambulancia."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Cosas largas",
+						"mechanic": "Objects that share a visible trait: they are long",
+						"words": [
+							"🪜",
+							"🧹",
+							"🧣",
+							"📏"
+						],
+						"explanation": "La escalera, la escoba, la bufanda y la regla son largas."
+					}
+				],
+				"misdirections": [],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "Los cuatro grupos vienen de mundos separados: comida, bosque, calle y cosas largas. El mundo del desayuno se cambió por comida que se come con las manos, porque lo que se desayuna depende de cada familia. En la calle se evitaron los edificios parecidos entre sí. No se puso hot dog, elote ni camión, porque también son largos. No se repite ningún pictograma de la lista del mes."
+				},
+				"labels": [
+					{
+						"glyph": "🍕",
+						"label": "pizza"
+					},
+					{
+						"glyph": "🌮",
+						"label": "taco"
+					},
+					{
+						"glyph": "🍔",
+						"label": "hamburguesa"
+					},
+					{
+						"glyph": "🍿",
+						"label": "palomitas"
+					},
+					{
+						"glyph": "🐻",
+						"label": "oso"
+					},
+					{
+						"glyph": "🦌",
+						"label": "venado"
+					},
+					{
+						"glyph": "🐿",
+						"label": "ardilla"
+					},
+					{
+						"glyph": "🐰",
+						"label": "conejo"
+					},
+					{
+						"glyph": "🚦",
+						"label": "semáforo"
+					},
+					{
+						"glyph": "🏠",
+						"label": "casa"
+					},
+					{
+						"glyph": "🏍",
+						"label": "moto"
+					},
+					{
+						"glyph": "🚑",
+						"label": "ambulancia"
+					},
+					{
+						"glyph": "🪜",
+						"label": "escalera"
+					},
+					{
+						"glyph": "🧹",
+						"label": "escoba"
+					},
+					{
+						"glyph": "🧣",
+						"label": "bufanda"
+					},
+					{
+						"glyph": "📏",
+						"label": "regla"
+					}
+				]
+			},
+			"validation": {
+				"ok": false,
+				"issues": [
+					{
+						"code": "group-reused",
+						"difficulty": "yellow",
+						"words": [
+							"🍕",
+							"🌮",
+							"🍔",
+							"🍿"
+						],
+						"message": "The four entries of \"Se comen con las manos\" (yellow) were already one group in puzzle #207, \"Lo comes con las manos\". Build this group with others."
+					},
+					{
+						"code": "words-reused",
+						"words": [
+							"🍕",
+							"🌮",
+							"🍔",
+							"🍿",
+							"🏍",
+							"🚑"
+						],
+						"message": "6 entries were already used in earlier puzzles, and at most 4 may be: \"🍕 pizza\" (#207), \"🌮 taco\" (#207), \"🍔 hamburguesa\" (#207), \"🍿 palomitas\" (#207), \"🏍 moto\" (#207), \"🚑 ambulancia\" (#207). Replace at least 2 of them."
+					}
+				]
+			},
+			"boardSeed": null,
+			"board": null,
+			"solver": null,
+			"solverOutput": null,
+			"reconciliation": null,
+			"judge": null,
+			"judgeOutput": null,
+			"score": null,
+			"decision": "rejected-structural",
+			"rejectionReasons": [
+				"[group-reused] The four entries of \"Se comen con las manos\" (yellow) were already one group in puzzle #207, \"Lo comes con las manos\". Build this group with others.",
+				"[words-reused] 6 entries were already used in earlier puzzles, and at most 4 may be: \"🍕 pizza\" (#207), \"🌮 taco\" (#207), \"🍔 hamburguesa\" (#207), \"🍿 palomitas\" (#207), \"🏍 moto\" (#207), \"🚑 ambulancia\" (#207). Replace at least 2 of them."
+			],
+			"feedback": "Your previous puzzle failed deterministic validation and was rejected before any editorial review. Fix every problem below.\n\n- [group-reused] The four entries of \"Se comen con las manos\" (yellow) were already one group in puzzle #207, \"Lo comes con las manos\". Build this group with others.\n- [words-reused] 6 entries were already used in earlier puzzles, and at most 4 may be: \"🍕 pizza\" (#207), \"🌮 taco\" (#207), \"🍔 hamburguesa\" (#207), \"🍿 palomitas\" (#207), \"🏍 moto\" (#207), \"🚑 ambulancia\" (#207). Replace at least 2 of them.\n\nReturn the complete revised puzzle (all 16 entries, four groups, misdirections and validation), not a diff.",
+			"usage": {
+				"inputTokens": 2,
+				"outputTokens": 5511,
+				"cacheReadInputTokens": 3862,
+				"cacheCreationInputTokens": 2297
+			},
+			"costUsd": 0.129376,
+			"latencyMs": 47127
+		},
+		{
+			"attempt": 2,
+			"startedAt": "2026-12-25T07:23:48.373Z",
+			"finishedAt": "2026-12-25T07:25:10.086Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "79d02be3c92426322744e8df109b2a6ae80f59fcdea3341a14060ab72167b3b1",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 3,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 5460,
+					"cacheReadInputTokens": 3862,
+					"cacheCreationInputTokens": 4334
+				},
+				"costUsd": 0.144652,
+				"latencyMs": 47673,
+				"requestId": "a442f90c-ec48-46d0-93d5-0109b8982d82",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"🐻",
+					"🚦",
+					"🍦",
+					"🪜",
+					"🧹",
+					"🐿",
+					"🏠",
+					"🧀",
+					"🍫",
+					"🧣",
+					"🦌",
+					"🏍",
+					"🚑",
+					"⛄",
+					"📏",
+					"🐰"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Animales del bosque",
+						"mechanic": "Animals that live in the forest",
+						"words": [
+							"🐻",
+							"🦌",
+							"🐿",
+							"🐰"
+						],
+						"explanation": "El oso, el venado, la ardilla y el conejo pueden vivir en el bosque, entre los árboles."
+					},
+					{
+						"difficulty": "green",
+						"category": "Lo que ves en la calle",
+						"mechanic": "Things seen on a town street",
+						"words": [
+							"🚦",
+							"🏠",
+							"🏍",
+							"🚑"
+						],
+						"explanation": "Cuando sales a la calle puedes ver un semáforo, una casa, una moto y una ambulancia."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Cosas largas",
+						"mechanic": "Objects that share a visible trait: they are long",
+						"words": [
+							"🪜",
+							"🧹",
+							"🧣",
+							"📏"
+						],
+						"explanation": "La escalera, la escoba, la bufanda y la regla son largas."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Se derriten con el calor",
+						"mechanic": "Things that melt when they get warm",
+						"words": [
+							"🍦",
+							"⛄",
+							"🍫",
+							"🧀"
+						],
+						"explanation": "El helado, el muñeco de nieve, el chocolate y el queso se derriten cuando hace mucho calor."
+					}
+				],
+				"misdirections": [],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "Se quitó el grupo de comida que se come con las manos y sus cuatro dibujos. En su lugar entra «Se derriten con el calor», con helado, muñeco de nieve, chocolate y queso. El mundo del desayuno se cambió porque lo que se desayuna depende de cada familia. Solo se repiten tres dibujos del mes: moto, ambulancia y chocolate. El helado, el chocolate y el queso son la única comida del tablero, así que el cuarto del grupo es el muñeco de nieve. La bufanda recuerda al frío, pero no se derrite y va con las cosas largas. No se usó la vela porque también es larga, ni el hielo porque su dibujo puede parecer una caja."
+				},
+				"labels": [
+					{
+						"glyph": "🐻",
+						"label": "oso"
+					},
+					{
+						"glyph": "🦌",
+						"label": "venado"
+					},
+					{
+						"glyph": "🐿",
+						"label": "ardilla"
+					},
+					{
+						"glyph": "🐰",
+						"label": "conejo"
+					},
+					{
+						"glyph": "🚦",
+						"label": "semáforo"
+					},
+					{
+						"glyph": "🏠",
+						"label": "casa"
+					},
+					{
+						"glyph": "🏍",
+						"label": "moto"
+					},
+					{
+						"glyph": "🚑",
+						"label": "ambulancia"
+					},
+					{
+						"glyph": "🪜",
+						"label": "escalera"
+					},
+					{
+						"glyph": "🧹",
+						"label": "escoba"
+					},
+					{
+						"glyph": "🧣",
+						"label": "bufanda"
+					},
+					{
+						"glyph": "📏",
+						"label": "regla"
+					},
+					{
+						"glyph": "🍦",
+						"label": "helado"
+					},
+					{
+						"glyph": "⛄",
+						"label": "muñeco de nieve"
+					},
+					{
+						"glyph": "🍫",
+						"label": "chocolate"
+					},
+					{
+						"glyph": "🧀",
+						"label": "queso"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:207:2",
+			"board": [
+				"🚦",
+				"🍫",
+				"🧹",
+				"🏍",
+				"📏",
+				"🪜",
+				"🐿",
+				"🧀",
+				"🍦",
+				"🐻",
+				"🚑",
+				"🏠",
+				"🐰",
+				"⛄",
+				"🧣",
+				"🦌"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2727,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 766
+				},
+				"costUsd": 0.061087,
+				"latencyMs": 23329,
+				"requestId": "63e53cbd-408d-4d8c-ae60-c02cd5c8ba0e",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🐿",
+							"🐻",
+							"🐰",
+							"🦌"
+						],
+						"category": "Animales del bosque",
+						"explanation": "Ardilla, oso, conejo y venado: mamíferos que se asocian con el bosque.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🍫",
+							"🧀",
+							"🍦",
+							"⛄"
+						],
+						"category": "Cosas que se derriten",
+						"explanation": "El chocolate, el queso, el helado y el muñeco de nieve se derriten con el calor.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🚦",
+							"🏍",
+							"🚑",
+							"🏠"
+						],
+						"category": "Cosas que ves en la calle",
+						"explanation": "Semáforo, moto, ambulancia y casa forman parte del paisaje de una calle o ciudad. La casa es la que encaja con menos fuerza.",
+						"confidence": 0.7,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"🧹",
+							"📏",
+							"🪜",
+							"🧣"
+						],
+						"category": "Cosas largas",
+						"explanation": "Escoba, regla, escalera y bufanda son objetos de forma alargada.",
+						"confidence": 0.78,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.8,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"⛄",
+							"🧣",
+							"🦌",
+							"🍫"
+						],
+						"apparentCategory": "Invierno / Navidad",
+						"whyRejected": "Muñeco de nieve y chocolate hacen falta en 'se derriten' y el venado en los animales; sin ellos esos grupos no llegan a cuatro."
+					},
+					{
+						"words": [
+							"🏠",
+							"🧹",
+							"🪜"
+						],
+						"apparentCategory": "El hogar y sus objetos",
+						"whyRejected": "No hay un cuarto elemento claro, y dejaría incompleto el grupo de cosas largas."
+					},
+					{
+						"words": [
+							"🚦",
+							"🏍",
+							"🚑"
+						],
+						"apparentCategory": "Tránsito y vehículos",
+						"whyRejected": "Solo hay tres elementos; para sumar la casa hay que ampliar la regla a 'cosas que ves en la calle'."
+					},
+					{
+						"words": [
+							"🍫",
+							"🧀",
+							"🍦"
+						],
+						"apparentCategory": "Alimentos",
+						"whyRejected": "Solo hay tres alimentos; el muñeco de nieve completa el grupo con la regla de derretirse."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "🦌",
+						"reason": "Nombre ambiguo: venado, ciervo o reno. No afecta a la solución, porque el grupo depende de la imagen."
+					}
+				],
+				"unnaturalExpressions": [],
+				"invalidCategories": [
+					{
+						"words": [
+							"🚦",
+							"🏍",
+							"🚑",
+							"🏠"
+						],
+						"category": "Cosas que ves en la calle",
+						"reason": "Regla válida pero amplia: la casa rompe el patrón de tránsito y el grupo se obtiene en parte por descarte."
+					}
+				],
+				"notes": "Los grupos de animales y de cosas que se derriten son muy sólidos. La división de los otros ocho elementos es la mejor que encontré, aunque la categoría exacta que incluye la casa es incierta. No hallé otra partición completa defendible."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Animales del bosque",
+						"solverCategory": "Animales del bosque",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Se derriten con el calor",
+						"solverCategory": "Cosas que se derriten",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "green",
+						"category": "Lo que ves en la calle",
+						"solverCategory": "Cosas que ves en la calle",
+						"solverConfidence": 0.7,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Cosas largas",
+						"solverCategory": "Cosas largas",
+						"solverConfidence": 0.78,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "invalid-category",
+						"difficulty": "green",
+						"words": [
+							"🚦",
+							"🏍",
+							"🚑",
+							"🏠"
+						],
+						"reason": "Cosas que ves en la calle: Regla válida pero amplia: la casa rompe el patrón de tránsito y el grupo se obtiene en parte por descarte."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "yellow",
+						"words": [
+							"🦌"
+						],
+						"reason": "Nombre ambiguo: venado, ciervo o reno. No afecta a la solución, porque el grupo depende de la imagen."
+					}
+				],
+				"solverConfidence": 0.8,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "264d721de948f1fe5748e91660129df85db68ea5033023bb76cf7d86fc5b336d",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1103,
+					"cacheReadInputTokens": 2311,
+					"cacheCreationInputTokens": 5434
+				},
+				"costUsd": 0.066002,
+				"latencyMs": 10677,
+				"requestId": "82aef21b-9e46-412e-8177-1b2a966700f2",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"unfamiliarEntries": [],
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 92,
+					"misdirectionQuality": 82,
+					"categoryOriginality": 84,
+					"difficultyProgression": 85,
+					"vocabularyAccessibility": 93
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups. The pictures are everyday things that children in Mexico name themselves, and the blind solver found every group. «Se derriten con el calor» is the best one: children have seen all four melt or know that they do, and 🍦, 🍫 and 🧀 being food with ⛄ as the fourth is a pleasant small surprise. «Animales del bosque» is clear. A few children may say «reno» for 🦌, but «venado» is common in Mexico and the group works with either name. «Cosas largas» can be checked by looking. 🧣 may briefly recall ⛄ and the cold, but it does not melt, so it has only one place. The weakest entry is 🏠 in «Lo que ves en la calle»: the other three are about traffic, and 🧹 and 🪜 are found at home. It is still true and easy, because children see houses on every street and no fourth thing completes a home group. If the puzzle is revised for another reason, replace 🏠 with something more typical of the street, such as 🚌 («camión»). No change is required."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 82,
+					"categoryOriginality": 84,
+					"difficultyProgression": 85,
+					"vocabularyAccessibility": 93
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 91.9,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 9290,
+				"cacheReadInputTokens": 8227,
+				"cacheCreationInputTokens": 10534
+			},
+			"costUsd": 0.271741,
+			"latencyMs": 81679
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v1",
+					"promptSha256": "cde04c303c648b51fc04860e10970274e6e4e215e3e822cd5d5def89176e20f5",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1415,
+						"cacheReadInputTokens": 1716,
+						"cacheCreationInputTokens": 1170
+					},
+					"costUsd": 0.038011,
+					"latencyMs": 13822,
+					"requestId": "714ea250-b13d-4470-9730-a4bb5e5caaef",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Tienen dos orejas, una cola y mucho pelo."
+					},
+					{
+						"difficulty": "green",
+						"clue": "¿Qué hay afuera cuando cruzas la ciudad en camión?"
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Una punta está aquí y la otra, ¡hasta allá!"
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Si los dejas mucho rato al sol, pierden su forma."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1415,
+			"cacheReadInputTokens": 1716,
+			"cacheCreationInputTokens": 1170
+		},
+		"costUsd": 0.038011,
+		"latencyMs": 13822
+	}
+}
