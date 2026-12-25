@@ -1,0 +1,583 @@
+{
+	"id": 208,
+	"createdAt": "2026-12-25T07:11:06.694Z",
+	"runId": "2026-12-25T07-08-44Z-p2m0",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 16990,
+			"cacheReadInputTokens": 8075,
+			"cacheCreationInputTokens": 33112
+		},
+		"costUsd": 0.606335,
+		"latencyMs": 142306
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T07:08:44.331Z",
+			"finishedAt": "2026-12-25T07:10:54.432Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 14161,
+					"cacheReadInputTokens": 3574,
+					"cacheCreationInputTokens": 31077
+				},
+				"costUsd": 0.532559,
+				"latencyMs": 117870,
+				"requestId": "be36d893-1c19-4d9f-8057-4d714d57f143",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Barbero",
+					"Hincado",
+					"Pescador",
+					"Arrastrado",
+					"Cargo",
+					"Zalamero",
+					"Jorobado",
+					"Sentado",
+					"Flautista",
+					"Agachado",
+					"Adulador",
+					"Vaquero",
+					"Lambiscón",
+					"Acampanado",
+					"Parado",
+					"Mercader"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Posiciones del cuerpo",
+						"mechanic": "Conexión semántica directa, con intrusos de la misma terminación",
+						"words": [
+							"Agachado",
+							"Hincado",
+							"Parado",
+							"Sentado"
+						],
+						"explanation": "Son cuatro posiciones que puede adoptar cualquier persona: agachado, hincado (de rodillas), parado (de pie) y sentado."
+					},
+					{
+						"difficulty": "green",
+						"category": "Elogia de más para quedar bien",
+						"mechanic": "Sinónimos y coloquialismos",
+						"words": [
+							"Adulador",
+							"Arrastrado",
+							"Lambiscón",
+							"Zalamero"
+						],
+						"explanation": "Las cuatro palabras describen a quien se deshace en halagos para ganarse a alguien, por ejemplo, al jefe."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Pantalón ___",
+						"mechanic": "Completar una expresión: palabras con otro sentido después de «pantalón»",
+						"words": [
+							"Acampanado",
+							"Cargo",
+							"Pescador",
+							"Vaquero"
+						],
+						"explanation": "Pantalón acampanado (ancho abajo), pantalón cargo (con bolsas a los lados), pantalón pescador (a media pierna) y pantalón vaquero (de mezclilla)."
+					},
+					{
+						"difficulty": "purple",
+						"category": "El ___ de… (al título le falta el lugar)",
+						"mechanic": "Referencias culturales: títulos famosos incompletos",
+						"words": [
+							"Barbero",
+							"Flautista",
+							"Jorobado",
+							"Mercader"
+						],
+						"explanation": "El barbero de Sevilla, El flautista de Hamelín, El jorobado de Notre Dame y El mercader de Venecia."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Oficios",
+						"words": [
+							"Barbero",
+							"Flautista",
+							"Pescador",
+							"Vaquero"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro son oficios, y Mercader también podría entrar, pero no existe un grupo de oficios: unos completan títulos famosos y otros son tipos de pantalón."
+					},
+					{
+						"apparentCategory": "Le hacen la barba al jefe",
+						"words": [
+							"Adulador",
+							"Barbero",
+							"Lambiscón",
+							"Zalamero"
+						],
+						"type": "false-group",
+						"explanation": "En México, «barbero» también es quien adula. Si se usa aquí, Arrastrado queda fuera y el grupo de los títulos se queda sin su cuarto elemento."
+					},
+					{
+						"apparentCategory": "Terminan en -ERO",
+						"words": [
+							"Barbero",
+							"Vaquero",
+							"Zalamero"
+						],
+						"type": "near-miss",
+						"explanation": "Parecen una serie por su terminación, pero no hay una cuarta palabra que termine igual y cada una pertenece a un grupo distinto."
+					},
+					{
+						"apparentCategory": "Con el cuerpo cerca del suelo",
+						"words": [
+							"Agachado",
+							"Arrastrado",
+							"Hincado"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres sugieren estar abajo, pero falta una cuarta, y Arrastrado se usa aquí en su sentido de adulador."
+					},
+					{
+						"apparentCategory": "Posturas que terminan en -ADO",
+						"words": [
+							"Acampanado",
+							"Agachado",
+							"Arrastrado",
+							"Jorobado"
+						],
+						"type": "red-herring",
+						"explanation": "La terminación compartida invita a juntarlas como posturas, pero hay una en cada grupo."
+					},
+					{
+						"apparentCategory": "Oficio, adulador o título famoso",
+						"words": [
+							"Barbero"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser quien corta el cabello, quien adula o el personaje de Sevilla."
+					},
+					{
+						"apparentCategory": "Postura o título famoso",
+						"words": [
+							"Jorobado"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece describir cómo está el cuerpo, pero es el personaje de Notre Dame."
+					},
+					{
+						"apparentCategory": "Posición del cuerpo o adulador",
+						"words": [
+							"Arrastrado"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser quien va por el suelo o, coloquialmente, quien se humilla para quedar bien."
+					},
+					{
+						"apparentCategory": "Oficio o pantalón",
+						"words": [
+							"Pescador"
+						],
+						"type": "ambiguous",
+						"explanation": "Es quien vive de la pesca y también el pantalón que llega a media pierna."
+					},
+					{
+						"apparentCategory": "Músico o título famoso",
+						"words": [
+							"Flautista"
+						],
+						"type": "ambiguous",
+						"explanation": "Se lee primero como oficio musical, pero completa el título del cuento de Hamelín."
+					},
+					{
+						"apparentCategory": "Puesto de trabajo o cobro en la tarjeta",
+						"words": [
+							"Cargo"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece un sustantivo relacionado con el trabajo o el dinero, pero hay que leerlo como complemento de «pantalón»."
+					},
+					{
+						"apparentCategory": "Trabajador del rancho",
+						"words": [
+							"Vaquero"
+						],
+						"type": "reinterpretation",
+						"explanation": "Deja de ser una persona y pasa a describir una prenda: pantalón vaquero."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "El engaño central son cinco oficios aparentes (Barbero, Flautista, Mercader, Pescador y Vaquero) que no forman grupo. La terminación -ADO aparece en los cuatro grupos. Barbero también cabe entre los aduladores y Jorobado se acerca a las posiciones del cuerpo, pero ambos son indispensables en los títulos: ninguna otra entrada completa una obra conocida con un lugar. Acampanado solo encaja con «pantalón» y sirve de pista para reinterpretar Cargo, Pescador y Vaquero. No se encontró otra partición completa. El morado se basa en referencias culturales muy conocidas, sin trucos de letras."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:207:1",
+			"board": [
+				"Mercader",
+				"Barbero",
+				"Zalamero",
+				"Agachado",
+				"Lambiscón",
+				"Flautista",
+				"Pescador",
+				"Arrastrado",
+				"Parado",
+				"Vaquero",
+				"Adulador",
+				"Jorobado",
+				"Sentado",
+				"Cargo",
+				"Acampanado",
+				"Hincado"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1595,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 754
+				},
+				"costUsd": 0.038351,
+				"latencyMs": 12175,
+				"requestId": "e4bce74e-8d07-4dea-824e-1c4b49b95f05",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"AGACHADO",
+							"PARADO",
+							"SENTADO",
+							"HINCADO"
+						],
+						"category": "Posturas del cuerpo",
+						"explanation": "Participios que describen la posición corporal de una persona.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"ZALAMERO",
+							"LAMBISCÓN",
+							"ARRASTRADO",
+							"ADULADOR"
+						],
+						"category": "Persona que halaga por interés",
+						"explanation": "Sinónimos de adulador; 'lambiscón' y 'arrastrado' son coloquiales.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"PESCADOR",
+							"VAQUERO",
+							"CARGO",
+							"ACAMPANADO"
+						],
+						"category": "Tipos de pantalón",
+						"explanation": "Todos completan 'pantalón ___': pescador, vaquero, cargo, acampanado.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"MERCADER",
+							"BARBERO",
+							"FLAUTISTA",
+							"JOROBADO"
+						],
+						"category": "Personajes de títulos: 'El ___ de (lugar)'",
+						"explanation": "El mercader de Venecia, El barbero de Sevilla, El flautista de Hamelín, El jorobado de Notre Dame.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.96,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"MERCADER",
+							"BARBERO",
+							"FLAUTISTA",
+							"PESCADOR",
+							"VAQUERO"
+						],
+						"apparentCategory": "Oficios",
+						"whyRejected": "Son cinco candidatos; PESCADOR y VAQUERO son necesarios para los pantalones, y MERCADER, BARBERO y FLAUTISTA para los títulos con lugar."
+					},
+					{
+						"words": [
+							"BARBERO",
+							"ZALAMERO",
+							"LAMBISCÓN",
+							"ADULADOR",
+							"ARRASTRADO"
+						],
+						"apparentCategory": "Aduladores",
+						"whyRejected": "En México 'barbero' también significa adulador, pero hace falta en 'El barbero de Sevilla'; sin él, ese grupo queda con tres."
+					},
+					{
+						"words": [
+							"JOROBADO",
+							"AGACHADO",
+							"PARADO",
+							"SENTADO",
+							"HINCADO"
+						],
+						"apparentCategory": "Posturas del cuerpo",
+						"whyRejected": "JOROBADO describe más un rasgo físico que una postura y es necesario para 'El jorobado de Notre Dame'."
+					},
+					{
+						"words": [
+							"ARRASTRADO",
+							"AGACHADO",
+							"HINCADO",
+							"SENTADO",
+							"PARADO"
+						],
+						"apparentCategory": "Posiciones o participios en -ADO",
+						"whyRejected": "ARRASTRADO no es propiamente una postura y completa el grupo de los aduladores."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Partición única. BARBERO (adulador en México) y JOROBADO son los cruces principales. 'Vaquero' como pantalón es menos usual en México que 'de mezclilla', pero se entiende. 'Arrastrado' como adulador es coloquial y algo menos exacto que los otros tres. 'Parado' como 'de pie' es el uso latinoamericano. Notre Dame es una catedral y no una ciudad, así que conviene formular la regla como 'lugar'."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Posiciones del cuerpo",
+						"solverCategory": "Posturas del cuerpo",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Elogia de más para quedar bien",
+						"solverCategory": "Persona que halaga por interés",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Pantalón ___",
+						"solverCategory": "Tipos de pantalón",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "El ___ de… (al título le falta el lugar)",
+						"solverCategory": "Personajes de títulos: 'El ___ de (lugar)'",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.96,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 15756,
+				"cacheReadInputTokens": 5628,
+				"cacheCreationInputTokens": 31831
+			},
+			"costUsd": 0.57091,
+			"latencyMs": 130045
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1234,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1281
+					},
+					"costUsd": 0.035425,
+					"latencyMs": 12261,
+					"requestId": "53420c1f-cadf-423b-b590-5ad6213e4b7f",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Según la fila que te toque, así te acomodas para la foto de la escuela."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Ninguno usa tijeras, pero todos le ríen al jefe hasta los chistes malos."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Les falta delante algo que te pones una pierna a la vez."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Sus historias te suenan: pregúntate de dónde es cada personaje."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1234,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1281
+		},
+		"costUsd": 0.035425,
+		"latencyMs": 12261
+	}
+}
