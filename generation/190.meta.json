@@ -1,0 +1,754 @@
+{
+	"id": 190,
+	"createdAt": "2026-12-25T01:22:45.235Z",
+	"runId": "2026-12-25T01-12-29Z-ajch",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v2",
+			"promptSha256": "72f53423a80fa3f3d64e17d6adb317f3782619c694e935c7ca924d82bab77fc2"
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 88,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 67133,
+			"cacheReadInputTokens": 12125,
+			"cacheCreationInputTokens": 23124
+		},
+		"costUsd": 1.530109,
+		"latencyMs": 615964
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T01:12:29.210Z",
+			"finishedAt": "2026-12-25T01:22:30.854Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 57790,
+					"cacheReadInputTokens": 5456,
+					"cacheCreationInputTokens": 13353
+				},
+				"costUsd": 1.263723,
+				"latencyMs": 531431,
+				"requestId": "f1ddffd9-1368-4834-a15a-6657caa7d8c1",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"🐔",
+					"🍌",
+					"🥩",
+					"👕",
+					"🥽",
+					"👖",
+					"🌾",
+					"💐",
+					"❤",
+					"🍜",
+					"🌙",
+					"🚜",
+					"🧊",
+					"🐏",
+					"🔋",
+					"🦄"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "En el rancho",
+						"mechanic": "Grupo visual y semántico: cosas y animales de un mismo lugar",
+						"words": [
+							"🚜",
+							"🌾",
+							"🐔",
+							"🐏"
+						],
+						"explanation": "Tractor, trigo, gallina y borrego (o carnero): todo esto lo encuentras en un rancho."
+					},
+					{
+						"difficulty": "green",
+						"category": "En Mi villano favorito",
+						"mechanic": "Referencia cultural: elementos de una película muy popular",
+						"words": [
+							"🍌",
+							"🦄",
+							"🥽",
+							"🌙"
+						],
+						"explanation": "El plátano (o banana) que enloquece a los Minions, el unicornio de peluche de Agnes, los goggles que usan los Minions y la luna que Gru se quiere robar."
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ seco/a",
+						"mechanic": "Expresión por completar: el nombre de cada dibujo va antes de «seco» o «seca»",
+						"words": [
+							"🧊",
+							"🥩",
+							"🍜",
+							"💐"
+						],
+						"explanation": "Hielo seco, carne seca, fideo seco y flores secas. Si en el plato viste una sopa, también funciona: sopa seca."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Tener ___ bien puesto/a(s)",
+						"mechanic": "Frases hechas: el nombre de cada dibujo completa «tener ___ bien puesto»",
+						"words": [
+							"👖",
+							"👕",
+							"🔋",
+							"❤"
+						],
+						"explanation": "Tener los pantalones bien puestos (carácter), la camiseta bien puesta (lealtad al equipo; también le decimos playera), las pilas bien puestas (energía) y el corazón bien puesto (bondad)."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Cosas románticas",
+						"words": [
+							"❤",
+							"💐",
+							"🌙"
+						],
+						"type": "near-miss",
+						"explanation": "Corazón, flores y luna huelen a cita romántica, pero falta la cuarta y cada una va en un grupo distinto."
+					},
+					{
+						"apparentCategory": "Cosas que te pones",
+						"words": [
+							"👕",
+							"👖",
+							"🥽"
+						],
+						"type": "near-miss",
+						"explanation": "Camiseta, pantalón y goggles se usan en el cuerpo, pero no hay una cuarta prenda y los goggles son de los Minions."
+					},
+					{
+						"apparentCategory": "Animales",
+						"words": [
+							"🐔",
+							"🐏",
+							"🦄"
+						],
+						"type": "near-miss",
+						"explanation": "Solo hay tres animales en el tablero, y el unicornio no vive en el rancho: es el peluche de Agnes."
+					},
+					{
+						"apparentCategory": "Alimentos",
+						"words": [
+							"🥩",
+							"🍜",
+							"🍌",
+							"🌾"
+						],
+						"type": "false-group",
+						"explanation": "Carne, fideos, plátano y trigo forman un grupo de alimentos defendible, pero elegirlos deja incompletos el azul, el verde y el amarillo."
+					},
+					{
+						"apparentCategory": "Alimentos o Mi villano favorito",
+						"words": [
+							"🍌"
+						],
+						"type": "ambiguous",
+						"explanation": "El plátano parece comida, pero aquí es la obsesión de los Minions."
+					},
+					{
+						"apparentCategory": "Animales, alimentos o rancho",
+						"words": [
+							"🐔"
+						],
+						"type": "ambiguous",
+						"explanation": "La gallina puede ser un animal, un ingrediente para el caldo o parte del rancho."
+					},
+					{
+						"apparentCategory": "Cosas románticas o frase con «bien puesto»",
+						"words": [
+							"❤"
+						],
+						"type": "ambiguous",
+						"explanation": "El corazón sugiere amor, pero completa la frase «tener el corazón bien puesto»."
+					},
+					{
+						"apparentCategory": "Cosas románticas, plantas o ___ seco/a",
+						"words": [
+							"💐"
+						],
+						"type": "ambiguous",
+						"explanation": "Las flores sugieren romance o plantas junto al trigo, pero completan «flores secas»."
+					},
+					{
+						"apparentCategory": "Prendas o Mi villano favorito",
+						"words": [
+							"🥽"
+						],
+						"type": "ambiguous",
+						"explanation": "Los goggles se ponen como la ropa, pero son el accesorio típico de los Minions."
+					},
+					{
+						"apparentCategory": "Algo que da electricidad",
+						"words": [
+							"🔋"
+						],
+						"type": "reinterpretation",
+						"explanation": "La pila no se lee como objeto, sino como parte de la frase «tener las pilas bien puestas»."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.86,
+					"editorialNotes": "La pila es la clave del morado: no es prenda ni alimento y obliga a pensar en la frase. Cada señuelo se queda en tres piezas o rompe otros grupos: las prendas, los animales y lo romántico no tienen cuarta pieza, y los alimentos dejan incompletos tres grupos. Solo se repiten dos dibujos de otros tableros del mes: la luna y el hielo. No hay juegos de letras: el azul y el morado son expresiones que se usan en México."
+				},
+				"labels": [
+					{
+						"glyph": "🐔",
+						"label": "gallina"
+					},
+					{
+						"glyph": "🍌",
+						"label": "plátano"
+					},
+					{
+						"glyph": "🥩",
+						"label": "carne"
+					},
+					{
+						"glyph": "👕",
+						"label": "camiseta"
+					},
+					{
+						"glyph": "🥽",
+						"label": "goggles"
+					},
+					{
+						"glyph": "👖",
+						"label": "pantalón"
+					},
+					{
+						"glyph": "🌾",
+						"label": "trigo"
+					},
+					{
+						"glyph": "💐",
+						"label": "flores"
+					},
+					{
+						"glyph": "❤",
+						"label": "corazón"
+					},
+					{
+						"glyph": "🍜",
+						"label": "fideos"
+					},
+					{
+						"glyph": "🌙",
+						"label": "luna"
+					},
+					{
+						"glyph": "🚜",
+						"label": "tractor"
+					},
+					{
+						"glyph": "🧊",
+						"label": "hielo"
+					},
+					{
+						"glyph": "🐏",
+						"label": "borrego"
+					},
+					{
+						"glyph": "🔋",
+						"label": "pila"
+					},
+					{
+						"glyph": "🦄",
+						"label": "unicornio"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:190:1",
+			"board": [
+				"❤",
+				"🌾",
+				"👖",
+				"🐔",
+				"🔋",
+				"🍌",
+				"💐",
+				"🚜",
+				"🐏",
+				"🥩",
+				"🦄",
+				"🍜",
+				"🥽",
+				"🌙",
+				"👕",
+				"🧊"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 6467,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 763
+				},
+				"costUsd": 0.135863,
+				"latencyMs": 57273,
+				"requestId": "4479a366-f5e3-4d43-baf4-74989a061049",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🌾",
+							"🐔",
+							"🚜",
+							"🐏"
+						],
+						"category": "Cosas de la granja",
+						"explanation": "Trigo, gallina, tractor y borrego/carnero: todo se encuentra en una granja o rancho.",
+						"confidence": 0.93,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🍌",
+							"🦄",
+							"🥽",
+							"🌙"
+						],
+						"category": "Mi villano favorito (Gru y los Minions)",
+						"explanation": "Los plátanos que adoran los Minions, el unicornio de peluche de Agnes, los goggles de los Minions y la luna que Gru quiere robar.",
+						"confidence": 0.88,
+						"estimatedDifficulty": "purple"
+					},
+					{
+						"words": [
+							"❤",
+							"👖",
+							"🔋",
+							"👕"
+						],
+						"category": "Expresiones con «poner(se)» sobre actitud y esfuerzo",
+						"explanation": "Ponerle corazón, ponerse los pantalones, ponerse las pilas y ponerse la camiseta.",
+						"confidence": 0.78,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"💐",
+							"🥩",
+							"🍜",
+							"🧊"
+						],
+						"category": "Cosas que se arruinan si las dejas esperando",
+						"explanation": "Las flores se marchitan, la carne se echa a perder, los fideos se aguadan y el hielo se derrite.",
+						"confidence": 0.65,
+						"estimatedDifficulty": "green"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.74,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"🍌",
+							"🥽",
+							"👖",
+							"👕"
+						],
+						"apparentCategory": "Atuendo y comida de un Minion",
+						"whyRejected": "Deja fuera a la luna y al unicornio, que solo encajan bien en Mi villano favorito; además, 👕 es azul y 👖 no es un overol."
+					},
+					{
+						"words": [
+							"👖",
+							"👕",
+							"🥽"
+						],
+						"apparentCategory": "Ropa y accesorios",
+						"whyRejected": "Solo hay tres prendas; no aparece una cuarta."
+					},
+					{
+						"words": [
+							"🥩",
+							"🍜",
+							"🍌",
+							"🐔"
+						],
+						"apparentCategory": "Comida",
+						"whyRejected": "Dejaría incompletas la granja y Mi villano favorito."
+					},
+					{
+						"words": [
+							"❤",
+							"💐",
+							"🌙"
+						],
+						"apparentCategory": "Amor y romance (corazón, ramo, luna de miel)",
+						"whyRejected": "No hay una cuarta entrada clara; el unicornio no es romántico."
+					},
+					{
+						"words": [
+							"🐔",
+							"🐏",
+							"🦄"
+						],
+						"apparentCategory": "Animales",
+						"whyRejected": "Solo hay tres y el unicornio es fantástico."
+					},
+					{
+						"words": [
+							"❤",
+							"🧊"
+						],
+						"apparentCategory": "Cosas que se rompen en sentido figurado",
+						"whyRejected": "Romper el corazón y romper el hielo funcionan, pero no hay otras dos entradas."
+					},
+					{
+						"words": [
+							"🧊",
+							"🥩",
+							"🔋",
+							"🍜",
+							"💐"
+						],
+						"apparentCategory": "Modismos diversos (romper el hielo, echar toda la carne al asador, ponerse las pilas, hasta en la sopa, echar flores)",
+						"whyRejected": "Son modismos con verbos y estructuras distintas; no comparten una regla precisa."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "🥽",
+						"reason": "El nombre varía según el país (goggles, gafas protectoras, antiparras, lentes de seguridad)."
+					},
+					{
+						"word": "🐏",
+						"reason": "Puede leerse como carnero, borrego u oveja; no afecta la solución."
+					}
+				],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"❤"
+						],
+						"reason": "Se dice «ponerle corazón» (a algo), no «ponerse el corazón»; el resto del grupo usa el reflexivo «ponerse»."
+					}
+				],
+				"invalidCategories": [
+					{
+						"words": [
+							"💐",
+							"🥩",
+							"🍜",
+							"🧊"
+						],
+						"category": "Cosas que se arruinan si las dejas esperando",
+						"reason": "No es inválida, pero la regla es amplia: 🍌 también se echa a perder y 🔋 se descarga con el tiempo."
+					}
+				],
+				"notes": "La luna y el unicornio son la clave de Mi villano favorito. El grupo de cosas que no aguantan la espera es el menos seguro: se dedujo en parte por eliminación. No encontré otra partición completa defendible."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "En el rancho",
+						"solverCategory": "Cosas de la granja",
+						"solverConfidence": 0.93,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "En Mi villano favorito",
+						"solverCategory": "Mi villano favorito (Gru y los Minions)",
+						"solverConfidence": 0.88,
+						"estimatedDifficulty": "purple"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Tener ___ bien puesto/a(s)",
+						"solverCategory": "Expresiones con «poner(se)» sobre actitud y esfuerzo",
+						"solverConfidence": 0.78,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ seco/a",
+						"solverCategory": "Cosas que se arruinan si las dejas esperando",
+						"solverConfidence": 0.65,
+						"estimatedDifficulty": "green"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "invalid-category",
+						"difficulty": "blue",
+						"words": [
+							"💐",
+							"🥩",
+							"🍜",
+							"🧊"
+						],
+						"reason": "Cosas que se arruinan si las dejas esperando: No es inválida, pero la regla es amplia: 🍌 también se echa a perder y 🔋 se descarga con el tiempo."
+					},
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "purple",
+						"words": [
+							"❤"
+						],
+						"reason": "Se dice «ponerle corazón» (a algo), no «ponerse el corazón»; el resto del grupo usa el reflexivo «ponerse»."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "green",
+						"words": [
+							"🥽"
+						],
+						"reason": "El nombre varía según el país (goggles, gafas protectoras, antiparras, lentes de seguridad)."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "yellow",
+						"words": [
+							"🐏"
+						],
+						"reason": "Puede leerse como carnero, borrego u oveja; no afecta la solución."
+					}
+				],
+				"solverConfidence": 0.74,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1461,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 7620
+				},
+				"costUsd": 0.090622,
+				"latencyMs": 12881,
+				"requestId": "9b1baea9-006e-4c75-a6f0-5cf4612889d9",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 88,
+					"solutionUniqueness": 93,
+					"misdirectionQuality": 80,
+					"categoryOriginality": 86,
+					"difficultyProgression": 80,
+					"vocabularyAccessibility": 91
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups. The blind solver recovered the exact partition and found no other complete solution.\n\n**Purple:** «tener los pantalones / la camiseta / las pilas / el corazón bien puesto(s)» are all recognizable in Mexico. The solver's objection to ❤ applies to its own «ponerse ___» rule, not to the intended frame, where «tener el corazón bien puesto» is correct. «Las pilas bien puestas» is the loosest of the four because «ponerse las pilas» is the canonical form. The explanation could mention that link.\n\n**Blue:** «hielo seco», «carne seca», «fideo seco» and «flores secas» are all natural. The solver's \"things that spoil\" category was its own guess, so its flag does not invalidate this group. It did reach the group partly by elimination and missed the «seco/a» rule, which makes blue a little harder to name than medium expects. 🍜 is the weakest tile: it may be read as «sopa» or «ramen», and its label is «fideos» while the expression is «fideo seco». Keep the note about «sopa seca», and consider changing the label to «fideo» or «sopa». If you revise, a more direct picture for «___ seco/a» would help. 🍌 and 🌾 could loosely be dried too, but both are needed in their own groups, so uniqueness holds.\n\n**Green:** 🍌, 🦄, 🥽 and 🌙 form a fresh, fair set for Mi villano favorito. The name of 🥽 varies by country, but the group works from the picture alone.\n\n**Yellow:** clear and accessible. 🐏 can be read as borrego or carnero with no effect on the solution.\n\n**Misdirection:** the trios for clothing (👕 👖 🥽), animals (🐔 🐏 🦄) and romance (❤ 💐 🌙) are convincing and spread across groups. The food false group is adequate, but 🌾 is a weak member. 🥩 🍜 🍌 🐔 is the more tempting four, so declare that one instead."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 88,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 80,
+					"categoryOriginality": 86,
+					"difficultyProgression": 80,
+					"vocabularyAccessibility": 91
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 88,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 65718,
+				"cacheReadInputTokens": 9678,
+				"cacheCreationInputTokens": 21736
+			},
+			"costUsd": 1.490208,
+			"latencyMs": 601585
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1415,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1388
+					},
+					"costUsd": 0.039901,
+					"latencyMs": 14379,
+					"requestId": "95538c13-c62e-4321-956e-90a2ce0ab647",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Abundan lejos de la ciudad, donde la gente madruga más que el sol."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Todos salen en una película donde un gruñón aprende a ser papá."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Sus nombres piden una palabra más, la que mejor describe al desierto."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Hay una frase que los usa para elogiar cómo es alguien, no cómo se viste."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1415,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1388
+		},
+		"costUsd": 0.039901,
+		"latencyMs": 14379
+	}
+}
