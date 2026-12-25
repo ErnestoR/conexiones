@@ -10,13 +10,14 @@ import { parseArgs } from "node:util";
 import { z } from "zod";
 import { nextFreeDate } from "../src/data/schedule.ts";
 import {
+	AUDIENCES,
 	DAILY_TYPES,
+	DAY_TYPES,
+	type DayType,
 	DIFFICULTY_TIERS,
+	dayType,
 	FIRST_DATE,
 	isPlaceholderId,
-	PUZZLE_TYPES,
-	type PuzzleType,
-	puzzleType,
 	TILE_KINDS,
 } from "../src/data/schema.ts";
 import { THEMES, themeOfDay } from "../src/data/themes.ts";
@@ -30,6 +31,7 @@ const isDate = (text: string) =>
 /** What decides a puzzle's day; the rest of the file is `pnpm validate:puzzles`'s business. */
 const entrySchema = z.object({
 	id: z.number(),
+	audience: z.enum(AUDIENCES).optional(),
 	difficulty: z.enum(DIFFICULTY_TIERS),
 	tiles: z.enum(TILE_KINDS).default("text"),
 	theme: z.string().optional(),
@@ -39,7 +41,7 @@ const entrySchema = z.object({
 export interface Entry {
 	id: number;
 	file: string;
-	type: PuzzleType;
+	type: DayType;
 	themed: boolean;
 	date: string | null;
 }
@@ -53,7 +55,7 @@ export function readEntries(dir: string): Entry[] {
 			throw new Error(`${file}: ${z.prettifyError(parsed.error)}`);
 		const { id, theme, date = null } = parsed.data;
 		if (isPlaceholderId(id)) return [];
-		const type = puzzleType(parsed.data);
+		const type = dayType(parsed.data);
 		return [{ id, file, type, themed: theme !== undefined, date }];
 	});
 }
@@ -141,14 +143,14 @@ export function writeDays(
 
 /**
  * One line per day, from the first that has a puzzle to the end of the last
- * one's month, and then what is missing. A hard puzzle is shown, never missed.
+ * one's month, and then what is missing. A hard or a kids puzzle is shown, never missed.
  */
 export function calendar(entries: readonly Entry[]): string[] {
 	const dates = entries.flatMap(({ date }) => date ?? []).sort();
 	const [first, last] = [dates[0], dates.at(-1)];
 	if (!first || !last) return ["No puzzle has a date."];
 	const end = dayOf(`${nextMonth(last.slice(0, 7))}-01`);
-	const missing = new Map<PuzzleType, number>(
+	const missing = new Map<DayType, number>(
 		DAILY_TYPES.map((type) => [type, 0]),
 	);
 	const lines: string[] = [];
@@ -156,7 +158,7 @@ export function calendar(entries: readonly Entry[]): string[] {
 	for (let day = dayOf(first); day < end; day += 1) {
 		const date = dateOf(day);
 		const theme = themeOfDay(date);
-		const filled = PUZZLE_TYPES.flatMap((type) =>
+		const filled = DAY_TYPES.flatMap((type) =>
 			entries.filter((entry) => entry.date === date && entry.type === type),
 		);
 		const gaps = DAILY_TYPES.filter(

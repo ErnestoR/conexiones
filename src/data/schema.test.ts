@@ -1,11 +1,16 @@
 import { describe, expect, it } from "vitest";
 import { pictogramPuzzle, testPuzzle } from "~/game/fixtures";
 import {
+	DAILY_TYPES,
+	DAY_TYPES,
+	dayType,
 	filenameForId,
 	idFromFilename,
+	isKids,
 	normalizeEntry,
 	normalizeWord,
 	type PictogramPuzzle,
+	PUZZLE_TYPES,
 	puzzleSchema,
 	validatePuzzleFile,
 	validatePuzzleFiles,
@@ -251,6 +256,66 @@ describe("a puzzle's date", () => {
 
 	it("can be the same on a placeholder and a real puzzle", () => {
 		expect(validatePuzzleFiles([file(1, {}), file(901, {})])).toEqual([]);
+	});
+});
+
+describe("kids puzzles", () => {
+	const kids = { audience: "kids", difficulty: "easy" };
+	const file = (id: number, data: object) => ({
+		file: filenameForId(id),
+		data: { ...data, id, date: "2026-12-01" },
+	});
+
+	it("are easy, with words or with pictograms", () => {
+		expect(messages("001.json", { ...testPuzzle, ...kids })).toEqual([]);
+		expect(messages("002.json", { ...pictogramPuzzle, ...kids })).toEqual([]);
+		for (const [name, puzzle] of [
+			["001.json", testPuzzle],
+			["002.json", pictogramPuzzle],
+		] as const)
+			expect(
+				messages(name, { ...puzzle, ...kids, difficulty: "medium" }),
+			).toEqual(["kids puzzles are always easy; got medium"]);
+	});
+
+	it("are the only ones with an audience", () => {
+		expect(messages("001.json", { ...testPuzzle, audience: "adults" })).toEqual(
+			[
+				'audience: "adults" is not kids; a puzzle for everybody has no audience',
+			],
+		);
+		expect(isKids({ ...testPuzzle, audience: "kids" })).toBe(true);
+		expect(isKids(testPuzzle)).toBe(false);
+	});
+
+	it("have a place of their own in the day, one for words and pictograms", () => {
+		const day = [
+			file(1, { ...testPuzzle, difficulty: "easy" }),
+			file(2, pictogramPuzzle),
+			file(3, { ...pictogramPuzzle, ...kids }),
+		];
+		expect(validatePuzzleFiles(day)).toEqual([]);
+		expect(
+			validatePuzzleFiles([...day, file(4, { ...testPuzzle, ...kids })]),
+		).toEqual([
+			{
+				file: "004.json",
+				message: "2026-12-01 already has its kids puzzle, 003.json",
+			},
+		]);
+	});
+
+	it("never count as a type of ordinary puzzle", () => {
+		expect(dayType({ difficulty: "easy" })).toBe("easy");
+		expect(dayType({ difficulty: "medium", tiles: "pictogram" })).toBe(
+			"pictogram",
+		);
+		for (const tiles of ["text", "pictogram"] as const)
+			expect(dayType({ audience: "kids", difficulty: "easy", tiles })).toBe(
+				"kids",
+			);
+		expect(DAY_TYPES).toEqual([...PUZZLE_TYPES, "kids"]);
+		expect(DAILY_TYPES).not.toContain("kids");
 	});
 });
 
