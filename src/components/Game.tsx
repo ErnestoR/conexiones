@@ -523,7 +523,7 @@ export function Game({
 				{kids ? (
 					<KidsHelp entries={entryName(puzzle)} ref={help} />
 				) : (
-					<HelpPanel ref={help} />
+					<HelpPanel ref={help} tiles={puzzle.tiles} />
 				)}
 				<SoundSwitch
 					className="border border-stone-200 dark:border-stone-800"

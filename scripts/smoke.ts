@@ -395,6 +395,8 @@ const APP_PATHS = [
 ];
 /** The day the kids journeys play on: the invented puzzles before it are open, and the one after it is locked. */
 const KIDS_TODAY = "2026-12-06";
+/** When the invented ordinary puzzles of that site are open: later than any day the journeys visit. */
+const ORDINARY_DAY = lastDay + 500;
 let kidsSite: Promise<KidsSite> | undefined;
 /** The later deploys that this run has built. */
 const deploys = new Map<string, Promise<Deploy>>();
@@ -429,6 +431,7 @@ const PARTS = {
 		kidsEveryDayJourney,
 		kidsLockedJourney,
 		kidsLayoutJourney,
+		instructionsJourney,
 		kidsOfflineJourney,
 	],
 	sound: [
@@ -4508,9 +4511,11 @@ interface KidsSite {
 	themed: Puzzle;
 	locked: Puzzle;
 	all: Puzzle[];
+	/** Two ordinary ones, open long after every other puzzle. */
+	ordinary: { words: Puzzle; pictures: Puzzle };
 }
 
-/** The site with four invented kids puzzles in the place of the real ones: words, pictograms, a day without any, a themed one, and one more day. */
+/** The site with four invented kids puzzles in the place of the real ones: words, pictograms, a day without any, a themed one, and one more day. And two ordinary ones, to show what no real puzzle may. */
 function openKidsSite(): Promise<KidsSite> {
 	const build = async (): Promise<KidsSite> => {
 		const first = Math.max(...everyPlayable.map(({ id }) => id)) + 1;
@@ -4521,10 +4526,23 @@ function openKidsSite(): Promise<KidsSite> {
 			{ ...testPuzzle, ...kids, date: KIDS_TODAY, theme: "navidad" },
 			{ ...pictogramPuzzle, ...kids, date: "2026-12-07" },
 		].map((p, i) => puzzleSchema.parse({ ...p, id: first + i }));
+		const ordinary = {
+			words: puzzleSchema.parse({
+				...testPuzzle,
+				id: first + all.length,
+				date: dateOf(ORDINARY_DAY - 1),
+			}),
+			pictures: puzzleSchema.parse({
+				...pictogramPuzzle,
+				id: first + all.length + 1,
+				date: dateOf(ORDINARY_DAY),
+			}),
+		};
 		const site = await buildSite("kids", async (copy) => {
 			for (const { id } of everyPlayable.filter(isKids))
 				await rm(join(copy, "puzzles", filenameForId(id)));
-			for (const p of all) await writePuzzle(copy, p);
+			for (const p of [...all, ordinary.words, ordinary.pictures])
+				await writePuzzle(copy, p);
 		});
 		const [words, pictures, themed, locked] = all as [
 			Puzzle,
@@ -4533,7 +4551,7 @@ function openKidsSite(): Promise<KidsSite> {
 			Puzzle,
 		];
 		const pages = await servePages(site, 0);
-		return { pages, words, pictures, themed, locked, all };
+		return { pages, words, pictures, themed, locked, all, ordinary };
 	};
 	kidsSite ??= build();
 	return kidsSite;
@@ -5016,6 +5034,78 @@ async function kidsLayoutJourney(browser: Browser) {
 		}
 	console.log(
 		`✔ the kids section fits 320 and ${PHONE.width}px in light and dark (${shots.length} screenshots, ${EVIDENCE_DIR}/kids-*.png)`,
+	);
+}
+
+/**
+ * On a pictogram puzzle nothing that a player reads or hears calls the tiles
+ * words, and on a text puzzle nothing calls them pictures, in both sections:
+ * the line above the board, the help, the tips and the end screen.
+ */
+async function instructionsJourney(browser: Browser) {
+	const { words, pictures, ordinary } = await openKidsSite();
+	const WORDS = /palabra/i;
+	const PICTURES = /imagen|imágenes|pictograma|dibujo/i;
+	const shots: string[] = [];
+	const visit = async (p: Puzzle, entries: string, inHelp: string) => {
+		const { page, open } = await kidsPage(browser, ORDINARY_DAY);
+		const wrong = p.tiles === "pictogram" ? WORDS : PICTURES;
+		const expectRight = async (where: string) => {
+			const body = page.locator("body");
+			// What is seen, and what a screen reader says: names, states and hidden text.
+			const said = `${await body.innerText()}\n${await body.ariaSnapshot()}`;
+
+			const found = said.split("\n").find((line) => wrong.test(line));
+			expect(
+				!found,
+				`${where} of a ${p.tiles} puzzle in ${pathOf(p)} should not say "${found}"`,
+			);
+		};
+		await open(pathOf(p));
+		await page.getByText(`Forma cuatro grupos de cuatro ${entries}.`).waitFor();
+		const help = page.locator("details");
+		await help.getByText("¿Cómo se juega?").click();
+		await help.getByText(`cuatro ${inHelp}`).first().waitFor();
+		await expectRight("the help");
+		for (const width of [320, PHONE.width]) {
+			await page.setViewportSize({ width, height: PHONE.height });
+			expect(
+				await page.evaluate(
+					() => document.documentElement.scrollWidth <= innerWidth,
+				),
+				`the help should fit ${width}px`,
+			);
+			await page.evaluate(() => document.fonts.ready);
+			const kind = `${isKids(p) ? "kids" : "ordinary"}-${p.tiles}`;
+			const shot = `help-${kind}-${width}.png`;
+			await page.screenshot({
+				path: join(EVIDENCE_DIR, shot),
+				fullPage: true,
+			});
+			shots.push(shot);
+		}
+		for (const left of [2, 1, 0]) {
+			await tipButton(page).click();
+			await untilCount(tipItems(page), 3 - left, "the tips in sight");
+			await sleep(TIP_GUARD_MS);
+		}
+		await tipItems(page)
+			.getByText(new RegExp(`${entries} marcad[ao]s van junt[ao]s`))
+			.waitFor();
+		await expectRight("the tips");
+		await solveAll(page, p);
+		await page.getByRole("dialog").waitFor();
+		await expectRight("the end screen");
+		await page.context().close();
+	};
+	await Promise.all([
+		visit(ordinary.words, "palabras", "palabras"),
+		visit(ordinary.pictures, "pictogramas", "imágenes"),
+		visit(words, "palabras", "palabras"),
+		visit(pictures, "dibujos", "dibujos"),
+	]);
+	console.log(
+		`✔ the instructions talk about words or pictures, as the board does, in both sections (${shots.length} screenshots, ${EVIDENCE_DIR}/help-*.png)`,
 	);
 }
 
