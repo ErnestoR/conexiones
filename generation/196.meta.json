@@ -1,0 +1,589 @@
+{
+	"id": 196,
+	"createdAt": "2026-12-25T06:27:37.824Z",
+	"runId": "2026-12-25T06-25-26Z-9tja",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 99,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 14799,
+			"cacheReadInputTokens": 8075,
+			"cacheCreationInputTokens": 22490
+		},
+		"costUsd": 0.477539,
+		"latencyMs": 131160
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T06:25:26.609Z",
+			"finishedAt": "2026-12-25T06:27:26.816Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 12224,
+					"cacheReadInputTokens": 3574,
+					"cacheCreationInputTokens": 20538
+				},
+				"costUsd": 0.409507,
+				"latencyMs": 108136,
+				"requestId": "6b2db128-d4ba-4265-b9b1-de996e2dcfca",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Era",
+					"Crisis",
+					"Ese",
+					"Lustro",
+					"Sistema",
+					"Siglo",
+					"Huella",
+					"Ve",
+					"Década",
+					"Equis",
+					"Colapso",
+					"Brecha",
+					"Zeta",
+					"Nómada",
+					"Sexenio",
+					"Tic"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Duran un número exacto de años",
+						"mechanic": "Conexión semántica",
+						"words": [
+							"Lustro",
+							"Sexenio",
+							"Década",
+							"Siglo"
+						],
+						"explanation": "Cada uno equivale a una cantidad fija de años: lustro (5), sexenio (6), década (10) y siglo (100)."
+					},
+					{
+						"difficulty": "green",
+						"category": "___ nervioso/a",
+						"mechanic": "Completar una expresión común con la palabra que falta después",
+						"words": [
+							"Tic",
+							"Sistema",
+							"Crisis",
+							"Colapso"
+						],
+						"explanation": "Tic nervioso, sistema nervioso, crisis nerviosa y colapso nervioso."
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ digital",
+						"mechanic": "Completar una expresión común; las palabras cambian de sentido al unirse con «digital»",
+						"words": [
+							"Huella",
+							"Nómada",
+							"Brecha",
+							"Era"
+						],
+						"explanation": "Huella digital, nómada digital, brecha digital y era digital. Solas suenan a un pasado remoto; completas, son muy actuales."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Son nombres de letras",
+						"mechanic": "Reinterpretación: palabras comunes que también nombran una letra del abecedario",
+						"words": [
+							"Ve",
+							"Ese",
+							"Equis",
+							"Zeta"
+						],
+						"explanation": "Así se llaman la V (la «ve chica»), la S, la X y la Z. «Ve» parece un verbo, «ese» un demostrativo y «equis» algo sin importancia, pero las cuatro son letras escritas con todas sus letras."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Periodos de tiempo",
+						"words": [
+							"Era",
+							"Siglo",
+							"Década",
+							"Lustro"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro son periodos, pero una era no dura un número exacto de años. Si se usa aquí, «Sexenio» se queda sin grupo y a «___ digital» le falta una palabra."
+					},
+					{
+						"apparentCategory": "___ económico/a",
+						"words": [
+							"Crisis",
+							"Colapso",
+							"Sistema",
+							"Brecha"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro expresiones existen, pero elegirlas deja a «Tic» sin compañeros y a «___ digital» incompleto."
+					},
+					{
+						"apparentCategory": "Verbos conjugados",
+						"words": [
+							"Era",
+							"Ve",
+							"Lustro",
+							"Colapso"
+						],
+						"type": "false-group",
+						"explanation": "Él era, ella ve, yo lustro, yo colapso: las cuatro pueden ser verbos, pero cada una pertenece a un grupo distinto."
+					},
+					{
+						"apparentCategory": "En la prehistoria",
+						"words": [
+							"Era",
+							"Nómada",
+							"Huella"
+						],
+						"type": "near-miss",
+						"explanation": "Evocan fósiles y pueblos antiguos, pero no hay una cuarta palabra clara. Su verdadera conexión es muy moderna."
+					},
+					{
+						"apparentCategory": "Política mexicana",
+						"words": [
+							"Sexenio",
+							"Crisis",
+							"Sistema"
+						],
+						"type": "near-miss",
+						"explanation": "Suenan a noticiero político, pero falta la cuarta: «Sexenio» se cuenta en años y las otras dos se completan con «nervioso/a»."
+					},
+					{
+						"apparentCategory": "Palabras de tres letras",
+						"words": [
+							"Era",
+							"Ese",
+							"Tic"
+						],
+						"type": "red-herring",
+						"explanation": "Llaman la atención por cortas, pero solo son tres y cada una va en un grupo distinto."
+					},
+					{
+						"apparentCategory": "Periodo de tiempo, forma del verbo «ser» o ___ digital",
+						"words": [
+							"Era"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece ir con siglo y década, o ser un verbo en pasado, pero completa «era digital»."
+					},
+					{
+						"apparentCategory": "Cinco años o yo lustro (los zapatos)",
+						"words": [
+							"Lustro"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser un periodo de cinco años o el verbo «lustrar» en primera persona."
+					},
+					{
+						"apparentCategory": "___ económica, ___ digital o camino de terracería",
+						"words": [
+							"Brecha"
+						],
+						"type": "ambiguous",
+						"explanation": "Combina con «económica» junto a crisis y sistema, y en México también es un camino rural, pero aquí se completa con «digital»."
+					},
+					{
+						"apparentCategory": "___ económico, ___ digital o ___ nervioso",
+						"words": [
+							"Sistema"
+						],
+						"type": "ambiguous",
+						"explanation": "Suena a economía, a política o a computadoras, pero el grupo que lo necesita es «___ nervioso/a»."
+					},
+					{
+						"apparentCategory": "Sonido del reloj o ___ nervioso",
+						"words": [
+							"Tic"
+						],
+						"type": "ambiguous",
+						"explanation": "Entre tantas palabras de tiempo hace pensar en el tictac del reloj, pero es un tic nervioso."
+					},
+					{
+						"apparentCategory": "Verbo «ver» o «ir»",
+						"words": [
+							"Ve"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece una orden o una forma de «ver», pero hay que leerla como el nombre de la letra V."
+					},
+					{
+						"apparentCategory": "Algo sin importancia",
+						"words": [
+							"Equis"
+						],
+						"type": "reinterpretation",
+						"explanation": "En México se dice «equis» para quitarle importancia a algo; aquí es simplemente el nombre de la letra X."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "«Era» es la pieza clave: atrae al grupo de los años, pero no dura una cantidad fija y «___ digital» no se completa sin ella. «Tic» solo funciona con «nervioso» y obliga a reunir sistema, crisis y colapso, lo que descarta el grupo falso de economía. «Sistema digital» es posible, pero mover «Sistema» deja incompleto el grupo de «nervioso/a». Solo cuatro entradas son nombres de letras; «ve» es el nombre habitual de la V en México y gran parte de Latinoamérica. No se encontró otra partición completa defendible."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:196:1",
+			"board": [
+				"Brecha",
+				"Siglo",
+				"Equis",
+				"Lustro",
+				"Crisis",
+				"Sexenio",
+				"Ve",
+				"Década",
+				"Ese",
+				"Huella",
+				"Sistema",
+				"Tic",
+				"Nómada",
+				"Colapso",
+				"Zeta",
+				"Era"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1506,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 732
+				},
+				"costUsd": 0.036395,
+				"latencyMs": 12017,
+				"requestId": "f08867d2-fb16-4789-99cd-8ea5dc4f4304",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"SIGLO",
+							"LUSTRO",
+							"SEXENIO",
+							"DÉCADA"
+						],
+						"category": "Periodos de años de duración fija",
+						"explanation": "Siglo = 100 años, lustro = 5, sexenio = 6, década = 10.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"EQUIS",
+							"VE",
+							"ESE",
+							"ZETA"
+						],
+						"category": "Nombres de letras",
+						"explanation": "Son los nombres de las letras X, V, S y Z.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"CRISIS",
+							"SISTEMA",
+							"TIC",
+							"COLAPSO"
+						],
+						"category": "___ nervioso/a",
+						"explanation": "Crisis nerviosa, sistema nervioso, tic nervioso, colapso nervioso.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"BRECHA",
+							"HUELLA",
+							"NÓMADA",
+							"ERA"
+						],
+						"category": "___ digital",
+						"explanation": "Brecha digital, huella digital, nómada digital, era digital.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"SIGLO",
+							"LUSTRO",
+							"SEXENIO",
+							"DÉCADA",
+							"ERA"
+						],
+						"apparentCategory": "Periodos de tiempo",
+						"whyRejected": "Hay cinco candidatos; ERA no tiene duración fija y es necesaria para completar «___ digital»."
+					},
+					{
+						"words": [
+							"BRECHA",
+							"HUELLA",
+							"NÓMADA",
+							"SISTEMA"
+						],
+						"apparentCategory": "___ digital",
+						"whyRejected": "«Sistema digital» existe, pero SISTEMA hace falta en «___ nervioso», que solo tiene cuatro candidatos."
+					},
+					{
+						"words": [
+							"VE",
+							"ESE",
+							"ERA"
+						],
+						"apparentCategory": "Formas verbales o palabras gramaticales (ve, era, ese)",
+						"whyRejected": "No hay una regla única ni una cuarta entrada clara; VE y ESE son necesarias como letras."
+					},
+					{
+						"words": [
+							"CRISIS",
+							"COLAPSO",
+							"SISTEMA",
+							"ERA"
+						],
+						"apparentCategory": "Términos de economía o historia",
+						"whyRejected": "Asociación vaga, sin una regla precisa."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Partición única. ERA es el cruce principal (tiempo/digital) y SISTEMA el secundario (nervioso/digital). CRISIS exige la concordancia femenina «nerviosa», así que conviene titular el grupo «nervioso/a». VE es un nombre de letra habitual en Latinoamérica (en España, «uve»). SEXENIO es muy familiar en México y algo menos en otros países."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Duran un número exacto de años",
+						"solverCategory": "Periodos de años de duración fija",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Son nombres de letras",
+						"solverCategory": "Nombres de letras",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "green",
+						"category": "___ nervioso/a",
+						"solverCategory": "___ nervioso/a",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ digital",
+						"solverCategory": "___ digital",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 99,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 13730,
+				"cacheReadInputTokens": 5628,
+				"cacheCreationInputTokens": 21270
+			},
+			"costUsd": 0.445902,
+			"latencyMs": 120153
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1069,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1220
+					},
+					"costUsd": 0.031637,
+					"latencyMs": 11007,
+					"requestId": "9e7ec359-fe44-47de-9035-1cffc46ca439",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Con un calendario y paciencia, sabrías qué día termina cada uno."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Les falta algo que se siente justo antes de un examen."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Una palabra más y entran de lleno al mundo de las pantallas."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Se oyen mucho cuando dictas un apellido difícil por teléfono."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1069,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1220
+		},
+		"costUsd": 0.031637,
+		"latencyMs": 11007
+	}
+}
