@@ -1,0 +1,110 @@
+{
+	"runId": "2026-12-25T06-28-17Z-fuop",
+	"pipelineVersion": "1.0.0",
+	"startedAt": "2026-12-25T06:28:17.772Z",
+	"finishedAt": "2026-12-25T06:30:58.351Z",
+	"dryRun": false,
+	"mock": false,
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": {
+			"text": "Día de Reyes (January 6) as it is lived in Mexico: the three kings and their journey, the letter and the presents, toys, the rosca and what it commits you to on Candelaria, the star, royalty, and the sayings of the day.\nWithin it, this puzzle is specifically about: Look for angles that the other Reyes puzzles have not used: the night of waiting and the shoes, gold, frankincense and myrrh, the desert and the caravan, court etiquette and gestures before a king, things that have a part called corona, sayings and expressions with rey, corona, oro, camello, rosca or zapato, what the baby figure commits you to. Do not use: tamales or their flavors, words from song lyrics, toys, board games, parts of a letter, food for the animals, 'Estrella de', words for a slice, things with a thread, kings of stories.",
+			"theme": "dia-de-reyes",
+			"promptVersion": "v1",
+			"promptSha256": "89e2e62e7fa1550d5d1eb290d902642c0bef008808934f7358f926ab76ba84be"
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"batchSize": 1
+	},
+	"context": {
+		"existingPuzzleCount": 192,
+		"startingId": 227
+	},
+	"results": [
+		{
+			"id": 227,
+			"ok": true,
+			"date": "2027-01-06",
+			"attempts": 1,
+			"score": 87.8,
+			"status": "exact",
+			"costUsd": 0.615471,
+			"puzzlePath": "puzzles/227.json",
+			"metaPath": "generation/227.meta.json",
+			"rejectionReasons": []
+		}
+	],
+	"failures": [],
+	"totals": {
+		"accepted": 1,
+		"failed": 0,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 18468,
+			"cacheReadInputTokens": 11113,
+			"cacheCreationInputTokens": 30482
+		},
+		"costUsd": 0.615471,
+		"latencyMs": 160438
+	}
+}

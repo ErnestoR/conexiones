@@ -1,0 +1,635 @@
+{
+	"id": 204,
+	"createdAt": "2026-12-25T07:09:21.647Z",
+	"runId": "2026-12-25T07-06-56Z-zxkk",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 90.4,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 16469,
+			"cacheReadInputTokens": 10243,
+			"cacheCreationInputTokens": 38647
+		},
+		"costUsd": 0.640637,
+		"latencyMs": 145331
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T07:06:56.215Z",
+			"finishedAt": "2026-12-25T07:09:10.133Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 12274,
+					"cacheReadInputTokens": 3574,
+					"cacheCreationInputTokens": 31455
+				},
+				"costUsd": 0.497843,
+				"latencyMs": 108646,
+				"requestId": "f4bb3989-8a70-492f-b36a-2b7779354b5a",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Tránsito",
+					"Gruñón",
+					"Merienda",
+					"Nomeolvides",
+					"Colación",
+					"Vaivén",
+					"Dormilón",
+					"Pensamiento",
+					"Sabelotodo",
+					"Expresión",
+					"Refrigerio",
+					"Tímido",
+					"Almuerzo",
+					"Tontín",
+					"Movimiento",
+					"Tentempié"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Pausas para comer a lo largo del día",
+						"mechanic": "Conexión semántica",
+						"words": [
+							"Almuerzo",
+							"Merienda",
+							"Refrigerio",
+							"Colación"
+						],
+						"explanation": "Son nombres de comidas que se hacen en distintos momentos del día: el almuerzo, la merienda, el refrigerio y la colación."
+					},
+					{
+						"difficulty": "green",
+						"category": "Enanitos de Blancanieves",
+						"mechanic": "Referencia cultural: adjetivos que funcionan como nombres propios",
+						"words": [
+							"Gruñón",
+							"Dormilón",
+							"Tímido",
+							"Tontín"
+						],
+						"explanation": "Parecen simples formas de ser, pero son los nombres de cuatro de los siete enanitos."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Libertad de ___",
+						"mechanic": "Completar una expresión",
+						"words": [
+							"Expresión",
+							"Pensamiento",
+							"Tránsito",
+							"Movimiento"
+						],
+						"explanation": "Libertad de expresión, libertad de pensamiento, libertad de tránsito y libertad de movimiento."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Tres palabras pegadas en una sola",
+						"mechanic": "Estructura de la palabra: frases completas convertidas en sustantivo",
+						"words": [
+							"Nomeolvides",
+							"Sabelotodo",
+							"Vaivén",
+							"Tentempié"
+						],
+						"explanation": "Léelas despacio y aparece una frase de tres palabras: no-me-olvides, sabe-lo-todo, va-y-ven y tente-en-pie."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Algo ligero entre comidas",
+						"words": [
+							"Merienda",
+							"Refrigerio",
+							"Colación",
+							"Tentempié"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro son bocados ligeros, pero si se usa Tentempié aquí, Almuerzo se queda sin grupo y a las palabras pegadas les falta una."
+					},
+					{
+						"apparentCategory": "Formas de ser de una persona",
+						"words": [
+							"Gruñón",
+							"Tímido",
+							"Dormilón",
+							"Sabelotodo"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro describen a alguien, pero Sabelotodo no es un enanito y Tontín se quedaría sin lugar."
+					},
+					{
+						"apparentCategory": "Terminan en -ÓN",
+						"words": [
+							"Gruñón",
+							"Dormilón",
+							"Colación",
+							"Expresión"
+						],
+						"type": "false-group",
+						"explanation": "Hay exactamente cuatro con esa terminación, pero vienen de tres grupos distintos y elegirlas rompe la solución."
+					},
+					{
+						"apparentCategory": "Ir de un lado a otro",
+						"words": [
+							"Vaivén",
+							"Tránsito",
+							"Movimiento"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres hablan de desplazarse, pero no hay una cuarta: Tránsito y Movimiento completan una expresión y Vaivén esconde una frase."
+					},
+					{
+						"apparentCategory": "Pensar, saber y recordar",
+						"words": [
+							"Pensamiento",
+							"Sabelotodo",
+							"Nomeolvides"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres evocan lo que hace la mente, pero ninguna otra palabra del tablero completa el grupo."
+					},
+					{
+						"apparentCategory": "Flores",
+						"words": [
+							"Pensamiento"
+						],
+						"type": "ambiguous",
+						"explanation": "También es una flor, como Nomeolvides, pero aquí completa «libertad de pensamiento»."
+					},
+					{
+						"apparentCategory": "Flores",
+						"words": [
+							"Nomeolvides"
+						],
+						"type": "ambiguous",
+						"explanation": "Es una flor y hace buscar más flores, pero lo que cuenta es la frase que lleva dentro."
+					},
+					{
+						"apparentCategory": "Enanitos o formas de ser",
+						"words": [
+							"Sabelotodo"
+						],
+						"type": "ambiguous",
+						"explanation": "Suena a apodo de enanito y describe a una persona, pero pertenece al grupo de palabras pegadas."
+					},
+					{
+						"apparentCategory": "Comidas del día",
+						"words": [
+							"Tentempié"
+						],
+						"type": "ambiguous",
+						"explanation": "Por significado iría con la merienda y el refrigerio; por su forma, va con las palabras pegadas."
+					},
+					{
+						"apparentCategory": "Dulces de la posada",
+						"words": [
+							"Colación"
+						],
+						"type": "ambiguous",
+						"explanation": "En México también es el dulce de las posadas, y además aparece en «traer a colación»; aquí es una comida ligera."
+					},
+					{
+						"apparentCategory": "Un movimiento de ida y vuelta",
+						"words": [
+							"Vaivén"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece un sustantivo de movimiento, pero hay que leerlo por partes: va-y-ven."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.87,
+					"editorialNotes": "Cada palabra del grupo morado imita a otro grupo o a una categoría falsa: Tentempié a las comidas, Sabelotodo a los enanitos, Vaivén a Tránsito y Movimiento, y Nomeolvides a la flor Pensamiento. La solución es única porque solo cuatro entradas se separan en tres palabras, y eso obliga a sacar Tentempié de las comidas y Sabelotodo de las formas de ser. En Vaivén y Tentempié la ortografía se ajusta al unirse (va y ven, tente en pie), pero la frase se reconoce al oído. Solo un grupo consiste en completar una expresión."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:205:1",
+			"board": [
+				"Almuerzo",
+				"Dormilón",
+				"Movimiento",
+				"Vaivén",
+				"Tentempié",
+				"Pensamiento",
+				"Tontín",
+				"Gruñón",
+				"Sabelotodo",
+				"Refrigerio",
+				"Expresión",
+				"Merienda",
+				"Tránsito",
+				"Tímido",
+				"Nomeolvides",
+				"Colación"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1739,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 781
+				},
+				"costUsd": 0.041447,
+				"latencyMs": 13142,
+				"requestId": "fca0c577-d9d5-493c-a40d-4a345ccc03b4",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"ALMUERZO",
+							"REFRIGERIO",
+							"MERIENDA",
+							"COLACIÓN"
+						],
+						"category": "Comidas ligeras o de entre horas",
+						"explanation": "Los cuatro nombran comidas del día o refrigerios. TENTEMPIÉ también cabría, pero se necesita en el grupo de palabras formadas por frases con verbo.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"DORMILÓN",
+							"TONTÍN",
+							"GRUÑÓN",
+							"TÍMIDO"
+						],
+						"category": "Enanitos de Blancanieves",
+						"explanation": "Son cuatro de los siete enanitos en el doblaje latinoamericano de Disney.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"MOVIMIENTO",
+							"PENSAMIENTO",
+							"EXPRESIÓN",
+							"TRÁNSITO"
+						],
+						"category": "Libertad de ___",
+						"explanation": "Todas completan el nombre de una libertad o derecho: libertad de movimiento, de pensamiento, de expresión, de tránsito.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"VAIVÉN",
+							"TENTEMPIÉ",
+							"SABELOTODO",
+							"NOMEOLVIDES"
+						],
+						"category": "Sustantivos compuestos que esconden una frase con verbo conjugado",
+						"explanation": "Son frases fusionadas en una palabra: va y ven, tente en pie, sábelo todo, no me olvides.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"TENTEMPIÉ",
+							"REFRIGERIO",
+							"COLACIÓN",
+							"MERIENDA"
+						],
+						"apparentCategory": "Bocadillos entre comidas",
+						"whyRejected": "Dejaría ALMUERZO sin grupo: no es una frase fusionada, y VAIVÉN, SABELOTODO y NOMEOLVIDES necesitan a TENTEMPIÉ como cuarta."
+					},
+					{
+						"words": [
+							"MOVIMIENTO",
+							"VAIVÉN",
+							"TRÁNSITO"
+						],
+						"apparentCategory": "Desplazamiento o movimiento",
+						"whyRejected": "Solo hay tres entradas claras; MOVIMIENTO y TRÁNSITO se necesitan en «Libertad de ___»."
+					},
+					{
+						"words": [
+							"PENSAMIENTO",
+							"NOMEOLVIDES"
+						],
+						"apparentCategory": "Flores",
+						"whyRejected": "Solo hay dos flores claras en el tablero."
+					},
+					{
+						"words": [
+							"SABELOTODO",
+							"GRUÑÓN",
+							"TÍMIDO",
+							"DORMILÓN",
+							"TONTÍN"
+						],
+						"apparentCategory": "Rasgos de personalidad",
+						"whyRejected": "Hay cinco candidatos; SABELOTODO no es un enanito (el del cuento es Sabio o Doc) y sí es una frase fusionada."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "NOMEOLVIDES",
+						"reason": "Dificultad leve: es el nombre de una flor, conocido pero poco frecuente en el habla diaria."
+					},
+					{
+						"word": "TENTEMPIÉ",
+						"reason": "Dificultad leve: se entiende en Latinoamérica, pero es menos usual que «botana», «refrigerio» o «colación»."
+					}
+				],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Partición única. TENTEMPIÉ es el cruce principal entre comidas y frases fusionadas. ALMUERZO puede ser comida principal en varios países, así que conviene titular ese grupo «Comidas del día» o similar, en vez de «bocadillos». «Libertad de tránsito» es natural en México (artículo 11 constitucional)."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Pausas para comer a lo largo del día",
+						"solverCategory": "Comidas ligeras o de entre horas",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Enanitos de Blancanieves",
+						"solverCategory": "Enanitos de Blancanieves",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Libertad de ___",
+						"solverCategory": "Libertad de ___",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Tres palabras pegadas en una sola",
+						"solverCategory": "Sustantivos compuestos que esconden una frase con verbo conjugado",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"NOMEOLVIDES"
+						],
+						"reason": "Dificultad leve: es el nombre de una flor, conocido pero poco frecuente en el habla diaria."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"TENTEMPIÉ"
+						],
+						"reason": "Dificultad leve: se entiende en Latinoamérica, pero es menos usual que «botana», «refrigerio» o «colación»."
+					}
+				],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1311,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 5138
+				},
+				"costUsd": 0.067766,
+				"latencyMs": 12030,
+				"requestId": "6441ac3d-e2fa-433e-95aa-1854d09f3114",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 95,
+					"solutionUniqueness": 96,
+					"misdirectionQuality": 84,
+					"categoryOriginality": 80,
+					"difficultyProgression": 83,
+					"vocabularyAccessibility": 95
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Strong, publishable puzzle with a single defensible partition; keep all four groups.\n\nPurple is the best group. NOMEOLVIDES, SABELOTODO, VAIVÉN and TENTEMPIÉ are all natural fused phrases, no other entry splits this way, and each one imitates another set on the board. The spelling adjustments in VAIVÉN (va y ven) and TENTEMPIÉ (tente en pie) are normal results of fusion, not inconsistencies.\n\nThe false group MERIENDA / REFRIGERIO / COLACIÓN / TENTEMPIÉ is convincing. It fails fairly because ALMUERZO has no other home and purple would be one short. The exact four in -ÓN (GRUÑÓN, DORMILÓN, COLACIÓN, EXPRESIÓN) and the VAIVÉN / TRÁNSITO / MOVIMIENTO trio spread the interference across groups.\n\nOptional improvements:\n1. Green is the softest spot for the hard tier. TONTÍN and GRUÑÓN give away the Blancanieves reference almost at once, which weakens the 'formas de ser' decoy. If you revise, consider a less instantly recognizable set that still competes for SABELOTODO.\n2. Blue is a familiar completion group. 'Libertad de ___' is correct and natural in Mexico, but EXPRESIÓN and PENSAMIENTO point to it quickly. A less transparent member could raise the difficulty, provided uniqueness holds.\n3. The flower decoy has only two members (PENSAMIENTO, NOMEOLVIDES). A third flower with a second meaning, placed in blue or green, would make it a real near-miss trio.\n4. Keep the yellow title broad ('Pausas para comer a lo largo del día'), because ALMUERZO is a main meal in many countries and would not fit a 'bocado ligero' label."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 95,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 84,
+					"categoryOriginality": 80,
+					"difficultyProgression": 83,
+					"vocabularyAccessibility": 95
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 90.4,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 15324,
+				"cacheReadInputTokens": 7796,
+				"cacheCreationInputTokens": 37374
+			},
+			"costUsd": 0.607056,
+			"latencyMs": 133818
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1145,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1273
+					},
+					"costUsd": 0.033581,
+					"latencyMs": 11513,
+					"requestId": "b4ab3820-2953-4712-bdbb-7f93c172e2e0",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Unos llenan más que otros, pero a todos les llega su hora cuando ruge la panza."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Los conociste en la infancia, cuando volvían del trabajo cantando."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "A todos les falta delante lo que más se extraña tras las rejas."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Si las dices en voz alta y muy despacio, cada una resulta ser una frase entera."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1145,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1273
+		},
+		"costUsd": 0.033581,
+		"latencyMs": 11513
+	}
+}

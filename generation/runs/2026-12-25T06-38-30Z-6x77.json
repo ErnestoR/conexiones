@@ -1,0 +1,110 @@
+{
+	"runId": "2026-12-25T06-38-30Z-6x77",
+	"pipelineVersion": "1.0.0",
+	"startedAt": "2026-12-25T06:38:30.198Z",
+	"finishedAt": "2026-12-25T06:42:43.529Z",
+	"dryRun": false,
+	"mock": false,
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": {
+			"text": "Christmas as it is lived in Mexico: posadas and their customs, the nativity scene, Christmas Eve dinner, the sweets and drinks of the season, villancicos and other Christmas songs, decorations, presents, films, characters and sayings.\nWithin it, this puzzle is specifically about: Christmas Eve and Christmas Day at home and in the street in Mexico. Leave out films, film titles and film characters altogether, and also Reyes, the rosca, Candelaria and what is done to the Niño Dios: other puzzles have them. Do not use any of these words: Piña, Reloj, Molar, Sol, Tuerto, Puesto, Cuerpo, Asoma, Reverencia, Genuflexión, Besamanos, Caravana, Arrullar, Acostar, Vestir, Levantar, Kevin, Grinch, Scrooge, Jack, Peluche, Robot, Yoyo, Caleidoscopio, Botas, Cinturón, Guantes, Lentes, Ojos, Cortinas, Regalos, Puerta.\nNo group may depend on the words of a song's lyrics, because versions differ. The purple group must be real wordplay on words of the season (a word hidden inside, one letter changed or added, a change of accent, or a true double meaning), and at least two of its words must look like members of the other groups until they are reinterpreted. Do not use bacalao or a group of prayers.",
+			"theme": "navidad",
+			"promptVersion": "v1",
+			"promptSha256": "89e2e62e7fa1550d5d1eb290d902642c0bef008808934f7358f926ab76ba84be"
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"batchSize": 1
+	},
+	"context": {
+		"existingPuzzleCount": 191,
+		"startingId": 215
+	},
+	"results": [
+		{
+			"id": 215,
+			"ok": true,
+			"date": "2026-12-25",
+			"attempts": 1,
+			"score": 86.9,
+			"status": "exact",
+			"costUsd": 0.824343,
+			"puzzlePath": "puzzles/215.json",
+			"metaPath": "generation/215.meta.json",
+			"rejectionReasons": []
+		}
+	],
+	"failures": [],
+	"totals": {
+		"accepted": 1,
+		"failed": 0,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 28488,
+			"cacheReadInputTokens": 11113,
+			"cacheCreationInputTokens": 31541
+		},
+		"costUsd": 0.824343,
+		"latencyMs": 253171
+	}
+}

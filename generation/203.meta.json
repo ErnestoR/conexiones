@@ -1,0 +1,654 @@
+{
+	"id": 203,
+	"createdAt": "2026-12-25T07:06:30.926Z",
+	"runId": "2026-12-25T07-03-48Z-k96w",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 87.3,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 18010,
+			"cacheReadInputTokens": 10243,
+			"cacheCreationInputTokens": 38271
+		},
+		"costUsd": 0.668449,
+		"latencyMs": 162371
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T07:03:48.485Z",
+			"finishedAt": "2026-12-25T07:06:15.939Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 11964,
+					"cacheReadInputTokens": 3574,
+					"cacheCreationInputTokens": 30841
+				},
+				"costUsd": 0.486731,
+				"latencyMs": 106355,
+				"requestId": "1c6098ed-7d59-4dc2-84e7-1ca4eb4b15ac",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Rabia",
+					"Pop",
+					"Hincha",
+					"Corrido",
+					"Seguidor",
+					"Metal",
+					"Chelo",
+					"Paperas",
+					"Fan",
+					"Tétanos",
+					"Bolero",
+					"Admirador",
+					"Son",
+					"Aficionado",
+					"Sarampión",
+					"Polio"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Apoyan a su equipo o a su artista favorito",
+						"mechanic": "Conexión semántica con un quinto candidato que pertenece a otro grupo",
+						"words": [
+							"Aficionado",
+							"Seguidor",
+							"Hincha",
+							"Admirador"
+						],
+						"explanation": "Los cuatro nombran a quien sigue con entusiasmo a un equipo o a un artista. «Fan» también cabría por significado, pero hace falta en el grupo morado."
+					},
+					{
+						"difficulty": "green",
+						"category": "Enfermedades que se previenen con una vacuna",
+						"mechanic": "Conexión contextual; una de las palabras parece una emoción",
+						"words": [
+							"Sarampión",
+							"Paperas",
+							"Tétanos",
+							"Rabia"
+						],
+						"explanation": "Hay vacuna contra las cuatro. «Rabia» se disfraza de enojo, y «Polio» también cabría, pero hace falta en el grupo morado."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Géneros musicales que también significan otra cosa",
+						"mechanic": "Significados secundarios de palabras comunes",
+						"words": [
+							"Son",
+							"Corrido",
+							"Metal",
+							"Bolero"
+						],
+						"explanation": "«Son» es también una forma del verbo ser; «corrido», alguien a quien echaron; «metal», un material, y «bolero», quien lustra zapatos en México. Los cuatro son géneros musicales."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Son la versión corta de una palabra más larga",
+						"mechanic": "Acortamientos: la palabra perdió su principio o su final y conservó el significado",
+						"words": [
+							"Fan",
+							"Polio",
+							"Pop",
+							"Chelo"
+						],
+						"explanation": "Fan viene de fanático; polio, de poliomielitis; pop, de popular, y chelo, de violonchelo. Los usamos tanto que ya nadie nota que les falta un pedazo."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Géneros musicales",
+						"words": [
+							"Pop",
+							"Metal",
+							"Son",
+							"Corrido"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro son géneros musicales, pero elegirlos deja a «Bolero» sin grupo y al morado sin una de sus palabras acortadas."
+					},
+					{
+						"apparentCategory": "Seguidores de un ídolo",
+						"words": [
+							"Fan",
+							"Seguidor",
+							"Hincha",
+							"Admirador"
+						],
+						"type": "false-group",
+						"explanation": "El conjunto es defendible, pero deja a «Aficionado» sin lugar y le quita «Fan» al grupo morado."
+					},
+					{
+						"apparentCategory": "Enfermedades típicas de la infancia",
+						"words": [
+							"Sarampión",
+							"Paperas",
+							"Polio"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres se asocian con la niñez, pero falta una cuarta, como la varicela. Además, «Polio» pertenece al grupo morado."
+					},
+					{
+						"apparentCategory": "Verbos conjugados",
+						"words": [
+							"Son",
+							"Hincha",
+							"Rabia"
+						],
+						"type": "near-miss",
+						"explanation": "Ellos son, él hincha, ella rabia: las tres son formas verbales, pero no hay una cuarta y cada una va en un grupo distinto."
+					},
+					{
+						"apparentCategory": "Palabras de tres letras",
+						"words": [
+							"Fan",
+							"Pop",
+							"Son"
+						],
+						"type": "near-miss",
+						"explanation": "Su brevedad salta a la vista, pero no existe una cuarta palabra de tres letras. «Son» no es un acortamiento."
+					},
+					{
+						"apparentCategory": "Género musical o palabra acortada",
+						"words": [
+							"Pop"
+						],
+						"type": "ambiguous",
+						"explanation": "Es un género musical evidente, pero aquí importa que sea la forma corta de «popular»."
+					},
+					{
+						"apparentCategory": "Enfermedad con vacuna o palabra acortada",
+						"words": [
+							"Polio"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece la quinta enfermedad del grupo verde, pero aquí importa que sea la forma corta de «poliomielitis»."
+					},
+					{
+						"apparentCategory": "Seguidor o palabra acortada",
+						"words": [
+							"Fan"
+						],
+						"type": "ambiguous",
+						"explanation": "Equivale a cualquiera de las palabras del grupo amarillo, pero aquí importa que sea la forma corta de «fanático»."
+					},
+					{
+						"apparentCategory": "Emoción, verbo o enfermedad",
+						"words": [
+							"Rabia"
+						],
+						"type": "ambiguous",
+						"explanation": "Sugiere enojo o una forma del verbo rabiar, pero se trata de la enfermedad que se previene con vacuna."
+					},
+					{
+						"apparentCategory": "Oficio, prenda o género musical",
+						"words": [
+							"Bolero"
+						],
+						"type": "ambiguous",
+						"explanation": "En México es quien lustra zapatos y también es una chaqueta corta, pero aquí cuenta como género musical."
+					},
+					{
+						"apparentCategory": "Forma del verbo ser",
+						"words": [
+							"Son"
+						],
+						"type": "reinterpretation",
+						"explanation": "Se lee primero como verbo, pero hay que leerlo como sustantivo: el son, género musical."
+					},
+					{
+						"apparentCategory": "Instrumento de cuerda",
+						"words": [
+							"Chelo"
+						],
+						"type": "reinterpretation",
+						"explanation": "No importa cómo suena, sino cómo está hecha la palabra: es «violonchelo» sin su comienzo."
+					},
+					{
+						"apparentCategory": "Mundo de la música",
+						"words": [
+							"Chelo",
+							"Pop",
+							"Bolero",
+							"Son"
+						],
+						"type": "red-herring",
+						"explanation": "La música une a los cuatro, pero mezcla un instrumento con géneros y combina palabras del azul y del morado."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "Los tres primeros grupos tienen cinco candidatos aparentes: «Fan» cabe en el amarillo, «Polio» en el verde y «Pop» en el azul. «Chelo» queda suelto y obliga a buscarle compañía. La solución se cierra porque solo «Fan», «Polio», «Pop» y «Chelo» son acortamientos de una sola palabra que conservan su significado. «Metal» puede venir de la expresión «heavy metal», pero no es el recorte de una palabra, y su segundo significado lo ubica en el azul. «Pop» no tiene otro significado cotidiano, así que no cumple del todo la regla azul. Ningún grupo consiste en completar frases y todo el vocabulario es de uso común. De las listas de palabras anteriores solo se repite «Bolero»."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:204:1",
+			"board": [
+				"Rabia",
+				"Corrido",
+				"Polio",
+				"Aficionado",
+				"Seguidor",
+				"Son",
+				"Admirador",
+				"Pop",
+				"Metal",
+				"Paperas",
+				"Chelo",
+				"Bolero",
+				"Fan",
+				"Sarampión",
+				"Hincha",
+				"Tétanos"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 3205,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 739
+				},
+				"costUsd": 0.070431,
+				"latencyMs": 29010,
+				"requestId": "f238f4f9-da12-490f-8fee-59b4c3b4d3ee",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"RABIA",
+							"PAPERAS",
+							"SARAMPIÓN",
+							"TÉTANOS"
+						],
+						"category": "Enfermedades infecciosas prevenibles por vacuna",
+						"explanation": "Las cuatro son enfermedades infecciosas contra las que existe vacuna. POLIO también cabría, pero se necesita en el grupo de acortamientos.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"AFICIONADO",
+							"SEGUIDOR",
+							"ADMIRADOR",
+							"HINCHA"
+						],
+						"category": "Personas que apoyan o admiran a alguien",
+						"explanation": "Sinónimos de fanático. FAN también cabría, pero es acortamiento de 'fanático'.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"CORRIDO",
+							"SON",
+							"METAL",
+							"BOLERO"
+						],
+						"category": "Géneros musicales",
+						"explanation": "Los cuatro son géneros musicales. POP también cabría, pero es acortamiento de 'popular'.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"POLIO",
+							"POP",
+							"CHELO",
+							"FAN"
+						],
+						"category": "Palabras acortadas",
+						"explanation": "Formas abreviadas de palabras más largas: POLIO(mielitis), POP(ular), (violon)CHELO y FAN(ático).",
+						"confidence": 0.94,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.94,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"RABIA",
+							"POLIO",
+							"PAPERAS",
+							"SARAMPIÓN",
+							"TÉTANOS"
+						],
+						"apparentCategory": "Enfermedades prevenibles por vacuna",
+						"whyRejected": "Hay cinco candidatas; POLIO sale porque es la única que es acortamiento (poliomielitis)."
+					},
+					{
+						"words": [
+							"CORRIDO",
+							"SON",
+							"POP",
+							"METAL",
+							"BOLERO"
+						],
+						"apparentCategory": "Géneros musicales",
+						"whyRejected": "Hay cinco candidatos; POP sale porque es acortamiento de 'popular'."
+					},
+					{
+						"words": [
+							"AFICIONADO",
+							"SEGUIDOR",
+							"ADMIRADOR",
+							"FAN",
+							"HINCHA"
+						],
+						"apparentCategory": "Seguidores o fanáticos",
+						"whyRejected": "Hay cinco candidatos; FAN sale porque es acortamiento de 'fanático'."
+					},
+					{
+						"words": [
+							"CHELO",
+							"SON",
+							"BOLERO",
+							"CORRIDO"
+						],
+						"apparentCategory": "Música",
+						"whyRejected": "CHELO es un instrumento, no un género, así que no cumple la misma regla."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [
+					{
+						"words": [
+							"POLIO",
+							"POP",
+							"CHELO",
+							"FAN"
+						],
+						"category": "Palabras acortadas",
+						"reason": "La regla es válida, con dos reservas menores: CHELO pierde el inicio y las otras tres el final; además, POP y FAN llegaron al español ya acortadas desde el inglés (popular, fanatic), aunque funcionan con 'popular' y 'fanático'."
+					}
+				],
+				"notes": "CHELO es la clave: no encaja en ninguno de los tres grupos temáticos, cada uno con cinco candidatos, y obliga a tomar una palabra de cada uno. METAL podría verse como forma corta de 'heavy metal', pero eso es omitir una palabra, no acortarla. HINCHA es más sudamericana, pero se entiende en México."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "green",
+						"category": "Enfermedades que se previenen con una vacuna",
+						"solverCategory": "Enfermedades infecciosas prevenibles por vacuna",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Apoyan a su equipo o a su artista favorito",
+						"solverCategory": "Personas que apoyan o admiran a alguien",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Géneros musicales que también significan otra cosa",
+						"solverCategory": "Géneros musicales",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Son la versión corta de una palabra más larga",
+						"solverCategory": "Palabras acortadas",
+						"solverConfidence": 0.94,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "invalid-category",
+						"difficulty": "purple",
+						"words": [
+							"POLIO",
+							"POP",
+							"CHELO",
+							"FAN"
+						],
+						"reason": "Palabras acortadas: La regla es válida, con dos reservas menores: CHELO pierde el inicio y las otras tres el final; además, POP y FAN llegaron al español ya acortadas desde el inglés (popular, fanatic), aunque funcionan con 'popular' y 'fanático'."
+					}
+				],
+				"solverConfidence": 0.94,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1378,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 5367
+				},
+				"costUsd": 0.070938,
+				"latencyMs": 12021,
+				"requestId": "25cfa2af-9094-4a81-9eec-7d82e4f33d68",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 91,
+					"solutionUniqueness": 94,
+					"misdirectionQuality": 83,
+					"categoryOriginality": 70,
+					"difficultyProgression": 77,
+					"vocabularyAccessibility": 97
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"purple"
+				],
+				"feedback": "The puzzle is valid and has a single defensible solution. Keep yellow, green and purple.\n\n**Purple:** «Fan», «Polio», «Pop» and «Chelo» are all recognized shortenings that keep the meaning of the long form. The solver's flag is a minor reservation, not a defect. «Fan» and «Pop» entered Spanish through English already shortened, but they still map transparently to «fanático» and «popular». «Chelo» loses its beginning while the others lose their end, and the stated rule covers both. In the explanation, avoid implying that «Fan» and «Pop» were clipped within Spanish.\n\n**Uniqueness:** Each thematic set has five candidates («Fan» in yellow, «Polio» in green, «Pop» in blue), and «Chelo» fits none of them. It therefore forces one word out of each set. «Metal» from «heavy metal» drops a whole word rather than clipping one, so it does not open a second solution.\n\n**Misdirection:** The five-candidate overlaps are strong and spread across all the groups. The structure is very regular, though: once «Chelo» is read as a shortening, the whole board resolves at once. The blind solver finished it with high confidence, so it sits at the lower end of the hard tier.\n\n**Weakest group, blue:** «Géneros musicales que también significan otra cosa» is in practice just a list of music genres. The \"otra cosa\" clause mainly serves to exclude «Pop», and players do not need it to solve the group. If you revise, either title it simply «Géneros musicales» and let purple settle «Pop», or give blue a real mechanic (hidden words, accent change, grammatical reinterpretation). If you change the mechanic, keep a plausible trap for «Pop» and recheck uniqueness.\n\n**Optional polish:** Three of the four groups are plain semantic sets, which is modest variety for a hard puzzle. The near-miss «Palabras de tres letras» adds little; the verb trio «Son», «Hincha», «Rabia» is the better decoy. The vocabulary is fully accessible, and «Hincha» is understood in Mexico even though it is more South American."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 91,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 83,
+					"categoryOriginality": 70,
+					"difficultyProgression": 77,
+					"vocabularyAccessibility": 97
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 87.3,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 16547,
+				"cacheReadInputTokens": 7796,
+				"cacheCreationInputTokens": 36947
+			},
+			"costUsd": 0.6281,
+			"latencyMs": 147386
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1463,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1324
+					},
+					"costUsd": 0.040349,
+					"latencyMs": 14985,
+					"requestId": "cfab86ca-b2e8-4d34-a4cf-17bad6a6da52",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Con todas sus letras, nombran a quien sale ronco del estadio o del concierto."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Un pinchazo a tiempo en el brazo, y te ahorras un muy mal rato."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Suenan en la radio, pero con la radio apagada quieren decir otra cosa."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "De tanta prisa al hablar, a todas se les quedó un pedazo en el camino."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1463,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1324
+		},
+		"costUsd": 0.040349,
+		"latencyMs": 14985
+	}
+}

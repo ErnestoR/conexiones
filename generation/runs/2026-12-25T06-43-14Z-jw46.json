@@ -1,0 +1,110 @@
+{
+	"runId": "2026-12-25T06-43-14Z-jw46",
+	"pipelineVersion": "1.0.0",
+	"startedAt": "2026-12-25T06:43:14.024Z",
+	"finishedAt": "2026-12-25T06:47:24.807Z",
+	"dryRun": false,
+	"mock": false,
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": {
+			"text": "Christmas as it is lived in Mexico: posadas and their customs, the nativity scene, Christmas Eve dinner, the sweets and drinks of the season, villancicos and other Christmas songs, decorations, presents, films, characters and sayings.\nWithin it, this puzzle is specifically about: Christmas Eve in Mexico. Leave out: what is done to the Niño Dios, films, song lyrics, wrapping presents, making tamales, a group of prayers, a group of sayings with a missing noun, and phrases with \"ponerse\". Other puzzles have them. The purple group must be real wordplay on words of the season or a true double meaning, and at least two of its words must look like members of the other groups until they are reinterpreted. Do not use any of these words: Arrullar, Acostar, Vestir, Levantar, Burro, Lomo, Pasta, Hojas, Moños, Pilas.",
+			"theme": "navidad",
+			"promptVersion": "v1",
+			"promptSha256": "89e2e62e7fa1550d5d1eb290d902642c0bef008808934f7358f926ab76ba84be"
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"batchSize": 1
+	},
+	"context": {
+		"existingPuzzleCount": 192,
+		"startingId": 214
+	},
+	"results": [
+		{
+			"id": 214,
+			"ok": true,
+			"date": "2026-12-24",
+			"attempts": 2,
+			"score": 87.8,
+			"status": "exact",
+			"costUsd": 1.051268,
+			"puzzlePath": "puzzles/214.json",
+			"metaPath": "generation/214.meta.json",
+			"rejectionReasons": []
+		}
+	],
+	"failures": [],
+	"totals": {
+		"accepted": 1,
+		"failed": 0,
+		"usage": {
+			"inputTokens": 10,
+			"outputTokens": 28861,
+			"cacheReadInputTokens": 15557,
+			"cacheCreationInputTokens": 58862
+		},
+		"costUsd": 1.051268,
+		"latencyMs": 250504
+	}
+}

@@ -1,0 +1,618 @@
+{
+	"id": 211,
+	"createdAt": "2026-12-25T07:22:00.608Z",
+	"runId": "2026-12-25T07-18-24Z-h34p",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": {
+			"text": "no single subject. This is an ordinary puzzle, so the four groups do not have to belong to one world; the rule about four corners of one subject does not apply. What this puzzle has to be:\n- At most one of its four groups is a set of synonyms, and no group is a set of verbs that mean the same. Give the four groups four different mechanics.\n- Purple is real wordplay with meaning, and never with letters, syllables or sounds: everyday words read in an unexpected second sense, words that change role in the sentence, or half of a well-known name or phrase that has to be reinterpreted. Its title states one precise rule that is true of all four words and of no other word on the board. At least two purple words must look like members of other groups first.\n- That day's other puzzles have these groups, so stay away from them and from anything close: dry fruits and nuts, parts of an airplane, diving, bravery, homes of animals, vampire films, \"Cabeza de ___\", \"___ perdido/a\", hamburgers, New York, what comes after a crash, \"Corte de ___\". The day before has body positions, flatterers and famous titles with a place.\nKeep every word and category cheerful or neutral, and everything natural in Mexico.",
+			"theme": null,
+			"promptVersion": "v1",
+			"promptSha256": "89e2e62e7fa1550d5d1eb290d902642c0bef008808934f7358f926ab76ba84be"
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 90.5,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 24735,
+			"cacheReadInputTokens": 11113,
+			"cacheCreationInputTokens": 40835
+		},
+		"costUsd": 0.823635,
+		"latencyMs": 216209
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T07:18:24.197Z",
+			"finishedAt": "2026-12-25T07:21:40.563Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 20119,
+					"cacheReadInputTokens": 4444,
+					"cacheCreationInputTokens": 32689
+				},
+				"costUsd": 0.664789,
+				"latencyMs": 174348,
+				"requestId": "afebc3b5-3b9b-411e-9485-6b63b65c30be",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Lata",
+					"Contra",
+					"Guitarrón",
+					"Tetris",
+					"Bajo",
+					"Halo",
+					"Costal",
+					"Estrategia",
+					"Pac-Man",
+					"Carro",
+					"Sobre",
+					"Tubo",
+					"Puntería",
+					"Garrafón",
+					"Galaga",
+					"Ante"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Envases en los que compras un producto",
+						"mechanic": "Conexión semántica directa",
+						"words": [
+							"Lata",
+							"Costal",
+							"Garrafón",
+							"Tubo"
+						],
+						"explanation": "El atún viene en lata, las croquetas en costal, el agua en garrafón y la pasta de dientes en tubo."
+					},
+					{
+						"difficulty": "green",
+						"category": "Videojuegos famosos",
+						"mechanic": "Referencia cultural: títulos conocidos",
+						"words": [
+							"Tetris",
+							"Pac-Man",
+							"Galaga",
+							"Halo"
+						],
+						"explanation": "Cuatro títulos que marcaron época, de las maquinitas a las consolas: Tetris, Pac-Man, Galaga y Halo."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Se afinan, cada uno a su manera",
+						"mechanic": "Un mismo verbo con distintos sentidos",
+						"words": [
+							"Guitarrón",
+							"Carro",
+							"Puntería",
+							"Estrategia"
+						],
+						"explanation": "El guitarrón se afina de oído, el carro se afina en el taller, la puntería se afina con práctica y la estrategia se afina antes de actuar."
+					},
+					{
+						"difficulty": "purple",
+						"category": "También son preposiciones",
+						"mechanic": "Reinterpretación gramatical: sustantivos que cambian de función en la oración",
+						"words": [
+							"Ante",
+							"Bajo",
+							"Contra",
+							"Sobre"
+						],
+						"explanation": "Parecen una piel, un instrumento, un videojuego y un envase, pero están en la lista que se recita en la primaria: a, ante, bajo, cabe, con, contra… sobre, tras."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Envases en los que compras un producto",
+						"words": [
+							"Lata",
+							"Costal",
+							"Garrafón",
+							"Sobre"
+						],
+						"type": "false-group",
+						"explanation": "La sopa instantánea viene en sobre, así que los cuatro cumplen. Pero Sobre no puede moverse: sin él, las preposiciones se quedan en tres, y Tubo no es preposición."
+					},
+					{
+						"apparentCategory": "Videojuegos famosos",
+						"words": [
+							"Tetris",
+							"Pac-Man",
+							"Galaga",
+							"Contra"
+						],
+						"type": "false-group",
+						"explanation": "Contra es un clásico de Konami y encaja con los otros tres. Pero si se usa aquí, Halo queda sin grupo y a las preposiciones les falta una."
+					},
+					{
+						"apparentCategory": "Se afinan, cada uno a su manera",
+						"words": [
+							"Guitarrón",
+							"Bajo",
+							"Carro",
+							"Puntería"
+						],
+						"type": "false-group",
+						"explanation": "El bajo, como instrumento, también se afina. Pero Estrategia no cabe en ningún otro grupo y Bajo es indispensable entre las preposiciones."
+					},
+					{
+						"apparentCategory": "En la crónica de un partido de futbol",
+						"words": [
+							"Estrategia",
+							"Puntería",
+							"Contra"
+						],
+						"type": "near-miss",
+						"explanation": "La estrategia del técnico, la puntería del delantero y el gol a la contra suenan a futbol, pero no hay una cuarta palabra que complete la idea."
+					},
+					{
+						"apparentCategory": "Cosas pesadas y estorbosas de cargar",
+						"words": [
+							"Costal",
+							"Garrafón",
+							"Guitarrón"
+						],
+						"type": "near-miss",
+						"explanation": "Los tres cansan a quien los lleva, pero falta el cuarto: dos son envases y el guitarrón está ahí porque se afina."
+					},
+					{
+						"apparentCategory": "Envases o preposiciones",
+						"words": [
+							"Sobre"
+						],
+						"type": "ambiguous",
+						"explanation": "Como sustantivo es un empaque de papel o plástico; como preposición significa «encima de» o «acerca de»."
+					},
+					{
+						"apparentCategory": "Cosas que se afinan o preposiciones",
+						"words": [
+							"Bajo"
+						],
+						"type": "ambiguous",
+						"explanation": "Es un instrumento de cuerda que se afina, pero también una preposición: «bajo la mesa»."
+					},
+					{
+						"apparentCategory": "Videojuegos o preposiciones",
+						"words": [
+							"Contra"
+						],
+						"type": "ambiguous",
+						"explanation": "Es el título de un videojuego clásico y también una preposición: «contra la pared»."
+					},
+					{
+						"apparentCategory": "Géneros de videojuego o cosas que se afinan",
+						"words": [
+							"Estrategia"
+						],
+						"type": "ambiguous",
+						"explanation": "Es un género de videojuegos y atrae hacia Tetris y Pac-Man, pero no es el título de ninguno: aquí es algo que se afina."
+					},
+					{
+						"apparentCategory": "Pieles y materiales para zapatos",
+						"words": [
+							"Ante"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece la piel suave de unos zapatos, pero no hay más materiales en el tablero. Hay que leerla como preposición: «ante el público». Es la llave del grupo morado."
+					},
+					{
+						"apparentCategory": "Luz alrededor de algo o corona de un ángel",
+						"words": [
+							"Halo"
+						],
+						"type": "red-herring",
+						"explanation": "En español es un resplandor, pero aquí es el título de una famosa saga de videojuegos."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "Cada uno de los tres primeros grupos tiene un quinto candidato legítimo que en realidad es morado: Sobre entre los envases, Contra entre los videojuegos y Bajo entre lo que se afina. La solución es única porque en el tablero solo hay cuatro preposiciones (Ante, Bajo, Contra y Sobre): si una se va a otro grupo, el morado no se puede completar. Ante no cabe en ningún otro grupo y sirve como pista para descubrir el truco. Se probaron las dieciséis palabras contra las cuatro categorías y ningún intercambio de dos palabras conserva ambos grupos. Los cuatro mecanismos son distintos, no hay grupo de sinónimos y el morado depende de la función gramatical, no de letras ni sonidos. Solo Bajo y Sobre repiten palabras de rompecabezas anteriores."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:209:1",
+			"board": [
+				"Garrafón",
+				"Sobre",
+				"Ante",
+				"Pac-Man",
+				"Bajo",
+				"Tetris",
+				"Guitarrón",
+				"Halo",
+				"Costal",
+				"Tubo",
+				"Carro",
+				"Galaga",
+				"Lata",
+				"Contra",
+				"Puntería",
+				"Estrategia"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1668,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 743
+				},
+				"costUsd": 0.039723,
+				"latencyMs": 12900,
+				"requestId": "3c5ef6e5-72dd-44a6-b2a0-5d0b791d48b5",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"PAC-MAN",
+							"TETRIS",
+							"HALO",
+							"GALAGA"
+						],
+						"category": "Videojuegos",
+						"explanation": "Los cuatro son títulos de videojuegos clásicos o muy conocidos.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"GARRAFÓN",
+							"COSTAL",
+							"TUBO",
+							"LATA"
+						],
+						"category": "Envases o recipientes",
+						"explanation": "Los cuatro sirven para contener productos: agua, granos, pasta o crema, conservas o bebidas.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"SOBRE",
+							"ANTE",
+							"BAJO",
+							"CONTRA"
+						],
+						"category": "Preposiciones",
+						"explanation": "Las cuatro forman parte de la lista tradicional de preposiciones del español.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"GUITARRÓN",
+							"CARRO",
+							"PUNTERÍA",
+							"ESTRATEGIA"
+						],
+						"category": "Cosas que se afinan",
+						"explanation": "Se afina un guitarrón (instrumento), un carro (motor), la puntería y una estrategia.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"PAC-MAN",
+							"TETRIS",
+							"HALO",
+							"GALAGA",
+							"CONTRA"
+						],
+						"apparentCategory": "Videojuegos",
+						"whyRejected": "Hay cinco candidatos; CONTRA también es un videojuego, pero se necesita como preposición, pues solo hay cuatro."
+					},
+					{
+						"words": [
+							"GARRAFÓN",
+							"COSTAL",
+							"TUBO",
+							"LATA",
+							"SOBRE"
+						],
+						"apparentCategory": "Envases o recipientes",
+						"whyRejected": "SOBRE también es un envase, pero se necesita para completar las preposiciones."
+					},
+					{
+						"words": [
+							"GUITARRÓN",
+							"BAJO",
+							"CONTRA"
+						],
+						"apparentCategory": "Instrumentos musicales",
+						"whyRejected": "Solo GUITARRÓN y BAJO son instrumentos claros; no hay cuatro."
+					},
+					{
+						"words": [
+							"BAJO",
+							"GUITARRÓN",
+							"CARRO",
+							"PUNTERÍA",
+							"ESTRATEGIA"
+						],
+						"apparentCategory": "Cosas que se afinan",
+						"whyRejected": "El BAJO (instrumento) también se afina, pero se necesita como preposición."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "La solución es única: solo hay cuatro preposiciones (SOBRE, ANTE, BAJO, CONTRA), lo que resuelve los tres cruces. \"Afinar el carro\" es un uso natural en México; en otros países puede ser menos común. GALAGA puede ser menos conocido entre jugadores jóvenes."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "green",
+						"category": "Videojuegos famosos",
+						"solverCategory": "Videojuegos",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Envases en los que compras un producto",
+						"solverCategory": "Envases o recipientes",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "También son preposiciones",
+						"solverCategory": "Preposiciones",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Se afinan, cada uno a su manera",
+						"solverCategory": "Cosas que se afinan",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 954,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 6138
+				},
+				"costUsd": 0.068626,
+				"latencyMs": 8918,
+				"requestId": "08545c23-622e-4f39-9afc-0d75ea3848c5",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 95,
+					"solutionUniqueness": 96,
+					"misdirectionQuality": 88,
+					"categoryOriginality": 80,
+					"difficultyProgression": 79,
+					"vocabularyAccessibility": 92
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Strong puzzle; all four groups can be kept. The solution is unique: \"Ante\", \"Bajo\", \"Contra\" and \"Sobre\" are the only prepositions on the board, so none of them can move, even though \"Sobre\" fits the containers, \"Contra\" the video games and \"Bajo\" the things that are tuned. That gives each of the other three groups a legitimate fifth candidate, which is the spread of interference the hard tier asks for. The blue group is the freshest: \"se afinan\" works naturally in Mexico with \"Guitarrón\", \"Carro\", \"Puntería\" and \"Estrategia\", each in a different sense.\n\nOptional improvements if the puzzle is revised:\n1. Purple is a familiar category, and \"Ante\" reads as a preposition almost at once, which can expose the group early. The blind solver rated purple easier than blue. Consider swapping the blue and purple difficulties only if the purple brief allows it; otherwise accept the mild inversion.\n2. \"Galaga\" may be less familiar to younger players. It is fair beside \"Tetris\" and \"Pac-Man\", but a more widely known title would be safer, provided it fits no other group.\n3. The declared near-misses about football and heavy objects are weak. The real misdirection comes from \"Sobre\", \"Contra\" and \"Bajo\", so protect those three crossings in any edit."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 95,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 88,
+					"categoryOriginality": 80,
+					"difficultyProgression": 79,
+					"vocabularyAccessibility": 92
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 90.5,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 22741,
+				"cacheReadInputTokens": 8666,
+				"cacheCreationInputTokens": 39570
+			},
+			"costUsd": 0.773138,
+			"latencyMs": 196166
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1994,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1265
+					},
+					"costUsd": 0.050497,
+					"latencyMs": 20043,
+					"requestId": "86add14f-c846-4eee-a964-6dc7eebc987a",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Llegan llenos a casa y, cuando se vacían, toca volver a la tienda."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Casi solo los oyes cuando alguien quiere echarse otra partida."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "El mariachi, el mecánico y el entrenador comparten un mismo verbo."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "En la primaria tocaba recitarlas de memoria, todas de corrido."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1994,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1265
+		},
+		"costUsd": 0.050497,
+		"latencyMs": 20043
+	}
+}

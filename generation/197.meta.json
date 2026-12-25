@@ -1,0 +1,577 @@
+{
+	"id": 197,
+	"createdAt": "2026-12-25T06:29:10.624Z",
+	"runId": "2026-12-25T06-26-49Z-ob0j",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 16320,
+			"cacheReadInputTokens": 8075,
+			"cacheCreationInputTokens": 22712
+		},
+		"costUsd": 0.509735,
+		"latencyMs": 140600
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T06:26:49.966Z",
+			"finishedAt": "2026-12-25T06:28:55.082Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 13260,
+					"cacheReadInputTokens": 3574,
+					"cacheCreationInputTokens": 20714
+				},
+				"costUsd": 0.431635,
+				"latencyMs": 112716,
+				"requestId": "757f03fe-bc15-4310-991d-9b6ad43c167b",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Conquistador",
+					"Enviado",
+					"Tributo",
+					"Majestad",
+					"Culto",
+					"Santidad",
+					"Católica",
+					"Recibido",
+					"Sabio",
+					"Entregado",
+					"Eminencia",
+					"Frutos",
+					"Señoría",
+					"Protesta",
+					"Leído",
+					"Terrible"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Estado de un mensaje",
+						"mechanic": "Conexión semántica de uso cotidiano",
+						"words": [
+							"Enviado",
+							"Entregado",
+							"Recibido",
+							"Leído"
+						],
+						"explanation": "Son las etapas por las que pasa un mensaje: sale enviado, llega entregado o recibido y termina leído."
+					},
+					{
+						"difficulty": "green",
+						"category": "Su ___ (para tratar a alguien muy importante)",
+						"mechanic": "Completar una fórmula de tratamiento",
+						"words": [
+							"Majestad",
+							"Santidad",
+							"Señoría",
+							"Eminencia"
+						],
+						"explanation": "Su Majestad (un rey o una reina), Su Santidad (el papa), Su Señoría (un juez) y Su Eminencia (un cardenal)."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Rendir ___",
+						"mechanic": "Completar una expresión con el mismo verbo",
+						"words": [
+							"Tributo",
+							"Culto",
+							"Protesta",
+							"Frutos"
+						],
+						"explanation": "Rendir tributo (homenajear), rendir culto (venerar), rendir protesta (jurar un cargo) y rendir frutos (dar buenos resultados)."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Sobrenombres de monarcas: el ___ o la ___",
+						"mechanic": "Reinterpretación: adjetivos y sustantivos comunes que son apodos históricos",
+						"words": [
+							"Sabio",
+							"Terrible",
+							"Católica",
+							"Conquistador"
+						],
+						"explanation": "Alfonso X el Sabio, Iván el Terrible, Isabel la Católica y Guillermo el Conquistador."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Personas que saben mucho",
+						"words": [
+							"Sabio",
+							"Culto",
+							"Leído",
+							"Eminencia"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro describen a alguien con grandes conocimientos, pero cada uno pertenece a un grupo distinto. Elegirlos juntos rompe los cuatro grupos."
+					},
+					{
+						"apparentCategory": "Religión",
+						"words": [
+							"Santidad",
+							"Católica",
+							"Culto",
+							"Eminencia"
+						],
+						"type": "false-group",
+						"explanation": "Todos remiten a la Iglesia, pero Santidad y Eminencia son tratamientos, Culto se rinde y Católica es el sobrenombre de una reina."
+					},
+					{
+						"apparentCategory": "La época de la Conquista",
+						"words": [
+							"Conquistador",
+							"Tributo",
+							"Majestad"
+						],
+						"type": "near-miss",
+						"explanation": "Evocan la Conquista y la Corona española. Católica parece completar el cuarteto por la reina Isabel, pero las palabras se reparten en tres grupos."
+					},
+					{
+						"apparentCategory": "Seguimiento de un paquete",
+						"words": [
+							"Enviado",
+							"Entregado",
+							"Recibido"
+						],
+						"type": "near-miss",
+						"explanation": "Parecen avisos de paquetería, pero no hay un cuarto. Hay que pensar en mensajes para que entre Leído."
+					},
+					{
+						"apparentCategory": "Con estudios",
+						"words": [
+							"Recibido",
+							"Leído",
+							"Culto"
+						],
+						"type": "near-miss",
+						"explanation": "En México, quien ya se tituló está recibido, y se parece a alguien leído y culto. Sabio tienta como cuarto, pero hace falta entre los monarcas, y Culto se necesita con «rendir»."
+					},
+					{
+						"apparentCategory": "Persona instruida, religión o algo que se rinde",
+						"words": [
+							"Culto"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser un adjetivo (persona culta), una ceremonia religiosa o parte de la expresión «rendir culto»."
+					},
+					{
+						"apparentCategory": "Persona instruida o mensaje ya visto",
+						"words": [
+							"Leído"
+						],
+						"type": "ambiguous",
+						"explanation": "Una persona leída es la que ha leído mucho, pero aquí es el estado de un mensaje."
+					},
+					{
+						"apparentCategory": "Persona brillante o trato a un cardenal",
+						"words": [
+							"Eminencia"
+						],
+						"type": "ambiguous",
+						"explanation": "«Es una eminencia» se dice de un gran experto, pero aquí completa «Su Eminencia»."
+					},
+					{
+						"apparentCategory": "Persona dedicada o mensaje que llegó",
+						"words": [
+							"Entregado"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede elogiar a alguien comprometido, junto a Sabio y Culto, pero aquí indica que el mensaje llegó."
+					},
+					{
+						"apparentCategory": "Persona con conocimientos o apodo de un rey",
+						"words": [
+							"Sabio"
+						],
+						"type": "ambiguous",
+						"explanation": "Encaja a primera vista con Culto y Leído, pero aquí es el sobrenombre de Alfonso X."
+					},
+					{
+						"apparentCategory": "Algo muy malo",
+						"words": [
+							"Terrible"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece un simple adjetivo negativo sin pareja en el tablero, hasta que se lee como el apodo del zar Iván."
+					},
+					{
+						"apparentCategory": "Productos del campo",
+						"words": [
+							"Frutos"
+						],
+						"type": "reinterpretation",
+						"explanation": "Sugiere plantas o cosechas, pero solo encaja en sentido figurado: un esfuerzo que rinde frutos."
+					},
+					{
+						"apparentCategory": "En un tribunal",
+						"words": [
+							"Señoría",
+							"Protesta"
+						],
+						"type": "red-herring",
+						"explanation": "El trato al juez y la protesta de decir verdad sugieren un juicio, pero son de grupos distintos."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "El señuelo central (Sabio, Culto, Leído, Eminencia) toma una palabra de cada grupo, y el de religión cruza tres. La solución se sostiene porque cada regla admite solo cuatro entradas: «rendir» necesita a Culto, «Su ___» necesita a Eminencia, el mensaje necesita a Leído y los monarcas necesitan a Sabio. Si se arma el grupo de personas sabias o el de religión, los demás quedan incompletos. «Rendir protesta» es de uso común en México para la toma de un cargo. Guillermo el Conquistador es la referencia principal, aunque Jaime I de Aragón lleva el mismo sobrenombre, lo que refuerza la categoría. Ninguna entrada aparece en la lista de palabras ya usadas."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:197:1",
+			"board": [
+				"Tributo",
+				"Sabio",
+				"Eminencia",
+				"Santidad",
+				"Frutos",
+				"Conquistador",
+				"Recibido",
+				"Protesta",
+				"Culto",
+				"Majestad",
+				"Católica",
+				"Leído",
+				"Enviado",
+				"Señoría",
+				"Entregado",
+				"Terrible"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1575,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 761
+				},
+				"costUsd": 0.038007,
+				"latencyMs": 12343,
+				"requestId": "2b13fb80-0e53-4a9b-bfc3-7358ac245ae5",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"RECIBIDO",
+							"LEÍDO",
+							"ENVIADO",
+							"ENTREGADO"
+						],
+						"category": "Estados de un mensaje",
+						"explanation": "Estados que muestra una aplicación de mensajería o correo para un mensaje.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"EMINENCIA",
+							"SANTIDAD",
+							"MAJESTAD",
+							"SEÑORÍA"
+						],
+						"category": "Tratamientos honoríficos (Su ___)",
+						"explanation": "Fórmulas de tratamiento: Su Eminencia (cardenal), Su Santidad (papa), Su Majestad (rey), Su Señoría (juez o legislador).",
+						"confidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"TRIBUTO",
+							"FRUTOS",
+							"PROTESTA",
+							"CULTO"
+						],
+						"category": "Rendir ___",
+						"explanation": "Todas completan una expresión con el verbo rendir: rendir tributo, rendir frutos, rendir protesta, rendir culto.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"SABIO",
+							"CONQUISTADOR",
+							"CATÓLICA",
+							"TERRIBLE"
+						],
+						"category": "Sobrenombres de monarcas",
+						"explanation": "Alfonso X el Sabio, Jaime I el Conquistador (o Guillermo el Conquistador), Isabel la Católica, Iván el Terrible.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"SABIO",
+							"CULTO",
+							"LEÍDO",
+							"EMINENCIA"
+						],
+						"apparentCategory": "Persona instruida o erudita",
+						"whyRejected": "Los cuatro encajan, pero cada uno es indispensable en otro grupo: sin ellos, los sobrenombres de monarcas, rendir ___, los estados de un mensaje y los tratamientos quedan con tres entradas cada uno."
+					},
+					{
+						"words": [
+							"SANTIDAD",
+							"CULTO",
+							"CATÓLICA",
+							"EMINENCIA"
+						],
+						"apparentCategory": "Religión / Iglesia",
+						"whyRejected": "Es solo un campo temático vago; CATÓLICA hace falta en los sobrenombres, CULTO en rendir ___ y las otras dos en los tratamientos."
+					},
+					{
+						"words": [
+							"MAJESTAD",
+							"CONQUISTADOR",
+							"TRIBUTO",
+							"CATÓLICA"
+						],
+						"apparentCategory": "Monarquía / Conquista",
+						"whyRejected": "Asociación temática sin una regla precisa; deja incompletos los demás grupos."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Solución única y sólida. \"Rendir protesta\" es natural en México (toma de cargo), pero menos común en otros países, donde se dice \"prestar juramento\" o \"jurar el cargo\". CATÓLICA es el único sobrenombre en femenino y delata a Isabel la Católica. RECIBIDO y ENTREGADO son casi equivalentes como estados de mensaje, pero ambos son válidos."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Estado de un mensaje",
+						"solverCategory": "Estados de un mensaje",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Su ___ (para tratar a alguien muy importante)",
+						"solverCategory": "Tratamientos honoríficos (Su ___)",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Rendir ___",
+						"solverCategory": "Rendir ___",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Sobrenombres de monarcas: el ___ o la ___",
+						"solverCategory": "Sobrenombres de monarcas",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 14835,
+				"cacheReadInputTokens": 5628,
+				"cacheCreationInputTokens": 21475
+			},
+			"costUsd": 0.469642,
+			"latencyMs": 125059
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1485,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1237
+					},
+					"costUsd": 0.040093,
+					"latencyMs": 15541,
+					"requestId": "a07e398f-e39c-4c8d-9f84-8efc276abf84",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Lo revisas en el celular cuando alguien tarda en contestarte."
+					},
+					{
+						"difficulty": "green",
+						"clue": "A quien llaman así, nadie se atreve a hablarle de tú."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Les falta un verbo delante: lo que hace el dinero cuando alcanza para mucho."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Ponles antes un nombre de pila y te sonarán a clase de historia."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1485,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1237
+		},
+		"costUsd": 0.040093,
+		"latencyMs": 15541
+	}
+}

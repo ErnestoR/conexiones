@@ -1,0 +1,655 @@
+{
+	"id": 231,
+	"createdAt": "2026-12-25T06:45:12.443Z",
+	"runId": "2026-12-25T06-42-50Z-x30u",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 86.8,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 16042,
+			"cacheReadInputTokens": 10243,
+			"cacheCreationInputTokens": 30468
+		},
+		"costUsd": 0.566665,
+		"latencyMs": 142069
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T06:42:50.316Z",
+			"finishedAt": "2026-12-25T06:45:01.052Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 11990,
+					"cacheReadInputTokens": 3574,
+					"cacheCreationInputTokens": 23174
+				},
+				"costUsd": 0.425915,
+				"latencyMs": 106208,
+				"requestId": "e2ec3cba-af55-448d-a649-d760065057dd",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Jale",
+					"Dime",
+					"Suelta",
+					"Agarrado",
+					"Busca",
+					"Codo",
+					"Tire",
+					"Abierto",
+					"Sale",
+					"Empuje",
+					"Mezquino",
+					"Siéntate",
+					"Marro",
+					"Quieto",
+					"Ocupado",
+					"Once"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Órdenes para un perro",
+						"mechanic": "Conexión semántica directa: voces de mando en el adiestramiento canino",
+						"words": [
+							"Siéntate",
+							"Quieto",
+							"Busca",
+							"Suelta"
+						],
+						"explanation": "Son órdenes comunes al entrenar a un perro: que se siente, que no se mueva, que vaya por algo y que lo deje caer."
+					},
+					{
+						"difficulty": "green",
+						"category": "Letreros en las puertas",
+						"mechanic": "Contexto cotidiano: palabras que se leen en un mismo lugar",
+						"words": [
+							"Jale",
+							"Empuje",
+							"Abierto",
+							"Ocupado"
+						],
+						"explanation": "«Jale» y «Empuje» indican cómo mover la puerta, «Abierto» avisa que el negocio atiende y «Ocupado» aparece en la puerta del baño."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Tacaño, dicho de otro modo",
+						"mechanic": "Significados secundarios y coloquiales de palabras comunes",
+						"words": [
+							"Codo",
+							"Marro",
+							"Agarrado",
+							"Mezquino"
+						],
+						"explanation": "A quien le duele gastar le dicen codo, marro, agarrado o mezquino. Aquí el codo no es parte del cuerpo ni el marro es una herramienta."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Se escriben igual en inglés, pero significan otra cosa",
+						"mechanic": "Reinterpretación ortográfica: la misma grafía leída en otro idioma",
+						"words": [
+							"Once",
+							"Sale",
+							"Dime",
+							"Tire"
+						],
+						"explanation": "En inglés, «once» es «una vez», «sale» es «venta» u «oferta», «dime» es la moneda de diez centavos y «tire» es «llanta»."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Letreros en las puertas, con «Tire» incluido",
+						"words": [
+							"Jale",
+							"Empuje",
+							"Tire",
+							"Abierto"
+						],
+						"type": "false-group",
+						"explanation": "«Tire» parece el compañero natural de «Jale» y «Empuje», pero si se usa aquí, el grupo morado se queda con tres palabras y ninguna otra puede completarlo."
+					},
+					{
+						"apparentCategory": "Órdenes de tú",
+						"words": [
+							"Dime",
+							"Siéntate",
+							"Busca",
+							"Suelta"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro son imperativos de tú, pero «Dime» no es una orden para un perro. Elegirlas deja fuera a «Quieto» y rompe el grupo morado."
+					},
+					{
+						"apparentCategory": "Órdenes de usted",
+						"words": [
+							"Jale",
+							"Empuje",
+							"Tire"
+						],
+						"type": "near-miss",
+						"explanation": "Hay tres imperativos de usted y no existe un cuarto: los demás imperativos del tablero son de tú."
+					},
+					{
+						"apparentCategory": "Participios",
+						"words": [
+							"Abierto",
+							"Ocupado",
+							"Agarrado"
+						],
+						"type": "near-miss",
+						"explanation": "Son tres participios de verbos. «Quieto» parece el cuarto, pero es solo un adjetivo. Además, «Agarrado» pertenece a otro grupo."
+					},
+					{
+						"apparentCategory": "Verbos en presente: él o ella…",
+						"words": [
+							"Sale",
+							"Busca",
+							"Suelta"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres funcionan como presente de él o ella, pero no hay una cuarta y se reparten entre dos grupos."
+					},
+					{
+						"apparentCategory": "Cómo es o cómo está una persona",
+						"words": [
+							"Abierto",
+							"Ocupado",
+							"Quieto",
+							"Mezquino"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro pueden describir a alguien, pero vienen de tres grupos distintos y juntarlos impide completar cualquiera de ellos."
+					},
+					{
+						"apparentCategory": "Letrero de puerta, orden de usted o palabra en inglés",
+						"words": [
+							"Tire"
+						],
+						"type": "ambiguous",
+						"explanation": "Se lee como sinónimo de «Jale», pero su lugar depende de que en inglés significa «llanta»."
+					},
+					{
+						"apparentCategory": "Orden o palabra en inglés",
+						"words": [
+							"Dime"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece una orden más junto a «Busca» y «Suelta», pero en inglés es una moneda de diez centavos."
+					},
+					{
+						"apparentCategory": "Verbo, «de acuerdo» o palabra en inglés",
+						"words": [
+							"Sale"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser el verbo salir o el «¡sale!» con que se acepta algo en México, pero aquí cuenta su significado en inglés."
+					},
+					{
+						"apparentCategory": "Participio, contrario de «Suelta» o tacaño",
+						"words": [
+							"Agarrado"
+						],
+						"type": "ambiguous",
+						"explanation": "Invita a unirse con «Suelta», «Jale» y «Empuje» como acciones de las manos, pero describe a quien no quiere gastar."
+					},
+					{
+						"apparentCategory": "Orden para un perro o estado de una persona",
+						"words": [
+							"Quieto"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece un adjetivo como «Abierto» u «Ocupado», pero también es una voz de mando."
+					},
+					{
+						"apparentCategory": "Un número",
+						"words": [
+							"Once"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece un número sin compañeros. Hay que leerlo en inglés, donde significa «una vez»."
+					},
+					{
+						"apparentCategory": "Trabajo, en el habla mexicana",
+						"words": [
+							"Jale"
+						],
+						"type": "red-herring",
+						"explanation": "En México «jale» también es trabajo, y «Ocupado» y «Marro» alimentan esa lectura, pero aquí es el letrero de la puerta."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "El cruce central es «Tire»: también podría leerse en una puerta, pero solo «Once», «Sale», «Dime» y «Tire» son palabras comunes en inglés con otro significado, así que el grupo morado necesita las cuatro. Eso fija «Jale», «Empuje», «Abierto» y «Ocupado» en el verde. «Dime» compite con las órdenes para perro, pero no es una voz de adiestramiento. Se descartó «Miserable» como sinónimo de tacaño porque también existe en inglés y ensuciaba el grupo morado. «Marro» con el sentido de tacaño es un mexicanismo; «Codo», «Agarrado» y «Mezquino» ayudan a deducirlo. De las palabras ya usadas en otros tableros, solo se repite «Codo»."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:201:1",
+			"board": [
+				"Quieto",
+				"Abierto",
+				"Dime",
+				"Siéntate",
+				"Marro",
+				"Tire",
+				"Ocupado",
+				"Sale",
+				"Suelta",
+				"Empuje",
+				"Mezquino",
+				"Codo",
+				"Busca",
+				"Agarrado",
+				"Jale",
+				"Once"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1566,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 734
+				},
+				"costUsd": 0.037611,
+				"latencyMs": 12730,
+				"requestId": "e5136e5b-8d99-46b0-869c-fff1d00c15fa",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"MARRO",
+							"CODO",
+							"MEZQUINO",
+							"AGARRADO"
+						],
+						"category": "Tacaño",
+						"explanation": "Los cuatro son adjetivos para una persona avara; 'marro' y 'codo' son coloquiales en México.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"ABIERTO",
+							"OCUPADO",
+							"EMPUJE",
+							"JALE"
+						],
+						"category": "Letreros en puertas",
+						"explanation": "Textos que se leen en puertas de negocios, baños y edificios.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"QUIETO",
+							"SIÉNTATE",
+							"SUELTA",
+							"BUSCA"
+						],
+						"category": "Órdenes para un perro",
+						"explanation": "Comandos habituales al adiestrar o jugar con un perro.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"DIME",
+							"TIRE",
+							"SALE",
+							"ONCE"
+						],
+						"category": "Palabras que también existen en inglés con otro significado",
+						"explanation": "En inglés: dime (moneda de diez centavos), tire (llanta), sale (venta o rebaja), once (una vez).",
+						"confidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.96,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"TIRE",
+							"EMPUJE",
+							"JALE",
+							"ABIERTO",
+							"OCUPADO"
+						],
+						"apparentCategory": "Letreros en puertas",
+						"whyRejected": "Hay cinco candidatos; TIRE es el único que también es palabra inglesa y se necesita para completar DIME, SALE y ONCE."
+					},
+					{
+						"words": [
+							"DIME",
+							"SIÉNTATE",
+							"SUELTA",
+							"BUSCA",
+							"SALE",
+							"TIRE",
+							"EMPUJE",
+							"JALE"
+						],
+						"apparentCategory": "Imperativos o formas verbales",
+						"whyRejected": "Son demasiados y mezclan tú y usted; SALE no es el imperativo estándar de tú (sal). La categoría no aísla un grupo de cuatro."
+					},
+					{
+						"words": [
+							"SALE",
+							"JALE"
+						],
+						"apparentCategory": "Expresiones mexicanas de acuerdo",
+						"whyRejected": "Solo hay dos candidatos claros; no se llega a cuatro."
+					},
+					{
+						"words": [
+							"CODO",
+							"MARRO"
+						],
+						"apparentCategory": "Sustantivos concretos (parte del cuerpo, herramienta)",
+						"whyRejected": "No comparten una categoría precisa ni hay otros dos que la completen; ambos significan 'tacaño'."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "MARRO",
+						"reason": "El sentido de 'tacaño' es coloquial mexicano; en otros países puede desconocerse."
+					},
+					{
+						"word": "CODO",
+						"reason": "El sentido de 'tacaño' es propio de México y Centroamérica, aunque muy común ahí."
+					}
+				],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "TIRE como letrero de puerta es más propio de España y parte de Sudamérica; en México se usa JALE. Funciona como distractor justo, y la solución parece única."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "blue",
+						"category": "Tacaño, dicho de otro modo",
+						"solverCategory": "Tacaño",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "green",
+						"category": "Letreros en las puertas",
+						"solverCategory": "Letreros en puertas",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Órdenes para un perro",
+						"solverCategory": "Órdenes para un perro",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Se escriben igual en inglés, pero significan otra cosa",
+						"solverCategory": "Palabras que también existen en inglés con otro significado",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "obscure-word",
+						"difficulty": "blue",
+						"words": [
+							"MARRO"
+						],
+						"reason": "El sentido de 'tacaño' es coloquial mexicano; en otros países puede desconocerse."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "blue",
+						"words": [
+							"CODO"
+						],
+						"reason": "El sentido de 'tacaño' es propio de México y Centroamérica, aunque muy común ahí."
+					}
+				],
+				"solverConfidence": 0.96,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1313,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 5268
+				},
+				"costUsd": 0.068846,
+				"latencyMs": 11742,
+				"requestId": "4e3efee1-5973-4f06-b7fb-0132e9e802a2",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 94,
+					"solutionUniqueness": 96,
+					"misdirectionQuality": 80,
+					"categoryOriginality": 74,
+					"difficultyProgression": 74,
+					"vocabularyAccessibility": 88
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"purple"
+				],
+				"feedback": "The puzzle is valid, and its partition is unique. Only «Once», «Sale», «Dime» and «Tire» are common English words with a different meaning, so purple is locked. That in turn fixes «Jale», «Empuje», «Abierto» and «Ocupado» in green.\n\nKeep:\n- Purple: it is consistent and needs a real change of reading.\n- Green: «Tire» is an excellent fifth candidate alongside «Jale» and «Empuje».\n- Yellow: it is accessible, and «Dime» interferes well through the imperatives «Siéntate», «Busca» and «Suelta».\n\nWeakest point: blue is soft for the hard tier. «Codo», «Marro», «Agarrado» and «Mezquino» form a plain synonym set. «Mezquino» and «Agarrado» give the theme away, and the blind solver found the group with 0.98 confidence and rated it green. Blue also takes little part in the interference, because «Codo» and «Marro» have no convincing false home on the board.\n\nIf revising:\n1. Replace blue with a structural mechanic (hidden words, accent change, or a begins/ends-with pattern) whose members also look like commands, door signs or adjectives. Alternatively, keep the tacaño theme but replace «Mezquino», the most literal member, with a natural synonym that has a strong second meaning tied to another group.\n2. If blue stays, note that «Marro» meaning stingy is a Mexican colloquialism and «Codo» is mainly Mexican and Central American. This is acceptable for the register, but players elsewhere may need the other two members to infer them.\n3. Check that no new entry is also an English word, since that would break the uniqueness of purple.\n\nThe declared decoy «Abierto», «Ocupado», «Quieto», «Mezquino» (describing a person) is loose. The false groups built on «Tire» and «Dime» do the real work."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 94,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 80,
+					"categoryOriginality": 74,
+					"difficultyProgression": 74,
+					"vocabularyAccessibility": 88
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 86.8,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 14869,
+				"cacheReadInputTokens": 7796,
+				"cacheCreationInputTokens": 29176
+			},
+			"costUsd": 0.532372,
+			"latencyMs": 130680
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1173,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1292
+					},
+					"costUsd": 0.034293,
+					"latencyMs": 11389,
+					"requestId": "7c537de3-c779-45bc-b32a-701a17ed7ba0",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Funcionan mejor con voz firme y un premio escondido en la mano."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Paseando por México, los lees justo antes de entrar a algún lado."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Así llaman al amigo que desaparece cuando llega la cuenta."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Un turista de Texas las leería sin problema y entendería algo muy distinto."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1173,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1292
+		},
+		"costUsd": 0.034293,
+		"latencyMs": 11389
+	}
+}
