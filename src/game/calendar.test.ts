@@ -10,6 +10,7 @@ import {
 	shownMonth,
 	weeksOf,
 } from "./calendar";
+import { dayOf } from "./daily";
 
 describe("a month", () => {
 	it("is a year and one of its twelve months", () => {
@@ -63,8 +64,9 @@ describe("a month", () => {
 
 describe("the months of the archive", () => {
 	const dates = ["2027-02-03", "2026-12-24", "2026-12-01"];
-	const shown = (asked: string | undefined, now: string) =>
-		shownMonth(dates, asked, now);
+	const puzzles = dates.map((date) => ({ date }));
+	const shown = (asked: string | undefined, today: string) =>
+		shownMonth(puzzles, asked, dayOf(today));
 
 	it("go from the first puzzle to the last, or to the current month", () => {
 		const has = (month: string, now: string) => hasMonth(dates, month, now);
@@ -79,16 +81,26 @@ describe("the months of the archive", () => {
 	});
 
 	it("start with the current one, unless another is asked for", () => {
-		expect(shown(undefined, "2026-12")).toBe("2026-12");
-		expect(shown("2027-02", "2026-12")).toBe("2027-02");
-		expect(shown("2027-03", "2026-12")).toBe("2026-12");
-		expect(shown(undefined, "2027-05")).toBe("2027-05");
+		expect(shown(undefined, "2026-12-24")).toBe("2026-12");
+		expect(shown(undefined, "2027-02-03")).toBe("2027-02");
+		expect(shown("2027-02", "2026-12-24")).toBe("2027-02");
+		expect(shown("2027-03", "2026-12-24")).toBe("2026-12");
+	});
+
+	it("start with the latest open puzzle while the current one has none", () => {
+		// It has none at all, one that is locked, or it is long after the last.
+		expect(shown(undefined, "2027-01-01")).toBe("2026-12");
+		expect(shown(undefined, "2027-02-02")).toBe("2026-12");
+		expect(shown(undefined, "2027-05-20")).toBe("2027-02");
+		// Asked for, an empty month shows as it is.
+		expect(shown("2027-05", "2027-05-20")).toBe("2027-05");
+		expect(shown("2027-01", "2027-05-20")).toBe("2027-01");
 	});
 
 	it("start with the first puzzle on a clock set before it", () => {
-		expect(shown(undefined, "2026-10")).toBe("2026-12");
-		expect(shown("2026-10", "2026-10")).toBe("2026-12");
-		expect(shownMonth([], undefined, "2026-10")).toBe("2026-10");
+		expect(shown(undefined, "2026-10-09")).toBe("2026-12");
+		expect(shown("2026-10", "2026-10-09")).toBe("2026-12");
+		expect(shownMonth([], undefined, dayOf("2026-10-09"))).toBe("2026-10");
 	});
 });
 

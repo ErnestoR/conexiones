@@ -44,7 +44,6 @@ import {
 	monthName,
 	monthOf,
 	nextMonth,
-	shownMonth,
 } from "../src/game/calendar.ts";
 import {
 	currentDate,
@@ -301,7 +300,7 @@ async function expectArchiveDays(
 	puzzles: readonly Puzzle[],
 	today: number,
 	when: string,
-	month = shownMonth(dates, undefined, monthOf(dateOf(today))),
+	month = monthOf(currentDate(playable, today) ?? (dates[0] as string)),
 ) {
 	const listed = inMonth(puzzles, month);
 	const expected = dates
@@ -397,6 +396,7 @@ const PARTS = {
 		daySwitchJourney,
 		calendarJourney,
 		archiveOpeningJourney,
+		monthWithoutPuzzlesJourney,
 		oldSavesJourney,
 		resumedAppJourney,
 		replacedPuzzleJourney,
@@ -2050,16 +2050,21 @@ async function archiveOpeningJourney(browser: Browser) {
 		return {
 			page,
 			block,
-			/** Where the archive is, once it has been left alone for a while, and what it did to get there. */
-			settled: async () => {
+			/** Where the archive is, once it has been left alone for a while, and what it did to get there `from` a place where it was open already. */
+			settled: async (from?: number) => {
 				await archiveList(page).waitFor();
 				await sleep(300);
-				return page.evaluate(() => ({
-					y: scrollY,
-					places: (window as unknown as PlacesWindow).places.splice(0),
-					focus: document.activeElement?.textContent ?? "",
-					isBody: document.activeElement === document.body,
-				}));
+				return page.evaluate(
+					(from) => ({
+						y: scrollY,
+						places: (window as unknown as PlacesWindow).places
+							.splice(0)
+							.filter((place) => place !== from),
+						focus: document.activeElement?.textContent ?? "",
+						isBody: document.activeElement === document.body,
+					}),
+					from,
+				);
 			},
 			/** A tap that scrolls nothing itself, as `click` would. */
 			tap: (target: Locator) =>
@@ -2071,15 +2076,16 @@ async function archiveOpeningJourney(browser: Browser) {
 		{ settled }: Visit,
 		expected: number,
 		when: string,
+		from?: number,
 	) => {
-		const { y, places } = await settled();
+		const { y, places } = await settled(from);
 		expect(
 			Math.abs(y - expected) <= 1 && places.length <= 1,
 			`the archive should stay at ${expected} ${when}, went through ${places.join(", ")} to ${y}`,
 		);
 	};
-	const expectOnToday = async (visit: Visit, how: string) => {
-		const { y, places, ...focus } = await visit.settled();
+	const expectOnToday = async (visit: Visit, how: string, from?: number) => {
+		const { y, places, ...focus } = await visit.settled(from);
 		const { top, bottom, height } = await visit.block.evaluate((el) => {
 			const { top, bottom } = el.getBoundingClientRect();
 			return { top, bottom, height: innerHeight };
@@ -2091,7 +2097,7 @@ async function archiveOpeningJourney(browser: Browser) {
 			`today's block should be in sight, ${how}, after scrolling ${needed}, got ${y} with the block from ${top} to ${bottom} of ${height}`,
 		);
 		expect(
-			places.length === 1,
+			places.length === (y === from ? 0 : 1),
 			`the archive should be painted in one place only, ${how}, got ${places.join(", ")}`,
 		);
 		return { y, ...focus };
@@ -2134,6 +2140,27 @@ async function archiveOpeningJourney(browser: Browser) {
 				await tap(page.getByRole("button", { name: step }));
 				await expectStill(visit, y, `after a tap on ${step} ${size}`);
 			}
+
+		// Its link opens it again, on today, and back finds what the player left.
+		const link = page.getByRole("link", { name: "Archivo", exact: true });
+		const changes = [
+			chips.getByRole("button", { name: chipFor(without ?? "easy") }),
+			...(other ? [page.getByRole("button", { name: back })] : []),
+			chips.getByRole("button", { name: "Todos" }),
+		];
+		for (const change of changes) {
+			await tap(change);
+			await page.evaluate(() => scrollTo(0, 40));
+			const { y: left } = await settled();
+			const how = `after a change of month or filter ${size}`;
+			await tap(link);
+			await visit.block.waitFor();
+			await expectOnToday(visit, `from its link ${how}`, left);
+			await page.goBack();
+			await expectStill(visit, left, `back ${how}`, y);
+			await page.goForward();
+			await expectStill(visit, y, `forward ${how}`, left);
+		}
 
 		// Back from a puzzle, and after a reload, it is where the player left it.
 		const last = archiveList(page).getByRole("link").last();
@@ -2194,6 +2221,45 @@ async function archiveOpeningJourney(browser: Browser) {
 	);
 	if (!without) console.log("· no filter hides today's puzzles; not exercised");
 	if (!other) console.log("· every puzzle is in one month; not exercised");
+}
+
+/** A month that begins before it has a puzzle: the archive opens on the latest ones, like the home page, and the player can still go to the new month. */
+async function monthWithoutPuzzlesJourney(browser: Browser) {
+	const latest = monthOf(dateOf(lastDay));
+	const empty = nextMonth(latest);
+	const today = dayOf(`${empty}-01`);
+	const context = await browser.newContext({ viewport: PHONE });
+	await context.addInitScript(recordPlaces);
+	const page = watched(await context.newPage());
+	await page.clock.setFixedTime(noonOf(today));
+	const expectMonth = async (month: Month, when: string) => {
+		await page.getByRole("table", { name: monthName(month) }).waitFor();
+		await expectArchiveDays(page, playable, today, when, month);
+	};
+	const link = page.getByRole("link", { name: "Archivo", exact: true });
+	await page.goto(`${ORIGIN}${BASE}/`);
+	await link.click();
+	await expectMonth(latest, `at the start of ${empty}`);
+	await sleep(300);
+	const places = await page.evaluate(
+		() => (window as unknown as PlacesWindow).places,
+	);
+	expect(
+		places.join() === "0",
+		`without a block for today the archive should scroll nowhere, got ${places.join(", ")}`,
+	);
+	await page.getByRole("button", { name: "Mes siguiente" }).click();
+	await expectMonth(empty, "in the month that the player chose");
+	await page.reload();
+	await expectMonth(empty, "in that month after a reload");
+	await page.goto(`${ORIGIN}${BASE}/archivo?mes=${empty}`);
+	await expectMonth(empty, "in that month at its address");
+	await link.click();
+	await expectMonth(latest, "opened again");
+	console.log(
+		`✔ in a month without puzzles the archive opens on the latest ones (${monthName(latest)} on ${dateOf(today)})`,
+	);
+	await context.close();
 }
 
 /** Games and stats saved before puzzles had dates still count: they are in the calendar, also the one of a puzzle that was open and is locked again, and the streak goes on. */
@@ -3757,12 +3823,9 @@ async function offlineJourney(browser: Browser) {
 	console.log("✔ words, pictograms, tips and the win sound work offline");
 
 	// Unknown URLs, filters and links that never had a file behave as they do online.
-	const month = monthOf(dateOf(lastDay));
-	await page.goto(
-		`${pages.origin}${BASE}/archivo?mes=${month}&dificultad=media`,
-	);
+	await page.goto(`${pages.origin}${BASE}/archivo?dificultad=media`);
 	const expectMedium = (when: string) =>
-		expectArchiveDays(page, byTier.medium, nextDay, when, month);
+		expectArchiveDays(page, byTier.medium, nextDay, when);
 	await expectMedium("under medium offline");
 	const last = archiveList(page).getByRole("link").last();
 	await last.scrollIntoViewIfNeeded();

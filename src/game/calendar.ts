@@ -1,4 +1,5 @@
-import { dateOf, dayOf } from "./daily.ts";
+import type { Puzzle } from "../data/schema.ts";
+import { currentDate, dateOf, dayOf } from "./daily.ts";
 
 /** A calendar month, written `2026-12`. */
 export type Month = string;
@@ -30,16 +31,20 @@ export function hasMonth(
 	);
 }
 
-/** The month the archive shows: the one asked for, if it goes that far, or the current one. A clock set before the first puzzle shows where they begin. */
+/**
+ * The month the archive shows: the one asked for, if it goes that far, also when
+ * nothing is open in it. Otherwise the one of the latest puzzles that are open,
+ * which are the home page's, or of the first ones while none is.
+ */
 export function shownMonth(
-	dates: readonly string[],
+	puzzles: readonly Pick<Puzzle, "date">[],
 	asked: Month | undefined,
-	now: Month,
+	today: number,
 ): Month {
-	const month = [asked, now].find(
-		(month) => month !== undefined && hasMonth(dates, month, now),
-	);
-	return month ?? dates.map(monthOf).sort()[0] ?? now;
+	const dates = puzzles.map(({ date }) => date);
+	const now = dateOf(today);
+	if (asked !== undefined && hasMonth(dates, asked, monthOf(now))) return asked;
+	return monthOf(currentDate(puzzles, today) ?? dates.sort()[0] ?? now);
 }
 
 /** The weeks of a month, Sunday first as on a Mexican calendar; null where the week belongs to another month. */

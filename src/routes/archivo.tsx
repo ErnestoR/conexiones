@@ -47,7 +47,7 @@ import { type Progress, progressOf } from "~/game/progress";
 
 export const Route = createFileRoute("/archivo")({
 	// The router puts back what the URL had for a key that is left out, so a
-	// wrong month is undefined, which shows the current one.
+	// wrong month is undefined, which shows the one with the latest puzzles.
 	validateSearch: (search): ArchiveSearch => ({
 		...archiveSearch(archiveFilter(search)),
 		mes: isMonth(search.mes) ? search.mes : undefined,
@@ -108,11 +108,7 @@ function Results() {
 	const saved = (puzzle: Puzzle) => progress.get(puzzle.id) ?? "none";
 	const selected = archiveFilter(search);
 	const filtered = filterPuzzles(open, selected);
-	const month = shownMonth(
-		puzzles.map(({ date }) => date),
-		search.mes,
-		monthOf(dateOf(today)),
-	);
+	const month = shownMonth(puzzles, search.mes, today);
 	const days = puzzlesByDate(
 		filtered.filter(({ date }) => monthOf(date) === month),
 	);
@@ -135,6 +131,7 @@ function Results() {
 						search: (before) => ({ ...before, mes }),
 						replace: true,
 						resetScroll: false,
+						state: { inPlace: true },
 					})
 				}
 				progressOf={saved}
@@ -168,6 +165,7 @@ function Results() {
 								navigate({
 									search: ({ mes }) => ({ ...archiveSearch(filter), mes }),
 									resetScroll: false,
+									state: { inPlace: true },
 								})
 							}
 							type="button"
