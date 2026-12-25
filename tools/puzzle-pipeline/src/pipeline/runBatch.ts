@@ -13,7 +13,7 @@ import {
 import { readRejectedIdeas } from "../persistence/rejectedIdeas.js";
 import { addCost } from "../provider/pricing.js";
 import { addUsage, EMPTY_USAGE } from "../provider/types.js";
-import type { Puzzle } from "../schema/puzzle.js";
+import type { Audience, Puzzle } from "../schema/puzzle.js";
 import { usedContent } from "../validation/repeats.js";
 import {
 	generatePuzzle,
@@ -63,13 +63,18 @@ export async function runBatch(
 	const startedAt = now();
 	const runId = options.runId ?? createRunId(startedAt);
 
+	/** Kids puzzles are held only against kids puzzles, and ordinary ones only against ordinary ones. */
+	const sameAudience = (other: { audience?: Audience | undefined }) =>
+		other.audience === config.output.audience;
 	const existing = await readExistingPuzzles(config.puzzlesDir);
 	for (const warning of existing.warnings) {
 		logger.warn(warning);
 	}
 	// Like the earlier puzzles, what was turned down is nothing to a fixture.
 	const readRejected = async () =>
-		options.mock ? [] : readRejectedIdeas(config.generationDir);
+		options.mock
+			? []
+			: (await readRejectedIdeas(config.generationDir)).filter(sameAudience);
 	let rejected = await readRejected();
 	const output = options.output ?? config;
 	const startingId = await nextFreeId(output);
@@ -82,7 +87,7 @@ export async function runBatch(
 	const when =
 		"on" in days ? ` for ${days.on}` : ` for the free days from ${days.from}`;
 	logger.info(
-		`Run ${runId}: ${options.count} ${config.output.difficulty}${config.output.tiles === "pictogram" ? " pictogram" : ""} puzzle(s)${about}${when}, starting at id ${startingId}, ${options.mock ? 0 : existing.puzzles.length} earlier puzzle(s) not to repeat${
+		`Run ${runId}: ${options.count} ${config.output.audience ?? config.output.difficulty}${config.output.tiles === "pictogram" ? " pictogram" : ""} puzzle(s)${about}${when}, starting at id ${startingId}, ${options.mock ? 0 : existing.puzzles.filter(sameAudience).length} earlier puzzle(s) not to repeat${
 			options.dryRun ? " (dry run, nothing will be written)" : ""
 		}`,
 	);
@@ -110,7 +115,12 @@ export async function runBatch(
 		rejected = await readRejected().catch(() => rejected);
 		return {
 			date,
-			used: usedContent(earlier, config.output.tiles, date, rejected),
+			used: usedContent(
+				earlier.filter(sameAudience),
+				config.output.tiles,
+				date,
+				rejected,
+			),
 		};
 	};
 	let nextId = startingId;

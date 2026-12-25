@@ -11,6 +11,7 @@ A pictogram special (`tiles: "pictogram"` in `puzzles/NNN.json`) shows a picture
 - End screen: each group lists `glyph NAME` pairs (uppercase by CSS) above its explanation.
 - Font: `src/assets/pictograms/font.css` plus one small woff2 per source file, written by `scripts/build-pictogram-font.ts` (which `pnpm dev` and `pnpm build` run first) from the glyphs in `puzzles/`; `font-display: block`, instanced at weight 600; the puzzle page preloads the files with `<link rel="preload" as="font">`. While the font loads the glyphs are blank, never color emoji; with no font at all (offline before the first visit) the system color emoji stand in.
 - Archive: the icon in the meter's place, on pictogram rows only; the page loads no font. The `Pictogramas` filter chip carries the same icon and lists these puzzles alone (`?dificultad=pictogramas`); they are under `Media` and `Todos` too. See [difficulty.md](./difficulty.md).
+- The instructions talk about pictures: `pictogramas` above the board and in the pair tip, `imágenes` in `¿Cómo se juega?`, `dibujos` everywhere in the [kids section](./kids.md). `instructionsJourney` (`pnpm smoke kids`) reads everything on the page, accessible names included, on an invented text and pictogram puzzle of each section, and writes `help-<ordinary|kids>-<text|pictogram>-<320|390>.png`.
 
 ## How to get to it (user POV)
 

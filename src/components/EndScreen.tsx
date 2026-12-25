@@ -3,9 +3,11 @@ import {
 	DIFFICULTY_NAMES,
 	type Difficulty,
 	type Group,
+	isKids,
 	type Puzzle,
 	puzzleType,
 } from "~/data/schema";
+import { dayName } from "~/game/calendar";
 import type { Stats } from "~/game/storage";
 import { tipsUsed } from "~/game/tips";
 import { DifficultyIndicator } from "./DifficultyIndicator";
@@ -20,12 +22,16 @@ interface EndScreenProps {
 	mistakes: number;
 	/** Tips used in the game. */
 	tips: number;
-	puzzle: Pick<Puzzle, "id" | "difficulty" | "tiles" | "theme">;
+	puzzle: Pick<
+		Puzzle,
+		"id" | "audience" | "date" | "difficulty" | "tiles" | "theme"
+	>;
 	rows: readonly (readonly Difficulty[])[];
 	/** All four groups, easiest first, with their explanations. */
 	groups: readonly Group[];
 	/** Glyph names of a pictogram puzzle, listed next to each glyph so players learn them; null on a text puzzle. */
 	labels: Readonly<Record<string, string>> | null;
+	/** Null until they are read, and on a kids puzzle, which has none. */
 	stats: Stats | null;
 	/** The first of the day's puzzles left to finish. */
 	next: Puzzle | undefined;
@@ -94,6 +100,7 @@ export function EndScreen({
 	onShare,
 	onClose,
 }: EndScreenProps) {
+	const kids = isKids(puzzle);
 	return (
 		<div className="safe-p-4 fixed inset-0 z-50 flex items-end justify-center bg-black/50 sm:items-center">
 			<section
@@ -112,12 +119,21 @@ export function EndScreen({
 					{title(won, mistakes)}
 				</h2>
 				<p className="mt-1 flex flex-wrap items-center justify-center gap-x-2 text-stone-600 dark:text-stone-400">
-					Conexiones #{puzzle.id}
-					<DifficultyIndicator
-						showLabel
-						tier={puzzle.difficulty}
-						tiles={puzzle.tiles}
-					/>
+					{kids ? (
+						<span>
+							<span className="whitespace-nowrap">Conexiones para niños ·</span>{" "}
+							<span className="whitespace-nowrap">{dayName(puzzle.date)}</span>
+						</span>
+					) : (
+						<>
+							Conexiones #{puzzle.id}
+							<DifficultyIndicator
+								showLabel
+								tier={puzzle.difficulty}
+								tiles={puzzle.tiles}
+							/>
+						</>
+					)}
 					{puzzle.theme ? <ThemeMark showLabel theme={puzzle.theme} /> : null}
 				</p>
 				<ResultGrid rows={rows} />
@@ -162,9 +178,15 @@ export function EndScreen({
 						<button className={outline} onClick={onClose} type="button">
 							Ver tablero
 						</button>
-						<Link className={outline} to="/archivo">
-							Archivo
-						</Link>
+						{kids ? (
+							<Link className={outline} to="/ninos/dias">
+								Otros días
+							</Link>
+						) : (
+							<Link className={outline} to="/archivo">
+								Archivo
+							</Link>
+						)}
 					</div>
 				</div>
 

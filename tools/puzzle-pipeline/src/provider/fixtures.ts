@@ -241,7 +241,9 @@ export function createFixtureProvider(tiles: TileKind = "text"): MockProvider {
 			(_, call) => ({ output: fixtureVariant(call, tiles).candidate }),
 		],
 		solver: [(_, call) => ({ output: fixtureVariant(call, tiles).solver })],
-		judge: [{ output: SAMPLE_JUDGE_OUTPUT_APPROVE }],
+		judge: [
+			{ output: { ...SAMPLE_JUDGE_OUTPUT_APPROVE, unfamiliarEntries: [] } },
+		],
 		repeatLast: true,
 		usage: {
 			inputTokens: 4200,

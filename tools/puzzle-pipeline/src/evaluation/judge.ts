@@ -3,8 +3,12 @@ import type { JudgeMode, RoleConfig } from "../config.js";
 import { describeSubject } from "../generation/architect.js";
 import type { LoadedPrompt } from "../prompts.js";
 import type { StructuredRequest } from "../provider/types.js";
-import { type JudgeOutput, JudgeOutputSchema } from "../schema/judge.js";
-import type { ArchitectOutput, DifficultyTier } from "../schema/puzzle.js";
+import { type JudgeOutput, judgeOutputSchema } from "../schema/judge.js";
+import type {
+	ArchitectOutput,
+	Audience,
+	DifficultyTier,
+} from "../schema/puzzle.js";
 import type { SolverOutput } from "../schema/solver.js";
 import type { ReconciliationResult } from "./reconcile.js";
 import { displayBoard } from "./solver.js";
@@ -31,6 +35,8 @@ export function buildJudgeRequest(input: {
 	role: RoleConfig;
 	prompt: LoadedPrompt;
 	tier: DifficultyTier;
+	/** Whom the puzzle is for; absent on an ordinary one. */
+	audience?: Audience | undefined;
 	/** The tier addendum the architect received, quoted so the judge scores against the same bar. */
 	difficultyPrompt: LoadedPrompt;
 	/** The tiles addendum of a pictogram run, quoted for the same reason; null on a text run. */
@@ -68,8 +74,15 @@ export function buildJudgeRequest(input: {
 		tierWarnings: input.reconciliation.warnings,
 	};
 	const content = [
-		"## Difficulty tier",
-		`Commissioned tier: ${input.tier}. The tier brief the designer received, which sets the bar for misdirection and progression:`,
+		...(input.audience
+			? [
+					"## Level",
+					`Commissioned for: ${input.audience}. The brief of the level that the designer received, which sets the bar for words, groups and clarity:`,
+				]
+			: [
+					"## Difficulty tier",
+					`Commissioned tier: ${input.tier}. The tier brief the designer received, which sets the bar for misdirection and progression:`,
+				]),
 		"",
 		input.difficultyPrompt.text,
 		"",
@@ -114,7 +127,7 @@ export function buildJudgeRequest(input: {
 		maxTokens: input.role.maxTokens,
 		system: input.prompt.text,
 		messages: [{ role: "user", content }],
-		schema: JudgeOutputSchema,
+		schema: judgeOutputSchema(input.audience),
 		schemaName: "conexiones_editorial_verdict",
 	};
 }

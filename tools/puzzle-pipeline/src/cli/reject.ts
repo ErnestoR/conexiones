@@ -6,6 +6,7 @@ import {
 	addRejectedIdea,
 	rejectedIdeasPath,
 } from "../persistence/rejectedIdeas.js";
+import { AudienceSchema } from "../schema/puzzle.js";
 
 const USAGE = `Usage: pnpm reject-idea "<idea>" "<reason>"
 
@@ -15,12 +16,14 @@ reason is short and says what is wrong with it. An idea that is already in the
 list gets the new reason. \`pnpm publish-puzzles\` commits the list.
 
 Options:
+  --audience kids  The idea is wrong for kids puzzles only (default: for ordinary puzzles only)
   --config <path>  Alternative config.json
   -h, --help       Show this help`;
 
 async function main(): Promise<number> {
 	const { values, positionals } = parseArgs({
 		options: {
+			audience: { type: "string" },
 			config: { type: "string" },
 			help: { type: "boolean", short: "h", default: false },
 		},
@@ -38,9 +41,18 @@ async function main(): Promise<number> {
 		console.error(`Give an idea and a reason, each in quotes.\n\n${USAGE}`);
 		return 2;
 	}
+	const audience = AudienceSchema.optional().safeParse(values.audience);
+	if (!audience.success) {
+		console.error(`--audience can only be kids.\n\n${USAGE}`);
+		return 2;
+	}
 	const config = loadConfig(values.config ? { configPath: values.config } : {});
 	await withSaveLock(config.stagingDir, () =>
-		addRejectedIdea(config.generationDir, { idea, reason }),
+		addRejectedIdea(config.generationDir, {
+			idea,
+			reason,
+			...(audience.data ? { audience: audience.data } : {}),
+		}),
 	);
 	console.log(
 		`Saved in ${repoPath(rejectedIdeasPath(config.generationDir))}. The next puzzle is made without it; \`pnpm publish-puzzles\` commits it.`,

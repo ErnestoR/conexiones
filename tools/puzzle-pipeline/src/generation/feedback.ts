@@ -1,4 +1,5 @@
 import type { MisdirectionExpectations } from "../config.js";
+import { entryFinder } from "../evaluation/entries.js";
 import type { ReconciliationResult } from "../evaluation/reconcile.js";
 import type { EditorialScore } from "../evaluation/scoring.js";
 import type { ProviderOutputError } from "../provider/types.js";
@@ -133,6 +134,15 @@ export function buildEditorialFeedback(input: EditorialFeedbackInput): string {
 			);
 		}
 	}
+	const unfamiliar = judge?.unfamiliarEntries ?? [];
+	if (unfamiliar.length > 0) {
+		lines.push(
+			"",
+			"## Entries that the players may not know",
+			...unfamiliar.map(({ entry, reason }) => `- ${entry}: ${reason}`),
+			"Replace every one with something these children say or see every day. When a group has no such entry left, replace the whole group: a plain group is better than a hard word.",
+		);
+	}
 	if (judge) {
 		lines.push("", "## Editorial judge");
 		for (const invalid of judge.invalidCategories) {
@@ -161,7 +171,8 @@ export function buildEditorialFeedback(input: EditorialFeedbackInput): string {
 		lines.push(`- Below threshold: ${shortfall}`);
 	}
 
-	const keep = judge?.keepGroups.length
+	// An empty list is an answer too: the judge would keep none.
+	const worked = judge
 		? judge.keepGroups
 		: reconciliation.matchedGroups
 				.map((group) => group.difficulty)
@@ -171,6 +182,16 @@ export function buildEditorialFeedback(input: EditorialFeedbackInput): string {
 							(flag) => flag.difficulty === difficulty,
 						),
 				);
+	const find = entryFinder(candidate);
+	const unknown = new Set(unfamiliar.map(({ entry }) => find(entry)));
+	const keep = worked.filter(
+		(difficulty) =>
+			!candidate.groups.some(
+				(group) =>
+					group.difficulty === difficulty &&
+					group.words.some((word) => unknown.has(word)),
+			),
+	);
 	const replace = DIFFICULTIES.filter(
 		(difficulty) => !keep.includes(difficulty),
 	);

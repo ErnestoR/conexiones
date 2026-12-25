@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { DifficultySchema } from "./puzzle.js";
+import { type Audience, DifficultySchema } from "./puzzle.js";
 
 export const SCORE_DIMENSIONS = [
 	"linguisticValidity",
@@ -37,4 +37,18 @@ export const JudgeOutputSchema = z.object({
 	keepGroups: z.array(DifficultySchema),
 	feedback: z.string(),
 });
-export type JudgeOutput = z.infer<typeof JudgeOutputSchema>;
+/** On a kids puzzle the judge also lists every entry that the players may not know. */
+export const KidsJudgeOutputSchema = z.object({
+	unfamiliarEntries: z.array(
+		z.object({ entry: z.string(), reason: z.string() }),
+	),
+	...JudgeOutputSchema.shape,
+});
+export type JudgeOutput = z.infer<typeof JudgeOutputSchema> &
+	Partial<Pick<z.infer<typeof KidsJudgeOutputSchema>, "unfamiliarEntries">>;
+
+export function judgeOutputSchema(
+	audience: Audience | undefined,
+): z.ZodType<JudgeOutput> {
+	return audience === "kids" ? KidsJudgeOutputSchema : JudgeOutputSchema;
+}

@@ -1,6 +1,6 @@
 # Conexiones
 
-**16 palabras o imágenes, 4 grupos escondidos.** Conexiones es la versión en español del juego de palabras _Connections_. Hay rompecabezas nuevos cada día, los mismos para todos, así que puedes comparar tu resultado con el de quien quieras. Se juega en el navegador, gratis y sin registrarse.
+**16 palabras o imágenes, 4 grupos escondidos.** Conexiones es un juego en español inspirado en _Connections_, de The New York Times; es un proyecto independiente. Hay rompecabezas nuevos cada día, los mismos para todos, así que puedes comparar tu resultado con el de quien quieras. Se juega en el navegador, gratis y sin registrarse.
 
 <p align="center">
   <strong><a href="https://ernestor.github.io/conexiones/">▶ Juega en ernestor.github.io/conexiones</a></strong>

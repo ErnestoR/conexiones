@@ -1,0 +1,617 @@
+{
+	"id": 267,
+	"createdAt": "2026-12-25T07:32:23.874Z",
+	"runId": "2026-12-25T07-30-54Z-sjox",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v1",
+			"clues": "v1"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "ca167a75da7ecf6bf804396307cc99f3069f469b3b903c00112f6ad4613b96a5"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "cb1cce09dc88145ec47722aab6134f77ee72b6decb534c9f9a7295e80472ee98"
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 15,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 15,
+				"categoryOriginality": 5,
+				"difficultyProgression": 5,
+				"vocabularyAccessibility": 40
+			},
+			"misdirection": {
+				"nearMiss": 0,
+				"falseGroup": 0,
+				"ambiguous": 0,
+				"reinterpretation": 0,
+				"crossGroup": 0
+			},
+			"acceptance": {
+				"minTotal": 80,
+				"minPerDimension": {
+					"linguisticValidity": 70,
+					"solutionUniqueness": 70,
+					"misdirectionQuality": 60,
+					"vocabularyAccessibility": 85
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"expectedMiss": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"audience": "kids"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 91.8,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 10218,
+			"cacheReadInputTokens": 9943,
+			"cacheCreationInputTokens": 11188
+		},
+		"costUsd": 0.295884,
+		"latencyMs": 89453
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T07:30:54.362Z",
+			"finishedAt": "2026-12-25T07:32:13.077Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "79d02be3c92426322744e8df109b2a6ae80f59fcdea3341a14060ab72167b3b1",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 6323,
+					"cacheReadInputTokens": 3862,
+					"cacheCreationInputTokens": 3932
+				},
+				"costUsd": 0.158696,
+				"latencyMs": 54714,
+				"requestId": "f2102195-bef0-4d7a-ae50-86fe2d13cf8d",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"🐍",
+					"🏠",
+					"👓",
+					"🌵",
+					"🥚",
+					"🌹",
+					"🪜",
+					"🏰",
+					"🌲",
+					"🧣",
+					"⛪",
+					"💡",
+					"🏢",
+					"🍽",
+					"🌴",
+					"📏"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Plantas grandes y chiquitas",
+						"mechanic": "simple category: plants",
+						"words": [
+							"🌲",
+							"🌴",
+							"🌵",
+							"🌹"
+						],
+						"explanation": "El pino, la palmera, el cactus y la rosa son plantas."
+					},
+					{
+						"difficulty": "green",
+						"category": "Tienen puertas y ventanas",
+						"mechanic": "shared visible trait: buildings with doors and windows",
+						"words": [
+							"🏠",
+							"⛪",
+							"🏰",
+							"🏢"
+						],
+						"explanation": "La casa, la iglesia, el castillo y el edificio tienen puertas para entrar y ventanas para ver."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Son largos",
+						"mechanic": "shared visible trait: long shape",
+						"words": [
+							"🐍",
+							"🪜",
+							"📏",
+							"🧣"
+						],
+						"explanation": "La víbora, la escalera, la regla y la bufanda son largas."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Se rompen si se caen",
+						"mechanic": "shared property: fragile things",
+						"words": [
+							"🥚",
+							"🍽",
+							"👓",
+							"💡"
+						],
+						"explanation": "¡Cuidado! El huevo, el plato, los lentes y el foco se pueden romper si se caen."
+					}
+				],
+				"misdirections": [],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.88,
+					"editorialNotes": "Los grupos parten del bosque (pino), los edificios de la ciudad, las cosas largas y el desayuno (huevo y plato). El desayuno se cambió por cosas que se rompen, porque lo que se desayuna depende de cada familia. El pino y la palmera son altos, pero el grupo de plantas los necesita, así que hay una sola solución. Se repiten tres dibujos o nombres del mes: castillo, foco y huevo."
+				},
+				"labels": [
+					{
+						"glyph": "🐍",
+						"label": "víbora"
+					},
+					{
+						"glyph": "🏠",
+						"label": "casa"
+					},
+					{
+						"glyph": "👓",
+						"label": "lentes"
+					},
+					{
+						"glyph": "🌵",
+						"label": "cactus"
+					},
+					{
+						"glyph": "🥚",
+						"label": "huevo"
+					},
+					{
+						"glyph": "🌹",
+						"label": "rosa"
+					},
+					{
+						"glyph": "🪜",
+						"label": "escalera"
+					},
+					{
+						"glyph": "🏰",
+						"label": "castillo"
+					},
+					{
+						"glyph": "🌲",
+						"label": "pino"
+					},
+					{
+						"glyph": "🧣",
+						"label": "bufanda"
+					},
+					{
+						"glyph": "⛪",
+						"label": "iglesia"
+					},
+					{
+						"glyph": "💡",
+						"label": "foco"
+					},
+					{
+						"glyph": "🏢",
+						"label": "edificio"
+					},
+					{
+						"glyph": "🍽",
+						"label": "plato"
+					},
+					{
+						"glyph": "🌴",
+						"label": "palmera"
+					},
+					{
+						"glyph": "📏",
+						"label": "regla"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:223:1",
+			"board": [
+				"🌵",
+				"🧣",
+				"🥚",
+				"🌹",
+				"🏠",
+				"🌴",
+				"📏",
+				"👓",
+				"🏢",
+				"🐍",
+				"🌲",
+				"💡",
+				"🪜",
+				"⛪",
+				"🏰",
+				"🍽"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1812,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 764
+				},
+				"costUsd": 0.042771,
+				"latencyMs": 14148,
+				"requestId": "889941bd-d888-41ca-941b-62fce76b5b78",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🌵",
+							"🌹",
+							"🌴",
+							"🌲"
+						],
+						"category": "Plantas",
+						"explanation": "Cactus (nopal), rosa, palmera y pino: los cuatro son plantas.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🏠",
+							"🏢",
+							"⛪",
+							"🏰"
+						],
+						"category": "Construcciones / edificios",
+						"explanation": "Casa, edificio, iglesia y castillo: los cuatro son construcciones.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🥚",
+							"👓",
+							"💡",
+							"🍽"
+						],
+						"category": "Cosas frágiles que se rompen",
+						"explanation": "Huevo, lentes, foco y plato: los cuatro se rompen con facilidad al caer.",
+						"confidence": 0.93,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"🧣",
+							"📏",
+							"🐍",
+							"🪜"
+						],
+						"category": "Cosas largas",
+						"explanation": "Bufanda, regla, serpiente y escalera: los cuatro tienen forma alargada.",
+						"confidence": 0.9,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.93,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"🌵",
+							"🌹",
+							"🌴",
+							"🌲",
+							"🪜"
+						],
+						"apparentCategory": "Cartas de la lotería mexicana (nopal, rosa, palma, pino, escalera)",
+						"whyRejected": "Hay cinco candidatas; la escalera hace falta con las cosas largas y las otras cuatro ya quedan unidas como plantas."
+					},
+					{
+						"words": [
+							"🐍",
+							"🪜"
+						],
+						"apparentCategory": "Serpientes y escaleras",
+						"whyRejected": "Es solo una pareja; ambas caen en el grupo de cosas largas."
+					},
+					{
+						"words": [
+							"🌹",
+							"🐍",
+							"🧣"
+						],
+						"apparentCategory": "El Principito",
+						"whyRejected": "Solo hay tres elementos claros y no aparece un cuarto."
+					},
+					{
+						"words": [
+							"🌵",
+							"🐍"
+						],
+						"apparentCategory": "Escudo nacional mexicano",
+						"whyRejected": "Faltan el águila y otro elemento."
+					},
+					{
+						"words": [
+							"🧣",
+							"👓"
+						],
+						"apparentCategory": "Prendas y accesorios",
+						"whyRejected": "Solo hay dos elementos."
+					},
+					{
+						"words": [
+							"🌴",
+							"🌲",
+							"🏢",
+							"🪜"
+						],
+						"apparentCategory": "Cosas altas",
+						"whyRejected": "Deja incompletos los grupos de plantas y de construcciones."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [
+					{
+						"words": [
+							"🧣",
+							"📏",
+							"🐍",
+							"🪜"
+						],
+						"category": "Cosas largas",
+						"reason": "No es inválida, pero sí algo imprecisa: la longitud es relativa, y la palmera, el pino o el edificio podrían verse como largos o altos. La partición sigue siendo única porque plantas y construcciones necesitan esas entradas."
+					}
+				],
+				"notes": "Algunos pictogramas admiten varios nombres (cactus/nopal, pino/árbol, foco/bombilla, lentes/gafas, serpiente/víbora, plato/cubiertos), pero la solución se apoya en lo que muestran y no depende del nombre. En 🍽 también se ven cubiertos; lo frágil es el plato."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Plantas grandes y chiquitas",
+						"solverCategory": "Plantas",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Tienen puertas y ventanas",
+						"solverCategory": "Construcciones / edificios",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Se rompen si se caen",
+						"solverCategory": "Cosas frágiles que se rompen",
+						"solverConfidence": 0.93,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Son largos",
+						"solverCategory": "Cosas largas",
+						"solverConfidence": 0.9,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "invalid-category",
+						"difficulty": "blue",
+						"words": [
+							"🧣",
+							"📏",
+							"🐍",
+							"🪜"
+						],
+						"reason": "Cosas largas: No es inválida, pero sí algo imprecisa: la longitud es relativa, y la palmera, el pino o el edificio podrían verse como largos o altos. La partición sigue siendo única porque plantas y construcciones necesitan esas entradas."
+					}
+				],
+				"solverConfidence": 0.93,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "264d721de948f1fe5748e91660129df85db68ea5033023bb76cf7d86fc5b336d",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1039,
+					"cacheReadInputTokens": 2311,
+					"cacheCreationInputTokens": 5347
+				},
+				"costUsd": 0.064026,
+				"latencyMs": 9795,
+				"requestId": "0f58087c-8a75-43d5-a4fc-1fa4e4f55d7c",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"unfamiliarEntries": [],
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 94,
+					"misdirectionQuality": 83,
+					"categoryOriginality": 84,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 92
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups. The pictures show things that children in Mexico know and name themselves, and the blind solver found every group. «Se rompen si se caen» is the best one: concrete, true and fun. «Son largos» is valid: 🐍, 🪜, 📏 and 🧣 are all plainly long. 🌴, 🌲 and 🏢 are tall rather than long, and their own groups need them, so the solution stays unique. Two small notes, neither a reason to reject: 🍽 also shows a fork and knife, which do not break, but children will see the plate first; and some children may say «nopal» for 🌵, which does not change its group. Optional polish: shorten «Plantas grandes y chiquitas» to «Plantas», since size is not part of the rule."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 83,
+					"categoryOriginality": 84,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 92
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 91.8,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 9174,
+				"cacheReadInputTokens": 8227,
+				"cacheCreationInputTokens": 10043
+			},
+			"costUsd": 0.265493,
+			"latencyMs": 78657
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v1",
+					"promptSha256": "cde04c303c648b51fc04860e10970274e6e4e215e3e822cd5d5def89176e20f5",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1044,
+						"cacheReadInputTokens": 1716,
+						"cacheCreationInputTokens": 1145
+					},
+					"costUsd": 0.030391,
+					"latencyMs": 10796,
+					"requestId": "57c6cfe5-7673-4d80-b37b-d36ab1f9a19b",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Necesitan sol, tierra y un poquito de agua."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Si empieza a llover, ahí adentro no te mojas."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Acuéstalos en el piso y parecen un caminito."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "¡No los uses como pelota, porque hacen crac!"
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1044,
+			"cacheReadInputTokens": 1716,
+			"cacheCreationInputTokens": 1145
+		},
+		"costUsd": 0.030391,
+		"latencyMs": 10796
+	}
+}

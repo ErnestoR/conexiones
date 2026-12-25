@@ -11,6 +11,9 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ArchivoRouteImport } from './routes/archivo'
+import { Route as NinosIndexRouteImport } from './routes/ninos.index'
+import { Route as NinosIdRouteImport } from './routes/ninos.$id'
+import { Route as NinosDiasRouteImport } from './routes/ninos.dias'
 import { Route as RompecabezasIdRouteImport } from './routes/rompecabezas.$id'
 
 const IndexRoute = IndexRouteImport.update({
@@ -23,6 +26,21 @@ const ArchivoRoute = ArchivoRouteImport.update({
   path: '/archivo',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NinosIndexRoute = NinosIndexRouteImport.update({
+  id: '/ninos/',
+  path: '/ninos/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NinosIdRoute = NinosIdRouteImport.update({
+  id: '/ninos/$id',
+  path: '/ninos/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NinosDiasRoute = NinosDiasRouteImport.update({
+  id: '/ninos/dias',
+  path: '/ninos/dias',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RompecabezasIdRoute = RompecabezasIdRouteImport.update({
   id: '/rompecabezas/$id',
   path: '/rompecabezas/$id',
@@ -32,31 +50,62 @@ const RompecabezasIdRoute = RompecabezasIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/archivo': typeof ArchivoRoute
+  '/ninos/$id': typeof NinosIdRoute
+  '/ninos/dias': typeof NinosDiasRoute
   '/rompecabezas/$id': typeof RompecabezasIdRoute
+  '/ninos/': typeof NinosIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/archivo': typeof ArchivoRoute
+  '/ninos/$id': typeof NinosIdRoute
+  '/ninos/dias': typeof NinosDiasRoute
   '/rompecabezas/$id': typeof RompecabezasIdRoute
+  '/ninos': typeof NinosIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/archivo': typeof ArchivoRoute
+  '/ninos/$id': typeof NinosIdRoute
+  '/ninos/dias': typeof NinosDiasRoute
   '/rompecabezas/$id': typeof RompecabezasIdRoute
+  '/ninos/': typeof NinosIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/archivo' | '/rompecabezas/$id'
+  fullPaths:
+    | '/'
+    | '/archivo'
+    | '/ninos/$id'
+    | '/ninos/dias'
+    | '/rompecabezas/$id'
+    | '/ninos/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/archivo' | '/rompecabezas/$id'
-  id: '__root__' | '/' | '/archivo' | '/rompecabezas/$id'
+  to:
+    | '/'
+    | '/archivo'
+    | '/ninos/$id'
+    | '/ninos/dias'
+    | '/rompecabezas/$id'
+    | '/ninos'
+  id:
+    | '__root__'
+    | '/'
+    | '/archivo'
+    | '/ninos/$id'
+    | '/ninos/dias'
+    | '/rompecabezas/$id'
+    | '/ninos/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ArchivoRoute: typeof ArchivoRoute
+  NinosIdRoute: typeof NinosIdRoute
+  NinosDiasRoute: typeof NinosDiasRoute
   RompecabezasIdRoute: typeof RompecabezasIdRoute
+  NinosIndexRoute: typeof NinosIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -75,6 +124,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ArchivoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ninos/': {
+      id: '/ninos/'
+      path: '/ninos'
+      fullPath: '/ninos/'
+      preLoaderRoute: typeof NinosIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ninos/$id': {
+      id: '/ninos/$id'
+      path: '/ninos/$id'
+      fullPath: '/ninos/$id'
+      preLoaderRoute: typeof NinosIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ninos/dias': {
+      id: '/ninos/dias'
+      path: '/ninos/dias'
+      fullPath: '/ninos/dias'
+      preLoaderRoute: typeof NinosDiasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/rompecabezas/$id': {
       id: '/rompecabezas/$id'
       path: '/rompecabezas/$id'
@@ -88,7 +158,10 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ArchivoRoute: ArchivoRoute,
+  NinosIdRoute: NinosIdRoute,
+  NinosDiasRoute: NinosDiasRoute,
   RompecabezasIdRoute: RompecabezasIdRoute,
+  NinosIndexRoute: NinosIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

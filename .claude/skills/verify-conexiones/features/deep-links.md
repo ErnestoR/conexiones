@@ -1,6 +1,6 @@
 # Deep links on GitHub Pages
 
-Every route is a static file: `/conexiones/archivo/index.html` (a placeholder: what is open depends on the player's date), `/conexiones/rompecabezas/<id>/index.html`, one per playable puzzle, locked or not (`pages` in `vite.config.ts`). Unknown paths get `404.html`, which is the SPA shell (`<html data-shell>`: a header and nothing else), and the client router renders the right page (or the not-found message). Once the service worker is installed, it answers every page but `/` with the same shell, from the device (see [offline.md](./offline.md)).
+Every route is a static file: `/conexiones/archivo/index.html` (a placeholder: what is open depends on the player's date), `/conexiones/rompecabezas/<id>/index.html`, one per playable puzzle, locked or not (`pages` in `vite.config.ts`), under `ninos/` for a [kids](./kids.md) one. Unknown paths get `404.html`, which is the SPA shell (`<html data-shell>`: a header and nothing else), and the client router renders the right page (or the not-found message). Once the service worker is installed, it answers every page but `/` with the same shell, from the device (see [offline.md](./offline.md)).
 
 ## How to get to it (user POV)
 

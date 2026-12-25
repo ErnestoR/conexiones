@@ -28,7 +28,9 @@ import {
 	DIFFICULTY_TIERS,
 	type DifficultyTier,
 	FILTER_SLUGS,
+	filenameForId,
 	type Group,
+	isKids,
 	type PictogramPuzzle,
 	type Puzzle,
 	pictogramLabels,
@@ -53,6 +55,7 @@ import {
 	isOpen,
 	puzzlesOn,
 } from "../src/game/daily.ts";
+import { pictogramPuzzle, testPuzzle } from "../src/game/fixtures.ts";
 import { tipPair } from "../src/game/tips.ts";
 import { BASE, HOST, type PagesServer, servePages } from "./pages-server.ts";
 import { PUZZLES_DIR, puzzleFileNames } from "./puzzle-files.ts";
@@ -173,7 +176,12 @@ const allPuzzles = await Promise.all(
 		),
 	),
 );
-const playable = playablePuzzles(allPuzzles);
+const everyPlayable = playablePuzzles(allPuzzles);
+/** The ordinary puzzles: the ones of the home page and the archive. */
+const playable = everyPlayable.filter((p) => !isKids(p));
+/** Where each puzzle opens. */
+const pathOf = (p: Puzzle) =>
+	`/${isKids(p) ? "ninos" : "rompecabezas"}/${p.id}`;
 const dates = [...new Set(playable.map((p) => p.date))].sort();
 const firstDay = dayOf(dates[0] as string);
 const lastDay = dayOf(dates.at(-1) as string);
@@ -385,6 +393,11 @@ const APP_PATHS = [
 	"tsconfig.json",
 	"vite.config.ts",
 ];
+/** The day the kids journeys play on: the invented puzzles before it are open, and the one after it is locked. */
+const KIDS_TODAY = "2026-12-06";
+/** When the invented ordinary puzzles of that site are open: later than any day the journeys visit. */
+const ORDINARY_DAY = lastDay + 500;
+let kidsSite: Promise<KidsSite> | undefined;
 /** The later deploys that this run has built. */
 const deploys = new Map<string, Promise<Deploy>>();
 
@@ -412,6 +425,14 @@ const PARTS = {
 		oldSavesJourney,
 		resumedAppJourney,
 		replacedPuzzleJourney,
+	],
+	kids: [
+		kidsPlayJourney,
+		kidsEveryDayJourney,
+		kidsLockedJourney,
+		kidsLayoutJourney,
+		instructionsJourney,
+		kidsOfflineJourney,
 	],
 	sound: [
 		winSoundJourney,
@@ -512,8 +533,8 @@ async function reportFailure(error: unknown) {
 	// A word that several puzzles share is named after the one on the screen.
 	const open = pages.map((page) => Number(page.url().match(/\d+$/)?.[0]));
 	const redact = spoilerFilter([
-		...playable.filter((p) => open.includes(p.id)),
-		...playable,
+		...everyPlayable.filter((p) => open.includes(p.id)),
+		...everyPlayable,
 	]);
 	for (const page of pages) {
 		const tree = await page
@@ -1998,15 +2019,14 @@ async function lockedJourney(browser: Browser) {
 
 	// The number, and whether the tiles are pictograms, are all that a built page tells.
 	const shapes = new Map<string, number>();
-	for (const p of playable) {
-		const response = await context.request.get(
-			`${ORIGIN}${BASE}/rompecabezas/${p.id}`,
-		);
+	for (const p of everyPlayable) {
+		const response = await context.request.get(`${ORIGIN}${BASE}${pathOf(p)}`);
 		expect(response.ok(), `#${p.id} should have a page of its own`);
 		const shape = (await response.text()).replace(/\d+/g, "0");
-		shapes.set(`${p.tiles} ${shape}`, p.id);
+		shapes.set(`${isKids(p)} ${p.tiles} ${shape}`, p.id);
 	}
-	const kinds = new Set(playable.map((p) => p.tiles)).size;
+	const kinds = new Set(everyPlayable.map((p) => `${isKids(p)} ${p.tiles}`))
+		.size;
 	expect(
 		shapes.size === kinds,
 		`the built pages should differ in nothing but the number, got ${shapes.size} kinds: #${[...shapes.values()].join(", #")}`,
@@ -2913,13 +2933,13 @@ async function wordFitJourney(browser: Browser) {
 				(entries) => {
 					for (const [key, value] of entries) localStorage.setItem(key, value);
 				},
-				playable.flatMap((p) => savedGame(p, state)),
+				everyPlayable.flatMap((p) => savedGame(p, state)),
 			);
-			const queue = [...playable];
+			const queue = [...everyPlayable];
 			const visitAll = async () => {
 				const page = await context.newPage();
 				for (let p = queue.shift(); p; p = queue.shift()) {
-					await page.goto(`${ORIGIN}${BASE}/rompecabezas/${p.id}`);
+					await page.goto(`${ORIGIN}${BASE}${pathOf(p)}`);
 					const board = page.getByLabel("Tablero");
 					if (state === "won") await page.getByRole("dialog").waitFor();
 					await untilCount(
@@ -2943,7 +2963,7 @@ async function wordFitJourney(browser: Browser) {
 		`every word should fit, got ${problems.length} problem(s):\n  ${problems.join("\n  ")}`,
 	);
 	console.log(
-		`✔ every word fits its tile, its solved bar and the end screen (${playable.length} puzzles at ${widths.join(", ")}px)`,
+		`✔ every word fits its tile, its solved bar and the end screen (${everyPlayable.length} puzzles at ${widths.join(", ")}px)`,
 	);
 }
 
@@ -3853,7 +3873,7 @@ function inventedPuzzle(date: string): Puzzle {
 		explanation: "Un grupo de prueba.",
 	}));
 	return puzzleSchema.parse({
-		id: Math.max(...playable.map(({ id }) => id)) + 1,
+		id: Math.max(...everyPlayable.map(({ id }) => id)) + 1,
 		language: "es-MX",
 		difficulty: "medium",
 		theme: "navidad",
@@ -3870,6 +3890,45 @@ function inventedPuzzle(date: string): Puzzle {
 	});
 }
 
+/**
+ * A build of the site for real, in `dist/<name>`, from a copy of the repo that
+ * `change` has changed. Returns its folder.
+ */
+async function buildSite(
+	name: string,
+	change: (copy: string) => Promise<void>,
+): Promise<string> {
+	const repo = join(import.meta.dirname, "..");
+	// Inside the repo, so that it finds node_modules.
+	const copy = join(repo, "dist", name);
+	await rm(copy, { recursive: true, force: true });
+	for (const path of APP_PATHS)
+		await cp(join(repo, path), join(copy, path), { recursive: true });
+	await change(copy);
+	const { scripts } = JSON.parse(
+		await readFile(join(copy, "package.json"), "utf8"),
+	);
+	const bin = join(repo, "node_modules", ".bin");
+	const result = spawnSync(scripts.build, {
+		cwd: copy,
+		shell: true,
+		encoding: "utf8",
+		env: { ...process.env, PATH: `${bin}${delimiter}${process.env.PATH}` },
+	});
+	expect(
+		result.status === 0,
+		`the ${name} site should build: ${result.stderr}`,
+	);
+	return join(copy, "dist", "client");
+}
+
+function writePuzzle(copy: string, added: Puzzle): Promise<void> {
+	return writeFile(
+		join(copy, "puzzles", filenameForId(added.id)),
+		JSON.stringify(added),
+	);
+}
+
 interface Deploy {
 	site: string;
 	/** The puzzle that this deploy adds, for the day after the last one that the others have. */
@@ -3882,36 +3941,17 @@ interface Deploy {
  */
 function buildDeploy(kind: "next" | "retired"): Promise<Deploy> {
 	const build = async (): Promise<Deploy> => {
-		const repo = join(import.meta.dirname, "..");
-		// Inside the repo, so that it finds node_modules.
-		const copy = join(repo, "dist", kind);
-		await rm(copy, { recursive: true, force: true });
-		for (const path of APP_PATHS)
-			await cp(join(repo, path), join(copy, path), { recursive: true });
 		const added = inventedPuzzle(dateOf(nextDay));
-		await writeFile(
-			join(copy, "puzzles", `${String(added.id).padStart(3, "0")}.json`),
-			JSON.stringify(added),
-		);
-		if (kind === "retired") {
+		const site = await buildSite(kind, async (copy) => {
+			await writePuzzle(copy, added);
+			if (kind !== "retired") return;
 			const file = join(copy, "src", "offline", "switch.ts");
 			const code = await readFile(file, "utf8");
 			const off = code.replace("OFFLINE_PLAY = true", "OFFLINE_PLAY = false");
 			expect(off !== code, "offline play should have a switch to turn off");
 			await writeFile(file, off);
-		}
-		const { scripts } = JSON.parse(
-			await readFile(join(copy, "package.json"), "utf8"),
-		);
-		const bin = join(repo, "node_modules", ".bin");
-		const result = spawnSync(scripts.build, {
-			cwd: copy,
-			shell: true,
-			encoding: "utf8",
-			env: { ...process.env, PATH: `${bin}${delimiter}${process.env.PATH}` },
 		});
-		expect(result.status === 0, `the deploy should build: ${result.stderr}`);
-		return { site: join(copy, "dist", "client"), puzzle: added };
+		return { site, puzzle: added };
 	};
 	const started = deploys.get(kind) ?? build();
 	deploys.set(kind, started);
@@ -4119,10 +4159,12 @@ async function offlineJourney(browser: Browser) {
 	const page = await open("/");
 	await dailyHeading(page, todayId(nextDay)).waitFor();
 	const tiles = page.getByLabel("Tablero").getByRole("button");
-	for (const p of playable) {
-		await page.goto(`${pages.origin}${BASE}/rompecabezas/${p.id}`);
+	for (const p of everyPlayable) {
+		if (!isOpen(p, nextDay)) continue;
+		await page.goto(`${pages.origin}${BASE}${pathOf(p)}`);
+		const name = isKids(p) ? `del ${dayName(p.date)}` : `#${p.id}`;
 		await page
-			.getByRole("heading", { name: `Rompecabezas #${p.id}`, exact: true })
+			.getByRole("heading", { name: `Rompecabezas ${name}`, exact: true })
 			.waitFor();
 		await untilCount(tiles, 16, `the board of #${p.id}`);
 		if (p.tiles !== "pictogram") continue;
@@ -4148,7 +4190,9 @@ async function offlineJourney(browser: Browser) {
 		linked.length > 0 && linked.every(Boolean),
 		"everything a page links to should be on the device: Safari waits for it",
 	);
-	console.log(`✔ all ${playable.length} puzzles open offline after one visit`);
+	console.log(
+		`✔ all ${everyPlayable.length} puzzles open offline after one visit`,
+	);
 
 	for (const p of [puzzle, ...(pictogram ? [pictogram] : [])]) {
 		await page.goto(`${pages.origin}${BASE}/rompecabezas/${p.id}`);
@@ -4457,6 +4501,686 @@ async function retireJourney(browser: Browser) {
 	console.log("✔ the service worker can be retired");
 	await context.close();
 	pages.close();
+}
+
+interface KidsSite {
+	pages: PagesServer;
+	words: Puzzle;
+	pictures: Puzzle;
+	/** The one of KIDS_TODAY. */
+	themed: Puzzle;
+	locked: Puzzle;
+	all: Puzzle[];
+	/** Two ordinary ones, open long after every other puzzle. */
+	ordinary: { words: Puzzle; pictures: Puzzle };
+}
+
+/** The site with four invented kids puzzles in the place of the real ones: words, pictograms, a day without any, a themed one, and one more day. And two ordinary ones, to show what no real puzzle may. */
+function openKidsSite(): Promise<KidsSite> {
+	const build = async (): Promise<KidsSite> => {
+		const first = Math.max(...everyPlayable.map(({ id }) => id)) + 1;
+		const kids = { audience: "kids", difficulty: "easy" };
+		const all = [
+			{ ...testPuzzle, ...kids, date: "2026-12-03" },
+			{ ...pictogramPuzzle, ...kids, date: "2026-12-04" },
+			{ ...testPuzzle, ...kids, date: KIDS_TODAY, theme: "navidad" },
+			{ ...pictogramPuzzle, ...kids, date: "2026-12-07" },
+		].map((p, i) => puzzleSchema.parse({ ...p, id: first + i }));
+		const ordinary = {
+			words: puzzleSchema.parse({
+				...testPuzzle,
+				id: first + all.length,
+				date: dateOf(ORDINARY_DAY - 1),
+			}),
+			pictures: puzzleSchema.parse({
+				...pictogramPuzzle,
+				id: first + all.length + 1,
+				date: dateOf(ORDINARY_DAY),
+			}),
+		};
+		const site = await buildSite("kids", async (copy) => {
+			for (const { id } of everyPlayable.filter(isKids))
+				await rm(join(copy, "puzzles", filenameForId(id)));
+			for (const p of [...all, ordinary.words, ordinary.pictures])
+				await writePuzzle(copy, p);
+		});
+		const [words, pictures, themed, locked] = all as [
+			Puzzle,
+			Puzzle,
+			Puzzle,
+			Puzzle,
+		];
+		const pages = await servePages(site, 0);
+		return { pages, words, pictures, themed, locked, all, ordinary };
+	};
+	kidsSite ??= build();
+	return kidsSite;
+}
+
+/** A page of the kids site at noon of a day, with these entries saved before it opens. */
+async function kidsPage(
+	browser: Browser,
+	day: number,
+	{ width = PHONE.width, dark = false, saved = [] as [string, string][] } = {},
+): Promise<{ page: Page; open: (path: string) => Promise<void> }> {
+	const { pages } = await openKidsSite();
+	const context = await browser.newContext({
+		viewport: { width, height: PHONE.height },
+		deviceScaleFactor: 2,
+		reducedMotion: "reduce",
+		colorScheme: dark ? "dark" : "light",
+		permissions: ["clipboard-read", "clipboard-write"],
+	});
+	await context.addInitScript((entries) => {
+		for (const [key, value] of entries)
+			if (!localStorage.getItem(key)) localStorage.setItem(key, value);
+	}, saved);
+	const page = watched(await context.newPage());
+	await page.clock.setFixedTime(noonOf(day));
+	return {
+		page,
+		open: async (path) => {
+			await page.goto(`${pages.origin}${BASE}${path}`);
+		},
+	};
+}
+
+function kidsIcon(page: Page): Locator {
+	return page
+		.getByRole("banner")
+		.getByRole("link", { name: "Niños", exact: true });
+}
+
+function kidsHeading(page: Page, p: Puzzle, today = false): Locator {
+	return page.getByRole("heading", {
+		name: `Rompecabezas ${today ? "de hoy" : `del ${dayName(p.date)}`}`,
+		exact: true,
+	});
+}
+
+/** In the kids section every link but the title stays in it, the icon is marked, and no difficulty shows. */
+async function expectInKids(page: Page, where: string) {
+	await page
+		.getByRole("navigation", { name: "Principal" })
+		.getByRole("link", { name: "Días" })
+		.waitFor();
+	const links = await page
+		.locator("a[href]")
+		.evaluateAll((all) =>
+			all.map((a) => `${a.textContent}: ${a.getAttribute("href")}`),
+		);
+	const out = links.filter((link) => !/: \/conexiones\/ninos(\/|$)/.test(link));
+	expect(
+		out.join() === `Conexiones: ${BASE}/`,
+		`only the title should lead out of the kids section ${where}, got ${out.join(", ")}`,
+	);
+	expect(
+		(await kidsIcon(page).getAttribute("aria-current")) === "page",
+		`the icon should be marked ${where}`,
+	);
+	expect(
+		(await page
+			.getByRole("img", { name: /^(Dificultad: |Pictogramas$)/ })
+			.count()) === 0,
+		`no difficulty should show ${where}`,
+	);
+}
+
+/** Outside the kids section nothing but the icon leads to it. */
+async function expectOutsideKids(page: Page, where: string) {
+	await page
+		.getByRole("navigation", { name: "Principal" })
+		.getByRole("link", { name: "Archivo" })
+		.waitFor();
+	expect(
+		(await page.locator('a[href*="/ninos"]').count()) === 1 &&
+			(await kidsIcon(page).getAttribute("aria-current")) === null,
+		`only the icon should lead to the kids section ${where}`,
+	);
+}
+
+/** A child plays on a phone that has the stats of somebody else: a win and a loss, from the icon to the shared result, change none of them. */
+async function kidsPlayJourney(browser: Browser) {
+	const { words, pictures, themed, all } = await openKidsSite();
+	const today = dayOf(KIDS_TODAY);
+	const stats = JSON.stringify({
+		v: 1,
+		played: 7,
+		won: 6,
+		currentStreak: 3,
+		maxStreak: 5,
+		lastWonDay: today - 1,
+	});
+	const { page, open } = await kidsPage(browser, today, {
+		saved: [["conexiones:stats", stats]],
+	});
+	const statsNow = () =>
+		page.evaluate(() => localStorage.getItem("conexiones:stats"));
+	const dialog = page.getByRole("dialog");
+	const daysLink = page
+		.getByRole("navigation", { name: "Principal" })
+		.getByRole("link", { name: "Días" });
+
+	await open("/");
+	await dailyHeading(page, todayId(today)).waitFor();
+	await expectOutsideKids(page, "on the home page");
+	const title = await boxOf(
+		page.getByRole("banner").getByRole("link", { name: "Conexiones" }),
+	);
+	const icon = await boxOf(kidsIcon(page));
+	const gap = icon.x - (title.x + title.width);
+	expect(
+		gap >= 0 &&
+			gap < 16 &&
+			Math.min(icon.width, icon.height) >= 40 &&
+			Math.abs(icon.y + icon.height / 2 - title.y - title.height / 2) < 3,
+		`the icon should be right next to the title and easy to tap, got a gap of ${gap} and ${icon.width}x${icon.height}`,
+	);
+
+	await kidsIcon(page).click();
+	await kidsHeading(page, themed, true).waitFor();
+	await expectInKids(page, "on today's puzzle");
+	await expectTheme(page, themed, true);
+	expect(
+		(await daySwitch(page).count()) === 0,
+		"a kids puzzle should offer no other of its day",
+	);
+	await tipButton(page).click();
+	await expectTips(page, 2, [clueText(themed.groups[0])]);
+	await solveAll(page, themed);
+	await dialog
+		.getByText(`Conexiones para niños · ${dayName(themed.date)}`)
+		.waitFor();
+	await expectInKids(page, "on the end screen");
+	const text = await dialog.innerText();
+	expect(
+		!/Racha|Jugados|Siguiente|#\d/.test(text),
+		"a kids end screen should have no stats, number or next puzzle",
+	);
+	await dialog.getByRole("button", { name: "Compartir" }).click();
+	await page.getByText("Resultado copiado").waitFor();
+	const shared = await page.evaluate(() => navigator.clipboard.readText());
+	expect(
+		shared ===
+			[
+				`Conexiones para niños · ${dayName(themed.date)}`,
+				"Pistas usadas: 1",
+				"🟨🟨🟨🟨",
+				"🟩🟩🟩🟩",
+				"🟦🟦🟦🟦",
+				"🟪🟪🟪🟪",
+				"https://ernestor.github.io/conexiones/ninos",
+			].join("\n"),
+		`the shared text should say it is a kids puzzle, got:\n${shared}`,
+	);
+
+	await dialog.getByRole("link", { name: "Otros días" }).click();
+	const states = async (expected: Map<Puzzle, string>) => {
+		await page.getByRole("table").waitFor();
+		for (const [p, state] of expected)
+			await calendarDay(page, p.date)
+				.filter({ has: page.getByText(state).or(page.getByLabel(state)) })
+				.waitFor();
+	};
+	await states(
+		new Map([
+			[words, "Sin jugar"],
+			[pictures, "Sin jugar"],
+			[themed, "Resuelto"],
+			[all[3] as Puzzle, "Cerrado"],
+		]),
+	);
+	await expectInKids(page, "on the calendar");
+
+	// A day that was missed, lost this time.
+	await calendarDay(page, pictures.date).getByRole("link").click();
+	await kidsHeading(page, pictures).waitFor();
+	await page.getByText("Forma cuatro grupos de cuatro dibujos.").waitFor();
+	await expectInKids(page, "on another day's puzzle");
+	const labels = pictogramLabels(pictures) ?? {};
+	const guesses = pictures.groups.map((group, i) => [
+		...group.words.slice(0, 3),
+		(pictures.groups[(i + 1) % 4] as Group).words[0],
+	]);
+	const board = page.getByLabel("Tablero");
+	for (const guess of guesses) {
+		for (const glyph of guess)
+			await board
+				.getByRole("button", { name: labels[glyph] as string, exact: true })
+				.click();
+		await page.getByRole("button", { name: "Enviar" }).click();
+		if (guess !== guesses.at(-1))
+			await page.getByRole("button", { name: "Deseleccionar todo" }).click();
+	}
+	await endButton(page).click();
+	await dialog.getByText("La próxima vez será").waitFor();
+	expect(
+		(await dialog.getByText(/Racha|Jugados/).count()) === 0,
+		"a lost kids puzzle should show no stats",
+	);
+	await dialog.getByRole("link", { name: "Otros días" }).click();
+	await states(new Map([[pictures, "No salió"]]));
+	await page.reload();
+	await states(
+		new Map([
+			[pictures, "No salió"],
+			[themed, "Resuelto"],
+		]),
+	);
+	expect(
+		(await statsNow()) === stats,
+		"kids puzzles should leave the stats and the streak as they were",
+	);
+
+	// The number of a kids puzzle opens it in its section, and the other way round nothing does.
+	await open(`/rompecabezas/${words.id}`);
+	await kidsHeading(page, words).waitFor();
+	expect(
+		new URL(page.url()).pathname === `${BASE}/ninos/${words.id}`,
+		`an ordinary link to a kids puzzle should move to its section, got ${page.url()}`,
+	);
+	await expectInKids(page, "after an ordinary link");
+	for (const path of [`/ninos/${puzzle.id}`, "/ninos/nada"]) {
+		await open(path);
+		await page.getByText("Ese rompecabezas no existe").waitFor();
+		await expectInKids(page, `at ${path}`);
+	}
+
+	await daysLink.click();
+	await page
+		.getByRole("banner")
+		.getByRole("link", { name: "Conexiones" })
+		.click();
+	await dailyHeading(page, todayId(today)).waitFor();
+	await expectOutsideKids(page, "after the title");
+	// The other way round: an ordinary win still counts, and only that one.
+	const ordinary = puzzlesFor(today)[0] as Puzzle;
+	await solveAll(page, ordinary);
+	await dialog.getByText("Mejor racha").waitFor();
+	await expectOutsideKids(page, "on an ordinary end screen");
+	const after = JSON.parse((await statsNow()) as string);
+	expect(
+		after.played === 8 && after.won === 7 && after.currentStreak === 4,
+		`an ordinary win should count as always, got ${JSON.stringify(after)}`,
+	);
+	console.log(
+		"✔ kids puzzles are won, lost and shared in their section, and leave the stats and the streak alone",
+	);
+	await page.context().close();
+}
+
+/** What the kids section says on every kind of day, and that the ordinary pages say what they always did. */
+async function kidsEveryDayJourney(browser: Browser) {
+	const { words, pictures, themed, locked, all } = await openKidsSite();
+	const at = (p: Puzzle) => dayOf(p.date);
+	const days: [day: number, shown: Puzzle | null, note: RegExp][] = [
+		[at(words) - 1, null, /^Se abre el jueves 3 de diciembre\.$/],
+		[at(words), words, /^jueves 3 de diciembre$/i],
+		[at(pictures), pictures, /^viernes 4 de diciembre$/i],
+		[at(pictures) + 1, pictures, /^Hoy no hay uno nuevo\. ¡Juega este!$/],
+		[at(themed), themed, /^domingo 6 de diciembre$/i],
+		[at(locked) + 1, locked, /^¡Ya se abrieron todos! Por ahora no hay/],
+		[lastDay + 400, locked, /^¡Ya se abrieron todos! Por ahora no hay/],
+	];
+	await Promise.all(
+		days.map(async ([day, shown, note]) => {
+			const when = `on ${dateOf(day)}`;
+			const { page, open } = await kidsPage(browser, day);
+			await open("/ninos");
+			await page.getByText(note).waitFor();
+			if (shown) {
+				await kidsHeading(page, shown, at(shown) === day).waitFor();
+				await untilCount(
+					page.getByLabel("Tablero").getByRole("button"),
+					16,
+					`the kids board ${when}`,
+				);
+			} else
+				expect(
+					(await page.getByLabel("Tablero").count()) === 0,
+					`no kids puzzle should be open ${when}`,
+				);
+			await expectInKids(page, when);
+
+			await open("/ninos/dias");
+			await page.getByRole("table").waitFor();
+			const linked = await page
+				.locator("main table a")
+				.evaluateAll((links) => links.length);
+			// All four are in December, so there is no other month to go to.
+			for (const step of ["Mes anterior", "Mes siguiente"])
+				expect(
+					await page.getByRole("button", { name: step }).isDisabled(),
+					`${step} should lead to no month without kids puzzles ${when}`,
+				);
+			await open("/ninos/dias?mes=2027-01");
+			await page.getByRole("table", { name: "diciembre de 2026" }).waitFor();
+			expect(
+				linked === all.filter((p) => isOpen(p, day)).length,
+				`the kids calendar should lead to every open puzzle and to no other ${when}, got ${linked}`,
+			);
+
+			await open("/");
+			const [start] = puzzlesFor(day);
+			await (start
+				? dailyHeading(page, start.id)
+				: lockedNotice(page)
+			).waitFor();
+			await expectOutsideKids(page, `on the home page ${when}`);
+			await open("/archivo");
+			await page.getByRole("table").waitFor();
+			await expectArchiveDays(
+				page,
+				playable.filter((p) => isOpen(p, day)),
+				day,
+				`with kids puzzles ${when}`,
+			);
+			await expectOutsideKids(page, `in the archive ${when}`);
+			await page.context().close();
+		}),
+	);
+	// With every ordinary puzzle played, `Aleatorio` picks among all it has: never a kids one, which is still unplayed.
+	const { page, open } = await kidsPage(browser, dayOf(themed.date), {
+		saved: playable.flatMap((p) => savedGame(p, "won")),
+	});
+	await open("/archivo");
+	await page.getByRole("button", { name: "Aleatorio" }).click();
+	await page.waitForURL(/\/rompecabezas\/\d+$/);
+	expect(
+		playable.some(({ id }) => page.url().endsWith(`/${id}`)),
+		"Aleatorio should pick an ordinary puzzle",
+	);
+	await page.context().close();
+	console.log(
+		`✔ ${days.length} kinds of day have one kids puzzle or the latest one, and none on the ordinary pages`,
+	);
+}
+
+/** Before its day a kids puzzle opens from nowhere and no built page holds its words; at midnight it opens by itself. */
+async function kidsLockedJourney(browser: Browser) {
+	const { pages, themed, locked, all } = await openKidsSite();
+	const today = dayOf(KIDS_TODAY);
+	const { page, open } = await kidsPage(browser, today);
+	for (const path of ["ninos", "rompecabezas"])
+		for (const query of ["", "?spa"]) {
+			await open(`/${path}/${locked.id}${query}`);
+			await page.getByText("Se abre el lunes 7 de diciembre.").waitFor();
+			await kidsHeading(page, locked).waitFor();
+			await expectInKids(page, "on a locked puzzle");
+			expect(
+				(await page.getByLabel("Tablero").count()) === 0,
+				"a kids puzzle should show no board before its day",
+			);
+		}
+	const shapes = new Set<string>();
+	for (const path of ["/ninos/", "/ninos/dias/", ...all.map(pathOf)]) {
+		const response = await page.request.get(`${pages.origin}${BASE}${path}`);
+		expect(response.ok(), `${path} should have a page of its own`);
+		const html = await response.text();
+		for (const p of all)
+			for (const text of [
+				...p.words,
+				...p.groups.flatMap(({ category, clue }) => [category, clue]),
+			])
+				expect(!html.includes(text), `${path} should hold no puzzle's text`);
+		if (/\d/.test(path)) shapes.add(html.replace(/\d+/g, "0"));
+	}
+	expect(
+		shapes.size === 2,
+		`the built kids pages should differ in nothing but the number and the font, got ${shapes.size} kinds`,
+	);
+	await page.context().close();
+
+	const before = async (path: string) => {
+		const { page, open } = await kidsPage(browser, today);
+		await page.clock.install({ time: midnightOf(today + 1).getTime() - 4000 });
+		await open(path);
+		return page;
+	};
+	const [own, home, days] = (await Promise.all(
+		[pathOf(locked), "/ninos", "/ninos/dias"].map(before),
+	)) as [Page, Page, Page];
+	await Promise.all([
+		own.getByLabel("Tablero").waitFor(),
+		(async () => {
+			await kidsHeading(home, themed, true).waitFor();
+			await home.getByLabel("Tablero").getByRole("button").first().click();
+			await home
+				.getByText(`¡Ya se abrió el del ${dayName(locked.date)}!`)
+				.waitFor();
+			expect(
+				(await pressed(home.getByLabel("Tablero")).count()) === 1,
+				"midnight should not take the board away from a child",
+			);
+			await home.getByRole("button", { name: "Jugar" }).click();
+			await home.getByText(/^lunes 7 de diciembre$/i).waitFor();
+		})(),
+		(async () => {
+			const day = calendarDay(days, locked.date);
+			await day.waitFor();
+			expect(
+				(await day.getByRole("link").count()) === 0,
+				"a kids day should not open before midnight",
+			);
+			await day.getByRole("link").waitFor();
+		})(),
+	]);
+	for (const page of [own, home, days]) await page.context().close();
+	console.log(
+		"✔ a kids puzzle is locked until midnight, and no built page gives it away",
+	);
+}
+
+/** Everything wrong with how the top bar fits the screen: links cut off, on top of each other or, when it has to be `oneLine`, not on the same line. */
+function barProblems(oneLine: boolean): string[] {
+	const found: string[] = [];
+	if (document.documentElement.scrollWidth > innerWidth)
+		found.push("the page scrolls sideways");
+	const bar = [...document.querySelectorAll("header a")].map((a) =>
+		a.getBoundingClientRect(),
+	);
+	bar.forEach((box, i) => {
+		if (box.left < 0 || box.right > innerWidth)
+			found.push(`link ${i + 1} of the bar leaves the screen`);
+		const next = bar[i + 1];
+		if (!next) return;
+		const sameLine =
+			Math.abs(next.y + next.height / 2 - (box.y + box.height / 2)) <= 3;
+		if (oneLine && !sameLine)
+			found.push(`link ${i + 2} of the bar is on another line`);
+		if (sameLine ? next.left < box.right : next.top < box.bottom)
+			found.push(`link ${i + 2} of the bar covers the one before it`);
+	});
+	return found;
+}
+
+/** The bar and the kids pages fit the narrowest phones, in light and dark. */
+async function kidsLayoutJourney(browser: Browser) {
+	const { words, pictures, themed } = await openKidsSite();
+	const today = dayOf(KIDS_TODAY);
+	const shots: string[] = [];
+	for (const width of [320, PHONE.width])
+		for (const dark of [false, true]) {
+			const { page, open } = await kidsPage(browser, today, {
+				width,
+				dark,
+				saved: [...savedGame(words, "won"), ...savedGame(pictures, "lost")],
+			});
+			for (const [name, path] of [
+				["normal", "/"],
+				["today", "/ninos"],
+				["pictures", "/ninos/dias"],
+				["end", pathOf(words)],
+				["days", "/ninos/dias"],
+			] as const) {
+				await open(path);
+				await (path === "/ninos/dias"
+					? page.getByRole("table")
+					: page.getByLabel("Tablero")
+				).waitFor();
+				if (name === "pictures") {
+					await calendarDay(page, pictures.date).getByRole("link").click();
+					await page.getByRole("dialog").waitFor();
+					await page.getByRole("button", { name: "Ver tablero" }).click();
+				}
+				if (name === "end") await page.getByRole("dialog").waitFor();
+				await page.evaluate(() => document.fonts.ready);
+				const problems = await page.evaluate(barProblems, true);
+				if (name === "days")
+					problems.push(...(await page.evaluate(calendarLayoutProblems)));
+				expect(
+					problems.length === 0,
+					`the ${name} page should fit ${width}px, got ${problems.join("; ")}`,
+				);
+				// The ordinary board has real words on it.
+				if (name === "normal") continue;
+				const shot = `kids-${name}-${width}${dark ? "-dark" : ""}.png`;
+				await page.screenshot({ path: join(EVIDENCE_DIR, shot) });
+				shots.push(shot);
+			}
+			await calendarDay(page, themed.date)
+				.locator(`[data-theme="${themed.theme}"]`)
+				.waitFor();
+			await page.context().close();
+		}
+	// Where the bar has no room for one line: a very narrow screen, and larger text.
+	const tight: [width: number, text: number][] = [
+		[300, 100],
+		[320, 110],
+		[360, 125],
+	];
+	await Promise.all(
+		tight.map(async ([width, text]) => {
+			const { page, open } = await kidsPage(browser, today, { width });
+			for (const path of ["/", "/archivo", "/ninos", "/ninos/dias"]) {
+				await open(path);
+				await page
+					.getByLabel("Tablero")
+					.or(page.getByRole("table"))
+					.first()
+					.waitFor();
+				await page.addStyleTag({ content: `html{font-size:${text}%}` });
+				const problems = await page.evaluate(barProblems, false);
+				expect(
+					problems.length === 0,
+					`${path} should fit ${width}px with text at ${text}%, got ${problems.join("; ")}`,
+				);
+			}
+			await page.context().close();
+		}),
+	);
+	console.log(
+		`✔ the kids section fits 320 and ${PHONE.width}px in light and dark (${shots.length} screenshots, ${EVIDENCE_DIR}/kids-*.png)`,
+	);
+}
+
+/**
+ * On a pictogram puzzle nothing that a player reads or hears calls the tiles
+ * words, and on a text puzzle nothing calls them pictures, in both sections:
+ * the line above the board, the help, the tips and the end screen.
+ */
+async function instructionsJourney(browser: Browser) {
+	const { words, pictures, ordinary } = await openKidsSite();
+	const WORDS = /palabra/i;
+	const PICTURES = /imagen|imágenes|pictograma|dibujo/i;
+	const shots: string[] = [];
+	const visit = async (p: Puzzle, entries: string, inHelp: string) => {
+		const { page, open } = await kidsPage(browser, ORDINARY_DAY);
+		const wrong = p.tiles === "pictogram" ? WORDS : PICTURES;
+		const expectRight = async (where: string) => {
+			const body = page.locator("body");
+			// What is seen, and what a screen reader says: names, states and hidden text.
+			const said = `${await body.innerText()}\n${await body.ariaSnapshot()}`;
+
+			const found = said.split("\n").find((line) => wrong.test(line));
+			expect(
+				!found,
+				`${where} of a ${p.tiles} puzzle in ${pathOf(p)} should not say "${found}"`,
+			);
+		};
+		await open(pathOf(p));
+		await page.getByText(`Forma cuatro grupos de cuatro ${entries}.`).waitFor();
+		const help = page.locator("details");
+		await help.getByText("¿Cómo se juega?").click();
+		await help.getByText(`cuatro ${inHelp}`).first().waitFor();
+		await expectRight("the help");
+		for (const width of [320, PHONE.width]) {
+			await page.setViewportSize({ width, height: PHONE.height });
+			expect(
+				await page.evaluate(
+					() => document.documentElement.scrollWidth <= innerWidth,
+				),
+				`the help should fit ${width}px`,
+			);
+			await page.evaluate(() => document.fonts.ready);
+			const kind = `${isKids(p) ? "kids" : "ordinary"}-${p.tiles}`;
+			const shot = `help-${kind}-${width}.png`;
+			await page.screenshot({
+				path: join(EVIDENCE_DIR, shot),
+				fullPage: true,
+			});
+			shots.push(shot);
+		}
+		for (const left of [2, 1, 0]) {
+			await tipButton(page).click();
+			await untilCount(tipItems(page), 3 - left, "the tips in sight");
+			await sleep(TIP_GUARD_MS);
+		}
+		await tipItems(page)
+			.getByText(new RegExp(`${entries} marcad[ao]s van junt[ao]s`))
+			.waitFor();
+		await expectRight("the tips");
+		await solveAll(page, p);
+		await page.getByRole("dialog").waitFor();
+		await expectRight("the end screen");
+		await page.context().close();
+	};
+	await Promise.all([
+		visit(ordinary.words, "palabras", "palabras"),
+		visit(ordinary.pictures, "pictogramas", "imágenes"),
+		visit(words, "palabras", "palabras"),
+		visit(pictures, "dibujos", "dibujos"),
+	]);
+	console.log(
+		`✔ the instructions talk about words or pictures, as the board does, in both sections (${shots.length} screenshots, ${EVIDENCE_DIR}/help-*.png)`,
+	);
+}
+
+/** After one visit to the ordinary game, the kids section works without a network. */
+async function kidsOfflineJourney(browser: Browser) {
+	const { pages: site, words, pictures, themed } = await openKidsSite();
+	const { pages, context, open } = await phoneOn(browser, site.site);
+	await context.clock.setSystemTime(noonOf(dayOf(KIDS_TODAY)));
+	const first = await open("/");
+	await untilOffline(first);
+	await first.close();
+	pages.network = "down";
+	const page = await open("/ninos");
+	await kidsHeading(page, themed, true).waitFor();
+	await expectInKids(page, "offline");
+	await page.goto(`${pages.origin}${BASE}${pathOf(pictures)}`);
+	await kidsHeading(page, pictures).waitFor();
+	await page.evaluate(() => document.fonts.ready);
+	expect(
+		await page.evaluate(
+			(glyphs) => document.fonts.check('32px "Noto Emoji"', glyphs),
+			pictures.words.join(""),
+		),
+		"a kids puzzle should have its drawings offline",
+	);
+	await solveAll(page, pictures);
+	await page.getByRole("dialog").waitFor();
+	await page.goto(`${pages.origin}${BASE}/rompecabezas/${words.id}`);
+	await kidsHeading(page, words).waitFor();
+	await page.goto(`${pages.origin}${BASE}/ninos/dias`);
+	await calendarDay(page, pictures.date)
+		.getByRole("link", { name: /Resuelto/ })
+		.waitFor();
+	await expectInKids(page, "on the calendar, offline");
+	console.log("✔ the kids section works offline");
+	await context.close();
+	pages.close();
+	site.close();
 }
 
 /** Records a solve and a shuffle to VIDEO_DIR as WebM. */
