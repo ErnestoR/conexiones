@@ -1,0 +1,850 @@
+{
+	"id": 205,
+	"createdAt": "2026-12-25T07:04:18.098Z",
+	"runId": "2026-12-25T06-59-12Z-uuyh",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 2,
+		"acceptedAttempt": 2,
+		"finalScore": 99,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 34592,
+			"cacheReadInputTokens": 11649,
+			"cacheCreationInputTokens": 61076
+		},
+		"costUsd": 1.18281,
+		"latencyMs": 305681
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T06:59:12.275Z",
+			"finishedAt": "2026-12-25T07:01:29.880Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 15813,
+					"cacheReadInputTokens": 3574,
+					"cacheCreationInputTokens": 26235
+				},
+				"costUsd": 0.526863,
+				"latencyMs": 137535,
+				"requestId": "ffe58710-37f1-45ce-9055-b6cf2eb987c0",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Dolores",
+					"Rocío",
+					"Luis",
+					"Querella",
+					"Caridad",
+					"Amparo",
+					"Sudor",
+					"Guerra",
+					"Llovizna",
+					"Auxilio",
+					"Fallo",
+					"Lágrimas",
+					"Careo",
+					"Colirio",
+					"Feo",
+					"Júbilo"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Aparecen en forma de gotas",
+						"mechanic": "Conexión semántica",
+						"words": [
+							"Rocío",
+							"Sudor",
+							"Llovizna",
+							"Colirio"
+						],
+						"explanation": "El rocío amanece en gotas sobre las plantas, el sudor corre en gotas por la frente, la llovizna cae en gotas finas y el colirio se aplica en gotas en los ojos."
+					},
+					{
+						"difficulty": "green",
+						"category": "Vocabulario de abogados",
+						"mechanic": "Significado secundario en el contexto legal",
+						"words": [
+							"Amparo",
+							"Fallo",
+							"Careo",
+							"Querella"
+						],
+						"explanation": "El amparo protege contra actos de la autoridad, el fallo es la decisión del juez, el careo pone frente a frente a dos personas que declaran y la querella es una acusación formal."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Grito de ___",
+						"mechanic": "Completar una expresión",
+						"words": [
+							"Dolores",
+							"Auxilio",
+							"Guerra",
+							"Júbilo"
+						],
+						"explanation": "Grito de Dolores (el de la Independencia de México), grito de auxilio, grito de guerra y grito de júbilo."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Cierran un trío famoso: …, … y ___",
+						"mechanic": "Tercer elemento de una enumeración célebre",
+						"words": [
+							"Lágrimas",
+							"Caridad",
+							"Feo",
+							"Luis"
+						],
+						"explanation": "Sangre, sudor y LÁGRIMAS; fe, esperanza y CARIDAD; el bueno, el malo y el FEO; Hugo, Paco y LUIS."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Nombres de mujer",
+						"words": [
+							"Rocío",
+							"Amparo",
+							"Dolores",
+							"Caridad"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro son nombres de mujer, pero hay uno en cada grupo: elegirlos juntos deja incompletas las cuatro categorías."
+					},
+					{
+						"apparentCategory": "Gotas de agua o del cuerpo",
+						"words": [
+							"Rocío",
+							"Sudor",
+							"Llovizna",
+							"Lágrimas"
+						],
+						"type": "false-group",
+						"explanation": "Las lágrimas también son gotas, pero si se van con este grupo, Colirio se queda sin lugar y el trío famoso pierde a uno de sus cuatro integrantes."
+					},
+					{
+						"apparentCategory": "Ayuda al prójimo",
+						"words": [
+							"Auxilio",
+							"Amparo",
+							"Caridad"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres hablan de ayudar o proteger, pero no hay una cuarta: Auxilio completa un grito, Amparo es un recurso legal y Caridad cierra un trío."
+					},
+					{
+						"apparentCategory": "Enfrentamientos",
+						"words": [
+							"Guerra",
+							"Careo",
+							"Querella"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres sugieren un conflicto entre dos partes, pero falta la cuarta: Guerra completa «grito de ___» y las otras dos son términos legales."
+					},
+					{
+						"apparentCategory": "Penas y alegrías",
+						"words": [
+							"Dolores",
+							"Júbilo",
+							"Lágrimas"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres evocan emociones intensas, pero no existe una cuarta, y Lágrimas pertenece a otro grupo."
+					},
+					{
+						"apparentCategory": "Sangre, sudor y lágrimas",
+						"words": [
+							"Sudor",
+							"Lágrimas"
+						],
+						"type": "red-herring",
+						"explanation": "La frase invita a juntarlas, pero solo Lágrimas cierra el trío; Sudor va en medio y pertenece a las gotas."
+					},
+					{
+						"apparentCategory": "Nombre de mujer o malestares",
+						"words": [
+							"Dolores"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece un nombre o el plural de «dolor», pero hay que leerlo como el pueblo del Grito de Dolores."
+					},
+					{
+						"apparentCategory": "Nombre de mujer, ayuda o término legal",
+						"words": [
+							"Amparo"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser un nombre, un sinónimo de protección o el recurso legal mexicano, que es la lectura correcta."
+					},
+					{
+						"apparentCategory": "Nombre de mujer, ayuda o virtud",
+						"words": [
+							"Caridad"
+						],
+						"type": "ambiguous",
+						"explanation": "Funciona como nombre y como ayuda al necesitado, pero aquí es la última de «fe, esperanza y caridad»."
+					},
+					{
+						"apparentCategory": "Gotas, tristeza o final de una frase célebre",
+						"words": [
+							"Lágrimas"
+						],
+						"type": "ambiguous",
+						"explanation": "Encaja con las gotas y con las emociones, pero su lugar está al final de «sangre, sudor y lágrimas»."
+					},
+					{
+						"apparentCategory": "Nombre de mujer o gotas",
+						"words": [
+							"Rocío"
+						],
+						"type": "ambiguous",
+						"explanation": "Se lee con facilidad como nombre junto a Dolores y Amparo, pero aquí son las gotas que amanecen en las plantas."
+					},
+					{
+						"apparentCategory": "Error o decisión del juez",
+						"words": [
+							"Fallo"
+						],
+						"type": "ambiguous",
+						"explanation": "Suele leerse como un error, pero aquí es la resolución que dicta un juez."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "Los nombres de mujer están repartidos, uno por grupo, así que la primera corazonada nunca lleva a una solución. Lágrimas es la única entrada que cumple dos reglas (gotas y trío), pero el trío solo tiene cuatro candidatas posibles, por lo que su lugar es forzoso. Sudor no puede ocuparlo porque va en medio de la frase, no al final. Las cuatro frases del grupo morado siguen la misma estructura: dos elementos, «y», y la palabra del tablero. «Grito de ___» solo admite de forma natural a sus cuatro entradas. Guerra es la única palabra repetida de rompecabezas anteriores."
+				}
+			},
+			"validation": {
+				"ok": false,
+				"issues": [
+					{
+						"code": "idea-rejected",
+						"difficulty": "blue",
+						"message": "Category \"Grito de ___\" (blue) was turned down by a reviewer (\"Used by another new puzzle\"). Build this group on a different idea."
+					}
+				]
+			},
+			"boardSeed": null,
+			"board": null,
+			"solver": null,
+			"solverOutput": null,
+			"reconciliation": null,
+			"judge": null,
+			"judgeOutput": null,
+			"score": null,
+			"decision": "rejected-structural",
+			"rejectionReasons": [
+				"[idea-rejected] Category \"Grito de ___\" (blue) was turned down by a reviewer (\"Used by another new puzzle\"). Build this group on a different idea."
+			],
+			"feedback": "Your previous puzzle failed deterministic validation and was rejected before any editorial review. Fix every problem below.\n\n- [idea-rejected] Category \"Grito de ___\" (blue) was turned down by a reviewer (\"Used by another new puzzle\"). Build this group on a different idea.\n\nReturn the complete revised puzzle (all 16 entries, four groups, misdirections and validation), not a diff.",
+			"usage": {
+				"inputTokens": 2,
+				"outputTokens": 15813,
+				"cacheReadInputTokens": 3574,
+				"cacheCreationInputTokens": 26235
+			},
+			"costUsd": 0.526863,
+			"latencyMs": 137535
+		},
+		{
+			"attempt": 2,
+			"startedAt": "2026-12-25T07:01:29.904Z",
+			"finishedAt": "2026-12-25T07:04:05.903Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 3,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 7490,
+					"cacheReadInputTokens": 3574,
+					"cacheCreationInputTokens": 32718
+				},
+				"costUsd": 0.412267,
+				"latencyMs": 60754,
+				"requestId": "75547509-cf00-4098-af96-c067dbd3e2f8",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Wilma",
+					"Rocío",
+					"Caridad",
+					"Indulto",
+					"Sudor",
+					"Luis",
+					"Clemencia",
+					"Otis",
+					"Feo",
+					"Piedad",
+					"Gilberto",
+					"Colirio",
+					"Misericordia",
+					"Paulina",
+					"Llovizna",
+					"Lágrimas"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Aparecen en forma de gotas",
+						"mechanic": "Conexión semántica",
+						"words": [
+							"Rocío",
+							"Sudor",
+							"Llovizna",
+							"Colirio"
+						],
+						"explanation": "El rocío amanece en gotas sobre las plantas, el sudor corre en gotas por la frente, la llovizna cae en gotas finas y el colirio se aplica en gotas en los ojos."
+					},
+					{
+						"difficulty": "green",
+						"category": "Lo que suplica un condenado",
+						"mechanic": "Conexión por contexto",
+						"words": [
+							"Clemencia",
+							"Piedad",
+							"Indulto",
+							"Misericordia"
+						],
+						"explanation": "Quien espera un castigo ruega que le tengan clemencia, piedad o misericordia, o que le concedan el indulto. Clemencia y Piedad no están aquí como nombres de mujer."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Huracanes que golpearon México",
+						"mechanic": "Nombres propios con una segunda identidad",
+						"words": [
+							"Gilberto",
+							"Wilma",
+							"Paulina",
+							"Otis"
+						],
+						"explanation": "Parecen personas, pero son huracanes: Gilberto (1988), Paulina (1997), Wilma (2005) y Otis (2023)."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Cierran un trío famoso: …, … y ___",
+						"mechanic": "Tercer elemento de una enumeración célebre",
+						"words": [
+							"Lágrimas",
+							"Caridad",
+							"Feo",
+							"Luis"
+						],
+						"explanation": "Sangre, sudor y LÁGRIMAS; fe, esperanza y CARIDAD; el bueno, el malo y el FEO; Hugo, Paco y LUIS."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Nombres de mujer",
+						"words": [
+							"Rocío",
+							"Caridad",
+							"Clemencia",
+							"Paulina"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro son nombres de mujer, pero hay una en cada grupo: elegirlas juntas deja incompletas las cuatro categorías."
+					},
+					{
+						"apparentCategory": "Virtudes de un alma bondadosa",
+						"words": [
+							"Caridad",
+							"Clemencia",
+							"Piedad",
+							"Misericordia"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro hablan de bondad hacia los demás, pero si Caridad se va con ellas, Indulto se queda sin lugar y el grupo de los tríos pierde a una integrante."
+					},
+					{
+						"apparentCategory": "Gotas de agua o del cuerpo",
+						"words": [
+							"Rocío",
+							"Sudor",
+							"Llovizna",
+							"Lágrimas"
+						],
+						"type": "false-group",
+						"explanation": "Las lágrimas también son gotas, pero si se van con este grupo, Colirio se queda sin lugar y falta un final para los tríos famosos."
+					},
+					{
+						"apparentCategory": "Cantantes por su nombre de pila",
+						"words": [
+							"Rocío",
+							"Luis",
+							"Paulina",
+							"Gilberto"
+						],
+						"type": "false-group",
+						"explanation": "Hacen pensar en Rocío Dúrcal, Luis Miguel, Paulina Rubio y Gilberto Santa Rosa, pero pertenecen a tres grupos distintos."
+					},
+					{
+						"apparentCategory": "Nombres de hombre",
+						"words": [
+							"Gilberto",
+							"Luis",
+							"Otis"
+						],
+						"type": "near-miss",
+						"explanation": "Solo hay tres nombres de hombre: Gilberto y Otis son huracanes, y Luis cierra el trío de los sobrinos del Pato Donald."
+					},
+					{
+						"apparentCategory": "Gotas que mojan la cara",
+						"words": [
+							"Sudor",
+							"Lágrimas",
+							"Colirio"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres pueden escurrir por la cara, pero no hay una cuarta tan clara, y Lágrimas pertenece a los tríos famosos."
+					},
+					{
+						"apparentCategory": "Sangre, sudor y lágrimas",
+						"words": [
+							"Sudor",
+							"Lágrimas"
+						],
+						"type": "red-herring",
+						"explanation": "La frase invita a juntarlas, pero solo Lágrimas cierra el trío; Sudor va en medio y pertenece a las gotas."
+					},
+					{
+						"apparentCategory": "Nombre de mujer o virtud",
+						"words": [
+							"Caridad"
+						],
+						"type": "ambiguous",
+						"explanation": "Funciona como nombre y como virtud cercana a la piedad, pero aquí es la última de «fe, esperanza y caridad»."
+					},
+					{
+						"apparentCategory": "Gotas o final de una frase célebre",
+						"words": [
+							"Lágrimas"
+						],
+						"type": "ambiguous",
+						"explanation": "Encaja con las gotas, pero su lugar está al final de «sangre, sudor y lágrimas»."
+					},
+					{
+						"apparentCategory": "Nombre de mujer o gotas",
+						"words": [
+							"Rocío"
+						],
+						"type": "ambiguous",
+						"explanation": "Se lee con facilidad como nombre junto a Paulina y Caridad, pero aquí son las gotas que amanecen en las plantas."
+					},
+					{
+						"apparentCategory": "Nombre de mujer o súplica",
+						"words": [
+							"Clemencia"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece un nombre más de la lista, pero aquí es lo que se ruega ante un castigo."
+					},
+					{
+						"apparentCategory": "Nombre de mujer, virtud o súplica",
+						"words": [
+							"Piedad"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser un nombre o una virtud como Caridad, pero aquí es el ruego de un condenado."
+					},
+					{
+						"apparentCategory": "Nombre de hombre, cantante o personaje",
+						"words": [
+							"Luis"
+						],
+						"type": "ambiguous",
+						"explanation": "Encaja con Gilberto y Otis como nombre de hombre, pero aquí es el que sigue después de Hugo y Paco."
+					},
+					{
+						"apparentCategory": "Un nombre de mujer cualquiera",
+						"words": [
+							"Wilma"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece el nombre de una persona, pero hay que releerlo como el huracán que azotó Cancún en 2005."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "Se reemplazó por completo el grupo azul rechazado. También se cambió el verde, para retirar Amparo y Fallo, ya usadas en otros rompecabezas nuevos, y alejarse del tema de las leyes. Los nombres propios están repartidos en los cuatro grupos, así que juntarlos por género no lleva a la solución. Caridad cabe entre las virtudes y Lágrimas entre las gotas, pero el grupo morado solo tiene cuatro candidatas posibles, por lo que su lugar es forzoso. Sudor no puede cerrar el trío porque va en medio de la frase. También hubo un huracán Luis, en 1995, pero azotó el Caribe y no México, así que la regla azul se cumple sin excepciones. Ninguna entrada aparece en las listas de palabras usadas."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:204:2",
+			"board": [
+				"Indulto",
+				"Lágrimas",
+				"Caridad",
+				"Llovizna",
+				"Feo",
+				"Luis",
+				"Clemencia",
+				"Gilberto",
+				"Misericordia",
+				"Wilma",
+				"Colirio",
+				"Paulina",
+				"Rocío",
+				"Sudor",
+				"Otis",
+				"Piedad"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 10084,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 749
+				},
+				"costUsd": 0.208091,
+				"latencyMs": 95198,
+				"requestId": "1de76a21-0b4d-4e8b-8813-d74df25462d8",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"GILBERTO",
+							"WILMA",
+							"PAULINA",
+							"OTIS"
+						],
+						"category": "Huracanes que azotaron México",
+						"explanation": "Gilberto (1988), Paulina (1997), Wilma (2005) y Otis (2023) son huracanes históricos que golpearon a México.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"INDULTO",
+							"CLEMENCIA",
+							"MISERICORDIA",
+							"PIEDAD"
+						],
+						"category": "Perdón o compasión ante quien merece castigo",
+						"explanation": "Cosas que se piden o conceden a un condenado o culpable: indulto, clemencia, misericordia, piedad.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"LLOVIZNA",
+							"COLIRIO",
+							"ROCÍO",
+							"SUDOR"
+						],
+						"category": "Se presentan en forma de gotas",
+						"explanation": "La llovizna, el colirio, el rocío y el sudor aparecen o se aplican en gotas.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"LÁGRIMAS",
+							"CARIDAD",
+							"FEO",
+							"LUIS"
+						],
+						"category": "Terceros elementos de tríos famosos",
+						"explanation": "Sangre, sudor y LÁGRIMAS; fe, esperanza y CARIDAD; el bueno, el malo y el FEO; Hugo, Paco y LUIS.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"CARIDAD",
+							"CLEMENCIA",
+							"PIEDAD",
+							"ROCÍO",
+							"PAULINA",
+							"WILMA"
+						],
+						"apparentCategory": "Nombres de mujer",
+						"whyRejected": "Hay seis candidatas y usarlas rompe los grupos de huracanes, gotas y perdón; FEO queda sin grupo."
+					},
+					{
+						"words": [
+							"LÁGRIMAS",
+							"SUDOR",
+							"ROCÍO",
+							"LLOVIZNA",
+							"COLIRIO"
+						],
+						"apparentCategory": "Gotas",
+						"whyRejected": "Son cinco; LÁGRIMAS se necesita como tercer elemento de «sangre, sudor y lágrimas». SUDOR es el segundo, no el último."
+					},
+					{
+						"words": [
+							"CARIDAD",
+							"CLEMENCIA",
+							"MISERICORDIA",
+							"PIEDAD",
+							"INDULTO"
+						],
+						"apparentCategory": "Compasión o perdón",
+						"whyRejected": "Son cinco; CARIDAD cierra «fe, esperanza y caridad»."
+					},
+					{
+						"words": [
+							"LUIS",
+							"GILBERTO",
+							"OTIS",
+							"WILMA",
+							"PAULINA"
+						],
+						"apparentCategory": "Huracanes o nombres de pila",
+						"whyRejected": "Luis también fue un huracán (1995, Caribe), pero se necesita para «Hugo, Paco y Luis»."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "FEO solo encaja en el grupo de los tríos, lo que obliga a sacar LÁGRIMAS, CARIDAD y LUIS de los otros tres grupos, cada uno con cinco candidatos. La solución parece única. Matiz: INDULTO es un acto jurídico y los otros tres de su grupo son actitudes o virtudes, pero todos se piden o conceden. Paulina y Otis son referencias muy mexicanas, quizá menos conocidas en otros países."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "blue",
+						"category": "Huracanes que golpearon México",
+						"solverCategory": "Huracanes que azotaron México",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "green",
+						"category": "Lo que suplica un condenado",
+						"solverCategory": "Perdón o compasión ante quien merece castigo",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Aparecen en forma de gotas",
+						"solverCategory": "Se presentan en forma de gotas",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Cierran un trío famoso: …, … y ___",
+						"solverCategory": "Terceros elementos de tríos famosos",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 99,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 17574,
+				"cacheReadInputTokens": 5628,
+				"cacheCreationInputTokens": 33467
+			},
+			"costUsd": 0.620358,
+			"latencyMs": 155952
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1205,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1374
+					},
+					"costUsd": 0.035589,
+					"latencyMs": 12194,
+					"requestId": "518e4a71-46f7-4059-9008-ac01aa911fa5",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Mojan de a poquito, y sin que nadie tenga que llorar."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Es lo que cualquiera pediría de rodillas frente al verdugo."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Llegaron por mar, y en la costa nadie olvida sus nombres."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "A cada uno le faltan sus dos compañeros, los que se dicen antes."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1205,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1374
+		},
+		"costUsd": 0.035589,
+		"latencyMs": 12194
+	}
+}
