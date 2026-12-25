@@ -1,0 +1,570 @@
+{
+	"id": 202,
+	"createdAt": "2026-12-25T06:54:39.678Z",
+	"runId": "2026-12-25T06-51-59Z-j4v9",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 18528,
+			"cacheReadInputTokens": 8075,
+			"cacheCreationInputTokens": 26920
+		},
+		"costUsd": 0.587559,
+		"latencyMs": 159805
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T06:51:59.817Z",
+			"finishedAt": "2026-12-25T06:54:21.226Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 14037,
+					"cacheReadInputTokens": 3574,
+					"cacheCreationInputTokens": 24843
+				},
+				"costUsd": 0.480207,
+				"latencyMs": 120102,
+				"requestId": "4273425e-b116-4703-8cc1-848152146301",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Lealtad",
+					"Clímax",
+					"Matrimonio",
+					"Réplica",
+					"Rabia",
+					"Magnitud",
+					"Nudo",
+					"Trama",
+					"Simulacro",
+					"Obediencia",
+					"Planteamiento",
+					"Compromiso",
+					"Desenlace",
+					"Bíceps",
+					"Epicentro",
+					"Confianza"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Para hablar de un sismo",
+						"mechanic": "Campo semántico",
+						"words": [
+							"Epicentro",
+							"Réplica",
+							"Magnitud",
+							"Simulacro"
+						],
+						"explanation": "El epicentro indica dónde fue, la magnitud mide su tamaño, la réplica llega después y el simulacro nos prepara para el siguiente."
+					},
+					{
+						"difficulty": "green",
+						"category": "Elementos de una narración",
+						"mechanic": "Campo semántico con un quinto candidato engañoso",
+						"words": [
+							"Planteamiento",
+							"Trama",
+							"Clímax",
+							"Desenlace"
+						],
+						"explanation": "La trama de una historia arranca con el planteamiento, llega a su punto más alto en el clímax y se resuelve en el desenlace. El nudo también cabría, pero hace falta en otro grupo."
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ ciego/a",
+						"mechanic": "Completar la expresión con la palabra que falta después",
+						"words": [
+							"Nudo",
+							"Obediencia",
+							"Confianza",
+							"Lealtad"
+						],
+						"explanation": "Nudo ciego (el que no hay quien desate), obediencia ciega, confianza ciega y lealtad ciega."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Se contraen (cada uno a su manera)",
+						"mechanic": "Un mismo verbo con sentidos distintos",
+						"words": [
+							"Matrimonio",
+							"Compromiso",
+							"Rabia",
+							"Bíceps"
+						],
+						"explanation": "Se contrae matrimonio al casarse, se contrae un compromiso al asumirlo, se contrae la rabia por una mordida y se contrae el bíceps al doblar el brazo."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Valores de una persona",
+						"words": [
+							"Lealtad",
+							"Confianza",
+							"Obediencia",
+							"Compromiso"
+						],
+						"type": "false-group",
+						"explanation": "Parecen cuatro valores perfectos, pero si se van juntos, Nudo se queda sin sus compañeros de «ciego/a» y Matrimonio, Rabia y Bíceps pierden a su cuarto integrante."
+					},
+					{
+						"apparentCategory": "Estructura clásica de un cuento",
+						"words": [
+							"Planteamiento",
+							"Nudo",
+							"Clímax",
+							"Desenlace"
+						],
+						"type": "false-group",
+						"explanation": "Es el esquema que se aprende en la escuela, pero deja fuera a Trama, que no cabe en ningún otro grupo. Nudo debe completar «nudo ciego»."
+					},
+					{
+						"apparentCategory": "Cosas de perros",
+						"words": [
+							"Lealtad",
+							"Obediencia",
+							"Rabia"
+						],
+						"type": "near-miss",
+						"explanation": "La lealtad, el entrenamiento de obediencia y la vacuna contra la rabia hacen pensar en un perro, pero no hay una cuarta palabra canina."
+					},
+					{
+						"apparentCategory": "Cosas que atan",
+						"words": [
+							"Nudo",
+							"Matrimonio",
+							"Compromiso"
+						],
+						"type": "near-miss",
+						"explanation": "Los tres atan, de forma literal o figurada, pero falta un cuarto, como un lazo o una cadena, y pertenecen a dos grupos distintos."
+					},
+					{
+						"apparentCategory": "Narración, ataduras o expresión con «ciego»",
+						"words": [
+							"Nudo"
+						],
+						"type": "ambiguous",
+						"explanation": "Es parte de una historia, algo que se amarra y también la primera mitad de «nudo ciego»."
+					},
+					{
+						"apparentCategory": "Valores, vida en pareja o algo que se contrae",
+						"words": [
+							"Compromiso"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser una virtud, la promesa de casarse o una obligación que se contrae."
+					},
+					{
+						"apparentCategory": "Emociones, perros o enfermedades",
+						"words": [
+							"Rabia"
+						],
+						"type": "ambiguous",
+						"explanation": "Primero se lee como enojo, pero aquí es la enfermedad que se contrae."
+					},
+					{
+						"apparentCategory": "Copias, respuestas o sismos",
+						"words": [
+							"Réplica"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser una copia, una contestación o el temblor que sigue al principal."
+					},
+					{
+						"apparentCategory": "Tejidos, conspiraciones o narraciones",
+						"words": [
+							"Trama"
+						],
+						"type": "ambiguous",
+						"explanation": "Junto a Nudo sugiere hilos y telas, y también puede ser una conspiración, pero aquí es el argumento de una historia."
+					},
+					{
+						"apparentCategory": "Imitaciones de algo real",
+						"words": [
+							"Réplica",
+							"Simulacro"
+						],
+						"type": "red-herring",
+						"explanation": "Las dos pueden ser imitaciones, pero comparten grupo por otra razón: los sismos."
+					},
+					{
+						"apparentCategory": "La vida en pareja",
+						"words": [
+							"Matrimonio",
+							"Compromiso",
+							"Confianza",
+							"Lealtad"
+						],
+						"type": "false-group",
+						"explanation": "Suenan a consejos para recién casados, pero elegirlas desarma a la vez el grupo de «ciego/a» y el de lo que se contrae."
+					},
+					{
+						"apparentCategory": "Partes del cuerpo o gimnasio",
+						"words": [
+							"Bíceps"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece un músculo sin compañía en el tablero. La clave es pensar en lo que hace: se contrae, igual que un matrimonio."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "Se probaron las particiones alternativas. Si Nudo entra en la narración, ninguna de las palabras narrativas completa «___ ciego/a». Si Compromiso se va con los valores, Nudo no tiene dónde quedar, porque no se contrae. Aunque «rabia ciega» pueda sonar posible, ninguna palabra del grupo azul puede ocupar su lugar entre las cosas que se contraen. Bíceps solo funciona con «contraer» y ancla el grupo morado. Las cuatro palabras de los sismos no caben en otro grupo previsto. Ninguna entrada aparece en la lista de palabras ya usadas."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:201:1",
+			"board": [
+				"Réplica",
+				"Clímax",
+				"Rabia",
+				"Epicentro",
+				"Obediencia",
+				"Bíceps",
+				"Desenlace",
+				"Compromiso",
+				"Simulacro",
+				"Trama",
+				"Lealtad",
+				"Nudo",
+				"Magnitud",
+				"Confianza",
+				"Planteamiento",
+				"Matrimonio"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2594,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 765
+				},
+				"costUsd": 0.058419,
+				"latencyMs": 21252,
+				"requestId": "7af62075-a847-4bdf-84e4-3785613d0b60",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"RÉPLICA",
+							"EPICENTRO",
+							"SIMULACRO",
+							"MAGNITUD"
+						],
+						"category": "Sismos",
+						"explanation": "Términos asociados a los temblores y a la cultura sísmica: réplica, epicentro, simulacro y magnitud.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"CLÍMAX",
+							"DESENLACE",
+							"TRAMA",
+							"PLANTEAMIENTO"
+						],
+						"category": "Elementos de una narración",
+						"explanation": "Partes o componentes de la estructura de un relato. NUDO también cabría, pero se necesita en el grupo de DES-.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"RABIA",
+							"BÍCEPS",
+							"COMPROMISO",
+							"MATRIMONIO"
+						],
+						"category": "Cosas que se contraen",
+						"explanation": "Se contrae la rabia (enfermedad), el bíceps (músculo), un compromiso (obligación) y matrimonio.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"OBEDIENCIA",
+							"LEALTAD",
+							"CONFIANZA",
+							"NUDO"
+						],
+						"category": "Forman otra palabra al anteponer DES-",
+						"explanation": "DESOBEDIENCIA, DESLEALTAD, DESCONFIANZA y DESNUDO.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.95,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"PLANTEAMIENTO",
+							"NUDO",
+							"CLÍMAX",
+							"DESENLACE"
+						],
+						"apparentCategory": "Partes de la estructura narrativa",
+						"whyRejected": "Es un grupo válido en sí mismo, pero dejaría a TRAMA sin grupo: no forma sustantivo con DES- ni es algo que se contraiga. NUDO es el único de los cinco que forma DESNUDO."
+					},
+					{
+						"words": [
+							"OBEDIENCIA",
+							"LEALTAD",
+							"CONFIANZA",
+							"COMPROMISO"
+						],
+						"apparentCategory": "Valores o virtudes en una relación",
+						"whyRejected": "Deja RABIA, BÍCEPS y MATRIMONIO sin una cuarta entrada que se contraiga, y sobra un término narrativo."
+					},
+					{
+						"words": [
+							"MATRIMONIO",
+							"COMPROMISO",
+							"LEALTAD",
+							"CONFIANZA"
+						],
+						"apparentCategory": "Vida en pareja",
+						"whyRejected": "Es una asociación temática vaga y deja RABIA y BÍCEPS sin grupo."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Cinco términos narrativos compiten por cuatro lugares; NUDO se resuelve con DES-. En DESNUDO, el prefijo no niega \"nudo\" como en las otras tres: la regla es de formación de palabras, no de antónimos. SIMULACRO es de prevención, no de sismología, pero resulta muy natural en México. DESENLACE ya empieza con DES-, una interferencia leve."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Para hablar de un sismo",
+						"solverCategory": "Sismos",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Elementos de una narración",
+						"solverCategory": "Elementos de una narración",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Se contraen (cada uno a su manera)",
+						"solverCategory": "Cosas que se contraen",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ ciego/a",
+						"solverCategory": "Forman otra palabra al anteponer DES-",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.95,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 16631,
+				"cacheReadInputTokens": 5628,
+				"cacheCreationInputTokens": 25608
+			},
+			"costUsd": 0.538626,
+			"latencyMs": 141354
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1897,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1312
+					},
+					"costUsd": 0.048933,
+					"latencyMs": 18451,
+					"requestId": "ac471bae-89eb-4374-8a64-da087bff5fba",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Las conoce bien quien ha salido a la calle en pijama al sonar la alerta."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Un buen guionista los usa para clavarte en la butaca sin amarrarte."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "A todos les falta la misma palabra, y a ella no le sirven los lentes."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Hay un verbo que les queda a todos, lo mismo en el altar que en el gimnasio."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1897,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1312
+		},
+		"costUsd": 0.048933,
+		"latencyMs": 18451
+	}
+}
