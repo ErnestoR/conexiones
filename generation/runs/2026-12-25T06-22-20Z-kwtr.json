@@ -1,0 +1,110 @@
+{
+	"runId": "2026-12-25T06-22-20Z-kwtr",
+	"pipelineVersion": "1.0.0",
+	"startedAt": "2026-12-25T06:22:20.490Z",
+	"finishedAt": "2026-12-25T06:25:34.502Z",
+	"dryRun": false,
+	"mock": false,
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": {
+			"text": "Christmas as it is lived in Mexico: posadas and their customs, the nativity scene, Christmas Eve dinner, the sweets and drinks of the season, villancicos and other Christmas songs, decorations, presents, films, characters and sayings.",
+			"theme": "navidad",
+			"promptVersion": "v1",
+			"promptSha256": "89e2e62e7fa1550d5d1eb290d902642c0bef008808934f7358f926ab76ba84be"
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"batchSize": 1
+	},
+	"context": {
+		"existingPuzzleCount": 191,
+		"startingId": 196
+	},
+	"results": [
+		{
+			"id": 196,
+			"ok": true,
+			"date": "2026-12-25",
+			"attempts": 1,
+			"score": 88,
+			"status": "linguistically-invalid",
+			"costUsd": 0.695818,
+			"puzzlePath": "puzzles/196.json",
+			"metaPath": "generation/196.meta.json",
+			"rejectionReasons": []
+		}
+	],
+	"failures": [],
+	"totals": {
+		"accepted": 1,
+		"failed": 0,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 21938,
+			"cacheReadInputTokens": 7727,
+			"cacheCreationInputTokens": 31935
+		},
+		"costUsd": 0.695818,
+		"latencyMs": 193861
+	}
+}

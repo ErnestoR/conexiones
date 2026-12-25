@@ -1,0 +1,627 @@
+{
+	"id": 196,
+	"createdAt": "2026-12-25T06:25:34.454Z",
+	"runId": "2026-12-25T06-22-20Z-kwtr",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": {
+			"text": "Christmas as it is lived in Mexico: posadas and their customs, the nativity scene, Christmas Eve dinner, the sweets and drinks of the season, villancicos and other Christmas songs, decorations, presents, films, characters and sayings.",
+			"theme": "navidad",
+			"promptVersion": "v1",
+			"promptSha256": "89e2e62e7fa1550d5d1eb290d902642c0bef008808934f7358f926ab76ba84be"
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 88,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 21938,
+			"cacheReadInputTokens": 7727,
+			"cacheCreationInputTokens": 31935
+		},
+		"costUsd": 0.695818,
+		"latencyMs": 193861
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T06:22:20.541Z",
+			"finishedAt": "2026-12-25T06:25:22.567Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 17039,
+					"cacheReadInputTokens": 1058,
+					"cacheCreationInputTokens": 23816
+				},
+				"costUsd": 0.531528,
+				"latencyMs": 149864,
+				"requestId": "9c12e1da-5836-4fdc-868f-6a5213447d21",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Romero",
+					"Pico",
+					"Extraño",
+					"Rajas",
+					"Virgen",
+					"Milagro",
+					"Piña",
+					"Pata",
+					"Verde",
+					"Misa",
+					"Oro",
+					"Prometido",
+					"Cresta",
+					"Pobre",
+					"Mole",
+					"Beben"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Así se pide un tamal: «uno de ___»",
+						"mechanic": "Conexión semántica: sabores de un platillo de temporada",
+						"words": [
+							"Rajas",
+							"Mole",
+							"Verde",
+							"Piña"
+						],
+						"explanation": "Son cuatro sabores clásicos de la tamalera en posadas y Nochebuena: de rajas, de mole, de verde y, para quien lo quiere dulce, de piña."
+					},
+					{
+						"difficulty": "green",
+						"category": "En la letra de «Los peces en el río»",
+						"mechanic": "Referencia cultural: palabras de un villancico",
+						"words": [
+							"Beben",
+							"Virgen",
+							"Romero",
+							"Oro"
+						],
+						"explanation": "El villancico canta «pero mira cómo beben», «la Virgen se está peinando», «los cabellos son de oro» y «el romero floreciendo»."
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ de gallo",
+						"mechanic": "Completar una expresión común",
+						"words": [
+							"Misa",
+							"Pico",
+							"Pata",
+							"Cresta"
+						],
+						"explanation": "Misa de gallo (la de Nochebuena), pico de gallo (la salsa o la fruta con chile), pata de gallo (el estampado de tela o la arruga junto al ojo) y cresta de gallo (la del ave y también una flor)."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Falta el resto del título: películas navideñas",
+						"mechanic": "Palabras sueltas que se reinterpretan como parte de un título",
+						"words": [
+							"Pobre",
+							"Extraño",
+							"Milagro",
+							"Prometido"
+						],
+						"explanation": "Mi pobre angelito, El extraño mundo de Jack, Milagro en la calle 34 y El regalo prometido, con los títulos que llevan en México."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Partes de un ave",
+						"words": [
+							"Pico",
+							"Pata",
+							"Cresta"
+						],
+						"type": "near-miss",
+						"explanation": "Parece que falta un ala, una pluma o una cola, pero no están en el tablero. La cuarta es Misa, y solo aparece al pasar de la anatomía a la expresión «de gallo»."
+					},
+					{
+						"apparentCategory": "Palabras de la fe",
+						"words": [
+							"Virgen",
+							"Misa",
+							"Milagro"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres suenan a iglesia, pero pertenecen a tres grupos distintos: el villancico, «de gallo» y las películas. Ninguna otra entrada es un término religioso claro, y juntarlas deja incompletos esos tres grupos."
+					},
+					{
+						"apparentCategory": "Verbos conjugados",
+						"words": [
+							"Beben",
+							"Rajas",
+							"Extraño",
+							"Oro"
+						],
+						"type": "false-group",
+						"explanation": "Ellos beben, tú rajas, yo extraño y yo oro (de orar) forman un grupo defendible, e incluso Pico podría entrar. Elegirlo deja a los tamales con solo tres sabores (mole, verde y piña) y a las películas con solo tres títulos, sin reemplazo posible."
+					},
+					{
+						"apparentCategory": "Ingredientes de la cocina navideña",
+						"words": [
+							"Rajas",
+							"Mole",
+							"Piña",
+							"Romero"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro caben en una cocina, pero no existe el clásico tamal de romero. Si Romero entra, Verde se queda sin grupo y al villancico le falta una palabra."
+					},
+					{
+						"apparentCategory": "Regalos de los Reyes o colores de la decoración",
+						"words": [
+							"Oro"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser el regalo de un Rey Mago, un color de adorno junto a Verde o el verbo orar. Su lugar es el villancico, donde los cabellos son de oro."
+					},
+					{
+						"apparentCategory": "Partes de la piñata",
+						"words": [
+							"Pico"
+						],
+						"type": "ambiguous",
+						"explanation": "En Navidad hace pensar en los siete picos de la piñata; también es parte de un ave y el verbo picar. Aquí completa «pico de gallo»."
+					},
+					{
+						"apparentCategory": "Hierbas y guisos de la cena",
+						"words": [
+							"Romero"
+						],
+						"type": "ambiguous",
+						"explanation": "Recuerda a los romeritos con mole y a la hierba que perfuma la cena, y también es apellido. Aquí es la planta que florece en el villancico."
+					},
+					{
+						"apparentCategory": "Colores navideños",
+						"words": [
+							"Verde"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece el color del árbol y busca pareja en Oro, pero no hay más colores en el tablero. Es el tamal de verde."
+					},
+					{
+						"apparentCategory": "Adornos del árbol y la corona",
+						"words": [
+							"Piña"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser la piña de pino que se usa como adorno, pero aquí es la fruta del tamal dulce."
+					},
+					{
+						"apparentCategory": "San José y la Virgen",
+						"words": [
+							"Prometido",
+							"Virgen"
+						],
+						"type": "red-herring",
+						"explanation": "Prometido parece describir a José, el novio de María, y pide ir junto a Virgen. No hay más personajes del nacimiento que completen esa idea: Prometido va en un título de película y Virgen en el villancico."
+					},
+					{
+						"apparentCategory": "Verbo de nostalgia: «te extraño»",
+						"words": [
+							"Extraño"
+						],
+						"type": "reinterpretation",
+						"explanation": "Se lee primero como verbo o como sinónimo de desconocido. Hay que leerlo como adjetivo dentro de un título: El extraño mundo de Jack."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "Se probó cada palabra contra las cuatro categorías y no se encontró ningún intercambio válido entre grupos. Rajas, Mole, Verde y Piña son las únicas que nombran un sabor habitual de tamal; solo Misa, Pico, Pata y Cresta forman una expresión con «de gallo»; las cuatro del villancico están en sus versos más conocidos, y las cuatro restantes solo se unen por los títulos de películas usados en México. Los falsos grupos de verbos y de cocina siempre dejan un grupo con tres palabras. Se reutilizan solo dos palabras de rompecabezas anteriores: Pico y Pata."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:196:1",
+			"board": [
+				"Pata",
+				"Piña",
+				"Milagro",
+				"Rajas",
+				"Romero",
+				"Mole",
+				"Pobre",
+				"Verde",
+				"Extraño",
+				"Misa",
+				"Virgen",
+				"Beben",
+				"Pico",
+				"Oro",
+				"Prometido",
+				"Cresta"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2204,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 753
+				},
+				"costUsd": 0.050523,
+				"latencyMs": 18316,
+				"requestId": "c5d36014-4b62-47f4-b617-9b225b5f937e",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"RAJAS",
+							"MOLE",
+							"VERDE",
+							"PIÑA"
+						],
+						"category": "Sabores de tamal",
+						"explanation": "Tamales de rajas, de mole, verdes (de salsa verde) y de piña (dulces), comunes en México en temporada navideña.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"PATA",
+							"MISA",
+							"PICO",
+							"CRESTA"
+						],
+						"category": "___ de gallo",
+						"explanation": "Pata de gallo, misa de gallo, pico de gallo y cresta de gallo.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"VIRGEN",
+							"BEBEN",
+							"ROMERO",
+							"ORO"
+						],
+						"category": "Palabras del villancico «Los peces en el río»",
+						"explanation": "La letra dice que la Virgen se está peinando, que sus cabellos son de oro, que el romero florece y que los peces beben.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"MILAGRO",
+							"POBRE",
+							"EXTRAÑO",
+							"PROMETIDO"
+						],
+						"category": "Palabras en títulos de películas navideñas (Latinoamérica)",
+						"explanation": "«Milagro en la calle 34», «Mi pobre angelito», «El extraño mundo de Jack» y «El regalo prometido».",
+						"confidence": 0.94,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.95,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"VIRGEN",
+							"MISA",
+							"MILAGRO",
+							"ROMERO"
+						],
+						"apparentCategory": "Religión católica",
+						"whyRejected": "MISA se necesita para «de gallo» y MILAGRO para las películas; además, ROMERO solo encaja como peregrino o por san Óscar Romero."
+					},
+					{
+						"words": [
+							"ROMERO",
+							"MOLE",
+							"RAJAS",
+							"PIÑA"
+						],
+						"apparentCategory": "Ingredientes o comida",
+						"whyRejected": "Categoría demasiado amplia; ROMERO no es sabor de tamal y dejaría VERDE sin grupo."
+					},
+					{
+						"words": [
+							"PATA",
+							"PICO",
+							"CRESTA"
+						],
+						"apparentCategory": "Partes de un ave",
+						"whyRejected": "Falta una cuarta parte; con MISA la regla exacta es «___ de gallo»."
+					},
+					{
+						"words": [
+							"VERDE",
+							"ORO"
+						],
+						"apparentCategory": "Colores de Navidad",
+						"whyRejected": "Solo hay dos entradas claras."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"CRESTA"
+						],
+						"reason": "«Cresta de gallo» es correcta (parte del ave y nombre de una planta), pero menos fija como expresión que las otras tres."
+					}
+				],
+				"invalidCategories": [],
+				"notes": "El grupo de películas depende de los títulos latinoamericanos: «Mi pobre angelito» y «El regalo prometido» tienen otros títulos en España. «Tamal verde» no lleva «de», pero la categoría de sabores o tipos sigue siendo coherente. No encontré otra partición completa defendible."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Así se pide un tamal: «uno de ___»",
+						"solverCategory": "Sabores de tamal",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ de gallo",
+						"solverCategory": "___ de gallo",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "green",
+						"category": "En la letra de «Los peces en el río»",
+						"solverCategory": "Palabras del villancico «Los peces en el río»",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Falta el resto del título: películas navideñas",
+						"solverCategory": "Palabras en títulos de películas navideñas (Latinoamérica)",
+						"solverConfidence": 0.94,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "blue",
+						"words": [
+							"CRESTA"
+						],
+						"reason": "«Cresta de gallo» es correcta (parte del ave y nombre de una planta), pero menos fija como expresión que las otras tres."
+					}
+				],
+				"solverConfidence": 0.95,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1523,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 6090
+				},
+				"costUsd": 0.079622,
+				"latencyMs": 13796,
+				"requestId": "04a903dc-7252-468e-91fd-51df2740cbc1",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 95,
+					"misdirectionQuality": 77,
+					"categoryOriginality": 79,
+					"difficultyProgression": 79,
+					"vocabularyAccessibility": 96
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "All four groups are valid and the partition is unique; no replacement is required.\n\nFacts:\n- Yellow: «uno de rajas / mole / verde / piña» is how tamales are really ordered in Mexico.\n- Green: «Beben», «Virgen», «Oro» and «Romero» all appear in the best-known verses of «Los peces en el río».\n- Purple: «Mi pobre angelito», «El extraño mundo de Jack», «Milagro en la calle 34» and «El regalo prometido» are the titles used in Mexico.\n- Blue: the solver's note on «Cresta» is not a defect. «Cresta de gallo» is correct and natural, both for the bird's crest and for the flower, though it is the most literal and least fixed of the four.\n\nMisdirection: the best decoys are «Pico / Pata / Cresta» (bird parts, with «Misa» as the surprise fourth), «Virgen / Misa / Milagro» (faith, spread over three groups) and «Rajas / Mole / Piña / Romero» (kitchen). The verb group «Beben / Rajas / Extraño / Oro» is weaker, because few players will read «Oro» as a form of orar.\n\nOptional improvements if revised:\n1. The puzzle runs slightly soft for the hard tier: the blind solver finished it at 0.95 confidence. Blue and purple both ask the player to complete a phrase or title, and green also uses fragments of a text. A true structural mechanic (hidden word, accent change, anagram) in blue or purple would add variety and raise the ceiling.\n2. In blue only «Misa» belongs to Christmas, so the link to the subject is thin. The bird trio also points straight at «gallo». Keep the trio if the group stays, since it is the main decoy.\n3. Any new word must be retested against the tamal flavors, the villancico lyrics and the film titles, to protect the current uniqueness."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 77,
+					"categoryOriginality": 79,
+					"difficultyProgression": 79,
+					"vocabularyAccessibility": 96
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 88,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 20766,
+				"cacheReadInputTokens": 5280,
+				"cacheCreationInputTokens": 30659
+			},
+			"costUsd": 0.661673,
+			"latencyMs": 181976
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1172,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1276
+					},
+					"costUsd": 0.034145,
+					"latencyMs": 11885,
+					"requestId": "ecbe1010-8643-4c3f-80c3-d7bc1aa6a6eb",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "¿Con cuál te quedas cuando destapan la vaporera?"
+					},
+					{
+						"difficulty": "green",
+						"clue": "A coro y con pandereta, todas caben en el mismo villancico."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Se completan con alguien que madruga y despierta a todo el rancho."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Son pedacitos de algo que se ve en el sillón, con cobija y palomitas."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1172,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1276
+		},
+		"costUsd": 0.034145,
+		"latencyMs": 11885
+	}
+}
