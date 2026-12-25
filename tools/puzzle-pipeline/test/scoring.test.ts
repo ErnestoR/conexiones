@@ -8,10 +8,13 @@ import {
 } from "../src/evaluation/scoring.js";
 import { buildEditorialFeedback } from "../src/generation/feedback.js";
 import {
+	fixtureVariant,
 	SAMPLE_JUDGE_OUTPUT_APPROVE,
+	SAMPLE_PICTOGRAM_ARCHITECT_OUTPUT,
 	SAMPLE_SOLVER_OUTPUT_EXACT,
 } from "../src/provider/fixtures.js";
 import type { JudgeOutput } from "../src/schema/judge.js";
+import type { TileKind } from "../src/schema/puzzle.js";
 import { shuffleBoard } from "../src/shuffle.js";
 import {
 	cloneCandidate,
@@ -20,7 +23,6 @@ import {
 	pick,
 	solverGroup,
 	solverReport,
-	upper,
 } from "./helpers.js";
 
 const candidate = cloneCandidate();
@@ -144,33 +146,86 @@ describe("scoreCandidate", () => {
 		}
 	});
 
-	it("ignores a second solution of the judge that is the intended one or no complete split", () => {
-		const intended = [purple, blue, green, yellow].map((words) =>
-			upper(words).reverse(),
-		);
-		const other = alternativeSolver.solution.map(({ words }) => words);
-		const judge = (...listed: string[][][]): JudgeOutput => ({
-			...SAMPLE_JUDGE_OUTPUT_APPROVE,
-			alternativeSolutionConfirmed: true,
-			confirmedAlternativeSolutions: listed.map((groups) => ({
-				groups,
-				explanation: "",
-			})),
+	/** The verdict on the sample that the solver solved whole, when the judge confirms these solutions. */
+	function listing(tiles: TileKind, ...listed: string[][][]) {
+		const { candidate, solver } = fixtureVariant(0, tiles);
+		return scoreCandidate({
+			candidate,
+			solver,
+			reconciliation: reconcile(candidate.groups, candidate.words, solver),
+			judge: {
+				...SAMPLE_JUDGE_OUTPUT_APPROVE,
+				alternativeSolutionConfirmed: true,
+				confirmedAlternativeSolutions: listed.map((groups) => ({
+					groups,
+					explanation: "Otra",
+				})),
+			},
+			config: baseConfig,
 		});
+	}
+	const plain = (word: string) =>
+		word.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+	const nameOf = (glyph: string) =>
+		SAMPLE_PICTOGRAM_ARCHITECT_OUTPUT.labels?.find(
+			(entry) => entry.glyph === glyph,
+		)?.label ?? glyph;
+
+	it.each<[string, TileKind, (entry: string) => string]>([
+		["as it is", "text", (word) => word],
+		["in uppercase", "text", (word) => word.toLocaleUpperCase("es-MX")],
+		["without accents", "text", plain],
+		["the glyph", "pictogram", (glyph) => glyph],
+		["with a selector", "pictogram", (glyph) => `${glyph}\ufe0f`],
+		["the name", "pictogram", nameOf],
+		["the name without accents", "pictogram", (glyph) => plain(nameOf(glyph))],
+		["glyph and name", "pictogram", (glyph) => `${glyph} ${nameOf(glyph)}`],
+	])(
+		"tells a second solution of the judge from the intended one, each entry %s (%s)",
+		(_, tiles, spell) => {
+			const intended = fixtureVariant(0, tiles).candidate.groups.map(
+				({ words }) => words,
+			) as [string[], string[], string[], string[]];
+			const [first, second, ...rest] = intended;
+			const other = [
+				[...first.slice(0, 3), second[3] as string],
+				[...second.slice(0, 3), first[3] as string],
+				...rest,
+			];
+			const spelled = (groups: string[][]) =>
+				groups.map((words) => words.map(spell));
+
+			const same = listing(tiles, spelled([...intended].reverse()));
+			expect(same.hardRejects).toEqual([]);
+			expect(same.dimensions.solutionUniqueness).toBe(100);
+			expect(same.accepted).toBe(true);
+
+			// A real one next to it counts, once, and in the board's spelling.
+			const result = listing(
+				tiles,
+				spelled(intended),
+				spelled(other),
+				[...other].reverse(),
+			);
+			expect(result.accepted).toBe(false);
+			expect(result.hardRejects).toEqual([
+				{
+					code: "alternative-complete-solution",
+					detail: `The judge found a second solution. Otra: ${other.map((words) => `[${words.join(", ")}]`).join(" | ")}`,
+				},
+			]);
+		},
+	);
+
+	it("believes the judge when what it lists cannot be matched to the board", () => {
 		for (const groups of [
-			intended,
-			other.slice(0, 2),
-			[...other.slice(0, 3), [...purple.slice(0, 3), "Ajeno"]],
+			[yellow, green, blue, [...purple.slice(0, 3), "Ajeno"]],
+			[yellow, green],
 		]) {
-			const result = score({ judge: judge(groups) });
-			expect(result.hardRejects).toEqual([]);
-			expect(result.dimensions.solutionUniqueness).toBe(100);
-			expect(result.accepted).toBe(true);
+			const result = listing("text", groups);
+			expect(result.accepted).toBe(false);
+			expect(result.hardRejects).toHaveLength(1);
 		}
-		// A real one next to it counts, and once.
-		const result = score({ judge: judge(intended, other, other) });
-		expect(result.hardRejects).toHaveLength(1);
-		expect(result.hardRejects[0]?.detail).toContain(other[0]?.join(", "));
 	});
 
 	it("tells the retry the judge's second solution also when the solver proposed another", () => {

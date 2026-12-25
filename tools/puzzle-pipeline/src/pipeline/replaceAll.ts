@@ -189,6 +189,7 @@ export async function runReplaceAll(
 		replaced: true,
 		message: [
 			`Replaced ${oldIds} with ${countPuzzles(batch.lines.length)} (${formatIdList(batch.lines.map((line) => line.id))}).`,
+			"Before you undo it, commit or move any newer puzzles: the undo also deletes those that are not committed.",
 			`To undo before publishing, from the repo root: ${UNDO_SWAP}`,
 		].join("\n"),
 	};

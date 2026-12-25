@@ -9,9 +9,9 @@ import {
 import { type ArchitectOutput, GROUP_COUNT } from "../schema/puzzle.js";
 import type { SolverOutput } from "../schema/solver.js";
 import { countDecoys } from "./decoys.js";
+import { entryFinder } from "./entries.js";
 import {
 	canonicalPartitionKey,
-	isValidPartition,
 	type ReconciliationResult,
 } from "./reconcile.js";
 
@@ -69,33 +69,37 @@ type AlternativeInput = Pick<
 >;
 
 /**
- * The second solutions that the judge lists and the solver did not propose.
- * One that is not a complete split of the board, or is the intended solution
- * again, is left out.
+ * The second solutions that the judge lists and the solver did not propose, in
+ * the board's spelling where an entry can be told. Only the intended solution
+ * is left out: a list with an entry that is not on the board, or without all
+ * of them, is a careless answer and still the judge's word.
  */
 function judgeOnlyAlternatives({
 	candidate,
 	reconciliation,
 	judge,
 }: AlternativeInput): JudgeOutput["confirmedAlternativeSolutions"] {
-	const intended = candidate.groups.map((group) => group.words);
+	const find = entryFinder(candidate);
 	const known = new Set([
-		canonicalPartitionKey(intended),
+		canonicalPartitionKey(candidate.groups.map((group) => group.words)),
 		...reconciliation.alternativeSolutions.map((entry) => entry.partitionKey),
 	]);
-	return (judge?.confirmedAlternativeSolutions ?? []).filter(({ groups }) => {
-		const key = canonicalPartitionKey(groups);
-		if (!isValidPartition(groups, intended.flat()) || known.has(key)) {
-			return false;
-		}
-		known.add(key);
-		return true;
-	});
+	return (judge?.confirmedAlternativeSolutions ?? [])
+		.map(({ explanation, groups }) => ({
+			explanation,
+			groups: groups.map((words) => words.map((word) => find(word) ?? word)),
+		}))
+		.filter(({ groups }) => {
+			const key = canonicalPartitionKey(groups);
+			const isNew = !known.has(key);
+			known.add(key);
+			return isNew;
+		});
 }
 
 /**
  * Whether the puzzle has a second solution. The judge's word counts also when
- * the solver proposed none, unless every solution that it lists is no second one.
+ * the solver proposed none, unless all that it lists is the intended solution.
  */
 export function isAlternativeConfirmed(input: AlternativeInput): boolean {
 	const { reconciliation, judge, config } = input;

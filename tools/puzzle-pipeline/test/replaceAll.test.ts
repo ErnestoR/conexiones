@@ -223,6 +223,7 @@ describe("runReplaceAll", () => {
 		expect(result.message).toContain(
 			"Replaced 4 puzzles (001-004) with 2 puzzles (001-002).",
 		);
+		expect(result.message).toContain("commit or move any newer puzzles");
 
 		const after = await publishedFiles(dirs);
 		expect(Object.keys(after.puzzles)).toEqual([
