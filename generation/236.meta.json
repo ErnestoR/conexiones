@@ -1,0 +1,675 @@
+{
+	"id": 236,
+	"createdAt": "2026-12-25T07:14:26.976Z",
+	"runId": "2026-12-25T07-11-40Z-149q",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 87.3,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 19333,
+			"cacheReadInputTokens": 10243,
+			"cacheCreationInputTokens": 46607
+		},
+		"costUsd": 0.761597,
+		"latencyMs": 166848
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T07:11:40.068Z",
+			"finishedAt": "2026-12-25T07:14:09.871Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 14057,
+					"cacheReadInputTokens": 3574,
+					"cacheCreationInputTokens": 38855
+				},
+				"costUsd": 0.592703,
+				"latencyMs": 121808,
+				"requestId": "559a68c5-8259-4556-933f-9ac383e4f4e4",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Camote",
+					"Sangre",
+					"Alegría",
+					"Nuclear",
+					"Lágrimas",
+					"Muégano",
+					"Orgullo",
+					"Júbilo",
+					"Política",
+					"Dicha",
+					"Miel",
+					"Saliva",
+					"Gozo",
+					"Píldora",
+					"Burrón",
+					"Bilis"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Sinónimos de felicidad",
+						"mechanic": "Conexión semántica con sustantivos que tienen otra lectura",
+						"words": [
+							"Alegría",
+							"Júbilo",
+							"Gozo",
+							"Dicha"
+						],
+						"explanation": "Las cuatro palabras nombran la felicidad. «Alegría» también es un dulce de amaranto, «dicha» puede leerse como participio de «decir» y «gozo» como forma del verbo «gozar»."
+					},
+					{
+						"difficulty": "green",
+						"category": "Derramar ___",
+						"mechanic": "Palabras que completan una expresión común",
+						"words": [
+							"Lágrimas",
+							"Sangre",
+							"Bilis",
+							"Miel"
+						],
+						"explanation": "Se derraman lágrimas al llorar, sangre al herirse, bilis al hacer un coraje y miel cuando alguien anda muy cariñoso."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Se tragan, pero no por hambre",
+						"mechanic": "Expresiones idiomáticas con un mismo verbo",
+						"words": [
+							"Saliva",
+							"Orgullo",
+							"Píldora",
+							"Camote"
+						],
+						"explanation": "Tragas saliva por nervios, te tragas el orgullo al ceder, te tragas la píldora cuando te crees un engaño y andas tragando camote cuando estás distraído."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Familia ___",
+						"mechanic": "Palabra oculta en común, con referencias culturales y sentidos inesperados",
+						"words": [
+							"Muégano",
+							"Burrón",
+							"Nuclear",
+							"Política"
+						],
+						"explanation": "La familia muégano siempre anda pegada, «La familia Burrón» es la historieta de Gabriel Vargas, la nuclear la forman padres e hijos, y la política es la de tu pareja."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Dulces típicos mexicanos",
+						"words": [
+							"Camote",
+							"Alegría",
+							"Muégano"
+						],
+						"type": "near-miss",
+						"explanation": "Los tres son dulces tradicionales, pero no hay un cuarto. «Miel» tienta por su sabor, aunque no es un dulce típico. Cada uno pertenece a un grupo distinto."
+					},
+					{
+						"apparentCategory": "Tipos de parentesco",
+						"words": [
+							"Sangre",
+							"Política",
+							"Nuclear"
+						],
+						"type": "near-miss",
+						"explanation": "Se habla de familia de sangre, política y nuclear, pero falta una cuarta, como «adoptiva». Además, «sangre» necesita la palabra «de» y pertenece a lo que se derrama."
+					},
+					{
+						"apparentCategory": "Fluidos del cuerpo",
+						"words": [
+							"Saliva",
+							"Lágrimas",
+							"Bilis",
+							"Sangre"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro son fluidos corporales, pero juntarlos deja a «Miel» sin grupo. «Saliva» va con lo que se traga."
+					},
+					{
+						"apparentCategory": "Lo que te tragas para aguantarte",
+						"words": [
+							"Saliva",
+							"Orgullo",
+							"Lágrimas",
+							"Bilis"
+						],
+						"type": "false-group",
+						"explanation": "Todo esto se puede tragar, pero si se eligen estas cuatro, «Píldora» y «Camote» se quedan sin lugar, porque no se derraman."
+					},
+					{
+						"apparentCategory": "Sentimientos agradables",
+						"words": [
+							"Alegría",
+							"Júbilo",
+							"Gozo",
+							"Orgullo"
+						],
+						"type": "false-group",
+						"explanation": "«Orgullo» también es un sentimiento, pero no es sinónimo de felicidad, y elegirlo deja sola a «Dicha»."
+					},
+					{
+						"apparentCategory": "Dulce de amaranto o sentimiento",
+						"words": [
+							"Alegría"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ir con los dulces típicos o con los sinónimos de felicidad."
+					},
+					{
+						"apparentCategory": "Dulce poblano o frase hecha",
+						"words": [
+							"Camote"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece un dulce o un alimento, pero aquí completa la expresión «tragar camote»."
+					},
+					{
+						"apparentCategory": "Se derraman o se tragan",
+						"words": [
+							"Lágrimas"
+						],
+						"type": "ambiguous",
+						"explanation": "Las lágrimas se derraman y también se tragan. Solo caben en el primer grupo, que de otro modo quedaría incompleto."
+					},
+					{
+						"apparentCategory": "Se derrama, se traga o es un fluido",
+						"words": [
+							"Bilis"
+						],
+						"type": "ambiguous",
+						"explanation": "Se puede tragar o derramar, y además es un fluido del cuerpo. La solución la necesita entre lo que se derrama."
+					},
+					{
+						"apparentCategory": "Sentimiento o frase hecha",
+						"words": [
+							"Orgullo"
+						],
+						"type": "ambiguous",
+						"explanation": "Se lee primero como un sentimiento, pero aquí es algo que uno se traga para ceder."
+					},
+					{
+						"apparentCategory": "Un burro muy grande",
+						"words": [
+							"Burrón"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece un aumentativo de «burro», pero es el apellido de la familia más famosa de la historieta mexicana."
+					},
+					{
+						"apparentCategory": "Temas de noticiero",
+						"words": [
+							"Nuclear",
+							"Política"
+						],
+						"type": "red-herring",
+						"explanation": "Juntas hacen pensar en energía, tratados y gobiernos, cuando en realidad describen tipos de familia."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "Los dulces típicos se reparten entre tres grupos y los fluidos del cuerpo entre dos. «Lágrimas» y «Bilis» también se tragan, pero «Píldora», «Camote» y «Orgullo» no se derraman, y «derramar saliva» no es una frase hecha, así que el reparto queda forzado. «Orgullo» no es sinónimo de felicidad y ninguna de las cuatro palabras del grupo amarillo cabe en otro. «Burrón» y «Muégano» solo encajan con «familia». Se reutilizan dos palabras de rompecabezas anteriores: «Sangre» y «Miel»."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:206:1",
+			"board": [
+				"Sangre",
+				"Bilis",
+				"Orgullo",
+				"Píldora",
+				"Muégano",
+				"Dicha",
+				"Miel",
+				"Gozo",
+				"Saliva",
+				"Camote",
+				"Lágrimas",
+				"Política",
+				"Burrón",
+				"Alegría",
+				"Nuclear",
+				"Júbilo"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2221,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 751
+				},
+				"costUsd": 0.050847,
+				"latencyMs": 17030,
+				"requestId": "32167f25-9c59-409e-b4b7-945c3386987d",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"DICHA",
+							"GOZO",
+							"ALEGRÍA",
+							"JÚBILO"
+						],
+						"category": "Sinónimos de felicidad",
+						"explanation": "Los cuatro son sustantivos que nombran un sentimiento de felicidad o contento intenso.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"MUÉGANO",
+							"POLÍTICA",
+							"BURRÓN",
+							"NUCLEAR"
+						],
+						"category": "Familia ___",
+						"explanation": "Familia muégano (muy unida), familia política (parientes del cónyuge), La familia Burrón (historieta mexicana) y familia nuclear.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"ORGULLO",
+							"PÍLDORA",
+							"SALIVA",
+							"CAMOTE"
+						],
+						"category": "Cosas que se tragan (tragar / tragarse ___)",
+						"explanation": "Tragarse el orgullo, tragarse la píldora (creer un engaño), tragar saliva y tragar camote (callar o disimular por nervios, en México).",
+						"confidence": 0.88,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"SANGRE",
+							"BILIS",
+							"MIEL",
+							"LÁGRIMAS"
+						],
+						"category": "Cosas que se derraman (derramar ___)",
+						"explanation": "Derramar sangre, derramar bilis (enojarse mucho), derramar miel (estar muy enamorado o ser muy cursi) y derramar lágrimas.",
+						"confidence": 0.87,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.9,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"SANGRE",
+							"BILIS",
+							"SALIVA",
+							"LÁGRIMAS"
+						],
+						"apparentCategory": "Fluidos corporales",
+						"whyRejected": "Es un grupo exacto de cuatro, pero deja a MIEL con ORGULLO, PÍLDORA y CAMOTE; 'tragar miel' no es una expresión establecida, así que la partición no cierra."
+					},
+					{
+						"words": [
+							"MUÉGANO",
+							"CAMOTE",
+							"ALEGRÍA",
+							"MIEL"
+						],
+						"apparentCategory": "Dulces mexicanos",
+						"whyRejected": "MIEL es más ingrediente que dulce típico; además, MUÉGANO hace falta para 'Familia ___' y ALEGRÍA para los sinónimos de felicidad."
+					},
+					{
+						"words": [
+							"ORGULLO",
+							"PÍLDORA",
+							"CAMOTE",
+							"BILIS"
+						],
+						"apparentCategory": "Cosas que se tragan",
+						"whyRejected": "'Tragar bilis' existe, pero obligaría a poner SALIVA en 'derramar ___', donde no es una expresión fija; 'derramar bilis' y 'tragar saliva' son mucho más idiomáticas."
+					},
+					{
+						"words": [
+							"ORGULLO",
+							"DICHA",
+							"GOZO",
+							"JÚBILO"
+						],
+						"apparentCategory": "Emociones positivas",
+						"whyRejected": "ORGULLO no es sinónimo de felicidad y se necesita en 'tragarse el orgullo'."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "BURRÓN",
+						"reason": "Depende de conocer la historieta mexicana La familia Burrón; poco conocida fuera de México."
+					},
+					{
+						"word": "MUÉGANO",
+						"reason": "Dulce mexicano, y 'familia muégano' es una expresión mexicana; puede resultar opaca en otros países."
+					}
+				],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"CAMOTE"
+						],
+						"reason": "'Tragar camote' es natural en México, pero poco conocida en el resto de Latinoamérica."
+					},
+					{
+						"words": [
+							"MIEL"
+						],
+						"reason": "'Derramar miel' es coloquial y figurada; menos fija que las otras tres del grupo, aunque se entiende."
+					}
+				],
+				"invalidCategories": [],
+				"notes": "El tablero cierra bien. El principal punto de ambigüedad es BILIS/SALIVA entre 'tragar' y 'derramar'; el uso idiomático favorece la solución propuesta. 'Derramar alegría' también es posible, pero ALEGRÍA es necesaria entre los sinónimos de felicidad."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Sinónimos de felicidad",
+						"solverCategory": "Sinónimos de felicidad",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Familia ___",
+						"solverCategory": "Familia ___",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Se tragan, pero no por hambre",
+						"solverCategory": "Cosas que se tragan (tragar / tragarse ___)",
+						"solverConfidence": 0.88,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "green",
+						"category": "Derramar ___",
+						"solverCategory": "Cosas que se derraman (derramar ___)",
+						"solverConfidence": 0.87,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "blue",
+						"words": [
+							"CAMOTE"
+						],
+						"reason": "'Tragar camote' es natural en México, pero poco conocida en el resto de Latinoamérica."
+					},
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "green",
+						"words": [
+							"MIEL"
+						],
+						"reason": "'Derramar miel' es coloquial y figurada; menos fija que las otras tres del grupo, aunque se entiende."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"BURRÓN"
+						],
+						"reason": "Depende de conocer la historieta mexicana La familia Burrón; poco conocida fuera de México."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"MUÉGANO"
+						],
+						"reason": "Dulce mexicano, y 'familia muégano' es una expresión mexicana; puede resultar opaca en otros países."
+					}
+				],
+				"solverConfidence": 0.9,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1251,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 5682
+				},
+				"costUsd": 0.070918,
+				"latencyMs": 10907,
+				"requestId": "8ade707d-855b-4b02-9c64-a69b72fee432",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 90,
+					"solutionUniqueness": 88,
+					"misdirectionQuality": 86,
+					"categoryOriginality": 76,
+					"difficultyProgression": 78,
+					"vocabularyAccessibility": 84
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "All four groups are valid and the partition is unique, so the puzzle can stand as is.\n\nUniqueness: «Bilis» and «Lágrimas» can also be swallowed, but «Píldora», «Orgullo» and «Camote» are fixed in the \"tragar\" group. Any swap would push «Saliva» into \"Derramar ___\", where it is not a set phrase.\n\nLinguistic flags: none of the solver's flags invalidates a group. «Tragar camote», «familia muégano» and «La familia Burrón» are authentic Mexican references, though less transparent elsewhere in Latin America. «Derramar miel» is colloquial but natural, and is the loosest member of its group.\n\nStrengths: the body-fluids false group («Sangre», «Bilis», «Saliva», «Lágrimas») is excellent. The sweets trio («Camote», «Alegría», «Muégano») spreads interference across three groups. Purple is the freshest category; keep it.\n\nOptional improvements if revised:\n1. Three of the four groups (green, blue, purple) are \"complete the phrase\" sets, and no group uses letter-level wordplay or grammatical reinterpretation. For a hard puzzle, varying one mechanic would raise originality. If you do this, protect the fluids and sweets decoys.\n2. Purple is easier than its slot suggests: the blind solver found it with 0.97 confidence and rated it blue, because «Nuclear» and «Política» point straight to \"familia\". Replacing «Nuclear» with a less transparent completion would help, if it stays natural and creates no second solution.\n3. Yellow is a plain synonym set. That suits its slot, so leave it unchanged."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 90,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 86,
+					"categoryOriginality": 76,
+					"difficultyProgression": 78,
+					"vocabularyAccessibility": 84
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 87.3,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 17529,
+				"cacheReadInputTokens": 7796,
+				"cacheCreationInputTokens": 45288
+			},
+			"costUsd": 0.714468,
+			"latencyMs": 149745
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1804,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1319
+					},
+					"costUsd": 0.047129,
+					"latencyMs": 17103,
+					"requestId": "b35cd94b-fd18-4931-977f-3c8551b89f5b",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Abundan en los villancicos y en las tarjetas de Navidad."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Cuando ya no caben adentro, les pasa lo que a la leche en la lumbre."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Por nervios, por ceder, por inocencia o por despiste, bajan por la garganta."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Ponles delante a quienes salen contigo en las fotos de la sala."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1804,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1319
+		},
+		"costUsd": 0.047129,
+		"latencyMs": 17103
+	}
+}

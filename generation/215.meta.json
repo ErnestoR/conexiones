@@ -1,0 +1,632 @@
+{
+	"id": 215,
+	"createdAt": "2026-12-25T06:42:43.481Z",
+	"runId": "2026-12-25T06-38-30Z-6x77",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": {
+			"text": "Christmas as it is lived in Mexico: posadas and their customs, the nativity scene, Christmas Eve dinner, the sweets and drinks of the season, villancicos and other Christmas songs, decorations, presents, films, characters and sayings.\nWithin it, this puzzle is specifically about: Christmas Eve and Christmas Day at home and in the street in Mexico. Leave out films, film titles and film characters altogether, and also Reyes, the rosca, Candelaria and what is done to the Niño Dios: other puzzles have them. Do not use any of these words: Piña, Reloj, Molar, Sol, Tuerto, Puesto, Cuerpo, Asoma, Reverencia, Genuflexión, Besamanos, Caravana, Arrullar, Acostar, Vestir, Levantar, Kevin, Grinch, Scrooge, Jack, Peluche, Robot, Yoyo, Caleidoscopio, Botas, Cinturón, Guantes, Lentes, Ojos, Cortinas, Regalos, Puerta.\nNo group may depend on the words of a song's lyrics, because versions differ. The purple group must be real wordplay on words of the season (a word hidden inside, one letter changed or added, a change of accent, or a true double meaning), and at least two of its words must look like members of the other groups until they are reinterpreted. Do not use bacalao or a group of prayers.",
+			"theme": "navidad",
+			"promptVersion": "v1",
+			"promptSha256": "89e2e62e7fa1550d5d1eb290d902642c0bef008808934f7358f926ab76ba84be"
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 86.9,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 28488,
+			"cacheReadInputTokens": 11113,
+			"cacheCreationInputTokens": 31541
+		},
+		"costUsd": 0.824343,
+		"latencyMs": 253171
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T06:38:30.240Z",
+			"finishedAt": "2026-12-25T06:42:27.855Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 23546,
+					"cacheReadInputTokens": 4444,
+					"cacheCreationInputTokens": 22602
+				},
+				"costUsd": 0.652633,
+				"latencyMs": 210560,
+				"requestId": "e4acdba9-27dc-4575-899b-bff8acd7d125",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Lomo",
+					"Moños",
+					"Rajas",
+					"Diurex",
+					"Mole",
+					"Listones",
+					"Pasta",
+					"Pantalones",
+					"Celofán",
+					"Dedicatoria",
+					"Pilas",
+					"Vaporera",
+					"Saco",
+					"Manteca",
+					"Papel kraft",
+					"Hojas"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Para envolver un obsequio",
+						"mechanic": "Conexión semántica: materiales con un mismo uso",
+						"words": [
+							"Celofán",
+							"Diurex",
+							"Listones",
+							"Papel kraft"
+						],
+						"explanation": "Son los materiales que salen a la mesa el 24, cuando todavía falta envolver: el celofán y el papel kraft cubren, el diurex pega y los listones amarran."
+					},
+					{
+						"difficulty": "green",
+						"category": "Se usan al preparar tamales",
+						"mechanic": "Conexión contextual: ingredientes y utensilio de una misma preparación",
+						"words": [
+							"Manteca",
+							"Vaporera",
+							"Rajas",
+							"Mole"
+						],
+						"explanation": "La manteca se bate con la masa, las rajas y el mole van de relleno, y en la vaporera se cuecen los tamales."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Frases hechas: ponerse el / las / los / sus ___",
+						"mechanic": "Expresiones coloquiales con un mismo verbo",
+						"words": [
+							"Saco",
+							"Pilas",
+							"Moños",
+							"Pantalones"
+						],
+						"explanation": "Ponerse el saco es darse por aludido; ponerse las pilas, activarse; ponerse sus moños, hacerse del rogar; y ponerse los pantalones, asumir la autoridad."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Partes de un libro",
+						"mechanic": "Doble significado: palabras de la cena, los tamales y los obsequios que se releen en un libro",
+						"words": [
+							"Lomo",
+							"Pasta",
+							"Hojas",
+							"Dedicatoria"
+						],
+						"explanation": "El lomo no es el de la cena, la pasta no es espagueti y las hojas no son de tamal: el lomo es el canto por donde se une el libro, la pasta es su cubierta, las hojas son las que pasas al leer y la dedicatoria aparece en las primeras páginas."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Platillos en la mesa de Nochebuena",
+						"words": [
+							"Lomo",
+							"Pasta",
+							"Mole",
+							"Rajas"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro pueden servirse en la cena. Si se eligen juntos, el libro pierde el lomo y la pasta, y ninguna otra entrada puede reemplazarlos; además, los tamales se quedan sin sus dos rellenos."
+					},
+					{
+						"apparentCategory": "Todo para la tamalada",
+						"words": [
+							"Hojas",
+							"Manteca",
+							"Vaporera",
+							"Mole"
+						],
+						"type": "false-group",
+						"explanation": "Las hojas de maíz sí se usan para hacer tamales, pero al ponerlas aquí sobran las rajas, que no caben en ningún otro grupo, y el libro se queda con solo tres partes."
+					},
+					{
+						"apparentCategory": "Ropa elegante para la cena",
+						"words": [
+							"Saco",
+							"Pantalones",
+							"Moños"
+						],
+						"type": "near-miss",
+						"explanation": "El moño también es la corbata de lazo, así que parece un grupo de ropa de gala. No hay una cuarta prenda: lo que las une a las pilas es el verbo ponerse en sentido figurado."
+					},
+					{
+						"apparentCategory": "Detalles que se le agregan al obsequio",
+						"words": [
+							"Dedicatoria",
+							"Pilas",
+							"Moños"
+						],
+						"type": "near-miss",
+						"explanation": "La tarjeta con dedicatoria, las pilas del juguete y el moño acompañan al obsequio, pero ninguna otra entrada es un agregado así: las demás sirven para envolverlo. La dedicatoria va al libro; las pilas y los moños, a las frases con ponerse."
+					},
+					{
+						"apparentCategory": "Para envolver un obsequio",
+						"words": [
+							"Moños"
+						],
+						"type": "ambiguous",
+						"explanation": "Adornan la envoltura y también pasan por ropa. No pueden moverse: el grupo de envolver ya tiene sus cuatro, y sin los moños nadie completa las frases con ponerse."
+					},
+					{
+						"apparentCategory": "Se usan al preparar tamales",
+						"words": [
+							"Hojas"
+						],
+						"type": "ambiguous",
+						"explanation": "Envuelven los tamales, pero ese grupo ya tiene cuatro entradas que no caben en otro lado, y el libro no se completa sin sus hojas."
+					},
+					{
+						"apparentCategory": "Carne para la cena o para rellenar tamales",
+						"words": [
+							"Lomo"
+						],
+						"type": "ambiguous",
+						"explanation": "El lomo de cerdo cabe en la cena y hasta en un tamal. No puede moverse porque es una de las únicas cuatro partes de un libro que hay en el tablero."
+					},
+					{
+						"apparentCategory": "Ropa o el costal de Santa",
+						"words": [
+							"Saco"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser la prenda para la cena o el saco donde Santa carga los juguetes. Aquí es lo que se pone quien se da por aludido."
+					},
+					{
+						"apparentCategory": "Lo que necesitan los juguetes nuevos",
+						"words": [
+							"Pilas"
+						],
+						"type": "ambiguous",
+						"explanation": "Hacen pensar en los juguetes del 25, pero no sirven para envolver: completan la frase ponerse las pilas."
+					},
+					{
+						"apparentCategory": "Comida de la cena",
+						"words": [
+							"Pasta",
+							"Lomo"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parecen platillos hasta que se piensa en un libro de pasta dura y en el lomo donde se lee el título."
+					},
+					{
+						"apparentCategory": "Adornos y prendas para verse bien",
+						"words": [
+							"Listones",
+							"Moños",
+							"Saco",
+							"Pantalones"
+						],
+						"type": "red-herring",
+						"explanation": "Los listones y los moños también se llevan en el cabello, así que los cuatro parecen parte del arreglo personal. Sin los listones faltaría un material para envolver, y las pilas quedarían sueltas."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.88,
+					"editorialNotes": "Se comparó cada palabra con las cuatro categorías. Solo tres caben en un segundo grupo: Moños (envolver), Hojas (tamales) y, con cierta manga ancha, Lomo (relleno de tamal). Ninguna puede moverse: en el tablero hay exactamente cuatro partes de un libro y exactamente cuatro frases con ponerse, así que esos dos grupos quedan fijos y determinan los otros dos. No hay intercambio posible entre grupos. Lomo y Pasta ya aparecieron en rompecabezas anteriores, dentro del límite de dos; Hojas, Moños y Listones se usan en plural, y antes solo habían salido en singular. El grupo azul usa frases con ponerse que no son sinónimos de estar alerta, a diferencia de una categoría anterior con «Ponte». Sin películas, Reyes, rosca, Candelaria ni letras de canciones."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:196:1",
+			"board": [
+				"Moños",
+				"Papel kraft",
+				"Hojas",
+				"Celofán",
+				"Rajas",
+				"Diurex",
+				"Lomo",
+				"Listones",
+				"Pasta",
+				"Saco",
+				"Vaporera",
+				"Manteca",
+				"Pilas",
+				"Mole",
+				"Dedicatoria",
+				"Pantalones"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1843,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 764
+				},
+				"costUsd": 0.043391,
+				"latencyMs": 13571,
+				"requestId": "ac4d7d21-6f65-41d6-b25c-7b472f143bdf",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"PAPEL KRAFT",
+							"CELOFÁN",
+							"DIUREX",
+							"LISTONES"
+						],
+						"category": "Para envolver regalos",
+						"explanation": "Materiales que se usan para envolver y decorar un regalo.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"RAJAS",
+							"VAPORERA",
+							"MANTECA",
+							"MOLE"
+						],
+						"category": "Para hacer tamales",
+						"explanation": "Ingredientes, rellenos y utensilio necesarios para preparar tamales.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"HOJAS",
+							"LOMO",
+							"PASTA",
+							"DEDICATORIA"
+						],
+						"category": "Partes de un libro",
+						"explanation": "Un libro tiene hojas, lomo, pasta (cubierta) y dedicatoria.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"MOÑOS",
+							"PILAS",
+							"SACO",
+							"PANTALONES"
+						],
+						"category": "Ponerse ___ (expresiones coloquiales)",
+						"explanation": "Ponerse sus moños (hacerse del rogar), ponerse las pilas (espabilarse), ponerse el saco (darse por aludido), ponerse los pantalones (imponerse con carácter).",
+						"confidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.96,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"MOÑOS",
+							"PAPEL KRAFT",
+							"CELOFÁN",
+							"DIUREX",
+							"LISTONES",
+							"DEDICATORIA"
+						],
+						"apparentCategory": "Envolver regalos",
+						"whyRejected": "Hay seis candidatos; MOÑOS es necesario para «ponerse ___» y DEDICATORIA para las partes de un libro."
+					},
+					{
+						"words": [
+							"HOJAS",
+							"RAJAS",
+							"VAPORERA",
+							"MANTECA",
+							"MOLE"
+						],
+						"apparentCategory": "Hacer tamales",
+						"whyRejected": "Hay cinco candidatos; HOJAS es necesaria para completar las partes de un libro."
+					},
+					{
+						"words": [
+							"LOMO",
+							"PASTA",
+							"MOLE",
+							"RAJAS"
+						],
+						"apparentCategory": "Platillos de la cena navideña",
+						"whyRejected": "LOMO y PASTA son necesarios para el libro, y sin MOLE ni RAJAS el grupo de tamales queda incompleto."
+					},
+					{
+						"words": [
+							"SACO",
+							"PANTALONES",
+							"MOÑOS"
+						],
+						"apparentCategory": "Prendas y accesorios de vestir",
+						"whyRejected": "No hay una cuarta prenda clara; PILAS solo encaja con las expresiones con «ponerse»."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "DIUREX",
+						"reason": "Marca usada como genérico de cinta adhesiva en México; poco conocida en otros países de Latinoamérica."
+					}
+				],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Partición única: el libro exige LOMO, PASTA, HOJAS y DEDICATORIA, y «ponerse» exige MOÑOS. Detalles menores: «ponerse sus moños» y «ponerse el saco» son sobre todo mexicanas; los artículos varían (sus/las/el/los); el grupo de tamales mezcla ingredientes, rellenos y un utensilio, pero la regla «para hacer tamales» los cubre. Solo dos grupos se relacionan directamente con la Navidad."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Para envolver un obsequio",
+						"solverCategory": "Para envolver regalos",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Se usan al preparar tamales",
+						"solverCategory": "Para hacer tamales",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Partes de un libro",
+						"solverCategory": "Partes de un libro",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Frases hechas: ponerse el / las / los / sus ___",
+						"solverCategory": "Ponerse ___ (expresiones coloquiales)",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "obscure-word",
+						"difficulty": "yellow",
+						"words": [
+							"DIUREX"
+						],
+						"reason": "Marca usada como genérico de cinta adhesiva en México; poco conocida en otros países de Latinoamérica."
+					}
+				],
+				"solverConfidence": 0.96,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1515,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 6808
+				},
+				"costUsd": 0.085206,
+				"latencyMs": 13416,
+				"requestId": "180b1ed1-0674-4e13-9061-2ea2adcf37f0",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 94,
+					"misdirectionQuality": 82,
+					"categoryOriginality": 71,
+					"difficultyProgression": 73,
+					"vocabularyAccessibility": 93
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue"
+				],
+				"feedback": "The puzzle is valid, and its solution is unique. \"Moños\" fits wrapping and \"Hojas\" fits tamales, but neither can move: only four entries complete \"ponerse ___\" and only four are parts of a book. The blind solver found the exact partition and no alternative.\n\nKEEP\n- Yellow (Celofán, Diurex, Listones, Papel kraft): concrete and accessible. \"Diurex\" is everyday Mexican usage, which suits this subject.\n- Green (Manteca, Vaporera, Rajas, Mole): accurate and familiar. \"Hojas\" is an excellent fifth candidate.\n- Blue (Saco, Pilas, Moños, Pantalones): all four are natural Mexican expressions, and \"Saco / Pantalones / Moños\" is a convincing clothing trio.\n\nThe false group \"Lomo, Pasta, Mole, Rajas\" is strong and pulls from two groups. Keep it if the revision allows.\n\nIMPROVE\n1. Purple is too easy for the hard tier. \"Partes de un libro\" is a familiar category, and \"Dedicatoria\" gives it away: it already means the book or gift-card text, so nothing is reinterpreted. The blind solver found the group with 0.96 confidence and rated it easier than blue. If you keep the book, replace \"Dedicatoria\" with a book part that also reads as food, wrapping or clothing, and check it against the other three categories. A stronger option is a less common double meaning or a hidden-word or letter-change mechanic on words of the season, with at least two entries that look like tamales, dinner or wrapping.\n2. The link to the subject is thin in half the puzzle. Neither \"Partes de un libro\" nor \"ponerse ___\" is about Nochebuena, so both depend on their words. \"Pantalones\" and \"Dedicatoria\" carry little of the season, and \"Pasta\" is only a moderate fit. If you rebuild purple, choose words that clearly belong to Christmas Eve or Christmas Day at home or in the street.\n3. Minor: the blue title \"el / las / los / sus ___\" is clumsy. \"Ponerse ___, en sentido figurado\" is cleaner and rules out literal clothing.\n\nIf purple changes, recheck uniqueness. \"Hojas\" is currently held out of the tamales group only by the book, and \"Lomo\" could pass as a tamal filling."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 82,
+					"categoryOriginality": 71,
+					"difficultyProgression": 73,
+					"vocabularyAccessibility": 93
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 86.9,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 26904,
+				"cacheReadInputTokens": 8666,
+				"cacheCreationInputTokens": 30174
+			},
+			"costUsd": 0.78123,
+			"latencyMs": 237547
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1584,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1367
+					},
+					"costUsd": 0.043113,
+					"latencyMs": 15624,
+					"requestId": "d00409a9-11eb-4655-ae24-37054a382bd9",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Se cortan a la medida para que nadie adivine la sorpresa."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Dan sabor o calor a algo que se desenvuelve antes de morderlo."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Con el mismo verbo delante, hablan de tu actitud y no de tu ropa."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Olvida la cena: se juntan en algo que te puede desvelar en silencio."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1584,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1367
+		},
+		"costUsd": 0.043113,
+		"latencyMs": 15624
+	}
+}

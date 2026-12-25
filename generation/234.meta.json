@@ -1,0 +1,663 @@
+{
+	"id": 234,
+	"createdAt": "2026-12-25T07:06:24.848Z",
+	"runId": "2026-12-25T07-03-56Z-yuf6",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 90.1,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 10,
+			"outputTokens": 16549,
+			"cacheReadInputTokens": 12690,
+			"cacheCreationInputTokens": 36114
+		},
+		"costUsd": 0.62247,
+		"latencyMs": 148180
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T07:03:56.596Z",
+			"finishedAt": "2026-12-25T07:05:57.438Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 11012,
+					"cacheReadInputTokens": 3574,
+					"cacheCreationInputTokens": 27528
+				},
+				"costUsd": 0.441187,
+				"latencyMs": 96492,
+				"requestId": "335d8b6c-02dc-40b2-bc03-8c885da198a3",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Diputado",
+					"Sueño",
+					"Baja",
+					"Esposa",
+					"Oculta",
+					"Resto",
+					"Curul",
+					"Ley",
+					"Bancada",
+					"Partitura",
+					"Web",
+					"Facción",
+					"Lenta",
+					"Celo",
+					"Senador",
+					"Personaje"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "En el Congreso de la Unión",
+						"mechanic": "Conexión semántica",
+						"words": [
+							"Diputado",
+							"Senador",
+							"Curul",
+							"Bancada"
+						],
+						"explanation": "En el Congreso trabajan el diputado y el senador; cada legislador ocupa una curul y se agrupa con su partido en una bancada."
+					},
+					{
+						"difficulty": "green",
+						"category": "Se interpretan, cada uno a su manera",
+						"mechanic": "Un mismo verbo con distintos sentidos",
+						"words": [
+							"Ley",
+							"Sueño",
+							"Partitura",
+							"Personaje"
+						],
+						"explanation": "El juez interpreta una ley; el psicoanalista, un sueño; el músico, una partitura, y el actor, un personaje."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Cámara ___",
+						"mechanic": "Completar una expresión con la palabra anterior",
+						"words": [
+							"Baja",
+							"Lenta",
+							"Oculta",
+							"Web"
+						],
+						"explanation": "Cámara baja (la de Diputados), cámara lenta, cámara oculta y cámara web: cuatro cámaras que no tienen nada que ver entre sí."
+					},
+					{
+						"difficulty": "purple",
+						"category": "En plural, pueden ser otra cosa",
+						"mechanic": "Reinterpretación gramatical: el plural da un nuevo significado",
+						"words": [
+							"Esposa",
+							"Celo",
+							"Facción",
+							"Resto"
+						],
+						"explanation": "Con el plural aparece otro significado: esposas (las del policía), celos (los de una pareja), facciones (los rasgos de la cara) y restos (los mortales)."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Verbos en primera persona: yo ___",
+						"words": [
+							"Sueño",
+							"Resto",
+							"Celo"
+						],
+						"type": "near-miss",
+						"explanation": "Yo sueño, yo resto y yo celo son formas correctas, pero no hay una cuarta en el tablero. Sueño va con lo que se interpreta; Resto y Celo, con los plurales."
+					},
+					{
+						"apparentCategory": "Verbos en tercera persona: él o ella ___",
+						"words": [
+							"Baja",
+							"Oculta",
+							"Esposa"
+						],
+						"type": "near-miss",
+						"explanation": "Alguien baja, oculta o esposa a un detenido, pero falta el cuarto verbo. Baja y Oculta completan «cámara ___», y Esposa cambia de sentido en plural."
+					},
+					{
+						"apparentCategory": "Vocabulario legislativo",
+						"words": [
+							"Diputado",
+							"Curul",
+							"Ley",
+							"Facción"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro pertenecen al mundo parlamentario, pero sin Ley queda incompleto el grupo de lo que se interpreta y sin Facción, el de los plurales."
+					},
+					{
+						"apparentCategory": "Verbos conjugados",
+						"words": [
+							"Sueño",
+							"Resto",
+							"Baja",
+							"Oculta"
+						],
+						"type": "false-group",
+						"explanation": "Todas pueden leerse como formas verbales, pero elegirlas juntas rompe tres grupos: el verde, el azul y el morado."
+					},
+					{
+						"apparentCategory": "En la Cámara de Diputados",
+						"words": [
+							"Diputado",
+							"Curul",
+							"Baja"
+						],
+						"type": "red-herring",
+						"explanation": "La cámara baja es justamente la de Diputados, así que Baja parece vocabulario del Congreso. En realidad es una pista de la palabra que falta en el grupo azul."
+					},
+					{
+						"apparentCategory": "Congreso o cosas que se interpretan",
+						"words": [
+							"Ley",
+							"Senador"
+						],
+						"type": "ambiguous",
+						"explanation": "Ley se asocia de inmediato con quien la vota, como el senador, pero también es algo que los jueces interpretan."
+					},
+					{
+						"apparentCategory": "Congreso o plurales con otro sentido",
+						"words": [
+							"Facción",
+							"Bancada"
+						],
+						"type": "ambiguous",
+						"explanation": "Facción parece casi sinónimo de Bancada por su sentido político, pero su plural también nombra los rasgos de la cara."
+					},
+					{
+						"apparentCategory": "Congreso, verbo o «cámara ___»",
+						"words": [
+							"Baja"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser forma del verbo bajar, lo contrario de alta o el apellido de una cámara legislativa."
+					},
+					{
+						"apparentCategory": "Verbo o cosa que se interpreta",
+						"words": [
+							"Sueño"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede leerse como «yo sueño» o como el sustantivo que alguien interpreta."
+					},
+					{
+						"apparentCategory": "Verbo o adjetivo",
+						"words": [
+							"Oculta"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser forma del verbo ocultar o el adjetivo que acompaña a una cámara."
+					},
+					{
+						"apparentCategory": "Una persona de la familia",
+						"words": [
+							"Esposa"
+						],
+						"type": "reinterpretation",
+						"explanation": "Hay que dejar de pensar en el matrimonio y fijarse en la palabra: en plural, también es lo que un policía pone en las muñecas."
+					},
+					{
+						"apparentCategory": "Lo que sobra o el verbo restar",
+						"words": [
+							"Resto"
+						],
+						"type": "reinterpretation",
+						"explanation": "No importa lo que sobra ni la operación matemática, sino lo que pasa al ponerla en plural: los restos mortales."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "El Congreso atrae palabras de los cuatro grupos: Ley, Facción y Baja compiten con las cuatro amarillas. Solo Ley, Sueño, Partitura y Personaje se interpretan de forma natural, y solo Baja, Lenta, Oculta y Web completan «cámara ___», lo que obliga a sacar a Facción del Congreso. Leyes y bajas tienen usos propios en plural, pero moverlas al morado deja incompletos el verde o el azul, sin reemplazo posible. No se encontró otra partición completa. Curul es la palabra menos cotidiana, aunque es de uso común en las noticias mexicanas. Solo se reutiliza una palabra de rompecabezas anteriores: Sueño."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:205:1",
+			"board": [
+				"Diputado",
+				"Sueño",
+				"Web",
+				"Facción",
+				"Resto",
+				"Lenta",
+				"Personaje",
+				"Ley",
+				"Celo",
+				"Curul",
+				"Baja",
+				"Senador",
+				"Oculta",
+				"Partitura",
+				"Esposa",
+				"Bancada"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1654,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 735
+				},
+				"costUsd": 0.039379,
+				"latencyMs": 13704,
+				"requestId": "61845516-61ce-4fe1-8bdc-adf7c8eb2f3a",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"DIPUTADO",
+							"SENADOR",
+							"CURUL",
+							"BANCADA"
+						],
+						"category": "Congreso / Poder Legislativo",
+						"explanation": "Cargos, asientos y grupos propios del Congreso: diputado, senador, curul (escaño) y bancada (grupo parlamentario).",
+						"confidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"WEB",
+							"LENTA",
+							"BAJA",
+							"OCULTA"
+						],
+						"category": "Cámara ___",
+						"explanation": "Completan expresiones con 'cámara': cámara web, cámara lenta, cámara baja, cámara oculta.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"SUEÑO",
+							"PERSONAJE",
+							"LEY",
+							"PARTITURA"
+						],
+						"category": "Cosas que se interpretan",
+						"explanation": "Se interpreta un sueño, un personaje, una ley y una partitura, con distintos sentidos del verbo 'interpretar'.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"FACCIÓN",
+							"RESTO",
+							"CELO",
+							"ESPOSA"
+						],
+						"category": "Palabras que adquieren otro significado en plural",
+						"explanation": "Facciones (rasgos de la cara), restos (mortales), celos (sentimiento) y esposas (de policía).",
+						"confidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"DIPUTADO",
+							"SENADOR",
+							"CURUL",
+							"BANCADA",
+							"LEY",
+							"FACCIÓN",
+							"BAJA"
+						],
+						"apparentCategory": "Política y Congreso",
+						"whyRejected": "Hay más de cuatro candidatos. LEY se necesita en 'cosas que se interpretan', FACCIÓN en los plurales con otro significado y BAJA en 'Cámara ___'."
+					},
+					{
+						"words": [
+							"PERSONAJE",
+							"PARTITURA",
+							"SUEÑO"
+						],
+						"apparentCategory": "Arte, teatro y música",
+						"whyRejected": "No hay una cuarta entrada artística clara; el vínculo preciso es el verbo 'interpretar', que también admite LEY."
+					},
+					{
+						"words": [
+							"ESPOSA",
+							"CELO",
+							"SUEÑO"
+						],
+						"apparentCategory": "Pareja y vida amorosa",
+						"whyRejected": "Asociación vaga y sin una cuarta entrada; CELO en singular no equivale a 'celos'."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "CURUL",
+						"reason": "Muy común en México, Colombia y otros países, pero menos familiar donde se dice 'banca' o 'escaño'. Dificultad leve."
+					}
+				],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "La solución parece única. 'Cámara' (baja) refuerza la pista falsa legislativa. En el grupo de plurales, los sentidos no son exclusivos del plural en todos los casos (p. ej., 'facción' también puede ser un rasgo del rostro en singular), pero el uso habitual sostiene la regla."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "En el Congreso de la Unión",
+						"solverCategory": "Congreso / Poder Legislativo",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Cámara ___",
+						"solverCategory": "Cámara ___",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "green",
+						"category": "Se interpretan, cada uno a su manera",
+						"solverCategory": "Cosas que se interpretan",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "En plural, pueden ser otra cosa",
+						"solverCategory": "Palabras que adquieren otro significado en plural",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "obscure-word",
+						"difficulty": "yellow",
+						"words": [
+							"CURUL"
+						],
+						"reason": "Muy común en México, Colombia y otros países, pero menos familiar donde se dice 'banca' o 'escaño'. Dificultad leve."
+					}
+				],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1172,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 4938
+				},
+				"costUsd": 0.063386,
+				"latencyMs": 10576,
+				"requestId": "8ed5fb95-e316-433f-9ff8-6092df277c84",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 94,
+					"solutionUniqueness": 95,
+					"misdirectionQuality": 84,
+					"categoryOriginality": 82,
+					"difficultyProgression": 80,
+					"vocabularyAccessibility": 95
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Strong puzzle with a single defensible partition; all four groups can be kept.\n\nWhat works:\n- The Congress theme pulls LEY, FACCIÓN and BAJA away from three other groups, and the unspoken \"cámara\" reinforces it.\n- The verb readings (SUEÑO, RESTO, CELO, BAJA, OCULTA, ESPOSA) add a second layer of interference across green, blue and purple.\n- Purple requires a real change of interpretation: \"esposas\", \"celos\", \"facciones\" and \"restos\" are all natural and familiar.\n\nOptional refinements:\n1. Blue is the softest group for a hard board. LENTA, WEB and OCULTA point quickly to \"cámara ___\", and the blind solver rated it easier than green. Swapping the blue and green labels would fit the real difficulty. Alternatively, replace WEB, which has almost no competing reading, with a completion that also fits another group. Do not use ALTA unless you recheck its overlap with BAJA and the Congress set.\n2. FACCIÓN can also mean a facial feature in the singular, although the plural is the usual form. Keep the hedged title \"En plural, pueden ser otra cosa\" and do not claim the meaning exists only in the plural.\n3. The declared false group \"Verbos conjugados\" understates the decoy: six words fit it (SUEÑO, RESTO, CELO, BAJA, OCULTA, ESPOSA). Correct the notes. The near-miss explanations hold only when limited to one grammatical person.\n4. CURUL is less familiar where \"banca\" or \"escaño\" is used, but it is fair for a Mexican audience and well supported by its group."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 94,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 84,
+					"categoryOriginality": 82,
+					"difficultyProgression": 80,
+					"vocabularyAccessibility": 95
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 90.1,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 13838,
+				"cacheReadInputTokens": 7796,
+				"cacheCreationInputTokens": 33201
+			},
+			"costUsd": 0.543952,
+			"latencyMs": 120772
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1737,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1273
+					},
+					"costUsd": 0.045421,
+					"latencyMs": 17467,
+					"requestId": "01e15cf7-b2b8-4f2c-aac3-ad25532f790f",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Los encuentras donde se discute por horas y se vota alzando la mano."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Pon a dos personas frente a lo mismo y tendrás dos versiones."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "A todas les falta la misma palabra, esa que te pide una sonrisa."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Haz que terminen en S y de pronto te hablarán de algo muy distinto."
+					}
+				],
+				"rejected": [
+					{
+						"difficulty": "green",
+						"clue": "Pon a dos personas frente a lo mismo y tendrás dos versiones.",
+						"issues": [
+							"says \"personas\", which gives away the word \"Personaje\""
+						]
+					}
+				]
+			},
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 3,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 974,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1640
+					},
+					"costUsd": 0.033097,
+					"latencyMs": 9941,
+					"requestId": "c9c12ba2-c36a-4a12-b04c-041765129550",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "green",
+						"clue": "Del diván al juzgado, pasando por el teatro, hay quien vive de darles sentido."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 4,
+			"outputTokens": 2711,
+			"cacheReadInputTokens": 4894,
+			"cacheCreationInputTokens": 2913
+		},
+		"costUsd": 0.078518,
+		"latencyMs": 27408
+	}
+}

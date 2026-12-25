@@ -1,0 +1,646 @@
+{
+	"id": 219,
+	"createdAt": "2026-12-25T06:38:39.882Z",
+	"runId": "2026-12-25T06-36-22Z-8y2e",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 88.9,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 15782,
+			"cacheReadInputTokens": 10243,
+			"cacheCreationInputTokens": 29230
+		},
+		"costUsd": 0.551561,
+		"latencyMs": 137628
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T06:36:22.153Z",
+			"finishedAt": "2026-12-25T06:38:27.324Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 11244,
+					"cacheReadInputTokens": 3574,
+					"cacheCreationInputTokens": 22146
+				},
+				"costUsd": 0.402771,
+				"latencyMs": 98635,
+				"requestId": "e1005d10-0921-4996-b4f0-c0c3da9bfd0d",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Bote",
+					"Espada",
+					"Calabozo",
+					"Capote",
+					"Paraguas",
+					"Banderillas",
+					"Hilos",
+					"Cana",
+					"Ruedo",
+					"Tambo",
+					"Jamón",
+					"Esqueleto",
+					"Chirona",
+					"Tapete",
+					"Picador",
+					"Manta"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "En una corrida de toros",
+						"mechanic": "Asociación semántica",
+						"words": [
+							"Capote",
+							"Banderillas",
+							"Ruedo",
+							"Picador"
+						],
+						"explanation": "En la plaza de toros, el picador sale al ruedo, se torea con el capote y se clavan las banderillas."
+					},
+					{
+						"difficulty": "green",
+						"category": "Si estás ahí, estás preso",
+						"mechanic": "Sinónimos formales y coloquiales",
+						"words": [
+							"Tambo",
+							"Chirona",
+							"Cana",
+							"Calabozo"
+						],
+						"explanation": "Estar en el tambo, en chirona, en cana o en el calabozo es estar encerrado."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Mover ___ (frases hechas)",
+						"mechanic": "Completar una expresión",
+						"words": [
+							"Tapete",
+							"Esqueleto",
+							"Hilos",
+							"Bote"
+						],
+						"explanation": "Mover el tapete es inquietar a alguien; mover el esqueleto y mover el bote es bailar; mover los hilos es controlar todo desde las sombras."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Cambia una letra y llegas a un país",
+						"mechanic": "Sustitución de exactamente una letra",
+						"words": [
+							"Paraguas",
+							"Espada",
+							"Jamón",
+							"Manta"
+						],
+						"explanation": "Paraguas → Paraguay, Espada → España, Jamón → Japón, Manta → Malta."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Lo que el torero lleva en las manos",
+						"words": [
+							"Capote",
+							"Banderillas",
+							"Espada"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres son del torero, pero falta la muleta. Además, la espada pertenece al grupo de los países."
+					},
+					{
+						"apparentCategory": "Para cubrirte de la lluvia o del frío",
+						"words": [
+							"Paraguas",
+							"Capote",
+							"Manta"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres cubren a una persona, pero no hay una cuarta prenda u objeto que complete el grupo."
+					},
+					{
+						"apparentCategory": "En una aventura de piratas",
+						"words": [
+							"Espada",
+							"Bote",
+							"Esqueleto",
+							"Calabozo"
+						],
+						"type": "false-group",
+						"explanation": "Forman una escena pirata perfecta, pero mezclan tres grupos. Si se eligen juntas, quedan incompletos los países, las frases con «mover» y la cárcel."
+					},
+					{
+						"apparentCategory": "Cosas textiles",
+						"words": [
+							"Manta",
+							"Tapete",
+							"Hilos",
+							"Capote"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro tienen que ver con telas y tejidos, pero pertenecen a tres grupos distintos y elegirlas impide completar el tablero."
+					},
+					{
+						"apparentCategory": "Si estás ahí, estás preso",
+						"words": [
+							"Bote"
+						],
+						"type": "ambiguous",
+						"explanation": "En México, el bote también es la cárcel, además de una embarcación y un recipiente. Aquí hace falta para «mover el bote», que solo tiene cuatro candidatas."
+					},
+					{
+						"apparentCategory": "En una corrida de toros",
+						"words": [
+							"Espada"
+						],
+						"type": "ambiguous",
+						"explanation": "Encaja en la plaza de toros y con los piratas, pero sin ella solo quedan tres palabras a una letra de un país."
+					},
+					{
+						"apparentCategory": "Cosas textiles o para taparse",
+						"words": [
+							"Manta"
+						],
+						"type": "ambiguous",
+						"explanation": "Sugiere una tela, una cobija o un animal marino, pero lo que importa es cómo se escribe: está a una letra de Malta."
+					},
+					{
+						"apparentCategory": "Para cubrirte o cosas textiles",
+						"words": [
+							"Capote"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede leerse como prenda de abrigo o como tela, pero aquí es el del torero."
+					},
+					{
+						"apparentCategory": "Recipientes",
+						"words": [
+							"Tambo"
+						],
+						"type": "ambiguous",
+						"explanation": "Junto a «bote» parece un recipiente grande, pero aquí es la cárcel en el habla popular."
+					},
+					{
+						"apparentCategory": "Para los días de lluvia",
+						"words": [
+							"Paraguas"
+						],
+						"type": "reinterpretation",
+						"explanation": "Hay que dejar de pensar en el objeto y mirar sus letras: al cambiar la S final por Y aparece Paraguay."
+					},
+					{
+						"apparentCategory": "Comida",
+						"words": [
+							"Jamón",
+							"Banderillas"
+						],
+						"type": "red-herring",
+						"explanation": "En México, las banderillas también son salchichas empanizadas en un palito, así que junto al jamón parecen anunciar un grupo de comida que no existe."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "Dos grupos tienen cinco candidatas: «Bote» también cabe en la cárcel y «Espada» también cabe en la corrida de toros. Ambas quedan forzadas, porque «Mover ___» solo tiene cuatro opciones naturales (Tapete, Esqueleto, Hilos y Bote) y solo cuatro palabras del tablero están a una letra de un país (Paraguas, Espada, Jamón y Manta). Las sustituciones cambian exactamente una letra, sin agregar, quitar ni mover otras. «Cana» es la palabra menos cotidiana, pero se apoya en la expresión «caer en cana» y se puede deducir a partir de Tambo, Chirona y Calabozo. Los piratas y los textiles forman grupos falsos que cruzan tres grupos reales cada uno."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:199:1",
+			"board": [
+				"Hilos",
+				"Espada",
+				"Capote",
+				"Ruedo",
+				"Bote",
+				"Paraguas",
+				"Calabozo",
+				"Chirona",
+				"Manta",
+				"Esqueleto",
+				"Tapete",
+				"Picador",
+				"Banderillas",
+				"Jamón",
+				"Cana",
+				"Tambo"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2067,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 742
+				},
+				"costUsd": 0.047695,
+				"latencyMs": 15795,
+				"requestId": "b8b99d95-d334-46b2-ab0d-2a948d22d0d1",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"CAPOTE",
+							"RUEDO",
+							"PICADOR",
+							"BANDERILLAS"
+						],
+						"category": "Tauromaquia",
+						"explanation": "Elementos de una corrida de toros: capa, arena, jinete con pica y palos adornados.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"CALABOZO",
+							"CHIRONA",
+							"CANA",
+							"TAMBO"
+						],
+						"category": "Cárcel (formas de llamarla)",
+						"explanation": "Todas nombran la prisión o el lugar de encierro, en su mayoría de manera coloquial.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"HILOS",
+							"BOTE",
+							"ESQUELETO",
+							"TAPETE"
+						],
+						"category": "Mover el/los ___",
+						"explanation": "Expresiones: mover los hilos (manipular), mover el bote (bailar), mover el esqueleto (bailar), mover el tapete (desestabilizar o inquietar).",
+						"confidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"ESPADA",
+							"PARAGUAS",
+							"MANTA",
+							"JAMÓN"
+						],
+						"category": "Países con una letra cambiada",
+						"explanation": "ESPADA→ESPAÑA, PARAGUAS→PARAGUAY, MANTA→MALTA, JAMÓN→JAPÓN.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"BOTE",
+							"CALABOZO",
+							"CHIRONA",
+							"CANA",
+							"TAMBO"
+						],
+						"apparentCategory": "Cárcel",
+						"whyRejected": "Hay cinco candidatas; BOTE (cárcel en México) se necesita para completar 'mover el bote'."
+					},
+					{
+						"words": [
+							"ESPADA",
+							"CAPOTE",
+							"RUEDO",
+							"PICADOR",
+							"BANDERILLAS"
+						],
+						"apparentCategory": "Tauromaquia",
+						"whyRejected": "Hay cinco candidatas; ESPADA se necesita como cuarto país con una letra cambiada (ESPAÑA)."
+					},
+					{
+						"words": [
+							"MANTA",
+							"TAPETE",
+							"CAPOTE"
+						],
+						"apparentCategory": "Textiles o piezas de tela",
+						"whyRejected": "Solo tres entradas claras (HILOS es material, no pieza), y romperían los otros grupos."
+					},
+					{
+						"words": [
+							"ESPADA",
+							"MANTA"
+						],
+						"apparentCategory": "Peces (pez espada, mantarraya)",
+						"whyRejected": "Solo hay dos candidatas."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "CHIRONA",
+						"reason": "Coloquialismo más propio de España, aunque se reconoce en Latinoamérica por los medios y doblajes."
+					},
+					{
+						"word": "CANA",
+						"reason": "Con el sentido de cárcel es jerga regional, sobre todo sudamericana; muchos pensarán primero en el cabello blanco."
+					},
+					{
+						"word": "TAMBO",
+						"reason": "Con el sentido de cárcel es coloquial en México; en otros países significa posada, establo lechero u otra cosa."
+					}
+				],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Partición única: los países fijan ESPADA y 'mover' fija BOTE. CALABOZO es término estándar, no jerga, así que conviene titular el grupo 'Cárcel' y no 'Jerga para cárcel'. 'Mover el tapete' y 'mover el bote' son usos principalmente mexicanos. En los países, ESPADA→ESPAÑA requiere tratar la Ñ como letra distinta, lo cual es correcto en español."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "En una corrida de toros",
+						"solverCategory": "Tauromaquia",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Si estás ahí, estás preso",
+						"solverCategory": "Cárcel (formas de llamarla)",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Mover ___ (frases hechas)",
+						"solverCategory": "Mover el/los ___",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Cambia una letra y llegas a un país",
+						"solverCategory": "Países con una letra cambiada",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "obscure-word",
+						"difficulty": "green",
+						"words": [
+							"CHIRONA"
+						],
+						"reason": "Coloquialismo más propio de España, aunque se reconoce en Latinoamérica por los medios y doblajes."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "green",
+						"words": [
+							"CANA"
+						],
+						"reason": "Con el sentido de cárcel es jerga regional, sobre todo sudamericana; muchos pensarán primero en el cabello blanco."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "green",
+						"words": [
+							"TAMBO"
+						],
+						"reason": "Con el sentido de cárcel es coloquial en México; en otros países significa posada, establo lechero u otra cosa."
+					}
+				],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1208,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 5147
+				},
+				"costUsd": 0.065778,
+				"latencyMs": 10642,
+				"requestId": "d6845997-651a-45ea-a5d1-8a3cc99ace80",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 94,
+					"solutionUniqueness": 96,
+					"misdirectionQuality": 85,
+					"categoryOriginality": 78,
+					"difficultyProgression": 84,
+					"vocabularyAccessibility": 83
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Strong, valid puzzle with one defensible solution. All four groups can stay.\n\nPurple: \"Paraguas\" → Paraguay, \"Espada\" → España, \"Jamón\" → Japón and \"Manta\" → Malta each change exactly one letter. No other entry on the board does this, so \"Espada\" is forced out of the bullfighting group.\n\nBlue: \"mover el tapete\", \"mover el esqueleto\", \"mover los hilos\" and \"mover el bote\" are all natural. No other entry fits, so \"Bote\" is forced out of the jail group. \"Mover el bote\" and \"mover el tapete\" lean Mexican, which suits the register.\n\nMisdirection: the two five-candidate sets (\"Bote\" for jail, \"Espada\" for bullfighting) are the best feature. The pirate false group (\"Espada\", \"Bote\", \"Esqueleto\", \"Calabozo\") is convincing and crosses three groups. The textile set is weaker because \"Hilos\" is a material rather than a cloth item. The food and container decoys have only two words each and add little.\n\nOptional improvements:\n1. Green is the softest group on vocabulary. \"Chirona\" is most associated with Spain, \"Cana\" is mainly South American and \"Tambo\" is Mexican. All are deducible together, but swapping \"Chirona\" for a more widely used Latin American term would help. Recheck uniqueness after any swap.\n2. The country-by-one-letter idea and the jail synonyms are familiar formats. A less expected blue or purple connection would raise originality.\n3. The blind solver finished with high confidence, so the puzzle sits at the gentler end of hard. If you revise, add another word that fits two groups rather than using rarer vocabulary."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 94,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 85,
+					"categoryOriginality": 78,
+					"difficultyProgression": 84,
+					"vocabularyAccessibility": 83
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 88.9,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 14519,
+				"cacheReadInputTokens": 7796,
+				"cacheCreationInputTokens": 28035
+			},
+			"costUsd": 0.516244,
+			"latencyMs": 125072
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1263,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1195
+					},
+					"costUsd": 0.035317,
+					"latencyMs": 12556,
+					"requestId": "d1df0d3f-b78d-4fd6-9a48-a617b7695daf",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Domingo por la tarde, pasodoble y un público que grita olé."
+					},
+					{
+						"difficulty": "green",
+						"clue": "A quien termina en un lugar así le urge un buen abogado."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "A todos les falta el mismo verbo, justo lo que no hace una estatua."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Imagina que tienen un solo error de dedo: corrígelo y saca el pasaporte."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1263,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1195
+		},
+		"costUsd": 0.035317,
+		"latencyMs": 12556
+	}
+}

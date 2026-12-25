@@ -1,0 +1,625 @@
+{
+	"id": 198,
+	"createdAt": "2026-12-25T06:35:20.040Z",
+	"runId": "2026-12-25T06-33-16Z-xs2r",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 84.8,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 14371,
+			"cacheReadInputTokens": 10243,
+			"cacheCreationInputTokens": 28433
+		},
+		"costUsd": 0.516965,
+		"latencyMs": 123730
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T06:33:16.256Z",
+			"finishedAt": "2026-12-25T06:35:03.286Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 9754,
+					"cacheReadInputTokens": 3574,
+					"cacheCreationInputTokens": 21477
+				},
+				"costUsd": 0.367619,
+				"latencyMs": 83475,
+				"requestId": "e626775e-4574-4043-a475-6c00ac0e5842",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Torta",
+					"Pizca",
+					"Zape",
+					"Resto",
+					"Cachetada",
+					"Montón",
+					"Migaja",
+					"Mundo",
+					"Pellizco",
+					"Ansias",
+					"Chorro",
+					"Coscorrón",
+					"Bonche",
+					"Trancazo",
+					"Ápice",
+					"Mandado"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Golpes, dicho a la mexicana",
+						"mechanic": "Conexión semántica con vocabulario coloquial",
+						"words": [
+							"Zape",
+							"Cachetada",
+							"Coscorrón",
+							"Trancazo"
+						],
+						"explanation": "Los cuatro son nombres de golpes: el zape y el coscorrón van a la cabeza, la cachetada a la cara y el trancazo a donde caiga."
+					},
+					{
+						"difficulty": "green",
+						"category": "Un poquito de algo",
+						"mechanic": "Sinónimos con sentido figurado",
+						"words": [
+							"Pizca",
+							"Migaja",
+							"Ápice",
+							"Pellizco"
+						],
+						"explanation": "Todas nombran una cantidad mínima: una pizca de sal, una migaja de cariño, un ápice de paciencia, un pellizco de azúcar."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Hay un ___ (¡muchísimo!)",
+						"mechanic": "Significado secundario coloquial: palabras que expresan abundancia",
+						"words": [
+							"Montón",
+							"Chorro",
+							"Resto",
+							"Bonche"
+						],
+						"explanation": "En México, cuando algo abunda, hay un montón, un chorro, un resto o un bonche."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Comer o comerse ___ (frases hechas)",
+						"mechanic": "Palabras que completan una expresión con el mismo verbo ausente",
+						"words": [
+							"Mandado",
+							"Torta",
+							"Ansias",
+							"Mundo"
+						],
+						"explanation": "Comerse el mandado (ganarle algo a alguien), comerse la torta antes del recreo (adelantarse), comer ansias (impacientarse) y comerse el mundo (ir por todo)."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Agresiones que se hacen con la mano",
+						"words": [
+							"Pellizco",
+							"Zape",
+							"Coscorrón",
+							"Cachetada"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro se hacen con la mano y duelen, pero el pellizco no es un golpe. Si se eligen juntas, Trancazo se queda sin grupo y falta una palabra para «un poquito»."
+					},
+					{
+						"apparentCategory": "Hay un ___ de gente",
+						"words": [
+							"Montón",
+							"Chorro",
+							"Bonche",
+							"Mundo"
+						],
+						"type": "false-group",
+						"explanation": "También se dice «un mundo de gente», así que el cuarteto parece correcto. Pero Resto queda fuera y las frases con «comer» pierden a Mundo."
+					},
+					{
+						"apparentCategory": "Cantidades «al tanteo» en una receta",
+						"words": [
+							"Pizca",
+							"Pellizco",
+							"Chorro"
+						],
+						"type": "near-miss",
+						"explanation": "Una pizca de sal, un pellizco de azúcar, un chorro de aceite… El cuarto natural sería «puñado», que no está."
+					},
+					{
+						"apparentCategory": "Comida y despensa",
+						"words": [
+							"Torta",
+							"Migaja",
+							"Mandado"
+						],
+						"type": "near-miss",
+						"explanation": "La torta, su migaja y el mandado que se trae del mercado sugieren un grupo de comida, pero no hay una cuarta palabra que lo complete."
+					},
+					{
+						"apparentCategory": "Golpes o poquito",
+						"words": [
+							"Pellizco"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser el apretón que duele en la piel o la porción pequeña que se toma con dos dedos."
+					},
+					{
+						"apparentCategory": "Abundancia o frase hecha",
+						"words": [
+							"Mundo"
+						],
+						"type": "ambiguous",
+						"explanation": "«Un mundo de gente» lo acerca a la abundancia, pero hace falta en «comerse el mundo»."
+					},
+					{
+						"apparentCategory": "Comida, golpe o frase hecha",
+						"words": [
+							"Torta"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece simple comida, y en otros países también es una bofetada. Aquí es la que alguien se comió antes del recreo."
+					},
+					{
+						"apparentCategory": "Medida de cocina o abundancia",
+						"words": [
+							"Chorro"
+						],
+						"type": "ambiguous",
+						"explanation": "En una receta es una cantidad pequeña de líquido. En el habla mexicana, «un chorro» es muchísimo."
+					},
+					{
+						"apparentCategory": "Lo que sobra o abundancia",
+						"words": [
+							"Resto"
+						],
+						"type": "ambiguous",
+						"explanation": "Como sobrante parece acompañar a Migaja, pero «un resto» también quiere decir muchísimo."
+					},
+					{
+						"apparentCategory": "Las compras o un encargo",
+						"words": [
+							"Mandado"
+						],
+						"type": "reinterpretation",
+						"explanation": "Hay que dejar de verlo como las compras del mercado y leerlo como parte de una expresión: «me comió el mandado»."
+					},
+					{
+						"apparentCategory": "Un estado de ánimo",
+						"words": [
+							"Ansias"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece una emoción suelta, sin compañeras. Cobra sentido al recordar el consejo «no comas ansias»."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.88,
+					"editorialNotes": "El tablero opone dos grupos de cantidad, mucho y poquito, y los conecta con los golpes a través de Pellizco y con las frases de «comer» a través de Mundo. Se probaron los intercambios más tentadores. Si Pellizco pasa a los golpes, el grupo de «un poquito» se queda con tres palabras. Si Mundo pasa a la abundancia, ninguna de las palabras sobrantes forma una frase hecha con «comer». Ansias y Mandado solo encajan en el grupo morado, lo que ancla la solución. Todo el vocabulario es de uso cotidiano en México; la dificultad está en el doble sentido. De las 16 entradas, solo Mundo aparece en la lista de palabras ya usadas."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:198:1",
+			"board": [
+				"Coscorrón",
+				"Cachetada",
+				"Resto",
+				"Chorro",
+				"Trancazo",
+				"Pellizco",
+				"Montón",
+				"Mundo",
+				"Mandado",
+				"Pizca",
+				"Bonche",
+				"Zape",
+				"Ansias",
+				"Migaja",
+				"Torta",
+				"Ápice"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1628,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 746
+				},
+				"costUsd": 0.038947,
+				"latencyMs": 12387,
+				"requestId": "28dfb078-3bba-4adb-8c84-c8eb19ac5ac5",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"COSCORRÓN",
+							"CACHETADA",
+							"TRANCAZO",
+							"ZAPE"
+						],
+						"category": "Golpes",
+						"explanation": "Todos son nombres de golpes; coscorrón, cachetada y zape se dan con la mano, y trancazo es un golpe fuerte en general.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"RESTO",
+							"CHORRO",
+							"MONTÓN",
+							"BONCHE"
+						],
+						"category": "Un ___ de: gran cantidad (coloquial)",
+						"explanation": "Un resto, un chorro, un montón y un bonche significan 'mucho' en el habla coloquial mexicana.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"PELLIZCO",
+							"PIZCA",
+							"MIGAJA",
+							"ÁPICE"
+						],
+						"category": "Cantidad muy pequeña",
+						"explanation": "Todos designan una porción mínima de algo.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"MUNDO",
+							"MANDADO",
+							"ANSIAS",
+							"TORTA"
+						],
+						"category": "Comer(se) ___ en expresiones",
+						"explanation": "Comerse el mundo, comerle a alguien el mandado, comer ansias y comerse la torta antes del recreo.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.96,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"COSCORRÓN",
+							"CACHETADA",
+							"TRANCAZO",
+							"ZAPE",
+							"PELLIZCO",
+							"TORTA"
+						],
+						"apparentCategory": "Golpes o agresiones físicas",
+						"whyRejected": "Pellizco no es un golpe y hace falta en cantidades pequeñas; torta como bofetada es uso sobre todo de España y hace falta en 'comerse la torta'."
+					},
+					{
+						"words": [
+							"RESTO",
+							"CHORRO",
+							"MONTÓN",
+							"BONCHE",
+							"MUNDO"
+						],
+						"apparentCategory": "Gran cantidad",
+						"whyRejected": "'Un mundo de' también indica abundancia, pero MUNDO es necesario para completar el grupo de 'comerse ___'."
+					},
+					{
+						"words": [
+							"TORTA",
+							"MIGAJA",
+							"PIZCA"
+						],
+						"apparentCategory": "Comida o cocina",
+						"whyRejected": "No hay un cuarto elemento claro, y migaja y pizca encajan mejor como cantidades mínimas."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "BONCHE",
+						"reason": "Muy común en México, pero en otros países puede ser poco conocido o tener otro sentido (fiesta, pelea)."
+					},
+					{
+						"word": "ZAPE",
+						"reason": "Como golpe en la cabeza es principalmente mexicano y centroamericano."
+					}
+				],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Tablero con solución única: MANDADO y ANSIAS solo encajan con 'comer(se)', lo que obliga a sumar MUNDO y TORTA. 'Un resto', 'comer ansias' y 'comerle el mandado' son de registro muy mexicano. Las expresiones del grupo morado varían en forma (comer, comerse, comerle) y artículo, y la de la torta está truncada, pero la regla se sostiene."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Golpes, dicho a la mexicana",
+						"solverCategory": "Golpes",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Hay un ___ (¡muchísimo!)",
+						"solverCategory": "Un ___ de: gran cantidad (coloquial)",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "green",
+						"category": "Un poquito de algo",
+						"solverCategory": "Cantidad muy pequeña",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Comer o comerse ___ (frases hechas)",
+						"solverCategory": "Comer(se) ___ en expresiones",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "obscure-word",
+						"difficulty": "blue",
+						"words": [
+							"BONCHE"
+						],
+						"reason": "Muy común en México, pero en otros países puede ser poco conocido o tener otro sentido (fiesta, pelea)."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "yellow",
+						"words": [
+							"ZAPE"
+						],
+						"reason": "Como golpe en la cabeza es principalmente mexicano y centroamericano."
+					}
+				],
+				"solverConfidence": 0.96,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1284,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 4969
+				},
+				"costUsd": 0.065874,
+				"latencyMs": 11115,
+				"requestId": "91832cbe-0239-494c-93bf-f30519aab997",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 91,
+					"solutionUniqueness": 95,
+					"misdirectionQuality": 78,
+					"categoryOriginality": 68,
+					"difficultyProgression": 72,
+					"vocabularyAccessibility": 90
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"purple"
+				],
+				"feedback": "The puzzle is valid and has one solution. MANDADO and ANSIAS only fit \"comer(se) ___\", which forces MUNDO and TORTA into purple. Moving PELLIZCO to the blows leaves \"un poquito\" one word short.\n\nStrengths:\n- The purple group is idiomatic, very Mexican, and requires real reinterpretation of MANDADO and TORTA.\n- The false groups MONTÓN/CHORRO/BONCHE/MUNDO and PELLIZCO/ZAPE/COSCORRÓN/CACHETADA are convincing. TORTA as a blow adds further interference.\n\nWeaknesses for the hard tier:\n1. Three of the four groups are plain synonym sets (blows, tiny amounts, large amounts), and two of those are mirror-image quantity categories. No group uses letter-level or structural wordplay, although the hard brief invites it for blue and purple. The blind solver found everything with 0.96 confidence.\n2. Blue is no harder than green. MONTÓN, CHORRO and BONCHE are recognized at once as \"mucho\", and the solver ranked that group below \"un poquito\".\n\nIf revising:\n- Keep yellow, green and purple.\n- Replace blue with a group using a different mechanic (hidden words, a shared beginning or ending, an accent change, or grammatical reinterpretation). Choose at least two members that also look like blows, small amounts or food, so the interference survives.\n- If you keep the abundance theme instead, use less transparent members whose first reading belongs to another group.\n- Recheck uniqueness after any swap. MUNDO's decoy role depends on the abundance words, so losing blue means building a new false group.\n\nMinor wording fixes:\n- The usual form is \"comerle el mandado a alguien\". State it that way in the purple explanation, and note that the pattern covers comer, comerse and comerle.\n- BONCHE and ZAPE are regional but familiar in Mexico, so they are acceptable for this audience.\n- Drop the \"Golpes o poquito\" and similar single-word misdirection notes that repeat the declared false groups."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 91,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 78,
+					"categoryOriginality": 68,
+					"difficultyProgression": 72,
+					"vocabularyAccessibility": 90
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 84.8,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 12666,
+				"cacheReadInputTokens": 7796,
+				"cacheCreationInputTokens": 27192
+			},
+			"costUsd": 0.47244,
+			"latencyMs": 106977
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1705,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1241
+					},
+					"costUsd": 0.044525,
+					"latencyMs": 16753,
+					"requestId": "4cc7cb6f-d89b-427f-98e4-31fca8864281",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Primero se oyen y luego te sobas."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Si solo te toca eso, seguro te quedas con ganas de más."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Entre cuates, se dicen cuando ya perdiste la cuenta de algo."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Con el verbo correcto, les hincas el diente sin tener hambre."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1705,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1241
+		},
+		"costUsd": 0.044525,
+		"latencyMs": 16753
+	}
+}

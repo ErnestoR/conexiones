@@ -1,0 +1,719 @@
+{
+	"id": 249,
+	"createdAt": "2026-12-25T06:57:22.728Z",
+	"runId": "2026-12-25T06-53-24Z-xyo4",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 85.6,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 26793,
+			"cacheReadInputTokens": 10243,
+			"cacheCreationInputTokens": 35588
+		},
+		"costUsd": 0.822645,
+		"latencyMs": 237743
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T06:53:24.612Z",
+			"finishedAt": "2026-12-25T06:57:01.538Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 13318,
+					"cacheReadInputTokens": 3574,
+					"cacheCreationInputTokens": 27765
+				},
+				"costUsd": 0.489203,
+				"latencyMs": 114686,
+				"requestId": "71ca545c-b8e1-4d8e-b0d3-346ff7403545",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Ligar",
+					"Pelar",
+					"Conquistar",
+					"Oler",
+					"Apretar",
+					"Heredar",
+					"Sudar",
+					"Coquetear",
+					"Reposar",
+					"Seducir",
+					"Rentar",
+					"Rechinar",
+					"Confesar",
+					"Enseñar",
+					"Cortejar",
+					"Reducir"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Buscar el amor de alguien",
+						"mechanic": "Conexión semántica directa, con un quinto candidato que pertenece a otro grupo",
+						"words": [
+							"Coquetear",
+							"Cortejar",
+							"Seducir",
+							"Conquistar"
+						],
+						"explanation": "Los cuatro verbos describen lo que hace quien quiere ganarse el corazón de otra persona. Ligar también lo parece, pero hace falta en la cocina."
+					},
+					{
+						"difficulty": "green",
+						"category": "Toman otro sentido en una receta",
+						"mechanic": "Significado secundario de verbos comunes en un contexto específico",
+						"words": [
+							"Ligar",
+							"Sudar",
+							"Reducir",
+							"Reposar"
+						],
+						"explanation": "En la cocina se liga una salsa para espesarla, se suda la cebolla a fuego bajo, se reduce un caldo para concentrarlo y se deja reposar la masa."
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ los dientes",
+						"mechanic": "Verbos que completan una expresión con la misma terminación",
+						"words": [
+							"Pelar",
+							"Rechinar",
+							"Enseñar",
+							"Apretar"
+						],
+						"explanation": "Pelar los dientes (sonreír mostrándolos), rechinar los dientes, enseñar los dientes (amenazar) y apretar los dientes (aguantar)."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Lo hacen los dos: quien da y quien recibe",
+						"mechanic": "Reinterpretación: un mismo verbo sirve para los dos lados de la acción",
+						"words": [
+							"Rentar",
+							"Heredar",
+							"Confesar",
+							"Oler"
+						],
+						"explanation": "Renta el dueño y renta el inquilino; hereda la abuela que deja la casa y hereda el nieto que se queda con ella; confiesa el pecador y confiesa el cura que lo escucha; huele la flor y huele la nariz."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Buscar pareja",
+						"words": [
+							"Coquetear",
+							"Cortejar",
+							"Conquistar",
+							"Ligar"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro son sinónimos defendibles, pero si Ligar se va con ellos, Seducir se queda sin grupo y a la receta le falta un verbo."
+					},
+					{
+						"apparentCategory": "Pasos de una receta",
+						"words": [
+							"Pelar",
+							"Sudar",
+							"Reducir",
+							"Reposar"
+						],
+						"type": "false-group",
+						"explanation": "Pelar es un paso de cocina muy evidente, pero conserva ahí su sentido de siempre y es indispensable para completar «___ los dientes»."
+					},
+					{
+						"apparentCategory": "Problemas con unos zapatos",
+						"words": [
+							"Apretar",
+							"Rechinar",
+							"Oler",
+							"Sudar"
+						],
+						"type": "false-group",
+						"explanation": "Los zapatos aprietan, rechinan, huelen y hacen sudar los pies, pero estas palabras vienen de tres grupos distintos y juntarlas impide resolver el resto."
+					},
+					{
+						"apparentCategory": "Formas de hacerse de un castillo o un terreno",
+						"words": [
+							"Conquistar",
+							"Heredar",
+							"Rentar"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres funcionan, pero el cuarto verbo natural, comprar, no está en el tablero."
+					},
+					{
+						"apparentCategory": "Señales de nervios",
+						"words": [
+							"Sudar",
+							"Rechinar",
+							"Apretar"
+						],
+						"type": "near-miss",
+						"explanation": "Sudar, rechinar los dientes y apretar la mandíbula delatan a alguien nervioso, pero falta temblar."
+					},
+					{
+						"apparentCategory": "Conquista amorosa o cocina",
+						"words": [
+							"Ligar"
+						],
+						"type": "ambiguous",
+						"explanation": "Su sentido más común es el amoroso, pero aquí se liga una salsa."
+					},
+					{
+						"apparentCategory": "Cocina o dientes",
+						"words": [
+							"Pelar"
+						],
+						"type": "ambiguous",
+						"explanation": "Hace pensar en papas y zanahorias, pero completa «pelar los dientes»."
+					},
+					{
+						"apparentCategory": "Ejercicio, nervios o cocina",
+						"words": [
+							"Sudar"
+						],
+						"type": "ambiguous",
+						"explanation": "Cabe en el esfuerzo físico, en los nervios y en los pies dentro de los zapatos, pero aquí la que suda es la cebolla."
+					},
+					{
+						"apparentCategory": "Declarar un amor o los dos lados de una acción",
+						"words": [
+							"Confesar"
+						],
+						"type": "ambiguous",
+						"explanation": "Se puede confesar un amor, lo que lo acerca al grupo romántico, pero la clave es que también confiesa el cura."
+					},
+					{
+						"apparentCategory": "Guerra o romance",
+						"words": [
+							"Conquistar"
+						],
+						"type": "ambiguous",
+						"explanation": "Se conquistan territorios y también corazones; aquí manda el corazón."
+					},
+					{
+						"apparentCategory": "Lo que hace un maestro",
+						"words": [
+							"Enseñar"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece hablar de dar clases, pero hay que leerlo como «mostrar» dentro de la expresión «enseñar los dientes»."
+					},
+					{
+						"apparentCategory": "Algo que hace la nariz",
+						"words": [
+							"Oler"
+						],
+						"type": "reinterpretation",
+						"explanation": "Hay que dejar de pensar solo en quien percibe el olor: también huele la flor que lo despide."
+					},
+					{
+						"apparentCategory": "Verbos a una letra de distancia",
+						"words": [
+							"Seducir",
+							"Reducir"
+						],
+						"type": "red-herring",
+						"explanation": "Solo cambia la primera letra, lo que sugiere un juego ortográfico que no existe. Cada uno va en un grupo distinto."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "Las 16 entradas son verbos en infinitivo, así que la forma gramatical no da pistas. «___ los dientes» solo admite cuatro verbos del tablero, por lo que Pelar queda fijo ahí. Rentar, Heredar, Confesar y Oler son los únicos que nombran tanto a quien da como a quien recibe. Con esos dos grupos fijos, Ligar tiene que ir en la receta, porque Coquetear, Cortejar, Seducir y Conquistar no tienen otro lugar posible. Se descartaron Sellar y Blanquear en el grupo de cocina porque también podrían completar «___ los dientes» y abrirían una segunda solución. No se encontró otra partición completa defendible."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:204:1",
+			"board": [
+				"Reposar",
+				"Rechinar",
+				"Heredar",
+				"Coquetear",
+				"Cortejar",
+				"Pelar",
+				"Conquistar",
+				"Confesar",
+				"Enseñar",
+				"Sudar",
+				"Oler",
+				"Apretar",
+				"Rentar",
+				"Ligar",
+				"Seducir",
+				"Reducir"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 10008,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 750
+				},
+				"costUsd": 0.206579,
+				"latencyMs": 89138,
+				"requestId": "5fc9ecf8-6f7a-4aa3-926f-09aa5a182a25",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"RECHINAR",
+							"PELAR",
+							"ENSEÑAR",
+							"APRETAR"
+						],
+						"category": "___ los dientes",
+						"explanation": "Rechinar, pelar, enseñar y apretar los dientes son expresiones de uso común; 'pelar los dientes' es muy mexicana y latinoamericana.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"COQUETEAR",
+							"CORTEJAR",
+							"CONQUISTAR",
+							"SEDUCIR"
+						],
+						"category": "Buscar el amor de alguien",
+						"explanation": "Verbos de galanteo. LIGAR también cabe, pero se necesita en otro grupo.",
+						"confidence": 0.8,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"SUDAR",
+							"RENTAR",
+							"REPOSAR",
+							"REDUCIR"
+						],
+						"category": "Cambia una letra y obtienes un verbo de estudio o cálculo",
+						"explanation": "SUDAR→SUMAR, RENTAR→RESTAR, REPOSAR→REPASAR, REDUCIR→DEDUCIR.",
+						"confidence": 0.6,
+						"estimatedDifficulty": "purple"
+					},
+					{
+						"words": [
+							"HEREDAR",
+							"CONFESAR",
+							"OLER",
+							"LIGAR"
+						],
+						"category": "Cambia una letra y obtienes un sustantivo",
+						"explanation": "HEREDAR→HEREDAD, CONFESAR→CONFESOR, OLER→OLOR, LIGAR→LUGAR.",
+						"confidence": 0.45,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.45,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"COQUETEAR",
+							"CORTEJAR",
+							"CONQUISTAR",
+							"LIGAR",
+							"SEDUCIR"
+						],
+						"apparentCategory": "Verbos de galanteo",
+						"whyRejected": "Son cinco candidatos; uno debe salir. LIGAR es el que mejor funciona en otro grupo (LIGAR→LUGAR)."
+					},
+					{
+						"words": [
+							"REPOSAR",
+							"REDUCIR",
+							"SUDAR",
+							"LIGAR",
+							"PELAR"
+						],
+						"apparentCategory": "Técnicas de cocina",
+						"whyRejected": "Con REPOSAR, REDUCIR, SUDAR y LIGAR quedarían HEREDAR, CONFESAR, OLER y RENTAR, sin una regla común clara."
+					},
+					{
+						"words": [
+							"OLER",
+							"SUDAR",
+							"CONFESAR",
+							"HEREDAR"
+						],
+						"apparentCategory": "Cambia una letra y obtienes un sustantivo (OLOR, SUDOR, CONFESOR, HEREDAD)",
+						"whyRejected": "Dejaría RENTAR, REPOSAR y REDUCIR sin un cuarto elemento claro entre los verbos de galanteo."
+					},
+					{
+						"words": [
+							"REPOSAR",
+							"RECHINAR",
+							"RENTAR",
+							"REDUCIR"
+						],
+						"apparentCategory": "Empiezan con RE",
+						"whyRejected": "Regla superficial que deja incompleto el grupo de 'los dientes'."
+					},
+					{
+						"words": [
+							"SUDAR",
+							"OLER",
+							"REPOSAR",
+							"APRETAR"
+						],
+						"apparentCategory": "Relacionados con los pies o los zapatos",
+						"whyRejected": "Asociación vaga; APRETAR se necesita con 'los dientes'."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "LIGAR",
+						"reason": "Palabra conocida, pero su sentido culinario (ligar una salsa) es más técnico que el de coquetear."
+					}
+				],
+				"unnaturalExpressions": [],
+				"invalidCategories": [
+					{
+						"words": [
+							"HEREDAR",
+							"CONFESAR",
+							"OLER",
+							"LIGAR"
+						],
+						"category": "Cambia una letra y obtienes un sustantivo",
+						"reason": "Regla muy abierta: SUDAR→SUDOR y PELAR→PILAR también la cumplen, y HEREDAD es un sustantivo poco cotidiano."
+					}
+				],
+				"notes": "El grupo de 'los dientes' es el más firme. El grupo de HEREDAR, CONFESAR, OLER y LIGAR es una reconstrucción mía y el punto más débil: la regla prevista podría ser otra. SEDUCIR→DEDUCIR también compite con REDUCIR→DEDUCIR."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "blue",
+						"category": "___ los dientes",
+						"solverCategory": "___ los dientes",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Buscar el amor de alguien",
+						"solverCategory": "Buscar el amor de alguien",
+						"solverConfidence": 0.8,
+						"estimatedDifficulty": "yellow"
+					}
+				],
+				"missedGroups": [
+					{
+						"difficulty": "green",
+						"category": "Toman otro sentido en una receta",
+						"words": [
+							"Ligar",
+							"Sudar",
+							"Reducir",
+							"Reposar"
+						],
+						"solverPlacement": [
+							{
+								"word": "Ligar",
+								"solverCategory": "Cambia una letra y obtienes un sustantivo"
+							},
+							{
+								"word": "Sudar",
+								"solverCategory": "Cambia una letra y obtienes un verbo de estudio o cálculo"
+							},
+							{
+								"word": "Reducir",
+								"solverCategory": "Cambia una letra y obtienes un verbo de estudio o cálculo"
+							},
+							{
+								"word": "Reposar",
+								"solverCategory": "Cambia una letra y obtienes un verbo de estudio o cálculo"
+							}
+						]
+					},
+					{
+						"difficulty": "purple",
+						"category": "Lo hacen los dos: quien da y quien recibe",
+						"words": [
+							"Rentar",
+							"Heredar",
+							"Confesar",
+							"Oler"
+						],
+						"solverPlacement": [
+							{
+								"word": "Rentar",
+								"solverCategory": "Cambia una letra y obtienes un verbo de estudio o cálculo"
+							},
+							{
+								"word": "Heredar",
+								"solverCategory": "Cambia una letra y obtienes un sustantivo"
+							},
+							{
+								"word": "Confesar",
+								"solverCategory": "Cambia una letra y obtienes un sustantivo"
+							},
+							{
+								"word": "Oler",
+								"solverCategory": "Cambia una letra y obtienes un sustantivo"
+							}
+						]
+					}
+				],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": false,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "invalid-category",
+						"difficulty": "purple",
+						"words": [
+							"HEREDAR",
+							"CONFESAR",
+							"OLER",
+							"LIGAR"
+						],
+						"reason": "Cambia una letra y obtienes un sustantivo: Regla muy abierta: SUDAR→SUDOR y PELAR→PILAR también la cumplen, y HEREDAD es un sustantivo poco cotidiano."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "green",
+						"words": [
+							"LIGAR"
+						],
+						"reason": "Palabra conocida, pero su sentido culinario (ligar una salsa) es más técnico que el de coquetear."
+					}
+				],
+				"solverConfidence": 0.45,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1413,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 5732
+				},
+				"costUsd": 0.074558,
+				"latencyMs": 12729,
+				"requestId": "8b6d7e51-4151-4a92-a47f-e96ff0e99c66",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 91,
+					"solutionUniqueness": 92,
+					"misdirectionQuality": 84,
+					"categoryOriginality": 84,
+					"difficultyProgression": 82,
+					"vocabularyAccessibility": 94
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups; no replacement is required.\n\nUniqueness: only PELAR, RECHINAR, ENSEÑAR and APRETAR complete «___ los dientes», so PELAR cannot move to the recipe group. With REPOSAR, SUDAR and REDUCIR needing a fourth cooking verb, LIGAR is forced out of the romance set. The blind solver's alternative is not defensible. It relies on two ad hoc letter-change rules: REPOSAR→REPASAR and RENTAR→RESTAR under a vague \"study or calculation\" label, and an open \"becomes a noun\" rule that SUDAR→SUDOR also satisfies. The \"invalid category\" flag refers to the solver's own invented group, not to the intended purple.\n\nPurple: RENTAR, HEREDAR, CONFESAR and OLER is the best idea on the board. All four really work from both sides in Mexican and Latin American usage («heredó la casa a sus hijos», «el cura lo confesó»). The label «quien da y quien recibe» is slightly loose for OLER and CONFESAR; something like «El mismo verbo sirve para los dos lados de la acción» would be more exact.\n\nGreen: valid and natural. LIGAR in the culinary sense is the most technical use, but the word is common and recoverable by elimination. REPOSAR barely changes meaning in a recipe, so a label such as «Verbos de receta» would be safer than «Toman otro sentido en una receta».\n\nMisdirection: the five-verb romance set (with LIGAR) and the five-verb cooking set (with PELAR) interlock well. The shoe group (APRETAR, RECHINAR, OLER, SUDAR) is weaker because SUDAR applies to the feet, not the shoes. The \"castle\" near-miss is marginal.\n\nProgression: blue is a fairly transparent fill-in phrase and was the solver's most confident group, so it may fall before green. If you revise, consider swapping the blue and green difficulties. This is optional polish."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 91,
+					"solutionUniqueness": 79,
+					"misdirectionQuality": 84,
+					"categoryOriginality": 84,
+					"difficultyProgression": 82,
+					"vocabularyAccessibility": 94
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 85.6,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 24739,
+				"cacheReadInputTokens": 7796,
+				"cacheCreationInputTokens": 34247
+			},
+			"costUsd": 0.77034,
+			"latencyMs": 216553
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 2054,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1341
+					},
+					"costUsd": 0.052305,
+					"latencyMs": 21190,
+					"requestId": "b1eb0e2e-7f13-4057-ba85-c59d36a0c1f7",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Se vale usar miradas, flores y hasta una serenata bajo el balcón."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Cuando un chef los dice, no habla de siestas, gimnasios ni romances."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "A todos les falta algo que el ratón cambia por monedas."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Algo pasa de un lado a otro, y en ambos lados se usa el mismo verbo."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 2054,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1341
+		},
+		"costUsd": 0.052305,
+		"latencyMs": 21190
+	}
+}

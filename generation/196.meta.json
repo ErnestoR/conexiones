@@ -1,0 +1,1067 @@
+{
+	"id": 196,
+	"createdAt": "2026-12-25T06:25:54.866Z",
+	"runId": "2026-12-25T06-22-15Z-4oml",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 2,
+		"acceptedAttempt": 2,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 12,
+			"outputTokens": 26147,
+			"cacheReadInputTokens": 8075,
+			"cacheCreationInputTokens": 60818
+		},
+		"costUsd": 1.011147,
+		"latencyMs": 219384
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T06:22:15.338Z",
+			"finishedAt": "2026-12-25T06:24:24.038Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 11717,
+					"cacheReadInputTokens": 0,
+					"cacheCreationInputTokens": 23863
+				},
+				"costUsd": 0.425252,
+				"latencyMs": 98505,
+				"requestId": "4506c43e-25fa-490e-a6fd-58c7f1165cc8",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Cantar",
+					"Zarpar",
+					"Romper",
+					"Volar",
+					"Navegar",
+					"Atracar",
+					"Soltar",
+					"Cortar",
+					"Clavar",
+					"Desembuchar",
+					"Terminar",
+					"Encallar",
+					"Tronar",
+					"Naufragar",
+					"Bajar",
+					"Escupir"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Un viaje en barco que acaba mal",
+						"mechanic": "Asociación semántica directa: verbos náuticos",
+						"words": [
+							"Zarpar",
+							"Navegar",
+							"Encallar",
+							"Naufragar"
+						],
+						"explanation": "Son las etapas de una travesía desastrosa: el barco zarpa, navega, encalla y naufraga."
+					},
+					{
+						"difficulty": "green",
+						"category": "Ponerle fin a un noviazgo: ___ con alguien",
+						"mechanic": "Verbos que comparten un sentido sentimental al combinarse con «con»",
+						"words": [
+							"Cortar",
+							"Tronar",
+							"Romper",
+							"Terminar"
+						],
+						"explanation": "Cortar con alguien, tronar con alguien, romper con alguien y terminar con alguien: cuatro maneras de decir que se acabó el noviazgo."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Confesar, dicho de otro modo",
+						"mechanic": "Sentido figurado y coloquial de verbos comunes",
+						"words": [
+							"Cantar",
+							"Soltar",
+							"Escupir",
+							"Desembuchar"
+						],
+						"explanation": "En un interrogatorio, el sospechoso canta, suelta la verdad, la escupe o desembucha: los cuatro verbos significan revelar lo que se callaba."
+					},
+					{
+						"difficulty": "purple",
+						"category": "También significan robar",
+						"mechanic": "Segundo significado inesperado de verbos comunes",
+						"words": [
+							"Volar",
+							"Bajar",
+							"Clavar",
+							"Atracar"
+						],
+						"explanation": "«Me volaron la cartera», «le bajaron el celular», «se clavó el dinero» y «atracaron el banco»: nadie va por el aire, usa un martillo ni llega a puerto; todos están robando."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Lo que haces en una fiesta de cumpleaños",
+						"words": [
+							"Cantar",
+							"Romper",
+							"Cortar",
+							"Tronar"
+						],
+						"type": "false-group",
+						"explanation": "Cantar Las Mañanitas, romper la piñata, cortar el pastel y tronar los globos forman un grupo muy convincente. Pero elegirlo deja a Terminar sin compañeros y al grupo de confesar con solo tres verbos."
+					},
+					{
+						"apparentCategory": "Maniobras de un barco",
+						"words": [
+							"Zarpar",
+							"Navegar",
+							"Encallar",
+							"Atracar"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro son verbos náuticos legítimos, pero esta selección deja fuera a Naufragar, que no cabe en ningún otro grupo. Atracar se necesita con el sentido de robar."
+					},
+					{
+						"apparentCategory": "Lo que haces en la computadora",
+						"words": [
+							"Navegar",
+							"Bajar",
+							"Cortar"
+						],
+						"type": "near-miss",
+						"explanation": "Navegar en internet, bajar archivos y cortar texto sugieren un grupo digital, pero faltan Copiar o Pegar. Cada verbo pertenece a un grupo distinto."
+					},
+					{
+						"apparentCategory": "Lo que haces con un papalote",
+						"words": [
+							"Volar",
+							"Soltar",
+							"Bajar"
+						],
+						"type": "near-miss",
+						"explanation": "El papalote se vuela, se le suelta hilo y se baja, pero falta un cuarto verbo, como Enrollar. Soltar va con confesar; Volar y Bajar, con robar."
+					},
+					{
+						"apparentCategory": "Verbos náuticos o formas de robar",
+						"words": [
+							"Atracar"
+						],
+						"type": "ambiguous",
+						"explanation": "Un barco atraca en el muelle y un ladrón atraca un banco. Los otros verbos náuticos no significan robar, así que Atracar debe ir con los robos."
+					},
+					{
+						"apparentCategory": "Cumpleaños, computadora o noviazgo",
+						"words": [
+							"Cortar"
+						],
+						"type": "ambiguous",
+						"explanation": "Se corta el pastel, se corta un texto para pegarlo y se corta con la pareja."
+					},
+					{
+						"apparentCategory": "Cumpleaños, aves o confesiones",
+						"words": [
+							"Cantar"
+						],
+						"type": "ambiguous",
+						"explanation": "Se cantan Las Mañanitas, cantan los pájaros y también canta el sospechoso que confiesa."
+					},
+					{
+						"apparentCategory": "Computadora, papalotes o robos",
+						"words": [
+							"Bajar"
+						],
+						"type": "ambiguous",
+						"explanation": "Se baja un archivo, se baja un papalote y, en el habla coloquial, a alguien le bajan la cartera."
+					},
+					{
+						"apparentCategory": "Globos, tormentas o noviazgos",
+						"words": [
+							"Tronar"
+						],
+						"type": "ambiguous",
+						"explanation": "Truena un globo, truena el cielo y truena una pareja."
+					},
+					{
+						"apparentCategory": "Lo que hacen los pájaros",
+						"words": [
+							"Volar",
+							"Cantar"
+						],
+						"type": "red-herring",
+						"explanation": "Es una asociación inmediata, pero solo reúne dos verbos, y cada uno esconde un sentido policiaco distinto: robar y confesar."
+					},
+					{
+						"apparentCategory": "Trabajo con martillo y clavos",
+						"words": [
+							"Clavar"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece una acción de carpintería, pero hay que leerlo como en «se clavó el dinero», es decir, se lo robó."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "Las 16 entradas son infinitivos, de modo que la forma gramatical no da pistas. Terminar, Escupir, Desembuchar y Naufragar anclan sus grupos porque no tienen otro destino razonable. Atracar es el quinto verbo náutico, pero solo Volar, Bajar, Clavar y Atracar significan robar, lo que obliga a sacarlo del barco. El falso grupo del cumpleaños toma tres verbos del noviazgo y uno de las confesiones, y deja a Terminar aislado. Los cuatro verbos del grupo verde funcionan con la misma construcción, «___ con alguien»; Soltar no la admite con ese sentido. Los usos coloquiales de tronar, volar, bajar y clavar son comunes en México. No se encontró otra partición completa defendible."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:196:1",
+			"board": [
+				"Escupir",
+				"Naufragar",
+				"Clavar",
+				"Zarpar",
+				"Romper",
+				"Navegar",
+				"Volar",
+				"Encallar",
+				"Bajar",
+				"Cantar",
+				"Tronar",
+				"Cortar",
+				"Soltar",
+				"Terminar",
+				"Atracar",
+				"Desembuchar"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1745,
+					"cacheReadInputTokens": 0,
+					"cacheCreationInputTokens": 2810
+				},
+				"costUsd": 0.057388,
+				"latencyMs": 13025,
+				"requestId": "fc277388-d41c-4a0b-b5a5-14eddbf3cace",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"ROMPER",
+							"TRONAR",
+							"CORTAR",
+							"TERMINAR"
+						],
+						"category": "Poner fin a una relación amorosa",
+						"explanation": "Los cuatro verbos se usan con «con alguien» para decir que se acaba un noviazgo; «tronar» es coloquial en México.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"NAUFRAGAR",
+							"ZARPAR",
+							"NAVEGAR",
+							"ENCALLAR"
+						],
+						"category": "Lo que puede hacer un barco",
+						"explanation": "Verbos náuticos cuyo sujeto es una embarcación.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"ESCUPIR",
+							"CANTAR",
+							"SOLTAR",
+							"DESEMBUCHAR"
+						],
+						"category": "Confesar o revelar información",
+						"explanation": "Verbos coloquiales para decir lo que se callaba: escupir o soltar la verdad, cantar ante la policía, desembuchar.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"CLAVAR",
+							"VOLAR",
+							"BAJAR",
+							"ATRACAR"
+						],
+						"category": "Robar (coloquial)",
+						"explanation": "En el habla mexicana, clavarse, volarse o bajarle algo a alguien es robarlo; atracar es asaltar.",
+						"confidence": 0.94,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.95,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"NAUFRAGAR",
+							"ZARPAR",
+							"NAVEGAR",
+							"ENCALLAR",
+							"ATRACAR"
+						],
+						"apparentCategory": "Verbos náuticos",
+						"whyRejected": "Hay cinco candidatos; ATRACAR es el único que también significa robar con claridad, y ese grupo lo necesita para llegar a cuatro."
+					},
+					{
+						"words": [
+							"ROMPER",
+							"CORTAR",
+							"TERMINAR",
+							"SOLTAR"
+						],
+						"apparentCategory": "Terminar una relación o dejar ir a alguien",
+						"whyRejected": "SOLTAR es dejar ir emocionalmente, no terminar con la pareja; TRONAR encaja mejor y SOLTAR hace falta en el grupo de confesar."
+					},
+					{
+						"words": [
+							"NAVEGAR",
+							"BAJAR",
+							"CORTAR"
+						],
+						"apparentCategory": "Acciones en la computadora o internet",
+						"whyRejected": "Solo hay tres candidatos claros y no se encuentra un cuarto."
+					},
+					{
+						"words": [
+							"VOLAR",
+							"NAVEGAR",
+							"BAJAR"
+						],
+						"apparentCategory": "Desplazarse o viajar",
+						"whyRejected": "La conexión es vaga y no hay un cuarto elemento preciso."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"CLAVAR",
+							"VOLAR"
+						],
+						"reason": "Con el sentido de robar, en México se usan sobre todo en forma pronominal (clavarse, volarse algo); el infinitivo simple es menos natural, aunque aceptable como pista."
+					}
+				],
+				"invalidCategories": [],
+				"notes": "ATRACAR es el puente entre los grupos náutico y de robo. En el lunfardo rioplatense, ZARPAR también puede significar robar, lo que permitiría intercambiarlo con ATRACAR, pero es un uso regional que no encaja con el registro mexicano del tablero. El sentido de robar de CLAVAR, VOLAR y BAJAR es principalmente mexicano y puede costar en otros países."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "green",
+						"category": "Ponerle fin a un noviazgo: ___ con alguien",
+						"solverCategory": "Poner fin a una relación amorosa",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Un viaje en barco que acaba mal",
+						"solverCategory": "Lo que puede hacer un barco",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Confesar, dicho de otro modo",
+						"solverCategory": "Confesar o revelar información",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "También significan robar",
+						"solverCategory": "Robar (coloquial)",
+						"solverConfidence": 0.94,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "purple",
+						"words": [
+							"CLAVAR",
+							"VOLAR"
+						],
+						"reason": "Con el sentido de robar, en México se usan sobre todo en forma pronominal (clavarse, volarse algo); el infinitivo simple es menos natural, aunque aceptable como pista."
+					}
+				],
+				"solverConfidence": 0.95,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1995,
+					"cacheReadInputTokens": 0,
+					"cacheCreationInputTokens": 7335
+				},
+				"costUsd": 0.098588,
+				"latencyMs": 17113,
+				"requestId": "34b344e8-2cc3-4706-84ea-ec30bc987853",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [
+					{
+						"difficulty": "purple",
+						"reason": "«Volar», «Bajar» and «Atracar» mean 'robar' as plain transitive verbs («me volaron la cartera», «le bajaron el celular», «atracaron el banco»), but «Clavar» normally takes that sense only in the pronominal form «clavarse algo». The designer's own example, «se clavó el dinero», needs the pronoun, so the bare infinitive on the board does not fit the category «También significan robar» as cleanly as the other three."
+					}
+				],
+				"scores": {
+					"linguisticValidity": 80,
+					"solutionUniqueness": 90,
+					"misdirectionQuality": 70,
+					"categoryOriginality": 57,
+					"difficultyProgression": 60,
+					"vocabularyAccessibility": 90
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue"
+				],
+				"feedback": "The puzzle is fair and has one defensible solution, but it plays below the hard tier. The blind solver found all four groups with 0.95 overall confidence and rated none below 0.94.\n\nKEEP\n- Yellow: «Zarpar, Navegar, Encallar, Naufragar» is accessible and coherent.\n- Green: «Cortar, Tronar, Romper, Terminar» shares the exact frame «___ con alguien».\n- Blue: «Cantar, Soltar, Escupir, Desembuchar» is natural and consistent. «Desembuchar» gives the category away, so a less transparent verb would make it harder.\n- The birthday false group «Cantar, Romper, Cortar, Tronar» is the best decoy. It draws on two groups and strands «Terminar».\n\nFIX PURPLE\n1. «Clavar» means 'robar' mainly as «clavarse algo», while the other three work without the pronoun. Replace it with a plain transitive verb such as «Tumbar» («me tumbaron la cartera») or «Limpiar» («le limpiaron la casa»), then recheck for new overlaps.\n2. «Atracar» works as the bridge from the nautical group, but robbery is already one of its everyday meanings. It therefore reveals the category instead of delivering the 'unexpected second meaning' the mechanic promises.\n3. The robbery senses of «Volar», «Bajar» and «Clavar» are mostly Mexican, so the group is harder for players elsewhere because of regional usage, not because of the connection.\n\nRAISE THE DIFFICULTY\n- All four groups are sets of verbs sharing a meaning, and blue and purple both rely on colloquial second senses, so the mechanics feel repetitive. The hard brief calls on blue and purple to draw on a wider range.\n- The strongest revision is to replace purple with a structural mechanic (hidden words, letter change, accent change, or a begins/ends-with pattern) built on common infinitives. Choose words that also look nautical, birthday-related or like breakup verbs, so the interference survives.\n- If you change purple this way, keep a fifth nautical candidate like «Atracar» only if it fits the new rule.\n\nUNIQUENESS NOTE\nIn Rioplatense slang «Zarpar» can also mean 'robar', which would let it swap with «Atracar». This is not confirmed as an alternative: the usage is regional, and «Atracar» does not fit the yellow theme of a voyage that ends badly. If a robbery group stays, replacing «Zarpar» with another voyage verb would remove the risk."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 80,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 70,
+					"categoryOriginality": 57,
+					"difficultyProgression": 60,
+					"vocabularyAccessibility": 90
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 77.6,
+				"hardRejects": [
+					{
+						"code": "inconsistent-transformation",
+						"detail": "purple: «Volar», «Bajar» and «Atracar» mean 'robar' as plain transitive verbs («me volaron la cartera», «le bajaron el celular», «atracaron el banco»), but «Clavar» normally takes that sense only in the pronominal form «clavarse algo». The designer's own example, «se clavó el dinero», needs the pronoun, so the bare infinitive on the board does not fit the category «También significan robar» as cleanly as the other three."
+					}
+				],
+				"belowThreshold": [],
+				"accepted": false
+			},
+			"decision": "rejected-hard",
+			"rejectionReasons": [
+				"[inconsistent-transformation] purple: «Volar», «Bajar» and «Atracar» mean 'robar' as plain transitive verbs («me volaron la cartera», «le bajaron el celular», «atracaron el banco»), but «Clavar» normally takes that sense only in the pronominal form «clavarse algo». The designer's own example, «se clavó el dinero», needs the pronoun, so the bare infinitive on the board does not fit the category «También significan robar» as cleanly as the other three."
+			],
+			"feedback": "Your previous puzzle was rejected by the editorial pipeline. Revise it according to the findings below.\n\n## Blind solver (saw only the 16 words, nothing else)\nOutcome: linguistically-invalid; solver confidence 0.95.\nMatched intended groups: green, yellow, blue, purple.\n\n## Linguistic flags from the solver\n- unnatural-expression in \"También significan robar\" (purple): CLAVAR, VOLAR — Con el sentido de robar, en México se usan sobre todo en forma pronominal (clavarse, volarse algo); el infinitivo simple es menos natural, aunque aceptable como pista.\n\n## Editorial judge\n- Inconsistent transformation in \"También significan robar\" (purple): «Volar», «Bajar» and «Atracar» mean 'robar' as plain transitive verbs («me volaron la cartera», «le bajaron el celular», «atracaron el banco»), but «Clavar» normally takes that sense only in the pronominal form «clavarse algo». The designer's own example, «se clavó el dinero», needs the pronoun, so the bare infinitive on the board does not fit the category «También significan robar» as cleanly as the other three.\nThe puzzle is fair and has one defensible solution, but it plays below the hard tier. The blind solver found all four groups with 0.95 overall confidence and rated none below 0.94.\n\nKEEP\n- Yellow: «Zarpar, Navegar, Encallar, Naufragar» is accessible and coherent.\n- Green: «Cortar, Tronar, Romper, Terminar» shares the exact frame «___ con alguien».\n- Blue: «Cantar, Soltar, Escupir, Desembuchar» is natural and consistent. «Desembuchar» gives the category away, so a less transparent verb would make it harder.\n- The birthday false group «Cantar, Romper, Cortar, Tronar» is the best decoy. It draws on two groups and strands «Terminar».\n\nFIX PURPLE\n1. «Clavar» means 'robar' mainly as «clavarse algo», while the other three work without the pronoun. Replace it with a plain transitive verb such as «Tumbar» («me tumbaron la cartera») or «Limpiar» («le limpiaron la casa»), then recheck for new overlaps.\n2. «Atracar» works as the bridge from the nautical group, but robbery is already one of its everyday meanings. It therefore reveals the category instead of delivering the 'unexpected second meaning' the mechanic promises.\n3. The robbery senses of «Volar», «Bajar» and «Clavar» are mostly Mexican, so the group is harder for players elsewhere because of regional usage, not because of the connection.\n\nRAISE THE DIFFICULTY\n- All four groups are sets of verbs sharing a meaning, and blue and purple both rely on colloquial second senses, so the mechanics feel repetitive. The hard brief calls on blue and purple to draw on a wider range.\n- The strongest revision is to replace purple with a structural mechanic (hidden words, letter change, accent change, or a begins/ends-with pattern) built on common infinitives. Choose words that also look nautical, birthday-related or like breakup verbs, so the interference survives.\n- If you change purple this way, keep a fifth nautical candidate like «Atracar» only if it fits the new rule.\n\nUNIQUENESS NOTE\nIn Rioplatense slang «Zarpar» can also mean 'robar', which would let it swap with «Atracar». This is not confirmed as an alternative: the usage is regional, and «Atracar» does not fit the yellow theme of a voyage that ends badly. If a robbery group stays, replacing «Zarpar» with another voyage verb would remove the risk.\n\n## Editorial scores (0-100)\n- linguisticValidity: 80\n- solutionUniqueness: 100\n- misdirectionQuality: 70\n- categoryOriginality: 57\n- difficultyProgression: 60\n- vocabularyAccessibility: 90\nTotal: 77.6 (minimum 70).\n- HARD REJECT [inconsistent-transformation]: purple: «Volar», «Bajar» and «Atracar» mean 'robar' as plain transitive verbs («me volaron la cartera», «le bajaron el celular», «atracaron el banco»), but «Clavar» normally takes that sense only in the pronominal form «clavarse algo». The designer's own example, «se clavó el dinero», needs the pronoun, so the bare infinitive on the board does not fit the category «También significan robar» as cleanly as the other three.\n\n## Instructions\nKeep these groups (they worked): \"Un viaje en barco que acaba mal\" (yellow), \"Ponerle fin a un noviazgo: ___ con alguien\" (green), \"Confesar, dicho de otro modo\" (blue).\nRework or replace: \"También significan robar\" (purple).\nKeep the decoy minimums for this tier (at least 2 near-miss, 1 false-group, 4 ambiguous, 1 reinterpretation; at least 2 decoys whose words span two or more intended groups) and re-run your adversarial self-check for alternative complete solutions.\nReturn the complete revised puzzle (all 16 entries, four groups, misdirections and validation), not a diff.",
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 15457,
+				"cacheReadInputTokens": 0,
+				"cacheCreationInputTokens": 34008
+			},
+			"costUsd": 0.581228,
+			"latencyMs": 128643
+		},
+		{
+			"attempt": 2,
+			"startedAt": "2026-12-25T06:24:24.077Z",
+			"finishedAt": "2026-12-25T06:25:40.793Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 3,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 7705,
+					"cacheReadInputTokens": 3574,
+					"cacheCreationInputTokens": 24748
+				},
+				"costUsd": 0.352807,
+				"latencyMs": 64789,
+				"requestId": "b7911cb3-9f11-4695-b3e3-e6fc33f29ad6",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Tomar",
+					"Cortar",
+					"Navegar",
+					"Cantar",
+					"Zarpar",
+					"Escupir",
+					"Romper",
+					"Remar",
+					"Soltar",
+					"Quemar",
+					"Encallar",
+					"Tronar",
+					"Naufragar",
+					"Terminar",
+					"Vomitar",
+					"Informar"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Un viaje en barco que acaba mal",
+						"mechanic": "Asociación semántica directa: verbos náuticos",
+						"words": [
+							"Zarpar",
+							"Navegar",
+							"Encallar",
+							"Naufragar"
+						],
+						"explanation": "Son las etapas de una travesía desastrosa: el barco zarpa, navega, encalla y naufraga."
+					},
+					{
+						"difficulty": "green",
+						"category": "Ponerle fin a un noviazgo: ___ con alguien",
+						"mechanic": "Verbos que comparten un sentido sentimental al combinarse con «con»",
+						"words": [
+							"Cortar",
+							"Tronar",
+							"Romper",
+							"Terminar"
+						],
+						"explanation": "Cortar con alguien, tronar con alguien, romper con alguien y terminar con alguien: cuatro maneras de decir que se acabó el noviazgo."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Confesar, dicho de otro modo",
+						"mechanic": "Sentido figurado de verbos comunes",
+						"words": [
+							"Cantar",
+							"Soltar",
+							"Escupir",
+							"Vomitar"
+						],
+						"explanation": "En un interrogatorio, el sospechoso canta, suelta la verdad, la escupe o la vomita: los cuatro verbos significan revelar lo que se callaba."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Todos terminan en el MAR",
+						"mechanic": "Patrón estructural: verbos cuyas tres últimas letras forman la palabra MAR",
+						"words": [
+							"Remar",
+							"Tomar",
+							"Quemar",
+							"Informar"
+						],
+						"explanation": "No importa lo que significan, sino cómo se escriben: re-MAR, to-MAR, que-MAR e infor-MAR. El barco se hunde en el grupo amarillo, pero los que de verdad terminan en el MAR son estos cuatro."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Lo que haces en una fiesta de cumpleaños",
+						"words": [
+							"Cantar",
+							"Romper",
+							"Cortar",
+							"Tronar"
+						],
+						"type": "false-group",
+						"explanation": "Cantar Las Mañanitas, romper la piñata, cortar el pastel y tronar los globos forman un grupo muy convincente. Pero elegirlo deja a Terminar sin compañeros y al grupo de confesar con solo tres verbos."
+					},
+					{
+						"apparentCategory": "Verbos de barcos y lanchas",
+						"words": [
+							"Zarpar",
+							"Navegar",
+							"Remar",
+							"Encallar"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro se relacionan con embarcaciones, pero esta selección deja fuera a Naufragar, que no cabe en ningún otro grupo. Remar se necesita por sus letras, no por su significado."
+					},
+					{
+						"apparentCategory": "Lo que se hace con la boca",
+						"words": [
+							"Cantar",
+							"Escupir",
+							"Vomitar",
+							"Tomar"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro pasan por la boca, pero elegirlos deja a Soltar sin grupo y a los verbos que terminan en MAR con solo tres."
+					},
+					{
+						"apparentCategory": "Lo que haces en la computadora",
+						"words": [
+							"Navegar",
+							"Cortar",
+							"Quemar"
+						],
+						"type": "near-miss",
+						"explanation": "Navegar en internet, cortar texto y quemar un disco sugieren un grupo digital, pero faltan Copiar o Pegar. Cada verbo pertenece a un grupo distinto."
+					},
+					{
+						"apparentCategory": "Una noche de copas que se salió de control",
+						"words": [
+							"Tomar",
+							"Cantar",
+							"Vomitar"
+						],
+						"type": "near-miss",
+						"explanation": "Tomar de más, cantar a gritos y vomitar cuentan una historia conocida, pero falta un cuarto verbo, como Bailar. Cantar y Vomitar van con confesar; Tomar termina en MAR."
+					},
+					{
+						"apparentCategory": "Embarcaciones o letras escondidas",
+						"words": [
+							"Remar"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece el quinto verbo náutico, pero también termina en MAR. Como Naufragar solo cabe en el viaje en barco, Remar debe salir de ahí."
+					},
+					{
+						"apparentCategory": "Cumpleaños, computadora o noviazgo",
+						"words": [
+							"Cortar"
+						],
+						"type": "ambiguous",
+						"explanation": "Se corta el pastel, se corta un texto para pegarlo y se corta con la pareja."
+					},
+					{
+						"apparentCategory": "Cumpleaños, noche de copas o confesiones",
+						"words": [
+							"Cantar"
+						],
+						"type": "ambiguous",
+						"explanation": "Se cantan Las Mañanitas, se canta con unas copas encima y también canta el sospechoso que confiesa."
+					},
+					{
+						"apparentCategory": "Globos, tormentas o noviazgos",
+						"words": [
+							"Tronar"
+						],
+						"type": "ambiguous",
+						"explanation": "Truena un globo, truena el cielo y truena una pareja."
+					},
+					{
+						"apparentCategory": "Computadora, naves o letras escondidas",
+						"words": [
+							"Quemar"
+						],
+						"type": "ambiguous",
+						"explanation": "Se quema un disco, se queman las naves cuando no hay vuelta atrás y, por escrito, el verbo termina en MAR."
+					},
+					{
+						"apparentCategory": "Revelar lo que se sabe",
+						"words": [
+							"Informar"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece compañero de Cantar y Soltar, pero informar no es confesar. Hay que dejar de leer su significado y fijarse en cómo se escribe: infor-MAR."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "Se reemplazó por completo el grupo morado: ya no depende de sentidos coloquiales de robar, sino de un patrón de escritura que cumplen exactamente cuatro entradas. Ninguna de las otras doce contiene MAR. El título juega con el tema náutico del grupo amarillo, y cada palabra morada apunta a otro lado: Remar al barco, Tomar a la fiesta y a la boca, Quemar a la computadora e Informar a la confesión. En el grupo azul, Desembuchar se cambió por Vomitar, que tiene el sentido reconocido de revelar un secreto y delata menos la categoría. Las 16 entradas son infinitivos, así que la forma gramatical no da pistas. Naufragar, Terminar, Soltar y Escupir anclan sus grupos: cada falso grupo deja aislada a alguna de estas palabras. También se revisó la coincidencia de Cantar, Soltar, Cortar y Vomitar, que terminan en -TAR: elegirlas dejaría juntas a Tronar, Romper, Terminar y Escupir, que no comparten una categoría. No se encontró otra partición completa defendible."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:196:2",
+			"board": [
+				"Naufragar",
+				"Cantar",
+				"Tronar",
+				"Encallar",
+				"Remar",
+				"Informar",
+				"Terminar",
+				"Soltar",
+				"Quemar",
+				"Zarpar",
+				"Navegar",
+				"Escupir",
+				"Romper",
+				"Vomitar",
+				"Tomar",
+				"Cortar"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1581,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 751
+				},
+				"costUsd": 0.038047,
+				"latencyMs": 11879,
+				"requestId": "d3691abc-9621-4cca-810d-2bd1867f5efb",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"TRONAR",
+							"TERMINAR",
+							"ROMPER",
+							"CORTAR"
+						],
+						"category": "Poner fin a una relación amorosa",
+						"explanation": "Los cuatro verbos se usan con «con alguien» para decir que se acaba un noviazgo: tronar, terminar, romper y cortar con la pareja.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"NAUFRAGAR",
+							"ENCALLAR",
+							"ZARPAR",
+							"NAVEGAR"
+						],
+						"category": "Lo que puede hacer un barco",
+						"explanation": "Verbos náuticos que describen acciones o percances de una embarcación.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"CANTAR",
+							"SOLTAR",
+							"ESCUPIR",
+							"VOMITAR"
+						],
+						"category": "Confesar o revelar información (coloquial)",
+						"explanation": "En sentido figurado, los cuatro significan decir lo que se ocultaba: cantar, soltar, escupir o vomitar la verdad o la sopa.",
+						"confidence": 0.94,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"REMAR",
+							"INFORMAR",
+							"QUEMAR",
+							"TOMAR"
+						],
+						"category": "Terminan en MAR",
+						"explanation": "Cada verbo contiene la palabra «mar» al final: re-MAR, infor-MAR, que-MAR, to-MAR.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.96,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"NAUFRAGAR",
+							"ENCALLAR",
+							"REMAR",
+							"ZARPAR",
+							"NAVEGAR"
+						],
+						"apparentCategory": "Verbos náuticos",
+						"whyRejected": "Hay cinco candidatos; REMAR se necesita en el grupo de palabras terminadas en MAR, que solo tiene cuatro miembros."
+					},
+					{
+						"words": [
+							"CANTAR",
+							"SOLTAR",
+							"ESCUPIR",
+							"VOMITAR",
+							"INFORMAR"
+						],
+						"apparentCategory": "Revelar información",
+						"whyRejected": "INFORMAR es un verbo neutro, no un uso figurado de confesar, y es indispensable para el grupo terminado en MAR."
+					},
+					{
+						"words": [
+							"TRONAR",
+							"QUEMAR",
+							"ROMPER",
+							"CORTAR"
+						],
+						"apparentCategory": "Dañar o destruir algo",
+						"whyRejected": "TRONAR, ROMPER y CORTAR encajan mejor con TERMINAR como fin de una relación, y QUEMAR se necesita en el grupo de MAR."
+					},
+					{
+						"words": [
+							"ESCUPIR",
+							"VOMITAR",
+							"TOMAR"
+						],
+						"apparentCategory": "Acciones que se hacen con la boca",
+						"whyRejected": "Con CANTAR sumaría cuatro, pero dejaría a SOLTAR sin grupo y rompería el grupo de MAR."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "TRONAR con el sentido de terminar una relación es sobre todo mexicano, aunque adecuado para el registro indicado. Solo cuatro entradas terminan en MAR, lo que fija la partición. El tema náutico refuerza la trampa de REMAR."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "green",
+						"category": "Ponerle fin a un noviazgo: ___ con alguien",
+						"solverCategory": "Poner fin a una relación amorosa",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Un viaje en barco que acaba mal",
+						"solverCategory": "Lo que puede hacer un barco",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Confesar, dicho de otro modo",
+						"solverCategory": "Confesar o revelar información (coloquial)",
+						"solverConfidence": 0.94,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Todos terminan en el MAR",
+						"solverCategory": "Terminan en MAR",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.96,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 9286,
+				"cacheReadInputTokens": 5628,
+				"cacheCreationInputTokens": 25499
+			},
+			"costUsd": 0.390854,
+			"latencyMs": 76668
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1404,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1311
+					},
+					"costUsd": 0.039065,
+					"latencyMs": 14073,
+					"requestId": "7b82a85d-4b52-499c-9a90-e720802fb5c0",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Puestos en orden, cuentan el peor día de un capitán."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Hacerlo por mensaje es de mal gusto, y luego toca devolver la sudadera."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Justo lo que teme la banda cuando interrogan al más nervioso."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Olvida lo que significan: por escrito, desembocan donde los ríos."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1404,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1311
+		},
+		"costUsd": 0.039065,
+		"latencyMs": 14073
+	}
+}
