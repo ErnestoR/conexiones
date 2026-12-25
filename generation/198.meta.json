@@ -1,0 +1,587 @@
+{
+	"id": 198,
+	"createdAt": "2026-12-25T06:41:17.470Z",
+	"runId": "2026-12-25T06-39-13Z-rmg0",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 14531,
+			"cacheReadInputTokens": 8075,
+			"cacheCreationInputTokens": 24549
+		},
+		"costUsd": 0.488651,
+		"latencyMs": 123851
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T06:39:13.556Z",
+			"finishedAt": "2026-12-25T06:41:02.653Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 11324,
+					"cacheReadInputTokens": 3574,
+					"cacheCreationInputTokens": 22477
+				},
+				"costUsd": 0.407019,
+				"latencyMs": 96348,
+				"requestId": "87f0efa7-2659-4c0e-9009-608a24fe11ff",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Vacuna",
+					"Cosecha",
+					"Cuerpo",
+					"Cuarentena",
+					"Frente",
+					"Brote",
+					"Canino",
+					"Viñedo",
+					"Taurina",
+					"Corcho",
+					"Día",
+					"Cepa",
+					"Poco",
+					"Cubrebocas",
+					"Aguileña",
+					"Barrica"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Palabras que repetimos en la pandemia",
+						"mechanic": "Asociación semántica con un quinto candidato engañoso",
+						"words": [
+							"Cubrebocas",
+							"Cuarentena",
+							"Brote",
+							"Cepa"
+						],
+						"explanation": "Todas llenaron las noticias y las pláticas de 2020: el cubrebocas, la cuarentena, cada nuevo brote y cada nueva cepa del virus. «Vacuna» también parece de aquí, pero hace falta en otro grupo."
+					},
+					{
+						"difficulty": "green",
+						"category": "Del viñedo a la copa: el mundo del vino",
+						"mechanic": "Asociación contextual con candidatos que pertenecen a otros grupos",
+						"words": [
+							"Cosecha",
+							"Viñedo",
+							"Barrica",
+							"Corcho"
+						],
+						"explanation": "Es el recorrido del vino: la uva crece en el viñedo, llega la cosecha, el vino reposa en la barrica y la botella se cierra con un corcho."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Adjetivos que se refieren a un animal",
+						"mechanic": "Reinterpretación gramatical: aparentes sustantivos que se leen como adjetivos",
+						"words": [
+							"Vacuna",
+							"Taurina",
+							"Canino",
+							"Aguileña"
+						],
+						"explanation": "Carne vacuna (de vaca), fiesta taurina (de toros), instinto canino (de perro) y nariz aguileña (como de águila). Hay que dejar de pensar en la inyección, la bebida energética y el diente."
+					},
+					{
+						"difficulty": "purple",
+						"category": "___ a ___ (la misma palabra, dos veces)",
+						"mechanic": "Expresiones que se forman repitiendo la palabra con una A en medio",
+						"words": [
+							"Cuerpo",
+							"Frente",
+							"Día",
+							"Poco"
+						],
+						"explanation": "Cuerpo a cuerpo, frente a frente, día a día y poco a poco: cada palabra se completa consigo misma."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Así se describe un vino",
+						"words": [
+							"Cuerpo",
+							"Cosecha",
+							"Cepa"
+						],
+						"type": "near-miss",
+						"explanation": "Un vino se describe por su cuerpo, su cosecha y su cepa, pero falta un cuarto rasgo, como el aroma. Además, cada palabra pertenece a un grupo distinto."
+					},
+					{
+						"apparentCategory": "Anatomía humana",
+						"words": [
+							"Frente",
+							"Canino",
+							"Cuerpo"
+						],
+						"type": "near-miss",
+						"explanation": "La frente, el canino y el cuerpo sugieren un grupo de anatomía, pero no hay una cuarta palabra que lo complete. Canino funciona como adjetivo y las otras dos forman expresiones repetidas."
+					},
+					{
+						"apparentCategory": "Vocabulario de una epidemia",
+						"words": [
+							"Vacuna",
+							"Brote",
+							"Cepa",
+							"Cuarentena"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro encajan muy bien, pero si se usa Vacuna aquí, el grupo de adjetivos de animales se queda con tres y Cubrebocas queda sin lugar."
+					},
+					{
+						"apparentCategory": "Cultivo de plantas",
+						"words": [
+							"Cepa",
+							"Brote",
+							"Cosecha",
+							"Viñedo"
+						],
+						"type": "false-group",
+						"explanation": "La cepa de la vid, el brote, la cosecha y el viñedo hablan del campo, pero juntarlos rompe a la vez el grupo de la pandemia y el del vino."
+					},
+					{
+						"apparentCategory": "Vino o pandemia",
+						"words": [
+							"Cepa"
+						],
+						"type": "ambiguous",
+						"explanation": "Es el tronco o la variedad de la vid y también la variante de un virus. Como Vacuna hace falta en otro grupo, la pandemia necesita a Cepa."
+					},
+					{
+						"apparentCategory": "Vino, anatomía o expresión repetida",
+						"words": [
+							"Cuerpo"
+						],
+						"type": "ambiguous",
+						"explanation": "Un vino tiene cuerpo y una persona también, pero aquí se necesita para «cuerpo a cuerpo»."
+					},
+					{
+						"apparentCategory": "Pandemia o adjetivo de animal",
+						"words": [
+							"Vacuna"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece la pieza más segura de la pandemia, pero también es el adjetivo de la vaca, como en «carne vacuna»."
+					},
+					{
+						"apparentCategory": "Plantas o pandemia",
+						"words": [
+							"Brote"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser el retoño de una planta o la aparición repentina de una enfermedad."
+					},
+					{
+						"apparentCategory": "Anatomía o expresión repetida",
+						"words": [
+							"Frente"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser la parte de la cara, pero aquí se completa como «frente a frente»."
+					},
+					{
+						"apparentCategory": "Ingrediente de bebidas energéticas",
+						"words": [
+							"Taurina"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece el nombre de una sustancia, pero debe leerse como adjetivo: «fiesta taurina», relativa a los toros."
+					},
+					{
+						"apparentCategory": "Un diente",
+						"words": [
+							"Canino"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece el nombre de una pieza dental, pero debe leerse como adjetivo: relativo al perro."
+					},
+					{
+						"apparentCategory": "Lapsos de tiempo",
+						"words": [
+							"Día",
+							"Cuarentena"
+						],
+						"type": "red-herring",
+						"explanation": "Ambas miden tiempo e invitan a buscar otros periodos que no están en el tablero."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "La pandemia tiene cinco candidatos (Cubrebocas, Cuarentena, Brote, Cepa y Vacuna) y el vino tiene seis (Cosecha, Viñedo, Barrica, Corcho, Cepa y Cuerpo). La solución se fija por dos grupos sin reemplazos: solo Vacuna, Taurina, Canino y Aguileña son adjetivos de animales, y solo Cuerpo, Frente, Día y Poco forman una expresión usual con «X a X». Con Vacuna y Cuerpo ya ubicadas, la pandemia necesita a Cepa y el vino se completa con sus otras cuatro palabras. No se encontró otra partición completa. La única palabra que aparece en la lista de usadas es Frente."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:198:1",
+			"board": [
+				"Brote",
+				"Cuarentena",
+				"Canino",
+				"Taurina",
+				"Cepa",
+				"Corcho",
+				"Vacuna",
+				"Poco",
+				"Cuerpo",
+				"Cosecha",
+				"Aguileña",
+				"Cubrebocas",
+				"Día",
+				"Viñedo",
+				"Frente",
+				"Barrica"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1686,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 741
+				},
+				"costUsd": 0.040067,
+				"latencyMs": 12687,
+				"requestId": "98adf7a8-71ad-4b39-8c25-27c0433d532f",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"CORCHO",
+							"COSECHA",
+							"VIÑEDO",
+							"BARRICA"
+						],
+						"category": "Mundo del vino",
+						"explanation": "Elementos ligados a la producción y conservación del vino.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"BROTE",
+							"CUARENTENA",
+							"CUBREBOCAS",
+							"CEPA"
+						],
+						"category": "Pandemia / epidemia",
+						"explanation": "Vocabulario de una emergencia sanitaria; CEPA se entiende como variante de un virus.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"CANINO",
+							"TAURINA",
+							"AGUILEÑA",
+							"VACUNA"
+						],
+						"category": "Adjetivos relativos a animales",
+						"explanation": "Perro (canino), toro (taurina), águila (aguileña) y vaca (vacuna, como en 'carne vacuna').",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"POCO",
+							"CUERPO",
+							"DÍA",
+							"FRENTE"
+						],
+						"category": "___ a ___ (palabra que se repite)",
+						"explanation": "Poco a poco, cuerpo a cuerpo, día a día, frente a frente.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"BROTE",
+							"CUARENTENA",
+							"VACUNA",
+							"CUBREBOCAS"
+						],
+						"apparentCategory": "Pandemia",
+						"whyRejected": "VACUNA es indispensable como cuarto adjetivo animal junto a CANINO, TAURINA y AGUILEÑA; CEPA ocupa su lugar."
+					},
+					{
+						"words": [
+							"CEPA",
+							"CORCHO",
+							"COSECHA",
+							"VIÑEDO",
+							"BARRICA"
+						],
+						"apparentCategory": "Vino",
+						"whyRejected": "Son cinco candidatos; CEPA debe ir con pandemia porque VACUNA pasa a los adjetivos de animales."
+					},
+					{
+						"words": [
+							"CUERPO",
+							"CORCHO",
+							"COSECHA",
+							"BARRICA"
+						],
+						"apparentCategory": "Vino (el cuerpo como cualidad del vino)",
+						"whyRejected": "CUERPO es necesario para completar 'X a X' con POCO, DÍA y FRENTE."
+					},
+					{
+						"words": [
+							"CUERPO",
+							"FRENTE",
+							"CANINO"
+						],
+						"apparentCategory": "Anatomía",
+						"whyRejected": "No hay un cuarto elemento claro y rompe los grupos de 'X a X' y de adjetivos animales."
+					},
+					{
+						"words": [
+							"BROTE",
+							"CEPA",
+							"COSECHA",
+							"VIÑEDO"
+						],
+						"apparentCategory": "Plantas y cultivo",
+						"whyRejected": "Deja incompletos los grupos de pandemia y de vino."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Partición única: solo hay cuatro adjetivos animales, lo que fija VACUNA y, en cadena, CEPA. Detalles menores: TAURINA suele referirse a la tauromaquia (y es también una sustancia de bebidas energéticas), y AGUILEÑA se usa sobre todo para la nariz; ambas son válidas. El género mixto (CANINO frente a las formas femeninas) no afecta la regla."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "green",
+						"category": "Del viñedo a la copa: el mundo del vino",
+						"solverCategory": "Mundo del vino",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Palabras que repetimos en la pandemia",
+						"solverCategory": "Pandemia / epidemia",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Adjetivos que se refieren a un animal",
+						"solverCategory": "Adjetivos relativos a animales",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "___ a ___ (la misma palabra, dos veces)",
+						"solverCategory": "___ a ___ (palabra que se repite)",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 13010,
+				"cacheReadInputTokens": 5628,
+				"cacheCreationInputTokens": 23218
+			},
+			"costUsd": 0.447086,
+			"latencyMs": 109035
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1521,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1331
+					},
+					"costUsd": 0.041565,
+					"latencyMs": 14816,
+					"requestId": "6152dee5-f4ba-4480-bb44-ad4e9556eced",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Las oíamos a toda hora cuando saludábamos con el codo, sin remedio a la vista."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Detrás de un buen brindis hay campo, paciencia y una botella bien cerrada."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Pueden describir una carne, una fiesta, un instinto y hasta una nariz."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Solas se quedan a medias: su pareja perfecta es su propio eco."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1521,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1331
+		},
+		"costUsd": 0.041565,
+		"latencyMs": 14816
+	}
+}
