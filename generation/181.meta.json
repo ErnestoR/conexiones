@@ -1,0 +1,1025 @@
+{
+	"id": 181,
+	"createdAt": "2026-12-25T00:16:02.984Z",
+	"runId": "2026-12-25T00-11-02Z-rquw",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v2",
+			"promptSha256": "72f53423a80fa3f3d64e17d6adb317f3782619c694e935c7ca924d82bab77fc2"
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 2,
+		"acceptedAttempt": 2,
+		"finalScore": 88.7,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 10,
+			"outputTokens": 33725,
+			"cacheReadInputTokens": 17581,
+			"cacheCreationInputTokens": 36384
+		},
+		"costUsd": 0.969128,
+		"latencyMs": 299871
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T00:11:02.982Z",
+			"finishedAt": "2026-12-25T00:14:19.169Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 21964,
+					"cacheReadInputTokens": 5456,
+					"cacheCreationInputTokens": 11759
+				},
+				"costUsd": 0.534451,
+				"latencyMs": 196127,
+				"requestId": "64be4c46-38d0-4c0f-8473-cdc244e1dfb2",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"🐚",
+					"🥐",
+					"🐇",
+					"👗",
+					"🍪",
+					"🎀",
+					"🎃",
+					"🦁",
+					"👠",
+					"🥛",
+					"🍞",
+					"🪈",
+					"🧄",
+					"🍩",
+					"🎨",
+					"🪄"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Para sopear en el café",
+						"mechanic": "Categoría semántica visual",
+						"words": [
+							"🥐",
+							"🍪",
+							"🍞",
+							"🍩"
+						],
+						"explanation": "El cuernito (o croissant), la galleta, el pan y la dona se remojan en el café antes de darles la mordida: eso es sopear."
+					},
+					{
+						"difficulty": "green",
+						"category": "En el cuento de Cenicienta",
+						"mechanic": "Conjunto cultural",
+						"words": [
+							"👗",
+							"🎃",
+							"👠",
+							"🪄"
+						],
+						"explanation": "El hada madrina usa su varita, convierte la calabaza en carroza y los harapos en vestido, y Cenicienta pierde una zapatilla (o tacón) al salir corriendo del baile."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Diente(s) de ___",
+						"mechanic": "Expresiones que se completan con el nombre del dibujo",
+						"words": [
+							"🐇",
+							"🦁",
+							"🥛",
+							"🧄"
+						],
+						"explanation": "Dientes de conejo (los de enfrente, muy grandes), diente de león (la flor que se sopla), dientes de leche (los primeros que se caen) y diente de ajo (cada pedacito de la cabeza de ajo)."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Se llaman igual que algo de comer",
+						"mechanic": "Doble significado del nombre",
+						"words": [
+							"🐚",
+							"🎀",
+							"🪈",
+							"🎨"
+						],
+						"explanation": "El dibujo no se come, pero su nombre sí: concha (de mar y pan dulce), moño (de listón y pan dulce), flauta (el instrumento y el taco dorado) y paleta (de pintor y de dulce o de hielo)."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Ropa y accesorios de gala",
+						"words": [
+							"👗",
+							"👠",
+							"🎀"
+						],
+						"type": "near-miss",
+						"explanation": "Vestido, zapatilla y moño parecen un atuendo completo, pero no hay una cuarta prenda: el moño se va con los nombres que también se comen."
+					},
+					{
+						"apparentCategory": "En el acto de un mago",
+						"words": [
+							"🪄",
+							"🐇",
+							"🎀"
+						],
+						"type": "near-miss",
+						"explanation": "La varita, el conejo y el moño del mago piden un sombrero de copa que no está en el tablero. Cada uno pertenece a un grupo distinto."
+					},
+					{
+						"apparentCategory": "Pan dulce",
+						"words": [
+							"🐚",
+							"🎀",
+							"🍩",
+							"🥐"
+						],
+						"type": "false-group",
+						"explanation": "Concha, moño, dona y cuernito son nombres que se oyen en la panadería, pero si se juntan, la flauta y la paleta se quedan sin compañeros."
+					},
+					{
+						"apparentCategory": "La merienda",
+						"words": [
+							"🥛",
+							"🍪",
+							"🍩",
+							"🥐"
+						],
+						"type": "false-group",
+						"explanation": "La leche acompaña muy bien a la galleta, la dona y el cuernito, pero no se sopea, y hace falta para completar los dientes de leche."
+					},
+					{
+						"apparentCategory": "Pan dulce, playa o nombres con doble significado",
+						"words": [
+							"🐚"
+						],
+						"type": "ambiguous",
+						"explanation": "Por su nombre, la concha parece ir con los panes para sopear, pero el dibujo es una concha de mar."
+					},
+					{
+						"apparentCategory": "Ropa, magia o nombres con doble significado",
+						"words": [
+							"🎀"
+						],
+						"type": "ambiguous",
+						"explanation": "El moño combina con el vestido, con el mago y con la panadería."
+					},
+					{
+						"apparentCategory": "Magia, animales o dientes",
+						"words": [
+							"🐇"
+						],
+						"type": "ambiguous",
+						"explanation": "El conejo parece salir del sombrero junto a la varita, o hacer pareja con el león como animal; en realidad completa «dientes de conejo»."
+					},
+					{
+						"apparentCategory": "Merienda o dientes",
+						"words": [
+							"🥛"
+						],
+						"type": "ambiguous",
+						"explanation": "La leche invita a juntarla con la galleta y los panes, pero completa «dientes de leche»."
+					},
+					{
+						"apparentCategory": "Verduras, Halloween o cuento",
+						"words": [
+							"🎃"
+						],
+						"type": "ambiguous",
+						"explanation": "La calabaza puede ir con el ajo como verdura o sugerir Halloween, pero aquí es la futura carroza de Cenicienta."
+					},
+					{
+						"apparentCategory": "Las bellas artes",
+						"words": [
+							"🎨",
+							"🪈"
+						],
+						"type": "reinterpretation",
+						"explanation": "La paleta y la flauta parecen hablar de pintura y música; hay que decir su nombre y pensar en el dulce y en el taco dorado."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.88,
+					"editorialNotes": "La flauta y la paleta solo encajan en el grupo morado, y ahí necesitan a la concha y al moño, los otros dos dibujos que no son comida pero cuyo nombre sí lo es. Con eso se descarta el grupo falso de pan dulce. La leche no se sopea, así que el amarillo queda cerrado con cuatro. La calabaza, el ajo y la leche son comida en el propio dibujo, no por un segundo significado, y no caben en el morado. Solo se repiten dos pictogramas del mes: león y conejo. Punto por revisar: que el vaso de leche se distinga bien en monocromo; la cercanía de la galleta y la expresión «dientes de leche» ayudan a leerlo."
+				},
+				"labels": [
+					{
+						"glyph": "🐚",
+						"label": "concha"
+					},
+					{
+						"glyph": "🥐",
+						"label": "cuernito"
+					},
+					{
+						"glyph": "🐇",
+						"label": "conejo"
+					},
+					{
+						"glyph": "👗",
+						"label": "vestido"
+					},
+					{
+						"glyph": "🍪",
+						"label": "galleta"
+					},
+					{
+						"glyph": "🎀",
+						"label": "moño"
+					},
+					{
+						"glyph": "🎃",
+						"label": "calabaza"
+					},
+					{
+						"glyph": "🦁",
+						"label": "león"
+					},
+					{
+						"glyph": "👠",
+						"label": "zapatilla"
+					},
+					{
+						"glyph": "🥛",
+						"label": "leche"
+					},
+					{
+						"glyph": "🍞",
+						"label": "pan"
+					},
+					{
+						"glyph": "🪈",
+						"label": "flauta"
+					},
+					{
+						"glyph": "🧄",
+						"label": "ajo"
+					},
+					{
+						"glyph": "🍩",
+						"label": "dona"
+					},
+					{
+						"glyph": "🎨",
+						"label": "paleta"
+					},
+					{
+						"glyph": "🪄",
+						"label": "varita"
+					}
+				]
+			},
+			"validation": {
+				"ok": false,
+				"issues": [
+					{
+						"code": "words-reused",
+						"words": [
+							"🐇",
+							"🦁",
+							"🎀"
+						],
+						"message": "3 entries were already used in earlier puzzles, and at most 2 may be: \"🐇 conejo\" (#69), \"🦁 león\" (#8, #42), \"🎀 moño\" (#36). Replace at least 1 of them."
+					}
+				]
+			},
+			"boardSeed": null,
+			"board": null,
+			"solver": null,
+			"solverOutput": null,
+			"reconciliation": null,
+			"judge": null,
+			"judgeOutput": null,
+			"score": null,
+			"decision": "rejected-structural",
+			"rejectionReasons": [
+				"[words-reused] 3 entries were already used in earlier puzzles, and at most 2 may be: \"🐇 conejo\" (#69), \"🦁 león\" (#8, #42), \"🎀 moño\" (#36). Replace at least 1 of them."
+			],
+			"feedback": "Your previous puzzle failed deterministic validation and was rejected before any editorial review. Fix every problem below.\n\n- [words-reused] 3 entries were already used in earlier puzzles, and at most 2 may be: \"🐇 conejo\" (#69), \"🦁 león\" (#8, #42), \"🎀 moño\" (#36). Replace at least 1 of them.\n\nReturn the complete revised puzzle (all 16 entries, four groups, misdirections and validation), not a diff.",
+			"usage": {
+				"inputTokens": 2,
+				"outputTokens": 21964,
+				"cacheReadInputTokens": 5456,
+				"cacheCreationInputTokens": 11759
+			},
+			"costUsd": 0.534451,
+			"latencyMs": 196127
+		},
+		{
+			"attempt": 2,
+			"startedAt": "2026-12-25T00:14:19.192Z",
+			"finishedAt": "2026-12-25T00:15:50.838Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 3,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 7001,
+					"cacheReadInputTokens": 5456,
+					"cacheCreationInputTokens": 14757
+				},
+				"costUsd": 0.259175,
+				"latencyMs": 60933,
+				"requestId": "fbf63470-0185-4d63-8c3d-2e718644226c",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"🐚",
+					"🥐",
+					"🦫",
+					"👗",
+					"🍪",
+					"🎀",
+					"🎃",
+					"🦁",
+					"👠",
+					"🥛",
+					"🍞",
+					"🪈",
+					"🧄",
+					"🍩",
+					"🎨",
+					"🪄"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Para sopear en el café",
+						"mechanic": "Categoría semántica visual",
+						"words": [
+							"🥐",
+							"🍪",
+							"🍞",
+							"🍩"
+						],
+						"explanation": "El cuernito (o croissant), la galleta, el pan y la dona se remojan en el café antes de darles la mordida: eso es sopear."
+					},
+					{
+						"difficulty": "green",
+						"category": "En el cuento de Cenicienta",
+						"mechanic": "Conjunto cultural",
+						"words": [
+							"👗",
+							"🎃",
+							"👠",
+							"🪄"
+						],
+						"explanation": "El hada madrina usa su varita, convierte la calabaza en carroza y los harapos en vestido, y Cenicienta pierde una zapatilla (o tacón) al salir corriendo del baile."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Diente(s) de ___",
+						"mechanic": "Expresiones que se completan con el nombre del dibujo",
+						"words": [
+							"🦫",
+							"🦁",
+							"🥛",
+							"🧄"
+						],
+						"explanation": "Dientes de castor (los de enfrente, muy grandes), diente de león (la flor que se sopla), dientes de leche (los primeros que se caen) y diente de ajo (cada pedacito de la cabeza de ajo)."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Se llaman igual que algo de comer",
+						"mechanic": "Doble significado del nombre",
+						"words": [
+							"🐚",
+							"🎀",
+							"🪈",
+							"🎨"
+						],
+						"explanation": "El dibujo no se come, pero su nombre sí: concha (de mar y pan dulce), moño (de listón y pan dulce), flauta (el instrumento y el taco dorado) y paleta (de pintor y de dulce o de hielo)."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Ropa y accesorios de gala",
+						"words": [
+							"👗",
+							"👠",
+							"🎀"
+						],
+						"type": "near-miss",
+						"explanation": "Vestido, zapatilla y moño parecen un atuendo completo, pero no hay una cuarta prenda: el moño se va con los nombres que también se comen."
+					},
+					{
+						"apparentCategory": "Ingredientes para una crema de calabaza",
+						"words": [
+							"🎃",
+							"🧄",
+							"🥛"
+						],
+						"type": "near-miss",
+						"explanation": "Calabaza, ajo y leche van a la misma olla, pero falta un cuarto ingrediente: la calabaza es del cuento, y el ajo y la leche completan «diente(s) de ___»."
+					},
+					{
+						"apparentCategory": "Pan dulce",
+						"words": [
+							"🐚",
+							"🎀",
+							"🍩",
+							"🥐"
+						],
+						"type": "false-group",
+						"explanation": "Concha, moño, dona y cuernito son nombres que se oyen en la panadería, pero si se juntan, la flauta y la paleta se quedan sin compañeros."
+					},
+					{
+						"apparentCategory": "La merienda",
+						"words": [
+							"🥛",
+							"🍪",
+							"🍩",
+							"🥐"
+						],
+						"type": "false-group",
+						"explanation": "La leche acompaña muy bien a la galleta, la dona y el cuernito, pero no se sopea, y hace falta para completar los dientes de leche."
+					},
+					{
+						"apparentCategory": "Pan dulce, playa o nombres con doble significado",
+						"words": [
+							"🐚"
+						],
+						"type": "ambiguous",
+						"explanation": "Por su nombre, la concha parece ir con los panes para sopear, pero el dibujo es una concha de mar."
+					},
+					{
+						"apparentCategory": "Ropa, pan dulce o nombres con doble significado",
+						"words": [
+							"🎀"
+						],
+						"type": "ambiguous",
+						"explanation": "El moño combina con el vestido y la zapatilla, y también se oye en la panadería."
+					},
+					{
+						"apparentCategory": "Merienda, ingredientes o dientes",
+						"words": [
+							"🥛"
+						],
+						"type": "ambiguous",
+						"explanation": "La leche invita a juntarla con la galleta y los panes, pero completa «dientes de leche»."
+					},
+					{
+						"apparentCategory": "Verduras, Halloween o cuento",
+						"words": [
+							"🎃"
+						],
+						"type": "ambiguous",
+						"explanation": "La calabaza puede ir con el ajo en la cocina o sugerir Halloween, pero aquí es la futura carroza de Cenicienta."
+					},
+					{
+						"apparentCategory": "Las bellas artes",
+						"words": [
+							"🎨",
+							"🪈"
+						],
+						"type": "reinterpretation",
+						"explanation": "La paleta y la flauta parecen hablar de pintura y música; hay que decir su nombre y pensar en el dulce y en el taco dorado."
+					},
+					{
+						"apparentCategory": "Animales",
+						"words": [
+							"🦫",
+							"🦁"
+						],
+						"type": "red-herring",
+						"explanation": "El castor y el león son los únicos animales vivos del tablero. No hay grupo de animales: los une la palabra «diente», junto con el ajo y la leche."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.87,
+					"editorialNotes": "Se cambió el conejo por el castor, así que solo se repiten dos pictogramas del mes: león y moño. «Dientes de castor» conserva la misma imagen de los dientes grandes de enfrente. La flauta y la paleta solo encajan en el grupo morado, y ahí necesitan a la concha y al moño, los otros dos dibujos que no son comida pero cuyo nombre sí lo es; con eso se descarta el grupo falso de pan dulce. La leche no se sopea, así que el amarillo queda cerrado con cuatro. La calabaza, el ajo y la leche son comida en el propio dibujo, no por un segundo significado, y no caben en el morado. Puntos por revisar: que el castor (por su cola plana) y el vaso de leche se distingan bien en monocromo."
+				},
+				"labels": [
+					{
+						"glyph": "🐚",
+						"label": "concha"
+					},
+					{
+						"glyph": "🥐",
+						"label": "cuernito"
+					},
+					{
+						"glyph": "🦫",
+						"label": "castor"
+					},
+					{
+						"glyph": "👗",
+						"label": "vestido"
+					},
+					{
+						"glyph": "🍪",
+						"label": "galleta"
+					},
+					{
+						"glyph": "🎀",
+						"label": "moño"
+					},
+					{
+						"glyph": "🎃",
+						"label": "calabaza"
+					},
+					{
+						"glyph": "🦁",
+						"label": "león"
+					},
+					{
+						"glyph": "👠",
+						"label": "zapatilla"
+					},
+					{
+						"glyph": "🥛",
+						"label": "leche"
+					},
+					{
+						"glyph": "🍞",
+						"label": "pan"
+					},
+					{
+						"glyph": "🪈",
+						"label": "flauta"
+					},
+					{
+						"glyph": "🧄",
+						"label": "ajo"
+					},
+					{
+						"glyph": "🍩",
+						"label": "dona"
+					},
+					{
+						"glyph": "🎨",
+						"label": "paleta"
+					},
+					{
+						"glyph": "🪄",
+						"label": "varita"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:181:2",
+			"board": [
+				"🥐",
+				"👠",
+				"🦁",
+				"🍩",
+				"🦫",
+				"🥛",
+				"🪄",
+				"🪈",
+				"👗",
+				"🎀",
+				"🧄",
+				"🍪",
+				"🍞",
+				"🎃",
+				"🐚",
+				"🎨"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2355,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 765
+				},
+				"costUsd": 0.053639,
+				"latencyMs": 19136,
+				"requestId": "02f69dec-c1e9-4c96-9d51-293764beed1b",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"👠",
+							"👗",
+							"🪄",
+							"🎃"
+						],
+						"category": "La Cenicienta",
+						"explanation": "Zapatilla, vestido, varita mágica del hada madrina y calabaza que se vuelve carroza.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🥐",
+							"🍩",
+							"🍪",
+							"🍞"
+						],
+						"category": "Productos de panadería",
+						"explanation": "Los dibujos muestran directamente cuernito, dona, galleta y pan.",
+						"confidence": 0.88,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🦁",
+							"🥛",
+							"🧄",
+							"🦫"
+						],
+						"category": "Diente(s) de ___",
+						"explanation": "Diente de león, diente de leche, diente de ajo y dientes de castor.",
+						"confidence": 0.92,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"🪈",
+							"🎀",
+							"🐚",
+							"🎨"
+						],
+						"category": "Objetos cuyo nombre también es una comida en México",
+						"explanation": "Flauta (taco frito), moño (pan dulce), concha (pan dulce) y paleta (helada o de caramelo): el dibujo muestra el objeto, no el alimento.",
+						"confidence": 0.87,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.88,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"🥐",
+							"🍩",
+							"🐚",
+							"🎀"
+						],
+						"apparentCategory": "Pan dulce mexicano (cuernito, dona, concha, moño)",
+						"whyRejected": "Es muy tentador, pero deja 🪈, 🎨, 🍪 y 🍞 sin una regla precisa: solo quedarían como comidas en general."
+					},
+					{
+						"words": [
+							"🥛",
+							"🍪",
+							"🍩",
+							"🍞",
+							"🥐"
+						],
+						"apparentCategory": "Desayuno o merienda",
+						"whyRejected": "Hay cinco candidatos y 🥛 se necesita para «diente de leche»."
+					},
+					{
+						"words": [
+							"👠",
+							"👗",
+							"🎀"
+						],
+						"apparentCategory": "Ropa y accesorios femeninos",
+						"whyRejected": "No hay un cuarto elemento; 👠 y 👗 pertenecen a La Cenicienta."
+					},
+					{
+						"words": [
+							"🪄",
+							"🪈"
+						],
+						"apparentCategory": "Objetos mágicos (La flauta mágica, varita mágica)",
+						"whyRejected": "Solo hay dos elementos claros."
+					},
+					{
+						"words": [
+							"🦁",
+							"🦫"
+						],
+						"apparentCategory": "Animales",
+						"whyRejected": "Solo hay dos animales, tres si se cuenta 🐚; no se llega a cuatro."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "🪈",
+						"reason": "Es un emoji reciente: puede no mostrarse en dispositivos antiguos o no reconocerse como flauta."
+					},
+					{
+						"word": "🦫",
+						"reason": "El castor puede confundirse con una marmota u otro roedor en tamaño pequeño."
+					},
+					{
+						"word": "🎀",
+						"reason": "«Moño» es claro en México, pero en otros países se dice lazo o cinta, y el pan dulce llamado moño es menos conocido que la concha."
+					}
+				],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"🦫"
+						],
+						"reason": "«Dientes de castor» se usa en plural y de forma descriptiva o burlona; no es una expresión tan fija como diente de león, de leche o de ajo."
+					}
+				],
+				"invalidCategories": [],
+				"notes": "El grupo de objetos con nombre de comida depende del español mexicano (flauta, concha, moño, paleta). 🐚 y 🎀 también son nombres de panes, pero solo por su nombre y no por lo que muestra el dibujo, lo que los distingue del grupo de panadería. 🎨 debe leerse como «paleta» y no como «arte» o «pintura»."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "green",
+						"category": "En el cuento de Cenicienta",
+						"solverCategory": "La Cenicienta",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Para sopear en el café",
+						"solverCategory": "Productos de panadería",
+						"solverConfidence": 0.88,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Diente(s) de ___",
+						"solverCategory": "Diente(s) de ___",
+						"solverConfidence": 0.92,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Se llaman igual que algo de comer",
+						"solverCategory": "Objetos cuyo nombre también es una comida en México",
+						"solverConfidence": 0.87,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "blue",
+						"words": [
+							"🦫"
+						],
+						"reason": "«Dientes de castor» se usa en plural y de forma descriptiva o burlona; no es una expresión tan fija como diente de león, de leche o de ajo."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"🪈"
+						],
+						"reason": "Es un emoji reciente: puede no mostrarse en dispositivos antiguos o no reconocerse como flauta."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "blue",
+						"words": [
+							"🦫"
+						],
+						"reason": "El castor puede confundirse con una marmota u otro roedor en tamaño pequeño."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"🎀"
+						],
+						"reason": "«Moño» es claro en México, pero en otros países se dice lazo o cinta, y el pan dulce llamado moño es menos conocido que la concha."
+					}
+				],
+				"solverConfidence": 0.88,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1207,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 7592
+				},
+				"costUsd": 0.085318,
+				"latencyMs": 11531,
+				"requestId": "58f27945-e5b1-4daf-b351-f6cc97a3490d",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 86,
+					"solutionUniqueness": 95,
+					"misdirectionQuality": 86,
+					"categoryOriginality": 85,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 82
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Strong medium puzzle: keep all four groups. The blind solver recovered the exact partition and found no alternative.\n\nUniqueness: 🪈 and 🎨 fit only purple and need 🐚 and 🎀, which breaks the tempting pan dulce group (🐚, 🎀, 🍩, 🥐). 🥛 is not something you dunk, so yellow is closed at four, and 👗, 🎃, 👠, 🪄 are all canonical in Cenicienta.\n\nMisdirection: the pan dulce false four is excellent because it draws on yellow and purple. 👗/👠/🎀 is a good near-miss trio, and 🥛 with the bakery items pulls against blue. 🎃/🧄/🥛 is a weaker trio that few players will consider.\n\nOptional improvements, none blocking:\n1. Blue: «dientes de castor» is recognizable for big front teeth, but it is more descriptive and less fixed than «diente de león», «dientes de leche» and «diente de ajo». The other three carry the pattern, so it is acceptable. 🦫 may also read as another rodent at 36 px; check that the flat tail is visible. If it is not, the previous rabbit («dientes de conejo») is a clearer picture and an equally natural expression, at the cost of repeating a glyph this month.\n2. Purple: 🪈 is newer than the preferred Unicode 13 range. Confirm that it exists in the bundled Noto Emoji font and reads as a flute, not a stick, particularly beside 🪄.\n3. Purple: «moño» as a pan dulce is less widely known than «concha», and the group leans on Mexican usage. This is fine because «concha», «flauta» and «paleta» establish the rule; keep the explanation that spells out both meanings.\n4. Yellow: «Para sopear en el café» is natural in Mexico and more precise than a plain bakery category. Keep it."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 86,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 86,
+					"categoryOriginality": 85,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 82
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 88.7,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 10563,
+				"cacheReadInputTokens": 9678,
+				"cacheCreationInputTokens": 23114
+			},
+			"costUsd": 0.398132,
+			"latencyMs": 91600
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1198,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1511
+					},
+					"costUsd": 0.036545,
+					"latencyMs": 12144,
+					"requestId": "1a8eceb9-f2cb-4e57-aa36-92b1454c996a",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Un chapuzón en la taza y saben todavía mejor."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Comparten una noche de magia que se acaba a las doce."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Les falta delante eso que el ratón te cambia por una moneda."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Así dibujados no se antojan, pero pídelos por su nombre y verás."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1198,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1511
+		},
+		"costUsd": 0.036545,
+		"latencyMs": 12144
+	}
+}
