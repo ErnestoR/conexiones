@@ -1,0 +1,569 @@
+{
+	"id": 203,
+	"createdAt": "2026-12-25T06:53:01.213Z",
+	"runId": "2026-12-25T06-50-44Z-ikyy",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 15147,
+			"cacheReadInputTokens": 8075,
+			"cacheCreationInputTokens": 29154
+		},
+		"costUsd": 0.537811,
+		"latencyMs": 136104
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T06:50:45.045Z",
+			"finishedAt": "2026-12-25T06:52:45.466Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 11902,
+					"cacheReadInputTokens": 3574,
+					"cacheCreationInputTokens": 27175
+				},
+				"costUsd": 0.456163,
+				"latencyMs": 107016,
+				"requestId": "e6d00eb6-faf8-4a23-ab3d-cbf33a4439c7",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Tono",
+					"Hígado",
+					"Lecho",
+					"Guitarra",
+					"Nacimiento",
+					"Bazo",
+					"Sillón",
+					"Páncreas",
+					"Candelabro",
+					"Ribera",
+					"Vejiga",
+					"Bote",
+					"Apéndice",
+					"Tornamesa",
+					"Cesta",
+					"Cauce"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Órganos internos",
+						"mechanic": "Conexión semántica directa, con un quinto candidato que pertenece a otro grupo",
+						"words": [
+							"Hígado",
+							"Páncreas",
+							"Vejiga",
+							"Apéndice"
+						],
+						"explanation": "Los cuatro son órganos que están dentro del abdomen. El bazo también lo es, pero hace falta en otro grupo."
+					},
+					{
+						"difficulty": "green",
+						"category": "Partes de un río",
+						"mechanic": "Conexión contextual con palabras de doble significado",
+						"words": [
+							"Nacimiento",
+							"Cauce",
+							"Lecho",
+							"Ribera"
+						],
+						"explanation": "Un río brota en su nacimiento, corre por su cauce, tiene un lecho en el fondo y una ribera a cada lado."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Tienen brazo o brazos, pero no abrazan",
+						"mechanic": "Significado secundario de una palabra común (brazo)",
+						"words": [
+							"Guitarra",
+							"Sillón",
+							"Candelabro",
+							"Tornamesa"
+						],
+						"explanation": "El brazo de la guitarra lleva los trastes, el del sillón sirve de apoyo, los del candelabro sostienen las velas y el de la tornamesa lleva la aguja."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Con una R después de la primera letra, son otra palabra",
+						"mechanic": "Agregar exactamente una letra, siempre en la misma posición",
+						"words": [
+							"Bazo",
+							"Bote",
+							"Tono",
+							"Cesta"
+						],
+						"explanation": "Bazo → Brazo, Bote → Brote, Tono → Trono, Cesta → Cresta."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Órganos internos",
+						"words": [
+							"Bazo",
+							"Hígado",
+							"Páncreas",
+							"Vejiga"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro son órganos, pero si usas Bazo aquí, Apéndice se queda sin grupo y a las palabras que aceptan la R les falta la cuarta."
+					},
+					{
+						"apparentCategory": "Un paseo por el río",
+						"words": [
+							"Bote",
+							"Ribera",
+							"Cauce",
+							"Lecho"
+						],
+						"type": "false-group",
+						"explanation": "El bote parece completar la escena del río, pero no es una parte de él. Además, deja fuera a Nacimiento, que no cabe en ningún otro grupo."
+					},
+					{
+						"apparentCategory": "Música",
+						"words": [
+							"Guitarra",
+							"Tornamesa",
+							"Tono"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres suenan a música, pero no hay una cuarta. Guitarra y Tornamesa comparten otra cosa, y Tono depende de su escritura."
+					},
+					{
+						"apparentCategory": "Muebles y adornos de una recámara antigua",
+						"words": [
+							"Lecho",
+							"Sillón",
+							"Candelabro"
+						],
+						"type": "near-miss",
+						"explanation": "Lecho parece una cama y combina con el sillón y el candelabro, pero falta una cuarta pieza de recámara y el lecho es el del río."
+					},
+					{
+						"apparentCategory": "Recipientes",
+						"words": [
+							"Bote",
+							"Cesta",
+							"Bazo"
+						],
+						"type": "red-herring",
+						"explanation": "Bote y Cesta sirven para guardar cosas, y Bazo suena igual que «vaso» en América Latina. Las tres van juntas, pero por una razón muy distinta."
+					},
+					{
+						"apparentCategory": "Órgano, o «vaso» de oído",
+						"words": [
+							"Bazo"
+						],
+						"type": "ambiguous",
+						"explanation": "Encaja con los órganos por su significado y con los recipientes por su sonido, pero su lugar depende de una letra que falta."
+					},
+					{
+						"apparentCategory": "Embarcación, recipiente o rebote",
+						"words": [
+							"Bote"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser una lancha en el río, un bote de basura o el rebote de una pelota."
+					},
+					{
+						"apparentCategory": "Cama o fondo del río",
+						"words": [
+							"Lecho"
+						],
+						"type": "ambiguous",
+						"explanation": "Se lee primero como cama, junto al sillón, aunque aquí es el fondo por donde corre el agua."
+					},
+					{
+						"apparentCategory": "Navidad, parto u origen de un río",
+						"words": [
+							"Nacimiento"
+						],
+						"type": "ambiguous",
+						"explanation": "Hace pensar en las figuras navideñas o en la llegada de un bebé, pero aquí es el lugar donde brota un río."
+					},
+					{
+						"apparentCategory": "Órgano o parte final de un libro",
+						"words": [
+							"Apéndice"
+						],
+						"type": "ambiguous",
+						"explanation": "También es una sección añadida al final de un libro, lo que hace dudar de que sea el cuarto órgano."
+					},
+					{
+						"apparentCategory": "Sonido o color",
+						"words": [
+							"Tono"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece pertenecer a la música, pero hay que verlo como una serie de letras: con una R se vuelve Trono."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "Solo Bazo, Bote, Tono y Cesta forman otra palabra común al recibir una R después de la primera letra, así que el grupo morado queda fijo. Con eso, Bazo sale de los órganos y Bote sale del río. Los grupos azul y morado se conectan con un guiño: Bazo se convierte en Brazo, justo lo que tienen los cuatro objetos del grupo azul. Tornamesa y brazo de la guitarra son usos naturales en México. Se descartó Caudal porque es una cantidad de agua y no una parte del río. No se encontró otra partición completa defendible."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:203:1",
+			"board": [
+				"Cesta",
+				"Nacimiento",
+				"Lecho",
+				"Páncreas",
+				"Candelabro",
+				"Sillón",
+				"Bazo",
+				"Tono",
+				"Apéndice",
+				"Hígado",
+				"Tornamesa",
+				"Cauce",
+				"Guitarra",
+				"Bote",
+				"Ribera",
+				"Vejiga"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1713,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 746
+				},
+				"costUsd": 0.040647,
+				"latencyMs": 13342,
+				"requestId": "b5f60c24-4b24-4a7a-8b85-40bbe6a9d8e8",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"PÁNCREAS",
+							"APÉNDICE",
+							"HÍGADO",
+							"VEJIGA"
+						],
+						"category": "Órganos del cuerpo",
+						"explanation": "Los cuatro son órganos internos del abdomen y la pelvis. BAZO también lo es, pero se necesita en el grupo de la R.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"NACIMIENTO",
+							"LECHO",
+							"CAUCE",
+							"RIBERA"
+						],
+						"category": "Partes de un río",
+						"explanation": "El nacimiento es el origen, el lecho es el fondo, el cauce es el canal y la ribera es la orilla.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"CANDELABRO",
+							"SILLÓN",
+							"TORNAMESA",
+							"GUITARRA"
+						],
+						"category": "Cosas que tienen brazo(s)",
+						"explanation": "Todos tienen una parte llamada brazo: los del candelabro, los del sillón, el que lleva la aguja de la tornamesa y el mástil de la guitarra.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"CESTA",
+							"BAZO",
+							"TONO",
+							"BOTE"
+						],
+						"category": "Forman otra palabra al agregar una R",
+						"explanation": "CESTA→CRESTA, BAZO→BRAZO, TONO→TRONO, BOTE→BROTE. En todas, la R va después de la primera consonante.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"PÁNCREAS",
+							"BAZO",
+							"APÉNDICE",
+							"HÍGADO",
+							"VEJIGA"
+						],
+						"apparentCategory": "Órganos del cuerpo",
+						"whyRejected": "Hay cinco candidatos. BAZO es el único que forma otra palabra al agregar una R (BRAZO), y ese grupo lo necesita."
+					},
+					{
+						"words": [
+							"SILLÓN",
+							"CANDELABRO",
+							"TORNAMESA",
+							"LECHO"
+						],
+						"apparentCategory": "Muebles y objetos de la casa",
+						"whyRejected": "LECHO (cama) es necesario en las partes de un río y la categoría es demasiado vaga."
+					},
+					{
+						"words": [
+							"CESTA",
+							"BOTE",
+							"VEJIGA"
+						],
+						"apparentCategory": "Recipientes",
+						"whyRejected": "Solo CESTA y BOTE son recipientes claros; VEJIGA lo es de forma forzada y no hay un cuarto."
+					},
+					{
+						"words": [
+							"TONO",
+							"GUITARRA",
+							"TORNAMESA"
+						],
+						"apparentCategory": "Música",
+						"whyRejected": "Solo hay tres candidatos; GUITARRA y TORNAMESA tienen brazo y TONO forma TRONO."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Solución única. BAZO→BRAZO se cruza con el tema de las cosas con brazo, lo que funciona como guiño o como pista. CESTA es menos común que \"canasta\" en México, pero se entiende. En la guitarra, \"brazo\" convive con \"mástil\", y es de uso natural en Latinoamérica."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Órganos internos",
+						"solverCategory": "Órganos del cuerpo",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Partes de un río",
+						"solverCategory": "Partes de un río",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Tienen brazo o brazos, pero no abrazan",
+						"solverCategory": "Cosas que tienen brazo(s)",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Con una R después de la primera letra, son otra palabra",
+						"solverCategory": "Forman otra palabra al agregar una R",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 13615,
+				"cacheReadInputTokens": 5628,
+				"cacheCreationInputTokens": 27921
+			},
+			"costUsd": 0.49681,
+			"latencyMs": 120358
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1532,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1233
+					},
+					"costUsd": 0.041001,
+					"latencyMs": 15746,
+					"requestId": "4cc5fb5e-4f99-43ac-9d96-3574b8242d61",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Salen en un ultrasonido de panza, y ninguno tiene nombre corto."
+					},
+					{
+						"difficulty": "green",
+						"clue": "El agua que baja de la sierra los tiene, aunque nadie navegue en ella."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Tienen con qué apapacharte, pero nunca lo van a hacer."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Cuélales un ruidito de motor casi al principio y dirán otra cosa."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1532,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1233
+		},
+		"costUsd": 0.041001,
+		"latencyMs": 15746
+	}
+}
