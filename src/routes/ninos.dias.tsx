@@ -19,7 +19,7 @@ function KidsDays() {
 		<main className="mx-auto max-w-lg px-4 py-4">
 			<h1 className="text-lg font-bold">Rompecabezas para niños</h1>
 			<p className="mb-2 text-sm text-stone-600 dark:text-stone-400">
-				Hay uno cada día. Toca un día para jugarlo.
+				Toca un día para jugar.
 			</p>
 			{/* The date and the results are this device's. */}
 			<ClientOnly

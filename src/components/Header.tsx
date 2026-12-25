@@ -1,9 +1,10 @@
 import { Link, useMatchRoute } from "@tanstack/react-router";
 import { KidsIcon } from "./KidsIcon";
 
-const pill =
-	"rounded-full hover:bg-stone-200 dark:hover:bg-stone-800 [&.active]:bg-stone-900 [&.active]:text-stone-50 dark:[&.active]:bg-stone-100 dark:[&.active]:text-stone-900";
-const navLink = `px-3 py-1.5 font-medium text-sm ${pill}`;
+const pill = "rounded-full hover:bg-stone-200 dark:hover:bg-stone-800";
+const navLink = `${pill} px-3 py-1.5 font-medium text-sm [&.active]:bg-stone-900 [&.active]:text-stone-50 dark:[&.active]:bg-stone-100 dark:[&.active]:text-stone-900`;
+/** While in the section, dark on an amber disc in both modes: light on dark, its hair would turn white. */
+const kidsLink = `${pill} -my-1 flex size-10 items-center justify-center [&.active]:bg-amber-300 [&.active]:text-stone-900 [&.active]:ring-1 [&.active]:ring-stone-900`;
 
 /**
  * The title and the links between pages. The kids section has links of its
@@ -22,7 +23,7 @@ export function Header({ shell }: { shell: boolean }) {
 					</Link>
 					<Link
 						aria-label="Niños"
-						className={`-my-1 flex size-10 items-center justify-center ${pill}`}
+						className={kidsLink}
 						title="Niños"
 						to="/ninos"
 					>

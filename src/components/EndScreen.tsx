@@ -120,7 +120,10 @@ export function EndScreen({
 				</h2>
 				<p className="mt-1 flex flex-wrap items-center justify-center gap-x-2 text-stone-600 dark:text-stone-400">
 					{kids ? (
-						`Conexiones para niños · ${dayName(puzzle.date)}`
+						<span>
+							<span className="whitespace-nowrap">Conexiones para niños ·</span>{" "}
+							<span className="whitespace-nowrap">{dayName(puzzle.date)}</span>
+						</span>
 					) : (
 						<>
 							Conexiones #{puzzle.id}

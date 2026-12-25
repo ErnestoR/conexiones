@@ -18,7 +18,7 @@ export function LockedPuzzle({
 	return (
 		<div className="flex flex-col items-center gap-4 text-center">
 			<div className="flex flex-wrap items-center justify-center gap-x-2">
-				<h1 className="text-lg font-bold">
+				<h1 className="text-lg font-bold text-balance">
 					Rompecabezas {kids ? `del ${dayName(puzzle.date)}` : `#${puzzle.id}`}
 				</h1>
 				{kids ? null : (

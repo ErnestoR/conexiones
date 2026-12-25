@@ -435,7 +435,7 @@ export function Game({
 		<div className="flex flex-col gap-4">
 			<div className="text-center">
 				<div className="flex flex-wrap items-center justify-center gap-x-2">
-					<h1 className="text-lg font-bold" tabIndex={-1}>
+					<h1 className="text-lg font-bold text-balance" tabIndex={-1}>
 						{heading}
 					</h1>
 					{kids ? null : (
