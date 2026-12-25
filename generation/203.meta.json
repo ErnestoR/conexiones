@@ -1,0 +1,705 @@
+{
+	"id": 203,
+	"createdAt": "2026-12-25T07:03:22.768Z",
+	"runId": "2026-12-25T07-00-57Z-q7uy",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 88.7,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 10,
+			"outputTokens": 16260,
+			"cacheReadInputTokens": 12690,
+			"cacheCreationInputTokens": 38925
+		},
+		"costUsd": 0.639178,
+		"latencyMs": 145284
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T07:00:57.424Z",
+			"finishedAt": "2026-12-25T07:03:02.599Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 11220,
+					"cacheReadInputTokens": 3574,
+					"cacheCreationInputTokens": 29975
+				},
+				"costUsd": 0.464923,
+				"latencyMs": 98501,
+				"requestId": "73ecf513-e843-43e2-961b-72e923f95c52",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"CDMX",
+					"Llorona",
+					"Muscular",
+					"Golondrinas",
+					"Ovni",
+					"Bikina",
+					"Mil",
+					"RAM",
+					"Adelita",
+					"Clic",
+					"Chupacabras",
+					"Bamba",
+					"Fotográfica",
+					"Pie Grande",
+					"USB",
+					"Cid"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Hay quien jura haberlos visto",
+						"mechanic": "Conexión semántica y cultural",
+						"words": [
+							"Ovni",
+							"Chupacabras",
+							"Pie Grande",
+							"Llorona"
+						],
+						"explanation": "Sobran testigos y faltan pruebas: el ovni en el cielo, el chupacabras en el rancho, Pie Grande en el bosque y la Llorona junto al río."
+					},
+					{
+						"difficulty": "green",
+						"category": "Clásicos para pedirle al mariachi",
+						"mechanic": "Referencia cultural: títulos de canciones sin su artículo",
+						"words": [
+							"Bamba",
+							"Adelita",
+							"Bikina",
+							"Golondrinas"
+						],
+						"explanation": "Son canciones a las que se les quitó el artículo: «La bamba», «La Adelita», «La Bikina» y «Las golondrinas»."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Memoria ___",
+						"mechanic": "Completar una expresión común con sentidos distintos de la misma palabra",
+						"words": [
+							"RAM",
+							"USB",
+							"Fotográfica",
+							"Muscular"
+						],
+						"explanation": "Memoria RAM, memoria USB, memoria fotográfica y memoria muscular: dos son de las máquinas y dos son de las personas."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Se escriben solo con letras de números romanos",
+						"mechanic": "Reinterpretación ortográfica: importa cómo se escriben, no qué significan",
+						"words": [
+							"CDMX",
+							"Mil",
+							"Cid",
+							"Clic"
+						],
+						"explanation": "Todas sus letras están entre I, V, X, L, C, D y M: C-D-M-X, M-I-L, C-I-D y C-L-I-C."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Siglas y abreviaturas",
+						"words": [
+							"RAM",
+							"USB",
+							"CDMX",
+							"Ovni"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro nacieron como siglas o abreviaturas, pero elegirlas juntas deja incompletos tres grupos: Memoria ___, los avistamientos y los números romanos."
+					},
+					{
+						"apparentCategory": "Cosas de la computadora",
+						"words": [
+							"RAM",
+							"USB",
+							"Clic"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres remiten a la computadora, pero no hay una cuarta. RAM y USB completan «memoria ___» y Clic se resuelve por sus letras."
+					},
+					{
+						"apparentCategory": "Mujeres de leyenda y de canción",
+						"words": [
+							"Llorona",
+							"Adelita",
+							"Bikina"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres son figuras femeninas del imaginario mexicano, pero falta la cuarta: la Llorona va con los avistamientos y las otras dos con las canciones."
+					},
+					{
+						"apparentCategory": "Clásicos para pedirle al mariachi",
+						"words": [
+							"Llorona"
+						],
+						"type": "ambiguous",
+						"explanation": "«La Llorona» también es una canción tradicional muy conocida, así que parece la quinta del grupo verde; sin ella, los avistamientos se quedan en tres."
+					},
+					{
+						"apparentCategory": "Siglas o lugares",
+						"words": [
+							"CDMX"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede leerse como abreviatura o como ciudad, pero aquí cuentan sus cuatro letras."
+					},
+					{
+						"apparentCategory": "Computación o sonidos",
+						"words": [
+							"Clic"
+						],
+						"type": "ambiguous",
+						"explanation": "Sugiere el ratón de la computadora, o el sonido de una cámara junto a Fotográfica, pero su grupo depende de cómo se escribe."
+					},
+					{
+						"apparentCategory": "Animales",
+						"words": [
+							"Golondrinas"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece un ave, sobre todo junto a Chupacabras, pero es la canción con la que se despide a alguien en México."
+					},
+					{
+						"apparentCategory": "Siglas o cosas de la computadora",
+						"words": [
+							"USB"
+						],
+						"type": "ambiguous",
+						"explanation": "Encaja con las siglas y con la computación, pero su lugar está después de la palabra «memoria»."
+					},
+					{
+						"apparentCategory": "Un número",
+						"words": [
+							"Mil"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece una cantidad, pero no importa su valor: hay que fijarse en que M, I y L son letras de números romanos."
+					},
+					{
+						"apparentCategory": "Personajes de batallas y revoluciones",
+						"words": [
+							"Cid",
+							"Adelita"
+						],
+						"type": "red-herring",
+						"explanation": "El Cid y la Adelita evocan personajes de armas tomar, pero él entra por su ortografía y ella por su canción."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "El grupo morado fija la solución: CDMX, Mil, Cid y Clic son las únicas entradas escritas solo con I, V, X, L, C, D y M. Llorona también es canción, pero sin ella los avistamientos se quedan en tres, así que debe ir en el amarillo. Solo RAM, USB, Fotográfica y Muscular completan «memoria ___» de forma natural. Las siglas forman un grupo falso de cuatro que rompe tres grupos a la vez. Solo un grupo pide completar una frase. Bikina es la entrada más local, aunque la canción es muy conocida y el resto del grupo ayuda a deducirla."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:203:1",
+			"board": [
+				"Clic",
+				"Bamba",
+				"Bikina",
+				"Chupacabras",
+				"Fotográfica",
+				"USB",
+				"CDMX",
+				"Cid",
+				"Llorona",
+				"Ovni",
+				"Muscular",
+				"Adelita",
+				"RAM",
+				"Mil",
+				"Golondrinas",
+				"Pie Grande"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1854,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 742
+				},
+				"costUsd": 0.043435,
+				"latencyMs": 15489,
+				"requestId": "a076baa4-4e8d-4f52-8e6f-e3a3bc805d3f",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"FOTOGRÁFICA",
+							"USB",
+							"MUSCULAR",
+							"RAM"
+						],
+						"category": "Memoria ___",
+						"explanation": "Todas completan la expresión «memoria ___»: memoria fotográfica, memoria USB, memoria muscular, memoria RAM.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"CHUPACABRAS",
+							"OVNI",
+							"PIE GRANDE",
+							"LLORONA"
+						],
+						"category": "Leyendas y misterios paranormales",
+						"explanation": "Seres o fenómenos de supuestos avistamientos, propios de leyendas y programas de misterio.",
+						"confidence": 0.94,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"BAMBA",
+							"BIKINA",
+							"ADELITA",
+							"GOLONDRINAS"
+						],
+						"category": "Canciones tradicionales o populares mexicanas (sin el artículo)",
+						"explanation": "La bamba, La bikina, La Adelita y Las golondrinas son canciones muy conocidas en México.",
+						"confidence": 0.94,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"CLIC",
+							"CDMX",
+							"CID",
+							"MIL"
+						],
+						"category": "Se escriben solo con letras de números romanos",
+						"explanation": "Todas sus letras pertenecen al conjunto I, V, X, L, C, D, M.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.95,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"BAMBA",
+							"BIKINA",
+							"LLORONA",
+							"ADELITA",
+							"GOLONDRINAS"
+						],
+						"apparentCategory": "Canciones mexicanas",
+						"whyRejected": "Hay cinco candidatas; LLORONA es la única que también encaja con CHUPACABRAS, OVNI y PIE GRANDE, que de otro modo quedarían en tres."
+					},
+					{
+						"words": [
+							"BAMBA",
+							"BIKINA",
+							"LLORONA",
+							"ADELITA"
+						],
+						"apparentCategory": "Canciones con el artículo singular «La»",
+						"whyRejected": "Dejaría GOLONDRINAS sin grupo, pues no es un misterio paranormal."
+					},
+					{
+						"words": [
+							"USB",
+							"RAM",
+							"CLIC"
+						],
+						"apparentCategory": "Informática",
+						"whyRejected": "No hay una cuarta entrada clara; USB y RAM hacen falta en «memoria ___» y CLIC en los números romanos."
+					},
+					{
+						"words": [
+							"USB",
+							"CDMX",
+							"OVNI",
+							"RAM"
+						],
+						"apparentCategory": "Siglas y abreviaturas",
+						"whyRejected": "Son cuatro, pero rompen los otros grupos: «memoria ___» se quedaría con solo dos entradas."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "BIKINA",
+						"reason": "Muy conocida en México por la canción, pero puede resultar poco familiar en otros países latinoamericanos."
+					},
+					{
+						"word": "CID",
+						"reason": "Sin «El» o «Campeador» resulta algo escueta, aunque es reconocible."
+					}
+				],
+				"unnaturalExpressions": [],
+				"invalidCategories": [
+					{
+						"words": [
+							"CLIC",
+							"CDMX",
+							"CID",
+							"MIL"
+						],
+						"category": "Números romanos",
+						"reason": "Solo es válida si se formula como «escritas solo con letras de números romanos»; no todas son numerales bien formados (por ejemplo, CLIC, CID y MIL no lo son)."
+					},
+					{
+						"words": [
+							"CHUPACABRAS",
+							"OVNI",
+							"PIE GRANDE",
+							"LLORONA"
+						],
+						"category": "Criaturas legendarias",
+						"reason": "OVNI es un objeto, no una criatura; conviene una etiqueta más amplia, como misterios, leyendas o avistamientos paranormales."
+					}
+				],
+				"notes": "LLORONA es el cruce principal entre canciones y leyendas; GOLONDRINAS solo encaja en canciones, lo que fija la partición. GOLONDRINAS lleva «Las» y las demás canciones «La»."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "blue",
+						"category": "Memoria ___",
+						"solverCategory": "Memoria ___",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Hay quien jura haberlos visto",
+						"solverCategory": "Leyendas y misterios paranormales",
+						"solverConfidence": 0.94,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "green",
+						"category": "Clásicos para pedirle al mariachi",
+						"solverCategory": "Canciones tradicionales o populares mexicanas (sin el artículo)",
+						"solverConfidence": 0.94,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Se escriben solo con letras de números romanos",
+						"solverCategory": "Se escriben solo con letras de números romanos",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "invalid-category",
+						"difficulty": "purple",
+						"words": [
+							"CLIC",
+							"CDMX",
+							"CID",
+							"MIL"
+						],
+						"reason": "Números romanos: Solo es válida si se formula como «escritas solo con letras de números romanos»; no todas son numerales bien formados (por ejemplo, CLIC, CID y MIL no lo son)."
+					},
+					{
+						"kind": "invalid-category",
+						"difficulty": "yellow",
+						"words": [
+							"CHUPACABRAS",
+							"OVNI",
+							"PIE GRANDE",
+							"LLORONA"
+						],
+						"reason": "Criaturas legendarias: OVNI es un objeto, no una criatura; conviene una etiqueta más amplia, como misterios, leyendas o avistamientos paranormales."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "green",
+						"words": [
+							"BIKINA"
+						],
+						"reason": "Muy conocida en México por la canción, pero puede resultar poco familiar en otros países latinoamericanos."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"CID"
+						],
+						"reason": "Sin «El» o «Campeador» resulta algo escueta, aunque es reconocible."
+					}
+				],
+				"solverConfidence": 0.95,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1192,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 5391
+				},
+				"costUsd": 0.06741,
+				"latencyMs": 11126,
+				"requestId": "ba2cd837-56b1-48fc-8c4a-2995bd68dbb5",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 94,
+					"solutionUniqueness": 96,
+					"misdirectionQuality": 84,
+					"categoryOriginality": 80,
+					"difficultyProgression": 76,
+					"vocabularyAccessibility": 88
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "All four groups are valid and the partition is unique, so no replacement is required.\n\n- Purple: keep. The rule is correctly worded as spelling only with Roman numeral letters, and CDMX, MIL, CID and CLIC all satisfy it. The solver's objection applies only to a label claiming they are well-formed numerals, which the designer does not claim. No other entry on the board qualifies.\n- Yellow: keep. \"Hay quien jura haberlos visto\" covers OVNI as well as the creatures, so the solver's objection to \"criaturas\" does not apply.\n- Green: keep. All four are real songs with the article consistently removed. LLORONA is a convincing fifth candidate, but yellow needs it, and none of BAMBA, BIKINA, ADELITA or GOLONDRINAS can replace it there. BIKINA is the most Mexico-specific entry, but it is acceptable in this register and deducible from the rest of the group.\n- Blue: keep. All four \"memoria ___\" expressions are natural. It is the weakest group for progression: RAM and USB together give away the stem, and the blind solver rated it the easiest group.\n\nMisdirection is good: RAM, USB, CDMX and OVNI form a real false group of acronyms and abbreviations that breaks three intended groups, and LLORONA links yellow and green. The declared Cid/Adelita and Golondrinas/Chupacabras decoys are weak.\n\nOptional improvement if revising: make blue harder by replacing one of its technical entries with a less obvious completion of \"memoria ___\". Removing RAM or USB would weaken the acronym false group and the computing trio (RAM, USB, CLIC), so make this change only if an equally strong decoy replaces them."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 94,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 84,
+					"categoryOriginality": 80,
+					"difficultyProgression": 76,
+					"vocabularyAccessibility": 88
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 88.7,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 14266,
+				"cacheReadInputTokens": 7796,
+				"cacheCreationInputTokens": 36108
+			},
+			"costUsd": 0.575768,
+			"latencyMs": 125116
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1384,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1219
+					},
+					"costUsd": 0.037929,
+					"latencyMs": 13803,
+					"requestId": "9f1a1b13-5180-4e2f-9afd-efbdd3b1b433",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "De noche y en pleno monte, hasta el más escéptico duda."
+					},
+					{
+						"difficulty": "green",
+						"clue": "En la fiesta llegan con trompetas, guitarrón y uno que otro grito."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "A todas les falta lo mismo, y a ti también cuando olvidas las llaves."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Letra por letra, a Julio César le servirían para hacer cuentas."
+					}
+				],
+				"rejected": [
+					{
+						"difficulty": "purple",
+						"clue": "Letra por letra, a Julio César le servirían para hacer cuentas.",
+						"issues": [
+							"says \"Letra\", which gives away the category \"Se escriben solo con letras de números romanos\""
+						]
+					}
+				]
+			},
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 3,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 610,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1598
+					},
+					"costUsd": 0.025481,
+					"latencyMs": 6365,
+					"requestId": "ad179d45-2be9-4a21-9166-be1e5737af0d",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "purple",
+						"clue": "En mayúsculas y sobre un monumento antiguo, podrían pasar por una fecha."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 4,
+			"outputTokens": 1994,
+			"cacheReadInputTokens": 4894,
+			"cacheCreationInputTokens": 2817
+		},
+		"costUsd": 0.06341,
+		"latencyMs": 20168
+	}
+}
