@@ -1,0 +1,571 @@
+{
+	"id": 207,
+	"createdAt": "2026-12-25T07:10:30.231Z",
+	"runId": "2026-12-25T07-07-11Z-fkz0",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 23028,
+			"cacheReadInputTokens": 8075,
+			"cacheCreationInputTokens": 32836
+		},
+		"costUsd": 0.724887,
+		"latencyMs": 199122
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T07:07:11.057Z",
+			"finishedAt": "2026-12-25T07:10:14.271Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 19891,
+					"cacheReadInputTokens": 3574,
+					"cacheCreationInputTokens": 30778
+				},
+				"costUsd": 0.644767,
+				"latencyMs": 172064,
+				"requestId": "634972e5-e6c6-4edf-808f-c00e7a0fa58b",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Cuál",
+					"Pucheros",
+					"Contactos",
+					"Quién",
+					"Palancas",
+					"Proceso",
+					"Cuánto",
+					"Guiños",
+					"Muecas",
+					"Cuándo",
+					"Caras",
+					"Influencias",
+					"Nexos",
+					"Relaciones",
+					"Gestos",
+					"Qué"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Palabras para preguntar",
+						"mechanic": "Conexión semántica y gramatical directa, con una quinta candidata que pertenece a otro grupo",
+						"words": [
+							"Cuál",
+							"Cuándo",
+							"Cuánto",
+							"Qué"
+						],
+						"explanation": "Las cuatro sirven para abrir una pregunta: ¿cuál?, ¿cuándo?, ¿cuánto?, ¿qué? QUIÉN también podría estar aquí, pero hace falta en otro grupo."
+					},
+					{
+						"difficulty": "green",
+						"category": "Expresiones del rostro",
+						"mechanic": "Conexión semántica por contexto, con una quinta candidata que pertenece a otro grupo",
+						"words": [
+							"Gestos",
+							"Guiños",
+							"Muecas",
+							"Pucheros"
+						],
+						"explanation": "Todas se hacen con la cara y dicen algo sin palabras: gestos, guiños, muecas y pucheros. También se dice «hacer caras», pero CARAS tiene otro destino."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Las tiene quien está bien conectado",
+						"mechanic": "Sentido coloquial o figurado de palabras comunes",
+						"words": [
+							"Contactos",
+							"Influencias",
+							"Palancas",
+							"Relaciones"
+						],
+						"explanation": "Quien tiene contactos, influencias, palancas o buenas relaciones consigue favores y se le abren las puertas. No se trata de enchufes, ni de máquinas, ni de noviazgos."
+					},
+					{
+						"difficulty": "purple",
+						"category": "También son revistas en México",
+						"mechanic": "Referencia cultural: palabras comunes que se reinterpretan como títulos de publicaciones",
+						"words": [
+							"Caras",
+							"Nexos",
+							"Proceso",
+							"Quién"
+						],
+						"explanation": "Son títulos del puesto de periódicos: Proceso (política), Nexos (cultura y análisis), Quién y Caras (famosos y sociales)."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Palabras para preguntar",
+						"words": [
+							"Quién",
+							"Cuál",
+							"Cuándo",
+							"Cuánto"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro son interrogativas, pero si se eligen juntas, QUÉ se queda sin grupo y las revistas pierden a QUIÉN."
+					},
+					{
+						"apparentCategory": "Cosas que haces con la cara",
+						"words": [
+							"Caras",
+							"Gestos",
+							"Muecas",
+							"Pucheros"
+						],
+						"type": "false-group",
+						"explanation": "«Hacer caras» es una frase natural y «caras y gestos» es un juego muy conocido, pero usar CARAS aquí deja a GUIÑOS sin lugar y rompe el grupo de las revistas."
+					},
+					{
+						"apparentCategory": "Sinónimos de «vínculos»",
+						"words": [
+							"Nexos",
+							"Relaciones",
+							"Contactos"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres hablan de lo que une a dos partes, pero no hay una cuarta como «lazos» o «enlaces». NEXOS es una revista y las otras dos describen a alguien bien conectado."
+					},
+					{
+						"apparentCategory": "En el coqueteo y el romance",
+						"words": [
+							"Guiños",
+							"Contactos",
+							"Relaciones"
+						],
+						"type": "near-miss",
+						"explanation": "Un guiño, un contacto y una relación parecen contar una historia de amor, pero falta la cuarta pieza y las palabras se reparten entre dos grupos."
+					},
+					{
+						"apparentCategory": "En la búsqueda de empleo",
+						"words": [
+							"Proceso",
+							"Contactos",
+							"Relaciones"
+						],
+						"type": "near-miss",
+						"explanation": "Proceso de selección, contactos profesionales y relaciones laborales suenan a oficina, pero no hay una cuarta palabra y PROCESO va con las revistas."
+					},
+					{
+						"apparentCategory": "Interrogativos o revistas",
+						"words": [
+							"Quién"
+						],
+						"type": "ambiguous",
+						"explanation": "Es una palabra para preguntar y también el título de una revista de famosos."
+					},
+					{
+						"apparentCategory": "Expresiones del rostro o revistas",
+						"words": [
+							"Caras"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede leerse como rostros, como «hacer caras», como «costosas» o como el título de una revista."
+					},
+					{
+						"apparentCategory": "Buenas conexiones o revistas",
+						"words": [
+							"Nexos"
+						],
+						"type": "ambiguous",
+						"explanation": "Significa «vínculos», así que parece ir con CONTACTOS y RELACIONES, pero también es una revista."
+					},
+					{
+						"apparentCategory": "Electricidad, celular o gente que te ayuda",
+						"words": [
+							"Contactos"
+						],
+						"type": "ambiguous",
+						"explanation": "En México son los enchufes de la pared, también la lista del teléfono y, en este caso, las personas que te hacen un favor."
+					},
+					{
+						"apparentCategory": "Guisos o expresiones del rostro",
+						"words": [
+							"Pucheros"
+						],
+						"type": "ambiguous",
+						"explanation": "El puchero es un guiso, pero también el gesto de quien está por llorar."
+					},
+					{
+						"apparentCategory": "Partes de una máquina",
+						"words": [
+							"Palancas"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece un objeto mecánico, pero hay que leerla como en «tener palancas»: contar con alguien influyente."
+					},
+					{
+						"apparentCategory": "Serie de pasos",
+						"words": [
+							"Proceso"
+						],
+						"type": "reinterpretation",
+						"explanation": "No encaja con ningún grupo evidente hasta que se lee como nombre propio: el de la revista. Es la llave del grupo morado."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "Tres grupos parecen tener cinco integrantes: sobran QUIÉN en las preguntas, CARAS en las expresiones del rostro y NEXOS en las conexiones. PROCESO parece no tener grupo. La solución llega al notar que las tres palabras sobrantes y la solitaria son títulos de revistas. La partición es única porque PROCESO solo encaja con las revistas y necesita exactamente a QUIÉN, CARAS y NEXOS; las demás entradas no son títulos conocidos de puesto de periódicos. Punto por vigilar: existe una publicación académica llamada «Relaciones», pero es de circulación especializada y NEXOS es la lectura claramente más reconocible. El morado depende de una referencia cultural mexicana, sin trucos de letras, y puede resolverse por descarte. CARAS circula en varios países, por eso la categoría dice «en México» y no «mexicanas»."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:206:1",
+			"board": [
+				"Guiños",
+				"Muecas",
+				"Influencias",
+				"Palancas",
+				"Caras",
+				"Qué",
+				"Pucheros",
+				"Cuánto",
+				"Contactos",
+				"Relaciones",
+				"Gestos",
+				"Quién",
+				"Nexos",
+				"Cuál",
+				"Proceso",
+				"Cuándo"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1510,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 752
+				},
+				"costUsd": 0.036635,
+				"latencyMs": 11099,
+				"requestId": "f3eff124-2269-4c72-b567-560838e426c2",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"QUÉ",
+							"CUÁNTO",
+							"CUÁL",
+							"CUÁNDO"
+						],
+						"category": "Palabras interrogativas",
+						"explanation": "Pronombres y adverbios interrogativos con tilde diacrítica.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"GUIÑOS",
+							"MUECAS",
+							"PUCHEROS",
+							"GESTOS"
+						],
+						"category": "Expresiones que se hacen con el rostro",
+						"explanation": "Todas son gesticulaciones faciales que se combinan con «hacer»: hacer guiños, muecas, pucheros, gestos.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"INFLUENCIAS",
+							"PALANCAS",
+							"CONTACTOS",
+							"RELACIONES"
+						],
+						"category": "Conexiones personales para conseguir algo",
+						"explanation": "Se dice «tener palancas, contactos, influencias o relaciones» para obtener favores o ventajas.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"CARAS",
+							"QUIÉN",
+							"NEXOS",
+							"PROCESO"
+						],
+						"category": "Revistas mexicanas",
+						"explanation": "Caras, Quién, Nexos y Proceso son títulos de revistas publicadas en México.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"GUIÑOS",
+							"MUECAS",
+							"CARAS",
+							"PUCHEROS",
+							"GESTOS"
+						],
+						"apparentCategory": "Expresiones faciales (hacer ___)",
+						"whyRejected": "Hay cinco candidatos; CARAS se necesita en el grupo de revistas."
+					},
+					{
+						"words": [
+							"INFLUENCIAS",
+							"PALANCAS",
+							"CONTACTOS",
+							"RELACIONES",
+							"NEXOS"
+						],
+						"apparentCategory": "Conexiones o vínculos",
+						"whyRejected": "Hay cinco candidatos; NEXOS se necesita en el grupo de revistas."
+					},
+					{
+						"words": [
+							"QUÉ",
+							"CUÁNTO",
+							"QUIÉN",
+							"CUÁL",
+							"CUÁNDO"
+						],
+						"apparentCategory": "Interrogativos",
+						"whyRejected": "Hay cinco candidatos; QUIÉN es la revista de sociales y completa el grupo de PROCESO."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "PROCESO no encaja en ningún otro grupo y revela la categoría de revistas, que toma una entrada de cada uno de los otros tres conjuntos. La solución parece única. La categoría de revistas exige conocimiento cultural mexicano: Caras circula en varios países, pero Proceso, Nexos y Quién pueden ser desconocidas fuera de México."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Palabras para preguntar",
+						"solverCategory": "Palabras interrogativas",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Expresiones del rostro",
+						"solverCategory": "Expresiones que se hacen con el rostro",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Las tiene quien está bien conectado",
+						"solverCategory": "Conexiones personales para conseguir algo",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "También son revistas en México",
+						"solverCategory": "Revistas mexicanas",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 21401,
+				"cacheReadInputTokens": 5628,
+				"cacheCreationInputTokens": 31530
+			},
+			"costUsd": 0.681402,
+			"latencyMs": 183163
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1627,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1306
+					},
+					"costUsd": 0.043485,
+					"latencyMs": 15959,
+					"requestId": "6ef5a54e-1a19-47f7-be5e-306c51200c5d",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Te sacan de dudas sobre cosas, fechas y precios, no sobre personas."
+					},
+					{
+						"difficulty": "green",
+						"clue": "A un mimo le salen de maravilla y se borran en un segundo."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Ayudan a que un trámite de meses se arregle con una sola llamada."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Date una vuelta por el puesto de periódicos: ahí también cuelgan."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1627,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1306
+		},
+		"costUsd": 0.043485,
+		"latencyMs": 15959
+	}
+}
