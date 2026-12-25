@@ -66,6 +66,14 @@ const EVIDENCE_DIR =
 	join(import.meta.dirname, "..", ".context", "tmp");
 const VIDEO_DIR = process.env.VIDEO_DIR;
 const PHONE = { width: 390, height: 844 };
+/** Phones on which a lost board, its groups and `Ver resultado`, has to be in view whole: some with the browser's bars open. */
+const LOSS_SCREENS = [
+	{ width: 320, height: 568 },
+	{ width: 375, height: 548 },
+	{ width: 390, height: 664 },
+	PHONE,
+	{ width: 430, height: 740 },
+];
 /** Much longer than any wait: an end screen that has not opened by then never will. */
 const FOR_EVER = 5 * LOSS_END_SCREEN_MS;
 
@@ -1153,10 +1161,10 @@ interface Loss {
 async function lose(
 	browser: Browser,
 	p: Puzzle,
-	{ width = PHONE.width, reduced = false } = {},
+	{ viewport = PHONE, reduced = false } = {},
 ): Promise<Loss> {
 	const context = await browser.newContext({
-		viewport: { width, height: width < 360 ? 568 : PHONE.height },
+		viewport,
 		reducedMotion: reduced ? "reduce" : "no-preference",
 	});
 	const page = watched(await context.newPage());
@@ -1180,7 +1188,21 @@ async function lose(
 			.getByRole("button", { name: labels?.[word] ?? word, exact: true })
 			.click();
 	await page.clock.pauseAt(start + 3_600_000);
-	await page.getByRole("button", { name: "Enviar" }).click();
+	const enviar = page.getByRole("button", { name: "Enviar" });
+	// The least a player has to scroll to reach it: whatever comes under it is out of view.
+	await enviar.evaluate((el) =>
+		el.scrollIntoView({ block: "nearest", behavior: "instant" }),
+	);
+	await page.evaluate(() => {
+		const scrolls: number[] = [];
+		Object.assign(window, { scrolls });
+		// The event of the scroll above is still to come.
+		const start = scrollY;
+		addEventListener("scroll", () => {
+			if (scrollY !== start) scrolls.push(scrollY);
+		});
+	});
+	await enviar.click();
 	if (!reduced) await page.clock.runFor(BOUNCE_TOTAL_MS);
 	await mistakeDots(page, 0).waitFor();
 	return {
@@ -1203,6 +1225,51 @@ async function expectRevealed(page: Page, p: Puzzle) {
 	await untilCount(board.getByRole("button"), 0, "the tiles left");
 	for (const { category } of p.groups)
 		await board.getByText(category, { exact: true }).waitFor();
+}
+
+/** `Ver resultado` and the four groups are whole on the screen, with nothing over them, once the page has stopped moving. */
+async function expectLossInView(page: Page, what: string) {
+	const hidden = () =>
+		page.evaluate(() => {
+			const button = [...document.querySelectorAll("button")].find(
+				(el) => el.textContent === "Ver resultado",
+			);
+			const bars = document.querySelector('[aria-label="Tablero"]')?.children;
+			const cut = (el: Element | undefined) => {
+				if (!el) return true;
+				const { left, right, top, bottom } = el.getBoundingClientRect();
+				const middle = (left + right) / 2;
+				return [
+					[middle, top + 1],
+					[middle, bottom - 1],
+					[left + 8, (top + bottom) / 2],
+					[right - 8, (top + bottom) / 2],
+				].some(
+					([x, y]) =>
+						!el.contains(document.elementFromPoint(x as number, y as number)),
+				);
+			};
+			return [
+				...(cut(button) ? ["the button"] : []),
+				...[...(bars ?? [])].flatMap((bar, i) =>
+					cut(bar) ? [`group ${i + 1}`] : [],
+				),
+			].join(", ");
+		});
+	let last = "";
+	for (let i = 0; i < 40; i++) {
+		last = await hidden();
+		if (last === "") break;
+		await sleep(50);
+	}
+	expect(last === "", `${last} should be whole on the screen ${what}`);
+	// A smooth scroll can go on for a little after that.
+	for (let y = -1, i = 0; i < 40; i++) {
+		const now = await page.evaluate(() => scrollY);
+		if (now === y) return;
+		y = now;
+		await sleep(100);
+	}
 }
 
 /** Games played, as kept on the device. */
@@ -1238,11 +1305,12 @@ async function lossJourney(browser: Browser) {
 	const tried: string[] = [];
 	for (const [kind, p] of kinds) {
 		if (!p) continue;
-		for (const width of [320, PHONE.width]) {
-			const reduced = width === 320;
-			const what = `(${kind}, ${width}px${reduced ? ", reduced motion" : ""})`;
+		for (const [i, viewport] of LOSS_SCREENS.entries()) {
+			const reduced = i % 2 === 0;
+			const size = `${viewport.width}x${viewport.height}`;
+			const what = `(${kind}, ${size}${reduced ? ", reduced motion" : ""})`;
 			const { page, reveal, close } = await lose(browser, p, {
-				width,
+				viewport,
 				reduced,
 			});
 			const dialog = page.getByRole("dialog");
@@ -1262,7 +1330,19 @@ async function lossJourney(browser: Browser) {
 					return `${scrollY}px, ${focus?.matches(":disabled") ? "BODY" : focus?.tagName}`;
 				});
 			await reveal();
+			await expectLossInView(page, `after the loss ${what}`);
+			const scrolls = await page.evaluate(
+				() => (window as unknown as { scrolls: number[] }).scrolls,
+			);
+			expect(
+				!reduced || new Set(scrolls).size <= 1,
+				`reduced motion should scroll in one step ${what}, got ${scrolls.join(", ")}`,
+			);
 			const before = await place();
+			expect(
+				before.endsWith(" BODY"),
+				`the loss should not move the focus ${what}, got ${before}`,
+			);
 			await page.clock.runFor(LOSS_END_SCREEN_MS - 1000);
 			await settle(page);
 			expect(
@@ -1274,31 +1354,24 @@ async function lossJourney(browser: Browser) {
 				after === before,
 				`the wait should move neither the page nor the focus ${what}, got ${before} and then ${after}`,
 			);
-			const covered = await page.getByLabel("Tablero").evaluate(
-				(board) =>
-					[...board.children].filter((bar) => {
-						bar.scrollIntoView({ block: "center" });
-						const { left, right, top, bottom } = bar.getBoundingClientRect();
-						return [left + 8, (left + right) / 2, right - 8].some(
-							(x) =>
-								!bar.contains(document.elementFromPoint(x, (top + bottom) / 2)),
-						);
-					}).length,
-			);
-			expect(covered === 0, `nothing should cover the groups ${what}`);
+			await expectLossInView(page, `at 19 s ${what}`);
 			await page.clock.runFor(1000);
 			await dialog
 				.getByRole("heading", { name: "La próxima vez será" })
 				.waitFor();
+			// Back from the top of the page, where the button is out of view on a short phone.
+			await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
 			await dialog.getByRole("button", { name: "Ver tablero" }).click();
+			await expectLossInView(page, `after the end screen closes ${what}`);
 			await expectNeverOpens(page, p, `once closed ${what}`);
 			expect((await gamesPlayed(page)) === 1, `a loss counts once ${what}`);
 			await close();
-			tried.push(`${kind} ${width}px`);
 		}
+		tried.push(kind);
 	}
+	const sizes = LOSS_SCREENS.map(({ width, height }) => `${width}x${height}`);
 	console.log(
-		`✔ a loss shows its groups for 20 s, then the end screen, once (${tried.join(", ")})`,
+		`✔ a loss shows its groups and the button for 20 s, then the end screen, once (${tried.join(", ")}; ${sizes.join(", ")})`,
 	);
 }
 

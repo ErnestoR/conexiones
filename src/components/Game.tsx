@@ -247,6 +247,16 @@ export function Game({
 		openEnd();
 	};
 
+	/** Brings `Ver resultado` into view when it appears, at a loss or when the end screen closes: on a short phone it is under the fold. */
+	const showEndButton = useCallback(
+		(button: HTMLButtonElement | null) =>
+			button?.scrollIntoView({
+				block: "nearest",
+				behavior: reduced ? "instant" : "smooth",
+			}),
+		[reduced],
+	);
+
 	useEffect(() => {
 		if (!endPending) return;
 		const timer = setTimeout(() => {
@@ -487,8 +497,9 @@ export function Game({
 			</p>
 			{!playing && !showEnd && !busy ? (
 				<button
-					className="mx-auto rounded-full border border-stone-900 px-4 py-2 text-sm font-semibold hover:bg-stone-200 dark:border-stone-100 dark:hover:bg-stone-800"
+					className="mx-auto scroll-mb-[max(1rem,env(safe-area-inset-bottom))] rounded-full border border-stone-900 px-4 py-2 text-sm font-semibold hover:bg-stone-200 dark:border-stone-100 dark:hover:bg-stone-800"
 					onClick={openEndNow}
+					ref={showEndButton}
 					type="button"
 				>
 					Ver resultado
