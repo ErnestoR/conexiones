@@ -1,0 +1,625 @@
+{
+	"id": 198,
+	"createdAt": "2026-12-25T06:34:20.181Z",
+	"runId": "2026-12-25T06-31-17Z-zjj8",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 89.4,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 20566,
+			"cacheReadInputTokens": 10243,
+			"cacheCreationInputTokens": 28544
+		},
+		"costUsd": 0.641753,
+		"latencyMs": 183085
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T06:31:17.042Z",
+			"finishedAt": "2026-12-25T06:34:07.917Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 16161,
+					"cacheReadInputTokens": 3574,
+					"cacheCreationInputTokens": 21619
+				},
+				"costUsd": 0.496895,
+				"latencyMs": 144494,
+				"requestId": "6d7de4fb-6bad-4c3a-bef8-843c3bb32b4a",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Baboso",
+					"Regio",
+					"Bruto",
+					"Tarugo",
+					"Mexicano",
+					"Menso",
+					"Cobro",
+					"Chilango",
+					"Zonzo",
+					"Ideal",
+					"Campechano",
+					"Orco",
+					"Jarocho",
+					"Rato",
+					"Guaje",
+					"Neto"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Tonto, dicho a la mexicana",
+						"mechanic": "Sinónimos coloquiales",
+						"words": [
+							"Menso",
+							"Tarugo",
+							"Zonzo",
+							"Guaje"
+						],
+						"explanation": "Las cuatro son formas coloquiales de llamar tonto a alguien en México. «Guaje» sobrevive sobre todo en «hacerse guaje» (hacerse el tonto)."
+					},
+					{
+						"difficulty": "green",
+						"category": "Gentilicios de una ciudad o un estado mexicano",
+						"mechanic": "Conexión cultural con palabras de doble significado",
+						"words": [
+							"Regio",
+							"Chilango",
+							"Campechano",
+							"Jarocho"
+						],
+						"explanation": "El regio es de Monterrey; el chilango, de la Ciudad de México; el campechano, de Campeche, y el jarocho, del puerto de Veracruz."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Peso ___",
+						"mechanic": "Palabras que completan una expresión",
+						"words": [
+							"Bruto",
+							"Neto",
+							"Mexicano",
+							"Ideal"
+						],
+						"explanation": "Peso bruto (con empaque), peso neto (sin empaque), peso mexicano (la moneda) y peso ideal (el que busca quien va al nutriólogo)."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Cambia la O final por A y forma un animal",
+						"mechanic": "Cambio de una letra: falsos masculinos de animales",
+						"words": [
+							"Rato",
+							"Orco",
+							"Cobro",
+							"Baboso"
+						],
+						"explanation": "Rato → rata, orco → orca, cobro → cobra y baboso → babosa. Parecen parejas de masculino y femenino, pero al cambiar la O por A aparece un animal."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Insultos para alguien poco listo",
+						"words": [
+							"Baboso",
+							"Bruto",
+							"Menso",
+							"Zonzo"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro significan «tonto», pero hay seis candidatos para ese grupo. Si se usan Baboso y Bruto aquí, se quedan incompletos el grupo de los animales y el de «Peso ___»."
+					},
+					{
+						"apparentCategory": "Gentilicios",
+						"words": [
+							"Mexicano",
+							"Chilango",
+							"Jarocho",
+							"Regio"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro dicen de dónde es alguien, pero Mexicano se refiere a todo el país y hace falta en «Peso ___». Además, Campechano se quedaría sin grupo."
+					},
+					{
+						"apparentCategory": "Palabras de la nómina",
+						"words": [
+							"Bruto",
+							"Neto",
+							"Cobro"
+						],
+						"type": "near-miss",
+						"explanation": "Sueldo bruto, sueldo neto y el día de cobro sugieren un grupo sobre el salario, pero no hay una cuarta palabra. Cobro pertenece al juego de letras."
+					},
+					{
+						"apparentCategory": "Se comen en México",
+						"words": [
+							"Tarugo",
+							"Guaje",
+							"Campechano"
+						],
+						"type": "near-miss",
+						"explanation": "El tarugo es un dulce de tamarindo, el guaje da semillas comestibles y el campechano es un taco o un coctel de mariscos. Falta un cuarto antojo."
+					},
+					{
+						"apparentCategory": "Tonto o Peso ___",
+						"words": [
+							"Bruto"
+						],
+						"type": "ambiguous",
+						"explanation": "Se lee primero como insulto, y también recuerda al sueldo bruto, pero aquí completa «peso bruto»."
+					},
+					{
+						"apparentCategory": "Tonto o animal disfrazado",
+						"words": [
+							"Baboso"
+						],
+						"type": "ambiguous",
+						"explanation": "Es un insulto muy común en México, pero es la única palabra restante que da un animal al cambiar la O final por A: babosa."
+					},
+					{
+						"apparentCategory": "Gentilicio o Peso ___",
+						"words": [
+							"Mexicano"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece ir con los demás gentilicios, pero no corresponde a una ciudad ni a un estado: completa el nombre de la moneda."
+					},
+					{
+						"apparentCategory": "Gentilicio o sinónimo de magnífico",
+						"words": [
+							"Regio"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede significar «magnífico» y acercarse a Ideal, pero aquí es la forma corta de regiomontano."
+					},
+					{
+						"apparentCategory": "Gentilicio, platillo o forma de ser",
+						"words": [
+							"Campechano"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser un taco, un coctel o una persona de trato sencillo, pero aquí es quien viene de Campeche."
+					},
+					{
+						"apparentCategory": "Dinero que se recibe",
+						"words": [
+							"Cobro"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece un sustantivo relacionado con el dinero o el verbo cobrar, pero lo que importa es su última letra: con A se convierte en cobra."
+					},
+					{
+						"apparentCategory": "Criaturas de fantasía",
+						"words": [
+							"Orco"
+						],
+						"type": "reinterpretation",
+						"explanation": "Hace pensar en monstruos y videojuegos, pero hay que fijarse en cómo se escribe: con A final es una orca."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "Hay seis candidatos para «tonto» y cinco gentilicios, así que los dos grupos más visibles no se pueden cerrar sin resolver antes los otros. Rato, Orco y Cobro solo caben en el grupo del cambio de letra, y Baboso es la única otra palabra del tablero que cumple la regla. Neto e Ideal solo encajan en «Peso ___», que necesita a Bruto y Mexicano para completarse. Con esas cuatro palabras fijas, los grupos amarillo y verde quedan determinados. Se descartaron Lerdo y Bobo para el amarillo porque, al cambiar una letra, dan cerdo y lobo, lo que abría una solución alternativa. El tono de los insultos es leve y de uso cotidiano."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:198:1",
+			"board": [
+				"Zonzo",
+				"Tarugo",
+				"Mexicano",
+				"Neto",
+				"Guaje",
+				"Jarocho",
+				"Bruto",
+				"Baboso",
+				"Rato",
+				"Regio",
+				"Ideal",
+				"Menso",
+				"Cobro",
+				"Chilango",
+				"Orco",
+				"Campechano"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1627,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 734
+				},
+				"costUsd": 0.038831,
+				"latencyMs": 12325,
+				"requestId": "b52514fd-704d-4fa6-b602-940ec01c52ff",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"ZONZO",
+							"TARUGO",
+							"GUAJE",
+							"MENSO"
+						],
+						"category": "Tonto, en el habla coloquial",
+						"explanation": "Los cuatro son adjetivos o insultos leves para llamar tonto a alguien en México.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"JAROCHO",
+							"REGIO",
+							"CHILANGO",
+							"CAMPECHANO"
+						],
+						"category": "Gentilicios de lugares de México",
+						"explanation": "Veracruz (jarocho), Monterrey (regio), Ciudad de México (chilango) y Campeche (campechano).",
+						"confidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"MEXICANO",
+							"NETO",
+							"BRUTO",
+							"IDEAL"
+						],
+						"category": "Peso ___",
+						"explanation": "Peso mexicano, peso neto, peso bruto y peso ideal.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"BABOSO",
+							"RATO",
+							"COBRO",
+							"ORCO"
+						],
+						"category": "Animales si cambias la O final por A",
+						"explanation": "BABOSO→babosa, RATO→rata, COBRO→cobra, ORCO→orca.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"ZONZO",
+							"TARUGO",
+							"GUAJE",
+							"MENSO",
+							"BRUTO",
+							"BABOSO"
+						],
+						"apparentCategory": "Tonto",
+						"whyRejected": "Hay seis candidatos: BRUTO se necesita para «Peso ___» y BABOSO para los animales con A final."
+					},
+					{
+						"words": [
+							"MEXICANO",
+							"JAROCHO",
+							"REGIO",
+							"CHILANGO",
+							"CAMPECHANO"
+						],
+						"apparentCategory": "Gentilicios",
+						"whyRejected": "Hay cinco candidatos: MEXICANO es nacional, no local, y se necesita para «Peso ___»."
+					},
+					{
+						"words": [
+							"REGIO",
+							"IDEAL"
+						],
+						"apparentCategory": "Magnífico, excelente",
+						"whyRejected": "Solo hay dos entradas claras con ese sentido."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "GUAJE",
+						"reason": "Como «tonto» es un uso principalmente mexicano; fuera de México puede desconocerse."
+					},
+					{
+						"word": "TARUGO",
+						"reason": "Como «tonto» es común en México, pero menos conocido en parte de Latinoamérica."
+					}
+				],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Solución única: RATO, COBRO y ORCO solo se completan con BABOSO, y NETO e IDEAL requieren MEXICANO y BRUTO. REGIO es la forma coloquial de regiomontano y JAROCHO se refiere en sentido estricto al puerto de Veracruz. El gentilicio de México es el más amplio, por lo que conviene que la categoría especifique ciudades o estados."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Tonto, dicho a la mexicana",
+						"solverCategory": "Tonto, en el habla coloquial",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Gentilicios de una ciudad o un estado mexicano",
+						"solverCategory": "Gentilicios de lugares de México",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Peso ___",
+						"solverCategory": "Peso ___",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Cambia la O final por A y forma un animal",
+						"solverCategory": "Animales si cambias la O final por A",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "obscure-word",
+						"difficulty": "yellow",
+						"words": [
+							"GUAJE"
+						],
+						"reason": "Como «tonto» es un uso principalmente mexicano; fuera de México puede desconocerse."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "yellow",
+						"words": [
+							"TARUGO"
+						],
+						"reason": "Como «tonto» es común en México, pero menos conocido en parte de Latinoamérica."
+					}
+				],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1485,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 4938
+				},
+				"costUsd": 0.069646,
+				"latencyMs": 14004,
+				"requestId": "00e3a4a7-a54d-4a4f-b340-a1ab91c29e33",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 95,
+					"solutionUniqueness": 87,
+					"misdirectionQuality": 84,
+					"categoryOriginality": 77,
+					"difficultyProgression": 82,
+					"vocabularyAccessibility": 91
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Strong, clean puzzle; keep all four groups. The six candidates for «tonto» and five gentilicios interlock well: «Bruto» and «Baboso» leave the insult set for different groups, and «Mexicano» leaves the gentilicios for «Peso ___». The purple transformation is consistent (rata, orca, cobra, babosa), and every «Peso ___» phrase is natural.\n\n1. Recommended one-word fix in yellow: replace «Tarugo». Changing its final O to A gives «taruga», a dictionary-attested name for an Andean deer. That technically allows «Rato, Orco, Cobro, Tarugo» as animals and «Baboso, Menso, Zonzo, Guaje» as «tonto». The word is too obscure for an ordinary player to reach fairly, so I did not confirm it as an alternative solution, but it contradicts the designer's note that «Baboso» is the only other word that fits. «Zoquete» would close the gap because it does not end in O. The swap loses the minor «Se comen en México» near-miss, which is weak anyway.\n\n2. Keep the green label's precise wording, «de una ciudad o un estado mexicano», since it is what excludes «Mexicano».\n\n3. For the hard tier, difficulty is slightly low: the blind solver found all four groups with 0.97 confidence. The O→A change is a common gender swap, and «Rato», «Orco» and «Cobro» stand out because they fit no other visible group. If revising further, replace one of them with a word that also reads as a «tonto», gentilicio or «Peso ___» candidate, provided the partition stays unique. This is optional.\n\n4. «Guaje» as «tonto» is mainly Mexican, but it is acceptable for this register and the explanation covers it."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 95,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 84,
+					"categoryOriginality": 77,
+					"difficultyProgression": 82,
+					"vocabularyAccessibility": 91
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 89.4,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 19273,
+				"cacheReadInputTokens": 7796,
+				"cacheCreationInputTokens": 27291
+			},
+			"costUsd": 0.605372,
+			"latencyMs": 170823
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1293,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1253
+					},
+					"costUsd": 0.036381,
+					"latencyMs": 12262,
+					"requestId": "455f72bc-7362-4b26-97df-565bb78a1476",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Así te regaña tu abuelita, casi con cariño, cuando metes la pata."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Comparten país, pero cada uno presume su propio rincón."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Les falta una misma palabra, que sirve en la báscula y en la cartera."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Dilos en femenino y verás quién corre, quién nada y quién se arrastra."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1293,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1253
+		},
+		"costUsd": 0.036381,
+		"latencyMs": 12262
+	}
+}
