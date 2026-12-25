@@ -1,20 +1,27 @@
-import { ClientOnly, createFileRoute, notFound } from "@tanstack/react-router";
+import {
+	ClientOnly,
+	createFileRoute,
+	notFound,
+	redirect,
+} from "@tanstack/react-router";
 import { Game } from "~/components/Game";
 import { LockedPuzzle } from "~/components/LockedPuzzle";
 import { Skeleton } from "~/components/Skeleton";
 import { useHeadingFocus } from "~/components/useHeadingFocus";
 import { useToday } from "~/components/useToday";
-import { puzzleOf, puzzles } from "~/data/puzzles";
-import type { Puzzle } from "~/data/schema";
+import { puzzleOf } from "~/data/puzzles";
+import { isKids, type Puzzle } from "~/data/schema";
 import { longDayName } from "~/game/calendar";
 import { isOpen } from "~/game/daily";
-import { pictogramFontUrls } from "~/pictogramFont";
+import { puzzleLinks } from "~/pictogramFont";
 
 export const Route = createFileRoute("/rompecabezas/$id")({
 	loader: ({ params }) => {
 		const id = /^\d+$/.test(params.id) ? Number(params.id) : Number.NaN;
 		const puzzle = puzzleOf(id);
 		if (!puzzle) throw notFound();
+		if (isKids(puzzle))
+			throw redirect({ to: "/ninos/$id", params, replace: true });
 		// Only these: what a loader returns is written into the built page, and no puzzle may be read there before its day.
 		return { id, tiles: puzzle.tiles };
 	},
@@ -22,24 +29,12 @@ export const Route = createFileRoute("/rompecabezas/$id")({
 		meta: [
 			{ title: loaderData ? `Conexiones #${loaderData.id}` : "Conexiones" },
 		],
-		// The glyph font starts downloading with the page, not after the stylesheet asks for it.
-		links:
-			loaderData?.tiles === "pictogram"
-				? pictogramFontUrls.map((href) => ({
-						rel: "preload",
-						as: "font",
-						type: "font/woff2",
-						href,
-						crossOrigin: "anonymous" as const,
-					}))
-				: [],
+		links: puzzleLinks(loaderData?.tiles),
 	}),
 	notFoundComponent: () => (
 		<main className="mx-auto max-w-lg p-6 text-center">
 			<h1 className="text-2xl font-bold">Ese rompecabezas no existe</h1>
-			<p className="mt-2">
-				Hay {puzzles.length} rompecabezas, numerados del 1 al {puzzles.length}.
-			</p>
+			<p className="mt-2">En «Archivo» están todos los que ya se abrieron.</p>
 		</main>
 	),
 	component: PuzzlePage,

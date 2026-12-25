@@ -2,6 +2,7 @@ import { ClientOnly, createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Game } from "~/components/Game";
 import { LockedPuzzle } from "~/components/LockedPuzzle";
+import { NewDayNotice } from "~/components/NewDayNotice";
 import { Skeleton } from "~/components/Skeleton";
 import { useHeadingFocus } from "~/components/useHeadingFocus";
 import { useDayInPlay, useToday } from "~/components/useToday";
@@ -53,19 +54,9 @@ function Daily() {
 	return (
 		<>
 			{newest !== undefined && newest > date ? (
-				<p
-					className="mb-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-sm font-semibold"
-					role="status"
-				>
+				<NewDayNotice onPlay={catchUp}>
 					¡Ya se abrieron los del {dayName(newest)}!
-					<button
-						className="rounded-full bg-stone-900 px-4 py-2 text-stone-50 hover:bg-stone-700 dark:bg-stone-100 dark:text-stone-900 dark:hover:bg-stone-300"
-						onClick={catchUp}
-						type="button"
-					>
-						Jugar
-					</button>
-				</p>
+				</NewDayNotice>
 			) : null}
 			{/* A number of another day, left in the URL overnight, is ignored. */}
 			<DailyGame

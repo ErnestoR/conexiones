@@ -7,7 +7,12 @@ import {
 } from "react";
 import { flushSync } from "react-dom";
 import { puzzles } from "~/data/puzzles";
-import { type Group, type Puzzle, pictogramLabels } from "~/data/schema";
+import {
+	type Group,
+	isKids,
+	type Puzzle,
+	pictogramLabels,
+} from "~/data/schema";
 import { dayNumber, puzzlesOn, streakDay } from "~/game/daily";
 import {
 	board,
@@ -48,7 +53,9 @@ import { Controls } from "./Controls";
 import { DaySwitch } from "./DaySwitch";
 import { DifficultyIndicator } from "./DifficultyIndicator";
 import { EndScreen } from "./EndScreen";
+import { entryName } from "./entryName";
 import { HelpPanel } from "./HelpPanel";
+import { KidsHelp } from "./KidsHelp";
 import { Mistakes } from "./Mistakes";
 import {
 	BOUNCE_TOTAL_MS,
@@ -117,8 +124,12 @@ export function Game({
 	const [soundOn, setSoundOn] = useState(true);
 	const reduced = useReducedMotion();
 	const labels = pictogramLabels(puzzle);
+	const kids = isKids(puzzle);
 	const recorded = useRef(false);
-	const [day] = useState(() => puzzlesOn(puzzles, puzzle.date));
+	/** What the player can go on with: a kids puzzle leads to no other. */
+	const [day] = useState(() =>
+		kids ? [puzzle] : puzzlesOn(puzzles, puzzle.date),
+	);
 	/** The day's other puzzles as they were left: none changes while this one is open. */
 	const [saved] = useState(
 		() => new Map(day.map((p) => [p.id, progressOf(p)] as const)),
@@ -163,14 +174,14 @@ export function Game({
 				setShowEnd(true);
 			}
 		}
-		setStats(loadStats());
+		if (!kids) setStats(loadStats());
 		setSoundOn(loadSoundOn());
 		setLoaded(true);
 		return () => {
 			for (const t of timers.current) clearTimeout(t);
 			winSound.current?.stop();
 		};
-	}, [puzzle]);
+	}, [puzzle, kids]);
 
 	const save = useCallback(
 		({ order, guesses, tips }: Pick<GameState, "order" | "guesses" | "tips">) =>
@@ -195,7 +206,8 @@ export function Game({
 
 	const finish = useCallback(
 		(final: GameState) => {
-			if (!recorded.current) {
+			// The stats and the streak are those of the ordinary puzzles.
+			if (!kids && !recorded.current) {
 				recorded.current = true;
 				const over = day.every(
 					(p) => p.id === puzzle.id || isFinished(progressOf(p)),
@@ -209,7 +221,7 @@ export function Game({
 				save(final);
 			}
 		},
-		[save, day, streak, puzzle.id],
+		[save, day, streak, kids, puzzle.id],
 	);
 
 	/** Readies a fresh win sound, silencing the one before. Only inside a tap (see `openWinSound`). */
@@ -426,16 +438,18 @@ export function Game({
 					<h1 className="text-lg font-bold" tabIndex={-1}>
 						{heading}
 					</h1>
-					<DifficultyIndicator
-						showLabel
-						tier={puzzle.difficulty}
-						tiles={puzzle.tiles}
-					/>
+					{kids ? null : (
+						<DifficultyIndicator
+							showLabel
+							tier={puzzle.difficulty}
+							tiles={puzzle.tiles}
+						/>
+					)}
 					{puzzle.theme ? <ThemeMark showLabel theme={puzzle.theme} /> : null}
 				</div>
 				{note}
 				<p className="text-sm text-stone-600 dark:text-stone-400">
-					Forma cuatro grupos de cuatro {labels ? "pictogramas" : "palabras"}.
+					Forma cuatro grupos de cuatro {entryName(puzzle)}.
 				</p>
 			</div>
 			<DaySwitch
@@ -506,7 +520,11 @@ export function Game({
 				</button>
 			) : null}
 			<div className="flex items-start gap-2">
-				<HelpPanel ref={help} />
+				{kids ? (
+					<KidsHelp entries={entryName(puzzle)} ref={help} />
+				) : (
+					<HelpPanel ref={help} />
+				)}
 				<SoundSwitch
 					className="border border-stone-200 dark:border-stone-800"
 					on={soundOn}

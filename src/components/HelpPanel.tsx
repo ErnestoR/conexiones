@@ -1,7 +1,14 @@
-import type { Ref } from "react";
+import type { ReactNode, Ref } from "react";
 import { InstallHelp } from "./InstallHelp";
 
-export function HelpPanel({ ref }: { ref: Ref<HTMLDetailsElement> }) {
+/** `¿Cómo se juega?`, closed until it is asked for. */
+export function HelpBox({
+	children,
+	ref,
+}: {
+	children: ReactNode;
+	ref: Ref<HTMLDetailsElement>;
+}) {
 	return (
 		<details
 			className="flex-1 rounded-lg border border-stone-200 px-4 py-3 text-sm dark:border-stone-800"
@@ -10,6 +17,14 @@ export function HelpPanel({ ref }: { ref: Ref<HTMLDetailsElement> }) {
 			<summary className="cursor-pointer font-semibold">
 				¿Cómo se juega?
 			</summary>
+			{children}
+		</details>
+	);
+}
+
+export function HelpPanel({ ref }: { ref: Ref<HTMLDetailsElement> }) {
+	return (
+		<HelpBox ref={ref}>
 			<ul className="mt-2 list-disc space-y-1 pl-5">
 				<li>
 					Encuentra los grupos de cuatro palabras que tienen algo en común.
@@ -40,6 +55,6 @@ export function HelpPanel({ ref }: { ref: Ref<HTMLDetailsElement> }) {
 				</li>
 			</ul>
 			<InstallHelp />
-		</details>
+		</HelpBox>
 	);
 }

@@ -1,14 +1,27 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import tailwindcss from "@tailwindcss/vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import viteReact from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
-import { puzzleFileNames } from "./scripts/puzzle-files.ts";
-import { idFromFilename, playablePuzzles } from "./src/data/schema.ts";
+import { PUZZLES_DIR, puzzleFileNames } from "./scripts/puzzle-files.ts";
+import { type Audience, isKids, playablePuzzles } from "./src/data/schema.ts";
 
-// The archive shows its puzzles only in the browser, which knows the date, so no built page links to them all.
+/** What decides a puzzle's page; `pnpm validate:puzzles` checks the rest. */
+interface PuzzleFile {
+	id: number;
+	audience?: Audience;
+}
+
+// The calendars show their puzzles only in the browser, which knows the date, so no built page links to them all.
 const puzzlePages = playablePuzzles(
-	puzzleFileNames().map((name) => ({ id: idFromFilename(name) as number })),
-).map(({ id }) => ({ path: `/rompecabezas/${id}` }));
+	puzzleFileNames().map(
+		(name): PuzzleFile =>
+			JSON.parse(readFileSync(join(PUZZLES_DIR, name), "utf8")),
+	),
+).map((puzzle) => ({
+	path: `/${isKids(puzzle) ? "ninos" : "rompecabezas"}/${puzzle.id}`,
+}));
 
 // The site is served from GitHub Pages under https://ernestor.github.io/conexiones/.
 // TanStack Start derives the router basepath from Vite's `base`, so one setting

@@ -11,6 +11,15 @@ export const RESULT_NAMES: Record<Result, string> = {
 	locked: "Bloqueado",
 };
 
+/** The same results in the kids section. */
+export const KIDS_RESULT_NAMES: Record<Result, string> = {
+	won: "Resuelto",
+	lost: "No salió",
+	playing: "Sin terminar",
+	none: "Sin jugar",
+	locked: "Cerrado",
+};
+
 /** Each result has a shape of its own, so none is told by color alone. */
 export const RESULT_CLASSES: Record<Result, string> = {
 	won: "text-emerald-700 dark:text-emerald-400",

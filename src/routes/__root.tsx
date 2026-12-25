@@ -77,7 +77,7 @@ function RootComponent() {
 	return (
 		<RootDocument shell={shell}>
 			{/* The shell's header marks `Hoy`. A new key draws it again, because hydration does not correct attributes. */}
-			<Header key={shell ? "shell" : "page"} />
+			<Header key={shell ? "shell" : "page"} shell={shell} />
 			{shell ? null : <Outlet />}
 		</RootDocument>
 	);
