@@ -1,0 +1,638 @@
+{
+	"id": 197,
+	"createdAt": "2026-12-25T06:38:54.348Z",
+	"runId": "2026-12-25T06-36-54Z-hai7",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 89.9,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 14228,
+			"cacheReadInputTokens": 10243,
+			"cacheCreationInputTokens": 29257
+		},
+		"costUsd": 0.520697,
+		"latencyMs": 119769
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T06:36:54.497Z",
+			"finishedAt": "2026-12-25T06:38:40.938Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 9929,
+					"cacheReadInputTokens": 3574,
+					"cacheCreationInputTokens": 22010
+				},
+				"costUsd": 0.375383,
+				"latencyMs": 83484,
+				"requestId": "86ad991d-6141-4efa-848f-acaa84450b2c",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Leotardo",
+					"Cenote",
+					"Zapatillas",
+					"Magna",
+					"Guayabera",
+					"Bomba",
+					"Diésel",
+					"Tutú",
+					"Poder",
+					"Mallas",
+					"Jarana",
+					"Guillotina",
+					"Pirueta",
+					"Braille",
+					"Astral",
+					"Cochinita"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "En una función de ballet",
+						"mechanic": "Asociación semántica",
+						"words": [
+							"Tutú",
+							"Mallas",
+							"Zapatillas",
+							"Pirueta"
+						],
+						"explanation": "Tres cosas que viste quien baila ballet y un giro clásico de la coreografía. El leotardo también cabría, pero hace falta en otro grupo."
+					},
+					{
+						"difficulty": "green",
+						"category": "Típico de Yucatán",
+						"mechanic": "Asociación cultural",
+						"words": [
+							"Cenote",
+							"Cochinita",
+							"Guayabera",
+							"Jarana"
+						],
+						"explanation": "El cenote, la cochinita pibil, la guayabera y la jarana, el baile de las vaquerías, son emblemas de Yucatán."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Carta ___",
+						"mechanic": "Completar una expresión con la palabra que falta antes",
+						"words": [
+							"Magna",
+							"Bomba",
+							"Poder",
+							"Astral"
+						],
+						"explanation": "Carta magna (la Constitución), carta bomba (la que explota al abrirse), carta poder (para que alguien haga un trámite por ti) y carta astral (la de tu nacimiento, según la astrología)."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Deben su nombre a un apellido",
+						"mechanic": "Origen inesperado de palabras comunes (epónimos)",
+						"words": [
+							"Diésel",
+							"Braille",
+							"Guillotina",
+							"Leotardo"
+						],
+						"explanation": "Vienen de Rudolf Diesel, inventor del motor; Louis Braille, creador del sistema de lectura; Joseph-Ignace Guillotin, médico que propuso ese método de ejecución; y Jules Léotard, trapecista que popularizó la prenda."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "En la gasolinera",
+						"words": [
+							"Magna",
+							"Diésel",
+							"Bomba"
+						],
+						"type": "near-miss",
+						"explanation": "Dos combustibles y la bomba que los despacha, pero no hay una cuarta palabra: Magna y Bomba completan «Carta ___» y Diésel viene de un apellido."
+					},
+					{
+						"apparentCategory": "En una rutina de gimnasia o de trapecio",
+						"words": [
+							"Leotardo",
+							"Mallas",
+							"Pirueta"
+						],
+						"type": "near-miss",
+						"explanation": "La ropa y el giro sugieren a un gimnasta o trapecista, pero falta la cuarta palabra: el tutú y las zapatillas llevan al ballet, y Leotardo pertenece a los apellidos."
+					},
+					{
+						"apparentCategory": "Lo que viste una bailarina de ballet",
+						"words": [
+							"Leotardo",
+							"Mallas",
+							"Tutú",
+							"Zapatillas"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro son prendas de ballet, pero elegirlas deja a Pirueta sin grupo y a los apellidos con solo tres palabras."
+					},
+					{
+						"apparentCategory": "Prendas de vestir",
+						"words": [
+							"Guayabera",
+							"Leotardo",
+							"Mallas",
+							"Zapatillas"
+						],
+						"type": "false-group",
+						"explanation": "Todas se usan para vestir, pero juntarlas rompe tres grupos: Yucatán, el ballet y los apellidos."
+					},
+					{
+						"apparentCategory": "Cultura yucateca",
+						"words": [
+							"Bomba",
+							"Jarana",
+							"Cochinita",
+							"Cenote"
+						],
+						"type": "false-group",
+						"explanation": "La bomba es la copla pícara que se grita entre jaranas, pero si se queda en Yucatán, «Carta ___» pierde su cuarta palabra y Guayabera se queda sin lugar."
+					},
+					{
+						"apparentCategory": "Gasolina, copla yucateca o explosivo",
+						"words": [
+							"Bomba"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser la bomba de gasolina, la copla de Yucatán o un explosivo. Aquí completa «carta bomba»."
+					},
+					{
+						"apparentCategory": "Ballet, ropa o apellido",
+						"words": [
+							"Leotardo"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece una prenda de ballet más, pero su nombre viene del trapecista Jules Léotard."
+					},
+					{
+						"apparentCategory": "Gasolina o Constitución",
+						"words": [
+							"Magna"
+						],
+						"type": "ambiguous",
+						"explanation": "En México hace pensar en la gasolina verde, pero aquí forma «Carta Magna»."
+					},
+					{
+						"apparentCategory": "Ropa o Yucatán",
+						"words": [
+							"Guayabera"
+						],
+						"type": "ambiguous",
+						"explanation": "Se confunde con las prendas del ballet, pero su lugar está entre los emblemas de Yucatán."
+					},
+					{
+						"apparentCategory": "Danza o Yucatán",
+						"words": [
+							"Jarana"
+						],
+						"type": "ambiguous",
+						"explanation": "Por ser un baile puede acercarse a Pirueta y Zapatillas, pero es el baile típico de Yucatán."
+					},
+					{
+						"apparentCategory": "Verbo o sinónimo de autoridad",
+						"words": [
+							"Poder"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece un verbo o la fuerza de quien manda. Hay que leerlo como la segunda mitad de «carta poder»."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "Leotardo cabe en el ballet y Bomba en Yucatán, pero ninguna palabra de esos grupos puede sustituirlas: Tutú, Mallas, Zapatillas y Pirueta no vienen de un apellido, y Cenote, Cochinita, Guayabera y Jarana no completan «Carta ___». Por eso la solución es única. La falsa gasolinera cruza el grupo azul con el morado, y la ropa cruza el amarillo, el verde y el morado. Todas las palabras son conocidas en México; la dificultad del morado está en notar que cuatro cosas tan distintas llevan el apellido de alguien. Diésel y Braille son la mejor pista para descubrirlo."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:197:1",
+			"board": [
+				"Magna",
+				"Diésel",
+				"Jarana",
+				"Cochinita",
+				"Astral",
+				"Leotardo",
+				"Zapatillas",
+				"Poder",
+				"Bomba",
+				"Cenote",
+				"Guillotina",
+				"Pirueta",
+				"Tutú",
+				"Guayabera",
+				"Mallas",
+				"Braille"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1786,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 751
+				},
+				"costUsd": 0.042147,
+				"latencyMs": 13035,
+				"requestId": "df415831-5f53-4097-be97-19ab86762477",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"ZAPATILLAS",
+							"TUTÚ",
+							"MALLAS",
+							"PIRUETA"
+						],
+						"category": "Ballet",
+						"explanation": "Elementos propios del ballet: tres prendas o calzado y un paso (la pirueta).",
+						"confidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"JARANA",
+							"COCHINITA",
+							"CENOTE",
+							"GUAYABERA"
+						],
+						"category": "Cosas típicas de Yucatán",
+						"explanation": "Baile (jarana), platillo (cochinita pibil), formación natural (cenote) y prenda (guayabera) asociados con Yucatán.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"MAGNA",
+							"ASTRAL",
+							"PODER",
+							"BOMBA"
+						],
+						"category": "Carta ___",
+						"explanation": "Todas completan una expresión con 'carta': carta magna, carta astral, carta poder y carta bomba.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"DIÉSEL",
+							"GUILLOTINA",
+							"BRAILLE",
+							"LEOTARDO"
+						],
+						"category": "Epónimos: palabras que vienen del apellido de una persona",
+						"explanation": "Rudolf Diesel, Joseph-Ignace Guillotin, Louis Braille y Jules Léotard dieron nombre a estas cosas.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"LEOTARDO",
+							"ZAPATILLAS",
+							"TUTÚ",
+							"MALLAS"
+						],
+						"apparentCategory": "Vestuario de ballet",
+						"whyRejected": "LEOTARDO es necesario como cuarto epónimo junto a DIÉSEL, GUILLOTINA y BRAILLE; además, PIRUETA quedaría sin grupo."
+					},
+					{
+						"words": [
+							"BOMBA",
+							"JARANA",
+							"COCHINITA",
+							"CENOTE",
+							"GUAYABERA"
+						],
+						"apparentCategory": "Yucatán (bomba yucateca)",
+						"whyRejected": "Hay cinco candidatas; BOMBA es la única que puede completar 'Carta ___' con MAGNA, ASTRAL y PODER."
+					},
+					{
+						"words": [
+							"MAGNA",
+							"DIÉSEL",
+							"BOMBA"
+						],
+						"apparentCategory": "Gasolinera mexicana",
+						"whyRejected": "Solo hay tres entradas claras y falta una cuarta, como PREMIUM."
+					},
+					{
+						"words": [
+							"LEOTARDO",
+							"ZAPATILLAS",
+							"MALLAS",
+							"GUAYABERA",
+							"TUTÚ"
+						],
+						"apparentCategory": "Prendas de vestir",
+						"whyRejected": "Es demasiado amplia; GUAYABERA hace falta en Yucatán y LEOTARDO en los epónimos."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "JARANA",
+						"reason": "Como baile yucateco es conocida en México, pero en otros países se entiende más como fiesta o como instrumento de cuerda."
+					},
+					{
+						"word": "COCHINITA",
+						"reason": "Fuera de México puede no reconocerse como el platillo cochinita pibil."
+					}
+				],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Partición única según mi análisis. PIRUETA es un paso y no una prenda, así que la categoría debe ser 'Ballet' en general, no 'ropa de ballet'. La guayabera tiene origen disputado (se asocia también con Cuba), pero su vínculo con Yucatán es sólido. El origen epónimo de LEOTARDO es el dato menos conocido."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "En una función de ballet",
+						"solverCategory": "Ballet",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Típico de Yucatán",
+						"solverCategory": "Cosas típicas de Yucatán",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Carta ___",
+						"solverCategory": "Carta ___",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Deben su nombre a un apellido",
+						"solverCategory": "Epónimos: palabras que vienen del apellido de una persona",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "obscure-word",
+						"difficulty": "green",
+						"words": [
+							"JARANA"
+						],
+						"reason": "Como baile yucateco es conocida en México, pero en otros países se entiende más como fiesta o como instrumento de cuerda."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "green",
+						"words": [
+							"COCHINITA"
+						],
+						"reason": "Fuera de México puede no reconocerse como el platillo cochinita pibil."
+					}
+				],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1144,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 5179
+				},
+				"costUsd": 0.064754,
+				"latencyMs": 9841,
+				"requestId": "291a0781-c130-43e0-8cd4-af6cc875b0f3",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 95,
+					"solutionUniqueness": 96,
+					"misdirectionQuality": 86,
+					"categoryOriginality": 78,
+					"difficultyProgression": 82,
+					"vocabularyAccessibility": 90
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Strong, publishable puzzle; keep all four groups. The partition is unique: only \\\"Magna\\\", \\\"Bomba\\\", \\\"Poder\\\" and \\\"Astral\\\" complete «Carta ___», and only \\\"Diésel\\\", \\\"Braille\\\", \\\"Guillotina\\\" and \\\"Leotardo\\\" are surname eponyms, which fixes the other two groups. All four carta expressions are natural in Mexico and the eponyms are well documented.\n\nMisdirection is well spread. \\\"Leotardo\\\" makes a convincing false group with \\\"Tutú\\\", \\\"Mallas\\\" and \\\"Zapatillas\\\"; \\\"Bomba\\\" makes another with \\\"Jarana\\\", \\\"Cochinita\\\" and \\\"Cenote\\\"; and \\\"Magna\\\", \\\"Diésel\\\" and \\\"Bomba\\\" form a good gas-station trio.\n\nOptional improvements if revised:\n1. The ceiling is slightly low for the hard tier. The blind solver solved everything with high confidence, and \\\"Diésel\\\" plus \\\"Braille\\\" expose the eponym idea quickly. Replacing \\\"Braille\\\" with a less transparent everyday eponym would make purple harder, provided it fits no other group. Keep \\\"Leotardo\\\", which is essential to the ballet decoy.\n2. Eponyms and «Carta ___» are familiar formats, and no group uses letter-level wordplay. This is acceptable, but it limits originality.\n3. \\\"Jarana\\\" (as a dance) and \\\"Cochinita\\\" (without \\\"pibil\\\") are clear in Mexico but less so elsewhere in Latin America. \\\"Cenote\\\" anchors the group well enough, so no change is required.\n4. The generic clothing decoy (\\\"Guayabera\\\", \\\"Leotardo\\\", \\\"Mallas\\\", \\\"Zapatillas\\\") is weaker than the ballet one; do not count on it as a main trap."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 95,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 86,
+					"categoryOriginality": 78,
+					"difficultyProgression": 82,
+					"vocabularyAccessibility": 90
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 89.9,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 12859,
+				"cacheReadInputTokens": 7796,
+				"cacheCreationInputTokens": 27940
+			},
+			"costUsd": 0.482284,
+			"latencyMs": 106360
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1369,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1317
+					},
+					"costUsd": 0.038413,
+					"latencyMs": 13409,
+					"requestId": "ea82c6c2-9fdd-4bb7-a8a1-5f5b72447351",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "En El cascanueces hay tres que se ponen y una que marea."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Nadar, comer, bailar y vestir fresco: así se pasa un buen día en el sureste."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "A todas les falta lo mismo, algo que solía llegar en un sobre."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Antes de llegar al diccionario, fueron señores de carne y hueso."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1369,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1317
+		},
+		"costUsd": 0.038413,
+		"latencyMs": 13409
+	}
+}
