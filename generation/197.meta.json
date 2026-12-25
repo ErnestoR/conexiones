@@ -1,0 +1,704 @@
+{
+	"id": 197,
+	"createdAt": "2026-12-25T06:34:10.737Z",
+	"runId": "2026-12-25T06-31-17Z-ion2",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 85.6,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 19616,
+			"cacheReadInputTokens": 10243,
+			"cacheCreationInputTokens": 30746
+		},
+		"costUsd": 0.640369,
+		"latencyMs": 173558
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T06:31:17.126Z",
+			"finishedAt": "2026-12-25T06:33:55.880Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 15305,
+					"cacheReadInputTokens": 3574,
+					"cacheCreationInputTokens": 22793
+				},
+				"costUsd": 0.489167,
+				"latencyMs": 136012,
+				"requestId": "28631b14-3911-431d-a4f7-4fc28e1db847",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Dorso",
+					"Muslo",
+					"Rostro",
+					"Sorbete",
+					"Rollo",
+					"Bombilla",
+					"Perrito",
+					"Rabadilla",
+					"Pecho",
+					"Huacal",
+					"Toalla",
+					"Carrizo",
+					"Pechuga",
+					"Baba",
+					"Pitillo",
+					"Mariposa"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Piezas que pides en la pollería",
+						"mechanic": "Conexión semántica",
+						"words": [
+							"Pechuga",
+							"Muslo",
+							"Huacal",
+							"Rabadilla"
+						],
+						"explanation": "Son piezas en las que se vende el pollo en México. El huacal no es aquí la caja de madera, sino el esqueleto del pollo que se usa para el caldo."
+					},
+					{
+						"difficulty": "green",
+						"category": "Nadar de ___",
+						"mechanic": "Completar una expresión",
+						"words": [
+							"Pecho",
+							"Dorso",
+							"Mariposa",
+							"Perrito"
+						],
+						"explanation": "Se nada de pecho, de dorso, de mariposa y, cuando uno apenas aprende, de perrito."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Tirar (el/la) ___",
+						"mechanic": "Frases hechas y expresiones coloquiales",
+						"words": [
+							"Toalla",
+							"Rollo",
+							"Baba",
+							"Rostro"
+						],
+						"explanation": "Tirar la toalla es rendirse; tirar rollo, echar un discurso para convencer; tirar la baba, quedarse embobado; y tirar rostro, presumir la cara o lucirse."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Así le dicen al popote en otros países",
+						"mechanic": "Reinterpretación de palabras comunes según el país",
+						"words": [
+							"Sorbete",
+							"Pitillo",
+							"Bombilla",
+							"Carrizo"
+						],
+						"explanation": "El popote es sorbete en Argentina, Perú y Ecuador; pitillo en Colombia y Venezuela; bombilla en Chile; y carrizo en Panamá."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Partes del cuerpo humano",
+						"words": [
+							"Pecho",
+							"Dorso",
+							"Rostro",
+							"Muslo"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro son partes del cuerpo, pero salen de tres grupos distintos: Pecho y Dorso son estilos de nado, Rostro completa «tirar rostro» y Muslo es una pieza de pollo."
+					},
+					{
+						"apparentCategory": "Parecen diminutivos",
+						"words": [
+							"Perrito",
+							"Pitillo",
+							"Bombilla",
+							"Rabadilla"
+						],
+						"type": "false-group",
+						"explanation": "Las terminaciones -ito, -illo e -illa invitan a juntarlas, pero hacerlo rompe los grupos del nado, del popote y del pollo."
+					},
+					{
+						"apparentCategory": "Partes de un pollo",
+						"words": [
+							"Pecho",
+							"Pechuga",
+							"Muslo",
+							"Rabadilla"
+						],
+						"type": "false-group",
+						"explanation": "Un pollo tiene pecho, pero en la pollería se pide pechuga. Si Pecho entra aquí, Huacal se queda sin grupo y a «Nadar de ___» le falta una palabra."
+					},
+					{
+						"apparentCategory": "Cosas con forma de tubo",
+						"words": [
+							"Rollo",
+							"Carrizo",
+							"Pitillo"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres son cilíndricas, pero no hay una cuarta. Rollo pertenece a «Tirar ___»."
+					},
+					{
+						"apparentCategory": "En la vida con un recién nacido",
+						"words": [
+							"Baba",
+							"Pecho",
+							"Toalla"
+						],
+						"type": "near-miss",
+						"explanation": "La baba, dar pecho y la toalla del baño sugieren a un bebé, pero falta la cuarta. Pecho es un estilo de nado."
+					},
+					{
+						"apparentCategory": "Para un día de alberca",
+						"words": [
+							"Toalla",
+							"Pecho",
+							"Dorso",
+							"Mariposa"
+						],
+						"type": "red-herring",
+						"explanation": "Al descubrir los estilos de nado, Toalla parece encajar por el tema, pero nadie nada «de toalla»; la cuarta es Perrito."
+					},
+					{
+						"apparentCategory": "Partes del cuerpo o piezas de pollo",
+						"words": [
+							"Pecho"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser parte del cuerpo, confundirse con la pechuga o ser un estilo de nado."
+					},
+					{
+						"apparentCategory": "Animales",
+						"words": [
+							"Mariposa"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece un insecto, sobre todo junto a Perrito, pero aquí es un estilo de nado."
+					},
+					{
+						"apparentCategory": "Comida, papel o forma de tubo",
+						"words": [
+							"Rollo"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser de sushi o de papel, o algo cilíndrico como un carrizo; aquí es el discurso que se tira."
+					},
+					{
+						"apparentCategory": "Partes del cuerpo",
+						"words": [
+							"Muslo"
+						],
+						"type": "ambiguous",
+						"explanation": "Funciona como parte del cuerpo humano y como pieza de pollo."
+					},
+					{
+						"apparentCategory": "Materiales rústicos",
+						"words": [
+							"Carrizo"
+						],
+						"type": "ambiguous",
+						"explanation": "Se piensa en la planta y en las artesanías, cerca del huacal de madera, pero en Panamá es el popote."
+					},
+					{
+						"apparentCategory": "Postres fríos",
+						"words": [
+							"Sorbete"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece un postre helado, pero hay que leerlo como el nombre que recibe el popote en otros países."
+					},
+					{
+						"apparentCategory": "Cosas que dan luz",
+						"words": [
+							"Bombilla"
+						],
+						"type": "reinterpretation",
+						"explanation": "En México se entiende como un foco, pero en Chile es el popote."
+					},
+					{
+						"apparentCategory": "Cajas para cargar mercancía",
+						"words": [
+							"Huacal"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece la caja de madera del mercado, pero en la pollería es el esqueleto del pollo para el caldo."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.88,
+					"editorialNotes": "La trampa principal es el cuerpo: Pecho, Dorso, Rostro y Muslo forman un cuarteto creíble que rompe tres grupos. Pecho y Pechuga compiten a propósito, pero «Nadar de ___» solo admite Pecho, Dorso, Mariposa y Perrito, y Huacal solo cabe en la pollería. En el grupo azul el artículo es opcional porque las frases se usan con él o sin él. El grupo morado usa palabras conocidas en México con otro sentido (postre, cigarro, foco, planta); los usos por país son los más extendidos, no los únicos. Solo se repiten dos palabras de rompecabezas anteriores: Toalla y Mariposa. No se encontró otra partición completa."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:197:1",
+			"board": [
+				"Toalla",
+				"Sorbete",
+				"Perrito",
+				"Dorso",
+				"Rostro",
+				"Carrizo",
+				"Huacal",
+				"Baba",
+				"Rollo",
+				"Pecho",
+				"Bombilla",
+				"Rabadilla",
+				"Pechuga",
+				"Mariposa",
+				"Muslo",
+				"Pitillo"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1805,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 740
+				},
+				"costUsd": 0.042439,
+				"latencyMs": 13987,
+				"requestId": "a14bb5ff-c051-449e-b828-d4cf5dc315ae",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"PERRITO",
+							"DORSO",
+							"PECHO",
+							"MARIPOSA"
+						],
+						"category": "Estilos de nado",
+						"explanation": "Formas de nadar: de perrito, de dorso, de pecho y de mariposa.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"HUACAL",
+							"RABADILLA",
+							"PECHUGA",
+							"MUSLO"
+						],
+						"category": "Piezas del pollo",
+						"explanation": "Cortes o piezas en que se vende el pollo en México.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"SORBETE",
+							"CARRIZO",
+							"BOMBILLA",
+							"PITILLO"
+						],
+						"category": "Nombres del popote en Latinoamérica",
+						"explanation": "Sorbete (Perú, Ecuador, Argentina, entre otros), carrizo (Panamá), bombilla (Chile, Bolivia) y pitillo (Colombia, Venezuela) nombran el popote.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"TOALLA",
+							"ROSTRO",
+							"BABA",
+							"ROLLO"
+						],
+						"category": "Tirar ___ (expresiones coloquiales)",
+						"explanation": "Tirar la toalla (rendirse), tirar rostro (presumir la apariencia), tirar baba (embobarse) y tirar rollo (echar labia).",
+						"confidence": 0.92,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.96,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"DORSO",
+							"ROSTRO",
+							"PECHO",
+							"MUSLO"
+						],
+						"apparentCategory": "Partes del cuerpo humano",
+						"whyRejected": "Deja incompletos los estilos de nado y las piezas del pollo; cada una hace falta en otro grupo."
+					},
+					{
+						"words": [
+							"PECHO",
+							"PECHUGA",
+							"MUSLO",
+							"RABADILLA"
+						],
+						"apparentCategory": "Partes de un ave o cortes de carne",
+						"whyRejected": "PECHO hace falta en los estilos de nado, y HUACAL solo encaja con el pollo, donde la pieza se llama pechuga."
+					},
+					{
+						"words": [
+							"BOMBILLA",
+							"RABADILLA",
+							"PITILLO",
+							"PERRITO"
+						],
+						"apparentCategory": "Palabras con terminación de diminutivo (-illa, -illo, -ito)",
+						"whyRejected": "Solo PERRITO es un diminutivo transparente, las terminaciones no son uniformes y rompe tres grupos sólidos."
+					},
+					{
+						"words": [
+							"TOALLA",
+							"ROLLO",
+							"SORBETE"
+						],
+						"apparentCategory": "Artículos de papel o desechables, o de cocina y baño",
+						"whyRejected": "Es una asociación vaga y sin una cuarta entrada clara."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "CARRIZO",
+						"reason": "Como nombre del popote es propio de Panamá; en México se entiende solo como la planta."
+					},
+					{
+						"word": "HUACAL",
+						"reason": "Como pieza del pollo es un uso mexicano; en otros países puede desconocerse."
+					},
+					{
+						"word": "PITILLO",
+						"reason": "Con el sentido de popote se usa en Colombia y Venezuela; en otros lugares se entiende como cigarrillo."
+					}
+				],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"ROSTRO"
+						],
+						"reason": "\"Tirar rostro\" es coloquial y sobre todo mexicano; puede no reconocerse en otros países."
+					},
+					{
+						"words": [
+							"TOALLA"
+						],
+						"reason": "La expresión exige artículo (\"tirar la toalla\"), mientras que \"tirar rostro\" y \"tirar rollo\" van sin él; es una inconsistencia menor."
+					}
+				],
+				"invalidCategories": [],
+				"notes": "La partición parece única. PECHO/PECHUGA y las partes del cuerpo son los principales distractores. El grupo de \\\"tirar\\\" depende del registro coloquial mexicano."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "green",
+						"category": "Nadar de ___",
+						"solverCategory": "Estilos de nado",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Piezas que pides en la pollería",
+						"solverCategory": "Piezas del pollo",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Así le dicen al popote en otros países",
+						"solverCategory": "Nombres del popote en Latinoamérica",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Tirar (el/la) ___",
+						"solverCategory": "Tirar ___ (expresiones coloquiales)",
+						"solverConfidence": 0.92,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "blue",
+						"words": [
+							"ROSTRO"
+						],
+						"reason": "\"Tirar rostro\" es coloquial y sobre todo mexicano; puede no reconocerse en otros países."
+					},
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "blue",
+						"words": [
+							"TOALLA"
+						],
+						"reason": "La expresión exige artículo (\"tirar la toalla\"), mientras que \"tirar rostro\" y \"tirar rollo\" van sin él; es una inconsistencia menor."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"CARRIZO"
+						],
+						"reason": "Como nombre del popote es propio de Panamá; en México se entiende solo como la planta."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "yellow",
+						"words": [
+							"HUACAL"
+						],
+						"reason": "Como pieza del pollo es un uso mexicano; en otros países puede desconocerse."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"PITILLO"
+						],
+						"reason": "Con el sentido de popote se usa en Colombia y Venezuela; en otros lugares se entiende como cigarrillo."
+					}
+				],
+				"solverConfidence": 0.96,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1019,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 5896
+				},
+				"costUsd": 0.06799,
+				"latencyMs": 8703,
+				"requestId": "e03135f4-3e50-444c-bc1a-817bcf87381e",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 88,
+					"solutionUniqueness": 96,
+					"misdirectionQuality": 80,
+					"categoryOriginality": 79,
+					"difficultyProgression": 74,
+					"vocabularyAccessibility": 83
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"purple",
+					"blue"
+				],
+				"feedback": "The partition is unique and all four groups are defensible.\n\nKeep:\n- Yellow: PECHUGA, MUSLO, HUACAL and RABADILLA are authentic Mexican pollería vocabulary. HUACAL is a good reinterpretation of the wooden crate, though it is Mexico-specific.\n- Green: PECHO, DORSO, MARIPOSA and PERRITO are all natural with «nadar de ___».\n- Purple: SORBETE, PITILLO, BOMBILLA and CARRIZO are real regional names for the popote, and each has a different everyday meaning in Mexico. CARRIZO (Panama) is the least known, but the other three support it.\n- Blue: «tirar la toalla», «tirar rollo», «tirar (la) baba» and «tirar rostro» are all in real use. «Tirar rostro» is colloquial and mainly Mexican, which suits the register.\n\nMisdirection: the body-part set PECHO, DORSO, ROSTRO, MUSLO is a convincing false four that crosses three groups, and PECHO/PECHUGA adds real interference with the pollería group. The diminutive-ending set (PERRITO, PITILLO, BOMBILLA, RABADILLA) is weaker because the endings are not uniform. The bebé and alberca decoys are loose and add little. Purple's words take little part in the strong decoys.\n\nOptional improvements:\n1. The puzzle is on the soft side for hard. The blind solver found all four groups with high confidence, and no group uses letter-level wordplay. If revising, tie one purple or blue word more closely to the body-part or chicken decoys, or give one group a structural mechanic.\n2. The category «Tirar (el/la) ___» mixes phrases that need the article (TOALLA) with phrases that drop it (ROLLO, ROSTRO). The optional article in the title covers this, but «Tirar (la) ___» would be more exact, since no entry uses «el».\n3. If broader Latin American reach is wanted, ROSTRO is the first word to reconsider. Any replacement must keep the body-part false group intact."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 88,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 80,
+					"categoryOriginality": 79,
+					"difficultyProgression": 74,
+					"vocabularyAccessibility": 83
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 85.6,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 18129,
+				"cacheReadInputTokens": 7796,
+				"cacheCreationInputTokens": 29429
+			},
+			"costUsd": 0.599596,
+			"latencyMs": 158702
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1487,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1317
+					},
+					"costUsd": 0.040773,
+					"latencyMs": 14856,
+					"requestId": "9e1fe967-0457-4c63-8cdf-ebefa5a52eb6",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Del mostrador del mercado, directo a un buen caldo."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Sirven para llegar a la otra orilla sin lancha ni puente."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Al inicio les falta lo que haces con la comida echada a perder."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Si pides un refresco lejos de México, quizá oigas una de estas palabras."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1487,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1317
+		},
+		"costUsd": 0.040773,
+		"latencyMs": 14856
+	}
+}
