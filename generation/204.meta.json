@@ -1,0 +1,669 @@
+{
+	"id": 204,
+	"createdAt": "2026-12-25T06:58:44.703Z",
+	"runId": "2026-12-25T06-56-47Z-bw8m",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 84.9,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 13575,
+			"cacheReadInputTokens": 10243,
+			"cacheCreationInputTokens": 35947
+		},
+		"costUsd": 0.561157,
+		"latencyMs": 117373
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T06:56:47.280Z",
+			"finishedAt": "2026-12-25T06:58:32.745Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 9187,
+					"cacheReadInputTokens": 3574,
+					"cacheCreationInputTokens": 28321
+				},
+				"costUsd": 0.411031,
+				"latencyMs": 79435,
+				"requestId": "45fab7ca-4863-4066-9b20-1a61d0cb98d0",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Flojo",
+					"Óptico",
+					"Golpeado",
+					"Suelto",
+					"Mocho",
+					"Aguado",
+					"Zángano",
+					"Facial",
+					"Haragán",
+					"Ciático",
+					"Holgado",
+					"Dormido",
+					"Guango",
+					"Quedito",
+					"Vago",
+					"Holgazán"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Así es quien no quiere trabajar",
+						"mechanic": "Sinónimos, con una palabra que también cabe en otro grupo",
+						"words": [
+							"Haragán",
+							"Holgazán",
+							"Zángano",
+							"Flojo"
+						],
+						"explanation": "Las cuatro describen a una persona que le saca la vuelta al trabajo. «Vago» también suena perfecto aquí, pero hace falta en otro grupo."
+					},
+					{
+						"difficulty": "green",
+						"category": "Que no está apretado",
+						"mechanic": "Sinónimos de uso cotidiano, con mexicanismos",
+						"words": [
+							"Holgado",
+							"Guango",
+							"Suelto",
+							"Aguado"
+						],
+						"explanation": "Un pantalón holgado, un suéter guango, un nudo suelto, un resorte aguado: ninguno aprieta. «Flojo» también podría entrar, pero completa el grupo de los que no quieren trabajar."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Hablar ___",
+						"mechanic": "Completar la expresión: adjetivos y participios que funcionan como modo de hablar",
+						"words": [
+							"Golpeado",
+							"Mocho",
+							"Quedito",
+							"Dormido"
+						],
+						"explanation": "Hablar golpeado (con tono brusco), hablar mocho (mal o a medias), hablar quedito (en voz muy baja) y hablar dormido (entre sueños)."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Nervios del cuerpo humano",
+						"mechanic": "Significado inesperado: un adjetivo común es también un nombre anatómico",
+						"words": [
+							"Óptico",
+							"Ciático",
+							"Facial",
+							"Vago"
+						],
+						"explanation": "El nervio óptico, el ciático, el facial y el vago. Este último no tiene nada de flojo: conecta el cerebro con el corazón, los pulmones y el aparato digestivo."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Personas que no quieren trabajar",
+						"words": [
+							"Haragán",
+							"Holgazán",
+							"Zángano",
+							"Vago"
+						],
+						"type": "false-group",
+						"explanation": "Son cuatro sinónimos impecables, pero sin «Vago» los nervios se quedan en tres y «Flojo» sobra, porque el grupo de lo que no aprieta ya tiene cuatro."
+					},
+					{
+						"apparentCategory": "Que no está apretado",
+						"words": [
+							"Holgado",
+							"Guango",
+							"Aguado",
+							"Flojo"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro describen algo que no aprieta, pero esta elección deja a «Suelto» sin ningún grupo donde entrar."
+					},
+					{
+						"apparentCategory": "Palabras esdrújulas",
+						"words": [
+							"Zángano",
+							"Óptico",
+							"Ciático"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres llevan el acento en la antepenúltima sílaba, pero no hay una cuarta esdrújula en el tablero."
+					},
+					{
+						"apparentCategory": "Le falta energía o chispa",
+						"words": [
+							"Dormido",
+							"Flojo",
+							"Aguado"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres pueden describir a alguien sin ánimo, pero falta la cuarta y cada una pertenece a un grupo distinto."
+					},
+					{
+						"apparentCategory": "Un diente con problemas",
+						"words": [
+							"Flojo",
+							"Golpeado",
+							"Mocho"
+						],
+						"type": "near-miss",
+						"explanation": "Un diente puede estar flojo, golpeado o mocho, pero falta un cuarto como «picado»."
+					},
+					{
+						"apparentCategory": "Persona que no trabaja, algo impreciso o un nervio",
+						"words": [
+							"Vago"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece sinónimo de «Holgazán» y también significa «impreciso», pero aquí es el nombre de un nervio."
+					},
+					{
+						"apparentCategory": "Persona que no trabaja o algo que no aprieta",
+						"words": [
+							"Flojo"
+						],
+						"type": "ambiguous",
+						"explanation": "Cabe por significado en el grupo amarillo y en el verde; solo el amarillo lo necesita."
+					},
+					{
+						"apparentCategory": "Algo sin apretar o alguien sin chispa",
+						"words": [
+							"Aguado"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser un caldo con demasiada agua, una persona sin gracia o, como aquí, algo que perdió firmeza y ya no aprieta."
+					},
+					{
+						"apparentCategory": "Persona sin ganas de nada o modo de hablar",
+						"words": [
+							"Dormido"
+						],
+						"type": "ambiguous",
+						"explanation": "Hace pensar en los que no quieren trabajar, y hasta en un nervio cuando se duerme una pierna, pero completa «hablar dormido»."
+					},
+					{
+						"apparentCategory": "Insecto o persona que no trabaja",
+						"words": [
+							"Zángano"
+						],
+						"type": "ambiguous",
+						"explanation": "Remite a la abeja macho, pero aquí describe a quien vive del trabajo de los demás."
+					},
+					{
+						"apparentCategory": "Un adjetivo de personas flojas o de ideas imprecisas",
+						"words": [
+							"Vago"
+						],
+						"type": "reinterpretation",
+						"explanation": "Hay que dejar de leerlo como una crítica y verlo como un término de anatomía: el nervio vago."
+					},
+					{
+						"apparentCategory": "Cosas dañadas o incompletas",
+						"words": [
+							"Golpeado",
+							"Mocho"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parecen describir algo maltratado o cortado, pero después de «hablar» indican la manera de hacerlo."
+					},
+					{
+						"apparentCategory": "Palabras que empiezan con HOLGA",
+						"words": [
+							"Holgazán",
+							"Holgado"
+						],
+						"type": "red-herring",
+						"explanation": "Su parecido invita a juntarlas, pero una habla de pereza y la otra de amplitud."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "La clave es «Vago»: solo hay otros tres nervios en el tablero (óptico, ciático y facial), así que tiene que ir con ellos. Entonces, a los que no quieren trabajar les falta un miembro y solo «Flojo» puede completarlos, lo que fija «Holgado», «Guango», «Suelto» y «Aguado» como lo que no aprieta. «Hablar ___» queda con sus cuatro expresiones de uso común en México. Se probaron los intercambios de «Vago», «Flojo», «Suelto» y «Dormido», y ninguno permite otra solución completa. Las palabras son cotidianas; la dificultad está en los dobles sentidos."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:204:1",
+			"board": [
+				"Aguado",
+				"Mocho",
+				"Ciático",
+				"Haragán",
+				"Holgazán",
+				"Golpeado",
+				"Flojo",
+				"Facial",
+				"Quedito",
+				"Guango",
+				"Vago",
+				"Dormido",
+				"Óptico",
+				"Holgado",
+				"Zángano",
+				"Suelto"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1779,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 753
+				},
+				"costUsd": 0.042023,
+				"latencyMs": 13700,
+				"requestId": "307f81c3-8cdd-4038-9148-4a13757cb750",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"HARAGÁN",
+							"HOLGAZÁN",
+							"FLOJO",
+							"ZÁNGANO"
+						],
+						"category": "Perezoso",
+						"explanation": "Adjetivos o sustantivos para quien evita trabajar.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"AGUADO",
+							"GUANGO",
+							"HOLGADO",
+							"SUELTO"
+						],
+						"category": "Que no está apretado",
+						"explanation": "Sinónimos de flojo o poco ajustado, como la ropa o un nudo; 'aguado' y 'guango' son usos mexicanos.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"CIÁTICO",
+							"FACIAL",
+							"ÓPTICO",
+							"VAGO"
+						],
+						"category": "Nervios del cuerpo (nervio ___)",
+						"explanation": "Nervio ciático, nervio facial, nervio óptico y nervio vago.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"MOCHO",
+							"GOLPEADO",
+							"QUEDITO",
+							"DORMIDO"
+						],
+						"category": "Hablar ___",
+						"explanation": "Maneras de hablar: hablar mocho (mal o cortando palabras), golpeado (en tono brusco), quedito (en voz baja) y dormido (en sueños).",
+						"confidence": 0.93,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.96,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"HARAGÁN",
+							"HOLGAZÁN",
+							"ZÁNGANO",
+							"VAGO"
+						],
+						"apparentCategory": "Perezoso",
+						"whyRejected": "VAGO es indispensable como cuarto nervio junto a CIÁTICO, FACIAL y ÓPTICO; FLOJO ocupa su lugar entre los perezosos."
+					},
+					{
+						"words": [
+							"AGUADO",
+							"GUANGO",
+							"HOLGADO",
+							"FLOJO"
+						],
+						"apparentCategory": "Que no está apretado",
+						"whyRejected": "FLOJO encaja por significado, pero se necesita para completar a los perezosos una vez que VAGO va con los nervios; SUELTO completa este grupo."
+					},
+					{
+						"words": [
+							"HOLGAZÁN",
+							"HOLGADO"
+						],
+						"apparentCategory": "Palabras que empiezan con HOLG-",
+						"whyRejected": "Solo hay dos entradas; es un parecido superficial."
+					},
+					{
+						"words": [
+							"GOLPEADO",
+							"QUEDITO",
+							"DORMIDO",
+							"SUELTO"
+						],
+						"apparentCategory": "Hablar ___",
+						"whyRejected": "'Hablar suelto' es posible pero menos fijo, y dejaría a MOCHO sin grupo."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "GUANGO",
+						"reason": "Mexicanismo (también usado en parte de Centroamérica) para ropa holgada; puede ser desconocido en Sudamérica."
+					},
+					{
+						"word": "MOCHO",
+						"reason": "La palabra es común, pero el sentido de 'hablar mocho' es regional, sobre todo de México."
+					}
+				],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"MOCHO",
+							"GOLPEADO"
+						],
+						"reason": "'Hablar mocho' y 'hablar golpeado' son naturales en México, pero pueden no entenderse en otras partes de Latinoamérica."
+					}
+				],
+				"invalidCategories": [],
+				"notes": "Solución única por encadenamiento: los nervios exigen VAGO, los perezosos exigen entonces FLOJO y lo no apretado queda con SUELTO. Tablero con sabor claramente mexicano."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Así es quien no quiere trabajar",
+						"solverCategory": "Perezoso",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Que no está apretado",
+						"solverCategory": "Que no está apretado",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Nervios del cuerpo humano",
+						"solverCategory": "Nervios del cuerpo (nervio ___)",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Hablar ___",
+						"solverCategory": "Hablar ___",
+						"solverConfidence": 0.93,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "blue",
+						"words": [
+							"MOCHO",
+							"GOLPEADO"
+						],
+						"reason": "'Hablar mocho' y 'hablar golpeado' son naturales en México, pero pueden no entenderse en otras partes de Latinoamérica."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "green",
+						"words": [
+							"GUANGO"
+						],
+						"reason": "Mexicanismo (también usado en parte de Centroamérica) para ropa holgada; puede ser desconocido en Sudamérica."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "blue",
+						"words": [
+							"MOCHO"
+						],
+						"reason": "La palabra es común, pero el sentido de 'hablar mocho' es regional, sobre todo de México."
+					}
+				],
+				"solverConfidence": 0.96,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1449,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 5537
+				},
+				"costUsd": 0.073718,
+				"latencyMs": 12281,
+				"requestId": "b9281539-df32-4ef9-9026-57449c8dbaa8",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 91,
+					"solutionUniqueness": 90,
+					"misdirectionQuality": 80,
+					"categoryOriginality": 71,
+					"difficultyProgression": 68,
+					"vocabularyAccessibility": 87
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "All four groups are valid and worth keeping. The chain works well: «Vago» is forced into the nerves, which forces «Flojo» into the lazy group and «Suelto» into the loose group. «Haragán, Holgazán, Zángano, Vago» and «Holgado, Guango, Aguado, Flojo» are convincing false groups of four.\n\nRegional usage: «hablar mocho», «hablar golpeado» and «guango» are Mexican, but they are natural, contemporary usage and fit the game's register. They are not defects. Avoid adding more regionalisms, since South American players already face three.\n\nUniqueness: no alternative partition is defensible. The closest one puts «Dormido» with the lazy words, «Flojo» with the loose ones and «Suelto» in «Hablar ___». It fails because «dormido» means asleep or slow-witted, not work-shy, and «hablar suelto» is not a fixed expression. To close this soft spot, replace «Dormido» with a mode of speaking that has no laziness overtone, or replace «Suelto» with a loose-fit word that cannot follow «hablar». Recheck all swaps after any change.\n\nMain weakness for the hard tier: the difficulty ceiling is low. The blind solver found everything with 0.96 confidence, and rated the nerves blue and «Hablar ___» purple. «Óptico, Ciático, Facial» are transparently anatomical and give purple away, which then unravels the «Vago»/«Flojo» trap. Consider swapping the blue and purple labels, or replacing one of the transparent nerves with a less obvious one that has another everyday meaning, such as «Mediano».\n\nOriginality: yellow and green are both plain synonym sets, and no group uses wordplay. If you revise more deeply, keep the yellow/green/«Vago» interlock and make either blue or purple a structural mechanic (hidden words, letter change, etc.). The interference is also concentrated on «Vago» and «Flojo»; a stronger decoy linking «Hablar ___» to another group would spread it more evenly. The minor misdirections, such as «Un diente con problemas» and the HOLGA- pair, add little."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 91,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 80,
+					"categoryOriginality": 71,
+					"difficultyProgression": 68,
+					"vocabularyAccessibility": 87
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 84.9,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 12415,
+				"cacheReadInputTokens": 7796,
+				"cacheCreationInputTokens": 34611
+			},
+			"costUsd": 0.526772,
+			"latencyMs": 105416
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1160,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1336
+					},
+					"costUsd": 0.034385,
+					"latencyMs": 11957,
+					"requestId": "9affb027-4370-4043-87a9-5b19fdc11d55",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "En su casa, los platos sucios siempre le tocan a alguien más."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Así te queda la ropa que heredas de alguien mucho más grande."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "A todos les falta delante algo que también haces por teléfono."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Por dentro traes un cableado, y cada cable tiene su nombre."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1160,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1336
+		},
+		"costUsd": 0.034385,
+		"latencyMs": 11957
+	}
+}
