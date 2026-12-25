@@ -1,0 +1,575 @@
+{
+	"id": 206,
+	"createdAt": "2026-12-25T07:12:34.636Z",
+	"runId": "2026-12-25T07-09-48Z-ovxf",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 18270,
+			"cacheReadInputTokens": 8075,
+			"cacheCreationInputTokens": 34184
+		},
+		"costUsd": 0.640511,
+		"latencyMs": 165715
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T07:09:48.867Z",
+			"finishedAt": "2026-12-25T07:12:19.858Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 15290,
+					"cacheReadInputTokens": 3574,
+					"cacheCreationInputTokens": 32141
+				},
+				"costUsd": 0.563651,
+				"latencyMs": 138925,
+				"requestId": "184a1e0b-731e-4332-9db1-5d3860b5f628",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Paraíso",
+					"Alma",
+					"Pilar",
+					"Infierno",
+					"Atril",
+					"Gloria",
+					"Ejercicio",
+					"Aula",
+					"Purgatorio",
+					"Hacha",
+					"Tirantes",
+					"Régimen",
+					"Pedestal",
+					"Evasión",
+					"Ave",
+					"Limbo"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Lugares del más allá",
+						"mechanic": "Conexión semántica y cultural",
+						"words": [
+							"Infierno",
+							"Purgatorio",
+							"Limbo",
+							"Gloria"
+						],
+						"explanation": "Son destinos después de la muerte en la tradición católica. La gloria es otro nombre del cielo, como en «que Dios lo tenga en su gloria»."
+					},
+					{
+						"difficulty": "green",
+						"category": "Sostienen algo, cada uno a su manera",
+						"mechanic": "Función compartida entre objetos de mundos distintos",
+						"words": [
+							"Pilar",
+							"Atril",
+							"Tirantes",
+							"Pedestal"
+						],
+						"explanation": "El pilar sostiene una construcción; el atril, un libro o una partitura; los tirantes, el pantalón; y el pedestal, una estatua."
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ fiscal",
+						"mechanic": "Completar una expresión común",
+						"words": [
+							"Paraíso",
+							"Régimen",
+							"Ejercicio",
+							"Evasión"
+						],
+						"explanation": "Paraíso fiscal, régimen fiscal, ejercicio fiscal y evasión fiscal: nada que ver con la playa, la dieta ni el gimnasio."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Son femeninas, pero llevan EL",
+						"mechanic": "Reinterpretación gramatical",
+						"words": [
+							"Alma",
+							"Aula",
+							"Hacha",
+							"Ave"
+						],
+						"explanation": "Son sustantivos femeninos que en singular usan EL porque empiezan con A tónica (la H no suena): el alma buena, el aula vacía, el hacha afilada, el ave migratoria. En plural vuelven a LAS."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Partes de la Divina comedia",
+						"words": [
+							"Infierno",
+							"Purgatorio",
+							"Paraíso"
+						],
+						"type": "near-miss",
+						"explanation": "El trío de Dante es perfecto, pero la obra solo tiene tres partes: no hay cuarta palabra, y Paraíso pertenece a «___ fiscal»."
+					},
+					{
+						"apparentCategory": "Nombres de mujer",
+						"words": [
+							"Gloria",
+							"Pilar",
+							"Alma"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres son nombres muy comunes en México, pero falta la cuarta y cada una pertenece a un grupo distinto."
+					},
+					{
+						"apparentCategory": "Destinos después de la muerte",
+						"words": [
+							"Infierno",
+							"Purgatorio",
+							"Limbo",
+							"Paraíso"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro son lugares del más allá, pero elegirlos deja a Gloria sin grupo y a «___ fiscal» con solo tres palabras."
+					},
+					{
+						"apparentCategory": "En la iglesia",
+						"words": [
+							"Gloria",
+							"Ave",
+							"Atril",
+							"Pilar"
+						],
+						"type": "false-group",
+						"explanation": "El Gloria, el Ave María, el atril de las lecturas y los pilares del templo parecen ir juntos, pero elegirlos rompe tres grupos."
+					},
+					{
+						"apparentCategory": "Lugares del más allá o ___ fiscal",
+						"words": [
+							"Paraíso"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece ir con Infierno y Purgatorio, pero hace falta para completar «paraíso fiscal»."
+					},
+					{
+						"apparentCategory": "Nombre de mujer, canto de la misa o sinónimo de cielo",
+						"words": [
+							"Gloria"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede leerse como nombre propio, fama o canto religioso; aquí es el cielo de los creyentes."
+					},
+					{
+						"apparentCategory": "Nombre de mujer o soporte de una construcción",
+						"words": [
+							"Pilar"
+						],
+						"type": "ambiguous",
+						"explanation": "Junto a Gloria y Alma parece un nombre propio, pero aquí es lo que sostiene un edificio."
+					},
+					{
+						"apparentCategory": "Nombre de mujer, el más allá o gramática",
+						"words": [
+							"Alma"
+						],
+						"type": "ambiguous",
+						"explanation": "Se relaciona con el más allá, pero no es un lugar: es quien viaja a él. Su grupo depende del artículo que lleva."
+					},
+					{
+						"apparentCategory": "Actividad física, tarea escolar o ___ fiscal",
+						"words": [
+							"Ejercicio"
+						],
+						"type": "ambiguous",
+						"explanation": "Sugiere gimnasio o cuaderno de matemáticas, pero aquí es el periodo de los impuestos."
+					},
+					{
+						"apparentCategory": "Para bajar de peso",
+						"words": [
+							"Régimen",
+							"Ejercicio"
+						],
+						"type": "red-herring",
+						"explanation": "Régimen y ejercicio suenan a vida saludable y distraen de su sentido tributario."
+					},
+					{
+						"apparentCategory": "En la escuela",
+						"words": [
+							"Aula",
+							"Ejercicio",
+							"Atril"
+						],
+						"type": "red-herring",
+						"explanation": "El aula, el ejercicio y el atril caben en una clase, pero cada palabra pertenece a un grupo distinto."
+					},
+					{
+						"apparentCategory": "Una herramienta de leñador",
+						"words": [
+							"Hacha"
+						],
+						"type": "reinterpretation",
+						"explanation": "No importa el objeto, sino su gramática: decimos «el hacha», aunque es femenina y está «afilada»."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "El cruce central es Paraíso contra Gloria: ambos son lugares del más allá, pero solo Paraíso completa «___ fiscal» y Gloria no cabe en ningún otro grupo, así que la solución es única. Alma se relaciona con el más allá, pero no es un lugar. Los cuatro sustantivos morados son los únicos del tablero que son femeninos y empiezan con A tónica: Atril es masculino, y Gloria y Evasión llevan LA. Solo un grupo consiste en completar una frase, y el morado se resuelve con una regla que el jugador ya usa al hablar."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:206:1",
+			"board": [
+				"Atril",
+				"Tirantes",
+				"Régimen",
+				"Ejercicio",
+				"Alma",
+				"Gloria",
+				"Pedestal",
+				"Limbo",
+				"Paraíso",
+				"Evasión",
+				"Pilar",
+				"Ave",
+				"Aula",
+				"Infierno",
+				"Hacha",
+				"Purgatorio"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1576,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 744
+				},
+				"costUsd": 0.037891,
+				"latencyMs": 12014,
+				"requestId": "8d84f379-450c-4dec-a8e7-aa14fe7de759",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"GLORIA",
+							"LIMBO",
+							"INFIERNO",
+							"PURGATORIO"
+						],
+						"category": "Destinos del alma en el más allá",
+						"explanation": "Lugares o estados de las almas tras la muerte según la tradición católica. PARAÍSO también cabría, pero se necesita en el grupo fiscal.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"ATRIL",
+							"TIRANTES",
+							"PEDESTAL",
+							"PILAR"
+						],
+						"category": "Cosas que sostienen algo",
+						"explanation": "El atril sostiene partituras o libros; los tirantes, el pantalón; el pedestal, una estatua; el pilar, una construcción.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"RÉGIMEN",
+							"EJERCICIO",
+							"EVASIÓN",
+							"PARAÍSO"
+						],
+						"category": "___ fiscal",
+						"explanation": "Régimen fiscal, ejercicio fiscal, evasión fiscal y paraíso fiscal son expresiones establecidas.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"ALMA",
+							"AVE",
+							"AULA",
+							"HACHA"
+						],
+						"category": "Sustantivos femeninos que llevan «el» en singular",
+						"explanation": "Empiezan con /a/ tónica: el alma, el ave, el aula, el hacha, aunque son femeninos (las almas, las aves, las aulas, las hachas).",
+						"confidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"PARAÍSO",
+							"LIMBO",
+							"INFIERNO",
+							"PURGATORIO"
+						],
+						"apparentCategory": "Lugares del más allá",
+						"whyRejected": "PARAÍSO es indispensable para completar «___ fiscal», que solo tiene otras tres entradas; GLORIA ocupa su lugar."
+					},
+					{
+						"words": [
+							"ALMA",
+							"GLORIA",
+							"PILAR"
+						],
+						"apparentCategory": "Nombres de mujer",
+						"whyRejected": "Solo hay tres nombres habituales; falta un cuarto claro."
+					},
+					{
+						"words": [
+							"AVE",
+							"GLORIA",
+							"ALMA"
+						],
+						"apparentCategory": "Rezos o vocabulario religioso",
+						"whyRejected": "No hay un cuarto elemento con la misma regla, y ALMA no es un rezo."
+					},
+					{
+						"words": [
+							"RÉGIMEN",
+							"EJERCICIO"
+						],
+						"apparentCategory": "Salud y pérdida de peso",
+						"whyRejected": "Solo dos entradas encajan; ambas completan «___ fiscal»."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Solución única: PARAÍSO es la entrada ambigua y «___ fiscal» la fija. GLORIA es algo menos inmediata como lugar del más allá, pero es válida como sinónimo de cielo. TIRANTES es el único soporte que es prenda y está en plural, sin romper la regla."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Lugares del más allá",
+						"solverCategory": "Destinos del alma en el más allá",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Sostienen algo, cada uno a su manera",
+						"solverCategory": "Cosas que sostienen algo",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ fiscal",
+						"solverCategory": "___ fiscal",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Son femeninas, pero llevan EL",
+						"solverCategory": "Sustantivos femeninos que llevan «el» en singular",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 16866,
+				"cacheReadInputTokens": 5628,
+				"cacheCreationInputTokens": 32885
+			},
+			"costUsd": 0.601542,
+			"latencyMs": 150939
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1404,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1299
+					},
+					"costUsd": 0.038969,
+					"latencyMs": 14776,
+					"requestId": "0d6caaf4-c6c9-4bb5-951d-066674835d5f",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Se llega sin maletas, y nadie va a esconder ahí sus millones."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Sin su ayuda, más de una cosa acabaría en el suelo."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "A todas les falta la misma palabra, y tu contador la dice a diario."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Su artículo te engaña cuando hay una sola y se corrige cuando hay varias."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1404,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1299
+		},
+		"costUsd": 0.038969,
+		"latencyMs": 14776
+	}
+}
