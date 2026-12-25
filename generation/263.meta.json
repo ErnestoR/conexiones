@@ -1,0 +1,1522 @@
+{
+	"id": 263,
+	"createdAt": "2026-12-25T07:36:52.140Z",
+	"runId": "2026-12-25T07-32-09Z-54gf",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v1",
+			"clues": "v1"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "ca167a75da7ecf6bf804396307cc99f3069f469b3b903c00112f6ad4613b96a5"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "cb1cce09dc88145ec47722aab6134f77ee72b6decb534c9f9a7295e80472ee98"
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 15,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 15,
+				"categoryOriginality": 5,
+				"difficultyProgression": 5,
+				"vocabularyAccessibility": 40
+			},
+			"misdirection": {
+				"nearMiss": 0,
+				"falseGroup": 0,
+				"ambiguous": 0,
+				"reinterpretation": 0,
+				"crossGroup": 0
+			},
+			"acceptance": {
+				"minTotal": 80,
+				"minPerDimension": {
+					"linguisticValidity": 70,
+					"solutionUniqueness": 70,
+					"misdirectionQuality": 60,
+					"vocabularyAccessibility": 85
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"expectedMiss": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"audience": "kids"
+	},
+	"summary": {
+		"attemptsUsed": 4,
+		"acceptedAttempt": 4,
+		"finalScore": 91.4,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 18,
+			"outputTokens": 32098,
+			"cacheReadInputTokens": 25894,
+			"cacheCreationInputTokens": 43133
+		},
+		"costUsd": 0.992273,
+		"latencyMs": 281662
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T07:32:09.221Z",
+			"finishedAt": "2026-12-25T07:33:53.586Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "79d02be3c92426322744e8df109b2a6ae80f59fcdea3341a14060ab72167b3b1",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 11901,
+					"cacheReadInputTokens": 3862,
+					"cacheCreationInputTokens": 4121
+				},
+				"costUsd": 0.271768,
+				"latencyMs": 103867,
+				"requestId": "7ee65bb0-59fb-4b38-b2a0-eda1541a1f09",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"🌵",
+					"🦌",
+					"⛵",
+					"🛁",
+					"🗺",
+					"🌻",
+					"☕",
+					"🐂",
+					"🦏",
+					"🪣",
+					"🦜",
+					"🌲",
+					"⛲",
+					"🐐",
+					"🌹",
+					"💎"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Plantas grandes y chicas",
+						"mechanic": "simple category: plants",
+						"words": [
+							"🌵",
+							"🌻",
+							"🌲",
+							"🌹"
+						],
+						"explanation": "El cactus, el girasol, el pino y la rosa son plantas."
+					},
+					{
+						"difficulty": "green",
+						"category": "Animales con cuernos",
+						"mechanic": "shared visible trait: animals with horns",
+						"words": [
+							"🦌",
+							"🐂",
+							"🦏",
+							"🐐"
+						],
+						"explanation": "El venado, el toro, el rinoceronte y el chivo tienen cuernos."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Se llenan de agua",
+						"mechanic": "shared use: things that are filled with water",
+						"words": [
+							"🛁",
+							"☕",
+							"🪣",
+							"⛲"
+						],
+						"explanation": "La tina, la taza, la cubeta y la fuente se llenan de agua."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Lo que tiene un pirata",
+						"mechanic": "story theme: things a storybook pirate has",
+						"words": [
+							"⛵",
+							"🗺",
+							"🦜",
+							"💎"
+						],
+						"explanation": "En los cuentos, el pirata tiene un barco, un mapa, un perico y un diamante."
+					}
+				],
+				"misdirections": [],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.88,
+					"editorialNotes": "Los mundos de partida fueron el jardín (plantas), los libros (cuentos de piratas) y las cosas que se mojan (se llenan de agua). El mundo de los juguetes se cambió por animales con cuernos, porque los juguetes ya tienen grupos en otros puzzles. El perico es el único animal fuera del grupo verde y no tiene cuernos. No hay animales del mar, para que el barco no forme otro grupo. Tampoco hay palmera, porque podría parecer de la isla de los piratas. Solo se repiten tres pictogramas del mes: barco, cubeta y fuente."
+				},
+				"labels": [
+					{
+						"glyph": "🌵",
+						"label": "cactus"
+					},
+					{
+						"glyph": "🦌",
+						"label": "venado"
+					},
+					{
+						"glyph": "⛵",
+						"label": "barco"
+					},
+					{
+						"glyph": "🛁",
+						"label": "tina"
+					},
+					{
+						"glyph": "🗺",
+						"label": "mapa"
+					},
+					{
+						"glyph": "🌻",
+						"label": "girasol"
+					},
+					{
+						"glyph": "☕",
+						"label": "taza"
+					},
+					{
+						"glyph": "🐂",
+						"label": "toro"
+					},
+					{
+						"glyph": "🦏",
+						"label": "rinoceronte"
+					},
+					{
+						"glyph": "🪣",
+						"label": "cubeta"
+					},
+					{
+						"glyph": "🦜",
+						"label": "perico"
+					},
+					{
+						"glyph": "🌲",
+						"label": "pino"
+					},
+					{
+						"glyph": "⛲",
+						"label": "fuente"
+					},
+					{
+						"glyph": "🐐",
+						"label": "chivo"
+					},
+					{
+						"glyph": "🌹",
+						"label": "rosa"
+					},
+					{
+						"glyph": "💎",
+						"label": "diamante"
+					}
+				]
+			},
+			"validation": {
+				"ok": false,
+				"issues": [
+					{
+						"code": "words-reused",
+						"words": [
+							"🌵",
+							"🌲",
+							"🌹",
+							"🪣",
+							"⛲",
+							"⛵"
+						],
+						"message": "6 entries were already used in earlier puzzles, and at most 4 may be: \"🌵 cactus\" (#267), \"🌲 pino\" (#267), \"🌹 rosa\" (#267), \"🪣 cubeta\" (#271), \"⛲ fuente\" (#259), \"⛵ barco\" (#275). Replace at least 2 of them."
+					}
+				]
+			},
+			"boardSeed": null,
+			"board": null,
+			"solver": null,
+			"solverOutput": null,
+			"reconciliation": null,
+			"judge": null,
+			"judgeOutput": null,
+			"score": null,
+			"decision": "rejected-structural",
+			"rejectionReasons": [
+				"[words-reused] 6 entries were already used in earlier puzzles, and at most 4 may be: \"🌵 cactus\" (#267), \"🌲 pino\" (#267), \"🌹 rosa\" (#267), \"🪣 cubeta\" (#271), \"⛲ fuente\" (#259), \"⛵ barco\" (#275). Replace at least 2 of them."
+			],
+			"feedback": "Your previous puzzle failed deterministic validation and was rejected before any editorial review. Fix every problem below.\n\n- [words-reused] 6 entries were already used in earlier puzzles, and at most 4 may be: \"🌵 cactus\" (#267), \"🌲 pino\" (#267), \"🌹 rosa\" (#267), \"🪣 cubeta\" (#271), \"⛲ fuente\" (#259), \"⛵ barco\" (#275). Replace at least 2 of them.\n\nReturn the complete revised puzzle (all 16 entries, four groups, misdirections and validation), not a diff.",
+			"usage": {
+				"inputTokens": 2,
+				"outputTokens": 11901,
+				"cacheReadInputTokens": 3862,
+				"cacheCreationInputTokens": 4121
+			},
+			"costUsd": 0.271768,
+			"latencyMs": 103867
+		},
+		{
+			"attempt": 2,
+			"startedAt": "2026-12-25T07:33:54.028Z",
+			"finishedAt": "2026-12-25T07:35:16.129Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "79d02be3c92426322744e8df109b2a6ae80f59fcdea3341a14060ab72167b3b1",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 3,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 5588,
+					"cacheReadInputTokens": 3862,
+					"cacheCreationInputTokens": 6022
+				},
+				"costUsd": 0.160716,
+				"latencyMs": 47762,
+				"requestId": "b986cdd5-b1b5-4069-a814-5d4137e4e48c",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"🛏",
+					"🦌",
+					"🛁",
+					"🗺",
+					"☕",
+					"🦜",
+					"🧸",
+					"🐂",
+					"🪟",
+					"🦏",
+					"⛵",
+					"🪣",
+					"💎",
+					"⛲",
+					"🐐",
+					"👕"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Lo que hay en tu cuarto",
+						"mechanic": "familiar place: things in a child's bedroom",
+						"words": [
+							"🛏",
+							"🧸",
+							"👕",
+							"🪟"
+						],
+						"explanation": "En tu cuarto hay una cama, un osito, una playera y una ventana."
+					},
+					{
+						"difficulty": "green",
+						"category": "Animales con cuernos",
+						"mechanic": "shared visible trait: animals with horns",
+						"words": [
+							"🦌",
+							"🐂",
+							"🦏",
+							"🐐"
+						],
+						"explanation": "El venado, el toro, el rinoceronte y el chivo tienen cuernos."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Se llenan de agua",
+						"mechanic": "shared use: things that are filled with water",
+						"words": [
+							"🛁",
+							"☕",
+							"🪣",
+							"⛲"
+						],
+						"explanation": "La tina, la taza, la cubeta y la fuente se llenan de agua."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Lo que tiene un pirata",
+						"mechanic": "story theme: things a storybook pirate has",
+						"words": [
+							"⛵",
+							"🗺",
+							"🦜",
+							"💎"
+						],
+						"explanation": "En los cuentos, el pirata tiene un barco, un mapa, un perico y un diamante."
+					}
+				],
+				"misdirections": [],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.88,
+					"editorialNotes": "Se quitó todo el grupo de plantas: repetía cactus, pino y rosa, y su título se parecía mucho a «Plantas grandes y chiquitas». En su lugar entra «Lo que hay en tu cuarto», que parte del mundo de los juguetes con el osito. Los cuentos dan el grupo del pirata y las cosas que se mojan dan «Se llenan de agua». El mundo del jardín se cambió por animales con cuernos, porque las plantas y los bichos ya tienen grupos en otros puzzles. El perico es el único animal fuera del grupo verde y no tiene cuernos. Solo se repiten tres pictogramas del mes: barco, cubeta y fuente."
+				},
+				"labels": [
+					{
+						"glyph": "🛏",
+						"label": "cama"
+					},
+					{
+						"glyph": "🦌",
+						"label": "venado"
+					},
+					{
+						"glyph": "🛁",
+						"label": "tina"
+					},
+					{
+						"glyph": "🗺",
+						"label": "mapa"
+					},
+					{
+						"glyph": "☕",
+						"label": "taza"
+					},
+					{
+						"glyph": "🦜",
+						"label": "perico"
+					},
+					{
+						"glyph": "🧸",
+						"label": "osito"
+					},
+					{
+						"glyph": "🐂",
+						"label": "toro"
+					},
+					{
+						"glyph": "🪟",
+						"label": "ventana"
+					},
+					{
+						"glyph": "🦏",
+						"label": "rinoceronte"
+					},
+					{
+						"glyph": "⛵",
+						"label": "barco"
+					},
+					{
+						"glyph": "🪣",
+						"label": "cubeta"
+					},
+					{
+						"glyph": "💎",
+						"label": "diamante"
+					},
+					{
+						"glyph": "⛲",
+						"label": "fuente"
+					},
+					{
+						"glyph": "🐐",
+						"label": "chivo"
+					},
+					{
+						"glyph": "👕",
+						"label": "playera"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:225:2",
+			"board": [
+				"🛁",
+				"🛏",
+				"⛲",
+				"🦜",
+				"🧸",
+				"🪟",
+				"💎",
+				"🪣",
+				"🗺",
+				"☕",
+				"🦏",
+				"🐂",
+				"👕",
+				"🐐",
+				"🦌",
+				"⛵"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1847,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 764
+				},
+				"costUsd": 0.043471,
+				"latencyMs": 14697,
+				"requestId": "2d6adbde-566a-4b6e-a42b-cfa9dd5f0198",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🦏",
+							"🐂",
+							"🐐",
+							"🦌"
+						],
+						"category": "Animales con cuernos",
+						"explanation": "Rinoceronte, toro o buey, cabra o chivo y venado: todos llevan cuernos o astas en la cabeza.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🦜",
+							"🗺",
+							"💎",
+							"⛵"
+						],
+						"category": "Cosas de piratas",
+						"explanation": "El loro al hombro, el mapa del tesoro, las joyas del botín y el barco evocan el mundo pirata.",
+						"confidence": 0.93,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"🛁",
+							"⛲",
+							"🪣",
+							"☕"
+						],
+						"category": "Cosas que contienen agua o líquido",
+						"explanation": "Tina, fuente, cubeta y taza son recipientes que se llenan de líquido.",
+						"confidence": 0.9,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🛏",
+							"🧸",
+							"🪟",
+							"👕"
+						],
+						"category": "Cosas que hay en una recámara",
+						"explanation": "Cama, oso de peluche, ventana y playera se encuentran en un dormitorio, sobre todo infantil.",
+						"confidence": 0.88,
+						"estimatedDifficulty": "green"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.9,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"🦜",
+							"🧸",
+							"🦏",
+							"🐂",
+							"🐐",
+							"🦌"
+						],
+						"apparentCategory": "Animales",
+						"whyRejected": "Son seis; el loro y el oso no tienen cuernos y encajan mejor con piratas y recámara."
+					},
+					{
+						"words": [
+							"🛁",
+							"⛲",
+							"🪣",
+							"⛵"
+						],
+						"apparentCategory": "Cosas relacionadas con el agua",
+						"whyRejected": "El barco flota en el agua, pero no la contiene, y hace falta en el grupo de piratas. La taza sí es un recipiente."
+					},
+					{
+						"words": [
+							"🛏",
+							"☕",
+							"👕",
+							"🐐"
+						],
+						"apparentCategory": "Nombres que empiezan con CA (cama, café, camiseta, cabra)",
+						"whyRejected": "Depende de nombres regionales (playera, taza, chivo) y deja incompleto el grupo de animales con cuernos."
+					},
+					{
+						"words": [
+							"🛏",
+							"🛁",
+							"🪟",
+							"🪣"
+						],
+						"apparentCategory": "Objetos de la casa",
+						"whyRejected": "Es demasiado amplio: también cabrían la taza, el peluche y la playera. Además, rompe el grupo de recipientes."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [
+					{
+						"words": [
+							"🛏",
+							"🧸",
+							"🪟",
+							"👕"
+						],
+						"category": "Cosas que hay en una recámara",
+						"reason": "Es válida, pero algo laxa: la ventana y la playera no son exclusivas de una recámara, y una taza también podría estar ahí."
+					}
+				],
+				"notes": "Varios pictogramas tienen nombres regionales (tina/bañera, cubeta/balde, playera/camiseta, loro/perico), pero la solución se basa en lo que muestran y no en su nombre. En rigor, el venado tiene astas, no cuernos, aunque en el uso común se acepta."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "green",
+						"category": "Animales con cuernos",
+						"solverCategory": "Animales con cuernos",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Lo que tiene un pirata",
+						"solverCategory": "Cosas de piratas",
+						"solverConfidence": 0.93,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Se llenan de agua",
+						"solverCategory": "Cosas que contienen agua o líquido",
+						"solverConfidence": 0.9,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Lo que hay en tu cuarto",
+						"solverCategory": "Cosas que hay en una recámara",
+						"solverConfidence": 0.88,
+						"estimatedDifficulty": "green"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "invalid-category",
+						"difficulty": "yellow",
+						"words": [
+							"🛏",
+							"🧸",
+							"🪟",
+							"👕"
+						],
+						"reason": "Cosas que hay en una recámara: Es válida, pero algo laxa: la ventana y la playera no son exclusivas de una recámara, y una taza también podría estar ahí."
+					}
+				],
+				"solverConfidence": 0.9,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "264d721de948f1fe5748e91660129df85db68ea5033023bb76cf7d86fc5b336d",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2056,
+					"cacheReadInputTokens": 2311,
+					"cacheCreationInputTokens": 5328
+				},
+				"costUsd": 0.084214,
+				"latencyMs": 19611,
+				"requestId": "8df71bfb-5b44-42fd-ab64-a41a97d09db5",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"unfamiliarEntries": [
+					{
+						"entry": "☕",
+						"reason": "The picture is a steaming hot drink; many children would say «café», not «taza»."
+					}
+				],
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [
+					{
+						"difficulty": "blue",
+						"reason": "«Se llenan de agua» does not fit ☕: the picture shows a hot drink, and children think of café or chocolate in a cup, not water. It only works with a «technically»."
+					}
+				],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 84,
+					"solutionUniqueness": 92,
+					"misdirectionQuality": 80,
+					"categoryOriginality": 85,
+					"difficultyProgression": 84,
+					"vocabularyAccessibility": 82
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"purple"
+				],
+				"feedback": "Keep yellow, green and purple. The bedroom, the animals with horns and the pirate are clear, concrete and fun, and the solver found all of them. The solver's doubt about yellow is minor: 🪟 and 👕 are normal in a child's room and fit no other group.\n\nFix blue. ☕ is drawn as a steaming drink, so many children will say «café» instead of «taza», and it is not something they think of as filled with water. Keep 🛁, 🪣 and ⛲, and replace ☕ with a picture that clearly goes with water. One option is 🚿 («regadera») with the title changed to «Cosas con agua», since a shower does not fill up. In that case ⛵ would be the one small surprise on the board, so do not add any other water picture. If that feels too close, build a new blue group from another world.\n\nSmall label point, not a reason to reject: many children say «cabra» for 🐐, so consider that label instead of «chivo», in the explanation too. «perico» for 🦜 is fine in Mexico."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 84,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 80,
+					"categoryOriginality": 85,
+					"difficultyProgression": 84,
+					"vocabularyAccessibility": 82
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 85.9,
+				"hardRejects": [
+					{
+						"code": "unfamiliar-entry",
+						"detail": "players may not know \"☕\": The picture is a steaming hot drink; many children would say «café», not «taza»."
+					},
+					{
+						"code": "invalid-category",
+						"detail": "blue: «Se llenan de agua» does not fit ☕: the picture shows a hot drink, and children think of café or chocolate in a cup, not water. It only works with a «technically»."
+					}
+				],
+				"belowThreshold": [
+					"vocabularyAccessibility 82 < 85"
+				],
+				"accepted": false
+			},
+			"decision": "rejected-hard",
+			"rejectionReasons": [
+				"[unfamiliar-entry] players may not know \"☕\": The picture is a steaming hot drink; many children would say «café», not «taza».",
+				"[invalid-category] blue: «Se llenan de agua» does not fit ☕: the picture shows a hot drink, and children think of café or chocolate in a cup, not water. It only works with a «technically».",
+				"vocabularyAccessibility 82 < 85"
+			],
+			"feedback": "Your previous puzzle was rejected by the editorial pipeline. Revise it according to the findings below.\n\n## Blind solver (saw only the 16 words, nothing else)\nOutcome: linguistically-invalid; solver confidence 0.90.\nMatched intended groups: green, purple, blue, yellow.\n\n## Linguistic flags from the solver\n- invalid-category in \"Lo que hay en tu cuarto\" (yellow): 🛏, 🧸, 🪟, 👕 — Cosas que hay en una recámara: Es válida, pero algo laxa: la ventana y la playera no son exclusivas de una recámara, y una taza también podría estar ahí.\n\n## Entries that the players may not know\n- ☕: The picture is a steaming hot drink; many children would say «café», not «taza».\nReplace every one with something these children say or see every day. When a group has no such entry left, replace the whole group: a plain group is better than a hard word.\n\n## Editorial judge\n- Invalid category \"Se llenan de agua\" (blue): «Se llenan de agua» does not fit ☕: the picture shows a hot drink, and children think of café or chocolate in a cup, not water. It only works with a «technically».\nKeep yellow, green and purple. The bedroom, the animals with horns and the pirate are clear, concrete and fun, and the solver found all of them. The solver's doubt about yellow is minor: 🪟 and 👕 are normal in a child's room and fit no other group.\n\nFix blue. ☕ is drawn as a steaming drink, so many children will say «café» instead of «taza», and it is not something they think of as filled with water. Keep 🛁, 🪣 and ⛲, and replace ☕ with a picture that clearly goes with water. One option is 🚿 («regadera») with the title changed to «Cosas con agua», since a shower does not fill up. In that case ⛵ would be the one small surprise on the board, so do not add any other water picture. If that feels too close, build a new blue group from another world.\n\nSmall label point, not a reason to reject: many children say «cabra» for 🐐, so consider that label instead of «chivo», in the explanation too. «perico» for 🦜 is fine in Mexico.\n\n## Editorial scores (0-100)\n- linguisticValidity: 84\n- solutionUniqueness: 100\n- misdirectionQuality: 80\n- categoryOriginality: 85\n- difficultyProgression: 84\n- vocabularyAccessibility: 82\nTotal: 85.9 (minimum 80).\n- HARD REJECT [unfamiliar-entry]: players may not know \"☕\": The picture is a steaming hot drink; many children would say «café», not «taza».\n- HARD REJECT [invalid-category]: blue: «Se llenan de agua» does not fit ☕: the picture shows a hot drink, and children think of café or chocolate in a cup, not water. It only works with a «technically».\n- Below threshold: vocabularyAccessibility 82 < 85\n\n## Instructions\nKeep these groups (they worked): \"Lo que hay en tu cuarto\" (yellow), \"Animales con cuernos\" (green), \"Lo que tiene un pirata\" (purple).\nRework or replace: \"Se llenan de agua\" (blue).\nKeep the decoy minimums for this tier (none; at most one entry may seem to fit a second group) and re-run your adversarial self-check for alternative complete solutions.\nReturn the complete revised puzzle (all 16 entries, four groups, misdirections and validation), not a diff.",
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 9491,
+				"cacheReadInputTokens": 8227,
+				"cacheCreationInputTokens": 12114
+			},
+			"costUsd": 0.288401,
+			"latencyMs": 82070
+		},
+		{
+			"attempt": 3,
+			"startedAt": "2026-12-25T07:35:16.297Z",
+			"finishedAt": "2026-12-25T07:35:59.391Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "79d02be3c92426322744e8df109b2a6ae80f59fcdea3341a14060ab72167b3b1",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 5,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 4968,
+					"cacheReadInputTokens": 3862,
+					"cacheCreationInputTokens": 8849
+				},
+				"costUsd": 0.170932,
+				"latencyMs": 43051,
+				"requestId": "97082660-5a9d-47e9-87a0-e5dc0d254833",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"🛏",
+					"🦌",
+					"🛁",
+					"🗺",
+					"💧",
+					"🦜",
+					"🧸",
+					"🐂",
+					"🪟",
+					"🦏",
+					"⛵",
+					"🚿",
+					"💎",
+					"⛲",
+					"🐐",
+					"👕"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Lo que hay en tu cuarto",
+						"mechanic": "familiar place: things in a child's bedroom",
+						"words": [
+							"🛏",
+							"🧸",
+							"👕",
+							"🪟"
+						],
+						"explanation": "En tu cuarto hay una cama, un osito, una playera y una ventana."
+					},
+					{
+						"difficulty": "green",
+						"category": "Animales con cuernos",
+						"mechanic": "shared visible trait: animals with horns",
+						"words": [
+							"🦌",
+							"🐂",
+							"🦏",
+							"🐐"
+						],
+						"explanation": "El venado, el toro, el rinoceronte y la cabra tienen cuernos."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Cosas con agua",
+						"mechanic": "shared visible trait: things that have water",
+						"words": [
+							"🛁",
+							"🚿",
+							"⛲",
+							"💧"
+						],
+						"explanation": "La tina, la regadera, la fuente y la gota tienen agua."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Lo que tiene un pirata",
+						"mechanic": "story theme: things a storybook pirate has",
+						"words": [
+							"⛵",
+							"🗺",
+							"🦜",
+							"💎"
+						],
+						"explanation": "En los cuentos, el pirata tiene un barco, un mapa, un perico y un diamante."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Cosas con agua",
+						"words": [
+							"⛵"
+						],
+						"type": "ambiguous",
+						"explanation": "El barco va sobre el agua, pero es del pirata. Sin el barco, al pirata le falta una cosa, y ni la tina, ni la regadera, ni la fuente, ni la gota son de un pirata."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "Se conservan los grupos amarillo, verde y morado. El grupo azul cambia a «Cosas con agua»: salen la taza y la cubeta, y entran la regadera y la gota. No se usaron juntas la cubeta, la fuente y la regadera porque, con la ventana y el barco, serían cinco pictogramas repetidos del mes y el máximo es cuatro. Ahora se repiten cuatro: ventana, barco, regadera y fuente. La única sorpresa es el barco, que también va en el agua, pero el grupo del pirata lo necesita y la solución sigue siendo única. La etiqueta de 🐐 cambia de «chivo» a «cabra»."
+				},
+				"labels": [
+					{
+						"glyph": "🛏",
+						"label": "cama"
+					},
+					{
+						"glyph": "🦌",
+						"label": "venado"
+					},
+					{
+						"glyph": "🛁",
+						"label": "tina"
+					},
+					{
+						"glyph": "🗺",
+						"label": "mapa"
+					},
+					{
+						"glyph": "💧",
+						"label": "gota"
+					},
+					{
+						"glyph": "🦜",
+						"label": "perico"
+					},
+					{
+						"glyph": "🧸",
+						"label": "osito"
+					},
+					{
+						"glyph": "🐂",
+						"label": "toro"
+					},
+					{
+						"glyph": "🪟",
+						"label": "ventana"
+					},
+					{
+						"glyph": "🦏",
+						"label": "rinoceronte"
+					},
+					{
+						"glyph": "⛵",
+						"label": "barco"
+					},
+					{
+						"glyph": "🚿",
+						"label": "regadera"
+					},
+					{
+						"glyph": "💎",
+						"label": "diamante"
+					},
+					{
+						"glyph": "⛲",
+						"label": "fuente"
+					},
+					{
+						"glyph": "🐐",
+						"label": "cabra"
+					},
+					{
+						"glyph": "👕",
+						"label": "playera"
+					}
+				]
+			},
+			"validation": {
+				"ok": false,
+				"issues": [
+					{
+						"code": "words-reused",
+						"words": [
+							"🪟",
+							"🚿",
+							"⛲",
+							"⛵",
+							"💎"
+						],
+						"message": "5 entries were already used in earlier puzzles, and at most 4 may be: \"🪟 ventana\" (#257), \"🚿 regadera\" (#273, #259), \"⛲ fuente\" (#259), \"⛵ barco\" (#275), \"💎 diamante\" (#255). Replace at least 1 of them."
+					}
+				]
+			},
+			"boardSeed": null,
+			"board": null,
+			"solver": null,
+			"solverOutput": null,
+			"reconciliation": null,
+			"judge": null,
+			"judgeOutput": null,
+			"score": null,
+			"decision": "rejected-structural",
+			"rejectionReasons": [
+				"[words-reused] 5 entries were already used in earlier puzzles, and at most 4 may be: \"🪟 ventana\" (#257), \"🚿 regadera\" (#273, #259), \"⛲ fuente\" (#259), \"⛵ barco\" (#275), \"💎 diamante\" (#255). Replace at least 1 of them."
+			],
+			"feedback": "Your previous puzzle failed deterministic validation and was rejected before any editorial review. Fix every problem below.\n\n- [words-reused] 5 entries were already used in earlier puzzles, and at most 4 may be: \"🪟 ventana\" (#257), \"🚿 regadera\" (#273, #259), \"⛲ fuente\" (#259), \"⛵ barco\" (#275), \"💎 diamante\" (#255). Replace at least 1 of them.\n\nReturn the complete revised puzzle (all 16 entries, four groups, misdirections and validation), not a diff.",
+			"usage": {
+				"inputTokens": 2,
+				"outputTokens": 4968,
+				"cacheReadInputTokens": 3862,
+				"cacheCreationInputTokens": 8849
+			},
+			"costUsd": 0.170932,
+			"latencyMs": 43051
+		},
+		{
+			"attempt": 4,
+			"startedAt": "2026-12-25T07:35:59.424Z",
+			"finishedAt": "2026-12-25T07:36:44.349Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "79d02be3c92426322744e8df109b2a6ae80f59fcdea3341a14060ab72167b3b1",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 7,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2051,
+					"cacheReadInputTokens": 3862,
+					"cacheCreationInputTokens": 10769
+				},
+				"costUsd": 0.127952,
+				"latencyMs": 16855,
+				"requestId": "109461d3-49f6-4489-8ad9-f16ed85486ab",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"🛏",
+					"🦌",
+					"🛁",
+					"🗺",
+					"💧",
+					"🦜",
+					"🧸",
+					"🐂",
+					"🪑",
+					"🦏",
+					"⛵",
+					"🚿",
+					"💎",
+					"⛲",
+					"🐐",
+					"👕"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Lo que hay en tu cuarto",
+						"mechanic": "familiar place: things in a child's bedroom",
+						"words": [
+							"🛏",
+							"🧸",
+							"👕",
+							"🪑"
+						],
+						"explanation": "En tu cuarto hay una cama, un osito, una playera y una silla."
+					},
+					{
+						"difficulty": "green",
+						"category": "Animales con cuernos",
+						"mechanic": "shared visible trait: animals with horns",
+						"words": [
+							"🦌",
+							"🐂",
+							"🦏",
+							"🐐"
+						],
+						"explanation": "El venado, el toro, el rinoceronte y la cabra tienen cuernos."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Cosas con agua",
+						"mechanic": "shared visible trait: things that have water",
+						"words": [
+							"🛁",
+							"🚿",
+							"⛲",
+							"💧"
+						],
+						"explanation": "En la tina, la regadera, la fuente y la gota hay agua."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Lo que tiene un pirata",
+						"mechanic": "story theme: things a storybook pirate has",
+						"words": [
+							"⛵",
+							"🗺",
+							"🦜",
+							"💎"
+						],
+						"explanation": "En los cuentos, el pirata tiene un barco, un mapa, un perico y un diamante."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Cosas con agua",
+						"words": [
+							"⛵"
+						],
+						"type": "ambiguous",
+						"explanation": "El barco va sobre el agua, pero es del pirata. Sin el barco, al pirata le falta una cosa, y ni la tina, ni la regadera, ni la fuente, ni la gota son de un pirata."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "Solo cambia una entrada: en el grupo amarillo sale la ventana, que ya se había usado, y entra la silla, que no está en la lista de pictogramas del mes. Los cuatro grupos y sus títulos se conservan. Ahora se repiten cuatro pictogramas, el máximo permitido: regadera, fuente, barco y diamante. La silla se reconoce por su contorno y no cabe en los grupos de cuernos, agua o pirata. La única sorpresa es el barco, que también va en el agua, pero el grupo del pirata lo necesita y la solución sigue siendo única."
+				},
+				"labels": [
+					{
+						"glyph": "🛏",
+						"label": "cama"
+					},
+					{
+						"glyph": "🦌",
+						"label": "venado"
+					},
+					{
+						"glyph": "🛁",
+						"label": "tina"
+					},
+					{
+						"glyph": "🗺",
+						"label": "mapa"
+					},
+					{
+						"glyph": "💧",
+						"label": "gota"
+					},
+					{
+						"glyph": "🦜",
+						"label": "perico"
+					},
+					{
+						"glyph": "🧸",
+						"label": "osito"
+					},
+					{
+						"glyph": "🐂",
+						"label": "toro"
+					},
+					{
+						"glyph": "🪑",
+						"label": "silla"
+					},
+					{
+						"glyph": "🦏",
+						"label": "rinoceronte"
+					},
+					{
+						"glyph": "⛵",
+						"label": "barco"
+					},
+					{
+						"glyph": "🚿",
+						"label": "regadera"
+					},
+					{
+						"glyph": "💎",
+						"label": "diamante"
+					},
+					{
+						"glyph": "⛲",
+						"label": "fuente"
+					},
+					{
+						"glyph": "🐐",
+						"label": "cabra"
+					},
+					{
+						"glyph": "👕",
+						"label": "playera"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:225:4",
+			"board": [
+				"🚿",
+				"🦌",
+				"🐂",
+				"💧",
+				"🛏",
+				"⛲",
+				"🦏",
+				"⛵",
+				"🦜",
+				"🐐",
+				"🗺",
+				"🪑",
+				"🧸",
+				"🛁",
+				"💎",
+				"👕"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1887,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 764
+				},
+				"costUsd": 0.044271,
+				"latencyMs": 18271,
+				"requestId": "ef1d290b-ca55-4c05-9486-0d6622aa2ac6",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🦌",
+							"🐂",
+							"🦏",
+							"🐐"
+						],
+						"category": "Animales con cuernos",
+						"explanation": "Venado, buey o toro, rinoceronte y cabra: todos se representan con cuernos (en el venado, astas).",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🚿",
+							"💧",
+							"⛲",
+							"🛁"
+						],
+						"category": "Agua",
+						"explanation": "Regadera, gota, fuente y tina: imágenes en las que el agua sale, cae o se contiene.",
+						"confidence": 0.92,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"⛵",
+							"🦜",
+							"🗺",
+							"💎"
+						],
+						"category": "Cosas de piratas",
+						"explanation": "Barco, loro, mapa y joya (tesoro): elementos típicos de las historias de piratas.",
+						"confidence": 0.93,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"🛏",
+							"🪑",
+							"🧸",
+							"👕"
+						],
+						"category": "Cosas que hay en una recámara",
+						"explanation": "Cama, silla, osito de peluche y playera: objetos comunes en un cuarto, sobre todo infantil.",
+						"confidence": 0.8,
+						"estimatedDifficulty": "green"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.9,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"⛵",
+							"💧",
+							"⛲",
+							"🚿",
+							"🛁"
+						],
+						"apparentCategory": "Cosas relacionadas con el agua",
+						"whyRejected": "Hay cinco candidatos; el barco se necesita para completar el grupo de piratas junto con loro, mapa y joya."
+					},
+					{
+						"words": [
+							"🦌",
+							"🐂",
+							"🦏",
+							"🐐",
+							"🦜",
+							"🧸"
+						],
+						"apparentCategory": "Animales",
+						"whyRejected": "Hay seis candidatos; el loro y el osito no tienen cuernos y completan otros grupos."
+					},
+					{
+						"words": [
+							"🛏",
+							"🪑",
+							"🛁"
+						],
+						"apparentCategory": "Muebles y equipamiento de la casa",
+						"whyRejected": "No hay un cuarto elemento claro, y la tina se necesita en el grupo del agua."
+					},
+					{
+						"words": [
+							"🛏",
+							"🪑",
+							"🧸"
+						],
+						"apparentCategory": "Ricitos de Oro y los tres osos",
+						"whyRejected": "Falta un cuarto elemento, como el plato de avena; la playera no pertenece al cuento."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [
+					{
+						"words": [
+							"🛏",
+							"🪑",
+							"🧸",
+							"👕"
+						],
+						"category": "Cosas que hay en una recámara",
+						"reason": "No es inválida, pero sí poco precisa: la silla y la playera no son exclusivas de una recámara, así que el grupo sale en parte por descarte."
+					}
+				],
+				"notes": "Varios pictogramas cambian de nombre según la región (regadera/ducha, tina/bañera, playera/camiseta, buey/toro), pero los grupos se basan en lo que muestran las imágenes y no se ven afectados. En sentido estricto, el venado tiene astas y no cuernos, aunque en el uso común se acepta."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "green",
+						"category": "Animales con cuernos",
+						"solverCategory": "Animales con cuernos",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Cosas con agua",
+						"solverCategory": "Agua",
+						"solverConfidence": 0.92,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Lo que tiene un pirata",
+						"solverCategory": "Cosas de piratas",
+						"solverConfidence": 0.93,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Lo que hay en tu cuarto",
+						"solverCategory": "Cosas que hay en una recámara",
+						"solverConfidence": 0.8,
+						"estimatedDifficulty": "green"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "invalid-category",
+						"difficulty": "yellow",
+						"words": [
+							"🛏",
+							"🪑",
+							"🧸",
+							"👕"
+						],
+						"reason": "Cosas que hay en una recámara: No es inválida, pero sí poco precisa: la silla y la playera no son exclusivas de una recámara, así que el grupo sale en parte por descarte."
+					}
+				],
+				"solverConfidence": 0.9,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "264d721de948f1fe5748e91660129df85db68ea5033023bb76cf7d86fc5b336d",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1037,
+					"cacheReadInputTokens": 2311,
+					"cacheCreationInputTokens": 5391
+				},
+				"costUsd": 0.064338,
+				"latencyMs": 9758,
+				"requestId": "c15cee32-b53b-41af-8426-43f6f693067a",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"unfamiliarEntries": [],
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 92,
+					"solutionUniqueness": 95,
+					"misdirectionQuality": 84,
+					"categoryOriginality": 85,
+					"difficultyProgression": 87,
+					"vocabularyAccessibility": 91
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups. The worlds stay apart, the titles are short and plain, and the blind solver found every group with no other solution. The pirate group is the most fun, and «Animales con cuernos» can be solved just by looking. Children say «cuernos» for the «venado» too, so that group is fine.\n\nThe only real overlap is ⛵ «barco», which also goes with water. That is the one small surprise the level allows, and the pirate needs it.\n\nThe solver's note on yellow does not invalidate it: a «silla» and a «playera» are ordinary things in a child's room, and neither fits another group. It is still the loosest group, so if you ever rework it, swap 🪑 for something found more clearly in a bedroom.\n\nSome children may say «loro» for 🦜 or «chivo» for 🐐, but they will recognize both animals and the groups do not change.\n\nOptional polish: in the blue explanation, «en la gota hay agua» sounds a little odd. Plainer: «La tina, la regadera y la fuente tienen agua, y la gota es de agua.»"
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 92,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 84,
+					"categoryOriginality": 85,
+					"difficultyProgression": 87,
+					"vocabularyAccessibility": 91
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 91.4,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 4975,
+				"cacheReadInputTokens": 8227,
+				"cacheCreationInputTokens": 16924
+			},
+			"costUsd": 0.236561,
+			"latencyMs": 44884
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v1",
+					"promptSha256": "cde04c303c648b51fc04860e10970274e6e4e215e3e822cd5d5def89176e20f5",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 763,
+						"cacheReadInputTokens": 1716,
+						"cacheCreationInputTokens": 1125
+					},
+					"costUsd": 0.024611,
+					"latencyMs": 7790,
+					"requestId": "99e2a9b7-5c5d-41b7-9b33-44c19501c386",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "¿Qué ves cerca de ti cuando te despiertas?"
+					},
+					{
+						"difficulty": "green",
+						"clue": "¡Cuidado si bajan la cabeza y corren hacia ti!"
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Si tocas esto, te puedes mojar la mano."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Salen en los cuentos de tesoros escondidos en una isla."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 763,
+			"cacheReadInputTokens": 1716,
+			"cacheCreationInputTokens": 1125
+		},
+		"costUsd": 0.024611,
+		"latencyMs": 7790
+	}
+}

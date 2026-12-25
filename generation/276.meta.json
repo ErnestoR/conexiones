@@ -1,0 +1,895 @@
+{
+	"id": 276,
+	"createdAt": "2026-12-25T07:22:41.471Z",
+	"runId": "2026-12-25T07-20-58Z-19e2",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v1",
+			"clues": "v1"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "ca167a75da7ecf6bf804396307cc99f3069f469b3b903c00112f6ad4613b96a5"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": {
+			"text": "Christmas as it is lived in Mexico: posadas and their customs, the nativity scene, Christmas Eve dinner, the sweets and drinks of the season, villancicos and other Christmas songs, decorations, presents, films, characters and sayings.",
+			"theme": "navidad",
+			"promptVersion": "v1",
+			"promptSha256": "0c80d954b3d735524e3157d54d19e7745425169d39176cd6a6812f4d347618a8"
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 15,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 15,
+				"categoryOriginality": 5,
+				"difficultyProgression": 5,
+				"vocabularyAccessibility": 40
+			},
+			"misdirection": {
+				"nearMiss": 0,
+				"falseGroup": 0,
+				"ambiguous": 0,
+				"reinterpretation": 0,
+				"crossGroup": 0
+			},
+			"acceptance": {
+				"minTotal": 80,
+				"minPerDimension": {
+					"linguisticValidity": 70,
+					"solutionUniqueness": 70,
+					"misdirectionQuality": 60,
+					"vocabularyAccessibility": 85
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"expectedMiss": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"audience": "kids"
+	},
+	"summary": {
+		"attemptsUsed": 2,
+		"acceptedAttempt": 2,
+		"finalScore": 94.8,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 16,
+			"outputTokens": 12021,
+			"cacheReadInputTokens": 16665,
+			"cacheCreationInputTokens": 19278
+		},
+		"costUsd": 0.398041,
+		"latencyMs": 102886
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T07:20:58.191Z",
+			"finishedAt": "2026-12-25T07:22:03.426Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "79d02be3c92426322744e8df109b2a6ae80f59fcdea3341a14060ab72167b3b1",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 4268,
+					"cacheReadInputTokens": 1058,
+					"cacheCreationInputTokens": 3959
+				},
+				"costUsd": 0.117252,
+				"latencyMs": 36071,
+				"requestId": "71dbbc75-0ed3-4173-906d-4fb665fe13a9",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Bufanda",
+					"Vela",
+					"Papel",
+					"Atole",
+					"Moño",
+					"Café",
+					"Gorro",
+					"Luna",
+					"Ponche",
+					"Tijeras",
+					"Estrella",
+					"Guantes",
+					"Foco",
+					"Suéter",
+					"Chocolate",
+					"Caja"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Ropa para el frío",
+						"mechanic": "Concrete category: warm clothes",
+						"words": [
+							"Gorro",
+							"Bufanda",
+							"Guantes",
+							"Suéter"
+						],
+						"explanation": "Te los pones para salir calientito a la posada."
+					},
+					{
+						"difficulty": "green",
+						"category": "Bebidas calientitas",
+						"mechanic": "Concrete category: hot drinks of the season",
+						"words": [
+							"Ponche",
+							"Atole",
+							"Chocolate",
+							"Café"
+						],
+						"explanation": "Se sirven calientitas en una taza cuando hace frío."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Cosas que dan luz",
+						"mechanic": "Shared visible trait: things that give light",
+						"words": [
+							"Vela",
+							"Foco",
+							"Estrella",
+							"Luna"
+						],
+						"explanation": "Todas brillan en la noche, en tu casa o en el cielo."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Para envolver un regalo",
+						"mechanic": "Shared purpose: things used to wrap a present",
+						"words": [
+							"Caja",
+							"Papel",
+							"Tijeras",
+							"Moño"
+						],
+						"explanation": "Con estas cosas, tu regalo queda listo y muy bonito."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Ropa para el frío",
+						"words": [
+							"Moño"
+						],
+						"type": "ambiguous",
+						"explanation": "Un moño también se puede llevar en el pelo, pero no quita el frío. Aquí va en el regalo."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "Cuatro momentos de la fiesta: abrigarse para la posada, tomar algo calientito, ver las luces de la noche y envolver los regalos. Las palabras son cotidianas y conservan su sentido más común. Solo «Moño» puede parecer de otro grupo, porque también se usa en el pelo, pero no es ropa para el frío. No se repite ninguna categoría ni palabra de las listas anteriores."
+				}
+			},
+			"validation": {
+				"ok": false,
+				"issues": [
+					{
+						"code": "category-reused",
+						"difficulty": "blue",
+						"message": "Category \"Cosas que dan luz\" (blue) was already used in puzzle #279 as \"Cosas que dan luz\". Build this group on a different idea."
+					}
+				]
+			},
+			"boardSeed": "conexiones:199:1",
+			"board": [
+				"Estrella",
+				"Papel",
+				"Gorro",
+				"Guantes",
+				"Luna",
+				"Caja",
+				"Café",
+				"Atole",
+				"Moño",
+				"Foco",
+				"Vela",
+				"Suéter",
+				"Bufanda",
+				"Tijeras",
+				"Chocolate",
+				"Ponche"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1316,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 760
+				},
+				"costUsd": 0.032819,
+				"latencyMs": 9965,
+				"requestId": "a4bf7487-69c9-457f-8d1a-81a653f7a65d",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"GORRO",
+							"GUANTES",
+							"SUÉTER",
+							"BUFANDA"
+						],
+						"category": "Prendas para el frío",
+						"explanation": "Las cuatro son prendas de abrigo que se usan en invierno.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"CAFÉ",
+							"ATOLE",
+							"CHOCOLATE",
+							"PONCHE"
+						],
+						"category": "Bebidas calientes",
+						"explanation": "Las cuatro son bebidas que se toman calientes, típicas de la temporada navideña en México.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"PAPEL",
+							"CAJA",
+							"MOÑO",
+							"TIJERAS"
+						],
+						"category": "Cosas para envolver un regalo",
+						"explanation": "Los cuatro son materiales o utensilios que se usan al envolver regalos.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"ESTRELLA",
+							"LUNA",
+							"FOCO",
+							"VELA"
+						],
+						"category": "Cosas que iluminan",
+						"explanation": "Las cuatro dan luz, sea natural o artificial (la luna la refleja).",
+						"confidence": 0.96,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"ESTRELLA",
+							"MOÑO",
+							"FOCO",
+							"VELA"
+						],
+						"apparentCategory": "Adornos navideños o del árbol",
+						"whyRejected": "Deja a LUNA sin grupo, y el grupo de envolver regalos se queda con solo tres entradas (PAPEL, CAJA, TIJERAS)."
+					},
+					{
+						"words": [
+							"GORRO",
+							"GUANTES",
+							"BUFANDA",
+							"MOÑO"
+						],
+						"apparentCategory": "Accesorios de vestir",
+						"whyRejected": "MOÑO puede ser un accesorio, pero SUÉTER quedaría sin grupo y MOÑO hace falta para envolver regalos."
+					},
+					{
+						"words": [
+							"PAPEL",
+							"TIJERAS"
+						],
+						"apparentCategory": "Piedra, papel o tijeras",
+						"whyRejected": "Solo hay dos elementos del juego; falta PIEDRA."
+					},
+					{
+						"words": [
+							"CAFÉ",
+							"CHOCOLATE"
+						],
+						"apparentCategory": "Colores o tonos cafés",
+						"whyRejected": "Solo dos entradas encajan con claridad."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Tablero limpio y accesible, con cuatro categorías semánticas directas y sin juego de palabras; no hay un grupo realmente morado. Matiz menor: LUNA refleja luz, no la produce, por lo que conviene titular el grupo \"cosas que iluminan\" y no \"fuentes de luz\". FOCO (bombilla) y MOÑO (lazo) son usos mexicanos; en otros países pueden variar."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Ropa para el frío",
+						"solverCategory": "Prendas para el frío",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Bebidas calientitas",
+						"solverCategory": "Bebidas calientes",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Para envolver un regalo",
+						"solverCategory": "Cosas para envolver un regalo",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Cosas que dan luz",
+						"solverCategory": "Cosas que iluminan",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "264d721de948f1fe5748e91660129df85db68ea5033023bb76cf7d86fc5b336d",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 964,
+					"cacheReadInputTokens": 2311,
+					"cacheCreationInputTokens": 4464
+				},
+				"costUsd": 0.055462,
+				"latencyMs": 8861,
+				"requestId": "2ad98d41-b12a-4664-99d7-012eb37bb654",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"unfamiliarEntries": [],
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 92,
+					"solutionUniqueness": 96,
+					"misdirectionQuality": 91,
+					"categoryOriginality": 76,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 96
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups. I checked the 16 entries one by one, and children in Mexico say all of them at home or at school. \"CAFÉ\" is a drink for grown-ups, but every child knows and says the word. The groups stay apart. Only \"MOÑO\" may look like something to wear, and it is clearly not \"Ropa para el frío\".\n\nOptional polish:\n- Blue: change the title \"Cosas que dan luz\" to \"Cosas que brillan en la noche\". Some children learn at school that the moon has no light of its own, and the new title matches the explanation, which is already right.\n- Blue is also the group least tied to the celebration, because \"LUNA\" and \"FOCO\" are everyday things. This is acceptable, since the candle and the star carry the theme.\n- Purple: \"Para envolver un regalo\" is concrete and fun, and needs no change."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 92,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 91,
+					"categoryOriginality": 76,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 96
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 94.1,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "rejected-structural",
+			"rejectionReasons": [
+				"[category-reused] Category \"Cosas que dan luz\" (blue) was already used in puzzle #279 as \"Cosas que dan luz\". Build this group on a different idea."
+			],
+			"feedback": "Your previous puzzle failed deterministic validation and was rejected before any editorial review. Fix every problem below.\n\n- [category-reused] Category \"Cosas que dan luz\" (blue) was already used in puzzle #279 as \"Cosas que dan luz\". Build this group on a different idea.\n\nReturn the complete revised puzzle (all 16 entries, four groups, misdirections and validation), not a diff.",
+			"usage": {
+				"inputTokens": 8,
+				"outputTokens": 7556,
+				"cacheReadInputTokens": 7139,
+				"cacheCreationInputTokens": 10157
+			},
+			"costUsd": 0.233836,
+			"latencyMs": 64947
+		},
+		{
+			"attempt": 2,
+			"startedAt": "2026-12-25T07:22:03.480Z",
+			"finishedAt": "2026-12-25T07:22:33.885Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "79d02be3c92426322744e8df109b2a6ae80f59fcdea3341a14060ab72167b3b1",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 3,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1803,
+					"cacheReadInputTokens": 3445,
+					"cacheCreationInputTokens": 3073
+				},
+				"costUsd": 0.061341,
+				"latencyMs": 14166,
+				"requestId": "9a4ac2da-39a1-496b-9042-3c95bba97d1f",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Bufanda",
+					"Abuela",
+					"Papel",
+					"Atole",
+					"Moño",
+					"Café",
+					"Gorro",
+					"Primo",
+					"Ponche",
+					"Tijeras",
+					"Tío",
+					"Guantes",
+					"Mamá",
+					"Suéter",
+					"Chocolate",
+					"Caja"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Ropa para el frío",
+						"mechanic": "Concrete category: warm clothes",
+						"words": [
+							"Gorro",
+							"Bufanda",
+							"Guantes",
+							"Suéter"
+						],
+						"explanation": "Te los pones para salir calientito a la posada."
+					},
+					{
+						"difficulty": "green",
+						"category": "Bebidas calientitas",
+						"mechanic": "Concrete category: hot drinks of the season",
+						"words": [
+							"Ponche",
+							"Atole",
+							"Chocolate",
+							"Café"
+						],
+						"explanation": "Se sirven calientitas en una taza cuando hace frío."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Personas de la familia",
+						"mechanic": "Concrete category: relatives who gather for the dinner",
+						"words": [
+							"Mamá",
+							"Abuela",
+							"Tío",
+							"Primo"
+						],
+						"explanation": "Son de la familia y se juntan para cenar y darse abrazos."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Para envolver un regalo",
+						"mechanic": "Shared purpose: things used to wrap a present",
+						"words": [
+							"Caja",
+							"Papel",
+							"Tijeras",
+							"Moño"
+						],
+						"explanation": "Con estas cosas, tu regalo queda listo y muy bonito."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Ropa para el frío",
+						"words": [
+							"Moño"
+						],
+						"type": "ambiguous",
+						"explanation": "Un moño también se puede llevar en el pelo, pero no quita el frío. Aquí va en el regalo."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.95,
+					"editorialNotes": "Se cambió el grupo azul, que repetía una categoría anterior, por «Personas de la familia». El tablero recorre cuatro momentos de la fiesta: abrigarse para la posada, tomar algo calientito, juntarse con la familia y envolver los regalos. Las palabras son cotidianas y conservan su sentido más común. Solo «Moño» puede parecer de otro grupo, porque también se usa en el pelo, pero no es ropa para el frío. Ninguna de las 16 palabras está en la lista de palabras ya usadas."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:199:2",
+			"board": [
+				"Ponche",
+				"Tijeras",
+				"Caja",
+				"Atole",
+				"Abuela",
+				"Guantes",
+				"Moño",
+				"Primo",
+				"Papel",
+				"Bufanda",
+				"Suéter",
+				"Café",
+				"Gorro",
+				"Tío",
+				"Mamá",
+				"Chocolate"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1194,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 762
+				},
+				"costUsd": 0.030395,
+				"latencyMs": 9217,
+				"requestId": "23910e96-996a-4741-bfd6-e3669ec72738",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"PONCHE",
+							"ATOLE",
+							"CAFÉ",
+							"CHOCOLATE"
+						],
+						"category": "Bebidas calientes",
+						"explanation": "Bebidas que se sirven calientes en las posadas y la temporada navideña.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"GUANTES",
+							"BUFANDA",
+							"SUÉTER",
+							"GORRO"
+						],
+						"category": "Ropa para el frío",
+						"explanation": "Prendas que se usan para abrigarse en invierno.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"ABUELA",
+							"PRIMO",
+							"TÍO",
+							"MAMÁ"
+						],
+						"category": "Familiares",
+						"explanation": "Miembros de la familia que se reúnen en la cena de Navidad.",
+						"confidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"TIJERAS",
+							"CAJA",
+							"MOÑO",
+							"PAPEL"
+						],
+						"category": "Para envolver un regalo",
+						"explanation": "Materiales y herramientas que se usan para envolver regalos.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "green"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.98,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"MOÑO",
+							"GORRO",
+							"BUFANDA",
+							"GUANTES"
+						],
+						"apparentCategory": "Accesorios de vestir",
+						"whyRejected": "MOÑO puede ser un accesorio para el cabello o el cuello, pero hace falta para completar el grupo de envolver regalos, y SUÉTER quedaría sin grupo."
+					},
+					{
+						"words": [
+							"TIJERAS",
+							"PAPEL"
+						],
+						"apparentCategory": "Piedra, papel o tijeras",
+						"whyRejected": "Solo hay dos elementos del juego; falta PIEDRA y no hay un cuarto."
+					},
+					{
+						"words": [
+							"CAFÉ",
+							"CHOCOLATE"
+						],
+						"apparentCategory": "Tonos de color marrón",
+						"whyRejected": "Solo hay dos entradas que funcionan como color."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Tablero muy directo: cuatro categorías semánticas literales, casi sin ambigüedad ni pistas falsas fuertes. El único cruce leve es MOÑO (accesorio o adorno de regalo). No hay un grupo de dificultad realmente azul o morada."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "green",
+						"category": "Bebidas calientitas",
+						"solverCategory": "Bebidas calientes",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Ropa para el frío",
+						"solverCategory": "Ropa para el frío",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Personas de la familia",
+						"solverCategory": "Familiares",
+						"solverConfidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Para envolver un regalo",
+						"solverCategory": "Para envolver un regalo",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "green"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.98,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "264d721de948f1fe5748e91660129df85db68ea5033023bb76cf7d86fc5b336d",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 736,
+					"cacheReadInputTokens": 2311,
+					"cacheCreationInputTokens": 4312
+				},
+				"costUsd": 0.049686,
+				"latencyMs": 6970,
+				"requestId": "e89cf0dc-e460-4722-be54-c7facd161928",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"unfamiliarEntries": [],
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 95,
+					"solutionUniqueness": 97,
+					"misdirectionQuality": 92,
+					"categoryOriginality": 78,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 96
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups. Every entry is a word that primary school children in Mexico use at home, at school or at a party, and the blind solver found the four groups exactly. «Para envolver un regalo» is the best group: concrete, festive and a little more thoughtful, so it suits purple. «MOÑO» is a fair small surprise, since it can also go in the hair, but it is not warm clothing. «CAFÉ» is more a drink for grown-ups, but every child knows the word and it clearly belongs with the hot drinks; no change is needed. «Personas de la familia» and «Ropa para el frío» are plain and could appear on any winter board, but their explanations tie them to the posada and the dinner, and they keep the groups well apart. No replacement is required."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 95,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 92,
+					"categoryOriginality": 78,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 96
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 94.8,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 3733,
+				"cacheReadInputTokens": 7810,
+				"cacheCreationInputTokens": 8147
+			},
+			"costUsd": 0.141422,
+			"latencyMs": 30353
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v1",
+					"promptSha256": "cde04c303c648b51fc04860e10970274e6e4e215e3e822cd5d5def89176e20f5",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 732,
+						"cacheReadInputTokens": 1716,
+						"cacheCreationInputTokens": 974
+					},
+					"costUsd": 0.022783,
+					"latencyMs": 7586,
+					"requestId": "65e1dd17-a645-49a0-a218-4373a140285e",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Te los pones para no temblar cuando sales de noche."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Sóplale un poquito para no quemarte la lengua."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "¿Quiénes te abrazan cuando llegas a la cena?"
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Con esto preparas una sorpresa para poner bajo el árbol."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 732,
+			"cacheReadInputTokens": 1716,
+			"cacheCreationInputTokens": 974
+		},
+		"costUsd": 0.022783,
+		"latencyMs": 7586
+	}
+}

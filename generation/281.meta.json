@@ -1,0 +1,586 @@
+{
+	"id": 281,
+	"createdAt": "2026-12-25T07:22:13.969Z",
+	"runId": "2026-12-25T07-20-59Z-hu4z",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v1",
+			"clues": "v1"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "ca167a75da7ecf6bf804396307cc99f3069f469b3b903c00112f6ad4613b96a5"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "cb1cce09dc88145ec47722aab6134f77ee72b6decb534c9f9a7295e80472ee98"
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 15,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 15,
+				"categoryOriginality": 5,
+				"difficultyProgression": 5,
+				"vocabularyAccessibility": 40
+			},
+			"misdirection": {
+				"nearMiss": 0,
+				"falseGroup": 0,
+				"ambiguous": 0,
+				"reinterpretation": 0,
+				"crossGroup": 0
+			},
+			"acceptance": {
+				"minTotal": 80,
+				"minPerDimension": {
+					"linguisticValidity": 70,
+					"solutionUniqueness": 70,
+					"misdirectionQuality": 60,
+					"vocabularyAccessibility": 85
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"expectedMiss": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"audience": "kids"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 91.8,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 8391,
+			"cacheReadInputTokens": 9943,
+			"cacheCreationInputTokens": 8718
+		},
+		"costUsd": 0.239584,
+		"latencyMs": 73966
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T07:20:59.925Z",
+			"finishedAt": "2026-12-25T07:22:04.740Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "79d02be3c92426322744e8df109b2a6ae80f59fcdea3341a14060ab72167b3b1",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 4927,
+					"cacheReadInputTokens": 3862,
+					"cacheCreationInputTokens": 1777
+				},
+				"costUsd": 0.113536,
+				"latencyMs": 42274,
+				"requestId": "0db94d79-7333-46ea-9abc-d4d18e1e5953",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"🎂",
+					"🚀",
+					"🐞",
+					"🏰",
+					"🌙",
+					"🍒",
+					"🐉",
+					"🎈",
+					"🚒",
+					"🎁",
+					"🪐",
+					"👑",
+					"🦄",
+					"⭐",
+					"🕯",
+					"🍓"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "En una fiesta de cumpleaños",
+						"mechanic": "things found at a birthday party",
+						"words": [
+							"🎂",
+							"🎈",
+							"🎁",
+							"🕯"
+						],
+						"explanation": "En una fiesta de cumpleaños hay pastel, globo, regalo y vela."
+					},
+					{
+						"difficulty": "green",
+						"category": "Están en el espacio",
+						"mechanic": "things found in outer space",
+						"words": [
+							"🌙",
+							"⭐",
+							"🪐",
+							"🚀"
+						],
+						"explanation": "Muy lejos, en el espacio, están la luna, la estrella, el planeta y el cohete."
+					},
+					{
+						"difficulty": "blue",
+						"category": "En los cuentos de hadas",
+						"mechanic": "things that appear in fairy tales",
+						"words": [
+							"🏰",
+							"👑",
+							"🐉",
+							"🦄"
+						],
+						"explanation": "En los cuentos de hadas hay un castillo, una corona, un dragón y un unicornio."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Son de color rojo",
+						"mechanic": "things that share a color the child remembers",
+						"words": [
+							"🍓",
+							"🍒",
+							"🐞",
+							"🚒"
+						],
+						"explanation": "La fresa, la cereza, la catarina y el camión de bomberos son rojos."
+					}
+				],
+				"misdirections": [],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "Cuatro mundos separados: cumpleaños, espacio, cuentos y color rojo. En el grupo morado, los dibujos se reconocen por su forma y el niño recuerda su color. Solo hay tres cosas de comer (pastel, fresa y cereza) y tres animales (dragón, unicornio y catarina), así que no se forma otro grupo de cuatro. Del mes solo se repite la estrella."
+				},
+				"labels": [
+					{
+						"glyph": "🎂",
+						"label": "pastel"
+					},
+					{
+						"glyph": "🎈",
+						"label": "globo"
+					},
+					{
+						"glyph": "🎁",
+						"label": "regalo"
+					},
+					{
+						"glyph": "🕯",
+						"label": "vela"
+					},
+					{
+						"glyph": "🌙",
+						"label": "luna"
+					},
+					{
+						"glyph": "⭐",
+						"label": "estrella"
+					},
+					{
+						"glyph": "🪐",
+						"label": "planeta"
+					},
+					{
+						"glyph": "🚀",
+						"label": "cohete"
+					},
+					{
+						"glyph": "🏰",
+						"label": "castillo"
+					},
+					{
+						"glyph": "👑",
+						"label": "corona"
+					},
+					{
+						"glyph": "🐉",
+						"label": "dragón"
+					},
+					{
+						"glyph": "🦄",
+						"label": "unicornio"
+					},
+					{
+						"glyph": "🍓",
+						"label": "fresa"
+					},
+					{
+						"glyph": "🍒",
+						"label": "cereza"
+					},
+					{
+						"glyph": "🐞",
+						"label": "catarina"
+					},
+					{
+						"glyph": "🚒",
+						"label": "camión de bomberos"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:200:1",
+			"board": [
+				"🏰",
+				"👑",
+				"🎂",
+				"🚀",
+				"🌙",
+				"🐞",
+				"🐉",
+				"🎁",
+				"⭐",
+				"🕯",
+				"🚒",
+				"🎈",
+				"🍒",
+				"🍓",
+				"🪐",
+				"🦄"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1377,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 766
+				},
+				"costUsd": 0.034087,
+				"latencyMs": 11114,
+				"requestId": "b525eb5d-2924-41c6-9832-285d9018bc67",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🎂",
+							"🎁",
+							"🕯",
+							"🎈"
+						],
+						"category": "Fiesta de cumpleaños",
+						"explanation": "Pastel, regalo, vela y globo: elementos típicos de una fiesta de cumpleaños.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🚀",
+							"🌙",
+							"⭐",
+							"🪐"
+						],
+						"category": "El espacio",
+						"explanation": "Cohete, luna, estrella y planeta: cosas que se encuentran en el espacio.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🏰",
+							"👑",
+							"🐉",
+							"🦄"
+						],
+						"category": "Cuentos de hadas",
+						"explanation": "Castillo, corona, dragón y unicornio: elementos típicos de los cuentos de hadas y la fantasía.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"🐞",
+							"🚒",
+							"🍒",
+							"🍓"
+						],
+						"category": "Cosas rojas",
+						"explanation": "Catarina, camión de bomberos, cerezas y fresa: todos son característicamente rojos.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.96,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"🎈",
+							"🐞",
+							"🍒",
+							"🍓"
+						],
+						"apparentCategory": "Cosas rojas",
+						"whyRejected": "El globo se dibuja rojo, pero sin él el cumpleaños se queda con solo tres elementos (pastel, regalo, vela) y ningún otro lo completa bien."
+					},
+					{
+						"words": [
+							"🎂",
+							"🍒",
+							"🍓"
+						],
+						"apparentCategory": "Postres, frutas o cosas dulces",
+						"whyRejected": "Solo hay tres comestibles en el tablero; no existe un cuarto."
+					},
+					{
+						"words": [
+							"🚀",
+							"🚒",
+							"🎈"
+						],
+						"apparentCategory": "Vehículos o medios de transporte",
+						"whyRejected": "Solo hay dos vehículos claros; el globo mostrado es de fiesta, no aerostático."
+					},
+					{
+						"words": [
+							"🐞",
+							"🐉",
+							"🦄"
+						],
+						"apparentCategory": "Animales y criaturas",
+						"whyRejected": "Solo hay tres, y mezcla un insecto real con seres fantásticos."
+					},
+					{
+						"words": [
+							"🌙",
+							"⭐",
+							"🕯"
+						],
+						"apparentCategory": "Cosas que dan luz",
+						"whyRejected": "Falta un cuarto elemento claro, y la luna y la estrella son necesarias en el grupo del espacio."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Tablero limpio y accesible, con partición única. El único cruce real es 🎈, que también es rojo en la mayoría de las plataformas. El grupo de color depende del diseño del emoji, no del nombre. 🐞 varía por región (catarina, mariquita, chinita), sin afectar la solución. La dificultad por grupo es relativa: ninguno es realmente difícil."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "En una fiesta de cumpleaños",
+						"solverCategory": "Fiesta de cumpleaños",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Están en el espacio",
+						"solverCategory": "El espacio",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "En los cuentos de hadas",
+						"solverCategory": "Cuentos de hadas",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Son de color rojo",
+						"solverCategory": "Cosas rojas",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.96,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "264d721de948f1fe5748e91660129df85db68ea5033023bb76cf7d86fc5b336d",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1132,
+					"cacheReadInputTokens": 2311,
+					"cacheCreationInputTokens": 5018
+				},
+				"costUsd": 0.063254,
+				"latencyMs": 11350,
+				"requestId": "57bbd0c6-e465-472c-8844-f8dfb1c847d1",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"unfamiliarEntries": [],
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 95,
+					"misdirectionQuality": 86,
+					"categoryOriginality": 82,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 91
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups. The birthday party, space, fairy tales and red things are separate worlds, and children here say all 16 names themselves. The only real overlap is 🎈, which can also be red, but the party needs it, so it is a fair small surprise. The red group works in one color because 🍓, 🍒, 🐞 and 🚒 are known by their shape and every child remembers them as red. It is rightly the purple group, since the color has to be remembered and not seen. The most detailed drawings at small size are 🐉 and 🚒, but both can still be recognized. Optional polish: the green explanation could be plainer, for example «En el espacio hay luna, estrellas, planetas y cohetes.»"
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 86,
+					"categoryOriginality": 82,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 91
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 91.8,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 7436,
+				"cacheReadInputTokens": 8227,
+				"cacheCreationInputTokens": 7561
+			},
+			"costUsd": 0.210877,
+			"latencyMs": 64738
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v1",
+					"promptSha256": "cde04c303c648b51fc04860e10970274e6e4e215e3e822cd5d5def89176e20f5",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 955,
+						"cacheReadInputTokens": 1716,
+						"cacheCreationInputTokens": 1157
+					},
+					"costUsd": 0.028707,
+					"latencyMs": 9228,
+					"requestId": "13369415-008e-40be-951f-2c7a636d24d1",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "¿Qué ves cuando te cantan Las Mañanitas?"
+					},
+					{
+						"difficulty": "green",
+						"clue": "Un astronauta los puede ver en su viaje."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "¿Qué encuentra una princesa en un reino mágico?"
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Píntalos con el mismo crayón que usas para un jitomate."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 955,
+			"cacheReadInputTokens": 1716,
+			"cacheCreationInputTokens": 1157
+		},
+		"costUsd": 0.028707,
+		"latencyMs": 9228
+	}
+}

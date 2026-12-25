@@ -1,0 +1,522 @@
+{
+	"id": 274,
+	"createdAt": "2026-12-25T07:20:50.277Z",
+	"runId": "2026-12-25T07-20-03Z-pvsi",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v1",
+			"clues": "v1"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "ca167a75da7ecf6bf804396307cc99f3069f469b3b903c00112f6ad4613b96a5"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 15,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 15,
+				"categoryOriginality": 5,
+				"difficultyProgression": 5,
+				"vocabularyAccessibility": 40
+			},
+			"misdirection": {
+				"nearMiss": 0,
+				"falseGroup": 0,
+				"ambiguous": 0,
+				"reinterpretation": 0,
+				"crossGroup": 0
+			},
+			"acceptance": {
+				"minTotal": 80,
+				"minPerDimension": {
+					"linguisticValidity": 70,
+					"solutionUniqueness": 70,
+					"misdirectionQuality": 60,
+					"vocabularyAccessibility": 85
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"expectedMiss": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"audience": "kids"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 94.1,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 5433,
+			"cacheReadInputTokens": 7139,
+			"cacheCreationInputTokens": 8814
+		},
+		"costUsd": 0.180632,
+		"latencyMs": 46992
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T07:20:03.216Z",
+			"finishedAt": "2026-12-25T07:20:40.300Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "79d02be3c92426322744e8df109b2a6ae80f59fcdea3341a14060ab72167b3b1",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2399,
+					"cacheReadInputTokens": 1058,
+					"cacheCreationInputTokens": 3241
+				},
+				"costUsd": 0.074128,
+				"latencyMs": 20046,
+				"requestId": "341840d0-d1f1-4d0f-a175-c9793fc4e979",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Pulpo",
+					"Vaso",
+					"Sol",
+					"Toalla",
+					"Cuchara",
+					"Ballena",
+					"Cubeta",
+					"Horno",
+					"Delfín",
+					"Sandalias",
+					"Plato",
+					"Lava",
+					"Traje de baño",
+					"Tiburón",
+					"Fuego",
+					"Servilleta"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Animales del mar",
+						"mechanic": "concrete category: animals that live in the sea",
+						"words": [
+							"Ballena",
+							"Delfín",
+							"Tiburón",
+							"Pulpo"
+						],
+						"explanation": "Todos estos animales viven en el mar."
+					},
+					{
+						"difficulty": "green",
+						"category": "Lo que pones en la mesa",
+						"mechanic": "shared use: things used to set the table",
+						"words": [
+							"Plato",
+							"Vaso",
+							"Cuchara",
+							"Servilleta"
+						],
+						"explanation": "Pones estas cosas en la mesa antes de comer."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Lo que llevas a la playa",
+						"mechanic": "shared situation: things you pack for the beach",
+						"words": [
+							"Toalla",
+							"Traje de baño",
+							"Sandalias",
+							"Cubeta"
+						],
+						"explanation": "Llevas estas cosas a la playa para nadar, secarte, caminar y jugar con la arena."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Cosas que dan mucho calor",
+						"mechanic": "shared trait: things that give off a lot of heat",
+						"words": [
+							"Sol",
+							"Fuego",
+							"Lava",
+							"Horno"
+						],
+						"explanation": "Todas estas cosas calientan muchísimo."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Lo que llevas a la playa",
+						"words": [
+							"Sol"
+						],
+						"type": "ambiguous",
+						"explanation": "En la playa hay sol, pero el sol no se lleva en la mochila. Va con las cosas que dan mucho calor."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.95,
+					"editorialNotes": "Las 16 palabras son de uso diario para niños de primaria en México. La única entrada que puede hacer dudar es «Sol», por la playa, pero el título pide cosas que uno lleva, y sin «Sol» el grupo del calor queda con tres. «Horno» es de la cocina, pero no se pone en la mesa. «Cubeta» es la de jugar con la arena."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:196:1",
+			"board": [
+				"Sandalias",
+				"Pulpo",
+				"Lava",
+				"Ballena",
+				"Cuchara",
+				"Delfín",
+				"Sol",
+				"Tiburón",
+				"Fuego",
+				"Toalla",
+				"Vaso",
+				"Plato",
+				"Traje de baño",
+				"Servilleta",
+				"Horno",
+				"Cubeta"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1363,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 743
+				},
+				"costUsd": 0.033623,
+				"latencyMs": 10419,
+				"requestId": "b0108fd6-f828-4db2-bb65-06ee80afaa5c",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"PULPO",
+							"BALLENA",
+							"DELFÍN",
+							"TIBURÓN"
+						],
+						"category": "Animales marinos",
+						"explanation": "Los cuatro son animales que viven en el mar.",
+						"confidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"CUCHARA",
+							"VASO",
+							"PLATO",
+							"SERVILLETA"
+						],
+						"category": "Cosas que se ponen en la mesa para comer",
+						"explanation": "Los cuatro son objetos habituales al poner la mesa.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"SANDALIAS",
+							"TOALLA",
+							"TRAJE DE BAÑO",
+							"CUBETA"
+						],
+						"category": "Cosas que se llevan a la playa",
+						"explanation": "Artículos típicos para un día de playa; la cubeta sirve para jugar con la arena.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"LAVA",
+							"SOL",
+							"FUEGO",
+							"HORNO"
+						],
+						"category": "Cosas muy calientes",
+						"explanation": "Los cuatro se caracterizan por su temperatura muy alta.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"SOL",
+							"TOALLA",
+							"SANDALIAS",
+							"TRAJE DE BAÑO"
+						],
+						"apparentCategory": "La playa",
+						"whyRejected": "El sol se asocia con la playa, pero no es algo que se lleve; además, CUBETA quedaría sin grupo y las cosas calientes se reducirían a tres."
+					},
+					{
+						"words": [
+							"CUBETA",
+							"VASO",
+							"PLATO",
+							"CUCHARA"
+						],
+						"apparentCategory": "Recipientes y utensilios",
+						"whyRejected": "La cuchara no es propiamente un recipiente, y SERVILLETA quedaría sin grupo."
+					},
+					{
+						"words": [
+							"LAVA",
+							"CUBETA",
+							"TOALLA"
+						],
+						"apparentCategory": "Lavar o limpiar (LAVA como forma del verbo lavar)",
+						"whyRejected": "No hay una cuarta entrada clara y rompería el grupo de cosas calientes."
+					},
+					{
+						"words": [
+							"HORNO",
+							"PLATO",
+							"CUCHARA",
+							"VASO"
+						],
+						"apparentCategory": "Cosas de la cocina",
+						"whyRejected": "HORNO se necesita con LAVA, SOL y FUEGO, y SERVILLETA no encaja en otro grupo."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Tablero muy directo, con cuatro categorías semánticas y sin juego de palabras. CUBETA es la entrada menos inmediata: es natural en México, aunque en otros países se dice balde o cubo. No encontré otra partición completa defendible."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Animales del mar",
+						"solverCategory": "Animales marinos",
+						"solverConfidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Lo que pones en la mesa",
+						"solverCategory": "Cosas que se ponen en la mesa para comer",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Lo que llevas a la playa",
+						"solverCategory": "Cosas que se llevan a la playa",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Cosas que dan mucho calor",
+						"solverCategory": "Cosas muy calientes",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "264d721de948f1fe5748e91660129df85db68ea5033023bb76cf7d86fc5b336d",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 712,
+					"cacheReadInputTokens": 2311,
+					"cacheCreationInputTokens": 3848
+				},
+				"costUsd": 0.045494,
+				"latencyMs": 6555,
+				"requestId": "a6a40e4c-127e-44d8-ab2a-12776ab91adf",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"unfamiliarEntries": [],
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 95,
+					"solutionUniqueness": 97,
+					"misdirectionQuality": 88,
+					"categoryOriginality": 82,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 95
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups. I checked all 16 entries and children in Mexico use every one of them; «Lava» is familiar from the playground game «el piso es lava». The only entry that seems to fit a second group is «Sol» (beach), and the title «Lo que llevas a la playa» settles it, because nobody packs the sun. «Cubeta» is the least immediate entry, since it is also a cleaning bucket, but no other group can take it and the explanation mentions playing with sand. Optional polish: «Sandalias» could be «Chanclas», which many children say more often for the beach, but it is fine as it is."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 95,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 88,
+					"categoryOriginality": 82,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 95
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 94.1,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 4474,
+				"cacheReadInputTokens": 5423,
+				"cacheCreationInputTokens": 7832
+			},
+			"costUsd": 0.153245,
+			"latencyMs": 37020
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v1",
+					"promptSha256": "cde04c303c648b51fc04860e10970274e6e4e215e3e822cd5d5def89176e20f5",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 959,
+						"cacheReadInputTokens": 1716,
+						"cacheCreationInputTokens": 982
+					},
+					"costUsd": 0.027387,
+					"latencyMs": 9972,
+					"requestId": "38eafc87-86dc-4426-87b1-7087f0f0f6be",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Saben nadar desde que nacen."
+					},
+					{
+						"difficulty": "green",
+						"clue": "¿Qué usas cuando ya está lista la comida?"
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Con esto ya puedes ir a jugar con la arena y las olas."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Si te acercas demasiado, te puedes quemar."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 959,
+			"cacheReadInputTokens": 1716,
+			"cacheCreationInputTokens": 982
+		},
+		"costUsd": 0.027387,
+		"latencyMs": 9972
+	}
+}

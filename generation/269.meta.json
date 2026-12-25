@@ -1,0 +1,571 @@
+{
+	"id": 269,
+	"createdAt": "2026-12-25T07:23:37.998Z",
+	"runId": "2026-12-25T07-22-14Z-3doz",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v1",
+			"clues": "v1"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "ca167a75da7ecf6bf804396307cc99f3069f469b3b903c00112f6ad4613b96a5"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "cb1cce09dc88145ec47722aab6134f77ee72b6decb534c9f9a7295e80472ee98"
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 15,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 15,
+				"categoryOriginality": 5,
+				"difficultyProgression": 5,
+				"vocabularyAccessibility": 40
+			},
+			"misdirection": {
+				"nearMiss": 0,
+				"falseGroup": 0,
+				"ambiguous": 0,
+				"reinterpretation": 0,
+				"crossGroup": 0
+			},
+			"acceptance": {
+				"minTotal": 80,
+				"minPerDimension": {
+					"linguisticValidity": 70,
+					"solutionUniqueness": 70,
+					"misdirectionQuality": 60,
+					"vocabularyAccessibility": 85
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"expectedMiss": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"audience": "kids"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 93.3,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 9562,
+			"cacheReadInputTokens": 9943,
+			"cacheCreationInputTokens": 9064
+		},
+		"costUsd": 0.265772,
+		"latencyMs": 83145
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T07:22:14.683Z",
+			"finishedAt": "2026-12-25T07:23:28.897Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "79d02be3c92426322744e8df109b2a6ae80f59fcdea3341a14060ab72167b3b1",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 5972,
+					"cacheReadInputTokens": 3862,
+					"cacheCreationInputTokens": 2223
+				},
+				"costUsd": 0.138004,
+				"latencyMs": 52139,
+				"requestId": "c51af0ab-0b6c-4f48-a580-d4714ee19dc0",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"🍎",
+					"🛋",
+					"⚽",
+					"🎈",
+					"📺",
+					"🚀",
+					"🥑",
+					"🏀",
+					"🪁",
+					"🏈",
+					"🕰",
+					"🍐",
+					"⚾",
+					"🍋",
+					"🚁",
+					"🖼"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Pelotas y balones",
+						"mechanic": "visible kind: balls for playing outside",
+						"words": [
+							"⚽",
+							"🏀",
+							"🏈",
+							"⚾"
+						],
+						"explanation": "Con el balón de fútbol, el de básquet, el de americano y la pelota de beisbol juegas con tus amigos."
+					},
+					{
+						"difficulty": "green",
+						"category": "Crecen en los árboles",
+						"mechanic": "where they are found: food that grows on trees",
+						"words": [
+							"🍎",
+							"🍐",
+							"🍋",
+							"🥑"
+						],
+						"explanation": "La manzana, la pera, el limón y el aguacate se cortan de un árbol."
+					},
+					{
+						"difficulty": "blue",
+						"category": "En la sala de la casa",
+						"mechanic": "where they are found: living room things",
+						"words": [
+							"🛋",
+							"📺",
+							"🖼",
+							"🕰"
+						],
+						"explanation": "En la sala puede haber un sillón, una tele, un cuadro y un reloj."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Suben muy alto",
+						"mechanic": "what they do: things that rise into the air",
+						"words": [
+							"🎈",
+							"🪁",
+							"🚀",
+							"🚁"
+						],
+						"explanation": "El globo, el papalote, el cohete y el helicóptero suben y suben por el aire."
+					}
+				],
+				"misdirections": [],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "Cuatro mundos separados: pelotas, comida de los árboles, la sala y cosas que suben. Se repiten cuatro pictogramas del mes (balón, globo, cohete y helicóptero), dentro del límite. El papalote también se usa para jugar afuera, pero el grupo amarillo es solo de pelotas y balones, así que no hay confusión. Conviene revisar a 36 píxeles que la pera y el aguacate se distingan bien: el aguacate muestra su hueso."
+				},
+				"labels": [
+					{
+						"glyph": "🍎",
+						"label": "manzana"
+					},
+					{
+						"glyph": "🛋",
+						"label": "sillón"
+					},
+					{
+						"glyph": "⚽",
+						"label": "balón de fútbol"
+					},
+					{
+						"glyph": "🎈",
+						"label": "globo"
+					},
+					{
+						"glyph": "📺",
+						"label": "tele"
+					},
+					{
+						"glyph": "🚀",
+						"label": "cohete"
+					},
+					{
+						"glyph": "🥑",
+						"label": "aguacate"
+					},
+					{
+						"glyph": "🏀",
+						"label": "balón de básquet"
+					},
+					{
+						"glyph": "🪁",
+						"label": "papalote"
+					},
+					{
+						"glyph": "🏈",
+						"label": "balón de americano"
+					},
+					{
+						"glyph": "🕰",
+						"label": "reloj"
+					},
+					{
+						"glyph": "🍐",
+						"label": "pera"
+					},
+					{
+						"glyph": "⚾",
+						"label": "pelota de beisbol"
+					},
+					{
+						"glyph": "🍋",
+						"label": "limón"
+					},
+					{
+						"glyph": "🚁",
+						"label": "helicóptero"
+					},
+					{
+						"glyph": "🖼",
+						"label": "cuadro"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:204:1",
+			"board": [
+				"🥑",
+				"📺",
+				"🪁",
+				"⚽",
+				"🏀",
+				"🛋",
+				"⚾",
+				"🚀",
+				"🖼",
+				"🍐",
+				"🚁",
+				"🕰",
+				"🎈",
+				"🍎",
+				"🏈",
+				"🍋"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1455,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 766
+				},
+				"costUsd": 0.035647,
+				"latencyMs": 11611,
+				"requestId": "9c01df3e-e680-44fa-bfe5-79a3e464a546",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🥑",
+							"🍐",
+							"🍎",
+							"🍋"
+						],
+						"category": "Frutas",
+						"explanation": "Aguacate, pera, manzana y limón son frutas (el aguacate lo es botánicamente).",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"⚽",
+							"🏀",
+							"⚾",
+							"🏈"
+						],
+						"category": "Pelotas y balones deportivos",
+						"explanation": "Balones o pelotas de futbol, basquetbol, beisbol y futbol americano.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🪁",
+							"🚀",
+							"🚁",
+							"🎈"
+						],
+						"category": "Cosas que vuelan",
+						"explanation": "Papalote (cometa), cohete, helicóptero y globo se elevan o vuelan por el aire.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"📺",
+							"🛋",
+							"🖼",
+							"🕰"
+						],
+						"category": "Cosas que hay en una sala",
+						"explanation": "Televisión, sillón o sofá, cuadro y reloj son muebles u objetos típicos de la sala de una casa.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"⚽",
+							"🏀",
+							"🎈",
+							"🪁"
+						],
+						"apparentCategory": "Juguetes infantiles",
+						"whyRejected": "Deja incompletos los balones deportivos y las cosas que vuelan; 🎈 y 🪁 se necesitan con 🚀 y 🚁."
+					},
+					{
+						"words": [
+							"📺",
+							"🛋",
+							"🍋",
+							"⚽"
+						],
+						"apparentCategory": "Nombres terminados en -ón (televisión, sillón, limón, balón)",
+						"whyRejected": "Depende de elegir ciertos nombres (sillón y no sofá), hay más de un balón posible y el resto del tablero no se puede dividir en grupos coherentes."
+					},
+					{
+						"words": [
+							"⚽",
+							"🏀",
+							"⚾",
+							"🍎",
+							"🎈"
+						],
+						"apparentCategory": "Cosas redondas",
+						"whyRejected": "Son más de cuatro candidatos y rompe los grupos de frutas, balones y cosas que vuelan."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Tablero limpio y muy accesible: cuatro categorías semánticas directas, sin grupo de dificultad alta. Los nombres varían por región (papalote/cometa/barrilete, aguacate/palta, sillón/sofá), pero la solución no depende de ellos."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "green",
+						"category": "Crecen en los árboles",
+						"solverCategory": "Frutas",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Pelotas y balones",
+						"solverCategory": "Pelotas y balones deportivos",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Suben muy alto",
+						"solverCategory": "Cosas que vuelan",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "En la sala de la casa",
+						"solverCategory": "Cosas que hay en una sala",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "264d721de948f1fe5748e91660129df85db68ea5033023bb76cf7d86fc5b336d",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1181,
+					"cacheReadInputTokens": 2311,
+					"cacheCreationInputTokens": 4892
+				},
+				"costUsd": 0.063226,
+				"latencyMs": 10296,
+				"requestId": "7f8edd7a-3c72-455a-9863-fea4e193cd66",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"unfamiliarEntries": [],
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 94,
+					"solutionUniqueness": 97,
+					"misdirectionQuality": 93,
+					"categoryOriginality": 80,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 92
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups. The worlds stay apart, each title is one plain rule, and the blind solver found all four groups. Mexican children say all these words: «papalote», «globo», «tele», «sillón», «aguacate».\n\nThe weakest pictures are in «En la sala de la casa», but neither needs replacing:\n- 🖼 («cuadro»): some children may say «foto» or «pintura». It still belongs in the living room under any of those names.\n- 🕰 («reloj»): this is an old-fashioned table clock, but the clock face makes it a «reloj» at once.\n\nCheck at 36 pixels that 🥑 shows its pit clearly, so that it does not look like 🍐. Both are in the same group, so a mix-up would not break the solution.\n\n🪁 and 🎈 are also toys, but no group is about toys and «Pelotas y balones» is strict, so they cause no real confusion."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 94,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 93,
+					"categoryOriginality": 80,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 92
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 93.3,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 8608,
+				"cacheReadInputTokens": 8227,
+				"cacheCreationInputTokens": 7881
+			},
+			"costUsd": 0.236877,
+			"latencyMs": 74046
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v1",
+					"promptSha256": "cde04c303c648b51fc04860e10970274e6e4e215e3e822cd5d5def89176e20f5",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 954,
+						"cacheReadInputTokens": 1716,
+						"cacheCreationInputTokens": 1183
+					},
+					"costUsd": 0.028895,
+					"latencyMs": 9099,
+					"requestId": "2dde32f4-331f-44d8-bfdb-155e0e85f63d",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "¿Qué necesita un equipo para empezar el partido?"
+					},
+					{
+						"difficulty": "green",
+						"clue": "Cuando ya están maduros, te los puedes comer."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "¿Dónde se sientan las visitas a platicar?"
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Si miras hacia las nubes, a lo mejor ves uno."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 954,
+			"cacheReadInputTokens": 1716,
+			"cacheCreationInputTokens": 1183
+		},
+		"costUsd": 0.028895,
+		"latencyMs": 9099
+	}
+}

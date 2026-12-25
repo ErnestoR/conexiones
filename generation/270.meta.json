@@ -1,0 +1,506 @@
+{
+	"id": 270,
+	"createdAt": "2026-12-25T07:22:51.862Z",
+	"runId": "2026-12-25T07-21-58Z-55ec",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v1",
+			"clues": "v1"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "ca167a75da7ecf6bf804396307cc99f3069f469b3b903c00112f6ad4613b96a5"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 15,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 15,
+				"categoryOriginality": 5,
+				"difficultyProgression": 5,
+				"vocabularyAccessibility": 40
+			},
+			"misdirection": {
+				"nearMiss": 0,
+				"falseGroup": 0,
+				"ambiguous": 0,
+				"reinterpretation": 0,
+				"crossGroup": 0
+			},
+			"acceptance": {
+				"minTotal": 80,
+				"minPerDimension": {
+					"linguisticValidity": 70,
+					"solutionUniqueness": 70,
+					"misdirectionQuality": 60,
+					"vocabularyAccessibility": 85
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"expectedMiss": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"audience": "kids"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 93.2,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 6122,
+			"cacheReadInputTokens": 9145,
+			"cacheCreationInputTokens": 7225
+		},
+		"costUsd": 0.182101,
+		"latencyMs": 53082
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T07:21:58.577Z",
+			"finishedAt": "2026-12-25T07:22:41.707Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "79d02be3c92426322744e8df109b2a6ae80f59fcdea3341a14060ab72167b3b1",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2999,
+					"cacheReadInputTokens": 3064,
+					"cacheCreationInputTokens": 1853
+				},
+				"costUsd": 0.075425,
+				"latencyMs": 25215,
+				"requestId": "945ec5c0-7fa1-429c-8120-4d7acf6033b3",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Columpio",
+					"Zanahoria",
+					"Moneda",
+					"Botas",
+					"Lechuga",
+					"Canica",
+					"Tenis",
+					"Resbaladilla",
+					"Dona",
+					"Calcetines",
+					"Sube y baja",
+					"Pepino",
+					"Chanclas",
+					"Pasamanos",
+					"Brócoli",
+					"Botón"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Verduras",
+						"mechanic": "simple category: vegetables",
+						"words": [
+							"Zanahoria",
+							"Lechuga",
+							"Pepino",
+							"Brócoli"
+						],
+						"explanation": "Todas son verduras y te ayudan a crecer fuerte."
+					},
+					{
+						"difficulty": "green",
+						"category": "Lo que te pones en los pies",
+						"mechanic": "things worn on the same body part",
+						"words": [
+							"Calcetines",
+							"Tenis",
+							"Botas",
+							"Chanclas"
+						],
+						"explanation": "Todo esto te lo pones en los pies."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Juegos del parque",
+						"mechanic": "things found in one place: playground equipment",
+						"words": [
+							"Columpio",
+							"Resbaladilla",
+							"Sube y baja",
+							"Pasamanos"
+						],
+						"explanation": "En el parque puedes jugar en todos estos juegos."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Cosas redondas",
+						"mechanic": "shared visible trait: round shape",
+						"words": [
+							"Moneda",
+							"Canica",
+							"Botón",
+							"Dona"
+						],
+						"explanation": "Míralas bien: ¡todas son redondas!"
+					}
+				],
+				"misdirections": [],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.95,
+					"editorialNotes": "Cuatro mundos separados: verduras, pies, parque y forma redonda. La dona se come, pero no es verdura, así que solo cabe en las cosas redondas. Se evitaron el tomate y la cebolla porque también son redondos. No se repite ninguna palabra de los juegos anteriores."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:203:1",
+			"board": [
+				"Dona",
+				"Calcetines",
+				"Botas",
+				"Lechuga",
+				"Sube y baja",
+				"Resbaladilla",
+				"Moneda",
+				"Botón",
+				"Brócoli",
+				"Zanahoria",
+				"Pasamanos",
+				"Tenis",
+				"Columpio",
+				"Canica",
+				"Chanclas",
+				"Pepino"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1415,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 755
+				},
+				"costUsd": 0.034759,
+				"latencyMs": 10884,
+				"requestId": "8ab0f856-b883-4592-a93c-7db5075ff4a9",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"LECHUGA",
+							"BRÓCOLI",
+							"ZANAHORIA",
+							"PEPINO"
+						],
+						"category": "Verduras",
+						"explanation": "Las cuatro son verduras comunes, típicas de una ensalada.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"CALCETINES",
+							"BOTAS",
+							"TENIS",
+							"CHANCLAS"
+						],
+						"category": "Cosas que se ponen en los pies",
+						"explanation": "Prendas o calzado que se usan en los pies.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"SUBE Y BAJA",
+							"RESBALADILLA",
+							"PASAMANOS",
+							"COLUMPIO"
+						],
+						"category": "Juegos del parque infantil",
+						"explanation": "Los cuatro son juegos que se encuentran en un área infantil de parque.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"DONA",
+							"MONEDA",
+							"BOTÓN",
+							"CANICA"
+						],
+						"category": "Cosas redondas",
+						"explanation": "Objetos cuya forma habitual es redonda, sea circular o esférica.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"DONA",
+							"LECHUGA",
+							"BRÓCOLI",
+							"ZANAHORIA",
+							"PEPINO"
+						],
+						"apparentCategory": "Alimentos",
+						"whyRejected": "Son cinco; DONA no es verdura y hace falta para completar las cosas redondas."
+					},
+					{
+						"words": [
+							"BOTÓN",
+							"BOTAS",
+							"CALCETINES",
+							"TENIS"
+						],
+						"apparentCategory": "Ropa y sus partes",
+						"whyRejected": "BOTÓN no se pone en los pies; CHANCLAS completa ese grupo y BOTÓN es redondo."
+					},
+					{
+						"words": [
+							"CANICA",
+							"COLUMPIO",
+							"RESBALADILLA",
+							"SUBE Y BAJA",
+							"PASAMANOS"
+						],
+						"apparentCategory": "Juegos infantiles",
+						"whyRejected": "CANICA es un juguete pequeño, no un juego instalado en el parque."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Tablero muy directo y sin ambigüedad real. CALCETINES no es calzado, por lo que la regla debe ser «se ponen en los pies» y no «calzado». «Cosas redondas» mezcla formas circulares y esféricas (CANICA), pero es aceptable. RESBALADILLA, SUBE Y BAJA y TENIS son usos muy mexicanos; en otros países se dice tobogán o resbaladín, balancín y zapatillas."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Verduras",
+						"solverCategory": "Verduras",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Lo que te pones en los pies",
+						"solverCategory": "Cosas que se ponen en los pies",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Juegos del parque",
+						"solverCategory": "Juegos del parque infantil",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Cosas redondas",
+						"solverCategory": "Cosas redondas",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "264d721de948f1fe5748e91660129df85db68ea5033023bb76cf7d86fc5b336d",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 723,
+					"cacheReadInputTokens": 2311,
+					"cacheCreationInputTokens": 3647
+				},
+				"costUsd": 0.044106,
+				"latencyMs": 6830,
+				"requestId": "785605b5-7616-45aa-a887-7a181bdce015",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"unfamiliarEntries": [],
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 95,
+					"solutionUniqueness": 97,
+					"misdirectionQuality": 88,
+					"categoryOriginality": 80,
+					"difficultyProgression": 91,
+					"vocabularyAccessibility": 93
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups. The words are ones that children in Mexico say at home, at school and in the park, and each title states one plain rule. \"Pasamanos\" is the least common entry, but it is the usual playground name in Mexico and sits clearly with \"Columpio\", \"Resbaladilla\" and \"Sube y baja\". \"Dona\" is the one small surprise: it is food but not a vegetable, so it can only go in \"Cosas redondas\". \"Canica\" is a toy, but not something you find installed in a park, so it does not really compete with \"Juegos del parque\". Leaving out tomato and onion was the right choice, because both are also round. No replacements needed."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 95,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 88,
+					"categoryOriginality": 80,
+					"difficultyProgression": 91,
+					"vocabularyAccessibility": 93
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 93.2,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 5137,
+				"cacheReadInputTokens": 7429,
+				"cacheCreationInputTokens": 6255
+			},
+			"costUsd": 0.15429,
+			"latencyMs": 42929
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v1",
+					"promptSha256": "cde04c303c648b51fc04860e10970274e6e4e215e3e822cd5d5def89176e20f5",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 985,
+						"cacheReadInputTokens": 1716,
+						"cacheCreationInputTokens": 970
+					},
+					"costUsd": 0.027811,
+					"latencyMs": 10153,
+					"requestId": "5f00d0c0-5484-4501-a774-4b594c2c7f4a",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Se siembran en la tierra y llegan a tu plato."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Sin esto, sentirías el piso muy frío."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "¡Aquí esperas tu turno para divertirte al aire libre!"
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Mira su forma: ¿a poco no se parece a la luna llena?"
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 985,
+			"cacheReadInputTokens": 1716,
+			"cacheCreationInputTokens": 970
+		},
+		"costUsd": 0.027811,
+		"latencyMs": 10153
+	}
+}
