@@ -1,0 +1,583 @@
+{
+	"id": 196,
+	"createdAt": "2026-12-25T06:24:40.151Z",
+	"runId": "2026-12-25T06-22-27Z-0j8m",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 15470,
+			"cacheReadInputTokens": 25917,
+			"cacheCreationInputTokens": 4492
+		},
+		"costUsd": 0.350544,
+		"latencyMs": 132845
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T06:22:27.255Z",
+			"finishedAt": "2026-12-25T06:24:25.487Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 11542,
+					"cacheReadInputTokens": 23863,
+					"cacheCreationInputTokens": 0
+				},
+				"costUsd": 0.235621,
+				"latencyMs": 98659,
+				"requestId": "7d842aed-fdef-4f57-8254-4962d39305a2",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Rico",
+					"Retiro",
+					"Magnate",
+					"Náufrago",
+					"Adinerado",
+					"Pacífico",
+					"Saldo",
+					"Vallarta",
+					"Comisión",
+					"Príncipe",
+					"Depósito",
+					"Millonario",
+					"Próspero",
+					"Acaudalado",
+					"Escondido",
+					"Transferencia"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Le sobra el dinero",
+						"mechanic": "Conexión semántica directa (sinónimos)",
+						"words": [
+							"Magnate",
+							"Adinerado",
+							"Millonario",
+							"Acaudalado"
+						],
+						"explanation": "Las cuatro palabras describen a alguien con una gran fortuna. «Rico» y «Próspero» también lo parecen, pero hacen falta en otros grupos."
+					},
+					{
+						"difficulty": "green",
+						"category": "En tu estado de cuenta",
+						"mechanic": "Conexión contextual",
+						"words": [
+							"Retiro",
+							"Saldo",
+							"Comisión",
+							"Transferencia"
+						],
+						"explanation": "Son conceptos que aparecen en el estado de cuenta del banco: lo que sacas, lo que te queda, lo que te cobran y lo que envías o recibes."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Puerto ___",
+						"mechanic": "Completar una expresión con la palabra anterior",
+						"words": [
+							"Rico",
+							"Vallarta",
+							"Príncipe",
+							"Escondido"
+						],
+						"explanation": "Puerto Rico, Puerto Vallarta, Puerto Príncipe (capital de Haití) y Puerto Escondido (Oaxaca)."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Quítales la tilde y dicen lo que hago yo",
+						"mechanic": "Cambio de acento y reinterpretación gramatical",
+						"words": [
+							"Náufrago",
+							"Pacífico",
+							"Depósito",
+							"Próspero"
+						],
+						"explanation": "Sin la tilde se vuelven verbos en primera persona: yo naufrago, yo pacifico, yo deposito, yo prospero."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Mar y playa",
+						"words": [
+							"Pacífico",
+							"Náufrago",
+							"Vallarta"
+						],
+						"type": "near-miss",
+						"explanation": "El océano, el sobreviviente y el destino de playa parecen ir juntos, pero no hay una cuarta palabra marina a la vista. Vallarta completa «Puerto ___» y las otras dos dependen de su tilde."
+					},
+					{
+						"apparentCategory": "Adjetivos para describir un país ideal",
+						"words": [
+							"Rico",
+							"Próspero",
+							"Pacífico"
+						],
+						"type": "near-miss",
+						"explanation": "Un país rico, próspero y pacífico suena a discurso político, pero falta el cuarto adjetivo. Rico va con «Puerto ___» y los otros dos esconden un verbo."
+					},
+					{
+						"apparentCategory": "Gente con mucho dinero",
+						"words": [
+							"Rico",
+							"Próspero",
+							"Millonario",
+							"Adinerado"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro sirven para hablar de alguien con fortuna, pero sin Rico no se completa «Puerto ___» y sin Próspero no se completa el grupo de la tilde."
+					},
+					{
+						"apparentCategory": "Movimientos y datos del banco",
+						"words": [
+							"Depósito",
+							"Retiro",
+							"Saldo",
+							"Transferencia"
+						],
+						"type": "false-group",
+						"explanation": "Depósito es la pareja natural de Retiro, pero si se usa aquí, Comisión se queda sin grupo y falta un verbo escondido."
+					},
+					{
+						"apparentCategory": "Palabras esdrújulas",
+						"words": [
+							"Príncipe",
+							"Pacífico",
+							"Náufrago",
+							"Depósito"
+						],
+						"type": "false-group",
+						"explanation": "Todas llevan la tilde en la antepenúltima sílaba, igual que Próspero. Pero «principe» sin tilde no es un verbo, y Príncipe hace falta en «Puerto ___»."
+					},
+					{
+						"apparentCategory": "Gente con dinero o Puerto ___",
+						"words": [
+							"Rico"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece sinónimo de Millonario, pero es la palabra que completa Puerto Rico."
+					},
+					{
+						"apparentCategory": "Banco o verbo escondido",
+						"words": [
+							"Depósito"
+						],
+						"type": "ambiguous",
+						"explanation": "Cabe en el estado de cuenta, pero sin la tilde se lee «yo deposito»."
+					},
+					{
+						"apparentCategory": "Gente con dinero o verbo escondido",
+						"words": [
+							"Próspero"
+						],
+						"type": "ambiguous",
+						"explanation": "Describe a quien le va bien económicamente, pero sin la tilde se lee «yo prospero»."
+					},
+					{
+						"apparentCategory": "Palabra esdrújula o Puerto ___",
+						"words": [
+							"Príncipe"
+						],
+						"type": "ambiguous",
+						"explanation": "Comparte la acentuación del grupo morado y también sugiere riqueza, pero completa Puerto Príncipe."
+					},
+					{
+						"apparentCategory": "Banco o verbo en primera persona",
+						"words": [
+							"Retiro"
+						],
+						"type": "ambiguous",
+						"explanation": "También puede leerse como «yo retiro», pero no tiene tilde que quitar. Su lugar es el estado de cuenta."
+					},
+					{
+						"apparentCategory": "Un océano",
+						"words": [
+							"Pacífico"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece un océano o un adjetivo, pero hay que leerlo sin la tilde: «yo pacifico», del verbo pacificar."
+					},
+					{
+						"apparentCategory": "Un personaje en una isla desierta",
+						"words": [
+							"Náufrago"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece una persona, pero sin la tilde es una acción: «yo naufrago»."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "Los grupos amarillo y verde comparten a propósito el tema del dinero, y tres palabras de otros grupos (Rico, Próspero y Depósito) refuerzan la trampa. «Puerto ___» solo admite cuatro entradas, así que Rico y Príncipe quedan fijos. En el grupo morado, la regla exige tener tilde y que al quitarla resulte un verbo en primera persona: Retiro y Saldo quedan fuera porque no llevan tilde, y Príncipe y Comisión porque sin ella no forman verbo. Se evitó «Préstamo» en el grupo verde porque, al ser esdrújula, podía intercambiarse con Depósito y abrir una segunda solución. Se reutilizan solo dos palabras de rompecabezas anteriores: Rico y Príncipe."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:196:1",
+			"board": [
+				"Príncipe",
+				"Acaudalado",
+				"Depósito",
+				"Magnate",
+				"Comisión",
+				"Adinerado",
+				"Náufrago",
+				"Millonario",
+				"Pacífico",
+				"Rico",
+				"Saldo",
+				"Retiro",
+				"Vallarta",
+				"Transferencia",
+				"Próspero",
+				"Escondido"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2430,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 767
+				},
+				"costUsd": 0.055155,
+				"latencyMs": 19524,
+				"requestId": "722be2c2-a2b5-4dc6-a8e6-a9b6c32c8635",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"ACAUDALADO",
+							"MAGNATE",
+							"ADINERADO",
+							"MILLONARIO"
+						],
+						"category": "Persona con mucho dinero",
+						"explanation": "Los cuatro términos designan o describen a alguien de gran fortuna.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"COMISIÓN",
+							"SALDO",
+							"RETIRO",
+							"TRANSFERENCIA"
+						],
+						"category": "Términos bancarios",
+						"explanation": "Conceptos habituales en una cuenta de banco o un cajero automático.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"PRÍNCIPE",
+							"RICO",
+							"VALLARTA",
+							"ESCONDIDO"
+						],
+						"category": "Puerto ___",
+						"explanation": "Completan topónimos: Puerto Príncipe, Puerto Rico, Puerto Vallarta y Puerto Escondido.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"DEPÓSITO",
+							"NÁUFRAGO",
+							"PACÍFICO",
+							"PRÓSPERO"
+						],
+						"category": "Palabras esdrújulas",
+						"explanation": "Las cuatro llevan el acento en la antepenúltima sílaba: de-PÓ-si-to, NÁU-fra-go, pa-CÍ-fi-co, PRÓS-pe-ro.",
+						"confidence": 0.93,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.95,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"ACAUDALADO",
+							"ADINERADO",
+							"MILLONARIO",
+							"MAGNATE",
+							"RICO",
+							"PRÓSPERO"
+						],
+						"apparentCategory": "Personas con dinero",
+						"whyRejected": "Hay seis candidatos. RICO es necesario para completar Puerto ___ y PRÓSPERO para las esdrújulas."
+					},
+					{
+						"words": [
+							"DEPÓSITO",
+							"COMISIÓN",
+							"SALDO",
+							"RETIRO",
+							"TRANSFERENCIA"
+						],
+						"apparentCategory": "Términos bancarios",
+						"whyRejected": "Hay cinco candidatos. DEPÓSITO es el único esdrújulo y se necesita en ese grupo."
+					},
+					{
+						"words": [
+							"PRÍNCIPE",
+							"DEPÓSITO",
+							"NÁUFRAGO",
+							"PACÍFICO",
+							"PRÓSPERO"
+						],
+						"apparentCategory": "Palabras esdrújulas",
+						"whyRejected": "PRÍNCIPE también es esdrújula, pero Puerto ___ solo tiene cuatro candidatos claros y lo necesita."
+					},
+					{
+						"words": [
+							"NÁUFRAGO",
+							"PACÍFICO",
+							"VALLARTA",
+							"ESCONDIDO"
+						],
+						"apparentCategory": "Mar, costa y playas",
+						"whyRejected": "Es una asociación temática vaga, sin regla precisa, y deja incompleto el grupo Puerto ___."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "La partición parece única: VALLARTA y ESCONDIDO fijan Puerto ___ con PRÍNCIPE y RICO; NÁUFRAGO y PACÍFICO fijan las esdrújulas con DEPÓSITO y PRÓSPERO. Detalles menores: MAGNATE es sustantivo y los otros tres del grupo funcionan sobre todo como adjetivos; PRÍNCIPE también cumple la regla de las esdrújulas, pero no genera otra solución. Las tildes visibles pueden delatar el grupo de esdrújulas."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Le sobra el dinero",
+						"solverCategory": "Persona con mucho dinero",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "En tu estado de cuenta",
+						"solverCategory": "Términos bancarios",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Puerto ___",
+						"solverCategory": "Puerto ___",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Quítales la tilde y dicen lo que hago yo",
+						"solverCategory": "Palabras esdrújulas",
+						"solverConfidence": 0.93,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.95,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 13972,
+				"cacheReadInputTokens": 25917,
+				"cacheCreationInputTokens": 767
+			},
+			"costUsd": 0.290776,
+			"latencyMs": 118183
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1498,
+						"cacheReadInputTokens": 0,
+						"cacheCreationInputTokens": 3725
+					},
+					"costUsd": 0.059768,
+					"latencyMs": 14662,
+					"requestId": "55c7d065-f77a-4f2f-9e14-59b98693a5f5",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Se dice de quien nunca pregunta cuánto cuesta, pero no de un postre."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Aparecen cuando revisas en qué se te fue la quincena."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "A cada nombre le falta delante el lugar donde descansan los barcos."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Sin esa rayita que llevan encima, suenan a alguien hablando de sí mismo."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1498,
+			"cacheReadInputTokens": 0,
+			"cacheCreationInputTokens": 3725
+		},
+		"costUsd": 0.059768,
+		"latencyMs": 14662
+	}
+}
