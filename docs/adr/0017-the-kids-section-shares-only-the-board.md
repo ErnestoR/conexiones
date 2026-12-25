@@ -1,6 +1,6 @@
 # 17. The kids section shares only the board
 
-2026-12-25
+2026-12-25 · [PR 45](https://github.com/ErnestoR/conexiones/pull/45)
 
 ## Decision
 
