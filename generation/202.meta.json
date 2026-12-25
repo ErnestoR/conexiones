@@ -1,0 +1,581 @@
+{
+	"id": 202,
+	"createdAt": "2026-12-25T06:50:34.993Z",
+	"runId": "2026-12-25T06-48-44Z-gxn3",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 12648,
+			"cacheReadInputTokens": 8075,
+			"cacheCreationInputTokens": 28775
+		},
+		"costUsd": 0.484799,
+		"latencyMs": 110246
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T06:48:44.686Z",
+			"finishedAt": "2026-12-25T06:50:23.311Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 9727,
+					"cacheReadInputTokens": 3574,
+					"cacheCreationInputTokens": 26755
+				},
+				"costUsd": 0.409303,
+				"latencyMs": 85108,
+				"requestId": "641bd28e-4809-47ae-9564-88a60bc7aa45",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Siniestro",
+					"Prima",
+					"Garantía",
+					"Lúgubre",
+					"Gris",
+					"Hastío",
+					"Macabro",
+					"Póliza",
+					"Desmadre",
+					"Tenebroso",
+					"Cobertura",
+					"Oscura",
+					"Espeluznante",
+					"Deducible",
+					"Pendiente",
+					"Oprima"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Describen algo que da miedo",
+						"mechanic": "Conexión semántica: adjetivos de sentido cercano",
+						"words": [
+							"Lúgubre",
+							"Macabro",
+							"Tenebroso",
+							"Espeluznante"
+						],
+						"explanation": "Los cuatro son adjetivos para algo que inquieta o asusta, como una casa embrujada o un relato de terror."
+					},
+					{
+						"difficulty": "green",
+						"category": "Vocabulario de los seguros",
+						"mechanic": "Campo temático con significados secundarios",
+						"words": [
+							"Póliza",
+							"Cobertura",
+							"Deducible",
+							"Siniestro"
+						],
+						"explanation": "La póliza es el contrato, la cobertura es lo que protege, el deducible es la parte que pagas tú y el siniestro es el choque, robo o daño que reportas."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Materia ___",
+						"mechanic": "Completar una expresión con la palabra anterior",
+						"words": [
+							"Prima",
+							"Gris",
+							"Oscura",
+							"Pendiente"
+						],
+						"explanation": "Materia prima (la de las fábricas), materia gris (la del cerebro), materia oscura (la del universo) y materia pendiente (lo que falta por resolver)."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Terminan con un pariente",
+						"mechanic": "Palabras que terminan con otra palabra",
+						"words": [
+							"Garantía",
+							"Hastío",
+							"Desmadre",
+							"Oprima"
+						],
+						"explanation": "Al final de cada palabra aparece un familiar: garanTÍA, hasTÍO, desMADRE y oPRIMA."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Lo que te protege al contratar o comprar algo",
+						"words": [
+							"Póliza",
+							"Cobertura",
+							"Garantía"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres suenan a letra chiquita de un contrato, pero Garantía se necesita por su final: TÍA."
+					},
+					{
+						"apparentCategory": "Desánimo y melancolía",
+						"words": [
+							"Hastío",
+							"Gris",
+							"Lúgubre"
+						],
+						"type": "near-miss",
+						"explanation": "Comparten un tono triste y apagado, pero no hay una cuarta palabra clara y cada una pertenece a un grupo distinto."
+					},
+					{
+						"apparentCategory": "Vocabulario de los seguros",
+						"words": [
+							"Póliza",
+							"Cobertura",
+							"Deducible",
+							"Prima"
+						],
+						"type": "false-group",
+						"explanation": "La prima es lo que se paga por un seguro, así que el cuarteto es defendible. Sin embargo, deja a «Materia ___» con solo tres palabras y a Siniestro sin lugar."
+					},
+					{
+						"apparentCategory": "Describen algo que da miedo",
+						"words": [
+							"Lúgubre",
+							"Macabro",
+							"Tenebroso",
+							"Siniestro"
+						],
+						"type": "false-group",
+						"explanation": "Siniestro también es un adjetivo de terror, pero usarlo aquí deja fuera a Espeluznante, que no cabe en ningún otro grupo."
+					},
+					{
+						"apparentCategory": "Adjetivo de terror o término de seguros",
+						"words": [
+							"Siniestro"
+						],
+						"type": "ambiguous",
+						"explanation": "Como adjetivo significa malvado o inquietante; como sustantivo es el accidente o daño que cubre la aseguradora."
+					},
+					{
+						"apparentCategory": "Familiar, pago del seguro o materia prima",
+						"words": [
+							"Prima"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser la hija de tus tíos, el costo de un seguro o el complemento de «materia». Solo la última lectura permite completar el tablero."
+					},
+					{
+						"apparentCategory": "Ambiente tenebroso o materia oscura",
+						"words": [
+							"Oscura"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece ir con los adjetivos de miedo, pero completa «materia oscura»."
+					},
+					{
+						"apparentCategory": "Término de contrato o palabra con un pariente al final",
+						"words": [
+							"Garantía"
+						],
+						"type": "ambiguous",
+						"explanation": "Por su significado se acerca a los seguros; por su escritura termina en TÍA."
+					},
+					{
+						"apparentCategory": "Color, estado de ánimo o materia gris",
+						"words": [
+							"Gris"
+						],
+						"type": "ambiguous",
+						"explanation": "Sugiere un color o un día triste, pero aquí completa «materia gris»."
+					},
+					{
+						"apparentCategory": "Instrucción de un menú telefónico",
+						"words": [
+							"Oprima"
+						],
+						"type": "reinterpretation",
+						"explanation": "Hace pensar en «oprima uno», pero hay que leerla por su final: PRIMA."
+					},
+					{
+						"apparentCategory": "Aburrimiento o fastidio",
+						"words": [
+							"Hastío"
+						],
+						"type": "reinterpretation",
+						"explanation": "Deja de ser una emoción cuando se descubre el TÍO con el que termina."
+					},
+					{
+						"apparentCategory": "Papeleo sin terminar",
+						"words": [
+							"Pendiente",
+							"Póliza",
+							"Garantía"
+						],
+						"type": "red-herring",
+						"explanation": "Pendiente parece hablar de un trámite atrasado junto a dos documentos, pero las tres palabras van en grupos diferentes."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "El tablero gira en torno a tres cruces: Siniestro entre el miedo y los seguros, Prima entre los seguros, la familia y la materia, y Garantía entre los contratos y los parientes. «Materia ___» solo admite Prima, Gris, Oscura y Pendiente, por lo que Prima queda fija en ese grupo. Sin ella, el grupo morado solo se completa con Garantía, Hastío, Desmadre y Oprima. Los seguros necesitan entonces a Siniestro, y el amarillo queda con sus cuatro adjetivos. Prima funciona como señuelo y también como pista justa para descubrir OPRIMA. La única palabra repetida de puzzles anteriores es Gris."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:202:1",
+			"board": [
+				"Garantía",
+				"Gris",
+				"Oscura",
+				"Cobertura",
+				"Desmadre",
+				"Oprima",
+				"Macabro",
+				"Pendiente",
+				"Lúgubre",
+				"Póliza",
+				"Siniestro",
+				"Tenebroso",
+				"Espeluznante",
+				"Deducible",
+				"Hastío",
+				"Prima"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1762,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 761
+				},
+				"costUsd": 0.041747,
+				"latencyMs": 13457,
+				"requestId": "ea6b2cf6-b655-40ba-bc82-f7eac3e92b12",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"MACABRO",
+							"LÚGUBRE",
+							"TENEBROSO",
+							"ESPELUZNANTE"
+						],
+						"category": "Que da miedo o escalofríos",
+						"explanation": "Adjetivos que describen algo sombrío o aterrador.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"COBERTURA",
+							"PÓLIZA",
+							"DEDUCIBLE",
+							"SINIESTRO"
+						],
+						"category": "Términos de seguros",
+						"explanation": "Vocabulario básico de un contrato de seguro; SINIESTRO es aquí el sustantivo (accidente o daño cubierto).",
+						"confidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"GRIS",
+							"OSCURA",
+							"PENDIENTE",
+							"PRIMA"
+						],
+						"category": "Materia ___",
+						"explanation": "Materia gris, materia oscura, materia pendiente y materia prima.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"GARANTÍA",
+							"DESMADRE",
+							"OPRIMA",
+							"HASTÍO"
+						],
+						"category": "Terminan en un familiar",
+						"explanation": "garanTÍA, desMADRE, oPRIMA y hasTÍO terminan con un miembro de la familia.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"COBERTURA",
+							"PÓLIZA",
+							"DEDUCIBLE",
+							"PRIMA",
+							"SINIESTRO",
+							"GARANTÍA"
+						],
+						"apparentCategory": "Términos de seguros",
+						"whyRejected": "Hay seis candidatos: PRIMA es necesaria para «Materia ___» y GARANTÍA para los familiares ocultos, lo que deja exactamente cuatro."
+					},
+					{
+						"words": [
+							"MACABRO",
+							"LÚGUBRE",
+							"TENEBROSO",
+							"ESPELUZNANTE",
+							"SINIESTRO"
+						],
+						"apparentCategory": "Que da miedo",
+						"whyRejected": "Son cinco candidatos; SINIESTRO es el único que también funciona como término de seguros, donde hace falta."
+					},
+					{
+						"words": [
+							"GRIS",
+							"OSCURA",
+							"LÚGUBRE",
+							"TENEBROSO"
+						],
+						"apparentCategory": "Sombrío o con poca luz",
+						"whyRejected": "GRIS y OSCURA son necesarias para «Materia ___»; además, el femenino OSCURA no concuerda con los adjetivos masculinos."
+					},
+					{
+						"words": [
+							"PRIMA",
+							"OPRIMA",
+							"DESMADRE",
+							"HASTÍO"
+						],
+						"apparentCategory": "Contienen un familiar",
+						"whyRejected": "PRIMA es el familiar completo, no uno oculto, y hace falta en «Materia ___»; GARANTÍA (TÍA) completa el grupo."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Partición única según mi análisis. OSCURA, en femenino, delata un poco el grupo «Materia ___». DESMADRE es coloquial, pero muy conocida en México. «Materia pendiente» es más idiomática en sentido figurado, aunque se entiende en toda Latinoamérica."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Describen algo que da miedo",
+						"solverCategory": "Que da miedo o escalofríos",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Vocabulario de los seguros",
+						"solverCategory": "Términos de seguros",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Materia ___",
+						"solverCategory": "Materia ___",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Terminan con un pariente",
+						"solverCategory": "Terminan en un familiar",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 11489,
+				"cacheReadInputTokens": 5628,
+				"cacheCreationInputTokens": 27516
+			},
+			"costUsd": 0.45105,
+			"latencyMs": 98565
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1159,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1259
+					},
+					"costUsd": 0.033749,
+					"latencyMs": 11681,
+					"requestId": "5970684b-57f0-4cdf-ab1d-ddf8b0c95209",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Cualquiera le queda bien a un cuento de fantasmas a medianoche."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Las vas a oír por teléfono si un día te chocan el coche."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Les falta delante una palabra que en la escuela se aprueba o se reprueba."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Al final de cada una se asoma alguien que ves en la cena de Navidad."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1159,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1259
+		},
+		"costUsd": 0.033749,
+		"latencyMs": 11681
+	}
+}
