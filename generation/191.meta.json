@@ -1,0 +1,707 @@
+{
+	"id": 191,
+	"createdAt": "2026-12-25T01:29:08.050Z",
+	"runId": "2026-12-25T01-23-00Z-n7kw",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v2",
+			"promptSha256": "72f53423a80fa3f3d64e17d6adb317f3782619c694e935c7ca924d82bab77fc2"
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 88.1,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 40515,
+			"cacheReadInputTokens": 12125,
+			"cacheCreationInputTokens": 22762
+		},
+		"costUsd": 0.994853,
+		"latencyMs": 367927
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T01:23:00.062Z",
+			"finishedAt": "2026-12-25T01:28:54.633Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 36079,
+					"cacheReadInputTokens": 5456,
+					"cacheCreationInputTokens": 13520
+				},
+				"costUsd": 0.830839,
+				"latencyMs": 328588,
+				"requestId": "2267c019-7f14-4603-a40c-b1dff8011740",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"🛰",
+					"🛒",
+					"🧵",
+					"📰",
+					"🎠",
+					"🏝",
+					"📣",
+					"🧾",
+					"📱",
+					"💳",
+					"🧱",
+					"🔥",
+					"🏷",
+					"🌺",
+					"📺",
+					"🛍"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Cuando vas de compras",
+						"mechanic": "Categoría visual y semántica",
+						"words": [
+							"🛒",
+							"🛍",
+							"💳",
+							"🧾"
+						],
+						"explanation": "El carrito que empujas, las compras en sus bolsas, la tarjeta con la que pagas y el ticket que te dan al final."
+					},
+					{
+						"difficulty": "green",
+						"category": "Sirven para dar una noticia",
+						"mechanic": "Función compartida",
+						"words": [
+							"📰",
+							"📺",
+							"📱",
+							"📣"
+						],
+						"explanation": "Una noticia se puede dar en el periódico, en la televisión, por el celular o a gritos con un megáfono."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Otro significado en las redes sociales",
+						"mechanic": "Doble significado de los nombres",
+						"words": [
+							"🧵",
+							"🎠",
+							"🧱",
+							"🏷"
+						],
+						"explanation": "En redes, un hilo es una serie de mensajes encadenados; un carrusel, una publicación con varias fotos; el muro (la pared de ladrillos), donde te escriben en Facebook; y una etiqueta, la que te ponen en una foto."
+					},
+					{
+						"difficulty": "purple",
+						"category": "___ artificial(es)",
+						"mechanic": "Completar la expresión",
+						"words": [
+							"🛰",
+							"🔥",
+							"🌺",
+							"🏝"
+						],
+						"explanation": "Satélite artificial, fuegos artificiales, flor artificial e isla artificial, como las de Dubái."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Cosas de papel",
+						"words": [
+							"📰",
+							"🧾",
+							"🏷",
+							"🛍"
+						],
+						"type": "false-group",
+						"explanation": "El periódico, el ticket, la etiqueta y las bolsas de compras suelen ser de papel, pero pertenecen a tres grupos distintos; juntarlos deja incompletos los demás."
+					},
+					{
+						"apparentCategory": "En la tienda",
+						"words": [
+							"🏷",
+							"🛍",
+							"💳",
+							"🧾"
+						],
+						"type": "false-group",
+						"explanation": "La etiqueta con el precio parece parte de las compras, pero si se va con ellas, el carrito se queda sin grupo y a las redes sociales les falta una pieza."
+					},
+					{
+						"apparentCategory": "Necesitan señal",
+						"words": [
+							"🛰",
+							"📱",
+							"📺"
+						],
+						"type": "near-miss",
+						"explanation": "El satélite, el celular y la televisión dependen de una señal, pero no hay antena ni radio que complete el cuarteto. El satélite va con «artificial»."
+					},
+					{
+						"apparentCategory": "Cosas de la naturaleza",
+						"words": [
+							"🌺",
+							"🏝",
+							"🔥"
+						],
+						"type": "near-miss",
+						"explanation": "La flor, la isla y el fuego parecen naturales y falta un cuarto elemento. La ironía es que lo que comparten es la palabra «artificial»."
+					},
+					{
+						"apparentCategory": "Compras o redes sociales",
+						"words": [
+							"🏷"
+						],
+						"type": "ambiguous",
+						"explanation": "La etiqueta puede ser la del precio en la tienda o la que te ponen en una foto."
+					},
+					{
+						"apparentCategory": "Comunicaciones o ___ artificial",
+						"words": [
+							"🛰"
+						],
+						"type": "ambiguous",
+						"explanation": "El satélite transmite señales, como los medios que dan noticias, pero completa «satélite artificial»."
+					},
+					{
+						"apparentCategory": "Dar noticias o redes sociales",
+						"words": [
+							"📱"
+						],
+						"type": "ambiguous",
+						"explanation": "El celular hace pensar en las redes sociales, pero ese grupo pide nombres con otro significado; aquí es un medio para dar noticias."
+					},
+					{
+						"apparentCategory": "Compras o cosas de papel",
+						"words": [
+							"🧾"
+						],
+						"type": "ambiguous",
+						"explanation": "El ticket se parece al periódico por ser un papel impreso, pero lo recibes al pagar."
+					},
+					{
+						"apparentCategory": "Un juego mecánico",
+						"words": [
+							"🎠"
+						],
+						"type": "reinterpretation",
+						"explanation": "El carrusel no se lee como juego de feria, sino como la publicación de varias fotos que vas deslizando."
+					},
+					{
+						"apparentCategory": "Fuego de verdad",
+						"words": [
+							"🔥"
+						],
+						"type": "reinterpretation",
+						"explanation": "El fuego deja de ser una llama al completar la expresión «fuegos artificiales»."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.86,
+					"editorialNotes": "La etiqueta cabe en las compras y el satélite se acerca a los medios, pero moverlos deja incompletos los grupos azul y morado, que no tienen reemplazo. El azul funciona por doble significado y el morado por expresión; no hay trucos de letras. 🧱 puede leerse como ladrillos, pared o muro, y la explicación lo aclara. Solo se repiten dos pictogramas del mes: 🧵 y 🔥."
+				},
+				"labels": [
+					{
+						"glyph": "🛰",
+						"label": "satélite"
+					},
+					{
+						"glyph": "🛒",
+						"label": "carrito"
+					},
+					{
+						"glyph": "🧵",
+						"label": "hilo"
+					},
+					{
+						"glyph": "📰",
+						"label": "periódico"
+					},
+					{
+						"glyph": "🎠",
+						"label": "carrusel"
+					},
+					{
+						"glyph": "🏝",
+						"label": "isla"
+					},
+					{
+						"glyph": "📣",
+						"label": "megáfono"
+					},
+					{
+						"glyph": "🧾",
+						"label": "ticket"
+					},
+					{
+						"glyph": "📱",
+						"label": "celular"
+					},
+					{
+						"glyph": "💳",
+						"label": "tarjeta"
+					},
+					{
+						"glyph": "🧱",
+						"label": "muro"
+					},
+					{
+						"glyph": "🔥",
+						"label": "fuego"
+					},
+					{
+						"glyph": "🏷",
+						"label": "etiqueta"
+					},
+					{
+						"glyph": "🌺",
+						"label": "flor"
+					},
+					{
+						"glyph": "📺",
+						"label": "televisión"
+					},
+					{
+						"glyph": "🛍",
+						"label": "compras"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:191:1",
+			"board": [
+				"💳",
+				"📰",
+				"📱",
+				"🧱",
+				"🔥",
+				"🧵",
+				"🛰",
+				"🛒",
+				"🌺",
+				"📺",
+				"🛍",
+				"🧾",
+				"🏷",
+				"🏝",
+				"🎠",
+				"📣"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2012,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 762
+				},
+				"costUsd": 0.046755,
+				"latencyMs": 15879,
+				"requestId": "2f56cf35-0e41-4f09-bb7e-5260301f34ae",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"💳",
+							"🛒",
+							"🛍",
+							"🧾"
+						],
+						"category": "Ir de compras",
+						"explanation": "Tarjeta, carrito, bolsas y recibo: elementos presentes al hacer una compra.",
+						"confidence": 0.94,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"📰",
+							"📱",
+							"📺",
+							"📣"
+						],
+						"category": "Medios para difundir información o publicidad",
+						"explanation": "Periódico, celular, televisión y megáfono: canales o instrumentos con los que se transmite un mensaje.",
+						"confidence": 0.9,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🧱",
+							"🧵",
+							"🎠",
+							"🏷"
+						],
+						"category": "Términos de redes sociales",
+						"explanation": "Muro (Facebook), hilo (X/Threads), carrusel (Instagram) y etiqueta (hashtag o mención): los nombres tienen un segundo sentido en redes.",
+						"confidence": 0.94,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"🔥",
+							"🛰",
+							"🌺",
+							"🏝"
+						],
+						"category": "___ artificial",
+						"explanation": "Fuego(s) artificial(es), satélite artificial, flor artificial e isla artificial.",
+						"confidence": 0.92,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.93,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"💳",
+							"🛒",
+							"🛍",
+							"🧾",
+							"🏷"
+						],
+						"apparentCategory": "Compras",
+						"whyRejected": "Hay cinco candidatos; la etiqueta (de precio) se necesita como cuarto término de redes sociales junto a muro, hilo y carrusel."
+					},
+					{
+						"words": [
+							"📰",
+							"📱",
+							"📺",
+							"🛰"
+						],
+						"apparentCategory": "Medios y telecomunicaciones",
+						"whyRejected": "El satélite se necesita para completar '___ artificial'; si se queda aquí, el megáfono no tiene otro grupo."
+					},
+					{
+						"words": [
+							"🌺",
+							"🏝",
+							"🔥"
+						],
+						"apparentCategory": "Hawái / vacaciones tropicales",
+						"whyRejected": "Solo hay tres candidatos y ninguna cuarta entrada clara; los tres se combinan con 'artificial'."
+					},
+					{
+						"words": [
+							"📱",
+							"🧵",
+							"🏷",
+							"🔥"
+						],
+						"apparentCategory": "Redes sociales y contenido viral",
+						"whyRejected": "El celular es un dispositivo y el fuego una reacción, no nombres de funciones o formatos; además, muro y carrusel quedarían sin grupo."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "🧱",
+						"reason": "El pictograma se lee primero como 'ladrillo' o 'ladrillos'; el grupo exige leerlo como 'muro'."
+					},
+					{
+						"word": "🌺",
+						"reason": "Puede nombrarse 'hibisco' o 'jamaica'; el grupo exige el nombre genérico 'flor'."
+					}
+				],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"🔥"
+						],
+						"reason": "La expresión habitual es plural, 'fuegos artificiales', mientras que el pictograma sugiere 'fuego' en singular. Es un desajuste menor."
+					}
+				],
+				"invalidCategories": [],
+				"notes": "La categoría de medios es algo laxa: el megáfono es un instrumento de amplificación y el celular un dispositivo, no medios de comunicación en sentido estricto. La partición parece única, porque la etiqueta y el satélite resuelven los traslapes."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Cuando vas de compras",
+						"solverCategory": "Ir de compras",
+						"solverConfidence": 0.94,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Sirven para dar una noticia",
+						"solverCategory": "Medios para difundir información o publicidad",
+						"solverConfidence": 0.9,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Otro significado en las redes sociales",
+						"solverCategory": "Términos de redes sociales",
+						"solverConfidence": 0.94,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "___ artificial(es)",
+						"solverCategory": "___ artificial",
+						"solverConfidence": 0.92,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "purple",
+						"words": [
+							"🔥"
+						],
+						"reason": "La expresión habitual es plural, 'fuegos artificiales', mientras que el pictograma sugiere 'fuego' en singular. Es un desajuste menor."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "blue",
+						"words": [
+							"🧱"
+						],
+						"reason": "El pictograma se lee primero como 'ladrillo' o 'ladrillos'; el grupo exige leerlo como 'muro'."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"🌺"
+						],
+						"reason": "Puede nombrarse 'hibisco' o 'jamaica'; el grupo exige el nombre genérico 'flor'."
+					}
+				],
+				"solverConfidence": 0.93,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1129,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 7086
+				},
+				"costUsd": 0.07971,
+				"latencyMs": 10045,
+				"requestId": "6e5c8837-035c-4e74-9000-a62e31c4d5c9",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 88,
+					"solutionUniqueness": 94,
+					"misdirectionQuality": 80,
+					"categoryOriginality": 82,
+					"difficultyProgression": 86,
+					"vocabularyAccessibility": 92
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Strong medium pictogram puzzle; all four groups can stay. The blind solver found the intended partition and no alternative, and I find none either: 🏷 also fits shopping and 🛰 also fits media, but moving either one leaves blue or purple without a fourth member.\n\n- Yellow: keep. It is clear and accessible, and 🏷 makes a fair fifth candidate.\n- Green: keep. \"Sirven para dar una noticia\" is a little loose, since 📣 and 📱 are instruments rather than news media, but the function-based wording covers all four. If revised, \"Sirven para difundir un mensaje\" would fit 📣 more naturally, though it would also bring 🛰 closer.\n- Blue: keep. hilo, carrusel, muro and etiqueta are all real, familiar social media meanings. The weak point is 🧱, which reads first as \"ladrillos\" and only then as \"muro\". The other three carry the pattern, and the explanation already mentions \"pared de ladrillos\", so this is not a defect.\n- Purple: keep. \"satélite artificial\", \"flor artificial\", \"isla artificial\" and \"fuegos artificiales\" are all natural. Only 🔥 needs the plural, and the category title \"___ artificial(es)\" signals that openly, so it is a minor blemish. 🌺 as \"flor\" is the obvious generic name.\n\nMisdirection meets the tier: the false groups 🏷 🛍 💳 🧾 (tienda) and 📰 🧾 🏷 🛍 (papel), plus the near-miss trios 🛰 📱 📺 and 🌺 🏝 🔥. One limitation is that the nature trio sits entirely inside purple, so it leads players toward the answer instead of away from it. An optional improvement is a decoy that pulls one purple glyph toward another group. No replacement is required."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 88,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 80,
+					"categoryOriginality": 82,
+					"difficultyProgression": 86,
+					"vocabularyAccessibility": 92
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 88.1,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 39220,
+				"cacheReadInputTokens": 9678,
+				"cacheCreationInputTokens": 21368
+			},
+			"costUsd": 0.957304,
+			"latencyMs": 354512
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1295,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1394
+					},
+					"costUsd": 0.037549,
+					"latencyMs": 13415,
+					"requestId": "04540988-d15c-4da9-98d1-3579f920a4d1",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Imagínate en la caja del súper: ¿qué traes y qué te llevas?"
+					},
+					{
+						"difficulty": "green",
+						"clue": "Con su ayuda, hasta el vecino más distraído se entera."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Sus nombres también se usan donde la gente reparte likes."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "A todos les queda el mismo apellido, y no se lo puso la naturaleza."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1295,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1394
+		},
+		"costUsd": 0.037549,
+		"latencyMs": 13415
+	}
+}

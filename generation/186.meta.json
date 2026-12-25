@@ -1,0 +1,732 @@
+{
+	"id": 186,
+	"createdAt": "2026-12-25T00:49:11.637Z",
+	"runId": "2026-12-25T00-41-42Z-bc1h",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v2",
+			"promptSha256": "72f53423a80fa3f3d64e17d6adb317f3782619c694e935c7ca924d82bab77fc2"
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 92.1,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 48799,
+			"cacheReadInputTokens": 12125,
+			"cacheCreationInputTokens": 22497
+		},
+		"costUsd": 1.158413,
+		"latencyMs": 449002
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T00:41:42.577Z",
+			"finishedAt": "2026-12-25T00:48:55.928Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 42473,
+					"cacheReadInputTokens": 5456,
+					"cacheCreationInputTokens": 12637
+				},
+				"costUsd": 0.951655,
+				"latencyMs": 390979,
+				"requestId": "4991a34f-00fe-4ef1-8290-d7be51ba946b",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"🦕",
+					"🔎",
+					"🍳",
+					"🥭",
+					"🖌",
+					"🦴",
+					"🌮",
+					"🔬",
+					"🥜",
+					"👓",
+					"⛏",
+					"🦗",
+					"🏓",
+					"🦝",
+					"🔭",
+					"🥒"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Te ayudan a ver mejor",
+						"mechanic": "Categoría visual y semántica",
+						"words": [
+							"🔬",
+							"🔭",
+							"👓",
+							"🔎"
+						],
+						"explanation": "Microscopio, telescopio, lentes y lupa: los cuatro sirven para ver lo que a simple vista se nos escapa."
+					},
+					{
+						"difficulty": "green",
+						"category": "En México se comen con limón",
+						"mechanic": "Costumbre cultural compartida",
+						"words": [
+							"🌮",
+							"🥒",
+							"🥭",
+							"🥜"
+						],
+						"explanation": "Al taco, al pepino, al mango y a los cacahuates les va muy bien su chorrito de limón."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Se agarran por el mango",
+						"mechanic": "Doble sentido de «mango» y frase hecha",
+						"words": [
+							"🍳",
+							"⛏",
+							"🖌",
+							"🏓"
+						],
+						"explanation": "Como en la frase «tener el sartén por el mango»: el sartén (aquí con un huevo estrellado), el pico, el pincel (o brocha) y la raqueta de ping-pong tienen un mango para sujetarlos."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Son otra cosa en la política mexicana",
+						"mechanic": "Doble significado del nombre en México",
+						"words": [
+							"🦴",
+							"🦕",
+							"🦝",
+							"🦗"
+						],
+						"explanation": "Hueso: un puesto público conseguido por contactos. Dinosaurio: político de la vieja guardia. Mapache: quien opera trampas electorales. Chapulín (también llamado grillo o saltamontes): político que brinca de un partido o cargo a otro."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Excavación de fósiles",
+						"words": [
+							"⛏",
+							"🖌",
+							"🦴",
+							"🦕"
+						],
+						"type": "false-group",
+						"explanation": "Pico, pincel, hueso y dinosaurio arman una excavación perfecta, pero elegirlos deja incompletos los grupos del mango y de la política."
+					},
+					{
+						"apparentCategory": "Objetos con mango",
+						"words": [
+							"🔎",
+							"🍳",
+							"🖌",
+							"🏓"
+						],
+						"type": "false-group",
+						"explanation": "La lupa también tiene mango, pero sin ella no se completa el grupo de lo que ayuda a ver mejor."
+					},
+					{
+						"apparentCategory": "Animales",
+						"words": [
+							"🦕",
+							"🦝",
+							"🦗"
+						],
+						"type": "near-miss",
+						"explanation": "Hay tres animales en el tablero y ningún cuarto: lo que los une es su otro significado, y el que falta es el hueso."
+					},
+					{
+						"apparentCategory": "Equipo de un arqueólogo",
+						"words": [
+							"🔎",
+							"⛏",
+							"🖌"
+						],
+						"type": "near-miss",
+						"explanation": "Lupa, pico y pincel parecen el equipo de un arqueólogo, pero falta la cuarta herramienta y la lupa va con los objetos para ver."
+					},
+					{
+						"apparentCategory": "Ayuda a ver mejor o tiene mango",
+						"words": [
+							"🔎"
+						],
+						"type": "ambiguous",
+						"explanation": "La lupa cabe en los dos grupos, pero solo hay otros tres objetos que ayuden a ver mejor."
+					},
+					{
+						"apparentCategory": "Botana con limón o animal",
+						"words": [
+							"🦗"
+						],
+						"type": "ambiguous",
+						"explanation": "Los chapulines también se comen con limón, pero ya hay cuatro alimentos y la política necesita a su chapulín."
+					},
+					{
+						"apparentCategory": "Comida o utensilio",
+						"words": [
+							"🍳"
+						],
+						"type": "ambiguous",
+						"explanation": "El huevo estrellado invita a ponerlo con la comida, pero lo que cuenta es el sartén y su mango."
+					},
+					{
+						"apparentCategory": "Fósil, premio de perro o puesto público",
+						"words": [
+							"🦴"
+						],
+						"type": "ambiguous",
+						"explanation": "El hueso sugiere excavaciones y mascotas, pero aquí es el puesto que buscan los políticos."
+					},
+					{
+						"apparentCategory": "Arte, excavación o mango",
+						"words": [
+							"🖌"
+						],
+						"type": "ambiguous",
+						"explanation": "El pincel puede ser de un pintor o de un paleontólogo, pero aquí importa por dónde se agarra."
+					},
+					{
+						"apparentCategory": "Animal del bosque",
+						"words": [
+							"🦝"
+						],
+						"type": "reinterpretation",
+						"explanation": "Hay que dejar de ver al animal y pensar en el «mapache» electoral, el que opera trampas en las votaciones."
+					},
+					{
+						"apparentCategory": "La palabra «mango»",
+						"words": [
+							"🥭"
+						],
+						"type": "red-herring",
+						"explanation": "El nombre de la fruta es la clave de otro grupo, pero ella va con lo que se come con limón."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.88,
+					"editorialNotes": "La lupa cabe en el grupo del mango y el chapulín en el del limón, pero ninguno de los dos cambios permite completar los cuatro grupos: solo hay cuatro objetos para ver mejor, y hueso, dinosaurio y mapache únicamente se completan con el chapulín. La excavación de fósiles es la trampa principal, porque toma dos piezas del grupo azul y dos del morado. Si alguien llama «grillo» al chapulín, la pista sigue cerca, pues en México la «grilla» es la intriga política. Solo se repiten dos pictogramas del mes: la lupa y el grillo, que aquí se llama chapulín."
+				},
+				"labels": [
+					{
+						"glyph": "🦕",
+						"label": "dinosaurio"
+					},
+					{
+						"glyph": "🔎",
+						"label": "lupa"
+					},
+					{
+						"glyph": "🍳",
+						"label": "sartén"
+					},
+					{
+						"glyph": "🥭",
+						"label": "mango"
+					},
+					{
+						"glyph": "🖌",
+						"label": "pincel"
+					},
+					{
+						"glyph": "🦴",
+						"label": "hueso"
+					},
+					{
+						"glyph": "🌮",
+						"label": "taco"
+					},
+					{
+						"glyph": "🔬",
+						"label": "microscopio"
+					},
+					{
+						"glyph": "🥜",
+						"label": "cacahuate"
+					},
+					{
+						"glyph": "👓",
+						"label": "lentes"
+					},
+					{
+						"glyph": "⛏",
+						"label": "pico"
+					},
+					{
+						"glyph": "🦗",
+						"label": "chapulín"
+					},
+					{
+						"glyph": "🏓",
+						"label": "raqueta"
+					},
+					{
+						"glyph": "🦝",
+						"label": "mapache"
+					},
+					{
+						"glyph": "🔭",
+						"label": "telescopio"
+					},
+					{
+						"glyph": "🥒",
+						"label": "pepino"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:186:1",
+			"board": [
+				"🔬",
+				"🥭",
+				"🖌",
+				"🔭",
+				"👓",
+				"🥜",
+				"🍳",
+				"🦝",
+				"⛏",
+				"🦕",
+				"🦴",
+				"🌮",
+				"🥒",
+				"🦗",
+				"🏓",
+				"🔎"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 3755,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 766
+				},
+				"costUsd": 0.081647,
+				"latencyMs": 32137,
+				"requestId": "ec62d4e1-b8bb-4140-8537-276b7bc4fa66",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🔬",
+							"🔭",
+							"👓",
+							"🔎"
+						],
+						"category": "Instrumentos ópticos con lentes",
+						"explanation": "Microscopio, telescopio, lentes/anteojos y lupa: todos usan lentes para ver mejor.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🥭",
+							"🥜",
+							"🌮",
+							"🥒"
+						],
+						"category": "Se comen con limón y chile",
+						"explanation": "Mango, cacahuates, tacos y pepino: antojitos y botanas que en México se preparan con limón y chile.",
+						"confidence": 0.88,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🖌",
+							"🍳",
+							"⛏",
+							"🏓"
+						],
+						"category": "Tienen mango (se agarran por el mango)",
+						"explanation": "Brocha o pincel, sartén, pico y raqueta de ping-pong: objetos que se sujetan por un mango.",
+						"confidence": 0.9,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"🦝",
+							"🦕",
+							"🦴",
+							"🦗"
+						],
+						"category": "Jerga de la política mexicana",
+						"explanation": "Mapache (operador de fraude electoral), dinosaurio (político de la vieja guardia, sobre todo del PRI), hueso (cargo público) y grillo (quien hace grilla, es decir, politiquería).",
+						"confidence": 0.93,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.91,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"🦕",
+							"🦴",
+							"⛏",
+							"🖌"
+						],
+						"apparentCategory": "Paleontología / excavación de fósiles",
+						"whyRejected": "Es un grupo de cuatro muy tentador (la lupa también cabría), pero deja sin conexión común a 🥭, 🍳, 🥒 y 🏓 si se forma el grupo de nahuatlismos, y rompe los grupos de mango y de política."
+					},
+					{
+						"words": [
+							"🥜",
+							"🦝",
+							"🦗",
+							"🌮"
+						],
+						"apparentCategory": "Palabras de origen náhuatl (cacahuate, mapache, chapulín, taco)",
+						"whyRejected": "La etimología náhuatl de «taco» es discutida, 🦗 tendría que leerse como chapulín y las entradas restantes no forman grupos coherentes."
+					},
+					{
+						"words": [
+							"🔎",
+							"🖌",
+							"🍳",
+							"⛏",
+							"🏓"
+						],
+						"apparentCategory": "Objetos con mango",
+						"whyRejected": "La lupa también tiene mango, pero hace falta como cuarto instrumento óptico: ninguna otra entrada puede ocupar su lugar."
+					},
+					{
+						"words": [
+							"🥭",
+							"🥜",
+							"🌮",
+							"🥒",
+							"🍳"
+						],
+						"apparentCategory": "Comida",
+						"whyRejected": "Son cinco candidatos; 🍳 se lee como sartén y pasa al grupo de objetos con mango."
+					},
+					{
+						"words": [
+							"🦝",
+							"🦕",
+							"🦗"
+						],
+						"apparentCategory": "Animales",
+						"whyRejected": "Solo hay tres animales; el hueso los acompaña únicamente en el sentido político."
+					},
+					{
+						"words": [
+							"🥒",
+							"🥜",
+							"🍳"
+						],
+						"apparentCategory": "Me importa un... (pepino, cacahuate, huevo)",
+						"whyRejected": "No hay un cuarto elemento claro."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "🦝",
+						"reason": "El sentido de «mapache» como operador electoral es muy mexicano; fuera de México casi no se conoce."
+					},
+					{
+						"word": "🦴",
+						"reason": "«Hueso» como cargo público es un uso principalmente mexicano."
+					},
+					{
+						"word": "🦗",
+						"reason": "Nombre ambiguo (grillo, chapulín, saltamontes). Ambos sirven en política: grillo por la grilla y chapulín por quien salta de un cargo o partido a otro."
+					}
+				],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "La fruta 🥭 (mango) es un guiño engañoso al grupo de objetos con mango. La regla de limón y chile es algo abierta, pero el grupo queda definido por eliminación. El grupo de política depende de conocer la jerga mexicana. 🍳 puede leerse como huevo o como sartén; la solución requiere sartén."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Te ayudan a ver mejor",
+						"solverCategory": "Instrumentos ópticos con lentes",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "En México se comen con limón",
+						"solverCategory": "Se comen con limón y chile",
+						"solverConfidence": 0.88,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Se agarran por el mango",
+						"solverCategory": "Tienen mango (se agarran por el mango)",
+						"solverConfidence": 0.9,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Son otra cosa en la política mexicana",
+						"solverCategory": "Jerga de la política mexicana",
+						"solverConfidence": 0.93,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"🦝"
+						],
+						"reason": "El sentido de «mapache» como operador electoral es muy mexicano; fuera de México casi no se conoce."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"🦴"
+						],
+						"reason": "«Hueso» como cargo público es un uso principalmente mexicano."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"🦗"
+						],
+						"reason": "Nombre ambiguo (grillo, chapulín, saltamontes). Ambos sirven en política: grillo por la grilla y chapulín por quien salta de un cargo o partido a otro."
+					}
+				],
+				"solverConfidence": 0.91,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1046,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 7624
+				},
+				"costUsd": 0.082354,
+				"latencyMs": 10179,
+				"requestId": "e92c3804-cf7f-4882-abb9-e69ec9ec6d36",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 94,
+					"misdirectionQuality": 90,
+					"categoryOriginality": 90,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 85
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Strong puzzle; keep all four groups. The blind solver recovered the exact partition, and no alternative holds: only 🔬 🔭 👓 🔎 help you see, which pins 🔎 despite its handle, and hueso, dinosaurio and mapache need 🦗 as their fourth, which pins it despite chapulines being eaten with lime.\n\nStrengths: the fossil-dig false group (⛏ 🖌 🦴 🦕) is very convincing and draws from both blue and purple. 🥭 as a wink at the «mango» of the blue group is elegant. Purple is a true double-meaning group using real Mexican political slang.\n\nMinor points, none blocking:\n1) Purple relies wholly on Mexican usage («mapache», «hueso», «chapulín»). The pictogram brief allows this, but players outside Mexico will probably get it only by elimination.\n2) 🦗 is often named «grillo». The explanation already lists that name; it could add that «grillo» also fits through «grilla», so players who read it that way feel validated.\n3) 🍳 can read as «huevo» first. The pan and its handle are visible, and the explanation covers it, so it works as a fair decoy.\n4) 🏓 may be called «paleta» or «raqueta»; both have a handle, so the group holds. Mention «paleta» in the explanation.\n5) Green is somewhat open-ended, since many foods take lime, but it is culturally natural and closed by the other groups. «Con limón y chile» would not be more precise, so keep the current title."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 90,
+					"categoryOriginality": 90,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 85
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 92.1,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 47274,
+				"cacheReadInputTokens": 9678,
+				"cacheCreationInputTokens": 21027
+			},
+			"costUsd": 1.115656,
+			"latencyMs": 433295
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1525,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1470
+					},
+					"costUsd": 0.042757,
+					"latencyMs": 15707,
+					"requestId": "c9e843c7-7d41-446a-86dd-afc882640353",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Con un buen cristal de por medio, no se te escapa ni un detalle."
+					},
+					{
+						"difficulty": "green",
+						"clue": "En un puesto callejero se antojan más con unas gotitas ácidas encima."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Tu mano va en un extremo y del otro salen golpes, colores o el desayuno."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Suenan mucho en época de campañas, y nadie habla de animales ni de fósiles."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1525,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1470
+		},
+		"costUsd": 0.042757,
+		"latencyMs": 15707
+	}
+}

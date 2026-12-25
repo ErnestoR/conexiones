@@ -1,0 +1,707 @@
+{
+	"id": 182,
+	"createdAt": "2026-12-25T00:21:20.506Z",
+	"runId": "2026-12-25T00-16-27Z-g8rg",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v2",
+			"promptSha256": "72f53423a80fa3f3d64e17d6adb317f3782619c694e935c7ca924d82bab77fc2"
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 88.3,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 32152,
+			"cacheReadInputTokens": 12125,
+			"cacheCreationInputTokens": 21324
+		},
+		"costUsd": 0.816089,
+		"latencyMs": 293114
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T00:16:27.331Z",
+			"finishedAt": "2026-12-25T00:21:05.460Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 27856,
+					"cacheReadInputTokens": 5456,
+					"cacheCreationInputTokens": 11939
+				},
+				"costUsd": 0.653731,
+				"latencyMs": 253654,
+				"requestId": "f685a0f1-c0bf-4579-8392-841130c0c6c5",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"🐳",
+					"🚒",
+					"🍫",
+					"⛲",
+					"🍣",
+					"🐖",
+					"🦒",
+					"🔥",
+					"🪣",
+					"🧯",
+					"👛",
+					"🧼",
+					"🎰",
+					"🛢",
+					"🥗",
+					"🪜"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Cosas de bomberos",
+						"mechanic": "Categoría semántica visual",
+						"words": [
+							"🚒",
+							"🧯",
+							"🔥",
+							"🪜"
+						],
+						"explanation": "El camión de bomberos, el extintor, el fuego que combaten y la escalera con la que suben a rescatar gente."
+					},
+					{
+						"difficulty": "green",
+						"category": "Les echas monedas",
+						"mechanic": "Atributo compartido en contextos distintos",
+						"words": [
+							"🎰",
+							"👛",
+							"🐖",
+							"⛲"
+						],
+						"explanation": "A la tragamonedas para jugar, al monedero para guardarlas, al cochinito (la alcancía) para ahorrar y a la fuente para pedir un deseo."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Barra de ___",
+						"mechanic": "Completar la expresión con el nombre del dibujo",
+						"words": [
+							"🧼",
+							"🍫",
+							"🥗",
+							"🍣"
+						],
+						"explanation": "Barra de jabón, barra de chocolate, barra de ensaladas y barra de sushi: unas son piezas alargadas y otras, mostradores donde se sirve comida."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Así se pide la cerveza en México",
+						"mechanic": "Doble sentido coloquial del nombre",
+						"words": [
+							"🐳",
+							"🦒",
+							"🪣",
+							"🛢"
+						],
+						"explanation": "Una ballena es una botella grande, una jirafa es la torre con llave que se pone en la mesa, una cubeta trae varias botellas con hielo y la de barril se sirve en tarro."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Animales",
+						"words": [
+							"🐳",
+							"🦒",
+							"🐖"
+						],
+						"type": "near-miss",
+						"explanation": "Son los únicos tres animales del tablero y no hay un cuarto. La ballena y la jirafa son formas de pedir cerveza; el cochinito es una alcancía."
+					},
+					{
+						"apparentCategory": "Cosas de comer",
+						"words": [
+							"🍫",
+							"🥗",
+							"🍣"
+						],
+						"type": "near-miss",
+						"explanation": "Hay tres alimentos y falta el cuarto; el cochinito tienta, pero el que completa el grupo es el jabón, porque la clave es «barra de»."
+					},
+					{
+						"apparentCategory": "Recipientes",
+						"words": [
+							"🪣",
+							"🛢",
+							"👛"
+						],
+						"type": "near-miss",
+						"explanation": "Los tres sirven para guardar algo, pero no hay un cuarto recipiente claro y el monedero va con las monedas."
+					},
+					{
+						"apparentCategory": "Echan o llevan agua",
+						"words": [
+							"⛲",
+							"🚒",
+							"🐳",
+							"🪣"
+						],
+						"type": "false-group",
+						"explanation": "La fuente, el camión de bomberos, la ballena y la cubeta se relacionan con el agua, pero elegirlos juntos deja incompletos los grupos de monedas, bomberos y cerveza."
+					},
+					{
+						"apparentCategory": "Agua, limpieza o bomberos",
+						"words": [
+							"🪣"
+						],
+						"type": "ambiguous",
+						"explanation": "La cubeta sirve para llevar agua, para limpiar o para apagar un fuego, pero aquí es la cubeta de cervezas."
+					},
+					{
+						"apparentCategory": "Agua o monedas",
+						"words": [
+							"⛲"
+						],
+						"type": "ambiguous",
+						"explanation": "La fuente echa agua, pero también recibe las monedas de quien pide un deseo."
+					},
+					{
+						"apparentCategory": "Animales o alcancías",
+						"words": [
+							"🐖"
+						],
+						"type": "ambiguous",
+						"explanation": "El cochinito parece ir con los animales, pero también es la alcancía clásica."
+					},
+					{
+						"apparentCategory": "Limpieza o barras",
+						"words": [
+							"🧼"
+						],
+						"type": "ambiguous",
+						"explanation": "El jabón hace pensar en la cubeta y en la limpieza, pero completa «barra de jabón»."
+					},
+					{
+						"apparentCategory": "Animales o cerveza",
+						"words": [
+							"🐳"
+						],
+						"type": "reinterpretation",
+						"explanation": "La ballena deja de ser un animal y se lee como el nombre coloquial de una botella grande de cerveza."
+					},
+					{
+						"apparentCategory": "Peligro de incendio",
+						"words": [
+							"🛢",
+							"🔥",
+							"🧯"
+						],
+						"type": "red-herring",
+						"explanation": "El barril parece de combustible y se asocia con el fuego y el extintor, pero aquí es el de la cerveza de barril."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.86,
+					"editorialNotes": "«Barra de ___» solo admite jabón, chocolate, ensaladas y sushi, y solo hay cuatro cosas a las que se les echan monedas. La cubeta podría acercarse a los bomberos, pero sin ella el grupo de la cerveza se queda con tres, y ninguna otra entrada la reemplaza. «Ballena» es más común en el noroeste de México y es el único regionalismo; cubeta, barril y jirafa sostienen el patrón. Se repiten dos pictogramas del mes: escalera y chocolate."
+				},
+				"labels": [
+					{
+						"glyph": "🐳",
+						"label": "ballena"
+					},
+					{
+						"glyph": "🚒",
+						"label": "camión de bomberos"
+					},
+					{
+						"glyph": "🍫",
+						"label": "chocolate"
+					},
+					{
+						"glyph": "⛲",
+						"label": "fuente"
+					},
+					{
+						"glyph": "🍣",
+						"label": "sushi"
+					},
+					{
+						"glyph": "🐖",
+						"label": "cochinito"
+					},
+					{
+						"glyph": "🦒",
+						"label": "jirafa"
+					},
+					{
+						"glyph": "🔥",
+						"label": "fuego"
+					},
+					{
+						"glyph": "🪣",
+						"label": "cubeta"
+					},
+					{
+						"glyph": "🧯",
+						"label": "extintor"
+					},
+					{
+						"glyph": "👛",
+						"label": "monedero"
+					},
+					{
+						"glyph": "🧼",
+						"label": "jabón"
+					},
+					{
+						"glyph": "🎰",
+						"label": "tragamonedas"
+					},
+					{
+						"glyph": "🛢",
+						"label": "barril"
+					},
+					{
+						"glyph": "🥗",
+						"label": "ensalada"
+					},
+					{
+						"glyph": "🪜",
+						"label": "escalera"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:182:1",
+			"board": [
+				"🐖",
+				"🧼",
+				"🧯",
+				"🪣",
+				"🛢",
+				"⛲",
+				"🍣",
+				"🚒",
+				"🍫",
+				"🥗",
+				"🪜",
+				"🐳",
+				"🎰",
+				"👛",
+				"🔥",
+				"🦒"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1779,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 766
+				},
+				"costUsd": 0.042127,
+				"latencyMs": 14009,
+				"requestId": "82c0ee85-48dd-44e5-80ec-2653712ec088",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🧯",
+							"🚒",
+							"🪜",
+							"🔥"
+						],
+						"category": "Bomberos",
+						"explanation": "Extintor, camión de bomberos, escalera y fuego: elementos asociados al trabajo de los bomberos.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🐖",
+							"⛲",
+							"🎰",
+							"👛"
+						],
+						"category": "Lugares donde se meten o se echan monedas",
+						"explanation": "El cochinito (alcancía), la fuente de los deseos, la máquina tragamonedas y el monedero reciben monedas.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🧼",
+							"🍣",
+							"🍫",
+							"🥗"
+						],
+						"category": "Barra de ___",
+						"explanation": "Barra de jabón, barra de sushi, barra de chocolate y barra de ensaladas.",
+						"confidence": 0.94,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"🪣",
+							"🛢",
+							"🐳",
+							"🦒"
+						],
+						"category": "Formatos en que se sirve o se vende la cerveza",
+						"explanation": "Cubeta (cervezas con hielo), barril, ballena (botella grande, de cerca de 940 ml) y jirafa (torre dispensadora de mesa).",
+						"confidence": 0.94,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.94,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"🧯",
+							"🚒",
+							"🪜",
+							"🔥",
+							"🪣"
+						],
+						"apparentCategory": "Bomberos / apagar incendios",
+						"whyRejected": "Son cinco candidatos; la cubeta es necesaria para el grupo de la cerveza, que sin ella queda con solo tres."
+					},
+					{
+						"words": [
+							"🐖",
+							"🐳",
+							"🦒"
+						],
+						"apparentCategory": "Animales",
+						"whyRejected": "Solo hay tres animales; el cerdo funciona como alcancía, y la ballena y la jirafa como formatos de cerveza."
+					},
+					{
+						"words": [
+							"🍣",
+							"🍫",
+							"🥗"
+						],
+						"apparentCategory": "Comida",
+						"whyRejected": "Solo hay tres alimentos claros; con el jabón forman 'barra de ___'."
+					},
+					{
+						"words": [
+							"🧼",
+							"🪣",
+							"⛲",
+							"🐳"
+						],
+						"apparentCategory": "Agua / limpieza",
+						"whyRejected": "La relación es vaga, y las entradas restantes no permiten completar los otros grupos."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "🦒",
+						"reason": "'Jirafa' como torre de cerveza es un uso coloquial que varía según el país; no todos los jugadores lo conocerán."
+					},
+					{
+						"word": "🐳",
+						"reason": "'Ballena' como botella grande de cerveza es sobre todo un uso mexicano, más fuerte en el noroeste."
+					}
+				],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"🥗"
+						],
+						"reason": "Lo habitual es 'barra de ensaladas', en plural, mientras que el emoji sugiere el singular. Es un detalle menor."
+					}
+				],
+				"invalidCategories": [],
+				"notes": "'Barra' cambia de sentido dentro del grupo: pieza sólida (jabón, chocolate) y mostrador (sushi, ensaladas); la regla de la expresión se mantiene. 🛢 representa un tambo de petróleo, pero se lee con naturalidad como 'barril'. 🪣 se llama 'cubeta' en México y 'balde' en otros países."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Cosas de bomberos",
+						"solverCategory": "Bomberos",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Les echas monedas",
+						"solverCategory": "Lugares donde se meten o se echan monedas",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Barra de ___",
+						"solverCategory": "Barra de ___",
+						"solverConfidence": 0.94,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Así se pide la cerveza en México",
+						"solverCategory": "Formatos en que se sirve o se vende la cerveza",
+						"solverConfidence": 0.94,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "blue",
+						"words": [
+							"🥗"
+						],
+						"reason": "Lo habitual es 'barra de ensaladas', en plural, mientras que el emoji sugiere el singular. Es un detalle menor."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"🦒"
+						],
+						"reason": "'Jirafa' como torre de cerveza es un uso coloquial que varía según el país; no todos los jugadores lo conocerán."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"🐳"
+						],
+						"reason": "'Ballena' como botella grande de cerveza es sobre todo un uso mexicano, más fuerte en el noroeste."
+					}
+				],
+				"solverConfidence": 0.94,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1119,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 7154
+				},
+				"costUsd": 0.080054,
+				"latencyMs": 10407,
+				"requestId": "f375a7f7-cde8-4d45-bbdc-2c27690032b6",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 88,
+					"solutionUniqueness": 94,
+					"misdirectionQuality": 80,
+					"categoryOriginality": 87,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 84
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups; the puzzle meets the medium pictogram brief and the blind solver recovered the exact partition.\n\nUniqueness: 🪣 is a fair fifth candidate for \"Cosas de bomberos\", but none of 🚒, 🧯, 🔥 or 🪜 names a way of ordering beer, so the purple group forces 🪣 out. No second complete partition is defensible.\n\nYellow and green: both are clear from the pictures. \"Les echas monedas\" is a good shared attribute across different contexts, and 🐖 as the alcancía is a natural reinterpretation.\n\nBlue: \"barra de jabón\", \"barra de chocolate\" and \"barra de sushi\" are natural. The usual form is \"barra de ensaladas\" in the plural, which the explanation already uses. This is a minor detail, not a defect. The shift between piece and counter adds interest.\n\nPurple: \"cubeta\", \"jirafa\" and \"de barril\" are recognizable beer formats in Mexico. \"Ballena\" is the only marked regionalism (strongest in the northwest), which the tier allows in purple because the other three carry the pattern. If a revision is ever needed, 🐳 is the entry with the most accessibility risk, but removing it would weaken the animal decoy.\n\nMisdirection: the animal trio (🐖, 🐳, 🦒) and the food trio (🍫, 🥗, 🍣) are strong and spread across groups. The water set (⛲, 🚒, 🐳, 🪣) is the weakest decoy because its link is loose. An optional improvement is to present 🪣 with 🚒, 🧯 and 🔥 or 🪜 as the declared false group of four, since that is the trap players will actually fall into."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 88,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 80,
+					"categoryOriginality": 87,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 84
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 88.3,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 30754,
+				"cacheReadInputTokens": 9678,
+				"cacheCreationInputTokens": 19859
+			},
+			"costUsd": 0.775912,
+			"latencyMs": 278070
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1398,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1465
+					},
+					"costUsd": 0.040177,
+					"latencyMs": 15044,
+					"requestId": "e0f9841e-c9e5-494a-9901-a140754cab69",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Suelen coincidir cuando suena la sirena y todos salen corriendo."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Todos reciben con gusto eso que tintinea en tu bolsillo."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "A sus nombres les falta algo que encuentras en cualquier salón de ballet."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Si los nombras en una cantina, el mesero sabrá cómo quitarte la sed."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1398,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1465
+		},
+		"costUsd": 0.040177,
+		"latencyMs": 15044
+	}
+}

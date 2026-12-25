@@ -1,0 +1,698 @@
+{
+	"id": 184,
+	"createdAt": "2026-12-25T00:35:13.813Z",
+	"runId": "2026-12-25T00-31-58Z-aw0a",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v2",
+			"promptSha256": "72f53423a80fa3f3d64e17d6adb317f3782619c694e935c7ca924d82bab77fc2"
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 88.5,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 21848,
+			"cacheReadInputTokens": 24414,
+			"cacheCreationInputTokens": 9157
+		},
+		"costUsd": 0.515131,
+		"latencyMs": 195234
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T00:31:58.520Z",
+			"finishedAt": "2026-12-25T00:34:59.630Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 17512,
+					"cacheReadInputTokens": 17745,
+					"cacheCreationInputTokens": 0
+				},
+				"costUsd": 0.353797,
+				"latencyMs": 154859,
+				"requestId": "9af0e88e-27e6-4eeb-ad5f-ef30d71a2d24",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"🏦",
+					"☕",
+					"🎪",
+					"🥚",
+					"🏟",
+					"🎂",
+					"⌚",
+					"🧃",
+					"🍦",
+					"🎢",
+					"🍺",
+					"⛈",
+					"🥤",
+					"🏰",
+					"🪙",
+					"🚂"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Bebidas",
+						"mechanic": "Categoría semántica visual",
+						"words": [
+							"☕",
+							"🧃",
+							"🥤",
+							"🍺"
+						],
+						"explanation": "Café, jugo, refresco y cerveza: las cuatro son bebidas, frías o calientes."
+					},
+					{
+						"difficulty": "green",
+						"category": "Necesitas boleto para entrar o subir",
+						"mechanic": "Atributo compartido en la vida diaria",
+						"words": [
+							"🎪",
+							"🏟",
+							"🎢",
+							"🚂"
+						],
+						"explanation": "Al circo y al estadio no entras sin boleto; al tren (o locomotora) y a la montaña rusa no te subes sin él."
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ de chocolate",
+						"mechanic": "Expresión por completar a partir del nombre",
+						"words": [
+							"🥚",
+							"🪙",
+							"🎂",
+							"🍦"
+						],
+						"explanation": "Los nombres completan la frase: huevo de chocolate, moneda de chocolate, pastel de chocolate y helado (o nieve) de chocolate."
+					},
+					{
+						"difficulty": "purple",
+						"category": "___ de arena",
+						"mechanic": "Expresión por completar a partir del nombre, con cambio de sentido",
+						"words": [
+							"⌚",
+							"🏰",
+							"🏦",
+							"⛈"
+						],
+						"explanation": "Los nombres completan la frase: reloj de arena, castillo de arena, banco de arena y tormenta de arena. El banco deja de guardar dinero y se vuelve un montículo de arena bajo el mar."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Para el desayuno",
+						"words": [
+							"☕",
+							"🧃",
+							"🥚"
+						],
+						"type": "near-miss",
+						"explanation": "Café, jugo y huevo arman un desayuno, pero falta el cuarto elemento: el huevo va con ___ de chocolate."
+					},
+					{
+						"apparentCategory": "En una fiesta de cumpleaños",
+						"words": [
+							"🎂",
+							"🍦",
+							"🥤"
+						],
+						"type": "near-miss",
+						"explanation": "Pastel, helado y refresco hacen pensar en una fiesta, pero no hay piñata, globo ni regalo que complete el grupo, y el refresco es una bebida."
+					},
+					{
+						"apparentCategory": "Se disfrutan bien fríos",
+						"words": [
+							"🍺",
+							"🥤",
+							"🧃",
+							"🍦"
+						],
+						"type": "false-group",
+						"explanation": "Cerveza, refresco, jugo y helado se antojan fríos, pero elegirlos deja al café sin las otras bebidas y a ___ de chocolate con solo tres."
+					},
+					{
+						"apparentCategory": "Lugares donde haces fila",
+						"words": [
+							"🏦",
+							"🏟",
+							"🎪",
+							"🎢"
+						],
+						"type": "false-group",
+						"explanation": "En el banco, el estadio, el circo y la montaña rusa hay que formarse, pero al banco se entra sin boleto y el tren se quedaría sin grupo."
+					},
+					{
+						"apparentCategory": "Dinero, filas o construcciones",
+						"words": [
+							"🏦"
+						],
+						"type": "ambiguous",
+						"explanation": "El banco va con la moneda por el dinero, con el estadio por las filas y con el castillo por ser una construcción; su lugar es ___ de arena."
+					},
+					{
+						"apparentCategory": "Cosas frías, fiesta o postre",
+						"words": [
+							"🍦"
+						],
+						"type": "ambiguous",
+						"explanation": "El helado encaja con las bebidas frías y con el pastel de cumpleaños, pero completa ___ de chocolate."
+					},
+					{
+						"apparentCategory": "Desayuno o ingrediente del pastel",
+						"words": [
+							"🥚"
+						],
+						"type": "ambiguous",
+						"explanation": "El huevo parece parte del desayuno junto al café y al jugo, pero completa ___ de chocolate."
+					},
+					{
+						"apparentCategory": "Construcciones o lugares para visitar",
+						"words": [
+							"🏰"
+						],
+						"type": "ambiguous",
+						"explanation": "El castillo parece ir con el estadio, el circo y el banco como lugar o construcción, pero completa ___ de arena."
+					},
+					{
+						"apparentCategory": "Dinero",
+						"words": [
+							"🪙"
+						],
+						"type": "ambiguous",
+						"explanation": "La moneda apunta al banco y al dinero, pero aquí es la golosina envuelta en papel dorado: moneda de chocolate."
+					},
+					{
+						"apparentCategory": "Banco como institución financiera",
+						"words": [
+							"🏦"
+						],
+						"type": "reinterpretation",
+						"explanation": "Hay que olvidar el edificio y leer solo el nombre: un banco de arena es una acumulación de arena en el mar o en un río."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "Las bebidas son exactamente cuatro, y solo cuatro dibujos piden boleto de forma habitual. Los grupos falsos (cosas frías y lugares con fila) rompen la solución porque dejan solos al café y al tren. Las dos frases por completar no se intercambian: ninguna entrada de arena forma una expresión habitual con chocolate, ni al revés. Del mes solo se repiten dos pictogramas: castillo y tormenta."
+				},
+				"labels": [
+					{
+						"glyph": "🏦",
+						"label": "banco"
+					},
+					{
+						"glyph": "☕",
+						"label": "café"
+					},
+					{
+						"glyph": "🎪",
+						"label": "circo"
+					},
+					{
+						"glyph": "🥚",
+						"label": "huevo"
+					},
+					{
+						"glyph": "🏟",
+						"label": "estadio"
+					},
+					{
+						"glyph": "🎂",
+						"label": "pastel"
+					},
+					{
+						"glyph": "⌚",
+						"label": "reloj"
+					},
+					{
+						"glyph": "🧃",
+						"label": "jugo"
+					},
+					{
+						"glyph": "🍦",
+						"label": "helado"
+					},
+					{
+						"glyph": "🎢",
+						"label": "montaña rusa"
+					},
+					{
+						"glyph": "🍺",
+						"label": "cerveza"
+					},
+					{
+						"glyph": "⛈",
+						"label": "tormenta"
+					},
+					{
+						"glyph": "🥤",
+						"label": "refresco"
+					},
+					{
+						"glyph": "🏰",
+						"label": "castillo"
+					},
+					{
+						"glyph": "🪙",
+						"label": "moneda"
+					},
+					{
+						"glyph": "🚂",
+						"label": "tren"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:184:1",
+			"board": [
+				"🎪",
+				"🥤",
+				"🏟",
+				"🥚",
+				"⌚",
+				"🪙",
+				"🎢",
+				"☕",
+				"🏰",
+				"🍦",
+				"⛈",
+				"🧃",
+				"🍺",
+				"🏦",
+				"🚂",
+				"🎂"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1922,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 766
+				},
+				"costUsd": 0.044987,
+				"latencyMs": 15580,
+				"requestId": "21ee044c-03f8-4022-81bf-faeef58e752c",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🥤",
+							"☕",
+							"🧃",
+							"🍺"
+						],
+						"category": "Bebidas",
+						"explanation": "Refresco, café, jugo y cerveza: todas son bebidas.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🎪",
+							"🏟",
+							"🎢",
+							"🚂"
+						],
+						"category": "Se necesita boleto para entrar o subir",
+						"explanation": "Circo, estadio, montaña rusa y tren: lugares o atracciones a los que se accede con boleto.",
+						"confidence": 0.85,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🥚",
+							"🪙",
+							"🍦",
+							"🎂"
+						],
+						"category": "___ de chocolate",
+						"explanation": "Huevo, moneda, helado y pastel de chocolate: cosas que pueden ser de chocolate.",
+						"confidence": 0.93,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"⌚",
+							"🏰",
+							"⛈",
+							"🏦"
+						],
+						"category": "___ de arena",
+						"explanation": "Reloj, castillo, tormenta y banco de arena.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.93,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"🎪",
+							"🏟",
+							"🏰",
+							"🏦"
+						],
+						"apparentCategory": "Edificios o recintos",
+						"whyRejected": "Castillo y banco son necesarios para «de arena»; sin ellos, reloj y tormenta quedan sin grupo."
+					},
+					{
+						"words": [
+							"🎪",
+							"🎢",
+							"🏰",
+							"🚂"
+						],
+						"apparentCategory": "Parque de diversiones o feria",
+						"whyRejected": "Castillo se necesita en «de arena» y el estadio quedaría sin grupo."
+					},
+					{
+						"words": [
+							"🎂",
+							"🍦",
+							"🥤",
+							"🧃"
+						],
+						"apparentCategory": "Fiesta infantil o cosas dulces",
+						"whyRejected": "Rompe el grupo de bebidas y deja huevo y moneda sin conexión."
+					},
+					{
+						"words": [
+							"🪙",
+							"🏦",
+							"⌚"
+						],
+						"apparentCategory": "Dinero y valor («el tiempo es oro»)",
+						"whyRejected": "Solo hay tres entradas y no hay una cuarta clara."
+					},
+					{
+						"words": [
+							"🥚",
+							"☕",
+							"🍦",
+							"🎂"
+						],
+						"apparentCategory": "Alimentos o desayuno",
+						"whyRejected": "Café completa las bebidas y moneda solo encaja con «de chocolate»."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [
+					{
+						"words": [
+							"🎪",
+							"🏟",
+							"🎢",
+							"🚂"
+						],
+						"category": "Se necesita boleto para entrar o subir",
+						"reason": "Es válida pero algo laxa: un castillo turístico también cobra entrada. La partición sigue siendo única porque «de arena» necesita el castillo."
+					}
+				],
+				"notes": "⌚ muestra un reloj de pulsera, no uno de arena: el grupo funciona por el nombre «reloj», no por la imagen. ⛈ debe leerse como «tormenta» y 🎪 como «circo» (también podría leerse «carpa»). 🏟 puede sugerir «arena» como recinto, un guiño engañoso hacia el grupo «de arena». 🎂 es «pastel» en México y «torta» en otros países; ambos funcionan con «de chocolate»."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Bebidas",
+						"solverCategory": "Bebidas",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Necesitas boleto para entrar o subir",
+						"solverCategory": "Se necesita boleto para entrar o subir",
+						"solverConfidence": 0.85,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ de chocolate",
+						"solverCategory": "___ de chocolate",
+						"solverConfidence": 0.93,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "___ de arena",
+						"solverCategory": "___ de arena",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "invalid-category",
+						"difficulty": "green",
+						"words": [
+							"🎪",
+							"🏟",
+							"🎢",
+							"🚂"
+						],
+						"reason": "Se necesita boleto para entrar o subir: Es válida pero algo laxa: un castillo turístico también cobra entrada. La partición sigue siendo única porque «de arena» necesita el castillo."
+					}
+				],
+				"solverConfidence": 0.93,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1058,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 6990
+				},
+				"costUsd": 0.077522,
+				"latencyMs": 10614,
+				"requestId": "2db374d7-5f86-4143-b8f5-3916adf5ed70",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 94,
+					"solutionUniqueness": 95,
+					"misdirectionQuality": 78,
+					"categoryOriginality": 73,
+					"difficultyProgression": 87,
+					"vocabularyAccessibility": 97
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "All four groups are valid and the partition is unique; the blind solver recovered it completely. No replacement is required.\n\nPurple `___ de arena` is the strongest group: reloj, castillo, tormenta and banco de arena are all natural, and 🏦 and ⌚ require dropping the picture's literal meaning. Blue `___ de chocolate` is sound, and 🪙 is its best entry because it pulls toward 🏦.\n\nGreen `Necesitas boleto para entrar o subir` is acceptable. The solver's flag is a looseness note, not a defect: a tourist 🏰 may also charge admission, but `___ de arena` has only four candidates and needs it, so no second solution arises.\n\nMisdirection is adequate for medium: 🎪 🏟 🏰 🏦 as buildings, 🎪 🎢 🏰 🚂 as an amusement park, and 🍺 🥤 🧃 🍦 as cold things. The declared near-miss trios 🎂 🍦 🥤 and ☕ 🧃 🥚 also work, although the party trio extends easily to 🧃, making it closer to a false four.\n\nOptional improvements if revised:\n1. Blue and purple share the same `___ de X` mechanic, and both X are materials. Changing blue to a double-meaning or idiom group would add variety; keep purple as it is.\n2. Yellow `Bebidas` is generic and is solved at once because the board has exactly four drinks. A fifth plausible drink belonging to another group would add tension, provided uniqueness holds.\n3. If green is reworked, a tighter rule that clearly excludes 🏰 would remove the only looseness."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 94,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 78,
+					"categoryOriginality": 73,
+					"difficultyProgression": 87,
+					"vocabularyAccessibility": 97
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 88.5,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 20492,
+				"cacheReadInputTokens": 21967,
+				"cacheCreationInputTokens": 7756
+			},
+			"costUsd": 0.476306,
+			"latencyMs": 181053
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1356,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1401
+					},
+					"costUsd": 0.038825,
+					"latencyMs": 14181,
+					"requestId": "e127ead8-384b-468f-9daf-9f6ba09275e5",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Al sentarte en un restaurante, es lo primero que te ofrece el mesero."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Si pierdes el papelito que compraste, te quedas con las ganas."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "A sus nombres les falta un antojo que se derrite en los dedos."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Di sus nombres y agrega lo que se te mete en los zapatos en la playa."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1356,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1401
+		},
+		"costUsd": 0.038825,
+		"latencyMs": 14181
+	}
+}

@@ -1,0 +1,717 @@
+{
+	"id": 192,
+	"createdAt": "2026-12-25T01:44:58.647Z",
+	"runId": "2026-12-25T01-37-50Z-9g5j",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v2",
+			"promptSha256": "72f53423a80fa3f3d64e17d6adb317f3782619c694e935c7ca924d82bab77fc2"
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 89.7,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 46955,
+			"cacheReadInputTokens": 12125,
+			"cacheCreationInputTokens": 23078
+		},
+		"costUsd": 1.126181,
+		"latencyMs": 427923
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T01:37:50.665Z",
+			"finishedAt": "2026-12-25T01:44:43.800Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 42238,
+					"cacheReadInputTokens": 5456,
+					"cacheCreationInputTokens": 13731
+				},
+				"costUsd": 0.955707,
+				"latencyMs": 384836,
+				"requestId": "d510d82f-6676-44ba-80c9-c17195437b7d",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"🩳",
+					"🧜",
+					"⛱",
+					"🔱",
+					"✏",
+					"📎",
+					"🏺",
+					"🧢",
+					"🪼",
+					"🪭",
+					"🔔",
+					"🚛",
+					"🍧",
+					"🏛",
+					"💊",
+					"🎈"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Para aguantar el calor",
+						"mechanic": "Categoría semántica visual",
+						"words": [
+							"⛱",
+							"🧢",
+							"🍧",
+							"🪭"
+						],
+						"explanation": "En un día de mucho calor ayudan la sombrilla y la gorra, que te tapan del sol, el raspado, que te refresca, y el abanico, que te echa aire."
+					},
+					{
+						"difficulty": "green",
+						"category": "De la antigua Grecia y sus mitos",
+						"mechanic": "Conjunto cultural",
+						"words": [
+							"🏛",
+							"🏺",
+							"🔱",
+							"🪼"
+						],
+						"explanation": "El templo de columnas, el ánfora (también llamada vasija), el tridente de Poseidón y Medusa, la de los cabellos de serpiente, que se llama igual que el animal del dibujo."
+					},
+					{
+						"difficulty": "blue",
+						"category": "También son videos cortos",
+						"mechanic": "Doble significado del nombre",
+						"words": [
+							"📎",
+							"🚛",
+							"🩳",
+							"💊"
+						],
+						"explanation": "Sus nombres también son videos breves: el clip, el tráiler de una película, el short de YouTube y la cápsula informativa de la tele. A la cápsula también se le dice pastilla."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Falda ___",
+						"mechanic": "Completar la expresión",
+						"words": [
+							"🧜",
+							"✏",
+							"🎈",
+							"🔔"
+						],
+						"explanation": "Sus nombres completan tipos de falda: falda sirena, falda lápiz, falda globo y falda campana."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Cosas de la escuela",
+						"words": [
+							"✏",
+							"📎",
+							"🔔"
+						],
+						"type": "near-miss",
+						"explanation": "Lápiz, clip y campana suenan a salón de clases, pero no hay un cuarto útil escolar: el clip es un video y los otros dos son faldas."
+					},
+					{
+						"apparentCategory": "Del mundo submarino",
+						"words": [
+							"🧜",
+							"🔱",
+							"🪼"
+						],
+						"type": "near-miss",
+						"explanation": "Sirena, tridente y medusa parecen salir del fondo del mar, pero falta un cuarto elemento marino. La sirena va con las faldas y los otros dos con Grecia."
+					},
+					{
+						"apparentCategory": "Mitos griegos",
+						"words": [
+							"🧜",
+							"🔱",
+							"🪼",
+							"🏺"
+						],
+						"type": "false-group",
+						"explanation": "Las sirenas también tentaron a Ulises, así que el grupo es defendible, pero deja al templo sin lugar y a las faldas con solo tres dibujos."
+					},
+					{
+						"apparentCategory": "Para un día de playa",
+						"words": [
+							"⛱",
+							"🧢",
+							"🩳",
+							"🪼"
+						],
+						"type": "false-group",
+						"explanation": "Sombrilla, gorra, short y medusa arman una escena de playa, pero juntarlos rompe los grupos del calor, de Grecia y de los videos."
+					},
+					{
+						"apparentCategory": "Ropa para el calor o tipo de falda",
+						"words": [
+							"🩳"
+						],
+						"type": "ambiguous",
+						"explanation": "El short sirve para el calor y también existe la falda short, pero los videos cortos solo se completan con él."
+					},
+					{
+						"apparentCategory": "Ser de la mitología griega o tipo de falda",
+						"words": [
+							"🧜"
+						],
+						"type": "ambiguous",
+						"explanation": "La sirena encaja en los mitos griegos y en el mar, pero hace falta para completar las faldas."
+					},
+					{
+						"apparentCategory": "Animal del mar o personaje mitológico",
+						"words": [
+							"🪼"
+						],
+						"type": "ambiguous",
+						"explanation": "La medusa parece un animal de playa, pero comparte nombre con la Medusa de los mitos."
+					},
+					{
+						"apparentCategory": "Útil escolar o tipo de falda",
+						"words": [
+							"✏"
+						],
+						"type": "ambiguous",
+						"explanation": "El lápiz parece ir con el clip en la papelería, pero también nombra una falda recta y ajustada."
+					},
+					{
+						"apparentCategory": "Medicina o video corto",
+						"words": [
+							"💊"
+						],
+						"type": "reinterpretation",
+						"explanation": "Hay que dejar de verla como medicina y pensar en su nombre: cápsula, como las cápsulas informativas de la televisión."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.87,
+					"editorialNotes": "Los videos cortos solo admiten cuatro dibujos: clip, tráiler, short y cápsula. Eso fija el short, que también tentaba en el calor y en las faldas. Sin el short, las faldas necesitan a la sirena, y entonces Grecia queda con templo, ánfora, tridente y medusa. El calor se completa con sombrilla, gorra, raspado y abanico. No se encontró otra partición completa. Solo se repiten dos pictogramas del mes: globo y campana."
+				},
+				"labels": [
+					{
+						"glyph": "🩳",
+						"label": "short"
+					},
+					{
+						"glyph": "🧜",
+						"label": "sirena"
+					},
+					{
+						"glyph": "⛱",
+						"label": "sombrilla"
+					},
+					{
+						"glyph": "🔱",
+						"label": "tridente"
+					},
+					{
+						"glyph": "✏",
+						"label": "lápiz"
+					},
+					{
+						"glyph": "📎",
+						"label": "clip"
+					},
+					{
+						"glyph": "🏺",
+						"label": "ánfora"
+					},
+					{
+						"glyph": "🧢",
+						"label": "gorra"
+					},
+					{
+						"glyph": "🪼",
+						"label": "medusa"
+					},
+					{
+						"glyph": "🪭",
+						"label": "abanico"
+					},
+					{
+						"glyph": "🔔",
+						"label": "campana"
+					},
+					{
+						"glyph": "🚛",
+						"label": "tráiler"
+					},
+					{
+						"glyph": "🍧",
+						"label": "raspado"
+					},
+					{
+						"glyph": "🏛",
+						"label": "templo"
+					},
+					{
+						"glyph": "💊",
+						"label": "cápsula"
+					},
+					{
+						"glyph": "🎈",
+						"label": "globo"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:192:1",
+			"board": [
+				"🚛",
+				"✏",
+				"🪭",
+				"🪼",
+				"🏛",
+				"💊",
+				"🔔",
+				"🧜",
+				"🍧",
+				"🩳",
+				"🔱",
+				"🎈",
+				"🏺",
+				"⛱",
+				"🧢",
+				"📎"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2195,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 764
+				},
+				"costUsd": 0.050431,
+				"latencyMs": 18195,
+				"requestId": "59ec0a8a-c2e9-4df2-9c3c-19e00f27e21b",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🪭",
+							"🍧",
+							"⛱",
+							"🧢"
+						],
+						"category": "Para aguantar el calor o el sol",
+						"explanation": "Abanico, raspado, sombrilla y gorra: cosas que se usan o se consumen para refrescarse o protegerse del sol.",
+						"confidence": 0.93,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🪼",
+							"🏛",
+							"🔱",
+							"🏺"
+						],
+						"category": "Grecia antigua y su mitología",
+						"explanation": "Medusa (la gorgona), Partenón o templo griego, tridente (de Poseidón) y ánfora.",
+						"confidence": 0.94,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🚛",
+							"💊",
+							"🩳",
+							"📎"
+						],
+						"category": "Videos o formatos audiovisuales breves",
+						"explanation": "Por su nombre: tráiler, cápsula (informativa), shorts (de YouTube) y clip.",
+						"confidence": 0.94,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"✏",
+							"🔔",
+							"🧜",
+							"🎈"
+						],
+						"category": "Tipos de falda (falda ___)",
+						"explanation": "Falda lápiz, falda campana, falda sirena y falda globo: cortes o siluetas de falda.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.95,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"🪭",
+							"🍧",
+							"⛱",
+							"🧢",
+							"🩳"
+						],
+						"apparentCategory": "Calor, playa o verano",
+						"whyRejected": "Hay cinco candidatos; los shorts se necesitan para completar los videos breves con tráiler, cápsula y clip."
+					},
+					{
+						"words": [
+							"🪼",
+							"🏛",
+							"🔱",
+							"🏺",
+							"🧜"
+						],
+						"apparentCategory": "Grecia antigua y su mitología",
+						"whyRejected": "Hay cinco candidatos; la sirena se necesita para completar los tipos de falda."
+					},
+					{
+						"words": [
+							"🪼",
+							"🧜",
+							"🔱"
+						],
+						"apparentCategory": "Mundo marino",
+						"whyRejected": "No hay un cuarto elemento claro; la sombrilla es de playa, no del mar."
+					},
+					{
+						"words": [
+							"✏",
+							"📎"
+						],
+						"apparentCategory": "Útiles de oficina o papelería",
+						"whyRejected": "Solo hay dos elementos."
+					},
+					{
+						"words": [
+							"🧢",
+							"🩳"
+						],
+						"apparentCategory": "Prendas de vestir",
+						"whyRejected": "Solo hay dos prendas en el tablero."
+					},
+					{
+						"words": [
+							"🔔",
+							"🧜"
+						],
+						"apparentCategory": "Cosas que suenan como alarma (campana, sirena)",
+						"whyRejected": "Solo hay dos elementos."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"💊"
+						],
+						"reason": "El emoji se lee antes como «pastilla» o «píldora»; el grupo exige «cápsula», lectura válida pero menos inmediata."
+					},
+					{
+						"words": [
+							"🚛"
+						],
+						"reason": "Puede leerse como «camión»; «tráiler» es natural en México, pero menos en otras regiones de Latinoamérica."
+					},
+					{
+						"words": [
+							"🍧"
+						],
+						"reason": "El nombre varía por región (raspado, granizado, raspadilla, cepillado), aunque no afecta al grupo, que se basa en el objeto."
+					}
+				],
+				"invalidCategories": [],
+				"notes": "«Cápsula» es el miembro más flojo de los videos breves, pues también puede ser de radio, pero su uso como video corto es común en México. El 🏛 es genéricamente un edificio clásico; funciona como Partenón o templo griego. Los dos señuelos (shorts y sirena) se resuelven de forma única."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Para aguantar el calor",
+						"solverCategory": "Para aguantar el calor o el sol",
+						"solverConfidence": 0.93,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "De la antigua Grecia y sus mitos",
+						"solverCategory": "Grecia antigua y su mitología",
+						"solverConfidence": 0.94,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "También son videos cortos",
+						"solverCategory": "Videos o formatos audiovisuales breves",
+						"solverConfidence": 0.94,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Falda ___",
+						"solverCategory": "Tipos de falda (falda ___)",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "blue",
+						"words": [
+							"💊"
+						],
+						"reason": "El emoji se lee antes como «pastilla» o «píldora»; el grupo exige «cápsula», lectura válida pero menos inmediata."
+					},
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "blue",
+						"words": [
+							"🚛"
+						],
+						"reason": "Puede leerse como «camión»; «tráiler» es natural en México, pero menos en otras regiones de Latinoamérica."
+					},
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "yellow",
+						"words": [
+							"🍧"
+						],
+						"reason": "El nombre varía por región (raspado, granizado, raspadilla, cepillado), aunque no afecta al grupo, que se basa en el objeto."
+					}
+				],
+				"solverConfidence": 0.95,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1092,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 7166
+				},
+				"costUsd": 0.07961,
+				"latencyMs": 10046,
+				"requestId": "998ea761-d199-4c5d-bb4b-a5950061dae0",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 88,
+					"solutionUniqueness": 95,
+					"misdirectionQuality": 84,
+					"categoryOriginality": 87,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 90
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Strong medium puzzle; keep all four groups. The blind solver recovered the exact partition and found no alternative.\n\nUniqueness: \"También son videos cortos\" admits only 📎, 🚛, 🩳 and 💊, which pulls 🩳 out of the heat group. \"Falda ___\" then needs 🧜, which pulls it out of Greece. Although \"falda short\" exists, using 🩳 there leaves the video group with three members.\n\nPurple: \"falda sirena\", \"falda lápiz\", \"falda globo\" and \"falda campana\" are all established, natural names, and the rule is obvious once seen.\n\nMisdirection: 🧜 in Greek myths or the sea, 🩳 in heat or beach, and the 🧜 🔱 🪼 and ✏ 📎 🔔 trios spread interference across all the groups. The beach set ⛱ 🧢 🩳 🪼 is a plausible false four.\n\nMinor weak points, none disqualifying:\n1. 💊 is read first as \"pastilla\", and \"cápsula\" is the loosest video sense because it can also be a radio segment. The explanation already mentions \"pastilla\". If you revise blue, this is the only member worth replacing, but only with an equally unique video term.\n2. 🚛 can be read as \"camión\". \"Tráiler\" is natural in Mexico, but the explanation should mention the other name.\n3. \"Short\" for a video is usually heard as \"shorts\" or \"un short de YouTube\". The current explanation covers this.\n4. 🍧 varies by region (\"raspado\", \"granizado\", \"raspadilla\"), but its group works from the picture, so no change is needed."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 88,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 84,
+					"categoryOriginality": 87,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 90
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 89.7,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 45525,
+				"cacheReadInputTokens": 9678,
+				"cacheCreationInputTokens": 21661
+			},
+			"costUsd": 1.085748,
+			"latencyMs": 413077
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1430,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1417
+					},
+					"costUsd": 0.040433,
+					"latencyMs": 14846,
+					"requestId": "4af27437-d6c4-47ec-b0e5-e974d0899a4a",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "En la plaza, a mediodía y con el sol a plomo, se agradecen muchísimo."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Su mundo es de columnas, dioses caprichosos y una melena que muerde."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Di sus nombres y dale play: ninguno te quita mucho tiempo."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "A cada nombre le falta delante algo que empieza en la cintura."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1430,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1417
+		},
+		"costUsd": 0.040433,
+		"latencyMs": 14846
+	}
+}

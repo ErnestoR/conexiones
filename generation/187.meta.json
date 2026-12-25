@@ -1,0 +1,775 @@
+{
+	"id": 187,
+	"createdAt": "2026-12-25T00:55:40.778Z",
+	"runId": "2026-12-25T00-49-22Z-egia",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v2",
+			"promptSha256": "72f53423a80fa3f3d64e17d6adb317f3782619c694e935c7ca924d82bab77fc2"
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 88,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 41993,
+			"cacheReadInputTokens": 12125,
+			"cacheCreationInputTokens": 22994
+		},
+		"costUsd": 1.026269,
+		"latencyMs": 377838
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T00:49:22.883Z",
+			"finishedAt": "2026-12-25T00:55:26.950Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 34896,
+					"cacheReadInputTokens": 5456,
+					"cacheCreationInputTokens": 12819
+				},
+				"costUsd": 0.801571,
+				"latencyMs": 313456,
+				"requestId": "710959b9-5c72-47ee-90b0-333c9b10827c",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"🌎",
+					"💡",
+					"🚲",
+					"🎡",
+					"🔒",
+					"🦶",
+					"🌙",
+					"🚕",
+					"🗼",
+					"🎿",
+					"🪛",
+					"⛓",
+					"🩰",
+					"☀",
+					"🪠",
+					"🖥"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Se compran en la ferretería",
+						"mechanic": "Categoría semántica a partir de lo que muestran los dibujos",
+						"words": [
+							"💡",
+							"🔒",
+							"⛓",
+							"🪠"
+						],
+						"explanation": "Foco, candado, cadena y destapacaños se compran en la ferretería o tlapalería. El desarmador también se vende ahí, pero hace falta en otro grupo."
+					},
+					{
+						"difficulty": "green",
+						"category": "En una lectura de tarot",
+						"mechanic": "Conjunto cultural: arcanos mayores del tarot",
+						"words": [
+							"🗼",
+							"🎡",
+							"☀",
+							"🌙"
+						],
+						"explanation": "La Torre, la Rueda de la Fortuna, el Sol y la Luna son cartas del tarot. El Mundo también lo es, pero aquí ese dibujo se lee como «Tierra» y completa otro grupo."
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ acuático/a",
+						"mechanic": "Nombres que completan una expresión común",
+						"words": [
+							"🎿",
+							"🚕",
+							"🩰",
+							"🚲"
+						],
+						"explanation": "Se completan con «acuático» o «acuática»: esquí acuático, taxi acuático, ballet acuático y bicicleta (o bici) acuática."
+					},
+					{
+						"difficulty": "purple",
+						"category": "___ plano/a",
+						"mechanic": "Nombres que completan una expresión común, con cambio de interpretación",
+						"words": [
+							"🪛",
+							"🌎",
+							"🖥",
+							"🦶"
+						],
+						"explanation": "Se completan con «plano» o «plana»: desarmador plano (el que no es de cruz), Tierra plana (la de los terraplanistas; el dibujo también se llama mundo), pantalla plana (también monitor) y pie plano."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Se compran en la ferretería",
+						"words": [
+							"💡",
+							"🔒",
+							"⛓",
+							"🪛"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro se venden en la ferretería, pero sin el desarmador el grupo de «plano/a» se queda con tres y el destapacaños no tiene a dónde ir."
+					},
+					{
+						"apparentCategory": "Dan luz",
+						"words": [
+							"💡",
+							"☀",
+							"🌙",
+							"🖥"
+						],
+						"type": "false-group",
+						"explanation": "Foco, sol, luna y pantalla iluminan, pero elegirlos juntos rompe tres grupos a la vez."
+					},
+					{
+						"apparentCategory": "Astros",
+						"words": [
+							"☀",
+							"🌙",
+							"🌎"
+						],
+						"type": "near-miss",
+						"explanation": "Sol, Luna y Tierra piden un cuarto astro que no está en el tablero. Dos son cartas del tarot y la Tierra completa «Tierra plana»."
+					},
+					{
+						"apparentCategory": "Cosas para los pies",
+						"words": [
+							"🎿",
+							"🩰",
+							"🦶"
+						],
+						"type": "near-miss",
+						"explanation": "Los esquís y las zapatillas de ballet van en los pies y el pie está a la vista, pero no hay un cuarto. Dos completan «acuático» y el pie es «plano»."
+					},
+					{
+						"apparentCategory": "Tienen ruedas o son una rueda",
+						"words": [
+							"🚕",
+							"🚲",
+							"🎡"
+						],
+						"type": "near-miss",
+						"explanation": "El taxi y la bicicleta ruedan y la rueda de la fortuna gira, pero falta un cuarto. Esta última es una carta del tarot."
+					},
+					{
+						"apparentCategory": "Tarot, astros o expresión",
+						"words": [
+							"🌎"
+						],
+						"type": "ambiguous",
+						"explanation": "Como «mundo» es carta del tarot y como planeta va con el sol y la luna, pero aquí es la «Tierra plana»."
+					},
+					{
+						"apparentCategory": "Ferretería o expresión",
+						"words": [
+							"🪛"
+						],
+						"type": "ambiguous",
+						"explanation": "Encaja de forma natural en la ferretería, pero se necesita para «desarmador plano»."
+					},
+					{
+						"apparentCategory": "Ruedas, feria o tarot",
+						"words": [
+							"🎡"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece ir con los vehículos o con un paseo, pero la Rueda de la Fortuna es una carta del tarot."
+					},
+					{
+						"apparentCategory": "Dan luz o ferretería",
+						"words": [
+							"💡"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ir con el sol y la luna porque ilumina, pero su lugar es la ferretería."
+					},
+					{
+						"apparentCategory": "Partes de una bicicleta o ferretería",
+						"words": [
+							"⛓"
+						],
+						"type": "ambiguous",
+						"explanation": "Con la bicicleta y el candado sugiere un grupo de ciclismo, pero se compra en la ferretería."
+					},
+					{
+						"apparentCategory": "Un planeta",
+						"words": [
+							"🌎"
+						],
+						"type": "reinterpretation",
+						"explanation": "Hay que dejar de verlo como astro o como «mundo» y leerlo como la primera palabra de «Tierra plana»."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.88,
+					"editorialNotes": "Hay cinco candidatos para la ferretería (sobra el desarmador) y cinco para el tarot (sobra el mundo). Ambos sobrantes son indispensables en «___ plano/a», que sin ellos solo tiene pie y pantalla, y eso deja una sola partición completa. El grupo «acuático/a» no comparte entradas con ningún otro. Solo se repiten dos pictogramas del mes: sol y luna."
+				},
+				"labels": [
+					{
+						"glyph": "🌎",
+						"label": "Tierra"
+					},
+					{
+						"glyph": "💡",
+						"label": "foco"
+					},
+					{
+						"glyph": "🚲",
+						"label": "bicicleta"
+					},
+					{
+						"glyph": "🎡",
+						"label": "rueda de la fortuna"
+					},
+					{
+						"glyph": "🔒",
+						"label": "candado"
+					},
+					{
+						"glyph": "🦶",
+						"label": "pie"
+					},
+					{
+						"glyph": "🌙",
+						"label": "luna"
+					},
+					{
+						"glyph": "🚕",
+						"label": "taxi"
+					},
+					{
+						"glyph": "🗼",
+						"label": "torre"
+					},
+					{
+						"glyph": "🎿",
+						"label": "esquí"
+					},
+					{
+						"glyph": "🪛",
+						"label": "desarmador"
+					},
+					{
+						"glyph": "⛓",
+						"label": "cadena"
+					},
+					{
+						"glyph": "🩰",
+						"label": "ballet"
+					},
+					{
+						"glyph": "☀",
+						"label": "sol"
+					},
+					{
+						"glyph": "🪠",
+						"label": "destapacaños"
+					},
+					{
+						"glyph": "🖥",
+						"label": "pantalla"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:187:1",
+			"board": [
+				"🌙",
+				"🪠",
+				"☀",
+				"🌎",
+				"🔒",
+				"⛓",
+				"🎿",
+				"🖥",
+				"🩰",
+				"🚲",
+				"🎡",
+				"🦶",
+				"💡",
+				"🪛",
+				"🚕",
+				"🗼"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 4688,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 765
+				},
+				"costUsd": 0.100299,
+				"latencyMs": 40335,
+				"requestId": "1b7c4021-f847-461c-95bb-1fc0bd332994",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🌙",
+							"☀",
+							"🎡",
+							"🗼"
+						],
+						"category": "Arcanos mayores del tarot",
+						"explanation": "La Luna, El Sol, La Rueda de la Fortuna y La Torre son cartas del tarot.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"🪠",
+							"🔒",
+							"⛓",
+							"💡"
+						],
+						"category": "Cosas que se compran en la ferretería",
+						"explanation": "Destapacaños, candado, cadena y foco son artículos típicos de ferretería o tlapalería.",
+						"confidence": 0.9,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🎿",
+							"🩰",
+							"🚲",
+							"🚕"
+						],
+						"category": "___ acuático/a",
+						"explanation": "Esquí acuático, ballet acuático, bicicleta acuática y taxi acuático.",
+						"confidence": 0.93,
+						"estimatedDifficulty": "purple"
+					},
+					{
+						"words": [
+							"🌎",
+							"🖥",
+							"🦶",
+							"🪛"
+						],
+						"category": "___ plano/a",
+						"explanation": "Tierra plana, pantalla plana, pie plano y desarmador (destornillador) plano.",
+						"confidence": 0.94,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.93,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"🌙",
+							"☀",
+							"🌎",
+							"🎡",
+							"🗼"
+						],
+						"apparentCategory": "Arcanos del tarot, incluido El Mundo",
+						"whyRejected": "Son cinco candidatos. 🌎 se necesita como 'Tierra plana', porque ningún otro arcano encaja con 'plano/a'."
+					},
+					{
+						"words": [
+							"🪠",
+							"🪛",
+							"🔒",
+							"⛓",
+							"💡"
+						],
+						"apparentCategory": "Artículos de ferretería",
+						"whyRejected": "Son cinco candidatos. 🪛 es el que completa 'desarmador plano'; los demás no admiten 'plano' con naturalidad."
+					},
+					{
+						"words": [
+							"🌙",
+							"☀",
+							"🌎"
+						],
+						"apparentCategory": "Astros",
+						"whyRejected": "Solo hay tres y no existe un cuarto astro en el tablero."
+					},
+					{
+						"words": [
+							"🌙",
+							"☀",
+							"💡"
+						],
+						"apparentCategory": "Fuentes de luz",
+						"whyRejected": "Falta un cuarto elemento claro; 🖥 sería forzado."
+					},
+					{
+						"words": [
+							"🚲",
+							"🚕",
+							"🎡",
+							"🎿"
+						],
+						"apparentCategory": "Transporte o cosas con ruedas",
+						"whyRejected": "Los esquís no tienen ruedas y la rueda de la fortuna no es un transporte."
+					},
+					{
+						"words": [
+							"🦶",
+							"🩰",
+							"🎿",
+							"🚲"
+						],
+						"apparentCategory": "Relacionado con los pies",
+						"whyRejected": "La regla es imprecisa y deja sin cuarto elemento a 'plano/a' y a 'acuático/a'."
+					},
+					{
+						"words": [
+							"🖥",
+							"🦶",
+							"💡",
+							"⛓"
+						],
+						"apparentCategory": "Partes de una lámpara (pantalla, pie, foco, cadena)",
+						"whyRejected": "La cadena es dudosa como parte de una lámpara y el resto del tablero no se puede completar."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "🪠",
+						"reason": "Objeto conocido, pero su nombre varía mucho: destapacaños, bomba, sopapa, chupón, desatascador."
+					},
+					{
+						"word": "🪛",
+						"reason": "Se llama desarmador en México y destornillador en otros países; ambos admiten 'plano'."
+					}
+				],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"🩰"
+						],
+						"reason": "El pictograma muestra zapatillas de ballet; hay que leerlo como 'ballet' para llegar a 'ballet acuático', nombre popular de la natación artística."
+					},
+					{
+						"words": [
+							"🖥"
+						],
+						"reason": "Hay que leerlo como 'pantalla' y no como 'computadora' para formar 'pantalla plana'."
+					},
+					{
+						"words": [
+							"🗼"
+						],
+						"reason": "Representa la Torre de Tokio; hay que leerlo de forma genérica como 'torre'."
+					}
+				],
+				"invalidCategories": [],
+				"notes": "Los cruces de 🌎 (tarot o plana) y 🪛 (ferretería o plano) se resuelven de forma única, porque 'plano/a' necesita ambos. No encontré otra partición completa defendible."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "green",
+						"category": "En una lectura de tarot",
+						"solverCategory": "Arcanos mayores del tarot",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Se compran en la ferretería",
+						"solverCategory": "Cosas que se compran en la ferretería",
+						"solverConfidence": 0.9,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ acuático/a",
+						"solverCategory": "___ acuático/a",
+						"solverConfidence": 0.93,
+						"estimatedDifficulty": "purple"
+					},
+					{
+						"difficulty": "purple",
+						"category": "___ plano/a",
+						"solverCategory": "___ plano/a",
+						"solverConfidence": 0.94,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "blue",
+						"words": [
+							"🩰"
+						],
+						"reason": "El pictograma muestra zapatillas de ballet; hay que leerlo como 'ballet' para llegar a 'ballet acuático', nombre popular de la natación artística."
+					},
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "purple",
+						"words": [
+							"🖥"
+						],
+						"reason": "Hay que leerlo como 'pantalla' y no como 'computadora' para formar 'pantalla plana'."
+					},
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "green",
+						"words": [
+							"🗼"
+						],
+						"reason": "Representa la Torre de Tokio; hay que leerlo de forma genérica como 'torre'."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "yellow",
+						"words": [
+							"🪠"
+						],
+						"reason": "Objeto conocido, pero su nombre varía mucho: destapacaños, bomba, sopapa, chupón, desatascador."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"🪛"
+						],
+						"reason": "Se llama desarmador en México y destornillador en otros países; ambos admiten 'plano'."
+					}
+				],
+				"solverConfidence": 0.93,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1113,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 7903
+				},
+				"costUsd": 0.085926,
+				"latencyMs": 10220,
+				"requestId": "fc8acc9c-0f5f-46a8-a3cb-49a55a0d2e2d",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 90,
+					"solutionUniqueness": 95,
+					"misdirectionQuality": 82,
+					"categoryOriginality": 78,
+					"difficultyProgression": 84,
+					"vocabularyAccessibility": 90
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups. The puzzle is sound, and the blind solver recovered the exact intended partition with no alternative.\n\nValidity: all eight expressions are natural in Mexico: \"esquí acuático\", \"taxi acuático\", \"ballet acuático\", \"bicicleta acuática\", \"desarmador plano\", \"Tierra plana\", \"pantalla plana\", \"pie plano\". The solver's flags are not defects. 🩰 suggests \"ballet\" readily, 🖥 as \"pantalla\" is a fair purple reinterpretation, and 🗼 reads as a generic tower. Regional names for 🪠 do not matter because its group is semantic, and 🪛 works with both \"desarmador\" and \"destornillador\".\n\nUniqueness: 🌎 also fits the tarot and 🪛 also fits the hardware store, but \"___ plano/a\" needs both. No other tarot card or hardware item completes \"plano/a\" naturally, so there is only one complete solution.\n\nMisdirection: the five-candidate overlaps in yellow and green are the best feature, supported by the trio ☀ 🌙 🌎 and the false hardware group 💡 🔒 ⛓ 🪛. \"Dan luz\" with 🖥 is a weaker decoy.\n\nOptional improvements, none blocking:\n1. Blue and purple share the same mechanic (noun + adjective), so solving one hints at the other. In a future puzzle, make one of them a double-meaning group.\n2. Blue has no fifth candidate and overlaps the other groups only through loose trios (feet, wheels). An extra glyph elsewhere that also completes \"acuático/a\" would strengthen it, provided the solution stays unique."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 90,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 82,
+					"categoryOriginality": 78,
+					"difficultyProgression": 84,
+					"vocabularyAccessibility": 90
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 88,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 40697,
+				"cacheReadInputTokens": 9678,
+				"cacheCreationInputTokens": 21487
+			},
+			"costUsd": 0.987796,
+			"latencyMs": 364011
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1296,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1507
+					},
+					"costUsd": 0.038473,
+					"latencyMs": 13827,
+					"requestId": "111db972-6912-491f-bdcf-5949ba1859bd",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "La lámpara, la reja, el baño: todo se resuelve en el mismo mostrador."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Salen a la mesa cuando alguien quiere saber qué le espera."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Agrégales la misma palabra y ninguno se salva de mojarse."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "A todos les falta una palabra que le va bien a una mesa y mal a una naranja."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1296,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1507
+		},
+		"costUsd": 0.038473,
+		"latencyMs": 13827
+	}
+}

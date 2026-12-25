@@ -1,0 +1,729 @@
+{
+	"id": 183,
+	"createdAt": "2026-12-25T00:26:14.855Z",
+	"runId": "2026-12-25T00-21-33Z-z1h1",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v2",
+			"promptSha256": "72f53423a80fa3f3d64e17d6adb317f3782619c694e935c7ca924d82bab77fc2"
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 90.1,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 31489,
+			"cacheReadInputTokens": 12125,
+			"cacheCreationInputTokens": 21663
+		},
+		"costUsd": 0.805541,
+		"latencyMs": 281315
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T00:21:33.481Z",
+			"finishedAt": "2026-12-25T00:25:59.512Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 25245,
+					"cacheReadInputTokens": 5456,
+					"cacheCreationInputTokens": 12116
+				},
+				"costUsd": 0.602927,
+				"latencyMs": 223461,
+				"requestId": "5ad23ae5-a73b-4066-b9dd-8b2e5617ba36",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"🐻",
+					"🔑",
+					"🎮",
+					"🫏",
+					"🦜",
+					"🛏",
+					"🧅",
+					"📻",
+					"🤖",
+					"🐈",
+					"🧳",
+					"👸",
+					"🐉",
+					"⏰",
+					"💀",
+					"🌊"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Funcionan con pilas o batería",
+						"mechanic": "Categoría semántica a partir de lo que muestra la imagen",
+						"words": [
+							"⏰",
+							"📻",
+							"🎮",
+							"🤖"
+						],
+						"explanation": "El despertador, el radio, el control de videojuegos y el robot necesitan pilas o batería para funcionar."
+					},
+					{
+						"difficulty": "green",
+						"category": "En el mundo de Shrek",
+						"mechanic": "Referencia cultural",
+						"words": [
+							"🧅",
+							"🐉",
+							"🫏",
+							"👸"
+						],
+						"explanation": "La cebolla (los ogros tienen capas, como las cebollas), el dragón (la dragona que cuida el castillo), el burro (Burro, su compañero) y la princesa (Fiona) aparecen en las películas de Shrek."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Hacer el ___ o hacer la ___",
+						"mechanic": "Nombres que completan una expresión",
+						"words": [
+							"🐻",
+							"🌊",
+							"🧳",
+							"🛏"
+						],
+						"explanation": "Hacer el oso (pasar una vergüenza), hacer la ola (en el estadio), hacer la maleta (antes de viajar) y hacer la cama (también se dice tenderla)."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Otro significado en el taller mecánico",
+						"mechanic": "Nombres con doble significado",
+						"words": [
+							"🐈",
+							"🦜",
+							"💀",
+							"🔑"
+						],
+						"explanation": "En el taller, el gato levanta el coche, el perico es la llave ajustable, la calavera es la luz trasera y la llave sirve para apretar tuercas."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "En el hotel",
+						"words": [
+							"🔑",
+							"🧳",
+							"🛏"
+						],
+						"type": "near-miss",
+						"explanation": "Llave, maleta y cama hacen pensar en un hotel, pero no hay un cuarto elemento claro: la maleta y la cama completan «hacer la ___» y la llave va al taller."
+					},
+					{
+						"apparentCategory": "Juguetes",
+						"words": [
+							"🐻",
+							"🤖",
+							"🎮"
+						],
+						"type": "near-miss",
+						"explanation": "Oso, robot y control parecen salir de un cuarto de juegos, pero falta el cuarto: el oso completa «hacer el oso» y los otros dos usan pilas."
+					},
+					{
+						"apparentCategory": "Personajes y cosas de Shrek",
+						"words": [
+							"🧅",
+							"🐉",
+							"🫏",
+							"🐈"
+						],
+						"type": "false-group",
+						"explanation": "El gato recuerda al Gato con Botas y cabe en Shrek, pero si se elige aquí la princesa se queda sin grupo y al taller mecánico le falta una pieza."
+					},
+					{
+						"apparentCategory": "Animales de verdad",
+						"words": [
+							"🐻",
+							"🫏",
+							"🐈",
+							"🦜"
+						],
+						"type": "false-group",
+						"explanation": "Oso, burro, gato y perico son animales, pero pertenecen a tres grupos distintos; juntarlos desarma la solución."
+					},
+					{
+						"apparentCategory": "Hablan sin ser personas",
+						"words": [
+							"🦜",
+							"📻",
+							"🤖"
+						],
+						"type": "red-herring",
+						"explanation": "El perico, el radio y el robot pueden «hablar», pero el perico se necesita en el taller mecánico."
+					},
+					{
+						"apparentCategory": "Shrek, animales o taller mecánico",
+						"words": [
+							"🐈"
+						],
+						"type": "ambiguous",
+						"explanation": "El gato puede ser el Gato con Botas, una mascota o la herramienta que levanta el coche."
+					},
+					{
+						"apparentCategory": "Hotel o taller mecánico",
+						"words": [
+							"🔑"
+						],
+						"type": "ambiguous",
+						"explanation": "La llave abre la habitación del hotel, pero también es la herramienta que aprieta tuercas."
+					},
+					{
+						"apparentCategory": "Animales, juguetes o hacer el ___",
+						"words": [
+							"🐻"
+						],
+						"type": "ambiguous",
+						"explanation": "El oso puede ser un animal, un peluche o el que se hace al pasar una vergüenza."
+					},
+					{
+						"apparentCategory": "Hotel, recámara o hacer la ___",
+						"words": [
+							"🛏"
+						],
+						"type": "ambiguous",
+						"explanation": "La cama combina con la maleta y la llave en un hotel, o con el despertador en la recámara, pero completa «hacer la cama»."
+					},
+					{
+						"apparentCategory": "Pirata o taller mecánico",
+						"words": [
+							"💀"
+						],
+						"type": "ambiguous",
+						"explanation": "Junto al perico, la calavera sugiere un barco pirata, pero en México también es la luz trasera del coche."
+					},
+					{
+						"apparentCategory": "Ave que habla",
+						"words": [
+							"🦜"
+						],
+						"type": "reinterpretation",
+						"explanation": "El perico deja de ser un ave y se lee por su nombre: en el taller es la llave ajustable."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.86,
+					"editorialNotes": "El gato cabe en Shrek y en el taller, pero la princesa solo tiene lugar en Shrek y el taller necesita al gato para completar cuatro, así que la partición es única. Los cuatro aparatos con pilas no tienen un quinto candidato. En el grupo morado, gato y llave se entienden en casi toda Latinoamérica; calavera (luz trasera) y perico (llave ajustable) son usos mexicanos. «Hacer la cama» convive en México con «tender la cama». Solo se repiten dos pictogramas del mes: burro y gato."
+				},
+				"labels": [
+					{
+						"glyph": "🐻",
+						"label": "oso"
+					},
+					{
+						"glyph": "🔑",
+						"label": "llave"
+					},
+					{
+						"glyph": "🎮",
+						"label": "control"
+					},
+					{
+						"glyph": "🫏",
+						"label": "burro"
+					},
+					{
+						"glyph": "🦜",
+						"label": "perico"
+					},
+					{
+						"glyph": "🛏",
+						"label": "cama"
+					},
+					{
+						"glyph": "🧅",
+						"label": "cebolla"
+					},
+					{
+						"glyph": "📻",
+						"label": "radio"
+					},
+					{
+						"glyph": "🤖",
+						"label": "robot"
+					},
+					{
+						"glyph": "🐈",
+						"label": "gato"
+					},
+					{
+						"glyph": "🧳",
+						"label": "maleta"
+					},
+					{
+						"glyph": "👸",
+						"label": "princesa"
+					},
+					{
+						"glyph": "🐉",
+						"label": "dragón"
+					},
+					{
+						"glyph": "⏰",
+						"label": "despertador"
+					},
+					{
+						"glyph": "💀",
+						"label": "calavera"
+					},
+					{
+						"glyph": "🌊",
+						"label": "ola"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:183:1",
+			"board": [
+				"⏰",
+				"👸",
+				"🧳",
+				"🫏",
+				"🦜",
+				"🐻",
+				"🤖",
+				"🧅",
+				"🐈",
+				"📻",
+				"🐉",
+				"🎮",
+				"💀",
+				"🌊",
+				"🛏",
+				"🔑"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 3281,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 764
+				},
+				"costUsd": 0.072151,
+				"latencyMs": 29416,
+				"requestId": "03b10325-aa26-4c81-b759-7fbc8246881b",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"👸",
+							"🫏",
+							"🧅",
+							"🐉"
+						],
+						"category": "Shrek",
+						"explanation": "La princesa Fiona, Burro, la dragona y la cebolla («los ogros son como las cebollas»).",
+						"confidence": 0.9,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"⏰",
+							"🤖",
+							"📻",
+							"🎮"
+						],
+						"category": "Aparatos que funcionan con pilas o electricidad",
+						"explanation": "Despertador, robot, radio y control de videojuegos son aparatos electrónicos.",
+						"confidence": 0.83,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🧳",
+							"🐻",
+							"🌊",
+							"🛏"
+						],
+						"category": "Hacer ___",
+						"explanation": "Hacer la maleta, hacer el oso (el ridículo), hacer la ola y hacer la cama.",
+						"confidence": 0.92,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"🦜",
+							"🐈",
+							"💀",
+							"🔑"
+						],
+						"category": "En el taller mecánico (segundos sentidos)",
+						"explanation": "Perico (llave ajustable), gato (para levantar el auto), calavera (luz trasera en México) y llave (herramienta o llave del auto).",
+						"confidence": 0.8,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.82,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"👸",
+							"🫏",
+							"🧅",
+							"🐉",
+							"🐈"
+						],
+						"apparentCategory": "Shrek (con el Gato con Botas)",
+						"whyRejected": "Son cinco candidatos; el gato hace falta en el taller mecánico y los otros cuatro no tienen otro grupo claro."
+					},
+					{
+						"words": [
+							"🐈",
+							"💀",
+							"🔑",
+							"📻"
+						],
+						"apparentCategory": "Cosas de un auto",
+						"whyRejected": "Si la radio va aquí, el loro queda con despertador, robot y control, y no es un aparato."
+					},
+					{
+						"words": [
+							"🧳",
+							"🛏",
+							"🔑",
+							"⏰"
+						],
+						"apparentCategory": "Hotel o viaje",
+						"whyRejected": "Deja al oso y la ola sin grupo; maleta y cama encajan mejor con «hacer»."
+					},
+					{
+						"words": [
+							"🦜",
+							"💀",
+							"🌊",
+							"🔑"
+						],
+						"apparentCategory": "Piratas",
+						"whyRejected": "La ola y la llave son asociaciones débiles, y «hacer» perdería la ola."
+					},
+					{
+						"words": [
+							"🫏",
+							"🦜",
+							"🐻",
+							"🐈",
+							"🐉"
+						],
+						"apparentCategory": "Animales",
+						"whyRejected": "Hay cinco candidatos, uno de ellos fantástico, y rompe los otros grupos."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "🦜",
+						"reason": "Debe leerse «perico», no «loro», y conocerse como llave ajustable, uso sobre todo mexicano."
+					},
+					{
+						"word": "💀",
+						"reason": "«Calavera» como luz trasera del auto es un mexicanismo poco conocido en otros países."
+					}
+				],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"🐻"
+						],
+						"reason": "«Hacer el oso» es natural en México y Colombia, pero menos conocido en otros países; en México también se dice «hacer un oso»."
+					}
+				],
+				"invalidCategories": [],
+				"notes": "«Hacer el burro» también existe, así que 🫏 podría tentar en el grupo de «hacer», pero Shrek lo necesita. El grupo del taller mezcla herramientas (perico, gato, llave) con una pieza del auto (calavera), por lo que la regla debe ser amplia."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "green",
+						"category": "En el mundo de Shrek",
+						"solverCategory": "Shrek",
+						"solverConfidence": 0.9,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Funcionan con pilas o batería",
+						"solverCategory": "Aparatos que funcionan con pilas o electricidad",
+						"solverConfidence": 0.83,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Hacer el ___ o hacer la ___",
+						"solverCategory": "Hacer ___",
+						"solverConfidence": 0.92,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Otro significado en el taller mecánico",
+						"solverCategory": "En el taller mecánico (segundos sentidos)",
+						"solverConfidence": 0.8,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "blue",
+						"words": [
+							"🐻"
+						],
+						"reason": "«Hacer el oso» es natural en México y Colombia, pero menos conocido en otros países; en México también se dice «hacer un oso»."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"🦜"
+						],
+						"reason": "Debe leerse «perico», no «loro», y conocerse como llave ajustable, uso sobre todo mexicano."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"💀"
+						],
+						"reason": "«Calavera» como luz trasera del auto es un mexicanismo poco conocido en otros países."
+					}
+				],
+				"solverConfidence": 0.82,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1426,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 7340
+				},
+				"costUsd": 0.087682,
+				"latencyMs": 13097,
+				"requestId": "245c881e-f2d3-4e25-b7a8-1998f653dbd5",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 90,
+					"solutionUniqueness": 93,
+					"misdirectionQuality": 85,
+					"categoryOriginality": 88,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 84
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Strong medium puzzle; keep all four groups. The blind solver recovered the exact partition and found no alternative complete solution.\n\nYellow: clean and accessible. 📻 is a mild decoy for car parts, but 🦜 cannot replace it among the battery-powered devices.\n\nGreen: the Shrek set is iconic, and 🐈 (Gato con Botas) makes an excellent fifth candidate. 👸 has no other home, so the group resolves fairly.\n\nBlue: all four expressions are valid. «Hacer el oso» is natural in Mexico (also «hacer un oso»), so the solver's flag is not a defect. «Tender la cama» is more common in Mexico, but «hacer la cama» is instantly understood, and the explanation already mentions both.\n\nPurple: a very good double-meaning group and genuinely Mexican. «gato» and «llave» are widely known; «perico» (adjustable wrench) and «calavera» (tail light) are Mexican uses. That is two regionalisms, more than the general medium rule allows, but the pictogram brief explicitly asks for second meanings used in Mexico, so it is acceptable. The weakest entry is 🦜, because many players will first name it «loro»; the explanation should say that it must be read as «perico». 💀 may likewise be read first as «cráneo», but «calavera» is the natural Mexican name. The category mixes tools with a car part, and its broad wording covers both.\n\nMisdirection: the hotel trio (🔑, 🧳, 🛏), the toy trio (🐻, 🤖, 🎮), the Shrek set with 🐈 and the animal set spread interference across several groups. The animal set really has five candidates counting 🐉, so the misdirection note could mention it.\n\nOptional polish only: add the «loro»/«perico» note to the purple explanation. No replacements are required."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 90,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 85,
+					"categoryOriginality": 88,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 84
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 90.1,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 29952,
+				"cacheReadInputTokens": 9678,
+				"cacheCreationInputTokens": 20220
+			},
+			"costUsd": 0.76276,
+			"latencyMs": 265974
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1537,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1443
+					},
+					"costUsd": 0.042781,
+					"latencyMs": 15341,
+					"requestId": "c72d6621-049f-43d4-a7af-1382e2f50dab",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Suelen quedarse sin energía justo cuando más los necesitas."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Todos salen desde la primera película de un gruñón que solo quería paz."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Con el mismo verbo delante, uno te da pena y otro levanta a todo un estadio."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Entre manos llenas de grasa y cofres abiertos, sus nombres dicen otra cosa."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1537,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1443
+		},
+		"costUsd": 0.042781,
+		"latencyMs": 15341
+	}
+}

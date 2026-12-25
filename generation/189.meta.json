@@ -1,0 +1,732 @@
+{
+	"id": 189,
+	"createdAt": "2026-12-25T01:12:16.391Z",
+	"runId": "2026-12-25T01-07-55Z-o63k",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v2",
+			"promptSha256": "72f53423a80fa3f3d64e17d6adb317f3782619c694e935c7ca924d82bab77fc2"
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 86.5,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 28761,
+			"cacheReadInputTokens": 12125,
+			"cacheCreationInputTokens": 22942
+		},
+		"costUsd": 0.761213,
+		"latencyMs": 261239
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T01:07:55.100Z",
+			"finishedAt": "2026-12-25T01:12:01.713Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 19985,
+					"cacheReadInputTokens": 5456,
+					"cacheCreationInputTokens": 13180
+				},
+				"costUsd": 0.506239,
+				"latencyMs": 177553,
+				"requestId": "1a7cb076-3511-46bd-b44c-26b660a28366",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"🪁",
+					"🦭",
+					"🐙",
+					"⛳",
+					"🦞",
+					"🪅",
+					"🛡",
+					"🎣",
+					"🧹",
+					"🪀",
+					"🦑",
+					"🪺",
+					"🦪",
+					"🦬",
+					"🌧",
+					"📿"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "En el menú de una marisquería",
+						"mechanic": "Categoría semántica visual",
+						"words": [
+							"🐙",
+							"🦑",
+							"🦞",
+							"🦪"
+						],
+						"explanation": "Pulpo, calamar, langosta y ostión (u ostra) son mariscos que se piden en una marisquería. La foca también vive en el mar, pero nadie la pide en un coctel."
+					},
+					{
+						"difficulty": "green",
+						"category": "Sin hilo no sirven",
+						"mechanic": "Atributo compartido",
+						"words": [
+							"🪁",
+							"🪀",
+							"🎣",
+							"📿"
+						],
+						"explanation": "El papalote se vuela con hilo, el yoyo sube y baja por su hilo, la caña pesca con hilo de pescar y las cuentas del rosario (o collar) van ensartadas en un hilo."
+					},
+					{
+						"difficulty": "blue",
+						"category": "También son marcas del súper en México",
+						"mechanic": "Doble significado: palabra común y marca",
+						"words": [
+							"🦭",
+							"🪺",
+							"🦬",
+							"🛡"
+						],
+						"explanation": "Foca es un detergente, Nido es una leche en polvo, Búfalo es una salsa y Escudo es un jabón. Al animal de la imagen también se le llama bisonte, pero en México es común decirle búfalo."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Palo de ___",
+						"mechanic": "Completar la expresión",
+						"words": [
+							"⛳",
+							"🧹",
+							"🪅",
+							"🌧"
+						],
+						"explanation": "Palo de golf, palo de escoba, palo de piñata y palo de lluvia (el instrumento que suena como un aguacero al inclinarlo)."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Viven en el mar",
+						"words": [
+							"🦭",
+							"🐙",
+							"🦑",
+							"🦞"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro son animales marinos, pero si la foca entra aquí, el ostión se queda sin grupo y falta una marca del súper."
+					},
+					{
+						"apparentCategory": "Juegos de niños",
+						"words": [
+							"🪁",
+							"🪀",
+							"🪅"
+						],
+						"type": "near-miss",
+						"explanation": "Papalote, yoyo y piñata recuerdan a la infancia, pero no hay un cuarto juego infantil. La piñata se va con su palo."
+					},
+					{
+						"apparentCategory": "Pasatiempos al aire libre",
+						"words": [
+							"⛳",
+							"🎣",
+							"🪁"
+						],
+						"type": "near-miss",
+						"explanation": "Jugar golf, pescar y volar papalote forman un trío convincente sin cuarto integrante. El golf completa una expresión y los otros dos necesitan hilo."
+					},
+					{
+						"apparentCategory": "Animales o marcas",
+						"words": [
+							"🦭"
+						],
+						"type": "ambiguous",
+						"explanation": "La foca parece ir con los animales del mar, pero su nombre también es el de un detergente."
+					},
+					{
+						"apparentCategory": "Juegos con cuerda o expresión con palo",
+						"words": [
+							"🪅"
+						],
+						"type": "ambiguous",
+						"explanation": "La piñata se cuelga de una cuerda y parece ir con el papalote y el yoyo, pero aquí importa el palo con que se rompe."
+					},
+					{
+						"apparentCategory": "Cosas del mar o cosas con hilo",
+						"words": [
+							"🎣"
+						],
+						"type": "ambiguous",
+						"explanation": "La caña de pescar hace pensar en el pulpo y el calamar, o en un palo largo, pero lo que cuenta es su hilo."
+					},
+					{
+						"apparentCategory": "Deporte o expresión",
+						"words": [
+							"⛳"
+						],
+						"type": "ambiguous",
+						"explanation": "El golf sugiere deportes y pasatiempos, pero completa la frase «palo de golf»."
+					},
+					{
+						"apparentCategory": "Naturaleza y clima",
+						"words": [
+							"🌧"
+						],
+						"type": "reinterpretation",
+						"explanation": "La lluvia deja de ser un fenómeno del clima y se vuelve parte del nombre de un instrumento: el palo de lluvia."
+					},
+					{
+						"apparentCategory": "Naturaleza",
+						"words": [
+							"🦬",
+							"🪺",
+							"🌧"
+						],
+						"type": "red-herring",
+						"explanation": "Búfalo, nido y lluvia parecen un paisaje natural, pero dos son marcas y la otra completa una expresión."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.85,
+					"editorialNotes": "La foca compite con los mariscos, pero el ostión solo cabe en la marisquería, y eso fija el grupo amarillo. La piñata puede tentar al grupo del hilo porque cuelga de una cuerda; sin embargo, ni el papalote, ni el yoyo, ni la caña, ni el rosario completan «palo de ___», así que el intercambio no funciona. El grupo azul depende de marcas conocidas en México. Solo se repiten dos pictogramas del mes: escoba y escudo."
+				},
+				"labels": [
+					{
+						"glyph": "🪁",
+						"label": "papalote"
+					},
+					{
+						"glyph": "🦭",
+						"label": "foca"
+					},
+					{
+						"glyph": "🐙",
+						"label": "pulpo"
+					},
+					{
+						"glyph": "⛳",
+						"label": "golf"
+					},
+					{
+						"glyph": "🦞",
+						"label": "langosta"
+					},
+					{
+						"glyph": "🪅",
+						"label": "piñata"
+					},
+					{
+						"glyph": "🛡",
+						"label": "escudo"
+					},
+					{
+						"glyph": "🎣",
+						"label": "caña de pescar"
+					},
+					{
+						"glyph": "🧹",
+						"label": "escoba"
+					},
+					{
+						"glyph": "🪀",
+						"label": "yoyo"
+					},
+					{
+						"glyph": "🦑",
+						"label": "calamar"
+					},
+					{
+						"glyph": "🪺",
+						"label": "nido"
+					},
+					{
+						"glyph": "🦪",
+						"label": "ostión"
+					},
+					{
+						"glyph": "🦬",
+						"label": "búfalo"
+					},
+					{
+						"glyph": "🌧",
+						"label": "lluvia"
+					},
+					{
+						"glyph": "📿",
+						"label": "rosario"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:189:1",
+			"board": [
+				"⛳",
+				"🛡",
+				"🦑",
+				"📿",
+				"🐙",
+				"🪺",
+				"🪀",
+				"🦭",
+				"🦞",
+				"🧹",
+				"🦪",
+				"🎣",
+				"🪁",
+				"🪅",
+				"🌧",
+				"🦬"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 5932,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 766
+				},
+				"costUsd": 0.125187,
+				"latencyMs": 57098,
+				"requestId": "1906d889-d22c-45f7-970a-08900c157342",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🦑",
+							"🐙",
+							"🦞",
+							"🦪"
+						],
+						"category": "Mariscos",
+						"explanation": "Calamar, pulpo, langosta y ostra (ostión): invertebrados marinos que se comen como mariscos. La foca queda fuera por ser mamífero.",
+						"confidence": 0.93,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🪀",
+							"🪁",
+							"🎣",
+							"📿"
+						],
+						"category": "Llevan hilo o cordón",
+						"explanation": "El yoyo, el papalote, la caña de pescar y el rosario (cuentas ensartadas) dependen de un hilo o cordón.",
+						"confidence": 0.85,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"⛳",
+							"🧹",
+							"🪅",
+							"🌧"
+						],
+						"category": "Palo de ___",
+						"explanation": "Palo de golf, palo de escoba, palo de piñata y palo de lluvia (el instrumento musical).",
+						"confidence": 0.85,
+						"estimatedDifficulty": "purple"
+					},
+					{
+						"words": [
+							"🛡",
+							"🪺",
+							"🦭",
+							"🦬"
+						],
+						"category": "Marcas conocidas en México",
+						"explanation": "Jabón Escudo, leche en polvo Nido, detergente Foca y Bisonte. Las tres primeras son marcas muy reconocibles; Bisonte es la menos segura (me suena como marca de cigarros).",
+						"confidence": 0.72,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.8,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"🦑",
+							"🐙",
+							"🦭",
+							"🦞",
+							"🦪"
+						],
+						"apparentCategory": "Animales marinos",
+						"whyRejected": "Son cinco candidatos. La foca no es marisco y hace falta en el grupo de marcas (detergente Foca)."
+					},
+					{
+						"words": [
+							"🪀",
+							"🪁",
+							"🪅",
+							"🎣"
+						],
+						"apparentCategory": "Juegos y objetos con cuerda",
+						"whyRejected": "La piñata cuelga de una cuerda, pero hace falta para «palo de ___»; sin ella, el rosario ocupa el cuarto lugar del grupo de hilo."
+					},
+					{
+						"words": [
+							"🪀",
+							"🪁",
+							"🪅"
+						],
+						"apparentCategory": "Juguetes y diversión infantil",
+						"whyRejected": "No hay un cuarto elemento claro; el golf es un deporte, no un juguete."
+					},
+					{
+						"words": [
+							"🎣",
+							"🦑",
+							"🐙",
+							"🦞"
+						],
+						"apparentCategory": "Pesca",
+						"whyRejected": "La caña es un instrumento y no una presa, y su inclusión deja sin lugar a la ostra."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "🦬",
+						"reason": "Puede leerse como búfalo o toro en vez de bisonte, y Bisonte como marca es menos conocida que Foca, Nido o Escudo."
+					},
+					{
+						"word": "⛳",
+						"reason": "El dibujo muestra un hoyo con bandera; puede leerse como bandera, banderín u hoyo en vez de golf."
+					},
+					{
+						"word": "🎣",
+						"reason": "Puede leerse como pesca, pescado o caña de pescar."
+					}
+				],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"🪅"
+						],
+						"reason": "«Palo de piñata» se entiende, pero es una expresión menos fija que «palo de escoba» o «palo de golf»; también se dice «palo para la piñata»."
+					}
+				],
+				"invalidCategories": [
+					{
+						"words": [
+							"🛡",
+							"🪺",
+							"🦭",
+							"🦬"
+						],
+						"category": "Marcas conocidas en México",
+						"reason": "No es una regla inválida, pero depende de conocimiento local mexicano y Bisonte es el eslabón débil; sería poco accesible en el resto de Latinoamérica."
+					}
+				],
+				"notes": "La piñata encaja tanto en «palo de ___» como en objetos con cuerda. El tablero se resuelve porque golf, escoba y lluvia solo admiten a la piñata como cuarta. El grupo de marcas se dedujo en parte por eliminación y no se verificó la marca Bisonte."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "En el menú de una marisquería",
+						"solverCategory": "Mariscos",
+						"solverConfidence": 0.93,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Sin hilo no sirven",
+						"solverCategory": "Llevan hilo o cordón",
+						"solverConfidence": 0.85,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Palo de ___",
+						"solverCategory": "Palo de ___",
+						"solverConfidence": 0.85,
+						"estimatedDifficulty": "purple"
+					},
+					{
+						"difficulty": "blue",
+						"category": "También son marcas del súper en México",
+						"solverCategory": "Marcas conocidas en México",
+						"solverConfidence": 0.72,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "invalid-category",
+						"difficulty": "blue",
+						"words": [
+							"🛡",
+							"🪺",
+							"🦭",
+							"🦬"
+						],
+						"reason": "Marcas conocidas en México: No es una regla inválida, pero depende de conocimiento local mexicano y Bisonte es el eslabón débil; sería poco accesible en el resto de Latinoamérica."
+					},
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "purple",
+						"words": [
+							"🪅"
+						],
+						"reason": "«Palo de piñata» se entiende, pero es una expresión menos fija que «palo de escoba» o «palo de golf»; también se dice «palo para la piñata»."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "blue",
+						"words": [
+							"🦬"
+						],
+						"reason": "Puede leerse como búfalo o toro en vez de bisonte, y Bisonte como marca es menos conocida que Foca, Nido o Escudo."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"⛳"
+						],
+						"reason": "El dibujo muestra un hoyo con bandera; puede leerse como bandera, banderín u hoyo en vez de golf."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "green",
+						"words": [
+							"🎣"
+						],
+						"reason": "Puede leerse como pesca, pescado o caña de pescar."
+					}
+				],
+				"solverConfidence": 0.8,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1302,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 7535
+				},
+				"costUsd": 0.086762,
+				"latencyMs": 11912,
+				"requestId": "19e446fd-3b60-4ecd-b147-0180f880e4eb",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 85,
+					"solutionUniqueness": 94,
+					"misdirectionQuality": 80,
+					"categoryOriginality": 85,
+					"difficultyProgression": 85,
+					"vocabularyAccessibility": 80
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Strong medium puzzle. The blind solver recovered all four groups, and no alternative partition holds up. All groups can stay; the points below are optional polish.\n\n- Yellow (🐙 🦑 🦞 🦪): clean and accessible. 🦭 is a convincing fifth sea animal, and the marisquería framing excludes it fairly.\n- Green (🪁 🪀 🎣 📿): good shared attribute. 🪅 is a fair decoy because it hangs from a cord, but ⛳, 🧹 and 🌧 need it for \"Palo de ___\". 📿 is the loosest member, since its thread is hidden, but it still satisfies the rule.\n- Blue (🦭 🪺 🦬 🛡): Foca, Nido, Búfalo and Escudo are all real, familiar supermarket brands in Mexico, so the category is valid. The weak spot is 🦬: the blind solver named it \"bisonte\" and placed it partly by elimination. The explanation already covers both names. If you revise, replace 🦬 with a glyph that has a single obvious name and is also a well-known brand. The group also depends on Mexican knowledge, which suits this brief but is harder for players elsewhere in Latin America.\n- Purple (⛳ 🧹 🪅 🌧): \"palo de golf\", \"palo de escoba\" and \"palo de lluvia\" are fixed expressions, and 🌧 gives a real change of interpretation. \"Palo de piñata\" is understood at once but is less fixed, as people also say \"el palo de la piñata\" or \"palo para la piñata\". It is acceptable, and 🪅 does useful decoy work. ⛳ may first read as a flag or a hole, but golf is easy to reach.\n\nMisdirection: 🦭 with the seafood, and 🪅 with 🪁 and 🪀, spread the interference across all four groups. The \"Naturaleza\" herring (🦬 🪺 🌧) is weaker, but nothing depends on it."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 85,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 80,
+					"categoryOriginality": 85,
+					"difficultyProgression": 85,
+					"vocabularyAccessibility": 80
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 86.5,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 27219,
+				"cacheReadInputTokens": 9678,
+				"cacheCreationInputTokens": 21481
+			},
+			"costUsd": 0.718188,
+			"latencyMs": 246563
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1542,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1461
+					},
+					"costUsd": 0.043025,
+					"latencyMs": 14676,
+					"requestId": "eed2a884-8dd8-4336-9f35-c865631295d7",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Un buen chorrito de limón les queda de maravilla."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Todos dependen de algo muy delgadito que a veces se enreda."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Has leído sus nombres en la alacena, la regadera o junto a la lavadora."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Delante de cada nombre cabe algo largo que un perro te traería feliz."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1542,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1461
+		},
+		"costUsd": 0.043025,
+		"latencyMs": 14676
+	}
+}

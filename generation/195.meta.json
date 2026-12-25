@@ -1,0 +1,1350 @@
+{
+	"id": 195,
+	"createdAt": "2026-12-25T02:26:01.134Z",
+	"runId": "2026-12-25T02-09-17Z-dnwe",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v2",
+			"promptSha256": "72f53423a80fa3f3d64e17d6adb317f3782619c694e935c7ca924d82bab77fc2"
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 2,
+		"acceptedAttempt": 2,
+		"finalScore": 89.9,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 14,
+			"outputTokens": 109196,
+			"cacheReadInputTokens": 21803,
+			"cacheCreationInputTokens": 51809
+		},
+		"costUsd": 2.602809,
+		"latencyMs": 1003449
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T02:09:17.531Z",
+			"finishedAt": "2026-12-25T02:18:15.639Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 52684,
+					"cacheReadInputTokens": 5456,
+					"cacheCreationInputTokens": 14290
+				},
+				"costUsd": 1.169099,
+				"latencyMs": 477461,
+				"requestId": "b5fe8b02-14e1-470e-9f73-379e327fd728",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"🛳",
+					"🎻",
+					"🦣",
+					"🧞",
+					"🦛",
+					"🗺",
+					"🦓",
+					"💎",
+					"🍀",
+					"🚪",
+					"🤡",
+					"🧛",
+					"🍒",
+					"🐗",
+					"🪢",
+					"🛋"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Tienen colmillos",
+						"mechanic": "Atributo visual compartido",
+						"words": [
+							"🦣",
+							"🐗",
+							"🦛",
+							"🧛"
+						],
+						"explanation": "El mamut, el jabalí, el hipopótamo y el vampiro tienen colmillos que se hacen notar. La cebra parece completar el grupo de animales, pero no presume colmillos: el cuarto es el vampiro."
+					},
+					{
+						"difficulty": "green",
+						"category": "A bordo del Titanic (la película)",
+						"mechanic": "Referencia cultural: objetos de escenas famosas",
+						"words": [
+							"🎻",
+							"💎",
+							"🛋",
+							"🚪"
+						],
+						"explanation": "El violín de los músicos que tocan hasta el final, el diamante del collar «Corazón del Mar», el sofá (o sillón) donde Rose posa para el dibujo de Jack y la puerta en la que ella se salva."
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ del… o de la… (y sigue la frase)",
+						"mechanic": "Expresiones hechas que se completan",
+						"words": [
+							"🍒",
+							"🗺",
+							"🧞",
+							"🤡"
+						],
+						"explanation": "La cereza del pastel, el mapa del tesoro, el genio de la lámpara y el payaso de la clase."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Otro significado en calles y avenidas",
+						"mechanic": "Doble significado del nombre",
+						"words": [
+							"🛳",
+							"🍀",
+							"🪢",
+							"🦓"
+						],
+						"explanation": "El crucero (también barco) es además el cruce de dos calles; el trébol es el distribuidor vial con forma de hoja; el nudo es el nudo vial, donde se juntan varias vías; y la cebra es el paso de cebra para peatones."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "En la película Titanic",
+						"words": [
+							"🛳",
+							"🎻",
+							"💎",
+							"🚪"
+						],
+						"type": "false-group",
+						"explanation": "El barco parece la pieza obvia junto al violín, el diamante y la puerta, pero no va a bordo de sí mismo. Si se usa aquí, el sofá se queda sin grupo y falta el crucero en calles y avenidas."
+					},
+					{
+						"apparentCategory": "Animales salvajes",
+						"words": [
+							"🦣",
+							"🐗",
+							"🦛",
+							"🦓"
+						],
+						"type": "false-group",
+						"explanation": "Son los cuatro únicos animales del tablero, pero al juntarlos el vampiro se queda sin grupo y falta la cebra en calles y avenidas."
+					},
+					{
+						"apparentCategory": "Personajes para disfrazarse",
+						"words": [
+							"🧛",
+							"🧞",
+							"🤡"
+						],
+						"type": "near-miss",
+						"explanation": "Vampiro, genio y payaso son disfraces clásicos, pero no hay un cuarto personaje: el vampiro va con los colmillos y los otros dos completan frases."
+					},
+					{
+						"apparentCategory": "Cosas de navegantes",
+						"words": [
+							"🛳",
+							"🪢",
+							"🗺"
+						],
+						"type": "near-miss",
+						"explanation": "Barco, nudo marinero y mapa sugieren un viaje por mar, pero no hay un cuarto elemento, como un ancla o una brújula."
+					},
+					{
+						"apparentCategory": "Barcos, viajes o Titanic",
+						"words": [
+							"🛳"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser el Titanic, un transporte o cosa de navegantes, pero su nombre, crucero, también es un cruce de calles."
+					},
+					{
+						"apparentCategory": "Buena suerte o palos de la baraja",
+						"words": [
+							"🍀"
+						],
+						"type": "ambiguous",
+						"explanation": "Hace pensar en la suerte, en las plantas o en la baraja junto al diamante, pero también es un distribuidor vial."
+					},
+					{
+						"apparentCategory": "Tesoros o palos de la baraja",
+						"words": [
+							"💎"
+						],
+						"type": "ambiguous",
+						"explanation": "Combina con el mapa del tesoro y con el trébol de la baraja, pero es el diamante del collar de Titanic."
+					},
+					{
+						"apparentCategory": "Animales o cosas con rayas",
+						"words": [
+							"🦓"
+						],
+						"type": "ambiguous",
+						"explanation": "Se antoja ponerla con los demás animales, pero sus rayas llevan al paso peatonal."
+					},
+					{
+						"apparentCategory": "Personajes fantásticos",
+						"words": [
+							"🧛"
+						],
+						"type": "ambiguous",
+						"explanation": "Hace pareja con el genio como ser fantástico, pero lo que cuenta son sus colmillos."
+					},
+					{
+						"apparentCategory": "Cuerdas y amarres",
+						"words": [
+							"🪢"
+						],
+						"type": "reinterpretation",
+						"explanation": "Hay que dejar de ver una cuerda amarrada y pensar en la palabra nudo como el punto donde se juntan varias vías: un nudo vial."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.86,
+					"editorialNotes": "El barco es el señuelo principal: apunta a Titanic, pero el título dice «a bordo» y lo deja fuera sin necesidad de excepciones. Si se coloca con Titanic o si la cebra se va con los animales, el grupo de calles y avenidas se queda sin cuarto integrante, porque ninguna otra imagen tiene un significado vial. El trébol podría sugerir «trébol de la suerte», pero moverlo al grupo azul también deja incompleto el morado. Solo se repiten dos pictogramas del mes: puerta y cebra."
+				},
+				"labels": [
+					{
+						"glyph": "🛳",
+						"label": "crucero"
+					},
+					{
+						"glyph": "🎻",
+						"label": "violín"
+					},
+					{
+						"glyph": "🦣",
+						"label": "mamut"
+					},
+					{
+						"glyph": "🧞",
+						"label": "genio"
+					},
+					{
+						"glyph": "🦛",
+						"label": "hipopótamo"
+					},
+					{
+						"glyph": "🗺",
+						"label": "mapa"
+					},
+					{
+						"glyph": "🦓",
+						"label": "cebra"
+					},
+					{
+						"glyph": "💎",
+						"label": "diamante"
+					},
+					{
+						"glyph": "🍀",
+						"label": "trébol"
+					},
+					{
+						"glyph": "🚪",
+						"label": "puerta"
+					},
+					{
+						"glyph": "🤡",
+						"label": "payaso"
+					},
+					{
+						"glyph": "🧛",
+						"label": "vampiro"
+					},
+					{
+						"glyph": "🍒",
+						"label": "cereza"
+					},
+					{
+						"glyph": "🐗",
+						"label": "jabalí"
+					},
+					{
+						"glyph": "🪢",
+						"label": "nudo"
+					},
+					{
+						"glyph": "🛋",
+						"label": "sofá"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:195:1",
+			"board": [
+				"💎",
+				"🚪",
+				"🤡",
+				"🪢",
+				"🎻",
+				"🛳",
+				"🗺",
+				"🛋",
+				"🍀",
+				"🦛",
+				"🧞",
+				"🧛",
+				"🍒",
+				"🐗",
+				"🦓",
+				"🦣"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 5207,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 766
+				},
+				"costUsd": 0.110687,
+				"latencyMs": 47198,
+				"requestId": "d1078814-5429-41a3-a67e-63365140e5f1",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🦛",
+							"🧛",
+							"🐗",
+							"🦣"
+						],
+						"category": "Tienen colmillos prominentes",
+						"explanation": "Hipopótamo, vampiro, jabalí y mamut se distinguen por sus grandes colmillos.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"💎",
+							"🚪",
+							"🎻",
+							"🛋"
+						],
+						"category": "Objetos icónicos de la película Titanic",
+						"explanation": "El diamante (Corazón del Mar), la puerta flotante, el violín de la orquesta y el sofá donde Jack dibuja a Rose.",
+						"confidence": 0.88,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🤡",
+							"🗺",
+							"🧞",
+							"🍒"
+						],
+						"category": "___ de(l)…: expresiones que se completan",
+						"explanation": "Payaso del circo (o de rodeo), mapa del tesoro, genio de la lámpara y cereza del pastel.",
+						"confidence": 0.65,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"🪢",
+							"🛳",
+							"🍀",
+							"🦓"
+						],
+						"category": "Términos de vialidad y cruces",
+						"explanation": "Nudo vial, crucero (intersección en México), trébol vial (distribuidor) y cebra (paso o cruce de cebra).",
+						"confidence": 0.88,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.85,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"💎",
+							"🚪",
+							"🎻",
+							"🛳"
+						],
+						"apparentCategory": "Titanic (con el barco)",
+						"whyRejected": "El barco encaja en Titanic, pero leído como «crucero» es necesario para el grupo vial; además, el sofá quedaría sin grupo."
+					},
+					{
+						"words": [
+							"🦛",
+							"🐗",
+							"🦓",
+							"🦣"
+						],
+						"apparentCategory": "Mamíferos / animales",
+						"whyRejected": "El vampiro quedaría sin grupo y la cebra no tiene colmillos prominentes; la cebra funciona como cruce peatonal."
+					},
+					{
+						"words": [
+							"💎",
+							"🍀",
+							"🍒"
+						],
+						"apparentCategory": "Símbolos de máquina tragamonedas",
+						"whyRejected": "Solo hay tres candidatos claros; falta un cuarto, como una campana o un siete."
+					},
+					{
+						"words": [
+							"🤡",
+							"🧞",
+							"🧛"
+						],
+						"apparentCategory": "Personajes fantásticos o disfraces",
+						"whyRejected": "No hay un cuarto personaje en el tablero."
+					},
+					{
+						"words": [
+							"🤡",
+							"🦓",
+							"🧛",
+							"🐗"
+						],
+						"apparentCategory": "Pez ___ (payaso, cebra, vampiro, jabalí)",
+						"whyRejected": "Pez vampiro y pez jabalí son poco conocidos, y el grupo de colmillos se quedaría sin dos miembros."
+					},
+					{
+						"words": [
+							"💎",
+							"🍀"
+						],
+						"apparentCategory": "Palos de la baraja",
+						"whyRejected": "Solo hay dos: faltan corazones y picas."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "🛳",
+						"reason": "El pictograma puede leerse como barco, buque o crucero; el grupo vial exige «crucero», cuyo sentido de intersección es sobre todo mexicano."
+					},
+					{
+						"word": "🪢",
+						"reason": "«Nudo» en sentido vial es un término más técnico y menos cotidiano en México que «distribuidor»."
+					}
+				],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"🤡"
+						],
+						"reason": "«Payaso del circo» o «payaso de rodeo» es un complemento menos fijo que «cereza del pastel», «genio de la lámpara» o «mapa del tesoro»."
+					}
+				],
+				"invalidCategories": [
+					{
+						"words": [
+							"🤡",
+							"🗺",
+							"🧞",
+							"🍒"
+						],
+						"category": "___ de(l)…",
+						"reason": "La regla es algo laxa: muchos sustantivos admiten un complemento con «de», y el de payaso no es único. No es inválida, pero sí el grupo menos preciso."
+					}
+				],
+				"notes": "El 🛳 es el cruce clave: encaja en Titanic como barco y en vialidad como crucero. El 🛋 lo resuelve, pues solo tiene lugar claro en Titanic. El grupo de payaso, mapa, genio y cereza se obtuvo en parte por eliminación, así que su regla exacta es la más incierta."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Tienen colmillos",
+						"solverCategory": "Tienen colmillos prominentes",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "A bordo del Titanic (la película)",
+						"solverCategory": "Objetos icónicos de la película Titanic",
+						"solverConfidence": 0.88,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ del… o de la… (y sigue la frase)",
+						"solverCategory": "___ de(l)…: expresiones que se completan",
+						"solverConfidence": 0.65,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Otro significado en calles y avenidas",
+						"solverCategory": "Términos de vialidad y cruces",
+						"solverConfidence": 0.88,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "invalid-category",
+						"difficulty": "blue",
+						"words": [
+							"🤡",
+							"🗺",
+							"🧞",
+							"🍒"
+						],
+						"reason": "___ de(l)…: La regla es algo laxa: muchos sustantivos admiten un complemento con «de», y el de payaso no es único. No es inválida, pero sí el grupo menos preciso."
+					},
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "blue",
+						"words": [
+							"🤡"
+						],
+						"reason": "«Payaso del circo» o «payaso de rodeo» es un complemento menos fijo que «cereza del pastel», «genio de la lámpara» o «mapa del tesoro»."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"🛳"
+						],
+						"reason": "El pictograma puede leerse como barco, buque o crucero; el grupo vial exige «crucero», cuyo sentido de intersección es sobre todo mexicano."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"🪢"
+						],
+						"reason": "«Nudo» en sentido vial es un término más técnico y menos cotidiano en México que «distribuidor»."
+					}
+				],
+				"solverConfidence": 0.85,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1530,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 7827
+				},
+				"costUsd": 0.093658,
+				"latencyMs": 13385,
+				"requestId": "b0c3f716-3d68-4f35-927d-ed868ccc516a",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [
+					{
+						"difficulty": "blue",
+						"reason": "The rule «___ del… o de la… (y sigue la frase)» does not discriminate: almost any noun takes a complement with «de», including other tiles («trébol de la suerte», «puerta de la casa»). The four completions (pastel, tesoro, lámpara, clase) share nothing, so there is no single precise link. «Payaso de la clase» is natural Spanish but is not the fixed completion the picture triggers; the blind solver said «payaso del circo» and reached the group partly by elimination."
+					}
+				],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 70,
+					"solutionUniqueness": 88,
+					"misdirectionQuality": 86,
+					"categoryOriginality": 78,
+					"difficultyProgression": 77,
+					"vocabularyAccessibility": 84
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"purple"
+				],
+				"feedback": "Keep yellow, green and purple; rebuild blue.\n\n- Yellow (🦣 🐗 🦛 🧛): clear and visual. The vampire replacing the zebra is an excellent twist.\n- Green (🎻 💎 🛋 🚪): strong cultural group. 🛳 is a fair decoy, because «a bordo» excludes the ship and 🛋 has no other home.\n- Purple (🛳 🍀 🪢 🦓): a good double-meaning group with a satisfying «crucero». Two soft spots, neither fatal: «nudo» needs «vial» and is more of a news or technical term, and «cebra» works through «paso de cebra». If you find a more everyday road meaning with a clear pictogram, replace 🪢; otherwise keep it and spell out «nudo vial» in the explanation.\n- Blue (🍒 🗺 🧞 🤡): replace the category. «___ del… o de la…» fits nearly any noun, and the endings (pastel, tesoro, lámpara, clase) have nothing in common, so it is solved by elimination. «Payaso de la clase» is the weakest member, since the picture suggests «payaso del circo». Use one fixed frame shared by all four names (the same «___ de X» or the same verb + ___), or one precise family of double meanings, with expressions an ordinary Mexican adult says.\n\nWhen rebuilding blue, preserve the interference: the false Titanic four (🛳 🎻 💎 🚪) and the false animal four (🦣 🐗 🦛 🦓) already work and do not depend on blue. Try to keep a near-miss trio, such as two characters beside 🧛 or a nautical item beside 🛳 and 🪢. Check that no new blue tile has a road meaning, prominent tusks or fangs, or a well-known Titanic scene, so the solution stays unique."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 70,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 86,
+					"categoryOriginality": 78,
+					"difficultyProgression": 77,
+					"vocabularyAccessibility": 84
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 82.5,
+				"hardRejects": [
+					{
+						"code": "invalid-category",
+						"detail": "blue: The rule «___ del… o de la… (y sigue la frase)» does not discriminate: almost any noun takes a complement with «de», including other tiles («trébol de la suerte», «puerta de la casa»). The four completions (pastel, tesoro, lámpara, clase) share nothing, so there is no single precise link. «Payaso de la clase» is natural Spanish but is not the fixed completion the picture triggers; the blind solver said «payaso del circo» and reached the group partly by elimination."
+					}
+				],
+				"belowThreshold": [],
+				"accepted": false
+			},
+			"decision": "rejected-hard",
+			"rejectionReasons": [
+				"[invalid-category] blue: The rule «___ del… o de la… (y sigue la frase)» does not discriminate: almost any noun takes a complement with «de», including other tiles («trébol de la suerte», «puerta de la casa»). The four completions (pastel, tesoro, lámpara, clase) share nothing, so there is no single precise link. «Payaso de la clase» is natural Spanish but is not the fixed completion the picture triggers; the blind solver said «payaso del circo» and reached the group partly by elimination."
+			],
+			"feedback": "Your previous puzzle was rejected by the editorial pipeline. Revise it according to the findings below.\n\n## Blind solver (saw only the 16 words, nothing else)\nOutcome: linguistically-invalid; solver confidence 0.85.\nMatched intended groups: yellow, green, blue, purple.\n\n## Linguistic flags from the solver\n- invalid-category in \"___ del… o de la… (y sigue la frase)\" (blue): 🤡, 🗺, 🧞, 🍒 — ___ de(l)…: La regla es algo laxa: muchos sustantivos admiten un complemento con «de», y el de payaso no es único. No es inválida, pero sí el grupo menos preciso.\n- unnatural-expression in \"___ del… o de la… (y sigue la frase)\" (blue): 🤡 — «Payaso del circo» o «payaso de rodeo» es un complemento menos fijo que «cereza del pastel», «genio de la lámpara» o «mapa del tesoro».\n- obscure-word in \"Otro significado en calles y avenidas\" (purple): 🛳 — El pictograma puede leerse como barco, buque o crucero; el grupo vial exige «crucero», cuyo sentido de intersección es sobre todo mexicano.\n- obscure-word in \"Otro significado en calles y avenidas\" (purple): 🪢 — «Nudo» en sentido vial es un término más técnico y menos cotidiano en México que «distribuidor».\n\n## Editorial judge\n- Invalid category \"___ del… o de la… (y sigue la frase)\" (blue): The rule «___ del… o de la… (y sigue la frase)» does not discriminate: almost any noun takes a complement with «de», including other tiles («trébol de la suerte», «puerta de la casa»). The four completions (pastel, tesoro, lámpara, clase) share nothing, so there is no single precise link. «Payaso de la clase» is natural Spanish but is not the fixed completion the picture triggers; the blind solver said «payaso del circo» and reached the group partly by elimination.\nKeep yellow, green and purple; rebuild blue.\n\n- Yellow (🦣 🐗 🦛 🧛): clear and visual. The vampire replacing the zebra is an excellent twist.\n- Green (🎻 💎 🛋 🚪): strong cultural group. 🛳 is a fair decoy, because «a bordo» excludes the ship and 🛋 has no other home.\n- Purple (🛳 🍀 🪢 🦓): a good double-meaning group with a satisfying «crucero». Two soft spots, neither fatal: «nudo» needs «vial» and is more of a news or technical term, and «cebra» works through «paso de cebra». If you find a more everyday road meaning with a clear pictogram, replace 🪢; otherwise keep it and spell out «nudo vial» in the explanation.\n- Blue (🍒 🗺 🧞 🤡): replace the category. «___ del… o de la…» fits nearly any noun, and the endings (pastel, tesoro, lámpara, clase) have nothing in common, so it is solved by elimination. «Payaso de la clase» is the weakest member, since the picture suggests «payaso del circo». Use one fixed frame shared by all four names (the same «___ de X» or the same verb + ___), or one precise family of double meanings, with expressions an ordinary Mexican adult says.\n\nWhen rebuilding blue, preserve the interference: the false Titanic four (🛳 🎻 💎 🚪) and the false animal four (🦣 🐗 🦛 🦓) already work and do not depend on blue. Try to keep a near-miss trio, such as two characters beside 🧛 or a nautical item beside 🛳 and 🪢. Check that no new blue tile has a road meaning, prominent tusks or fangs, or a well-known Titanic scene, so the solution stays unique.\n\n## Editorial scores (0-100)\n- linguisticValidity: 70\n- solutionUniqueness: 100\n- misdirectionQuality: 86\n- categoryOriginality: 78\n- difficultyProgression: 77\n- vocabularyAccessibility: 84\nTotal: 82.5 (minimum 70).\n- HARD REJECT [invalid-category]: blue: The rule «___ del… o de la… (y sigue la frase)» does not discriminate: almost any noun takes a complement with «de», including other tiles («trébol de la suerte», «puerta de la casa»). The four completions (pastel, tesoro, lámpara, clase) share nothing, so there is no single precise link. «Payaso de la clase» is natural Spanish but is not the fixed completion the picture triggers; the blind solver said «payaso del circo» and reached the group partly by elimination.\n\n## Instructions\nKeep these groups (they worked): \"Tienen colmillos\" (yellow), \"A bordo del Titanic (la película)\" (green), \"Otro significado en calles y avenidas\" (purple).\nRework or replace: \"___ del… o de la… (y sigue la frase)\" (blue).\nKeep the decoy minimums for this tier (at least 2 near-miss, 1 false-group, 4 ambiguous, 1 reinterpretation; at least 2 decoys whose words span two or more intended groups) and re-run your adversarial self-check for alternative complete solutions.\nReturn the complete revised puzzle (all 16 entries, four groups, misdirections and validation), not a diff.",
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 59421,
+				"cacheReadInputTokens": 9678,
+				"cacheCreationInputTokens": 22883
+			},
+			"costUsd": 1.373444,
+			"latencyMs": 538044
+		},
+		{
+			"attempt": 2,
+			"startedAt": "2026-12-25T02:18:15.674Z",
+			"finishedAt": "2026-12-25T02:25:47.570Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 3,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 43836,
+					"cacheReadInputTokens": 5456,
+					"cacheCreationInputTokens": 18969
+				},
+				"costUsd": 1.029571,
+				"latencyMs": 410811,
+				"requestId": "40036786-cd9e-42f5-9e4d-54963d41c9a1",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"🛳",
+					"🕵",
+					"🦣",
+					"🎻",
+					"🏥",
+					"🧛",
+					"🚪",
+					"🦓",
+					"🐗",
+					"💎",
+					"🍀",
+					"🏖",
+					"🛋",
+					"🪢",
+					"🚁",
+					"🦛"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Tienen colmillos",
+						"mechanic": "Atributo visual compartido",
+						"words": [
+							"🦣",
+							"🐗",
+							"🦛",
+							"🧛"
+						],
+						"explanation": "El mamut, el jabalí, el hipopótamo y el vampiro tienen colmillos que se hacen notar. La cebra parece completar el grupo de animales, pero no presume colmillos: el cuarto es el vampiro."
+					},
+					{
+						"difficulty": "green",
+						"category": "A bordo del Titanic (la película)",
+						"mechanic": "Referencia cultural: objetos de escenas famosas",
+						"words": [
+							"🎻",
+							"💎",
+							"🛋",
+							"🚪"
+						],
+						"explanation": "El violín de los músicos que tocan hasta el final, el diamante del collar «Corazón del Mar», el sofá (o sillón) donde Rose posa para el dibujo de Jack y la puerta sobre la que ella se salva."
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ privado/a",
+						"mechanic": "Expresiones que se completan con la misma palabra",
+						"words": [
+							"🕵",
+							"🏖",
+							"🏥",
+							"🚁"
+						],
+						"explanation": "Todos se completan con la misma palabra: detective privado, playa privada, hospital privado y helicóptero privado."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Otro significado en calles y avenidas",
+						"mechanic": "Doble significado del nombre",
+						"words": [
+							"🛳",
+							"🍀",
+							"🪢",
+							"🦓"
+						],
+						"explanation": "El crucero (el barco) es también el cruce de dos calles; el trébol es el distribuidor vial con forma de hoja; el nudo es el nudo vial, donde se juntan varias vías; y la cebra es el paso de cebra para peatones."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "En la película Titanic",
+						"words": [
+							"🛳",
+							"🎻",
+							"💎",
+							"🚪"
+						],
+						"type": "false-group",
+						"explanation": "El barco parece la pieza obvia junto al violín, el diamante y la puerta, pero no va a bordo de sí mismo. Si se usa aquí, el sofá se queda sin grupo y falta el crucero en calles y avenidas."
+					},
+					{
+						"apparentCategory": "Animales salvajes",
+						"words": [
+							"🦣",
+							"🐗",
+							"🦛",
+							"🦓"
+						],
+						"type": "false-group",
+						"explanation": "Son los cuatro únicos animales del tablero, pero al juntarlos el vampiro se queda sin grupo y falta la cebra en calles y avenidas."
+					},
+					{
+						"apparentCategory": "Vacaciones de lujo",
+						"words": [
+							"🛳",
+							"🏖",
+							"🚁"
+						],
+						"type": "near-miss",
+						"explanation": "Crucero, playa y paseo en helicóptero suenan a viaje de millonario, pero no hay un cuarto elemento, como un hotel o una maleta. El crucero va en calles y avenidas."
+					},
+					{
+						"apparentCategory": "En una película de robos",
+						"words": [
+							"🕵",
+							"💎",
+							"🚁"
+						],
+						"type": "near-miss",
+						"explanation": "El detective, el diamante robado y el helicóptero para escapar arman la escena, pero falta un cuarto elemento, como la caja fuerte. El diamante va en Titanic."
+					},
+					{
+						"apparentCategory": "Cosas del mar",
+						"words": [
+							"🛳",
+							"🪢",
+							"🏖"
+						],
+						"type": "near-miss",
+						"explanation": "Barco, nudo marinero y playa apuntan al mar, pero no hay un cuarto elemento, como un ancla: los dos primeros se leen en la calle y la playa completa una expresión."
+					},
+					{
+						"apparentCategory": "Barcos, viajes o Titanic",
+						"words": [
+							"🛳"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser el Titanic, un transporte o parte de unas vacaciones, pero su nombre, crucero, también es un cruce de calles."
+					},
+					{
+						"apparentCategory": "Buena suerte o palos de la baraja",
+						"words": [
+							"🍀"
+						],
+						"type": "ambiguous",
+						"explanation": "Hace pensar en la suerte, en las plantas o en la baraja junto al diamante, pero también es un distribuidor vial."
+					},
+					{
+						"apparentCategory": "Botín de un robo o palos de la baraja",
+						"words": [
+							"💎"
+						],
+						"type": "ambiguous",
+						"explanation": "Combina con el detective y con el trébol de la baraja, pero es el diamante del collar de Titanic."
+					},
+					{
+						"apparentCategory": "Animales o cosas con rayas",
+						"words": [
+							"🦓"
+						],
+						"type": "ambiguous",
+						"explanation": "Se antoja ponerla con los demás animales, pero sus rayas llevan al paso peatonal."
+					},
+					{
+						"apparentCategory": "Transportes o rescates",
+						"words": [
+							"🚁"
+						],
+						"type": "ambiguous",
+						"explanation": "Hace pareja con el barco como transporte y con el hospital como ambulancia aérea, pero lo que cuenta es que puede ser privado."
+					},
+					{
+						"apparentCategory": "Cuerdas y amarres",
+						"words": [
+							"🪢"
+						],
+						"type": "reinterpretation",
+						"explanation": "Hay que dejar de ver una cuerda amarrada y pensar en la palabra nudo como el punto donde se juntan varias vías: un nudo vial."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.87,
+					"editorialNotes": "Se conservan los grupos amarillo, verde y morado, y se rehace el azul con un solo marco fijo: las cuatro imágenes se completan con «privado/a». Ninguna de las cuatro nuevas tiene colmillos ni significado vial, y ninguna va a bordo del Titanic. Aunque alguien pensara en «crucero privado», moverlo al azul deja el morado con tres integrantes, porque ninguna otra imagen tiene un significado en la calle. Se mantiene el nudo y la explicación aclara «nudo vial». El detective puede leerse como agente o investigador, y su sombrero y su lupa llevan a detective. Solo se repiten dos pictogramas del mes: puerta y cebra."
+				},
+				"labels": [
+					{
+						"glyph": "🛳",
+						"label": "crucero"
+					},
+					{
+						"glyph": "🕵",
+						"label": "detective"
+					},
+					{
+						"glyph": "🦣",
+						"label": "mamut"
+					},
+					{
+						"glyph": "🎻",
+						"label": "violín"
+					},
+					{
+						"glyph": "🏥",
+						"label": "hospital"
+					},
+					{
+						"glyph": "🧛",
+						"label": "vampiro"
+					},
+					{
+						"glyph": "🚪",
+						"label": "puerta"
+					},
+					{
+						"glyph": "🦓",
+						"label": "cebra"
+					},
+					{
+						"glyph": "🐗",
+						"label": "jabalí"
+					},
+					{
+						"glyph": "💎",
+						"label": "diamante"
+					},
+					{
+						"glyph": "🍀",
+						"label": "trébol"
+					},
+					{
+						"glyph": "🏖",
+						"label": "playa"
+					},
+					{
+						"glyph": "🛋",
+						"label": "sofá"
+					},
+					{
+						"glyph": "🪢",
+						"label": "nudo"
+					},
+					{
+						"glyph": "🚁",
+						"label": "helicóptero"
+					},
+					{
+						"glyph": "🦛",
+						"label": "hipopótamo"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:195:2",
+			"board": [
+				"🍀",
+				"🦣",
+				"🎻",
+				"🕵",
+				"🐗",
+				"🦛",
+				"🛋",
+				"🏖",
+				"🧛",
+				"🚪",
+				"🪢",
+				"💎",
+				"🦓",
+				"🏥",
+				"🚁",
+				"🛳"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 3545,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 766
+				},
+				"costUsd": 0.077447,
+				"latencyMs": 30568,
+				"requestId": "5f4f9dcf-15a7-4ac3-8aaf-f802f44050dc",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🦣",
+							"🐗",
+							"🦛",
+							"🧛"
+						],
+						"category": "Tienen colmillos prominentes",
+						"explanation": "Mamut, jabalí, hipopótamo y vampiro se reconocen por sus grandes colmillos.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🕵",
+							"🏖",
+							"🏥",
+							"🚁"
+						],
+						"category": "___ privado/a",
+						"explanation": "Detective privado, playa privada, hospital privado y helicóptero privado.",
+						"confidence": 0.88,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🎻",
+							"🛋",
+							"🚪",
+							"💎"
+						],
+						"category": "Elementos de la película Titanic",
+						"explanation": "Los violines de la orquesta que sigue tocando, el sofá donde Jack dibuja a Rose, la puerta que flota al final y el diamante Corazón del Mar.",
+						"confidence": 0.92,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"🍀",
+							"🪢",
+							"🦓",
+							"🛳"
+						],
+						"category": "Términos viales: cruces e intersecciones",
+						"explanation": "Por su nombre: trébol (distribuidor vial), nudo (vial), cebra (paso peatonal) y crucero (intersección, en México).",
+						"confidence": 0.92,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.92,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"🛳",
+							"💎",
+							"🚪",
+							"🎻",
+							"🛋"
+						],
+						"apparentCategory": "Titanic",
+						"whyRejected": "Hay cinco candidatos; el barco se necesita como «crucero» en el grupo vial, que sin él se queda con tres."
+					},
+					{
+						"words": [
+							"🦣",
+							"🐗",
+							"🦛",
+							"🦓"
+						],
+						"apparentCategory": "Mamíferos / animales salvajes",
+						"whyRejected": "Deja al vampiro sin grupo; la cebra no tiene colmillos prominentes y funciona como paso de cebra."
+					},
+					{
+						"words": [
+							"🦛",
+							"🏥",
+							"🚁"
+						],
+						"apparentCategory": "Nombres que empiezan con H",
+						"whyRejected": "Solo hay tres: hipopótamo, hospital y helicóptero."
+					},
+					{
+						"words": [
+							"🏖",
+							"🛳",
+							"🚁"
+						],
+						"apparentCategory": "Vacaciones y viajes",
+						"whyRejected": "No hay un cuarto elemento claro y el crucero hace falta en el grupo vial."
+					},
+					{
+						"words": [
+							"🍀",
+							"💎"
+						],
+						"apparentCategory": "Palos de la baraja",
+						"whyRejected": "Solo hay dos; faltan corazones y picas."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "🪢",
+						"reason": "«Nudo» como término vial es más técnico que cotidiano; en México es más común «distribuidor vial»."
+					},
+					{
+						"word": "🛳",
+						"reason": "Puede leerse como «barco»; el grupo exige el nombre «crucero», cuyo sentido de intersección es sobre todo mexicano."
+					},
+					{
+						"word": "🦣",
+						"reason": "A tamaño pequeño, el mamut puede confundirse con un elefante, aunque la lógica de los colmillos se mantiene."
+					}
+				],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"🚁"
+						],
+						"reason": "«Helicóptero privado» es natural, pero menos fijo que «detective privado» o «playa privada»."
+					}
+				],
+				"invalidCategories": [],
+				"notes": "El sofá es la pista menos evidente de Titanic. 🕵 puede leerse como «espía», pero el grupo pide «detective». 🏖 debe leerse como «playa», no «sombrilla»."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Tienen colmillos",
+						"solverCategory": "Tienen colmillos prominentes",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ privado/a",
+						"solverCategory": "___ privado/a",
+						"solverConfidence": 0.88,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "green",
+						"category": "A bordo del Titanic (la película)",
+						"solverCategory": "Elementos de la película Titanic",
+						"solverConfidence": 0.92,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Otro significado en calles y avenidas",
+						"solverCategory": "Términos viales: cruces e intersecciones",
+						"solverConfidence": 0.92,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "blue",
+						"words": [
+							"🚁"
+						],
+						"reason": "«Helicóptero privado» es natural, pero menos fijo que «detective privado» o «playa privada»."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"🪢"
+						],
+						"reason": "«Nudo» como término vial es más técnico que cotidiano; en México es más común «distribuidor vial»."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"🛳"
+						],
+						"reason": "Puede leerse como «barco»; el grupo exige el nombre «crucero», cuyo sentido de intersección es sobre todo mexicano."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "yellow",
+						"words": [
+							"🦣"
+						],
+						"reason": "A tamaño pequeño, el mamut puede confundirse con un elefante, aunque la lógica de los colmillos se mantiene."
+					}
+				],
+				"solverConfidence": 0.92,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1138,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 7669
+				},
+				"costUsd": 0.084554,
+				"latencyMs": 10465,
+				"requestId": "fc664e0b-b2f4-4e65-ac04-205c670a0d54",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 87,
+					"solutionUniqueness": 94,
+					"misdirectionQuality": 88,
+					"categoryOriginality": 88,
+					"difficultyProgression": 87,
+					"vocabularyAccessibility": 86
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups; no replacement is required. The blind solver recovered the exact partition and I found no defensible alternative: moving 🛳 to Titanic or to \"___ privado/a\" leaves the road group with three, and moving 🦓 to the animals strands 🧛.\n\n- Yellow: clear and visual. 🧛 is a good non-animal member, and 🦓 is a fair decoy. 🦣 may be read as an elephant, but the tusk logic still holds.\n- Green: strong cultural set. 🛋 is the least obvious clue but is justified by the drawing scene. The \"A bordo\" wording helps exclude 🛳, which is the best decoy on the board.\n- Blue: all four expressions are natural. \"helicóptero privado\" is the least fixed (compare \"detective privado\", \"playa privada\"), but it is common and acceptable. If you revise, a more fixed collocation would be a small improvement, not a necessity.\n- Purple: a good double-meaning group. \"crucero\" and \"trébol\" are everyday road terms in Mexico, and \"paso de cebra\" is widely recognized. \"nudo\" is the weakest member, since it normally appears as \"nudo vial\" and is less colloquial; keep the full phrase in the explanation. The intersection sense of \"crucero\" is mainly Mexican, which fits the one regionalism allowed in purple.\n\nMisdirection meets the medium brief: two tempting false groups (Titanic with 🛳, animals with 🦓), plus near-miss trios such as 🛳 🏖 🚁, with interference spread across several groups."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 87,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 88,
+					"categoryOriginality": 88,
+					"difficultyProgression": 87,
+					"vocabularyAccessibility": 86
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 89.9,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 48519,
+				"cacheReadInputTokens": 9678,
+				"cacheCreationInputTokens": 27404
+			},
+			"costUsd": 1.191572,
+			"latencyMs": 451844
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1256,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1522
+					},
+					"costUsd": 0.037793,
+					"latencyMs": 13561,
+					"requestId": "207ecb46-1fdd-464f-8aa1-577b41a5ddbb",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Hace falta mucho valor para ser su dentista."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Viajaban juntos en una historia que hizo llorar a todo el cine."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "A sus nombres les falta una palabra que deja fuera a los curiosos."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Cuando vas al volante, sus nombres quieren decir otra cosa."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1256,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1522
+		},
+		"costUsd": 0.037793,
+		"latencyMs": 13561
+	}
+}

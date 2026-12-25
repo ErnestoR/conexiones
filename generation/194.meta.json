@@ -1,0 +1,755 @@
+{
+	"id": 194,
+	"createdAt": "2026-12-25T02:09:03.783Z",
+	"runId": "2026-12-25T01-59-28Z-f6hr",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v2",
+			"promptSha256": "72f53423a80fa3f3d64e17d6adb317f3782619c694e935c7ca924d82bab77fc2"
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 90.4,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 10,
+			"outputTokens": 62537,
+			"cacheReadInputTokens": 14572,
+			"cacheCreationInputTokens": 25226
+		},
+		"costUsd": 1.455502,
+		"latencyMs": 575043
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T01:59:28.680Z",
+			"finishedAt": "2026-12-25T02:08:41.546Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 57226,
+					"cacheReadInputTokens": 5456,
+					"cacheCreationInputTokens": 14124
+				},
+				"costUsd": 1.258611,
+				"latencyMs": 525640,
+				"requestId": "6d3c1ccc-7e32-45ee-92c1-6cce64b8cba4",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"🥃",
+					"🥢",
+					"🪇",
+					"📮",
+					"🍹",
+					"🏨",
+					"🎶",
+					"🍵",
+					"🍚",
+					"💬",
+					"⛳",
+					"🍾",
+					"🛎",
+					"🍼",
+					"🥠",
+					"🥔"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "En una cena de comida china",
+						"mechanic": "Categoría semántica visual",
+						"words": [
+							"🥢",
+							"🍵",
+							"🍚",
+							"🥠"
+						],
+						"explanation": "Los palillos, el té, el arroz y la galleta china (la de la fortuna, con su mensajito dentro) aparecen en una cena de comida china."
+					},
+					{
+						"difficulty": "green",
+						"category": "Se agitan",
+						"mechanic": "Acción en común",
+						"words": [
+							"🍹",
+							"🍾",
+							"🍼",
+							"🪇"
+						],
+						"explanation": "El coctel se agita en la coctelera; la champaña, para bañar a los ganadores en el podio; el biberón (o mamila), para mezclar la fórmula; y las maracas, para que suenen."
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ de voz",
+						"mechanic": "Completar una expresión con el nombre del dibujo",
+						"words": [
+							"📮",
+							"💬",
+							"🛎",
+							"🎶"
+						],
+						"explanation": "Los nombres completan expresiones de todos los días: buzón de voz, mensaje de voz, timbre de voz y notas de voz."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Letras en el alfabeto de los pilotos",
+						"mechanic": "Doble significado del nombre",
+						"words": [
+							"⛳",
+							"🏨",
+							"🥔",
+							"🥃"
+						],
+						"explanation": "Para deletrear por radio, los pilotos usan una palabra por letra: golf es la G, hotel es la H, papa es la P y whisky es la W."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Bebidas",
+						"words": [
+							"🥃",
+							"🍵",
+							"🍹",
+							"🍾"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro se beben, pero vienen de tres grupos distintos: juntarlas deja incompletos la cena china, lo que se agita y el alfabeto de los pilotos."
+					},
+					{
+						"apparentCategory": "Vacaciones en un resort",
+						"words": [
+							"🏨",
+							"🛎",
+							"⛳",
+							"🍹"
+						],
+						"type": "false-group",
+						"explanation": "Hotel, timbre de recepción, campo de golf y coctel pintan unas vacaciones perfectas, pero pertenecen a tres grupos distintos."
+					},
+					{
+						"apparentCategory": "Suenan o hacen música",
+						"words": [
+							"🪇",
+							"🎶",
+							"🛎"
+						],
+						"type": "near-miss",
+						"explanation": "Maracas, notas y timbre suenan, pero no hay un cuarto: las maracas se agitan y los otros dos completan «___ de voz»."
+					},
+					{
+						"apparentCategory": "Cosas de comer",
+						"words": [
+							"🍚",
+							"🥔",
+							"🥠"
+						],
+						"type": "near-miss",
+						"explanation": "Arroz, papa y galleta se comen, pero falta el cuarto alimento: la papa va con el alfabeto de los pilotos."
+					},
+					{
+						"apparentCategory": "Bebidas o alfabeto de los pilotos",
+						"words": [
+							"🥃"
+						],
+						"type": "ambiguous",
+						"explanation": "El whisky parece ir con el coctel y la champaña, pero aquí es la letra W."
+					},
+					{
+						"apparentCategory": "Bebidas o cena china",
+						"words": [
+							"🍵"
+						],
+						"type": "ambiguous",
+						"explanation": "El té podría ir con las bebidas, pero acompaña a los palillos y al arroz."
+					},
+					{
+						"apparentCategory": "Cosas de hotel o ___ de voz",
+						"words": [
+							"🛎"
+						],
+						"type": "ambiguous",
+						"explanation": "El timbre de recepción pide a gritos ir con el hotel, pero completa «timbre de voz»."
+					},
+					{
+						"apparentCategory": "Bebidas, vacaciones o cosas que se agitan",
+						"words": [
+							"🍹"
+						],
+						"type": "ambiguous",
+						"explanation": "El coctel encaja con las bebidas y con las vacaciones, pero su lugar está entre lo que se agita."
+					},
+					{
+						"apparentCategory": "Comida o alfabeto de los pilotos",
+						"words": [
+							"🥔"
+						],
+						"type": "ambiguous",
+						"explanation": "La papa parece un alimento más, pero su nombre también es la letra P."
+					},
+					{
+						"apparentCategory": "Música",
+						"words": [
+							"🎶"
+						],
+						"type": "reinterpretation",
+						"explanation": "Las notas musicales dejan de ser música al leer su nombre dentro de una expresión: son las notas de voz que se mandan por celular."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.86,
+					"editorialNotes": "Las bebidas y las vacaciones son las trampas principales: ambas cruzan tres grupos y ninguna permite completar el tablero. Se buscó otra partición completa y no se encontró. Solo el golf y la papa repiten pictogramas del mes. El dibujo 🥠 también se llama galleta de la fortuna; 🍼, mamila; y 🛎, campanilla de recepción. El grupo morado se apoya en palabras conocidas por películas de aviones y por deletrear al teléfono."
+				},
+				"labels": [
+					{
+						"glyph": "🥃",
+						"label": "whisky"
+					},
+					{
+						"glyph": "🥢",
+						"label": "palillos"
+					},
+					{
+						"glyph": "🪇",
+						"label": "maracas"
+					},
+					{
+						"glyph": "📮",
+						"label": "buzón"
+					},
+					{
+						"glyph": "🍹",
+						"label": "coctel"
+					},
+					{
+						"glyph": "🏨",
+						"label": "hotel"
+					},
+					{
+						"glyph": "🎶",
+						"label": "notas"
+					},
+					{
+						"glyph": "🍵",
+						"label": "té"
+					},
+					{
+						"glyph": "🍚",
+						"label": "arroz"
+					},
+					{
+						"glyph": "💬",
+						"label": "mensaje"
+					},
+					{
+						"glyph": "⛳",
+						"label": "golf"
+					},
+					{
+						"glyph": "🍾",
+						"label": "champaña"
+					},
+					{
+						"glyph": "🛎",
+						"label": "timbre"
+					},
+					{
+						"glyph": "🍼",
+						"label": "biberón"
+					},
+					{
+						"glyph": "🥠",
+						"label": "galleta china"
+					},
+					{
+						"glyph": "🥔",
+						"label": "papa"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:194:1",
+			"board": [
+				"🍹",
+				"💬",
+				"🪇",
+				"⛳",
+				"📮",
+				"🍚",
+				"🥔",
+				"🏨",
+				"🥢",
+				"🛎",
+				"🥠",
+				"🍾",
+				"🥃",
+				"🎶",
+				"🍵",
+				"🍼"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1962,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 765
+				},
+				"costUsd": 0.045779,
+				"latencyMs": 15549,
+				"requestId": "41118ad7-871f-444e-99ca-d368152e671c",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🍚",
+							"🥢",
+							"🥠",
+							"🍵"
+						],
+						"category": "En un restaurante chino",
+						"explanation": "Arroz, palillos, galleta de la fortuna y té: lo que se encuentra en la mesa de un restaurante chino.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🍹",
+							"🪇",
+							"🍾",
+							"🍼"
+						],
+						"category": "Cosas que se agitan",
+						"explanation": "El cóctel se agita en la coctelera, las maracas para sonar, la champaña para celebrar y el biberón para mezclar la fórmula.",
+						"confidence": 0.9,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"💬",
+							"📮",
+							"🛎",
+							"🎶"
+						],
+						"category": "Cosas del teléfono celular",
+						"explanation": "Mensaje, buzón (de voz), timbre y tono o melodía: funciones o elementos de un teléfono.",
+						"confidence": 0.75,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"⛳",
+							"🏨",
+							"🥃",
+							"🥔"
+						],
+						"category": "Alfabeto fonético de la OTAN",
+						"explanation": "Golf (G), Hotel (H), Whisky (W) y Papa (P) son palabras clave del alfabeto radiofónico.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.92,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"🍹",
+							"🍾",
+							"🥃",
+							"🍵",
+							"🍼"
+						],
+						"apparentCategory": "Bebidas",
+						"whyRejected": "Son cinco candidatos; el whisky hace falta en el alfabeto fonético y el té en el restaurante chino. Los otros dos se agitan, junto con las maracas."
+					},
+					{
+						"words": [
+							"🏨",
+							"🛎",
+							"🍾"
+						],
+						"apparentCategory": "Hotel y su servicio",
+						"whyRejected": "No hay un cuarto elemento claro, y el hotel hace falta en el alfabeto fonético."
+					},
+					{
+						"words": [
+							"🪇",
+							"🎶",
+							"🛎"
+						],
+						"apparentCategory": "Música y sonido",
+						"whyRejected": "Solo hay tres elementos claros; las maracas se agitan y los otros dos encajan con el teléfono."
+					},
+					{
+						"words": [
+							"💬",
+							"📮",
+							"🥠"
+						],
+						"apparentCategory": "Cosas que llevan un mensaje",
+						"whyRejected": "La galleta de la fortuna es necesaria para completar el restaurante chino; el cuarto elemento sería forzado."
+					},
+					{
+						"words": [
+							"🍚",
+							"🥔",
+							"🥠"
+						],
+						"apparentCategory": "Alimentos",
+						"whyRejected": "Solo hay tres alimentos sólidos, y la papa es necesaria como letra P del alfabeto fonético."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"📮"
+						],
+						"reason": "El pictograma es un buzón postal; se requiere el salto a «buzón de voz» para el grupo del teléfono."
+					},
+					{
+						"words": [
+							"🎶"
+						],
+						"reason": "Su nombre habitual es «notas musicales»; leerlo como «tono» o «melodía» es menos inmediato."
+					},
+					{
+						"words": [
+							"🥔"
+						],
+						"reason": "Debe leerse «papa» (Latinoamérica); con «patata» (España) falla el alfabeto fonético."
+					}
+				],
+				"invalidCategories": [],
+				"notes": "El grupo menos preciso es el del teléfono: su título exacto podría ser otro (por ejemplo, avisos o notificaciones), aunque los cuatro elementos quedan determinados por los demás grupos. En el alfabeto oficial, la grafía es «Whiskey», diferencia menor."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "En una cena de comida china",
+						"solverCategory": "En un restaurante chino",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Se agitan",
+						"solverCategory": "Cosas que se agitan",
+						"solverConfidence": 0.9,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ de voz",
+						"solverCategory": "Cosas del teléfono celular",
+						"solverConfidence": 0.75,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Letras en el alfabeto de los pilotos",
+						"solverCategory": "Alfabeto fonético de la OTAN",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "blue",
+						"words": [
+							"📮"
+						],
+						"reason": "El pictograma es un buzón postal; se requiere el salto a «buzón de voz» para el grupo del teléfono."
+					},
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "blue",
+						"words": [
+							"🎶"
+						],
+						"reason": "Su nombre habitual es «notas musicales»; leerlo como «tono» o «melodía» es menos inmediato."
+					},
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "purple",
+						"words": [
+							"🥔"
+						],
+						"reason": "Debe leerse «papa» (Latinoamérica); con «patata» (España) falla el alfabeto fonético."
+					}
+				],
+				"solverConfidence": 0.92,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1249,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 7182
+				},
+				"costUsd": 0.082878,
+				"latencyMs": 11620,
+				"requestId": "053dfe8f-5440-4edc-a57b-22d9be50d47a",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 91,
+					"solutionUniqueness": 95,
+					"misdirectionQuality": 86,
+					"categoryOriginality": 86,
+					"difficultyProgression": 87,
+					"vocabularyAccessibility": 88
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups; no replacement is required. The blind solver recovered the full intended partition and I found no defensible alternative.\n\n- Yellow (🥢 🍵 🍚 🥠): clear, accessible visual set. 🍵 also feeds the drinks decoy.\n- Green (🍹 🍾 🍼 🪇): \"Se agitan\" is a fresh shared action that holds for all four. 🍾 is the loosest member, but the podium explanation covers it.\n- Blue (📮 💬 🛎 🎶): \"buzón de voz\", \"mensaje de voz\", \"timbre de voz\" and \"notas de voz\" are all natural in Mexico. The solver's flags on 📮 and 🎶 describe the intended change of interpretation, not a linguistic fault. The solver found the four tiles through a looser phone theme, not through the expression, but this creates no second partition. \"mensaje de voz\" and \"notas de voz\" are close in meaning, a minor weakness.\n- Purple (⛳ 🏨 🥔 🥃): a good reveal with a single exact rule. The flag on 🥔 concerns only Spain's \"patata\"; \"papa\" is correct for this audience. The official spelling is \"Whiskey\", which is immaterial with pictures.\n\nMisdirection meets the medium brief: the drinks group (🥃 🍵 🍹 🍾) and the resort group (🏨 🛎 ⛳ 🍹) each cross three intended groups, and the sound and food trios are convincing near misses.\n\nOptional polish: \n1. Check that 🥔 and 🪇 read clearly at 36 px in monochrome. 🪇 is also newer than the preferred Unicode 13 cutoff, so confirm that the font renders it. \n2. Mention in the blue explanation that 🛎 may be called \"campanilla\" and that 🎶 is read as \"notas\". \n3. Mention \"mamila\" for 🍼, as the explanation already does."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 91,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 86,
+					"categoryOriginality": 86,
+					"difficultyProgression": 87,
+					"vocabularyAccessibility": 88
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 90.4,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 60437,
+				"cacheReadInputTokens": 9678,
+				"cacheCreationInputTokens": 22071
+			},
+			"costUsd": 1.387268,
+			"latencyMs": 552809
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1510,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1397
+					},
+					"costUsd": 0.041873,
+					"latencyMs": 15673,
+					"requestId": "60aea6a4-055d-4c7b-8cdd-80acb43e65bd",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Te esperan en una mesa redonda, bajo farolitos rojos."
+					},
+					{
+						"difficulty": "green",
+						"clue": "De la fiesta a la cuna, todos acaban bailando entre las manos."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "A sus nombres les falta algo que se pierde de tanto gritar."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Por radio y entre las nubes, sus nombres evitan malentendidos."
+					}
+				],
+				"rejected": [
+					{
+						"difficulty": "yellow",
+						"clue": "Te esperan en una mesa redonda, bajo farolitos rojos.",
+						"issues": [
+							"says \"Te\", which gives away the word \"té\""
+						]
+					}
+				]
+			},
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 3,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 590,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1758
+					},
+					"costUsd": 0.026361,
+					"latencyMs": 6561,
+					"requestId": "95b0477b-cbcc-40f4-902b-14c32e63a7b8",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Se juntan en la mesa donde el postre adivina el futuro."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 4,
+			"outputTokens": 2100,
+			"cacheReadInputTokens": 4894,
+			"cacheCreationInputTokens": 3155
+		},
+		"costUsd": 0.068234,
+		"latencyMs": 22234
+	}
+}

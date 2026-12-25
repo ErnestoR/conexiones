@@ -1,0 +1,710 @@
+{
+	"id": 177,
+	"createdAt": "2026-12-24T23:48:13.045Z",
+	"runId": "2026-12-24T23-44-13Z-m28o",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v2",
+			"promptSha256": "72f53423a80fa3f3d64e17d6adb317f3782619c694e935c7ca924d82bab77fc2"
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 88.9,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 26875,
+			"cacheReadInputTokens": 25372,
+			"cacheCreationInputTokens": 9476
+		},
+		"costUsd": 0.618415,
+		"latencyMs": 238987
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-24T23:44:13.996Z",
+			"finishedAt": "2026-12-24T23:47:56.764Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 21494,
+					"cacheReadInputTokens": 18703,
+					"cacheCreationInputTokens": 0
+				},
+				"costUsd": 0.433629,
+				"latencyMs": 189647,
+				"requestId": "c7fca2a4-dd8d-49d7-9342-5016877482ee",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"🎸",
+					"🕯",
+					"🩸",
+					"🧹",
+					"🧊",
+					"🕷",
+					"📷",
+					"🌹",
+					"🏒",
+					"🫖",
+					"🦇",
+					"☀",
+					"🔮",
+					"🧽",
+					"🕰",
+					"👜"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "En la guarida de una bruja",
+						"mechanic": "Categoría semántica visual",
+						"words": [
+							"🧹",
+							"🔮",
+							"🦇",
+							"🕷"
+						],
+						"explanation": "La escoba para volar, la bola de cristal para ver el futuro, y el murciélago y la araña que le hacen compañía."
+					},
+					{
+						"difficulty": "green",
+						"category": "En La Bella y la Bestia",
+						"mechanic": "Referencia cultural",
+						"words": [
+							"🌹",
+							"🕯",
+							"🕰",
+							"🫖"
+						],
+						"explanation": "La rosa encantada marca el plazo del hechizo; la vela recuerda a Lumière, el candelabro; el reloj es Din Don y la tetera es la señora Potts."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Baño de ___",
+						"mechanic": "Completar una expresión con el nombre del dibujo",
+						"words": [
+							"☀",
+							"🧽",
+							"🧊",
+							"🩸"
+						],
+						"explanation": "Cada nombre completa «baño de ___»: baño de sol (broncearse), baño de esponja (el que se da a un enfermo en cama), baño de hielo (el de los deportistas) y baño de sangre (una matanza)."
+					},
+					{
+						"difficulty": "purple",
+						"category": "___ de aire",
+						"mechanic": "Completar una expresión que cambia el sentido del nombre",
+						"words": [
+							"👜",
+							"📷",
+							"🎸",
+							"🏒"
+						],
+						"explanation": "Cada nombre va antes de «de aire»: bolsa de aire (la del coche), cámara de aire (la que va dentro de la llanta), guitarra de aire (la que tocas sin tenerla) y hockey de aire (el de las mesas de los locales de juegos)."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "En una película de terror",
+						"words": [
+							"🦇",
+							"🕷",
+							"🩸",
+							"🕯"
+						],
+						"type": "false-group",
+						"explanation": "Murciélago, araña, sangre y vela arman una escena de terror perfecta, pero elegirlos deja incompletos a la bruja, a La Bella y la Bestia y a «baño de ___»."
+					},
+					{
+						"apparentCategory": "Están calientes",
+						"words": [
+							"☀",
+							"🕯",
+							"🫖"
+						],
+						"type": "near-miss",
+						"explanation": "El sol, la vela y la tetera comparten el calor, pero no hay un cuarto: el sol completa «baño de sol» y los otros dos son de La Bella y la Bestia."
+					},
+					{
+						"apparentCategory": "Para una serenata romántica",
+						"words": [
+							"🎸",
+							"🌹",
+							"🕯"
+						],
+						"type": "near-miss",
+						"explanation": "Guitarra, rosa y vela suenan a noche romántica, pero falta el cuarto elemento y la guitarra va con «de aire»."
+					},
+					{
+						"apparentCategory": "De vacaciones",
+						"words": [
+							"☀",
+							"📷",
+							"👜"
+						],
+						"type": "near-miss",
+						"explanation": "Sol, cámara y bolsa parecen un día de paseo, pero el sol va en «baño de sol» y los otros dos van con «de aire»."
+					},
+					{
+						"apparentCategory": "Cosas de brujas o de La Bella y la Bestia",
+						"words": [
+							"🕯"
+						],
+						"type": "ambiguous",
+						"explanation": "La vela podría alumbrar la guarida de la bruja, pero hace falta como Lumière en La Bella y la Bestia."
+					},
+					{
+						"apparentCategory": "Cosas de vampiros o de brujas",
+						"words": [
+							"🩸"
+						],
+						"type": "ambiguous",
+						"explanation": "La sangre se antoja junto al murciélago, pero completa «baño de sangre»."
+					},
+					{
+						"apparentCategory": "Limpieza de la casa",
+						"words": [
+							"🧽"
+						],
+						"type": "ambiguous",
+						"explanation": "La esponja hace pareja con la escoba, pero completa «baño de esponja»."
+					},
+					{
+						"apparentCategory": "Limpieza de la casa o cosas de brujas",
+						"words": [
+							"🧹"
+						],
+						"type": "ambiguous",
+						"explanation": "La escoba sirve para barrer junto a la esponja, pero aquí es el transporte de la bruja."
+					},
+					{
+						"apparentCategory": "Deportes sobre hielo",
+						"words": [
+							"🏒",
+							"🧊"
+						],
+						"type": "red-herring",
+						"explanation": "El hockey y el hielo se buscan de inmediato, pero aquí el hockey es «de aire» y el hielo va en un baño."
+					},
+					{
+						"apparentCategory": "Fotografía",
+						"words": [
+							"📷"
+						],
+						"type": "reinterpretation",
+						"explanation": "La cámara deja de tomar fotos y se vuelve la cámara de aire que va dentro de una llanta."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.88,
+					"editorialNotes": "La vela también cabe en la guarida de la bruja, pero ninguna pieza de la bruja puede ocupar su lugar en La Bella y la Bestia, así que la solución es única. «Baño de rosas» es imaginable, pero dejaría a La Bella y la Bestia sin cuarto elemento. Solo se repiten dos pictogramas o nombres del mes: sangre y reloj. Ningún grupo depende de trucos con letras; azul y morado se resuelven con expresiones de uso común en México."
+				},
+				"labels": [
+					{
+						"glyph": "🎸",
+						"label": "guitarra"
+					},
+					{
+						"glyph": "🕯",
+						"label": "vela"
+					},
+					{
+						"glyph": "🩸",
+						"label": "sangre"
+					},
+					{
+						"glyph": "🧹",
+						"label": "escoba"
+					},
+					{
+						"glyph": "🧊",
+						"label": "hielo"
+					},
+					{
+						"glyph": "🕷",
+						"label": "araña"
+					},
+					{
+						"glyph": "📷",
+						"label": "cámara"
+					},
+					{
+						"glyph": "🌹",
+						"label": "rosa"
+					},
+					{
+						"glyph": "🏒",
+						"label": "hockey"
+					},
+					{
+						"glyph": "🫖",
+						"label": "tetera"
+					},
+					{
+						"glyph": "🦇",
+						"label": "murciélago"
+					},
+					{
+						"glyph": "☀",
+						"label": "sol"
+					},
+					{
+						"glyph": "🔮",
+						"label": "bola de cristal"
+					},
+					{
+						"glyph": "🧽",
+						"label": "esponja"
+					},
+					{
+						"glyph": "🕰",
+						"label": "reloj"
+					},
+					{
+						"glyph": "👜",
+						"label": "bolsa"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:177:1",
+			"board": [
+				"🕷",
+				"🎸",
+				"🕰",
+				"🧽",
+				"🦇",
+				"🧹",
+				"👜",
+				"🌹",
+				"🏒",
+				"🧊",
+				"☀",
+				"📷",
+				"🫖",
+				"🔮",
+				"🕯",
+				"🩸"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2690,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 764
+				},
+				"costUsd": 0.060331,
+				"latencyMs": 22125,
+				"requestId": "4ab6e5cd-cc73-4d30-aef3-19b0f45e5a96",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🕷",
+							"🦇",
+							"🧹",
+							"🔮"
+						],
+						"category": "Halloween / mundo de las brujas",
+						"explanation": "Araña, murciélago, escoba y bola de cristal: elementos típicos de la bruja y de la decoración de Halloween.",
+						"confidence": 0.93,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🕰",
+							"🌹",
+							"🫖",
+							"🕯"
+						],
+						"category": "La Bella y la Bestia",
+						"explanation": "Din Don (reloj), la rosa encantada, la Sra. Potts (tetera) y Lumière (vela/candelabro).",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🧽",
+							"🧊",
+							"☀",
+							"🩸"
+						],
+						"category": "Baño de ___",
+						"explanation": "Baño de esponja, baño de hielo, baño de sol y baño de sangre.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"🎸",
+							"👜",
+							"🏒",
+							"📷"
+						],
+						"category": "___ de aire",
+						"explanation": "Guitarra de aire, bolsa de aire, hockey de aire y cámara de aire.",
+						"confidence": 0.93,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.94,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"🦇",
+							"🩸",
+							"🕷",
+							"🕯"
+						],
+						"apparentCategory": "Vampiros / terror / Halloween",
+						"whyRejected": "La sangre se necesita para «baño de ___» y la vela para La Bella y la Bestia; sin ellas esos grupos quedan incompletos."
+					},
+					{
+						"words": [
+							"🎸",
+							"👜",
+							"📷"
+						],
+						"apparentCategory": "Cosas que se llevan colgadas con correa",
+						"whyRejected": "No hay un cuarto elemento claro; el palo de hockey no lleva correa. Las tres encajan en «___ de aire»."
+					},
+					{
+						"words": [
+							"🏒",
+							"🧊"
+						],
+						"apparentCategory": "Hockey sobre hielo",
+						"whyRejected": "Solo son dos elementos."
+					},
+					{
+						"words": [
+							"🧽",
+							"🧹"
+						],
+						"apparentCategory": "Artículos de limpieza",
+						"whyRejected": "Solo son dos elementos."
+					},
+					{
+						"words": [
+							"🕷",
+							"🦇",
+							"🧊"
+						],
+						"apparentCategory": "Superhéroes: Hombre ___ (Araña, Murciélago, de Hielo)",
+						"whyRejected": "Falta un cuarto elemento claro y la fórmula no es uniforme («de Hielo»)."
+					},
+					{
+						"words": [
+							"🔮",
+							"🕯",
+							"🕷",
+							"🧹"
+						],
+						"apparentCategory": "Brujería y rituales",
+						"whyRejected": "La vela es indispensable como Lumière; el murciélago completa el grupo de Halloween."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"🎸"
+						],
+						"reason": "«Guitarra de aire» es un calco de «air guitar»; se entiende y se usa, pero es menos fija que «bolsa de aire» o «cámara de aire»."
+					},
+					{
+						"words": [
+							"🧽"
+						],
+						"reason": "«Baño de esponja» es comprensible y se usa en contextos de enfermería, aunque es menos frecuente que «baño de sol» o «baño de sangre»."
+					}
+				],
+				"invalidCategories": [],
+				"notes": "El 🏒 debe leerse como «hockey» (el deporte) y no como «palo de hockey». 👜 debe leerse como «bolsa» (uso mexicano); en otros países sería «cartera» o «bolso», lo que dificulta «bolsa de aire». 🩸 debe leerse como «sangre», no «gota». 🕯 representa a Lumière, que es un candelabro, no una vela suelta."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "En la guarida de una bruja",
+						"solverCategory": "Halloween / mundo de las brujas",
+						"solverConfidence": 0.93,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "En La Bella y la Bestia",
+						"solverCategory": "La Bella y la Bestia",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Baño de ___",
+						"solverCategory": "Baño de ___",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "___ de aire",
+						"solverCategory": "___ de aire",
+						"solverConfidence": 0.93,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "purple",
+						"words": [
+							"🎸"
+						],
+						"reason": "«Guitarra de aire» es un calco de «air guitar»; se entiende y se usa, pero es menos fija que «bolsa de aire» o «cámara de aire»."
+					},
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "blue",
+						"words": [
+							"🧽"
+						],
+						"reason": "«Baño de esponja» es comprensible y se usa en contextos de enfermería, aunque es menos frecuente que «baño de sol» o «baño de sangre»."
+					}
+				],
+				"solverConfidence": 0.94,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1195,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 7239
+				},
+				"costUsd": 0.082254,
+				"latencyMs": 10936,
+				"requestId": "cc1bb8be-e27c-4dac-87ec-093c54a0da66",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 88,
+					"solutionUniqueness": 95,
+					"misdirectionQuality": 82,
+					"categoryOriginality": 84,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 91
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups. The blind solver recovered the exact partition and found no alternative complete solution.\n\nLinguistic flags: neither invalidates a group. «Baño de esponja» is the ordinary term for bathing a patient in bed. «Guitarra de aire» is a calque of \"air guitar\", but it is established and instantly recognized in Mexico. It is the least fixed member of purple, while «bolsa de aire», «cámara de aire» and «hockey de aire» carry the pattern.\n\nUniqueness: 🕯 could fit the witch's lair and 🌹 could loosely suggest «baño de rosas», but «En La Bella y la Bestia» needs both, since no other glyph can replace them. \n\nMisdirection: the false group 🦇 🕷 🩸 🕯 is convincing and draws from three intended groups. The trios ☀ 🕯 🫖, 🎸 🌹 🕯 and ☀ 📷 👜 meet the tier minimum, and the pairs 🏒/🧊 and 🧹/🧽 add useful interference. The «de vacaciones» trio is the weakest because 👜 looks like a handbag rather than a beach or travel bag.\n\nOptional polish:\n1. 🏒 depicts a stick and puck, so the player must name the sport («hockey») rather than the object. This is acceptable, but it is the least direct picture-to-name step on the board.\n2. 🕯 is a candle, while Lumière is a candelabro. The explanation already says so; keep that wording.\n3. 👜 must be read as «bolsa», the Mexican name. Mention «cartera» / «bolso» in the purple explanation for other Latin American players.\n4. Blue and purple are both «de» fill-ins. They differ enough (word after versus word before, and purple changes the meaning of the name), but a future puzzle should vary the mechanic more."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 88,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 82,
+					"categoryOriginality": 84,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 91
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 88.9,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 25379,
+				"cacheReadInputTokens": 22925,
+				"cacheCreationInputTokens": 8003
+			},
+			"costUsd": 0.576214,
+			"latencyMs": 222708
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1496,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1473
+					},
+					"costUsd": 0.042201,
+					"latencyMs": 16279,
+					"requestId": "bc9a1cdd-4487-43ac-8b0a-8f0ec026748b",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "La dueña de todo eso cocina cosas que más vale no probar."
+					},
+					{
+						"difficulty": "green",
+						"clue": "En cierto castillo, todo eso depende de que alguien se enamore."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Antes de cada nombre cabe el cuarto de la casa donde más se canta."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "A cada nombre le falta un final que no se ve, pero se siente en la cara."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1496,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1473
+		},
+		"costUsd": 0.042201,
+		"latencyMs": 16279
+	}
+}
