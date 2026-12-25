@@ -1,0 +1,592 @@
+{
+	"id": 200,
+	"createdAt": "2026-12-25T06:43:04.075Z",
+	"runId": "2026-12-25T06-40-36Z-xpt2",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 17200,
+			"cacheReadInputTokens": 8075,
+			"cacheCreationInputTokens": 25869
+		},
+		"costUsd": 0.552591,
+		"latencyMs": 147272
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T06:40:36.747Z",
+			"finishedAt": "2026-12-25T06:42:40.512Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 13061,
+					"cacheReadInputTokens": 3574,
+					"cacheCreationInputTokens": 23869
+				},
+				"costUsd": 0.452895,
+				"latencyMs": 110630,
+				"requestId": "25a48c05-c817-4fa9-8b69-befc5b8fe16f",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Blanco",
+					"Serio",
+					"Salto",
+					"Tremendo",
+					"Giro",
+					"Blando",
+					"Tinto",
+					"Vivo",
+					"Dividendo",
+					"Mesa",
+					"Bruto",
+					"Rosado",
+					"Efectivo",
+					"Espumoso",
+					"Comando",
+					"Dosis"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Tipos de vino",
+						"mechanic": "Conexión semántica directa",
+						"words": [
+							"Tinto",
+							"Blanco",
+							"Rosado",
+							"Espumoso"
+						],
+						"explanation": "Los cuatro nombran una clase de vino: vino tinto, vino blanco, vino rosado y vino espumoso."
+					},
+					{
+						"difficulty": "green",
+						"category": "En ___ (frases hechas)",
+						"mechanic": "Palabras que completan una expresión común",
+						"words": [
+							"Serio",
+							"Vivo",
+							"Bruto",
+							"Efectivo"
+						],
+						"explanation": "Hablar en serio, transmitir en vivo, un diamante en bruto y pagar en efectivo."
+					},
+					{
+						"difficulty": "blue",
+						"category": "SOBRE___: forman otra palabra",
+						"mechanic": "Palabras que forman otra al agregarles un prefijo",
+						"words": [
+							"Mesa",
+							"Salto",
+							"Giro",
+							"Dosis"
+						],
+						"explanation": "Con SOBRE al inicio se forman sobremesa, sobresalto, sobregiro y sobredosis."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Parecen gerundios, pero no lo son",
+						"mechanic": "Ambigüedad gramatical: terminación engañosa en -ANDO o -ENDO",
+						"words": [
+							"Blando",
+							"Tremendo",
+							"Dividendo",
+							"Comando"
+						],
+						"explanation": "Terminan como «cantando» o «leyendo», pero ninguno es gerundio: blando y tremendo son adjetivos; dividendo y comando son sustantivos. El gerundio de dividir es «dividiendo» y el de comandar es «comandando»."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Así puede ser una persona",
+						"words": [
+							"Serio",
+							"Vivo",
+							"Bruto",
+							"Blando"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro describen el carácter de alguien, pero Blando es indispensable entre los falsos gerundios y los otros tres completan «En ___»."
+					},
+					{
+						"apparentCategory": "Palabras de finanzas",
+						"words": [
+							"Efectivo",
+							"Dividendo",
+							"Giro",
+							"Bruto"
+						],
+						"type": "false-group",
+						"explanation": "Pago en efectivo, dividendo de acciones, giro bancario e ingreso bruto suenan a dinero, pero pertenecen a tres grupos distintos."
+					},
+					{
+						"apparentCategory": "En ___ (con Blanco)",
+						"words": [
+							"Blanco",
+							"Serio",
+							"Vivo",
+							"Efectivo"
+						],
+						"type": "false-group",
+						"explanation": "«Quedarse en blanco» también es una frase hecha, pero sin Blanco el grupo de los vinos se queda con solo tres integrantes."
+					},
+					{
+						"apparentCategory": "Colores",
+						"words": [
+							"Blanco",
+							"Rosado",
+							"Tinto"
+						],
+						"type": "near-miss",
+						"explanation": "Los tres se usan como colores, pero no hay un cuarto color en el tablero: lo que falta es Espumoso, que obliga a pensar en vinos."
+					},
+					{
+						"apparentCategory": "Vocabulario militar",
+						"words": [
+							"Comando",
+							"Efectivo",
+							"Blanco"
+						],
+						"type": "near-miss",
+						"explanation": "Un comando, un efectivo y un blanco de tiro sugieren una operación militar, pero no hay una cuarta palabra y cada una va en un grupo distinto."
+					},
+					{
+						"apparentCategory": "SOBRE___ o En ___",
+						"words": [
+							"Vivo"
+						],
+						"type": "ambiguous",
+						"explanation": "Describe a alguien astuto, completa «en vivo» y también forma «sobrevivo». Solo cabe en «En ___», porque SOBRE___ ya tiene cuatro palabras que no funcionan en otro lugar."
+					},
+					{
+						"apparentCategory": "Vinos, colores o En ___",
+						"words": [
+							"Blanco"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser un color, un vino, el objetivo de un disparo o el final de «en blanco»."
+					},
+					{
+						"apparentCategory": "Carácter, finanzas o En ___",
+						"words": [
+							"Bruto"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser una persona tosca, un ingreso sin descuentos o el final de «en bruto»."
+					},
+					{
+						"apparentCategory": "Dinero, militares o En ___",
+						"words": [
+							"Efectivo"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser dinero contante, un elemento de seguridad, algo que funciona o el final de «en efectivo»."
+					},
+					{
+						"apparentCategory": "Movimientos o finanzas",
+						"words": [
+							"Giro"
+						],
+						"type": "ambiguous",
+						"explanation": "Junto a Salto parece un movimiento y junto a Dividendo parece un envío de dinero, pero su clave es «sobregiro»."
+					},
+					{
+						"apparentCategory": "Matemáticas o finanzas",
+						"words": [
+							"Dividendo"
+						],
+						"type": "reinterpretation",
+						"explanation": "No importa lo que significa, sino cómo termina: parece el gerundio de dividir, que en realidad es «dividiendo»."
+					},
+					{
+						"apparentCategory": "Militares o computación",
+						"words": [
+							"Comando"
+						],
+						"type": "reinterpretation",
+						"explanation": "Hay que olvidarse de su significado y fijarse en su terminación, que imita la de un gerundio."
+					},
+					{
+						"apparentCategory": "Vino en la comida",
+						"words": [
+							"Mesa",
+							"Tinto",
+							"Blanco",
+							"Rosado"
+						],
+						"type": "red-herring",
+						"explanation": "«Vino de mesa» acerca a Mesa a los vinos, pero necesita un «de» que los demás no llevan; su lugar está en «sobremesa»."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "Los adjetivos se reparten entre tres grupos para que el jugador intente armar primero uno de personalidad. Blanco también completa «En ___», pero es indispensable en los vinos: ninguna otra entrada nombra un tipo de vino. Vivo también forma «sobrevivo», pero Mesa, Salto, Giro y Dosis no completan una frase hecha con «En», así que no hay intercambio posible. Solo cuatro entradas terminan en -ANDO o -ENDO, lo que fija el grupo morado y descarta los grupos falsos de carácter y de finanzas. Mesa es la única entrada que ya se había usado en puzzles anteriores."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:200:1",
+			"board": [
+				"Mesa",
+				"Salto",
+				"Tinto",
+				"Efectivo",
+				"Serio",
+				"Dividendo",
+				"Giro",
+				"Rosado",
+				"Vivo",
+				"Espumoso",
+				"Comando",
+				"Blanco",
+				"Tremendo",
+				"Blando",
+				"Bruto",
+				"Dosis"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1705,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 738
+				},
+				"costUsd": 0.040423,
+				"latencyMs": 13080,
+				"requestId": "fa214c90-ce4f-4514-8e76-8e5928f0b738",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"TINTO",
+							"ROSADO",
+							"BLANCO",
+							"ESPUMOSO"
+						],
+						"category": "Tipos de vino",
+						"explanation": "Vino tinto, vino rosado, vino blanco y vino espumoso.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"EFECTIVO",
+							"SERIO",
+							"VIVO",
+							"BRUTO"
+						],
+						"category": "En ___ (locuciones con «en»)",
+						"explanation": "En efectivo, en serio, en vivo, en bruto.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"MESA",
+							"SALTO",
+							"GIRO",
+							"DOSIS"
+						],
+						"category": "Sobre + ___",
+						"explanation": "Con el prefijo «sobre» forman sobremesa, sobresalto, sobregiro y sobredosis.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"DIVIDENDO",
+							"COMANDO",
+							"TREMENDO",
+							"BLANDO"
+						],
+						"category": "Parecen gerundios, pero no lo son",
+						"explanation": "Terminan en -ando o -endo como los gerundios, pero son sustantivos o adjetivos.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"BLANCO",
+							"EFECTIVO",
+							"SERIO",
+							"VIVO",
+							"BRUTO"
+						],
+						"apparentCategory": "En ___",
+						"whyRejected": "«En blanco» es válido, pero BLANCO hace falta para completar los tipos de vino, que solo tienen cuatro candidatos."
+					},
+					{
+						"words": [
+							"VIVO",
+							"MESA",
+							"SALTO",
+							"GIRO",
+							"DOSIS"
+						],
+						"apparentCategory": "Sobre + ___",
+						"whyRejected": "«Sobrevivo» existe como forma verbal, pero VIVO hace falta en «En ___»; sin él, ese grupo solo tendría tres entradas una vez que BLANCO pasa a los vinos."
+					},
+					{
+						"words": [
+							"BLANCO",
+							"ROSADO",
+							"TINTO"
+						],
+						"apparentCategory": "Colores",
+						"whyRejected": "No hay un cuarto color claro en el tablero; los tres encajan mejor como vinos junto con ESPUMOSO."
+					},
+					{
+						"words": [
+							"SERIO",
+							"BRUTO",
+							"BLANDO",
+							"TREMENDO",
+							"VIVO"
+						],
+						"apparentCategory": "Adjetivos de carácter o personalidad",
+						"whyRejected": "Categoría difusa que deja incompletos los grupos de «En ___» y de falsos gerundios."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Partición única: los vinos fijan BLANCO, lo que obliga a VIVO a ir en «En ___» y deja «sobre» con cuatro entradas exactas. BLANCO y VIVO son cruces legítimos. Todo el vocabulario es común en México y Latinoamérica."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Tipos de vino",
+						"solverCategory": "Tipos de vino",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "En ___ (frases hechas)",
+						"solverCategory": "En ___ (locuciones con «en»)",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "SOBRE___: forman otra palabra",
+						"solverCategory": "Sobre + ___",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Parecen gerundios, pero no lo son",
+						"solverCategory": "Parecen gerundios, pero no lo son",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 14766,
+				"cacheReadInputTokens": 5628,
+				"cacheCreationInputTokens": 24607
+			},
+			"costUsd": 0.493318,
+			"latencyMs": 123710
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 2434,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1262
+					},
+					"costUsd": 0.059273,
+					"latencyMs": 23562,
+					"requestId": "e532edd9-f834-4ff3-b79d-0fba1c900855",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "¿Con cuál llenarías tu copa para brindar?"
+					},
+					{
+						"difficulty": "green",
+						"clue": "Con dos letras antes, van con un pago, un concierto, un diamante o una promesa."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Ponles antes lo que envuelve una carta: salen un susto, una plática y dos excesos."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Por cómo terminan, dirías que alguien está haciendo algo, y no es cierto."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 2434,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1262
+		},
+		"costUsd": 0.059273,
+		"latencyMs": 23562
+	}
+}
