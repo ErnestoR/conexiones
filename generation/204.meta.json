@@ -1,0 +1,568 @@
+{
+	"id": 204,
+	"createdAt": "2026-12-25T07:00:45.192Z",
+	"runId": "2026-12-25T06-58-39Z-1hlj",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 14697,
+			"cacheReadInputTokens": 8075,
+			"cacheCreationInputTokens": 28186
+		},
+		"costUsd": 0.521067,
+		"latencyMs": 125738
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T06:58:39.343Z",
+			"finishedAt": "2026-12-25T07:00:35.073Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 11114,
+					"cacheReadInputTokens": 3574,
+					"cacheCreationInputTokens": 26211
+				},
+				"costUsd": 0.432691,
+				"latencyMs": 95560,
+				"requestId": "4a0af9b0-2f08-4429-b002-1fea6b1e3d94",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Dolores",
+					"Banco",
+					"Nave",
+					"Norma",
+					"Parque",
+					"Constitución",
+					"Tarzán",
+					"Rosario",
+					"Amparo",
+					"Auxilio",
+					"Restaurante",
+					"Revolución",
+					"Ábaco",
+					"Espionaje",
+					"Decreto",
+					"Independencia"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "En el mundo de las leyes",
+						"mechanic": "Campo semántico con palabras que también funcionan como nombres propios",
+						"words": [
+							"Constitución",
+							"Decreto",
+							"Norma",
+							"Amparo"
+						],
+						"explanation": "Son términos del derecho: la Constitución es la ley suprema, el decreto lo emite una autoridad, la norma establece una obligación y el amparo protege al ciudadano frente a los abusos de la autoridad."
+					},
+					{
+						"difficulty": "green",
+						"category": "Grito de ___",
+						"mechanic": "Completar una expresión: la palabra va después de «grito de»",
+						"words": [
+							"Dolores",
+							"Independencia",
+							"Auxilio",
+							"Tarzán"
+						],
+						"explanation": "Grito de Dolores, grito de Independencia, grito de auxilio y grito de Tarzán."
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ industrial",
+						"mechanic": "Completar una expresión: la palabra va antes de «industrial»",
+						"words": [
+							"Revolución",
+							"Parque",
+							"Nave",
+							"Espionaje"
+						],
+						"explanation": "Revolución industrial, parque industrial, nave industrial y espionaje industrial."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Tienen cuentas, cada uno a su manera",
+						"mechanic": "Distintos significados de una misma palabra que no aparece en el tablero: «cuenta»",
+						"words": [
+							"Rosario",
+							"Ábaco",
+							"Banco",
+							"Restaurante"
+						],
+						"explanation": "Las cuentas del rosario se pasan al rezar, las del ábaco sirven para calcular, las del banco guardan dinero y las del restaurante se piden al terminar de comer."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Nombres de mujer",
+						"words": [
+							"Dolores",
+							"Rosario",
+							"Norma",
+							"Amparo"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro son nombres de mujer comunes en México, pero elegirlos juntos rompe tres grupos: Norma y Amparo son términos legales, Dolores completa «grito de ___» y Rosario tiene cuentas."
+					},
+					{
+						"apparentCategory": "Historia de México",
+						"words": [
+							"Dolores",
+							"Independencia",
+							"Revolución",
+							"Constitución"
+						],
+						"type": "false-group",
+						"explanation": "Parecen salir del mismo libro de historia, pero Revolución hace falta en «___ industrial» y Constitución en el grupo de las leyes."
+					},
+					{
+						"apparentCategory": "Días feriados oficiales en México",
+						"words": [
+							"Constitución",
+							"Independencia",
+							"Revolución"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres conmemoraciones son días de descanso oficial, pero no hay un cuarto feriado en el tablero y cada palabra pertenece a un grupo distinto."
+					},
+					{
+						"apparentCategory": "Lugares de una ciudad",
+						"words": [
+							"Parque",
+							"Banco",
+							"Restaurante"
+						],
+						"type": "near-miss",
+						"explanation": "Los tres son sitios a los que vas en la ciudad, pero falta el cuarto. Parque completa «___ industrial», mientras que Banco y Restaurante comparten otra cosa: las cuentas."
+					},
+					{
+						"apparentCategory": "Ayuda y protección",
+						"words": [
+							"Auxilio",
+							"Amparo"
+						],
+						"type": "red-herring",
+						"explanation": "Ambas palabras sugieren pedir ayuda, pero una completa «grito de ___» y la otra es un recurso legal."
+					},
+					{
+						"apparentCategory": "Nombre de mujer, regla o parte de «___ industrial»",
+						"words": [
+							"Norma"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede leerse como nombre propio o como regla, e incluso suena posible antes de «industrial», pero el grupo de las leyes no se completa sin ella."
+					},
+					{
+						"apparentCategory": "Nombre de mujer, protección o recurso legal",
+						"words": [
+							"Amparo"
+						],
+						"type": "ambiguous",
+						"explanation": "Es un nombre, un sinónimo de protección y también el juicio con el que un ciudadano se defiende de la autoridad."
+					},
+					{
+						"apparentCategory": "Lugar para pasear o parte de una expresión",
+						"words": [
+							"Parque"
+						],
+						"type": "ambiguous",
+						"explanation": "Hace pensar en un paseo por la ciudad junto a Banco y Restaurante, pero aquí va antes de «industrial»."
+					},
+					{
+						"apparentCategory": "Vehículo espacial, parte de una iglesia o bodega",
+						"words": [
+							"Nave"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ir al espacio o ser parte de una iglesia, donde también se reza el rosario, pero aquí es la construcción de una fábrica: la nave industrial."
+					},
+					{
+						"apparentCategory": "Nombre de mujer, rezo u objeto con cuentas",
+						"words": [
+							"Rosario"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece un nombre o un rezo, pero hay que pensar en el objeto y en las bolitas ensartadas que lo forman."
+					},
+					{
+						"apparentCategory": "Nombre de mujer o malestares",
+						"words": [
+							"Dolores"
+						],
+						"type": "reinterpretation",
+						"explanation": "No funciona como nombre de persona ni como plural de «dolor»: es el pueblo que da nombre al Grito de Dolores."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "El tablero se apoya en dos grupos falsos de cuatro, los nombres de mujer y la historia de México, que se cruzan en Dolores y tocan los cuatro grupos reales. Se revisaron los intercambios más plausibles: «norma industrial» y «banco industrial» pueden sonar posibles, pero al mover Norma o Banco su grupo original se queda con tres palabras y ninguna otra puede reemplazarlas. Lo mismo pasa si Revolución se lleva a «grito de ___». El grito de Dolores y el grito de Independencia aluden al mismo hecho histórico; se conservan ambos porque refuerzan la trampa patriótica, y Tarzán y Auxilio obligan a leer el grupo como una expresión. El grupo morado no depende de vocabulario difícil, sino de descubrir los distintos significados de «cuenta». Solo se identificó una palabra repetida de rompecabezas anteriores: Banco."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:204:1",
+			"board": [
+				"Tarzán",
+				"Parque",
+				"Ábaco",
+				"Constitución",
+				"Decreto",
+				"Revolución",
+				"Amparo",
+				"Banco",
+				"Nave",
+				"Independencia",
+				"Restaurante",
+				"Espionaje",
+				"Rosario",
+				"Dolores",
+				"Norma",
+				"Auxilio"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2532,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 759
+				},
+				"costUsd": 0.057131,
+				"latencyMs": 20059,
+				"requestId": "b9c2aeda-e976-400b-bfb9-6b8dd017a7d2",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"CONSTITUCIÓN",
+							"DECRETO",
+							"AMPARO",
+							"NORMA"
+						],
+						"category": "Términos jurídicos",
+						"explanation": "Son instrumentos o figuras del derecho: la constitución, el decreto, el (juicio de) amparo y la norma.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"PARQUE",
+							"NAVE",
+							"REVOLUCIÓN",
+							"ESPIONAJE"
+						],
+						"category": "___ industrial",
+						"explanation": "Se completan con el adjetivo «industrial»: parque industrial, nave industrial, Revolución Industrial, espionaje industrial.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"TARZÁN",
+							"INDEPENDENCIA",
+							"DOLORES",
+							"AUXILIO"
+						],
+						"category": "Grito de ___",
+						"explanation": "Grito de Tarzán, Grito de Independencia, Grito de Dolores, grito de auxilio.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"ÁBACO",
+							"BANCO",
+							"RESTAURANTE",
+							"ROSARIO"
+						],
+						"category": "Tienen cuentas",
+						"explanation": "Juegan con los sentidos de «cuenta»: las bolitas del ábaco y del rosario, las cuentas bancarias y la cuenta del restaurante.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"AMPARO",
+							"ROSARIO",
+							"DOLORES",
+							"NORMA"
+						],
+						"apparentCategory": "Nombres de mujer",
+						"whyRejected": "Quita ROSARIO a las cuentas, DOLORES a los gritos y AMPARO y NORMA a los términos jurídicos; el resto del tablero ya no se puede completar. AUXILIO también podría ser un nombre, aunque raro."
+					},
+					{
+						"words": [
+							"INDEPENDENCIA",
+							"REVOLUCIÓN",
+							"CONSTITUCIÓN",
+							"DOLORES"
+						],
+						"apparentCategory": "Historia de México / fechas patrias / nombres de calles",
+						"whyRejected": "REVOLUCIÓN es necesaria para «industrial», CONSTITUCIÓN para los términos jurídicos, e INDEPENDENCIA y DOLORES para «Grito de». DOLORES además no encaja como fecha patria."
+					},
+					{
+						"words": [
+							"PARQUE",
+							"BANCO",
+							"RESTAURANTE"
+						],
+						"apparentCategory": "Lugares de una ciudad",
+						"whyRejected": "No hay un cuarto elemento claro, y BANCO y RESTAURANTE son necesarios para las cuentas."
+					},
+					{
+						"words": [
+							"NORMA",
+							"PARQUE",
+							"NAVE",
+							"ESPIONAJE"
+						],
+						"apparentCategory": "___ industrial (con «norma industrial»)",
+						"whyRejected": "«Norma industrial» existe, pero es menos fija, y REVOLUCIÓN no encajaría como término jurídico."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Partición única y sólida. Detalles menores: «Grito de Dolores» y «Grito de Independencia» nombran el mismo hecho histórico, lo que facilita el grupo. «Nave industrial» se usa y se entiende en México, aunque también se dice «bodega». NORMA es más genérica que los otros términos jurídicos, pero es válida."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "En el mundo de las leyes",
+						"solverCategory": "Términos jurídicos",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ industrial",
+						"solverCategory": "___ industrial",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "green",
+						"category": "Grito de ___",
+						"solverCategory": "Grito de ___",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Tienen cuentas, cada uno a su manera",
+						"solverCategory": "Tienen cuentas",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 13646,
+				"cacheReadInputTokens": 5628,
+				"cacheCreationInputTokens": 26970
+			},
+			"costUsd": 0.489822,
+			"latencyMs": 115619
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1051,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1216
+					},
+					"costUsd": 0.031245,
+					"latencyMs": 10119,
+					"requestId": "18e58ea8-ae32-48f6-bc11-51e1cc8aaa27",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Suenan a toga, expedientes y largas horas de juzgado."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Ponles delante algo que se oye a varias cuadras."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Comparten un apellido que huele a humo y a máquinas."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Todos tienen algo que se llama igual, y en uno se lo pides al mesero."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1051,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1216
+		},
+		"costUsd": 0.031245,
+		"latencyMs": 10119
+	}
+}
