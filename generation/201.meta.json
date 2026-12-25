@@ -1,0 +1,644 @@
+{
+	"id": 201,
+	"createdAt": "2026-12-25T06:54:15.681Z",
+	"runId": "2026-12-25T06-51-15Z-owtf",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 89.6,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 20274,
+			"cacheReadInputTokens": 10243,
+			"cacheCreationInputTokens": 31904
+		},
+		"costUsd": 0.662793,
+		"latencyMs": 180468
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T06:51:15.155Z",
+			"finishedAt": "2026-12-25T06:54:01.561Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 15814,
+					"cacheReadInputTokens": 3574,
+					"cacheCreationInputTokens": 24677
+				},
+				"costUsd": 0.514419,
+				"latencyMs": 140741,
+				"requestId": "31f9c600-96a0-41ab-b4ec-9acc09ec9f9f",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Peculiar",
+					"Quiebra",
+					"Singular",
+					"Precio",
+					"Independencia",
+					"Española",
+					"Pierde",
+					"Insólito",
+					"Femenina",
+					"Desperdicio",
+					"Atípico",
+					"Impuestos",
+					"Comparación",
+					"Extraño",
+					"Guerra",
+					"Esdrújula"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Se salen de lo normal",
+						"mechanic": "Sinónimos, con un quinto candidato infiltrado",
+						"words": [
+							"Insólito",
+							"Extraño",
+							"Peculiar",
+							"Atípico"
+						],
+						"explanation": "Los cuatro adjetivos describen algo poco común. «Singular» también podría serlo, pero hace falta en otro grupo."
+					},
+					{
+						"difficulty": "green",
+						"category": "Se declaran",
+						"mechanic": "Sustantivos que comparten un mismo verbo con sentidos distintos",
+						"words": [
+							"Guerra",
+							"Independencia",
+							"Impuestos",
+							"Quiebra"
+						],
+						"explanation": "Se declara la guerra al enemigo, la independencia de un país, los impuestos ante Hacienda y la quiebra de una empresa."
+					},
+					{
+						"difficulty": "blue",
+						"category": "No tiene ___ (frases hechas)",
+						"mechanic": "Completar una expresión común",
+						"words": [
+							"Pierde",
+							"Precio",
+							"Desperdicio",
+							"Comparación"
+						],
+						"explanation": "No tiene pierde (es fácil de encontrar), no tiene precio (es invaluable), no tiene desperdicio (todo se aprovecha) y no tiene comparación (nada se le iguala)."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Palabras que se describen a sí mismas",
+						"mechanic": "Autorreferencia: la palabra cumple lo que ella misma dice",
+						"words": [
+							"Singular",
+							"Esdrújula",
+							"Española",
+							"Femenina"
+						],
+						"explanation": "«Singular» está en singular, «esdrújula» es esdrújula, «española» es una palabra española y «femenina» está en femenino."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Verbos conjugados en presente",
+						"words": [
+							"Pierde",
+							"Quiebra",
+							"Extraño",
+							"Desperdicio"
+						],
+						"type": "false-group",
+						"explanation": "Ella pierde, él quiebra, yo extraño, yo desperdicio: los cuatro funcionan como verbos, pero elegirlos desarma los grupos amarillo, verde y azul."
+					},
+					{
+						"apparentCategory": "Sinónimos de «raro»",
+						"words": [
+							"Singular",
+							"Insólito",
+							"Peculiar",
+							"Atípico"
+						],
+						"type": "false-group",
+						"explanation": "Son cuatro sinónimos válidos, pero si «Singular» se va con ellos, el grupo morado se queda sin su cuarta palabra."
+					},
+					{
+						"apparentCategory": "Asuntos de dinero",
+						"words": [
+							"Precio",
+							"Impuestos",
+							"Quiebra"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres suenan a economía, pero falta una cuarta clara: «Precio» completa una frase hecha y las otras dos se declaran."
+					},
+					{
+						"apparentCategory": "Clase de historia",
+						"words": [
+							"Guerra",
+							"Independencia",
+							"Española"
+						],
+						"type": "near-miss",
+						"explanation": "Hacen pensar en la Conquista o la Revolución, pero ninguna de las dos está en el tablero."
+					},
+					{
+						"apparentCategory": "Palabras esdrújulas",
+						"words": [
+							"Insólito",
+							"Atípico",
+							"Esdrújula"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres llevan el acento en la antepenúltima sílaba, pero no hay una cuarta. La pista útil es que «esdrújula» se describe a sí misma."
+					},
+					{
+						"apparentCategory": "Sinónimo de «raro» o término de gramática",
+						"words": [
+							"Singular"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede significar «fuera de lo común» o ser lo contrario de plural. Aquí importa que la palabra está en singular."
+					},
+					{
+						"apparentCategory": "Adjetivo o verbo",
+						"words": [
+							"Extraño"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser algo raro o lo que dice quien echa de menos a alguien."
+					},
+					{
+						"apparentCategory": "Dinero, verbo o algo que se declara",
+						"words": [
+							"Quiebra"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser la ruina de una empresa o una forma del verbo quebrar. Aquí es el sustantivo: la quiebra se declara."
+					},
+					{
+						"apparentCategory": "Nacionalidad, historia o idioma",
+						"words": [
+							"Española"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece pedir un país o un episodio histórico, pero aquí describe a la propia palabra."
+					},
+					{
+						"apparentCategory": "Verbo o sustantivo",
+						"words": [
+							"Desperdicio"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser «yo desperdicio», algo que se tira o el final de «no tiene desperdicio»."
+					},
+					{
+						"apparentCategory": "Resultado de un partido",
+						"words": [
+							"Pierde"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece solo un verbo, pero en «no tiene pierde» funciona como sustantivo."
+					},
+					{
+						"apparentCategory": "Términos de gramática",
+						"words": [
+							"Esdrújula",
+							"Singular",
+							"Femenina"
+						],
+						"type": "red-herring",
+						"explanation": "Parecen un simple repaso de gramática, pero «Española» no encaja en esa idea: la verdadera regla es que cada palabra cumple lo que dice."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "Hay cinco sinónimos posibles de «raro», pero solo «Singular» se describe a sí misma, así que el grupo morado obliga a sacarla del amarillo. Si se eligen los cuatro verbos (Pierde, Quiebra, Extraño, Desperdicio), «Precio» y «Comparación» se quedan sin grupo y no hay partición completa. Ninguna palabra de los otros grupos cumple lo que ella misma nombra. Del listado de palabras ya usadas solo se repite «Guerra». El grupo azul usa «no tiene pierde», expresión muy mexicana, junto a tres frases conocidas en todo el mundo hispanohablante."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:200:1",
+			"board": [
+				"Pierde",
+				"Precio",
+				"Insólito",
+				"Quiebra",
+				"Guerra",
+				"Española",
+				"Desperdicio",
+				"Peculiar",
+				"Independencia",
+				"Atípico",
+				"Femenina",
+				"Extraño",
+				"Esdrújula",
+				"Singular",
+				"Impuestos",
+				"Comparación"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1847,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 771
+				},
+				"costUsd": 0.043527,
+				"latencyMs": 14275,
+				"requestId": "6e51f717-a68d-47be-8ed0-e77b73a35fca",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"INSÓLITO",
+							"PECULIAR",
+							"ATÍPICO",
+							"EXTRAÑO"
+						],
+						"category": "Fuera de lo común",
+						"explanation": "Adjetivos sinónimos de 'raro' o 'inusual'.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"GUERRA",
+							"QUIEBRA",
+							"INDEPENDENCIA",
+							"IMPUESTOS"
+						],
+						"category": "Cosas que se declaran",
+						"explanation": "Se declara la guerra, la quiebra, la independencia y los impuestos.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"PIERDE",
+							"PRECIO",
+							"DESPERDICIO",
+							"COMPARACIÓN"
+						],
+						"category": "No tiene ___",
+						"explanation": "Completan expresiones hechas: no tiene pierde, no tiene precio, no tiene desperdicio, no tiene comparación.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"ESPAÑOLA",
+							"FEMENINA",
+							"ESDRÚJULA",
+							"SINGULAR"
+						],
+						"category": "Palabras que se describen a sí mismas",
+						"explanation": "Autológicas: 'española' es palabra española, 'femenina' es femenina, 'esdrújula' es esdrújula y 'singular' está en singular.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.96,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"INSÓLITO",
+							"PECULIAR",
+							"ATÍPICO",
+							"EXTRAÑO",
+							"SINGULAR"
+						],
+						"apparentCategory": "Fuera de lo común",
+						"whyRejected": "Hay cinco candidatos; SINGULAR es el único que también se describe a sí mismo y hace falta para completar ese grupo."
+					},
+					{
+						"words": [
+							"INSÓLITO",
+							"ATÍPICO",
+							"ESDRÚJULA"
+						],
+						"apparentCategory": "Palabras esdrújulas",
+						"whyRejected": "Solo hay tres en el tablero; no se completa el cuarteto."
+					},
+					{
+						"words": [
+							"PRECIO",
+							"IMPUESTOS",
+							"QUIEBRA",
+							"DESPERDICIO"
+						],
+						"apparentCategory": "Economía y dinero",
+						"whyRejected": "DESPERDICIO encaja de forma débil, y al usar estas entradas se rompen los grupos 'No tiene ___' y 'Cosas que se declaran'."
+					},
+					{
+						"words": [
+							"PIERDE",
+							"QUIEBRA",
+							"EXTRAÑO"
+						],
+						"apparentCategory": "Formas verbales conjugadas (perder, quebrar, extrañar)",
+						"whyRejected": "No hay un cuarto verbo claro, y la persona gramatical no coincide."
+					},
+					{
+						"words": [
+							"GUERRA",
+							"INDEPENDENCIA",
+							"ESPAÑOLA"
+						],
+						"apparentCategory": "Historia: guerra de independencia española",
+						"whyRejected": "Es una asociación temática sin cuarto miembro ni regla precisa."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"PIERDE"
+						],
+						"reason": "'No tiene pierde' es natural en México, pero menos conocida en otros países; en España se dice 'no tiene pérdida'. Es un regionalismo, no una expresión inventada."
+					}
+				],
+				"invalidCategories": [],
+				"notes": "Partición única a mi juicio. SINGULAR es el cruce principal entre 'raro' y las palabras autológicas. PECULIAR, EXTRAÑO, INSÓLITO y ATÍPICO también están en singular, pero no nombran esa propiedad, así que no hay ambigüedad real."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Se salen de lo normal",
+						"solverCategory": "Fuera de lo común",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Se declaran",
+						"solverCategory": "Cosas que se declaran",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "No tiene ___ (frases hechas)",
+						"solverCategory": "No tiene ___",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Palabras que se describen a sí mismas",
+						"solverCategory": "Palabras que se describen a sí mismas",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "blue",
+						"words": [
+							"PIERDE"
+						],
+						"reason": "'No tiene pierde' es natural en México, pero menos conocida en otros países; en España se dice 'no tiene pérdida'. Es un regionalismo, no una expresión inventada."
+					}
+				],
+				"solverConfidence": 0.96,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1267,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 5185
+				},
+				"costUsd": 0.067262,
+				"latencyMs": 11333,
+				"requestId": "a1c8351e-27a9-4fdc-a5ba-da7c03b395e1",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 96,
+					"misdirectionQuality": 79,
+					"categoryOriginality": 85,
+					"difficultyProgression": 82,
+					"vocabularyAccessibility": 96
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "All four groups are valid and the partition is unique, so keep them all.\n\nLinguistic flag: the solver's note on PIERDE is not a defect. \"No tiene pierde\" is natural, current Mexican Spanish and fits the game's register. The other three \"no tiene ___\" phrases are pan-Hispanic, so players elsewhere can still infer the group.\n\nUniqueness: SINGULAR fits yellow, but purple has no other fourth member. INSÓLITO, EXTRAÑO, PECULIAR and ATÍPICO are singular in number, but they do not name that property. The rule therefore holds: the word must be an example of what it names.\n\nStrengths:\n- The purple self-reference is fresh and requires a real change of interpretation.\n- SINGULAR is an excellent pivot between yellow and purple.\n- The false verb group (PIERDE, QUIEBRA, EXTRAÑO, DESPERDICIO) draws from three groups and cannot complete a partition.\n- INSÓLITO / ATÍPICO / ESDRÚJULA is a good near-miss trio.\n\nWeaknesses for the hard tier:\n- The verb decoy is soft because it mixes persons (pierde/quiebra against extraño/desperdicio). The blind solver saw only three of its members.\n- Green is quickly identified, since GUERRA, INDEPENDENCIA and IMPUESTOS point straight to \"se declaran\".\n- ESDRÚJULA, SINGULAR and FEMENINA visibly cluster as grammar terms, which gives purple a head start.\n\nOptional polish if revised: replace one obvious green entry with a \"se declara\" word that also tempts toward another group, or strengthen the money trio (PRECIO, IMPUESTOS, QUIEBRA) into a convincing false group of four. Recheck uniqueness after any swap. No replacement is required."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 79,
+					"categoryOriginality": 85,
+					"difficultyProgression": 82,
+					"vocabularyAccessibility": 96
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 89.6,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 18928,
+				"cacheReadInputTokens": 7796,
+				"cacheCreationInputTokens": 30633
+			},
+			"costUsd": 0.625208,
+			"latencyMs": 166349
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1346,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1271
+					},
+					"costUsd": 0.037585,
+					"latencyMs": 14119,
+					"requestId": "42ebaa9f-a2f3-4506-a1ad-4e16e8168e04",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Así sería un día de nieve en Cancún."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Un mismo verbo les sirve al general, al contador y al país recién nacido."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Les falta algo delante: empieza con un no y acaba en elogio."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Ponlas frente al espejo: cada una es justo lo que dice."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1346,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1271
+		},
+		"costUsd": 0.037585,
+		"latencyMs": 14119
+	}
+}
