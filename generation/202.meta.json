@@ -1,0 +1,675 @@
+{
+	"id": 202,
+	"createdAt": "2026-12-25T06:52:43.583Z",
+	"runId": "2026-12-25T06-50-22Z-x65p",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 85.3,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 10,
+			"outputTokens": 16466,
+			"cacheReadInputTokens": 12690,
+			"cacheCreationInputTokens": 33344
+		},
+		"costUsd": 0.59865,
+		"latencyMs": 141202
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T06:50:22.322Z",
+			"finishedAt": "2026-12-25T06:52:26.026Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 12060,
+					"cacheReadInputTokens": 3574,
+					"cacheCreationInputTokens": 24283
+				},
+				"costUsd": 0.436187,
+				"latencyMs": 102473,
+				"requestId": "649f200d-df64-49ad-b65a-6aa2c833ee38",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Vigilia",
+					"Impostor",
+					"Curita",
+					"Fariseo",
+					"Velcro",
+					"Hipócrita",
+					"Abstinencia",
+					"Ceniza",
+					"Estocolmo",
+					"Diurex",
+					"Ayuno",
+					"Charlatán",
+					"Capirotada",
+					"Farsante",
+					"Licra",
+					"Peter Pan"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "En Cuaresma",
+						"mechanic": "Asociación cultural y semántica",
+						"words": [
+							"Ceniza",
+							"Vigilia",
+							"Ayuno",
+							"Capirotada"
+						],
+						"explanation": "La Cuaresma empieza con la ceniza en la frente y sigue con el ayuno, los viernes de vigilia y la capirotada de postre."
+					},
+					{
+						"difficulty": "green",
+						"category": "Fingen ser lo que no son",
+						"mechanic": "Sinónimos y sentido figurado",
+						"words": [
+							"Hipócrita",
+							"Farsante",
+							"Charlatán",
+							"Fariseo"
+						],
+						"explanation": "Los cuatro aparentan: el hipócrita y el fariseo fingen virtudes, el charlatán finge saber y el farsante finge en general. «Fariseo» se usa aquí en su sentido figurado, no en el bíblico."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Síndrome de ___ (o del ___)",
+						"mechanic": "Completar una expresión común",
+						"words": [
+							"Estocolmo",
+							"Peter Pan",
+							"Impostor",
+							"Abstinencia"
+						],
+						"explanation": "Síndrome de Estocolmo, síndrome de Peter Pan, síndrome del impostor y síndrome de abstinencia."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Marcas que acabaron siendo el nombre de la cosa",
+						"mechanic": "Reinterpretación por el origen de la palabra: marcas usadas como nombre común",
+						"words": [
+							"Curita",
+							"Velcro",
+							"Diurex",
+							"Licra"
+						],
+						"explanation": "Las decimos como si fueran palabras comunes, pero son marcas: Curitas (venda adhesiva), Velcro (cierre de contacto), Diurex (cinta adhesiva) y Lycra (tela elástica)."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Gente que engaña",
+						"words": [
+							"Hipócrita",
+							"Farsante",
+							"Charlatán",
+							"Impostor"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro engañan, pero si gastas Impostor aquí, el grupo de los síndromes se queda con tres y Fariseo se queda sin lugar."
+					},
+					{
+						"apparentCategory": "Obligaciones de la Cuaresma",
+						"words": [
+							"Ceniza",
+							"Vigilia",
+							"Ayuno",
+							"Abstinencia"
+						],
+						"type": "false-group",
+						"explanation": "Parece el grupo perfecto, pero deja a Capirotada sin lugar y a los síndromes incompletos."
+					},
+					{
+						"apparentCategory": "Sirven para pegar",
+						"words": [
+							"Velcro",
+							"Curita",
+							"Diurex"
+						],
+						"type": "near-miss",
+						"explanation": "Los tres se adhieren, pero no hay un cuarto adhesivo. Ceniza tienta porque se queda en la frente; la que falta es Licra, y la conexión no es pegar."
+					},
+					{
+						"apparentCategory": "Privarse de algo",
+						"words": [
+							"Ayuno",
+							"Vigilia",
+							"Abstinencia"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres implican renunciar a algo, pero no hay una cuarta renuncia, y Abstinencia pertenece a los síndromes."
+					},
+					{
+						"apparentCategory": "Personajes y palabras de iglesia",
+						"words": [
+							"Fariseo",
+							"Curita",
+							"Ceniza",
+							"Vigilia"
+						],
+						"type": "red-herring",
+						"explanation": "El ambiente religioso junta palabras de tres grupos distintos: solo Ceniza y Vigilia van en Cuaresma."
+					},
+					{
+						"apparentCategory": "Gente que engaña o Síndrome de ___",
+						"words": [
+							"Impostor"
+						],
+						"type": "ambiguous",
+						"explanation": "Es sinónimo de farsante, pero también completa «síndrome del impostor»."
+					},
+					{
+						"apparentCategory": "En Cuaresma o Síndrome de ___",
+						"words": [
+							"Abstinencia"
+						],
+						"type": "ambiguous",
+						"explanation": "La abstinencia de carne es típica de la Cuaresma, pero aquí se necesita para «síndrome de abstinencia»."
+					},
+					{
+						"apparentCategory": "Semana Santa o gente falsa",
+						"words": [
+							"Fariseo"
+						],
+						"type": "ambiguous",
+						"explanation": "Remite a los relatos bíblicos de estas fechas, pero también se le dice así a una persona hipócrita."
+					},
+					{
+						"apparentCategory": "En Cuaresma o cosas que se pegan",
+						"words": [
+							"Ceniza"
+						],
+						"type": "ambiguous",
+						"explanation": "Se queda en la frente y podría parecer el cuarto elemento de lo que se pega, pero marca el inicio de la Cuaresma."
+					},
+					{
+						"apparentCategory": "Un cura, dicho con cariño",
+						"words": [
+							"Curita"
+						],
+						"type": "reinterpretation",
+						"explanation": "Junto a palabras de Cuaresma parece el diminutivo de «cura»; hay que leerla como la venda adhesiva y recordar que su nombre viene de una marca."
+					},
+					{
+						"apparentCategory": "Capitales de Europa",
+						"words": [
+							"Estocolmo"
+						],
+						"type": "red-herring",
+						"explanation": "Invita a buscar otras ciudades, pero no hay ninguna: importa por la expresión que completa."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "La solución se sostiene en los síndromes: solo Estocolmo, Peter Pan, Impostor y Abstinencia completan la expresión, así que Impostor y Abstinencia no pueden quedarse en los grupos donde primero parecen encajar. Sin Impostor, el grupo de quienes fingen necesita a Fariseo; sin Abstinencia, la Cuaresma necesita a Capirotada. Curita es indispensable para las marcas, porque ninguna otra entrada es una marca usada como nombre común. Se probaron los intercambios de Abstinencia, Fariseo y Curita hacia Cuaresma, y el de Impostor hacia quienes fingen: todos dejan otro grupo incompleto. Diurex es un nombre muy mexicano y sirve como pista justa para descubrir el grupo morado."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:202:1",
+			"board": [
+				"Curita",
+				"Peter Pan",
+				"Impostor",
+				"Farsante",
+				"Diurex",
+				"Licra",
+				"Vigilia",
+				"Abstinencia",
+				"Ceniza",
+				"Hipócrita",
+				"Fariseo",
+				"Ayuno",
+				"Capirotada",
+				"Charlatán",
+				"Velcro",
+				"Estocolmo"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1667,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 758
+				},
+				"costUsd": 0.039823,
+				"latencyMs": 12192,
+				"requestId": "c83a1ded-bb91-4892-87fe-83d16e735e4a",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"CURITA",
+							"DIUREX",
+							"LICRA",
+							"VELCRO"
+						],
+						"category": "Marcas convertidas en nombres genéricos",
+						"explanation": "Son marcas registradas que se usan como sustantivo común: curita (Curitas), diurex, licra (Lycra) y velcro.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"VIGILIA",
+							"CENIZA",
+							"AYUNO",
+							"CAPIROTADA"
+						],
+						"category": "Cuaresma",
+						"explanation": "Prácticas, símbolos y platillos propios de la Cuaresma: la vigilia, la ceniza del miércoles, el ayuno y la capirotada.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"FARSANTE",
+							"HIPÓCRITA",
+							"FARISEO",
+							"CHARLATÁN"
+						],
+						"category": "Persona falsa o que engaña",
+						"explanation": "Sustantivos para quien finge, engaña o aparenta lo que no es.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"PETER PAN",
+							"IMPOSTOR",
+							"ABSTINENCIA",
+							"ESTOCOLMO"
+						],
+						"category": "Síndrome de(l) ___",
+						"explanation": "Síndrome de Peter Pan, síndrome del impostor, síndrome de abstinencia y síndrome de Estocolmo.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"IMPOSTOR",
+							"FARSANTE",
+							"HIPÓCRITA",
+							"FARISEO",
+							"CHARLATÁN"
+						],
+						"apparentCategory": "Persona falsa o que engaña",
+						"whyRejected": "Hay cinco candidatos; IMPOSTOR se necesita para completar los síndromes, donde solo caben cuatro entradas."
+					},
+					{
+						"words": [
+							"VIGILIA",
+							"ABSTINENCIA",
+							"CENIZA",
+							"AYUNO",
+							"CAPIROTADA"
+						],
+						"apparentCategory": "Cuaresma",
+						"whyRejected": "Hay cinco candidatos; ABSTINENCIA se necesita para completar los síndromes."
+					},
+					{
+						"words": [
+							"CURITA",
+							"DIUREX",
+							"VELCRO"
+						],
+						"apparentCategory": "Cosas que se pegan o adhieren",
+						"whyRejected": "LICRA no se adhiere y no hay una cuarta entrada; la regla de marcas genéricas sí cubre las cuatro."
+					},
+					{
+						"words": [
+							"CURITA",
+							"FARISEO",
+							"VIGILIA",
+							"CENIZA"
+						],
+						"apparentCategory": "Religión (CURITA como diminutivo de cura)",
+						"whyRejected": "Es una regla vaga y deja incompleto el grupo de marcas."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "CAPIROTADA",
+						"reason": "Postre de Cuaresma muy conocido en México, pero menos familiar en buena parte de Sudamérica."
+					},
+					{
+						"word": "DIUREX",
+						"reason": "Mexicanismo para la cinta adhesiva; en otros países se dice scotch, durex o cinta pegante."
+					}
+				],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Partición única: solo IMPOSTOR y ABSTINENCIA pueden completar los síndromes junto con PETER PAN y ESTOCOLMO. Detalle menor: IMPOSTOR exige \"del\" y los otros tres \"de\". CURITA y LICRA aparecen con grafía adaptada respecto de las marcas (Curitas, Lycra)."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "purple",
+						"category": "Marcas que acabaron siendo el nombre de la cosa",
+						"solverCategory": "Marcas convertidas en nombres genéricos",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "En Cuaresma",
+						"solverCategory": "Cuaresma",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Fingen ser lo que no son",
+						"solverCategory": "Persona falsa o que engaña",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Síndrome de ___ (o del ___)",
+						"solverCategory": "Síndrome de(l) ___",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "obscure-word",
+						"difficulty": "yellow",
+						"words": [
+							"CAPIROTADA"
+						],
+						"reason": "Postre de Cuaresma muy conocido en México, pero menos familiar en buena parte de Sudamérica."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"DIUREX"
+						],
+						"reason": "Mexicanismo para la cinta adhesiva; en otros países se dice scotch, durex o cinta pegante."
+					}
+				],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1035,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 5234
+				},
+				"costUsd": 0.063014,
+				"latencyMs": 8980,
+				"requestId": "34899c1e-eaa5-4705-9ed2-8a8d2114d6a8",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 96,
+					"misdirectionQuality": 80,
+					"categoryOriginality": 68,
+					"difficultyProgression": 70,
+					"vocabularyAccessibility": 88
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue"
+				],
+				"feedback": "The puzzle is valid and has one solution. ESTOCOLMO, PETER PAN, IMPOSTOR and ABSTINENCIA are the only entries that complete \"Síndrome de(l) ___\", which forces FARISEO into the pretenders and CAPIROTADA into Cuaresma. No alternative partition is defensible.\n\nKeep yellow, green and blue. They interlock well: \"Hipócrita, Farsante, Charlatán, Impostor\" and \"Ceniza, Vigilia, Ayuno, Abstinencia\" are both convincing false groups of four, and CURITA beside the religious words asks for a real reinterpretation.\n\nMain weakness for the hard tier: the ceiling is low. The blind solver found all four groups at 0.96-0.98 confidence and rated the brands as blue and the syndromes as purple. VELCRO, DIUREX and LICRA have little pull toward other groups, so purple falls out early as a familiar \"marcas genéricas\" set. Three of the four groups are semantic or cultural associations, and blue is a standard fill-in-the-blank, so nothing uses the letter-level or structural mechanics the hard tier allows.\n\nIf revising:\n1. Strengthen purple. Either replace it with a structural mechanic (hidden word, accent change, anagram, or a begins/ends-with pattern) whose members also look like Cuaresma or deceiver words, or keep the brands and swap VELCRO or LICRA for a genericized brand with a strong second meaning, as CURITA has. Recheck uniqueness after any swap.\n2. The \"Sirven para pegar\" trio (VELCRO, CURITA, DIUREX) sits entirely inside purple, so it helps the solver find that group instead of misleading. Spread that interference across groups.\n\nMinor points: IMPOSTOR needs \"del\" while the others take \"de\"; the category label already discloses this, so it is acceptable. LICRA and CURITA are adapted forms of Lycra and Curitas, which suits a category about common-noun use. CAPIROTADA and DIUREX lean Mexican and may be less familiar in South America, but both are fair for the target register and can be reached by elimination."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 80,
+					"categoryOriginality": 68,
+					"difficultyProgression": 70,
+					"vocabularyAccessibility": 88
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 85.3,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 14762,
+				"cacheReadInputTokens": 7796,
+				"cacheCreationInputTokens": 30275
+			},
+			"costUsd": 0.539024,
+			"latencyMs": 123645
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1204,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1341
+					},
+					"costUsd": 0.035305,
+					"latencyMs": 11915,
+					"requestId": "0afe6a5f-8833-45d8-bbea-52a6cca97ce1",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Se acaba el carnaval y empieza su temporada, con todo y postre."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Te dan su nombre real, pero no te muestran su verdadera cara."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "A todos les falta algo delante: una palabra que se oye en el consultorio."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "En la tienda los pides así, sin pensar que ese nombre tiene dueño."
+					}
+				],
+				"rejected": [
+					{
+						"difficulty": "purple",
+						"clue": "En la tienda los pides así, sin pensar que ese nombre tiene dueño.",
+						"issues": [
+							"says \"nombre\", which gives away the category \"Marcas que acabaron siendo el nombre de la cosa\""
+						]
+					}
+				]
+			},
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 3,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 500,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1728
+					},
+					"costUsd": 0.024321,
+					"latencyMs": 5642,
+					"requestId": "9412dc5f-c1e1-41c8-a3b6-b2e5dc919a64",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "purple",
+						"clue": "Nacieron con mayúscula y la perdieron de tanto andar en boca de todos."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 4,
+			"outputTokens": 1704,
+			"cacheReadInputTokens": 4894,
+			"cacheCreationInputTokens": 3069
+		},
+		"costUsd": 0.059626,
+		"latencyMs": 17557
+	}
+}
