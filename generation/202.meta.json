@@ -1,0 +1,579 @@
+{
+	"id": 202,
+	"createdAt": "2026-12-25T07:00:25.314Z",
+	"runId": "2026-12-25T06-58-23Z-25tw",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 6,
+			"outputTokens": 13567,
+			"cacheReadInputTokens": 8075,
+			"cacheCreationInputTokens": 31082
+		},
+		"costUsd": 0.521635,
+		"latencyMs": 121559
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T06:58:23.699Z",
+			"finishedAt": "2026-12-25T07:00:11.605Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 10400,
+					"cacheReadInputTokens": 3574,
+					"cacheCreationInputTokens": 29130
+				},
+				"costUsd": 0.441763,
+				"latencyMs": 93216,
+				"requestId": "9dda2189-4e5d-4715-bb67-a221c6eee62b",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Toga",
+					"Vals",
+					"Triángulo",
+					"Silencio",
+					"Madrina",
+					"Bolo",
+					"Castigo",
+					"Tiza",
+					"Calidad",
+					"Banda",
+					"Misa",
+					"Cava",
+					"Taco",
+					"Pobreza",
+					"Posa",
+					"Chambelán"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "En una fiesta de XV años",
+						"mechanic": "Asociación cultural directa",
+						"words": [
+							"Vals",
+							"Chambelán",
+							"Madrina",
+							"Misa"
+						],
+						"explanation": "La quinceañera va a su misa, la acompañan sus madrinas y baila el vals con su chambelán."
+					},
+					{
+						"difficulty": "green",
+						"category": "En el billar",
+						"mechanic": "Contexto específico que cambia el sentido de palabras comunes",
+						"words": [
+							"Taco",
+							"Tiza",
+							"Triángulo",
+							"Banda"
+						],
+						"explanation": "Se tira con el taco, se le pone tiza en la punta, las bolas se acomodan con el triángulo y rebotan en la banda de la mesa."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Voto de ___",
+						"mechanic": "Palabras que completan una expresión",
+						"words": [
+							"Castigo",
+							"Silencio",
+							"Pobreza",
+							"Calidad"
+						],
+						"explanation": "Voto de castigo (contra un partido), voto de silencio y voto de pobreza (promesas religiosas) y voto de calidad (el que rompe un empate)."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Intercambia sus dos sílabas y aparece un animal",
+						"mechanic": "Transformación estructural: cambio de orden de las sílabas",
+						"words": [
+							"Cava",
+							"Toga",
+							"Bolo",
+							"Posa"
+						],
+						"explanation": "CA-VA da VACA, TO-GA da GATO, BO-LO da LOBO y PO-SA da SAPO."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "En una graduación",
+						"words": [
+							"Toga",
+							"Vals",
+							"Madrina",
+							"Misa"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro aparecen en una graduación mexicana, pero Toga es indispensable para el grupo de las sílabas y su lugar en la fiesta le toca a Chambelán."
+					},
+					{
+						"apparentCategory": "En la música",
+						"words": [
+							"Vals",
+							"Triángulo",
+							"Banda",
+							"Silencio"
+						],
+						"type": "false-group",
+						"explanation": "Un género, un instrumento, una agrupación y una pausa en la partitura. Elegirlas juntas rompe tres grupos: XV años, billar y Voto de ___."
+					},
+					{
+						"apparentCategory": "En el salón de clases",
+						"words": [
+							"Tiza",
+							"Triángulo",
+							"Castigo",
+							"Silencio"
+						],
+						"type": "false-group",
+						"explanation": "Todo suena a escuela, pero dos palabras son del billar y las otras dos completan Voto de ___."
+					},
+					{
+						"apparentCategory": "En un bautizo",
+						"words": [
+							"Bolo",
+							"Madrina",
+							"Misa"
+						],
+						"type": "near-miss",
+						"explanation": "El bolo que se avienta a los niños, la madrina y la misa apuntan a un bautizo, pero no hay ropón ni pila que complete el cuarteto."
+					},
+					{
+						"apparentCategory": "En la vida de un convento",
+						"words": [
+							"Misa",
+							"Silencio",
+							"Pobreza"
+						],
+						"type": "near-miss",
+						"explanation": "Falta una cuarta, como Castidad. Misa va con los XV años, y las otras dos son votos, aunque no todos los votos del grupo son religiosos."
+					},
+					{
+						"apparentCategory": "Música, escuela, convento o voto",
+						"words": [
+							"Silencio"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser una pausa musical, una orden del maestro o una regla de convento, pero aquí completa «voto de silencio»."
+					},
+					{
+						"apparentCategory": "Música, fiesta o billar",
+						"words": [
+							"Banda"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece el grupo que toca en la fiesta, pero es el borde de la mesa de billar donde rebotan las bolas."
+					},
+					{
+						"apparentCategory": "Música, geometría, escuela o billar",
+						"words": [
+							"Triángulo"
+						],
+						"type": "ambiguous",
+						"explanation": "Es figura e instrumento, pero aquí es la pieza con la que se acomodan las bolas."
+					},
+					{
+						"apparentCategory": "XV años, bautizo o graduación",
+						"words": [
+							"Madrina"
+						],
+						"type": "ambiguous",
+						"explanation": "Hay madrinas en muchas celebraciones; solo la de XV años reúne cuatro palabras sin romper otro grupo."
+					},
+					{
+						"apparentCategory": "Bautizo o boliche",
+						"words": [
+							"Bolo"
+						],
+						"type": "ambiguous",
+						"explanation": "Son las monedas del bautizo y también un pino de boliche, pero lo que importa es que sus sílabas forman LOBO."
+					},
+					{
+						"apparentCategory": "Vestimenta de jueces, romanos o graduados",
+						"words": [
+							"Toga"
+						],
+						"type": "reinterpretation",
+						"explanation": "No hay que pensar en la prenda sino en sus sílabas: TO-GA se convierte en GATO."
+					},
+					{
+						"apparentCategory": "Verbos: él o ella cava, él o ella posa",
+						"words": [
+							"Cava",
+							"Posa"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parecen verbos, o un lugar para guardar vino en el caso de Cava. Deben leerse por sílabas: VACA y SAPO."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "El engaño principal son las celebraciones: Madrina y Misa sirven para XV años, bautizo y graduación, mientras que Bolo y Toga atraen hacia las dos fiestas equivocadas. La música y la escuela cruzan los grupos amarillo, verde y azul. La solución es única: solo Cava, Toga, Bolo y Posa dan un animal al intercambiar sus sílabas (Taco da «cota» y Banda da «daban», que no son animales); solo Castigo, Silencio, Pobreza y Calidad completan «Voto de ___»; y aunque Banda podría tocar en unos XV años, ninguna palabra del grupo amarillo puede reemplazarla en el billar. Tiza se usa en México para el billar, aunque en el salón de clases se diga gis. Solo un grupo completa una frase y solo Silencio aparece en la lista de palabras ya usadas."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:202:1",
+			"board": [
+				"Cava",
+				"Silencio",
+				"Pobreza",
+				"Tiza",
+				"Bolo",
+				"Posa",
+				"Chambelán",
+				"Calidad",
+				"Vals",
+				"Taco",
+				"Banda",
+				"Madrina",
+				"Misa",
+				"Triángulo",
+				"Toga",
+				"Castigo"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1819,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 734
+				},
+				"costUsd": 0.042671,
+				"latencyMs": 14635,
+				"requestId": "22f36fe6-f931-40a8-adba-2b20b727d40b",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"CHAMBELÁN",
+							"VALS",
+							"MADRINA",
+							"MISA"
+						],
+						"category": "Elementos de una fiesta de quince años",
+						"explanation": "Personas y momentos tradicionales de la celebración de XV años: chambelán, vals, madrina y misa.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"TIZA",
+							"TACO",
+							"BANDA",
+							"TRIÁNGULO"
+						],
+						"category": "Cosas del billar",
+						"explanation": "Tiza para el taco, taco para golpear, bandas de la mesa y triángulo para acomodar las bolas.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"SILENCIO",
+							"POBREZA",
+							"CALIDAD",
+							"CASTIGO"
+						],
+						"category": "Voto de ___",
+						"explanation": "Voto de silencio, voto de pobreza, voto de calidad (el que desempata) y voto de castigo (electoral).",
+						"confidence": 0.98,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"CAVA",
+							"BOLO",
+							"POSA",
+							"TOGA"
+						],
+						"category": "Animales con las sílabas invertidas",
+						"explanation": "CAVA → VACA, BOLO → LOBO, POSA → SAPO, TOGA → GATO.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.98,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"MISA",
+							"MADRINA",
+							"BOLO",
+							"VALS"
+						],
+						"apparentCategory": "Bautizo o fiesta familiar",
+						"whyRejected": "El bolo (monedas o dulces que se dan en el bautizo) evoca la fiesta, pero el vals no es propio del bautizo y BOLO es necesario para LOBO."
+					},
+					{
+						"words": [
+							"BANDA",
+							"VALS",
+							"CHAMBELÁN",
+							"MADRINA"
+						],
+						"apparentCategory": "Fiesta de quince años con BANDA (musical)",
+						"whyRejected": "Si BANDA va aquí, el billar se queda con solo tres entradas y MISA no tiene otro grupo."
+					},
+					{
+						"words": [
+							"SILENCIO",
+							"POBREZA",
+							"MISA"
+						],
+						"apparentCategory": "Vida religiosa",
+						"whyRejected": "No hay una cuarta entrada clara; CALIDAD y CASTIGO solo encajan con «Voto de ___»."
+					},
+					{
+						"words": [
+							"TIZA",
+							"TACO",
+							"MISA",
+							"TOGA"
+						],
+						"apparentCategory": "Palabras de dos sílabas que se invierten",
+						"whyRejected": "TIZA, TACO y MISA no forman animales al invertir sus sílabas; solo TOGA lo hace."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Partición única y sólida. En México, TIZA es menos común que «gis» en el aula, pero se entiende y se usa en el billar. BOLO y CHAMBELÁN son usos muy mexicanos, y CHAMBELÁN puede ser menos familiar en otras regiones de Latinoamérica. BANDA es la principal entrada ambigua (billar o música de la fiesta), pero el conteo de los grupos la resuelve."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "En una fiesta de XV años",
+						"solverCategory": "Elementos de una fiesta de quince años",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "En el billar",
+						"solverCategory": "Cosas del billar",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Voto de ___",
+						"solverCategory": "Voto de ___",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Intercambia sus dos sílabas y aparece un animal",
+						"solverCategory": "Animales con las sílabas invertidas",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.98,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 12219,
+				"cacheReadInputTokens": 5628,
+				"cacheCreationInputTokens": 29864
+			},
+			"costUsd": 0.484434,
+			"latencyMs": 107851
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1348,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1218
+					},
+					"costUsd": 0.037201,
+					"latencyMs": 13708,
+					"requestId": "13bbf44b-88d4-48a0-b2d9-bba70b79ce46",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Van muy bien con un vestido ampón, una corona y una chica nerviosa."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Los encuentras donde alguien se agacha sobre el paño y apunta con calma."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "A todas les falta algo que se hace ante Dios o se mete en una urna."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Repite cada una en voz alta, sin pausas, hasta que le salgan patas."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1348,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1218
+		},
+		"costUsd": 0.037201,
+		"latencyMs": 13708
+	}
+}
