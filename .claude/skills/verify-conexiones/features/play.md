@@ -7,8 +7,8 @@ Select four tiles, press `Enviar`. The four tiles bounce one after another, then
 - Selection cap of four tiles; a tile pops slightly when it becomes selected. `Deseleccionar todo`.
 - `Mezclar` slides the tiles to their new places (FLIP with transforms); the selection and the solved bars stay where they are.
 - `Pista` helps a player who is stuck: see [tips.md](./tips.md).
-- Tiles and the four controls are locked from `Enviar` until the result has played out: about 1 s for a wrong guess (bounce plus shake), 1.3 s for a solve, until the dialog opens for the winning solve, and through the whole reveal after the losing guess (`MOTION` in `src/components/motion.ts`).
-- Loss: the remaining groups collapse one by one, easiest first, with the same slide and merge, then the end screen opens. No confetti.
+- Tiles and the four controls are locked from `Enviar` until the result has played out: about 1 s for a wrong guess (bounce plus shake), 1.3 s for a solve, until the dialog opens for the winning solve, and for good after the losing guess (`MOTION` in `src/components/motion.ts`).
+- Loss: the remaining groups collapse one by one, easiest first, with the same slide and merge, and stay in sight for 20 s before the end screen opens by itself ([end-screen.md](./end-screen.md)). No confetti.
 - Every word fits its tile on one line from 320 px up; an entry of several words wraps at its spaces. Short words are 14 px (16 px from 640 px), a long one shrinks to fit (`--ems` on its span is its estimated width in em). Under 390 px a board of words takes 8 px more on each side and its gaps halve; a pictogram board does not.
 - `prefers-reduced-motion`: no bounce, slide, shake, merge, press scale or confetti; bars appear in place and spent dots vanish without a transition. After a loss the remaining bars still appear one at a time, 350 ms apart.
 

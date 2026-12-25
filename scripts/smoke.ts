@@ -18,6 +18,7 @@ import {
 } from "playwright";
 import {
 	BOUNCE_TOTAL_MS,
+	LOSS_END_SCREEN_MS,
 	MOTION,
 	TIP_GUARD_MS,
 } from "../src/components/motion.ts";
@@ -65,6 +66,8 @@ const EVIDENCE_DIR =
 	join(import.meta.dirname, "..", ".context", "tmp");
 const VIDEO_DIR = process.env.VIDEO_DIR;
 const PHONE = { width: 390, height: 844 };
+/** Much longer than any wait: an end screen that has not opened by then never will. */
+const FOR_EVER = 5 * LOSS_END_SCREEN_MS;
 
 function expect(condition: unknown, message: string): asserts condition {
 	if (!condition) throw new Error(`✖ ${message}`);
@@ -380,6 +383,7 @@ const deploys = new Map<string, Promise<Deploy>>();
 /** The journeys by part. `pnpm smoke` runs them all; `pnpm smoke sound looks` only those, so parts can run side by side on different ports. */
 const PARTS = {
 	play: [mainJourneys, wordFitJourney],
+	loss: [lossJourney, lossInterruptedJourney, lossRestoredJourney],
 	looks: [
 		tierHeaderShots,
 		pictogramJourneys,
@@ -926,12 +930,16 @@ async function mainJourneys(browser: Browser) {
 		"the end screen should wait for the confetti",
 	);
 	const win = await snap(page, "win-confetti.png", "screen");
-	await page.clock.resume();
-	await page
-		.getByRole("dialog")
-		.getByRole("heading", { name: "¡Excelente!" })
-		.waitFor();
+	// The bar landed 10 ms before the confetti was looked for.
+	await page.clock.runFor(MOTION.endScreenDelay - 10 - 450 - 20);
+	expect(
+		(await page.getByRole("dialog").count()) === 0,
+		`a win should open the end screen after ${MOTION.endScreenDelay} ms, not before`,
+	);
+	await page.clock.runFor(20);
 	const dialog = page.getByRole("dialog");
+	await dialog.getByRole("heading", { name: "¡Excelente!" }).waitFor();
+	await page.clock.resume();
 	// The in-app grid is flat squares with a text label per row; emoji live only in the shared text.
 	const rows = await dialog
 		.getByRole("list", { name: "Intentos" })
@@ -1002,18 +1010,19 @@ async function mainJourneys(browser: Browser) {
 			.getByText("¡Casi!", { exact: true })
 			.waitFor({ state: "hidden" });
 	}
-	await page
-		.getByRole("dialog")
-		.getByRole("heading", { name: "La próxima vez será" })
-		.waitFor();
+	await untilCount(board.locator("> div"), 4, "the revealed groups");
+	await untilCount(tiles, 0, "the tiles left after the reveal");
+	for (const group of groups)
+		await board.getByText(group.category, { exact: true }).waitFor();
+	expect((await dialog.count()) === 0, "the groups should stay in sight");
+	await settle(page);
+	await page.clock.fastForward(LOSS_END_SCREEN_MS);
+	await dialog.getByRole("heading", { name: "La próxima vez será" }).waitFor();
 	expect(
 		(await page.locator("[data-confetti]").count()) === 0,
 		"a loss should not celebrate",
 	);
 	await expectSounds(page, 0, "a loss");
-	expect((await tiles.count()) === 0, "every group should be revealed");
-	for (const group of groups)
-		await page.getByText(group.category, { exact: true }).first().waitFor();
 	console.log("✔ loss reveals every group without confetti or sound");
 
 	// Archive filter: chips drive ?dificultad=…, the list, the marks and Aleatorio follow it, and the URL survives a reload.
@@ -1114,6 +1123,263 @@ async function mainJourneys(browser: Browser) {
 		`✔ archive filters by tier and by pictograms through the URL (${shot})`,
 	);
 	await context.close();
+}
+
+/** Lets React run the effects of what is on the page, which start timers, before the paused clock moves on. */
+async function settle(page: Page): Promise<void> {
+	await page.evaluate(async () => {
+		for (let i = 0; i < 3; i++)
+			await new Promise((resolve) => {
+				const { port1, port2 } = new MessageChannel();
+				port1.onmessage = resolve;
+				port2.postMessage(null);
+			});
+	});
+}
+
+/** The button that opens the end screen of a finished game. */
+function endButton(page: Page): Locator {
+	return page.getByRole("button", { name: "Ver resultado", exact: true });
+}
+
+interface Loss {
+	page: Page;
+	/** Lets the reveal play out: all four groups in their bars, and the wait begins. */
+	reveal: () => Promise<void>;
+	close: () => Promise<void>;
+}
+
+/** Loses `p` and stops the clock at that moment: three wrong guesses are saved, the fourth is played. */
+async function lose(
+	browser: Browser,
+	p: Puzzle,
+	{ width = PHONE.width, reduced = false } = {},
+): Promise<Loss> {
+	const context = await browser.newContext({
+		viewport: { width, height: width < 360 ? 568 : PHONE.height },
+		reducedMotion: reduced ? "reduce" : "no-preference",
+	});
+	const page = watched(await context.newPage());
+	const start = noonOf(lastDay).getTime();
+	await page.clock.install({ time: start });
+	const [[key, value]] = savedGame(p, "lost") as [[string, string]];
+	const saved = JSON.parse(value);
+	const last: string[] = saved.guesses.pop();
+	await page.addInitScript(
+		([key, value]) => {
+			if (!localStorage.getItem(key)) localStorage.setItem(key, value);
+		},
+		[key, JSON.stringify({ ...saved, recorded: false })] as const,
+	);
+	await page.goto(`${ORIGIN}${BASE}/rompecabezas/${p.id}`);
+	await mistakeDots(page, 1).waitFor();
+	const board = page.getByLabel("Tablero");
+	const labels = pictogramLabels(p);
+	for (const word of last)
+		await board
+			.getByRole("button", { name: labels?.[word] ?? word, exact: true })
+			.click();
+	await page.clock.pauseAt(start + 3_600_000);
+	await page.getByRole("button", { name: "Enviar" }).click();
+	if (!reduced) await page.clock.runFor(BOUNCE_TOTAL_MS);
+	await mistakeDots(page, 0).waitFor();
+	return {
+		page,
+		reveal: async () => {
+			await page.clock.runFor(
+				3 * MOTION.revealGap +
+					(reduced ? 0 : MOTION.shake + 250 + 4 * (MOTION.move + MOTION.merge)),
+			);
+			await expectRevealed(page, p);
+			await settle(page);
+		},
+		close: () => context.close(),
+	};
+}
+
+async function expectRevealed(page: Page, p: Puzzle) {
+	const board = page.getByLabel("Tablero");
+	await untilCount(board.locator("> div"), 4, "the revealed groups");
+	await untilCount(board.getByRole("button"), 0, "the tiles left");
+	for (const { category } of p.groups)
+		await board.getByText(category, { exact: true }).waitFor();
+}
+
+/** Games played, as kept on the device. */
+function gamesPlayed(page: Page): Promise<number> {
+	return page.evaluate(
+		() => JSON.parse(localStorage.getItem("conexiones:stats") ?? "{}").played,
+	);
+}
+
+/** The end screen is closed and stays so, whatever time passes, until the button opens it. */
+async function expectNeverOpens(page: Page, p: Puzzle, when: string) {
+	const dialog = page.getByRole("dialog");
+	await settle(page);
+	await page.clock.runFor(FOR_EVER);
+	await settle(page);
+	expect(
+		(await dialog.count()) === 0,
+		`the end screen should not open by itself ${when}`,
+	);
+	await expectRevealed(page, p);
+	await endButton(page).click();
+	await dialog.waitFor();
+}
+
+/** After a loss the four groups stay in sight, whole, for 20 seconds, on every kind of puzzle; the game is counted at once. */
+async function lossJourney(browser: Browser) {
+	const kinds = [
+		["text", playable.find((p) => p.tiles !== "pictogram" && !p.theme)],
+		["pictogram", pictogram],
+		["themed", playable.find((p) => p.theme)],
+	] as const;
+	expect(LOSS_END_SCREEN_MS === 20_000, "the wait should be 20 seconds");
+	const tried: string[] = [];
+	for (const [kind, p] of kinds) {
+		if (!p) continue;
+		for (const width of [320, PHONE.width]) {
+			const reduced = width === 320;
+			const what = `(${kind}, ${width}px${reduced ? ", reduced motion" : ""})`;
+			const { page, reveal, close } = await lose(browser, p, {
+				width,
+				reduced,
+			});
+			const dialog = page.getByRole("dialog");
+			await endButton(page).waitFor();
+			await page
+				.getByRole("status")
+				.getByText(/^Fin de la partida/)
+				.waitFor();
+			expect(
+				(await gamesPlayed(page)) === 1,
+				`a loss should count at once ${what}`,
+			);
+			// The browser takes the focus off `Enviar`, which the loss disables, when it next draws the page.
+			const place = () =>
+				page.evaluate(() => {
+					const focus = document.activeElement;
+					return `${scrollY}px, ${focus?.matches(":disabled") ? "BODY" : focus?.tagName}`;
+				});
+			await reveal();
+			const before = await place();
+			await page.clock.runFor(LOSS_END_SCREEN_MS - 1000);
+			await settle(page);
+			expect(
+				(await dialog.count()) === 0,
+				`the end screen should not be there at 19 s ${what}`,
+			);
+			const after = await place();
+			expect(
+				after === before,
+				`the wait should move neither the page nor the focus ${what}, got ${before} and then ${after}`,
+			);
+			const covered = await page.getByLabel("Tablero").evaluate(
+				(board) =>
+					[...board.children].filter((bar) => {
+						bar.scrollIntoView({ block: "center" });
+						const { left, right, top, bottom } = bar.getBoundingClientRect();
+						return [left + 8, (left + right) / 2, right - 8].some(
+							(x) =>
+								!bar.contains(document.elementFromPoint(x, (top + bottom) / 2)),
+						);
+					}).length,
+			);
+			expect(covered === 0, `nothing should cover the groups ${what}`);
+			await page.clock.runFor(1000);
+			await dialog
+				.getByRole("heading", { name: "La próxima vez será" })
+				.waitFor();
+			await dialog.getByRole("button", { name: "Ver tablero" }).click();
+			await expectNeverOpens(page, p, `once closed ${what}`);
+			expect((await gamesPlayed(page)) === 1, `a loss counts once ${what}`);
+			await close();
+			tried.push(`${kind} ${width}px`);
+		}
+	}
+	console.log(
+		`✔ a loss shows its groups for 20 s, then the end screen, once (${tried.join(", ")})`,
+	);
+}
+
+/** Whatever the player does during the wait, or the reveal, comes before the end screen's own opening. */
+async function lossInterruptedJourney(browser: Browser) {
+	const p =
+		playable.find((q) => puzzlesFor(dayOf(q.date)).length > 1) ?? puzzle;
+
+	for (const reveals of [false, true]) {
+		const { page, reveal, close } = await lose(browser, p);
+		const when = `opened by hand during the ${reveals ? "wait" : "reveal"}`;
+		if (reveals) await reveal();
+		// Halfway through the second group.
+		else await page.clock.runFor(MOTION.shake + 250 + 1400);
+		await endButton(page).click();
+		const dialog = page.getByRole("dialog");
+		await dialog.waitFor();
+		await dialog.getByRole("button", { name: "Ver tablero" }).click();
+		await expectRevealed(page, p);
+		await expectNeverOpens(page, p, when);
+		await close();
+	}
+
+	const away = await lose(browser, p);
+	await away.reveal();
+	await comeBack(away.page);
+	await expectNeverOpens(away.page, p, "after the player leaves the app");
+	await away.close();
+
+	const reading = await lose(browser, p);
+	await reading.reveal();
+	await reading.page.getByText("¿Cómo se juega?", { exact: true }).click();
+	await expectNeverOpens(reading.page, p, "over the open help");
+	await reading.close();
+
+	const [next] = puzzlesFor(dayOf(p.date)).filter(({ id }) => id !== p.id);
+	if (next) {
+		const { page, reveal, close } = await lose(browser, p);
+		await reveal();
+		await daySwitch(page)
+			.getByRole("link", { name: new RegExp(`^${typeName(next)}`) })
+			.click();
+		await page
+			.getByRole("heading", { name: `Rompecabezas #${next.id}`, exact: true })
+			.waitFor();
+		await settle(page);
+		await page.clock.runFor(FOR_EVER);
+		await settle(page);
+		expect(
+			(await page.getByRole("dialog").count()) === 0,
+			"the end screen of a puzzle should not open over the next one",
+		);
+		expect(
+			(await page.getByRole("status").getByText(/./).count()) === 0,
+			"a new board should not announce the loss of the one before",
+		);
+		await close();
+	}
+	console.log(
+		"✔ the end screen of a loss never opens by itself once the player opens it, leaves, reads the help or changes puzzle",
+	);
+}
+
+/** Coming back to a lost puzzle, by a reload or from the archive, is opening a finished one: its end screen is there at once, and only once. */
+async function lossRestoredJourney(browser: Browser) {
+	const { page, reveal, close } = await lose(browser, puzzle);
+	const dialog = page.getByRole("dialog");
+	await reveal();
+	await page.clock.runFor(LOSS_END_SCREEN_MS / 2);
+	await page.clock.resume();
+	await page.reload();
+	await dialog.getByRole("heading", { name: "La próxima vez será" }).waitFor();
+	expect((await gamesPlayed(page)) === 1, "a reload should not count the loss");
+	await dialog.getByRole("button", { name: "Ver tablero" }).click();
+	await expectNeverOpens(page, puzzle, "after a reload");
+	await dialog.getByRole("link", { name: "Archivo" }).click();
+	await page.getByRole("heading", { name: "Archivo" }).waitFor();
+	await page.goBack();
+	await dialog.waitFor();
+	console.log("✔ a reload during the wait shows the end screen at once");
+	await close();
 }
 
 /** One phone-width shot of the puzzle header per tier that has a puzzle, light and dark, in fresh contexts (no saved games). */
@@ -3028,6 +3294,7 @@ async function oldSaveTipJourney(browser: Browser) {
 			.getByRole("button", { name: labels?.[word] ?? word, exact: true })
 			.click();
 	await page.getByRole("button", { name: "Enviar" }).click();
+	await endButton(page).click();
 	await page
 		.getByRole("dialog")
 		.getByRole("heading", { name: "La próxima vez será" })
