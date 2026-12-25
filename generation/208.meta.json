@@ -1,0 +1,659 @@
+{
+	"id": 208,
+	"createdAt": "2026-12-25T07:15:12.381Z",
+	"runId": "2026-12-25T07-11-41Z-xh5m",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 80.7,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 23749,
+			"cacheReadInputTokens": 10243,
+			"cacheCreationInputTokens": 72903
+		},
+		"costUsd": 1.060285,
+		"latencyMs": 210843
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T07:11:41.475Z",
+			"finishedAt": "2026-12-25T07:14:53.187Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 18831,
+					"cacheReadInputTokens": 3574,
+					"cacheCreationInputTokens": 65619
+				},
+				"costUsd": 0.902295,
+				"latencyMs": 165847,
+				"requestId": "9b294d8f-3696-4413-894e-65b6644cefe4",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Mula",
+					"Cayena",
+					"Terco",
+					"Mares",
+					"Necio",
+					"Maravillas",
+					"Sopa",
+					"Bikini",
+					"Leguas",
+					"Obstinado",
+					"Malta",
+					"Fichas",
+					"Cachemira",
+					"Parejas",
+					"Enanos",
+					"Aferrado"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Así es quien no cambia de opinión",
+						"mechanic": "Sinónimos de uso cotidiano",
+						"words": [
+							"Terco",
+							"Necio",
+							"Obstinado",
+							"Aferrado"
+						],
+						"explanation": "Los cuatro adjetivos describen a quien se mantiene en lo suyo y no da su brazo a torcer."
+					},
+					{
+						"difficulty": "green",
+						"category": "En una partida de dominó",
+						"mechanic": "Contexto cultural y significados secundarios",
+						"words": [
+							"Mula",
+							"Fichas",
+							"Sopa",
+							"Parejas"
+						],
+						"explanation": "Se hace la sopa al revolver las fichas, la mula es la que repite número en sus dos lados y es común jugar en parejas."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Siete ___",
+						"mechanic": "Palabras que completan una expresión después de un número",
+						"words": [
+							"Mares",
+							"Maravillas",
+							"Leguas",
+							"Enanos"
+						],
+						"explanation": "Los siete mares, las siete maravillas del mundo, Siete Leguas (el caballo de Pancho Villa y también las botas del cuento) y los siete enanos de Blancanieves."
+					},
+					{
+						"difficulty": "purple",
+						"category": "También son lugares del mapa",
+						"mechanic": "Reinterpretación de un sustantivo común como nombre propio",
+						"words": [
+							"Bikini",
+							"Malta",
+							"Cayena",
+							"Cachemira"
+						],
+						"explanation": "Bikini es un atolón del Pacífico, Malta es un país del Mediterráneo, Cayena es la capital de la Guayana Francesa y Cachemira es una región de Asia. Con minúscula son un traje de baño, un cereal germinado, un picante y una tela."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Personas tercas",
+						"words": [
+							"Terco",
+							"Necio",
+							"Obstinado",
+							"Mula"
+						],
+						"type": "false-group",
+						"explanation": "«Ser una mula» también es ser terco, así que el cuarteto es defendible. Pero deja fuera a Aferrado, que no cabe en ningún otro grupo, y al dominó sin su cuarta palabra."
+					},
+					{
+						"apparentCategory": "Siete ___",
+						"words": [
+							"Fichas",
+							"Mares",
+							"Maravillas",
+							"Enanos"
+						],
+						"type": "false-group",
+						"explanation": "En el dominó entre cuatro, cada jugador toma siete fichas, y el plural refuerza la trampa. Si se elige Fichas, Leguas se queda sin grupo y el dominó queda incompleto."
+					},
+					{
+						"apparentCategory": "En la cocina",
+						"words": [
+							"Sopa",
+							"Cayena",
+							"Malta"
+						],
+						"type": "near-miss",
+						"explanation": "Un platillo, un picante y un cereal germinado invitan a buscar un cuarto ingrediente que no existe. Sopa va con el dominó; Cayena y Malta, con el mapa."
+					},
+					{
+						"apparentCategory": "En la clase de geografía",
+						"words": [
+							"Mares",
+							"Malta",
+							"Cayena"
+						],
+						"type": "near-miss",
+						"explanation": "Mares parece completar el tema geográfico, pero no es el nombre propio de un lugar: su sitio está después de «siete»."
+					},
+					{
+						"apparentCategory": "Animales, tercos o dominó",
+						"words": [
+							"Mula"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser un animal, una persona testaruda o la ficha doble del dominó."
+					},
+					{
+						"apparentCategory": "Comida o dominó",
+						"words": [
+							"Sopa"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece un platillo, pero también es lo que se hace al revolver las fichas."
+					},
+					{
+						"apparentCategory": "Dominó o Siete ___",
+						"words": [
+							"Fichas"
+						],
+						"type": "ambiguous",
+						"explanation": "Son las piezas del dominó y también son siete las que toma cada jugador."
+					},
+					{
+						"apparentCategory": "Geografía, playa o Siete ___",
+						"words": [
+							"Mares"
+						],
+						"type": "ambiguous",
+						"explanation": "Sugiere mapas y vacaciones, pero completa la expresión «los siete mares»."
+					},
+					{
+						"apparentCategory": "Condimentos o lugares",
+						"words": [
+							"Cayena"
+						],
+						"type": "ambiguous",
+						"explanation": "Se reconoce primero como picante, aunque también es una ciudad capital."
+					},
+					{
+						"apparentCategory": "Prenda de playa",
+						"words": [
+							"Bikini"
+						],
+						"type": "reinterpretation",
+						"explanation": "Hay que dejar de verlo como traje de baño y leerlo como nombre propio: el atolón Bikini, del que tomó su nombre la prenda."
+					},
+					{
+						"apparentCategory": "Vacaciones en la playa",
+						"words": [
+							"Bikini",
+							"Mares",
+							"Parejas"
+						],
+						"type": "red-herring",
+						"explanation": "Evocan un viaje romántico junto al mar, pero cada palabra pertenece a un grupo distinto."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "Las 16 entradas son distintas y solo Sopa aparece en la lista de palabras ya usadas. Mula puede pasar por terca y Fichas puede completar «siete», pero el dominó necesita a ambas: ninguna palabra de los otros grupos puede reemplazarlas. Aferrado y Leguas fijan sus grupos, porque no tienen otro lugar posible. Mares no compite con el grupo del mapa, que exige el nombre propio de un lugar. Los plurales se reparten entre dos grupos para que la forma de las palabras no delate la solución. No se usan trucos de letras, prefijos ni homófonos. La única referencia más local es Siete Leguas, que también se reconoce por las botas del cuento."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:208:1",
+			"board": [
+				"Mula",
+				"Aferrado",
+				"Terco",
+				"Parejas",
+				"Malta",
+				"Necio",
+				"Fichas",
+				"Cayena",
+				"Enanos",
+				"Sopa",
+				"Bikini",
+				"Mares",
+				"Obstinado",
+				"Maravillas",
+				"Cachemira",
+				"Leguas"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1689,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 739
+				},
+				"costUsd": 0.040111,
+				"latencyMs": 13087,
+				"requestId": "42c4e450-a60c-42a8-bc72-777c335706f8",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"AFERRADO",
+							"TERCO",
+							"NECIO",
+							"OBSTINADO"
+						],
+						"category": "Que no cambia de opinión (testarudo)",
+						"explanation": "Cuatro adjetivos sinónimos de testarudo.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"ENANOS",
+							"MARES",
+							"MARAVILLAS",
+							"LEGUAS"
+						],
+						"category": "Siete ___ (Los siete / Las siete...)",
+						"explanation": "Conjuntos famosos de siete: los siete enanos, los siete mares, las siete maravillas y las siete leguas (las botas de siete leguas; también 'Siete Leguas', el caballo del corrido de Pancho Villa).",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"MULA",
+							"FICHAS",
+							"SOPA",
+							"PAREJAS"
+						],
+						"category": "Dominó",
+						"explanation": "Términos del dominó: la mula (ficha doble), las fichas, la sopa (fichas revueltas o por robar) y las parejas (juego por equipos de dos).",
+						"confidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"MALTA",
+							"CAYENA",
+							"BIKINI",
+							"CACHEMIRA"
+						],
+						"category": "Lugares que también son sustantivos comunes",
+						"explanation": "Malta (país / cereal germinado), Cayena (capital de la Guayana Francesa / pimienta), Bikini (atolón / traje de baño), Cachemira (región / tejido de lana).",
+						"confidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.96,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"MULA",
+							"TERCO",
+							"NECIO",
+							"OBSTINADO",
+							"AFERRADO"
+						],
+						"apparentCategory": "Testarudo",
+						"whyRejected": "Hay cinco candidatos: MULA ('terco como una mula') es sustantivo y hace falta en el grupo del dominó, que sin ella se queda con tres."
+					},
+					{
+						"words": [
+							"SOPA",
+							"MALTA",
+							"CAYENA"
+						],
+						"apparentCategory": "Alimentos, bebidas y condimentos",
+						"whyRejected": "No hay un cuarto elemento claro, y MALTA y CAYENA hacen falta en el grupo de lugares."
+					},
+					{
+						"words": [
+							"BIKINI",
+							"CACHEMIRA"
+						],
+						"apparentCategory": "Ropa y textiles",
+						"whyRejected": "Solo hay dos elementos; ambos son también topónimos."
+					},
+					{
+						"words": [
+							"FICHAS",
+							"PAREJAS",
+							"MULA"
+						],
+						"apparentCategory": "Juegos de mesa o de cartas en general",
+						"whyRejected": "SOPA precisa que el tema es el dominó."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "SOPA",
+						"reason": "Su sentido en el dominó es común en México, pero puede ser desconocido para quien no juega o en otros países."
+					},
+					{
+						"word": "MULA",
+						"reason": "Como ficha doble del dominó es un uso regional (México y algunos otros países); en otros lugares se dice 'doble' o 'chancho'."
+					},
+					{
+						"word": "CAYENA",
+						"reason": "Es conocida como pimienta, pero menos como capital de la Guayana Francesa."
+					}
+				],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"LEGUAS"
+						],
+						"reason": "'Siete leguas' es natural, pero depende de una referencia cultural (las botas del cuento o el caballo de Villa) y es menos inmediata que las otras tres."
+					}
+				],
+				"invalidCategories": [],
+				"notes": "Partición aparentemente única. MULA es el cruce principal. PAREJAS es la entrada menos específica del dominó, pero no encaja en otro grupo."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Así es quien no cambia de opinión",
+						"solverCategory": "Que no cambia de opinión (testarudo)",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Siete ___",
+						"solverCategory": "Siete ___ (Los siete / Las siete...)",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "green",
+						"category": "En una partida de dominó",
+						"solverCategory": "Dominó",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "También son lugares del mapa",
+						"solverCategory": "Lugares que también son sustantivos comunes",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "blue",
+						"words": [
+							"LEGUAS"
+						],
+						"reason": "'Siete leguas' es natural, pero depende de una referencia cultural (las botas del cuento o el caballo de Villa) y es menos inmediata que las otras tres."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "green",
+						"words": [
+							"SOPA"
+						],
+						"reason": "Su sentido en el dominó es común en México, pero puede ser desconocido para quien no juega o en otros países."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "green",
+						"words": [
+							"MULA"
+						],
+						"reason": "Como ficha doble del dominó es un uso regional (México y algunos otros países); en otros lugares se dice 'doble' o 'chancho'."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"CAYENA"
+						],
+						"reason": "Es conocida como pimienta, pero menos como capital de la Guayana Francesa."
+					}
+				],
+				"solverConfidence": 0.96,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1372,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 5299
+				},
+				"costUsd": 0.070274,
+				"latencyMs": 12717,
+				"requestId": "aba8049c-f06c-427c-8e9b-2bedcf624bd9",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 95,
+					"misdirectionQuality": 62,
+					"categoryOriginality": 66,
+					"difficultyProgression": 63,
+					"vocabularyAccessibility": 88
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"purple"
+				],
+				"feedback": "The puzzle is valid, natural and has one defensible solution, but it plays closer to medium than to the commissioned hard tier. The blind solver recovered all four groups with 0.95-0.97 confidence per group.\n\nKEEP\n- Yellow (TERCO, NECIO, OBSTINADO, AFERRADO): accessible and clean. MULA is a real fifth candidate.\n- Green (MULA, FICHAS, SOPA, PAREJAS): the best group, with a fresh cultural theme and real secondary meanings. MULA and SOPA lean Mexican, which suits the register, so the solver's obscurity flags are not defects. PAREJAS is the least specific member but is fair.\n- Purple (BIKINI, MALTA, CAYENA, CACHEMIRA): all four consistently work as both a common noun and a place name. The idea is familiar and was spotted easily, so it would serve better as blue if you add a harder purple.\n\nREPLACE OR STRENGTHEN\n- Blue \"Siete ___\" (MARES, MARAVILLAS, LEGUAS, ENANOS): valid, and LEGUAS is natural through the boots and Pancho Villa's horse. However, ENANOS, MARAVILLAS and MARES point to \"siete\" almost at once, so it falls too early for blue. Replace it with a less transparent connection, or keep the category and choose members that also fit other groups on the board.\n\nMISDIRECTION\n- MULA with the stubborn adjectives is the only strong trap. It is softened because MULA is a noun among adjectives.\n- The declared false group with FICHAS in \"Siete ___\" is not convincing. \"Siete fichas\" is a dominó rule, not a set expression, and the solver never considered it.\n- SOPA, CAYENA, MALTA is a good near-miss trio. MARES, MALTA, CAYENA is weaker because MARES is a generic plural. BIKINI, MARES, PAREJAS is only a loose association.\n- Add a second convincing false group of four that draws on several intended groups. One route is to build on the food trio with a fourth food-like word that belongs to the replaced group. Check that this does not create a second complete partition.\n\nMECHANICS\n- All four groups rest on meaning or a fixed phrase. The hard tier allows hidden words, letter changes, accent changes and grammatical reinterpretation, so consider one such mechanic for the new group, with everyday words and one identical rule for all four members."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 62,
+					"categoryOriginality": 66,
+					"difficultyProgression": 63,
+					"vocabularyAccessibility": 88
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 80.7,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 21892,
+				"cacheReadInputTokens": 7796,
+				"cacheCreationInputTokens": 71657
+			},
+			"costUsd": 1.01268,
+			"latencyMs": 191651
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1857,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1246
+					},
+					"costUsd": 0.047605,
+					"latencyMs": 19192,
+					"requestId": "980bfa4f-95d9-46a1-bc98-452ea637e52e",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Sin ofender a ningún animal: con alguien así, discutir es perder el tiempo."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Se oyen en una mesa donde nadie cena y de vez en cuando alguien dice: paso."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Suenan a leyenda cuando les pones delante las vidas de un gato."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Unas son de vestir y otras de saborear, pero a todas podrías ir con maleta."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1857,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1246
+		},
+		"costUsd": 0.047605,
+		"latencyMs": 19192
+	}
+}
