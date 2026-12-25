@@ -2,7 +2,7 @@ import path from "node:path";
 import type { ResolvedConfig } from "../config.js";
 import type { Logger } from "../logger.js";
 import type { OutputDirs } from "../persistence/output.js";
-import { formatIdList } from "../persistence/puzzles.js";
+import { formatIdList, formatPuzzleId } from "../persistence/puzzles.js";
 import { rejectedIdeasPath } from "../persistence/rejectedIdeas.js";
 import {
 	describeStaging,
@@ -59,7 +59,11 @@ export async function confirmReplacement(
 	const published = await readPublishedSet(config);
 	const old = countPuzzles(published.puzzleIds.length);
 	logger.info(
-		`--replace-all: ${old} (${formatIdList(published.puzzleIds)}) and their metadata ${dryRun ? "would" : "will"} be replaced by ${count} new, numbered from 001.`,
+		`--replace-all: ${old} (${formatIdList(published.puzzleIds)}) and their metadata ${dryRun ? "would" : "will"} be replaced by ${count} new, numbered from 001.${
+			published.kidsIds.length > 0
+				? ` The kids puzzles stay (${formatIdList(published.kidsIds)}).`
+				: ""
+		}`,
 	);
 	const plan: ReplacementPlan = {
 		runId: options.runId,
@@ -67,12 +71,22 @@ export async function confirmReplacement(
 		stagingRoot: path.join(config.stagingDir, options.runId),
 	};
 
+	const taken = published.kidsIds.find((id) => id <= count);
+	const clash =
+		taken === undefined
+			? null
+			: `${count} new puzzles would need the number of kids puzzle ${formatPuzzleId(taken)}, which stays. Ask for fewer than ${taken}.`;
 	const reason = unrecoverableReason(config, published);
 	if (dryRun) {
-		if (reason) {
-			logger.warn(`A real run would refuse: ${reason}`);
+		for (const why of [clash, reason]) {
+			if (why) {
+				logger.warn(`A real run would refuse: ${why}`);
+			}
 		}
 		return plan;
+	}
+	if (clash) {
+		throw new ReplaceAllRefused(`Refusing to replace: ${clash}`);
 	}
 	if (reason) {
 		throw new ReplaceAllRefused(
