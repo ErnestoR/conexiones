@@ -1,0 +1,754 @@
+{
+	"id": 185,
+	"createdAt": "2026-12-25T00:41:13.999Z",
+	"runId": "2026-12-25T00-35-29Z-se18",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v2",
+			"promptSha256": "72f53423a80fa3f3d64e17d6adb317f3782619c694e935c7ca924d82bab77fc2"
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 90.8,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 38124,
+			"cacheReadInputTokens": 12125,
+			"cacheCreationInputTokens": 22355
+		},
+		"costUsd": 0.943777,
+		"latencyMs": 344668
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T00:35:29.271Z",
+			"finishedAt": "2026-12-25T00:40:55.805Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 29344,
+					"cacheReadInputTokens": 5456,
+					"cacheCreationInputTokens": 12454
+				},
+				"costUsd": 0.687611,
+				"latencyMs": 262015,
+				"requestId": "3f54f86d-5c7b-4ba2-97e0-8f5d412fdd3d",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"🥞",
+					"🦉",
+					"🍯",
+					"🕊",
+					"🍊",
+					"🪗",
+					"🧇",
+					"🦘",
+					"🚢",
+					"🦋",
+					"🫏",
+					"🧁",
+					"🧸",
+					"🥖",
+					"🪶",
+					"🥄"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Se hacen con harina",
+						"mechanic": "Categoría semántica visual",
+						"words": [
+							"🥞",
+							"🧇",
+							"🥖",
+							"🧁"
+						],
+						"explanation": "Los hot cakes, el waffle, la baguette y el cupcake (o panquecito) se preparan con harina."
+					},
+					{
+						"difficulty": "green",
+						"category": "En el mundo de Winnie Pooh",
+						"mechanic": "Referencia cultural",
+						"words": [
+							"🧸",
+							"🦉",
+							"🦘",
+							"🫏"
+						],
+						"explanation": "Winnie Pooh es un oso de peluche. Lo acompañan Búho, los canguros Cangu y Rito, y el burro Ígor."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Aparecen en frases de amor",
+						"mechanic": "Expresiones coloquiales a partir del nombre",
+						"words": [
+							"🍊",
+							"🦋",
+							"🥄",
+							"🍯"
+						],
+						"explanation": "Naranja: encontrar a tu media naranja. Mariposa: sentir mariposas en el estómago. Cuchara: dormir de cucharita. Miel: irse de luna de miel."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Otro significado en el salón de clases",
+						"mechanic": "Doble sentido del nombre en México",
+						"words": [
+							"🪗",
+							"🕊",
+							"🪶",
+							"🚢"
+						],
+						"explanation": "Acordeón: el papelito para copiar en el examen. Paloma: la marca de respuesta correcta. Pluma: la que usas para escribir. Barco: el maestro que pasa a todos."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "En el mundo de Winnie Pooh",
+						"words": [
+							"🧸",
+							"🦉",
+							"🦘",
+							"🍯"
+						],
+						"type": "false-group",
+						"explanation": "La miel es lo primero que se asocia con Winnie Pooh, pero si se usa aquí, las frases de amor se quedan con solo tres entradas."
+					},
+					{
+						"apparentCategory": "Un desayuno de domingo",
+						"words": [
+							"🥞",
+							"🧇",
+							"🍯",
+							"🍊"
+						],
+						"type": "false-group",
+						"explanation": "Hot cakes, waffle, miel y naranja arman un desayuno, pero la miel y la naranja hacen falta en las frases de amor."
+					},
+					{
+						"apparentCategory": "Tienen alas",
+						"words": [
+							"🦉",
+							"🕊",
+							"🦋"
+						],
+						"type": "near-miss",
+						"explanation": "El búho, la paloma y la mariposa vuelan, pero no hay un cuarto animal con alas y cada uno va en un grupo distinto."
+					},
+					{
+						"apparentCategory": "Cosas de aves",
+						"words": [
+							"🦉",
+							"🕊",
+							"🪶"
+						],
+						"type": "near-miss",
+						"explanation": "Dos aves y una pluma sugieren un grupo que no tiene cuarta entrada."
+					},
+					{
+						"apparentCategory": "Winnie Pooh, desayuno o frases de amor",
+						"words": [
+							"🍯"
+						],
+						"type": "ambiguous",
+						"explanation": "La miel es el antojo de Winnie Pooh y va sobre los hot cakes, pero aquí completa «luna de miel»."
+					},
+					{
+						"apparentCategory": "Winnie Pooh o salón de clases",
+						"words": [
+							"🫏"
+						],
+						"type": "ambiguous",
+						"explanation": "En la escuela, «burro» es el mal estudiante, pero aquí hace falta como Ígor, el amigo de Winnie Pooh."
+					},
+					{
+						"apparentCategory": "Animales con alas o salón de clases",
+						"words": [
+							"🕊"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece ir con los animales que vuelan, pero la paloma también es la marca de respuesta correcta."
+					},
+					{
+						"apparentCategory": "Desayuno o frases de amor",
+						"words": [
+							"🍊"
+						],
+						"type": "ambiguous",
+						"explanation": "La naranja parece parte del desayuno, pero aquí es la media naranja."
+					},
+					{
+						"apparentCategory": "Cosas de la mesa o frases de amor",
+						"words": [
+							"🥄"
+						],
+						"type": "ambiguous",
+						"explanation": "La cuchara parece acompañar a la comida, pero aquí alude a dormir de cucharita."
+					},
+					{
+						"apparentCategory": "Un instrumento musical",
+						"words": [
+							"🪗"
+						],
+						"type": "reinterpretation",
+						"explanation": "No hay otros instrumentos en el tablero: hay que leer «acordeón» como el papelito para copiar en un examen."
+					},
+					{
+						"apparentCategory": "Un medio de transporte",
+						"words": [
+							"🚢"
+						],
+						"type": "reinterpretation",
+						"explanation": "No hay otros transportes: hay que leer «barco» como el maestro que pasa a todos."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.88,
+					"editorialNotes": "La solución se resuelve en cadena. Naranja, mariposa y cuchara solo caben en las frases de amor y necesitan la miel. Sin la miel, el grupo de Winnie Pooh necesita al burro. Sin el burro, el salón de clases queda completo con acordeón, paloma, pluma y barco. Los cuatro alimentos de harina no caben en otro grupo. Solo se repiten dos pictogramas del mes: barco y burro. «Barco», «acordeón» y «paloma» se usan aquí con su sentido escolar mexicano."
+				},
+				"labels": [
+					{
+						"glyph": "🥞",
+						"label": "hot cakes"
+					},
+					{
+						"glyph": "🦉",
+						"label": "búho"
+					},
+					{
+						"glyph": "🍯",
+						"label": "miel"
+					},
+					{
+						"glyph": "🕊",
+						"label": "paloma"
+					},
+					{
+						"glyph": "🍊",
+						"label": "naranja"
+					},
+					{
+						"glyph": "🪗",
+						"label": "acordeón"
+					},
+					{
+						"glyph": "🧇",
+						"label": "waffle"
+					},
+					{
+						"glyph": "🦘",
+						"label": "canguro"
+					},
+					{
+						"glyph": "🚢",
+						"label": "barco"
+					},
+					{
+						"glyph": "🦋",
+						"label": "mariposa"
+					},
+					{
+						"glyph": "🫏",
+						"label": "burro"
+					},
+					{
+						"glyph": "🧁",
+						"label": "cupcake"
+					},
+					{
+						"glyph": "🧸",
+						"label": "peluche"
+					},
+					{
+						"glyph": "🥖",
+						"label": "baguette"
+					},
+					{
+						"glyph": "🪶",
+						"label": "pluma"
+					},
+					{
+						"glyph": "🥄",
+						"label": "cuchara"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:185:1",
+			"board": [
+				"🧁",
+				"🦋",
+				"🥖",
+				"🧸",
+				"🫏",
+				"🍊",
+				"🪗",
+				"🍯",
+				"🧇",
+				"🥞",
+				"🦘",
+				"🚢",
+				"🥄",
+				"🪶",
+				"🦉",
+				"🕊"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 5791,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 767
+				},
+				"costUsd": 0.122375,
+				"latencyMs": 52251,
+				"requestId": "b1323201-2ce4-4a0a-b0d5-5ef9df474bc6",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🧁",
+							"🥖",
+							"🧇",
+							"🥞"
+						],
+						"category": "Panes y masas de harina",
+						"explanation": "Panquecito, baguette, waffle y hot cakes: todos se preparan con una masa o mezcla de harina cocida.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🧸",
+							"🫏",
+							"🦘",
+							"🦉"
+						],
+						"category": "Personajes de Winnie Pooh",
+						"explanation": "Oso (Pooh), burro (Igor), canguro (Cangu y Rito) y búho (Búho).",
+						"confidence": 0.93,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🍊",
+							"🥄",
+							"🦋",
+							"🍯"
+						],
+						"category": "Expresiones de amor y pareja",
+						"explanation": "Media naranja, hacer cucharita, mariposas en el estómago y luna de miel.",
+						"confidence": 0.88,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"🪗",
+							"🚢",
+							"🪶",
+							"🕊"
+						],
+						"category": "Vida escolar en México (dobles sentidos)",
+						"explanation": "Acordeón (apunte para copiar), barco (profesor fácil), pluma (bolígrafo) y paloma (marca de respuesta correcta).",
+						"confidence": 0.88,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.9,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"🦋",
+							"🦉",
+							"🕊",
+							"🪶"
+						],
+						"apparentCategory": "Alas, aves y vuelo",
+						"whyRejected": "La pluma no es un animal ni vuela por sí misma; además, el búho hace falta en Winnie Pooh y la mariposa en las expresiones de amor."
+					},
+					{
+						"words": [
+							"🧸",
+							"🍯",
+							"🫏",
+							"🦘",
+							"🦉"
+						],
+						"apparentCategory": "Mundo de Winnie Pooh",
+						"whyRejected": "Son cinco candidatos; la miel no es un personaje y completa 'luna de miel'."
+					},
+					{
+						"words": [
+							"🧇",
+							"🥞",
+							"🍯",
+							"🍊",
+							"🧁",
+							"🥖"
+						],
+						"apparentCategory": "Desayuno",
+						"whyRejected": "Hay más de cuatro candidatos; la miel y la naranja no son masas de harina y se necesitan en el grupo del amor."
+					},
+					{
+						"words": [
+							"🫏",
+							"🦘",
+							"🦉",
+							"🕊",
+							"🦋"
+						],
+						"apparentCategory": "Animales",
+						"whyRejected": "Hay cinco animales, y dejaría sin completar los grupos de Pooh, amor y escuela."
+					},
+					{
+						"words": [
+							"🫏",
+							"🪗",
+							"🚢",
+							"🪶",
+							"🕊"
+						],
+						"apparentCategory": "Escuela",
+						"whyRejected": "'Burro' (mal estudiante) también encaja, pero hace falta como Igor. Si la miel ocupara su lugar en Pooh, el grupo del amor tendría que completarse con pluma o paloma, sin una expresión clara."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "🚢",
+						"reason": "'Barco' como profesor fácil es jerga estudiantil mexicana, poco conocida en otros países."
+					},
+					{
+						"word": "🪗",
+						"reason": "'Acordeón' como apunte para copiar es sobre todo mexicano; en otros países se dice machete, torpedo, chuleta, etc."
+					},
+					{
+						"word": "🕊",
+						"reason": "'Paloma' como marca de verificación es un uso mexicano."
+					},
+					{
+						"word": "🍊",
+						"reason": "Unicode lo define como mandarina; hay que leerlo como naranja para llegar a 'media naranja'."
+					}
+				],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"🥄"
+						],
+						"reason": "La expresión natural es 'hacer cucharita' o 'dormir de cucharita', en diminutivo; el pictograma sugiere 'cuchara'."
+					}
+				],
+				"invalidCategories": [],
+				"notes": "La partición es sólida. El principal punto de ambigüedad es el burro (Pooh o escuela) junto con la miel (Pooh o amor), que se resuelve porque el grupo del amor necesita la miel. El grupo escolar depende de modismos mexicanos."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Se hacen con harina",
+						"solverCategory": "Panes y masas de harina",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "En el mundo de Winnie Pooh",
+						"solverCategory": "Personajes de Winnie Pooh",
+						"solverConfidence": 0.93,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Aparecen en frases de amor",
+						"solverCategory": "Expresiones de amor y pareja",
+						"solverConfidence": 0.88,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Otro significado en el salón de clases",
+						"solverCategory": "Vida escolar en México (dobles sentidos)",
+						"solverConfidence": 0.88,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "blue",
+						"words": [
+							"🥄"
+						],
+						"reason": "La expresión natural es 'hacer cucharita' o 'dormir de cucharita', en diminutivo; el pictograma sugiere 'cuchara'."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"🚢"
+						],
+						"reason": "'Barco' como profesor fácil es jerga estudiantil mexicana, poco conocida en otros países."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"🪗"
+						],
+						"reason": "'Acordeón' como apunte para copiar es sobre todo mexicano; en otros países se dice machete, torpedo, chuleta, etc."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"🕊"
+						],
+						"reason": "'Paloma' como marca de verificación es un uso mexicano."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "blue",
+						"words": [
+							"🍊"
+						],
+						"reason": "Unicode lo define como mandarina; hay que leerlo como naranja para llegar a 'media naranja'."
+					}
+				],
+				"solverConfidence": 0.9,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1262,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 7700
+				},
+				"costUsd": 0.087282,
+				"latencyMs": 12211,
+				"requestId": "6def5831-b815-4fc0-9edc-171b00b0906b",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 90,
+					"solutionUniqueness": 92,
+					"misdirectionQuality": 86,
+					"categoryOriginality": 90,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 86
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Strong puzzle; keep all four groups. The blind solver recovered the exact partition and found no complete alternative.\n\nUniqueness: 🍯 can pass as Winnie Pooh and 🫏 can pass as school (\"burro\"), but 🍊, 🦋 and 🥄 have no natural fourth partner except 🍯 (\"luna de miel\"). 🕊 is only a loose symbol of love and does not complete a comparable everyday phrase, so moving it there is not a defensible solution.\n\nLinguistic flags: none is disqualifying. \"Dormir de cucharita\" / \"hacer cucharita\" is natural, and the diminutive is an easy step from 🥄; the category only claims that the items appear in love phrases. 🍊 is read as \"naranja\" by ordinary players despite its Unicode name. \"Acordeón\", \"paloma\" and \"barco\" are Mexican school usages, which the pictogram brief explicitly allows, and \"pluma\" supports the group. \"Barco\" is the least widely known, but it is standard student slang in Mexico.\n\nMisdirection: the 🧸 🦉 🦘 🍯 false group and the 🍯 / 🫏 chain are excellent, and the wings and bird decoys spread interference across groups. The breakfast decoy is good but broad, since 🧁 and 🥖 also fit it. 🪶 can also join 🦉, 🕊 and 🦋 in a tempting wings/birds set of four, so the note that the bird set has no fourth entry undersells it; this is a desirable decoy, not a defect.\n\nOptional polish only: write the blue explanation as \"Cuchara: dormir de cucharita o hacer cucharita\", and check that 🫏 (a recent emoji) renders clearly as a donkey rather than a horse at 36 pixels."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 90,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 86,
+					"categoryOriginality": 90,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 86
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 90.8,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 36397,
+				"cacheReadInputTokens": 9678,
+				"cacheCreationInputTokens": 20921
+			},
+			"costUsd": 0.897268,
+			"latencyMs": 326477
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1727,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1434
+					},
+					"costUsd": 0.046509,
+					"latencyMs": 18191,
+					"requestId": "92461744-295a-49c2-b38a-ccdaa1822bc4",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Si los preparas en casa, acabas con manchas blancas hasta en la nariz."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Son vecinos en un bosque de cuento y amigos de un niño con mucha imaginación."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Salen en la plática cuando alguien te roba el corazón."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Oye sus nombres como estudiante: en pleno examen, todos caen de maravilla."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1727,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1434
+		},
+		"costUsd": 0.046509,
+		"latencyMs": 18191
+	}
+}
