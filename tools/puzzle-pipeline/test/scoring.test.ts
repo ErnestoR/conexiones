@@ -20,6 +20,7 @@ import {
 	pick,
 	solverGroup,
 	solverReport,
+	upper,
 } from "./helpers.js";
 
 const candidate = cloneCandidate();
@@ -112,7 +113,7 @@ describe("scoreCandidate", () => {
 				[second],
 				`Both halves are instruments.: [${second.groups[0]?.join(", ")}]`,
 			],
-			[[], "The judge confirmed a second solution."],
+			[[], "The judge confirmed a second solution without listing it."],
 		] as const) {
 			const judge: JudgeOutput = {
 				...SAMPLE_JUDGE_OUTPUT_APPROVE,
@@ -141,6 +142,62 @@ describe("scoreCandidate", () => {
 				}),
 			).toContain(detail);
 		}
+	});
+
+	it("ignores a second solution of the judge that is the intended one or no complete split", () => {
+		const intended = [purple, blue, green, yellow].map((words) =>
+			upper(words).reverse(),
+		);
+		const other = alternativeSolver.solution.map(({ words }) => words);
+		const judge = (...listed: string[][][]): JudgeOutput => ({
+			...SAMPLE_JUDGE_OUTPUT_APPROVE,
+			alternativeSolutionConfirmed: true,
+			confirmedAlternativeSolutions: listed.map((groups) => ({
+				groups,
+				explanation: "",
+			})),
+		});
+		for (const groups of [
+			intended,
+			other.slice(0, 2),
+			[...other.slice(0, 3), [...purple.slice(0, 3), "Ajeno"]],
+		]) {
+			const result = score({ judge: judge(groups) });
+			expect(result.hardRejects).toEqual([]);
+			expect(result.dimensions.solutionUniqueness).toBe(100);
+			expect(result.accepted).toBe(true);
+		}
+		// A real one next to it counts, and once.
+		const result = score({ judge: judge(intended, other, other) });
+		expect(result.hardRejects).toHaveLength(1);
+		expect(result.hardRejects[0]?.detail).toContain(other[0]?.join(", "));
+	});
+
+	it("tells the retry the judge's second solution also when the solver proposed another", () => {
+		const [first, second, third, fourth] = alternativeSolver.solution.map(
+			({ words }) => words,
+		) as [string[], string[], string[], string[]];
+		const own = [
+			first,
+			second,
+			[...third.slice(0, 3), fourth[3] as string],
+			[...fourth.slice(0, 3), third[3] as string],
+		];
+		const details = (groups: string[][]) =>
+			score({
+				solver: alternativeSolver,
+				judge: {
+					...SAMPLE_JUDGE_OUTPUT_APPROVE,
+					alternativeSolutionConfirmed: true,
+					confirmedAlternativeSolutions: [{ groups, explanation: "Otra" }],
+				},
+			}).hardRejects.map(({ detail }) => detail);
+		expect(details(own)).toEqual([
+			expect.stringContaining("The solver's own complete solution"),
+			`The judge found a second solution. Otra: ${own.map((words) => `[${words.join(", ")}]`).join(" | ")}`,
+		]);
+		// The solver's own again is said once.
+		expect(details([fourth, third, second, first])).toHaveLength(1);
 	});
 
 	it("does not hard-reject an alternative the judge rejects, but caps uniqueness", () => {

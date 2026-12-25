@@ -75,7 +75,8 @@ Options:
   --judge-model <id>     Model for the editorial judge only
   --judge-mode <mode>    always | on-uncertainty | never
   --provider <name>      anthropic-sdk | claude-code | auto (default: config.provider)
-  --replace-all          Replace every existing puzzle with this batch, numbered from 001 (900-999 stay).
+  --replace-all          Replace every ordinary puzzle with this batch, numbered from 001 (kids puzzles and
+                         900-999 stay).
                          Asks first, needs puzzles/ and generation/ committed, and swaps only when all
                          --count puzzles are accepted
   --yes                  With --replace-all: do not ask
@@ -215,7 +216,7 @@ async function main(): Promise<number> {
 		}
 		if (values["replace-all"]) {
 			throw new ConfigError(
-				"--replace-all replaces every puzzle, so it cannot be combined with --audience.",
+				"--replace-all replaces the ordinary puzzles only, so it cannot be combined with --audience.",
 			);
 		}
 		overrides.audience = audience.data;
