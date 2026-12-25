@@ -1,0 +1,661 @@
+{
+	"id": 203,
+	"createdAt": "2026-12-25T07:03:24.138Z",
+	"runId": "2026-12-25T07-00-45Z-zvu0",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 88.3,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 18621,
+			"cacheReadInputTokens": 10243,
+			"cacheCreationInputTokens": 33942
+		},
+		"costUsd": 0.646037,
+		"latencyMs": 159015
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T07:00:45.063Z",
+			"finishedAt": "2026-12-25T07:03:08.943Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 13964,
+					"cacheReadInputTokens": 3574,
+					"cacheCreationInputTokens": 26648
+				},
+				"costUsd": 0.493187,
+				"latencyMs": 119356,
+				"requestId": "75cb1bb5-10de-499a-9ece-9bbdc65fcead",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Antología",
+					"Secuestro",
+					"Nudo",
+					"Clima",
+					"Fraude",
+					"Drama",
+					"Chantaje",
+					"Tempestad",
+					"Tranvía",
+					"Polémica",
+					"Soborno",
+					"Monotonía",
+					"Agujeta",
+					"Loba",
+					"Tema",
+					"Contrabando"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Delitos",
+						"mechanic": "Conexión semántica directa, con un quinto delito como señuelo",
+						"words": [
+							"Fraude",
+							"Secuestro",
+							"Soborno",
+							"Contrabando"
+						],
+						"explanation": "Los cuatro son delitos. Chantaje también lo parece, pero hace falta en otro grupo."
+					},
+					{
+						"difficulty": "green",
+						"category": "Se desatan (cada uno a su manera)",
+						"mechanic": "Un mismo verbo en sentido literal y figurado",
+						"words": [
+							"Nudo",
+							"Agujeta",
+							"Tempestad",
+							"Polémica"
+						],
+						"explanation": "Se desata un nudo y se desata una agujeta, pero también se desata una tempestad y se desata una polémica."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Terminan en A, pero son masculinos",
+						"mechanic": "Patrón gramatical: el género no coincide con la terminación habitual",
+						"words": [
+							"Drama",
+							"Clima",
+							"Tema",
+							"Tranvía"
+						],
+						"explanation": "Terminan en A, pero decimos el drama, el clima, el tema y el tranvía. Las demás palabras del tablero que terminan en A son femeninas."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Canciones de Shakira",
+						"mechanic": "Referencia cultural: palabras comunes que deben leerse como títulos",
+						"words": [
+							"Antología",
+							"Loba",
+							"Chantaje",
+							"Monotonía"
+						],
+						"explanation": "Son títulos de canciones de Shakira: «Antología», «Loba», «Chantaje» (con Maluma) y «Monotonía» (con Ozuna)."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Terminan en -ÍA",
+						"words": [
+							"Tranvía",
+							"Antología",
+							"Monotonía"
+						],
+						"type": "near-miss",
+						"explanation": "Las tres comparten la terminación, pero no hay una cuarta. Además, Tranvía es masculina y las otras dos son femeninas."
+					},
+					{
+						"apparentCategory": "Terminan en -MA",
+						"words": [
+							"Drama",
+							"Clima",
+							"Tema"
+						],
+						"type": "near-miss",
+						"explanation": "El patrón es real, pero ninguna otra palabra termina en -MA. La regla correcta es el género masculino, y así entra Tranvía."
+					},
+					{
+						"apparentCategory": "Dan de qué hablar en redes",
+						"words": [
+							"Drama",
+							"Tema",
+							"Polémica"
+						],
+						"type": "near-miss",
+						"explanation": "Parece que falta un chisme o un escándalo, pero no está en el tablero. Polémica va con lo que se desata."
+					},
+					{
+						"apparentCategory": "En la clase de Literatura",
+						"words": [
+							"Antología",
+							"Drama",
+							"Tema",
+							"Nudo"
+						],
+						"type": "false-group",
+						"explanation": "Una antología reúne textos, el drama es un género, y el tema y el nudo se analizan en una historia. Elegirlas juntas rompe tres grupos."
+					},
+					{
+						"apparentCategory": "Delitos",
+						"words": [
+							"Chantaje",
+							"Secuestro",
+							"Fraude",
+							"Soborno"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro son delitos, pero esta selección deja a Contrabando sin grupo y a las canciones de Shakira con solo tres títulos."
+					},
+					{
+						"apparentCategory": "Ingredientes de una telenovela",
+						"words": [
+							"Secuestro",
+							"Chantaje",
+							"Drama",
+							"Fraude"
+						],
+						"type": "false-group",
+						"explanation": "Podrían aparecer en cualquier telenovela, pero pertenecen a tres grupos distintos."
+					},
+					{
+						"apparentCategory": "Delitos o canciones",
+						"words": [
+							"Chantaje"
+						],
+						"type": "ambiguous",
+						"explanation": "Encaja perfectamente entre los delitos, pero es indispensable como canción de Shakira."
+					},
+					{
+						"apparentCategory": "Se desatan, género literario o masculino terminado en A",
+						"words": [
+							"Drama"
+						],
+						"type": "ambiguous",
+						"explanation": "También puede desatarse un drama, pero sin esta palabra el grupo de masculinos terminados en A queda incompleto."
+					},
+					{
+						"apparentCategory": "Parte de una historia o algo que se desata",
+						"words": [
+							"Nudo"
+						],
+						"type": "ambiguous",
+						"explanation": "Junto a Drama y Tema recuerda la estructura de un relato, pero aquí es un nudo que se desata."
+					},
+					{
+						"apparentCategory": "Canción, asunto o masculino terminado en A",
+						"words": [
+							"Tema"
+						],
+						"type": "ambiguous",
+						"explanation": "Un tema también es una canción, lo que tienta a unirla con los títulos musicales, pero su grupo depende del género gramatical."
+					},
+					{
+						"apparentCategory": "Libro de textos escogidos o canción",
+						"words": [
+							"Antología"
+						],
+						"type": "ambiguous",
+						"explanation": "Sugiere literatura y termina en -ÍA como Tranvía, pero es el título de una canción."
+					},
+					{
+						"apparentCategory": "Fenómenos del tiempo",
+						"words": [
+							"Clima",
+							"Tempestad"
+						],
+						"type": "red-herring",
+						"explanation": "El vínculo meteorológico es natural, pero Clima entra por su género gramatical y Tempestad porque se desata."
+					},
+					{
+						"apparentCategory": "Un animal",
+						"words": [
+							"Loba"
+						],
+						"type": "reinterpretation",
+						"explanation": "Es el único animal del tablero. Hay que dejar de verla como animal y leerla como título de canción."
+					},
+					{
+						"apparentCategory": "Un medio de transporte",
+						"words": [
+							"Tranvía"
+						],
+						"type": "reinterpretation",
+						"explanation": "No importa el vehículo, sino la gramática: termina en A y aun así se dice «el tranvía»."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.92,
+					"editorialNotes": "Hay cinco delitos posibles, pero Fraude, Secuestro, Soborno y Contrabando no caben en ningún otro grupo, así que Chantaje debe salir. Drama también puede desatarse, pero solo hay cuatro masculinos terminados en A: Antología, Monotonía, Loba, Agujeta y Polémica son femeninas. Nudo, Agujeta, Tempestad y Polémica tampoco tienen otro grupo completo. No encontré otra partición válida. Agujeta se usa en el sentido mexicano de cordón del zapato. El morado se apoya en títulos muy conocidos de Shakira, sin artículos omitidos ni trucos de letras."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:202:1",
+			"board": [
+				"Antología",
+				"Clima",
+				"Tema",
+				"Agujeta",
+				"Chantaje",
+				"Monotonía",
+				"Secuestro",
+				"Tranvía",
+				"Fraude",
+				"Nudo",
+				"Polémica",
+				"Soborno",
+				"Contrabando",
+				"Tempestad",
+				"Loba",
+				"Drama"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1822,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 758
+				},
+				"costUsd": 0.042923,
+				"latencyMs": 13482,
+				"requestId": "0d35c6d0-9b5d-440f-b230-ebcecc3f7b40",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"SECUESTRO",
+							"FRAUDE",
+							"SOBORNO",
+							"CONTRABANDO"
+						],
+						"category": "Delitos",
+						"explanation": "Los cuatro son delitos tipificados. CHANTAJE también encajaría, pero hace falta en el grupo de Shakira.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"ANTOLOGÍA",
+							"CHANTAJE",
+							"MONOTONÍA",
+							"LOBA"
+						],
+						"category": "Canciones de Shakira",
+						"explanation": "Son títulos de canciones de Shakira: Antología, Chantaje (con Maluma), Monotonía (con Ozuna) y Loba.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"AGUJETA",
+							"NUDO",
+							"POLÉMICA",
+							"TEMPESTAD"
+						],
+						"category": "Cosas que se desatan",
+						"explanation": "Todas funcionan con el verbo «desatar(se)», en sentido literal (agujeta, nudo) o figurado (polémica, tempestad).",
+						"confidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"CLIMA",
+							"TEMA",
+							"TRANVÍA",
+							"DRAMA"
+						],
+						"category": "Sustantivos masculinos terminados en -A",
+						"explanation": "Terminan en -a pero llevan artículo masculino: el clima, el tema, el tranvía, el drama.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.96,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"CHANTAJE",
+							"SECUESTRO",
+							"FRAUDE",
+							"SOBORNO",
+							"CONTRABANDO"
+						],
+						"apparentCategory": "Delitos",
+						"whyRejected": "Hay cinco candidatos; CHANTAJE es indispensable para completar las canciones de Shakira."
+					},
+					{
+						"words": [
+							"ANTOLOGÍA",
+							"MONOTONÍA",
+							"TRANVÍA"
+						],
+						"apparentCategory": "Palabras terminadas en -ÍA",
+						"whyRejected": "Solo hay tres; además, TRANVÍA es masculina y las otras dos son femeninas."
+					},
+					{
+						"words": [
+							"DRAMA",
+							"NUDO",
+							"TEMA",
+							"ANTOLOGÍA"
+						],
+						"apparentCategory": "Literatura y narrativa",
+						"whyRejected": "La relación es vaga y no hay una regla única; deja incompletos los demás grupos."
+					},
+					{
+						"words": [
+							"CLIMA",
+							"TEMPESTAD"
+						],
+						"apparentCategory": "Meteorología",
+						"whyRejected": "Solo hay dos entradas."
+					},
+					{
+						"words": [
+							"DRAMA",
+							"POLÉMICA",
+							"NUDO",
+							"AGUJETA",
+							"TEMPESTAD"
+						],
+						"apparentCategory": "Cosas que se desatan",
+						"whyRejected": "Un drama también puede desatarse, pero DRAMA es necesario para completar los masculinos en -a."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "AGUJETA",
+						"reason": "Con el sentido de cordón de zapato es sobre todo mexicana; en otros países se dice cordón, pasador o trenza, y en España «agujetas» es dolor muscular. Es natural para el público mexicano."
+					}
+				],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "La partición parece única: solo hay cuatro canciones claras de Shakira y solo cuatro masculinos en -a, lo que fija los otros dos grupos."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Delitos",
+						"solverCategory": "Delitos",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Canciones de Shakira",
+						"solverCategory": "Canciones de Shakira",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "green",
+						"category": "Se desatan (cada uno a su manera)",
+						"solverCategory": "Cosas que se desatan",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Terminan en A, pero son masculinos",
+						"solverCategory": "Sustantivos masculinos terminados en -A",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "obscure-word",
+						"difficulty": "green",
+						"words": [
+							"AGUJETA"
+						],
+						"reason": "Con el sentido de cordón de zapato es sobre todo mexicana; en otros países se dice cordón, pasador o trenza, y en España «agujetas» es dolor muscular. Es natural para el público mexicano."
+					}
+				],
+				"solverConfidence": 0.96,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1230,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 5268
+				},
+				"costUsd": 0.067186,
+				"latencyMs": 10983,
+				"requestId": "3ea2c1f0-c53c-4eaf-8474-775f092339d9",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 95,
+					"solutionUniqueness": 96,
+					"misdirectionQuality": 80,
+					"categoryOriginality": 80,
+					"difficultyProgression": 73,
+					"vocabularyAccessibility": 92
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "All four groups are valid and the partition is unique. Only «Antología», «Loba», «Chantaje» and «Monotonía» are Shakira titles, and only «Drama», «Clima», «Tema» and «Tranvía» are masculine nouns ending in -A. That fixes the crimes and the things that \"se desatan\".\n\nStrengths to keep:\n- «Chantaje» as a fifth crime is an excellent, fully natural decoy.\n- «Drama» plausibly fits \"se desata\".\n- The -ÍA trio («Tranvía», «Antología», «Monotonía») and the -MA trio («Drama», «Clima», «Tema») interfere across blue and purple.\n- The green group mixes literal and figurative uses of one verb elegantly.\n\nWeaknesses, all optional to fix:\n1. Purple is soft for the hard tier. The four titles are very famous, and «Loba» beside «Chantaje» and «Monotonía» gives the group away. The blind solver solved the whole board and rated this group green and the masculine nouns purple. Consider swapping the blue and purple labels, since the grammatical pattern needs the bigger change of perspective. If you revise further, a less transparent Shakira title that is also an everyday word could replace «Loba», provided it interferes with another group.\n2. The \"Ingredientes de una telenovela\" and \"En la clase de Literatura\" false groups are loose associations. The misdirection really rests on «Chantaje», «Drama» and the two suffix trios. A second strong five-candidate category would raise the difficulty.\n3. «Agujeta» as a shoelace is mainly Mexican. It is acceptable for this register, and «Nudo» helps to clarify it. For wider Latin American reach, replace it with another thing that is literally untied, such as «Cordón», after rechecking uniqueness.\n\nDo not add any other masculine noun ending in -A, or any other Shakira title, outside its group: uniqueness depends on there being exactly four of each."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 95,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 80,
+					"categoryOriginality": 80,
+					"difficultyProgression": 73,
+					"vocabularyAccessibility": 92
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 88.3,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 17016,
+				"cacheReadInputTokens": 7796,
+				"cacheCreationInputTokens": 32674
+			},
+			"costUsd": 0.603296,
+			"latencyMs": 143821
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1605,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1268
+					},
+					"costUsd": 0.042741,
+					"latencyMs": 15194,
+					"requestId": "15f31e2a-2a27-4e21-a631-99dabc0700fb",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Pueden llevarte a la cárcel, pero ninguno te pone a bailar."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Un mismo verbo sirve para tus zapatos y para un gran escándalo."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Su última letra engaña a quien apenas está aprendiendo español."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Súbele al volumen: con esa misma voz se llora y se mueve la cadera."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1605,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1268
+		},
+		"costUsd": 0.042741,
+		"latencyMs": 15194
+	}
+}
