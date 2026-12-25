@@ -1,0 +1,648 @@
+{
+	"id": 197,
+	"createdAt": "2026-12-25T06:30:58.307Z",
+	"runId": "2026-12-25T06-28-17Z-fuop",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": {
+			"text": "Día de Reyes (January 6) as it is lived in Mexico: the three kings and their journey, the letter and the presents, toys, the rosca and what it commits you to on Candelaria, the star, royalty, and the sayings of the day.\nWithin it, this puzzle is specifically about: Look for angles that the other Reyes puzzles have not used: the night of waiting and the shoes, gold, frankincense and myrrh, the desert and the caravan, court etiquette and gestures before a king, things that have a part called corona, sayings and expressions with rey, corona, oro, camello, rosca or zapato, what the baby figure commits you to. Do not use: tamales or their flavors, words from song lyrics, toys, board games, parts of a letter, food for the animals, 'Estrella de', words for a slice, things with a thread, kings of stories.",
+			"theme": "dia-de-reyes",
+			"promptVersion": "v1",
+			"promptSha256": "89e2e62e7fa1550d5d1eb290d902642c0bef008808934f7358f926ab76ba84be"
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 87.8,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 18468,
+			"cacheReadInputTokens": 11113,
+			"cacheCreationInputTokens": 30482
+		},
+		"costUsd": 0.615471,
+		"latencyMs": 160438
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T06:28:17.816Z",
+			"finishedAt": "2026-12-25T06:30:40.792Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 13124,
+					"cacheReadInputTokens": 4444,
+					"cacheCreationInputTokens": 21422
+				},
+				"costUsd": 0.434753,
+				"latencyMs": 113619,
+				"requestId": "4e20d447-695c-4368-8e45-cd1c35ad5ce2",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Sol",
+					"Caravana",
+					"Levantar",
+					"Puesto",
+					"Acostar",
+					"Tuerto",
+					"Molar",
+					"Reverencia",
+					"Reloj",
+					"Vestir",
+					"Besamanos",
+					"Cuerpo",
+					"Genuflexión",
+					"Asoma",
+					"Arrullar",
+					"Piña"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "___ al Niño Dios, de la Nochebuena a la Candelaria",
+						"mechanic": "Verbos que completan una misma frase",
+						"words": [
+							"Arrullar",
+							"Acostar",
+							"Vestir",
+							"Levantar"
+						],
+						"explanation": "En Nochebuena se arrulla al Niño Dios y se le acuesta en el pesebre; para la Candelaria se le viste y se le levanta del nacimiento. A quien le sale el muñeco en la rosca le puede tocar ser su padrino."
+					},
+					{
+						"difficulty": "green",
+						"category": "Saludos de respeto ante un rey",
+						"mechanic": "Campo semántico con un significado secundario",
+						"words": [
+							"Reverencia",
+							"Genuflexión",
+							"Besamanos",
+							"Caravana"
+						],
+						"explanation": "Son formas de mostrar respeto a un monarca: inclinarse, doblar la rodilla o besarle la mano. En México, «hacer caravanas» es hacer reverencias, así que aquí la caravana no cruza el desierto."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Completan un dicho o frase hecha con REY",
+						"mechanic": "Palabras que faltan en dichos y frases hechas",
+						"words": [
+							"Tuerto",
+							"Puesto",
+							"Cuerpo",
+							"Asoma"
+						],
+						"explanation": "«En tierra de ciegos, el tuerto es rey»; «A rey muerto, rey puesto»; «Vivir a cuerpo de rey»; «Hablando del rey de Roma, por la puerta se asoma»."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Una de sus partes se llama corona",
+						"mechanic": "Significados inesperados de una palabra que no aparece en el tablero",
+						"words": [
+							"Piña",
+							"Reloj",
+							"Molar",
+							"Sol"
+						],
+						"explanation": "La corona de la piña son sus hojas de arriba; la del reloj es la perilla para ajustar la hora; la del molar es la parte visible de la muela; la del Sol es la capa exterior de su atmósfera, que se aprecia en los eclipses totales."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Frases con rey",
+						"words": [
+							"Sol",
+							"Tuerto",
+							"Puesto",
+							"Cuerpo"
+						],
+						"type": "false-group",
+						"explanation": "«Rey Sol» invita a sumar Sol a las frases con rey, pero es el apodo de un monarca, no un dicho. Si Sol se va con ellas, Asoma se queda sin grupo y a las cosas con corona les falta la cuarta."
+					},
+					{
+						"apparentCategory": "Verbos terminados en -AR",
+						"words": [
+							"Arrullar",
+							"Acostar",
+							"Levantar",
+							"Molar"
+						],
+						"type": "false-group",
+						"explanation": "Molar parece un infinitivo más, pero aquí es una muela. Si entra con los verbos, Vestir se queda sin grupo y se rompe el de la corona."
+					},
+					{
+						"apparentCategory": "El amanecer del 6 de enero",
+						"words": [
+							"Sol",
+							"Asoma",
+							"Levantar"
+						],
+						"type": "near-miss",
+						"explanation": "El sol se asoma y es hora de levantar a todos, pero no hay una cuarta palabra que hable del amanecer. Cada una pertenece a un grupo distinto."
+					},
+					{
+						"apparentCategory": "De la cama a la mañana: la noche de espera",
+						"words": [
+							"Acostar",
+							"Reloj",
+							"Levantar"
+						],
+						"type": "near-miss",
+						"explanation": "Acostar a los niños, mirar el reloj y levantarlos temprano suena a la noche de Reyes, pero falta dormir. Reloj hace falta en el grupo de la corona."
+					},
+					{
+						"apparentCategory": "El cuerpo humano",
+						"words": [
+							"Cuerpo",
+							"Molar",
+							"Besamanos"
+						],
+						"type": "near-miss",
+						"explanation": "El cuerpo, una muela y unas manos dentro de una palabra sugieren anatomía, pero no hay una cuarta. Las tres vienen de grupos distintos."
+					},
+					{
+						"apparentCategory": "El viaje de los Reyes por el desierto",
+						"words": [
+							"Caravana"
+						],
+						"type": "ambiguous",
+						"explanation": "Lo primero que se imagina es la fila de camellos. En México también es una reverencia, y sin ella los saludos ante un rey se quedan en tres."
+					},
+					{
+						"apparentCategory": "El cielo del viaje o el apodo de un rey",
+						"words": [
+							"Sol"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser el astro que ilumina el desierto o el apodo «Rey Sol», pero va con las cosas que tienen una corona."
+					},
+					{
+						"apparentCategory": "La hora de dormir de los niños",
+						"words": [
+							"Acostar"
+						],
+						"type": "ambiguous",
+						"explanation": "Hace pensar en los niños que esperan a los Reyes, pero también se acuesta al Niño Dios en el pesebre, y ese grupo la necesita."
+					},
+					{
+						"apparentCategory": "Lugar del mercado o ropa que se lleva encima",
+						"words": [
+							"Puesto"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser un puesto de juguetes o lo que uno trae puesto junto a Vestir, pero completa «A rey muerto, rey puesto»."
+					},
+					{
+						"apparentCategory": "Anatomía",
+						"words": [
+							"Cuerpo"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece hacer pareja con Molar, pero completa la frase «a cuerpo de rey»."
+					},
+					{
+						"apparentCategory": "Un verbo en infinitivo",
+						"words": [
+							"Molar"
+						],
+						"type": "reinterpretation",
+						"explanation": "Rodeada de verbos en -ar, parece otra acción. Hay que leerla como sustantivo: la muela, que tiene corona."
+					},
+					{
+						"apparentCategory": "Una acción del niño curioso",
+						"words": [
+							"Asoma"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece describir a quien espía a los Reyes, pero es la palabra que cierra el dicho del rey de Roma."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.87,
+					"editorialNotes": "Se revisó cada palabra contra las cuatro categorías. Solo cuatro verbos completan la frase del Niño Dios: Molar no funciona ahí y Asoma no está en infinitivo. Caravana se lee como reverencia, uso vivo en México; no hay otras palabras que formen un grupo del desierto. Sol es el señuelo principal por «Rey Sol», pero Asoma solo cabe en los dichos y la corona necesita a Sol, así que no hay intercambio posible. Del dicho del rey de Roma circulan varias versiones, y las más comunes terminan en «asoma». Solo Reloj y Sol se repiten de rompecabezas anteriores, dentro del límite de dos."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:197:1",
+			"board": [
+				"Tuerto",
+				"Piña",
+				"Caravana",
+				"Genuflexión",
+				"Asoma",
+				"Sol",
+				"Vestir",
+				"Cuerpo",
+				"Puesto",
+				"Reverencia",
+				"Molar",
+				"Levantar",
+				"Arrullar",
+				"Besamanos",
+				"Acostar",
+				"Reloj"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2111,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 775
+				},
+				"costUsd": 0.048839,
+				"latencyMs": 16820,
+				"requestId": "f54db23a-1013-4d42-b73a-d0e6dbaf5440",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"CARAVANA",
+							"GENUFLEXIÓN",
+							"REVERENCIA",
+							"BESAMANOS"
+						],
+						"category": "Gestos de respeto ante un rey",
+						"explanation": "Son muestras de respeto o pleitesía. En México, 'hacer caravanas' es hacer reverencias.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"VESTIR",
+							"LEVANTAR",
+							"ARRULLAR",
+							"ACOSTAR"
+						],
+						"category": "Lo que se hace con el Niño Dios",
+						"explanation": "Son acciones tradicionales con la figura del Niño Dios del nacimiento: se arrulla, se acuesta, se levanta y se viste.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"PIÑA",
+							"SOL",
+							"MOLAR",
+							"RELOJ"
+						],
+						"category": "Tienen corona",
+						"explanation": "La piña tiene corona de hojas, el Sol corona solar, el molar corona dental y el reloj una corona para darle cuerda o ajustarlo.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"TUERTO",
+							"ASOMA",
+							"CUERPO",
+							"PUESTO"
+						],
+						"category": "Palabras de dichos y expresiones con 'rey'",
+						"explanation": "'En tierra de ciegos, el tuerto es rey'; 'Hablando del rey de Roma, y él que se asoma'; 'a cuerpo de rey'; 'a rey muerto, rey puesto'.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.96,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"SOL",
+							"TUERTO",
+							"CUERPO",
+							"PUESTO"
+						],
+						"apparentCategory": "Expresiones con 'rey' (Rey Sol)",
+						"whyRejected": "SOL encaja por 'Rey Sol', pero ASOMA solo funciona en el dicho del rey de Roma y no tiene corona; SOL hace falta en el grupo de la corona."
+					},
+					{
+						"words": [
+							"VESTIR",
+							"LEVANTAR",
+							"ACOSTAR",
+							"CUERPO"
+						],
+						"apparentCategory": "Rutina diaria o acciones con el cuerpo",
+						"whyRejected": "CUERPO no es un verbo y ARRULLAR completa el grupo de infinitivos."
+					},
+					{
+						"words": [
+							"CARAVANA",
+							"SOL",
+							"RELOJ"
+						],
+						"apparentCategory": "Viaje de los Reyes Magos por el desierto (caravana, sol, reloj de arena)",
+						"whyRejected": "No hay una cuarta entrada clara, y CARAVANA es necesaria como sinónimo de reverencia."
+					},
+					{
+						"words": [
+							"MOLAR",
+							"VESTIR",
+							"LEVANTAR",
+							"ACOSTAR"
+						],
+						"apparentCategory": "Infinitivos en -ar/-ir",
+						"whyRejected": "MOLAR es aquí el diente; como verbo es coloquial de España. ARRULLAR encaja con el Niño Dios."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "BESAMANOS",
+						"reason": "Término protocolario poco cotidiano, aunque comprensible por su composición."
+					},
+					{
+						"word": "GENUFLEXIÓN",
+						"reason": "Palabra culta de ámbito religioso; un adulto educado la reconoce."
+					}
+				],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "La partición parece única: SOL es el único cruce fuerte (Rey Sol / corona solar) y ASOMA lo resuelve. CARAVANA como reverencia es un uso sobre todo mexicano y puede costar en otros países. ASOMA depende de una variante del dicho: también se oye 'por la puerta asoma' o solo 'hablando del rey de Roma'. 'A cuerpo de rey' es algo más común en España, pero se entiende. Las acciones con el Niño Dios se asocian más con Nochebuena y la Candelaria que con el 6 de enero, aunque son afines al tema."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "green",
+						"category": "Saludos de respeto ante un rey",
+						"solverCategory": "Gestos de respeto ante un rey",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "___ al Niño Dios, de la Nochebuena a la Candelaria",
+						"solverCategory": "Lo que se hace con el Niño Dios",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Una de sus partes se llama corona",
+						"solverCategory": "Tienen corona",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Completan un dicho o frase hecha con REY",
+						"solverCategory": "Palabras de dichos y expresiones con 'rey'",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "obscure-word",
+						"difficulty": "green",
+						"words": [
+							"BESAMANOS"
+						],
+						"reason": "Término protocolario poco cotidiano, aunque comprensible por su composición."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "green",
+						"words": [
+							"GENUFLEXIÓN"
+						],
+						"reason": "Palabra culta de ámbito religioso; un adulto educado la reconoce."
+					}
+				],
+				"solverConfidence": 0.96,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1379,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 6861
+				},
+				"costUsd": 0.08291,
+				"latencyMs": 12485,
+				"requestId": "9cbf9518-de15-4817-bbec-0a5135059658",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 95,
+					"misdirectionQuality": 76,
+					"categoryOriginality": 84,
+					"difficultyProgression": 77,
+					"vocabularyAccessibility": 90
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "All four groups are valid, natural and clearly different in kind, and the partition is unique. Keep all four categories.\n\nStrengths:\n- \"SOL\" is a real crossover: «Rey Sol» makes a convincing false four with \"TUERTO\", \"PUESTO\" and \"CUERPO\". \"ASOMA\" fits only the rey sayings, and the corona group has no other fourth member, so no swap is possible.\n- \"MOLAR\" hides well among the -ar infinitives and must be reread as a noun.\n- \"CARAVANA\" as a bow is a fair, distinctly Mexican reinterpretation.\n- \"ARRULLAR\", \"ACOSTAR\", \"VESTIR\" and \"LEVANTAR\" are all authentic customs with the Niño Dios.\n\nWeaknesses, all about the hard tier rather than correctness:\n1. The board plays slightly easy. The blind solver found all four groups with about 0.96 confidence. \"REVERENCIA\", \"GENUFLEXIÓN\" and \"BESAMANOS\" point to one idea at once, so \"CARAVANA\" gets little time as a desert decoy. If you revise, replace one of the three with a respectful gesture that has a strong everyday second meaning, or that touches another group.\n2. Several declared near-misses are thin. \"CUERPO\", \"MOLAR\", \"BESAMANOS\" as anatomy and \"SOL\", \"ASOMA\", \"LEVANTAR\" as dawn are unlikely to tempt many players. One convincing trio around the desert journey or the night of waiting would help more, provided no fourth word completes it.\n3. Purple is a shared-part category without structural wordplay. It is fair, but \"PIÑA\" and \"RELOJ\" reveal corona quickly, especially with the theme visible. A less expected bearer of a corona in place of one of them would raise the ceiling. Keep \"SOL\" and \"MOLAR\", which carry the misdirection.\n\nMinor: the saying behind \"ASOMA\" circulates in several versions («por la puerta se asoma», «y él que se asoma»). The explanation should say it is one common version. \"BESAMANOS\" and \"GENUFLEXIÓN\" are formal but known to educated adults, so they can stay."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 76,
+					"categoryOriginality": 84,
+					"difficultyProgression": 77,
+					"vocabularyAccessibility": 90
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 87.8,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 16614,
+				"cacheReadInputTokens": 8666,
+				"cacheCreationInputTokens": 29058
+			},
+			"costUsd": 0.566502,
+			"latencyMs": 142924
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1854,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1424
+					},
+					"costUsd": 0.048969,
+					"latencyMs": 17514,
+					"requestId": "aa9476fb-1949-4f74-b36d-f9238ac9950d",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Son cuidados para alguien muy chiquito, entre villancicos y tamales."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Si te invitan a un palacio, con estos gestos quedas de maravilla."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "En boca de tu abuela, a estas palabras las acompaña alguien con trono."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "No tienen sangre azul, pero sí algo que las reinas lucen con orgullo."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1854,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1424
+		},
+		"costUsd": 0.048969,
+		"latencyMs": 17514
+	}
+}
