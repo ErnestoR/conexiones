@@ -1,0 +1,605 @@
+{
+	"id": 202,
+	"createdAt": "2026-12-25T06:47:33.640Z",
+	"runId": "2026-12-25T06-45-24Z-ruq8",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 100,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": false,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 14567,
+			"cacheReadInputTokens": 10522,
+			"cacheCreationInputTokens": 27139
+		},
+		"costUsd": 0.510588,
+		"latencyMs": 128818
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T06:45:24.760Z",
+			"finishedAt": "2026-12-25T06:47:07.422Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 10265,
+					"cacheReadInputTokens": 3574,
+					"cacheCreationInputTokens": 23606
+				},
+				"costUsd": 0.394871,
+				"latencyMs": 89769,
+				"requestId": "c97e0163-9cb2-4f4d-b186-6aaf0819569c",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Siento",
+					"Precio",
+					"Barata",
+					"Delantera",
+					"Cuento",
+					"Remate",
+					"Ventaja",
+					"Vendo",
+					"Ganga",
+					"Batuta",
+					"Viste",
+					"Nudo",
+					"Contraria",
+					"Creo",
+					"Mayo",
+					"Rebaja"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Oportunidades para ahorrar en la tienda",
+						"mechanic": "Conexión semántica",
+						"words": [
+							"Ganga",
+							"Barata",
+							"Remate",
+							"Rebaja"
+						],
+						"explanation": "Las cuatro nombran una oportunidad de comprar por menos dinero. En México, «barata» también es sustantivo: «la tienda está de barata»."
+					},
+					{
+						"difficulty": "green",
+						"category": "Llevar la ___",
+						"mechanic": "Completar una expresión común",
+						"words": [
+							"Batuta",
+							"Contraria",
+							"Delantera",
+							"Ventaja"
+						],
+						"explanation": "Llevar la batuta (dirigir), llevar la contraria (oponerse), llevar la delantera (ir adelante) y llevar la ventaja (ir ganando)."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Agrega DES al inicio y forma otro sustantivo",
+						"mechanic": "Transformación: agregar las mismas tres letras al inicio",
+						"words": [
+							"Cuento",
+							"Nudo",
+							"Mayo",
+							"Precio"
+						],
+						"explanation": "DES + cuento = descuento; DES + nudo = desnudo; DES + mayo = desmayo; DES + precio = desprecio."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Una sola forma, dos verbos distintos",
+						"mechanic": "Ambigüedad gramatical",
+						"words": [
+							"Creo",
+							"Siento",
+							"Vendo",
+							"Viste"
+						],
+						"explanation": "Cada palabra es una conjugación de dos verbos: creo (creer y crear), siento (sentir y sentar), vendo (vender y vendar) y viste (ver y vestir)."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "En el futbol",
+						"words": [
+							"Delantera",
+							"Remate",
+							"Ventaja"
+						],
+						"type": "near-miss",
+						"explanation": "La delantera, el remate y la ley de la ventaja apuntan a la cancha, pero no hay una cuarta palabra futbolera. Remate es una oferta, y las otras dos completan «llevar la ___»."
+					},
+					{
+						"apparentCategory": "Elementos de una narración",
+						"words": [
+							"Cuento",
+							"Nudo",
+							"Remate"
+						],
+						"type": "near-miss",
+						"explanation": "Un cuento tiene nudo y puede cerrar con un remate, pero falta el cuarto elemento. Cuento y Nudo esperan el prefijo DES, y Remate va con las ofertas."
+					},
+					{
+						"apparentCategory": "Verbos en primera persona: yo ___",
+						"words": [
+							"Creo",
+							"Siento",
+							"Vendo",
+							"Cuento"
+						],
+						"type": "false-group",
+						"explanation": "Las cuatro funcionan con «yo», pero Cuento viene solo de contar. El grupo real pide formas compartidas por dos verbos, así que entra Viste. Si se usa Cuento aquí, Viste se queda sin lugar."
+					},
+					{
+						"apparentCategory": "Compraventa",
+						"words": [
+							"Precio",
+							"Vendo",
+							"Ganga",
+							"Remate"
+						],
+						"type": "false-group",
+						"explanation": "Todas suenan a comercio, pero juntarlas deja incompletos tres grupos: las ofertas, los sustantivos con DES y las formas de dos verbos."
+					},
+					{
+						"apparentCategory": "Llevar la ___ / Agrega DES",
+						"words": [
+							"Ventaja"
+						],
+						"type": "ambiguous",
+						"explanation": "«Desventaja» también es un sustantivo, así que Ventaja cabe en el grupo azul. Sin embargo, «llevar la ___» solo se completa si Ventaja está ahí."
+					},
+					{
+						"apparentCategory": "Verbos con yo / Narración / Agrega DES",
+						"words": [
+							"Cuento"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede leerse como relato o como forma de contar. Además, al transformarse en «descuento» parece llevar al grupo de las ofertas."
+					},
+					{
+						"apparentCategory": "Ofertas / Agrega DES",
+						"words": [
+							"Precio"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece ir con las ofertas, pero un precio no es en sí una oportunidad de ahorro. Su lugar está en «desprecio»."
+					},
+					{
+						"apparentCategory": "Futbol / Narración / Ofertas",
+						"words": [
+							"Remate"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser un tiro a gol, el cierre de un chiste o una venta a precio muy bajo. Solo la última lectura completa un grupo."
+					},
+					{
+						"apparentCategory": "Compraventa / Una forma, dos verbos",
+						"words": [
+							"Vendo"
+						],
+						"type": "ambiguous",
+						"explanation": "Atrae hacia el comercio por vender, pero también es «yo vendo» de vendar, como quien venda una herida."
+					},
+					{
+						"apparentCategory": "Un mes del año",
+						"words": [
+							"Mayo"
+						],
+						"type": "reinterpretation",
+						"explanation": "Se lee primero como mes, pero no hay otros meses en el tablero. Hay que verla como un conjunto de letras al que se le antepone DES: «desmayo»."
+					},
+					{
+						"apparentCategory": "Hablar de ropa",
+						"words": [
+							"Viste"
+						],
+						"type": "reinterpretation",
+						"explanation": "Puede leerse como «él viste», de vestir, o como «tú viste», de ver. Esa doble lectura es la clave del grupo morado."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.92,
+					"editorialNotes": "La solución se cierra por descarte estricto. Solo Creo, Siento, Vendo y Viste son formas de dos verbos distintos, y solo Batuta, Contraria, Delantera y Ventaja completan de manera natural «llevar la ___». Ventaja también admite DES («desventaja»), un cruce intencional: si se manda al grupo azul, «llevar la ___» queda con tres palabras y ninguna otra la sustituye. Desviste, desvendo y descreo son formas verbales, no sustantivos, por lo que no cumplen la regla azul. Cuento viene únicamente de contar, así que no entra en el grupo morado. Precio no nombra una oportunidad de ahorro, así que no entra en el amarillo. Guiño adicional: Cuento, con DES, se convierte en «descuento», una palabra que habría encajado con las ofertas."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:202:1",
+			"board": [
+				"Creo",
+				"Nudo",
+				"Mayo",
+				"Contraria",
+				"Vendo",
+				"Viste",
+				"Barata",
+				"Precio",
+				"Ganga",
+				"Batuta",
+				"Ventaja",
+				"Remate",
+				"Rebaja",
+				"Delantera",
+				"Siento",
+				"Cuento"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1684,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 731
+				},
+				"costUsd": 0.039947,
+				"latencyMs": 12832,
+				"requestId": "358e4bd0-445a-490d-b85a-343051da7fbf",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"BARATA",
+							"GANGA",
+							"REMATE",
+							"REBAJA"
+						],
+						"category": "Ofertas y ventas a bajo precio",
+						"explanation": "Sustantivos que nombran una oportunidad de comprar más barato; en México, 'barata' es una temporada de rebajas.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"CONTRARIA",
+							"BATUTA",
+							"VENTAJA",
+							"DELANTERA"
+						],
+						"category": "Llevar la ___",
+						"explanation": "Completan expresiones con 'llevar la': llevar la contraria, la batuta, la ventaja, la delantera.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"CREO",
+							"VENDO",
+							"VISTE",
+							"SIENTO"
+						],
+						"category": "Formas verbales que pertenecen a dos infinitivos",
+						"explanation": "CREO: crear/creer; VENDO: vender/vendar; VISTE: ver/vestir; SIENTO: sentir/sentar.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"NUDO",
+							"MAYO",
+							"PRECIO",
+							"CUENTO"
+						],
+						"category": "Forman otra palabra al anteponer DES-",
+						"explanation": "DESNUDO, DESMAYO, DESPRECIO, DESCUENTO.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"VENDO",
+							"PRECIO",
+							"BARATA",
+							"REMATE"
+						],
+						"apparentCategory": "Compraventa / comercio",
+						"whyRejected": "VENDO se necesita como forma de vender/vendar y PRECIO para DESPRECIO; además, PRECIO no es una oferta."
+					},
+					{
+						"words": [
+							"CREO",
+							"VENDO",
+							"SIENTO",
+							"CUENTO"
+						],
+						"apparentCategory": "Verbos en primera persona del singular",
+						"whyRejected": "VISTE no es primera persona del presente y quedaría sin grupo; CUENTO solo viene de contar, no de dos infinitivos."
+					},
+					{
+						"words": [
+							"VENTAJA",
+							"BARATA",
+							"VISTE",
+							"CREO"
+						],
+						"apparentCategory": "Anteponer DES- (desventaja, desbarata, desviste, descreo)",
+						"whyRejected": "También admiten DES-, pero cada una hace falta en su propio grupo; NUDO, MAYO, PRECIO y CUENTO no tienen otro grupo posible."
+					},
+					{
+						"words": [
+							"VENTAJA",
+							"DELANTERA",
+							"REMATE"
+						],
+						"apparentCategory": "Futbol / deportes",
+						"whyRejected": "Solo hay tres entradas claras y REMATE hace falta entre las ofertas."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "La regla DES- la cumplen también VENTAJA, BARATA, VISTE y CREO, pero la partición completa parece única. 'Llevar la ventaja' es natural, aunque también se dice 'llevar ventaja' sin artículo. BARATA como sustantivo de rebajas es de uso sobre todo mexicano."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Oportunidades para ahorrar en la tienda",
+						"solverCategory": "Ofertas y ventas a bajo precio",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Llevar la ___",
+						"solverCategory": "Llevar la ___",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Una sola forma, dos verbos distintos",
+						"solverCategory": "Formas verbales que pertenecen a dos infinitivos",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Agrega DES al inicio y forma otro sustantivo",
+						"solverCategory": "Forman otra palabra al anteponer DES-",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": null,
+			"judgeOutput": null,
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 100,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 100,
+					"categoryOriginality": 100,
+					"difficultyProgression": 100,
+					"vocabularyAccessibility": 100
+				},
+				"sources": {
+					"linguisticValidity": "heuristic",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "heuristic",
+					"categoryOriginality": "heuristic",
+					"difficultyProgression": "heuristic",
+					"vocabularyAccessibility": "heuristic"
+				},
+				"total": 100,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 4,
+				"outputTokens": 11949,
+				"cacheReadInputTokens": 5628,
+				"cacheCreationInputTokens": 24337
+			},
+			"costUsd": 0.434818,
+			"latencyMs": 102601
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1699,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1221
+					},
+					"costUsd": 0.044245,
+					"latencyMs": 16728,
+					"requestId": "e7689930-89f8-46de-b79a-5e845e20d312",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Las ves anunciadas y entras aunque no te haga falta nada."
+					},
+					{
+						"difficulty": "green",
+						"clue": "A todas les falta delante lo mismo que hace un taxi contigo."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Con tres letras por delante, cada una acaba hablando de otra cosa."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Pregúntales de qué infinitivo vienen y te darán dos respuestas."
+					}
+				],
+				"rejected": [
+					{
+						"difficulty": "green",
+						"clue": "A todas les falta delante lo mismo que hace un taxi contigo.",
+						"issues": [
+							"says \"delante\", which gives away the word \"Delantera\""
+						]
+					}
+				]
+			},
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 3,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 919,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1581
+					},
+					"costUsd": 0.031525,
+					"latencyMs": 9489,
+					"requestId": "da11daf5-74b8-4719-bb00-7d367dd1405d",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "green",
+						"clue": "A todas les falta un verbo, el que usa tu mamá con el suéter por si refresca."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 4,
+			"outputTokens": 2618,
+			"cacheReadInputTokens": 4894,
+			"cacheCreationInputTokens": 2802
+		},
+		"costUsd": 0.07577,
+		"latencyMs": 26217
+	}
+}
