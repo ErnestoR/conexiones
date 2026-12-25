@@ -1,0 +1,753 @@
+{
+	"id": 188,
+	"createdAt": "2026-12-25T01:07:33.170Z",
+	"runId": "2026-12-25T00-55-54Z-k53k",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "medium",
+			"promptVersion": "v1",
+			"promptSha256": "eb78f029761d6c9b3881969272cf71963edf23bd8ad74a70746b5cc1f7a1558e"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v2",
+			"promptSha256": "72f53423a80fa3f3d64e17d6adb317f3782619c694e935c7ca924d82bab77fc2"
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 87.3,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 76104,
+			"cacheReadInputTokens": 12125,
+			"cacheCreationInputTokens": 23201
+		},
+		"costUsd": 1.710145,
+		"latencyMs": 698871
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T00:55:54.240Z",
+			"finishedAt": "2026-12-25T01:07:19.709Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 64680,
+					"cacheReadInputTokens": 5456,
+					"cacheCreationInputTokens": 12995
+				},
+				"costUsd": 1.398659,
+				"latencyMs": 591581,
+				"requestId": "a7e2b873-3005-4e1f-9d47-aab1f7547fae",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "medium",
+				"words": [
+					"🐺",
+					"🎷",
+					"🦢",
+					"📖",
+					"🛁",
+					"🐢",
+					"🎫",
+					"🍊",
+					"🦩",
+					"🚬",
+					"🐆",
+					"🧰",
+					"🗳",
+					"🌶",
+					"🚪",
+					"🦖"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Nacen de un huevo",
+						"mechanic": "Categoría semántica a partir de lo que se ve",
+						"words": [
+							"🐢",
+							"🦖",
+							"🦩",
+							"🦢"
+						],
+						"explanation": "La tortuga, el tiranosaurio (o dinosaurio), el flamenco y el cisne salen de un huevo. El lobo y el leopardo son mamíferos, así que no entran."
+					},
+					{
+						"difficulty": "green",
+						"category": "Han sido mascotas de un Mundial",
+						"mechanic": "Conjunto cultural: mascotas de la Copa del Mundo",
+						"words": [
+							"🌶",
+							"🍊",
+							"🐺",
+							"🐆"
+						],
+						"explanation": "El chile es Pique (México 86); la naranja, Naranjito (España 82); el lobo, Zabivaka (Rusia 2018), y el leopardo, Zakumi (Sudáfrica 2010). Si viste un jaguar, también vale: es Zayu, de México en 2026."
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ electrónico/a",
+						"mechanic": "Nombres que completan una expresión común",
+						"words": [
+							"🚬",
+							"📖",
+							"🎫",
+							"🗳"
+						],
+						"explanation": "Cigarro electrónico, libro electrónico, boleto electrónico y urna electrónica. Si en la urna viste un voto, también funciona: voto electrónico."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Tienen llave, pero no la misma",
+						"mechanic": "Distintos significados de la palabra «llave»",
+						"words": [
+							"🚪",
+							"🛁",
+							"🎷",
+							"🧰"
+						],
+						"explanation": "Cada uno tiene un tipo de llave: la puerta, la que abre la cerradura; la tina, la del agua; el saxofón, las que se presionan para cambiar de nota, y la caja de herramientas, las de apretar tuercas."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Animales salvajes",
+						"words": [
+							"🐺",
+							"🐆",
+							"🦩",
+							"🐢"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro son animales salvajes, pero juntarlos deja incompletos dos grupos: el lobo y el leopardo son mascotas de Mundiales, y el flamenco y la tortuga nacen de un huevo."
+					},
+					{
+						"apparentCategory": "Animales de cuatro patas",
+						"words": [
+							"🐺",
+							"🐆",
+							"🐢"
+						],
+						"type": "near-miss",
+						"explanation": "Lobo, leopardo y tortuga andan en cuatro patas, pero falta el cuarto: el tiranosaurio, el cisne y el flamenco se paran en dos."
+					},
+					{
+						"apparentCategory": "Noche en un club de jazz",
+						"words": [
+							"🎷",
+							"🚬",
+							"🎫"
+						],
+						"type": "near-miss",
+						"explanation": "El saxofón, el cigarro y el boleto de entrada pintan la escena, pero no hay un cuarto elemento claro: ni copa ni micrófono."
+					},
+					{
+						"apparentCategory": "Protagonistas de cuentos y fábulas",
+						"words": [
+							"🐺",
+							"🦢",
+							"🐢"
+						],
+						"type": "near-miss",
+						"explanation": "El lobo de Caperucita, el cisne de El patito feo y la tortuga que le gana a la liebre forman un trío sin cuarto personaje. El libro tienta, pero va en otro grupo."
+					},
+					{
+						"apparentCategory": "Animales o mascotas de Mundiales",
+						"words": [
+							"🐺"
+						],
+						"type": "ambiguous",
+						"explanation": "El lobo encaja entre los animales y en los cuentos, pero su lugar es con las mascotas de los Mundiales."
+					},
+					{
+						"apparentCategory": "Animales de cuatro patas, fábulas o nacidos de un huevo",
+						"words": [
+							"🐢"
+						],
+						"type": "ambiguous",
+						"explanation": "La tortuga cabe con los animales de cuatro patas y con los de las fábulas, pero va con los que nacen de un huevo."
+					},
+					{
+						"apparentCategory": "Música o cosas con llave",
+						"words": [
+							"🎷"
+						],
+						"type": "ambiguous",
+						"explanation": "El saxofón sugiere música o una noche de jazz, pero aquí importan sus llaves."
+					},
+					{
+						"apparentCategory": "Cuentos o expresiones con «electrónico»",
+						"words": [
+							"📖"
+						],
+						"type": "ambiguous",
+						"explanation": "El libro parece acompañar al lobo, al cisne y a la tortuga de los cuentos, pero completa «libro electrónico»."
+					},
+					{
+						"apparentCategory": "Música o aves",
+						"words": [
+							"🦩"
+						],
+						"type": "ambiguous",
+						"explanation": "El flamenco también es un género musical y podría irse con el saxofón, pero aquí es el ave que nace de un huevo."
+					},
+					{
+						"apparentCategory": "Cosas del baño",
+						"words": [
+							"🛁"
+						],
+						"type": "reinterpretation",
+						"explanation": "La tina parece un objeto del baño, pero hay que pensar en su llave, la del agua, que no es la misma que la de la puerta."
+					},
+					{
+						"apparentCategory": "Cosas de comer",
+						"words": [
+							"🌶",
+							"🍊"
+						],
+						"type": "red-herring",
+						"explanation": "El chile y la naranja invitan a buscar más comida, pero no hay: los dos fueron mascotas de un Mundial."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.88,
+					"editorialNotes": "Hay seis animales en el tablero, pero solo cuatro nacen de un huevo; el lobo y el leopardo obligan a buscar qué los une con un chile y una naranja. El grupo verde funciona tanto si se ve un leopardo como si se ve un jaguar. El grupo azul usa expresiones de uso diario. El morado depende de los distintos significados de «llave» en México: la de la puerta, la del agua, la del instrumento y la herramienta. Una urna puede cerrarse con llave, pero sin ella el grupo azul se queda con tres. Solo se repiten dos pictogramas del mes: el chile y la naranja."
+				},
+				"labels": [
+					{
+						"glyph": "🐺",
+						"label": "lobo"
+					},
+					{
+						"glyph": "🎷",
+						"label": "saxofón"
+					},
+					{
+						"glyph": "🦢",
+						"label": "cisne"
+					},
+					{
+						"glyph": "📖",
+						"label": "libro"
+					},
+					{
+						"glyph": "🛁",
+						"label": "tina"
+					},
+					{
+						"glyph": "🐢",
+						"label": "tortuga"
+					},
+					{
+						"glyph": "🎫",
+						"label": "boleto"
+					},
+					{
+						"glyph": "🍊",
+						"label": "naranja"
+					},
+					{
+						"glyph": "🦩",
+						"label": "flamenco"
+					},
+					{
+						"glyph": "🚬",
+						"label": "cigarro"
+					},
+					{
+						"glyph": "🐆",
+						"label": "leopardo"
+					},
+					{
+						"glyph": "🧰",
+						"label": "herramientas"
+					},
+					{
+						"glyph": "🗳",
+						"label": "urna"
+					},
+					{
+						"glyph": "🌶",
+						"label": "chile"
+					},
+					{
+						"glyph": "🚪",
+						"label": "puerta"
+					},
+					{
+						"glyph": "🦖",
+						"label": "tiranosaurio"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:188:1",
+			"board": [
+				"📖",
+				"🍊",
+				"🌶",
+				"🐢",
+				"🎷",
+				"🦩",
+				"🗳",
+				"🎫",
+				"🚪",
+				"🦢",
+				"🛁",
+				"🐺",
+				"🧰",
+				"🚬",
+				"🦖",
+				"🐆"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 8712,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 766
+				},
+				"costUsd": 0.180787,
+				"latencyMs": 82043,
+				"requestId": "b2c79d70-56cf-40b8-b6d0-48536f58fe66",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🐢",
+							"🦩",
+							"🦢",
+							"🦖"
+						],
+						"category": "Animales que ponen huevos",
+						"explanation": "Tortuga, flamenco, cisne y tiranosaurio son ovíparos. Son los únicos cuatro del tablero; el lobo y el leopardo son mamíferos placentarios.",
+						"confidence": 0.85,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"📖",
+							"🗳",
+							"🎫",
+							"🚬"
+						],
+						"category": "Cosas que llevan papel",
+						"explanation": "El libro tiene hojas de papel, la urna recibe boletas de papel, el boleto es de papel y el cigarro va envuelto en papel.",
+						"confidence": 0.7,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🎷",
+							"🚪",
+							"🛁",
+							"🧰"
+						],
+						"category": "Cosas que tienen llave(s)",
+						"explanation": "Distintos sentidos de 'llave': las llaves del saxofón, la llave de la puerta, la llave del agua de la tina y las llaves (inglesa, etc.) de la caja de herramientas.",
+						"confidence": 0.85,
+						"estimatedDifficulty": "purple"
+					},
+					{
+						"words": [
+							"🍊",
+							"🌶",
+							"🐺",
+							"🐆"
+						],
+						"category": "Tienen piel (conexión tentativa)",
+						"explanation": "Grupo obtenido por eliminación. Naranja, chile, lobo y leopardo tienen piel, en sentido vegetal o animal. No encontré una regla más precisa.",
+						"confidence": 0.2,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.55,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"🐺",
+							"🐆",
+							"🦖"
+						],
+						"apparentCategory": "Grandes depredadores",
+						"whyRejected": "No hay un cuarto depredador claro, y el tiranosaurio hace falta entre los animales que ponen huevos."
+					},
+					{
+						"words": [
+							"🌶",
+							"🍊",
+							"🦩",
+							"🐆"
+						],
+						"apparentCategory": "Nombres con doble sentido (Chile, el color naranja, el baile flamenco, Jaguar)",
+						"whyRejected": "Depende de leer 🐆 como jaguar, y deja tortuga, cisne, lobo y dinosaurio sin una regla precisa."
+					},
+					{
+						"words": [
+							"🗳",
+							"🛁",
+							"🧰"
+						],
+						"apparentCategory": "Recipientes",
+						"whyRejected": "Falta un cuarto recipiente; la tina y la caja de herramientas encajan mejor con 'llave'."
+					},
+					{
+						"words": [
+							"📖",
+							"🎫",
+							"🚬",
+							"🚪"
+						],
+						"apparentCategory": "Cambian de significado al cambiar la vocal final (libra, boleta, cigarra, puerto)",
+						"whyRejected": "También funciona con naranja/naranjo, y deja la urna sin grupo y el grupo de las llaves con solo tres."
+					},
+					{
+						"words": [
+							"🦩",
+							"🦢",
+							"🐢"
+						],
+						"apparentCategory": "Animales de cuello largo",
+						"whyRejected": "La tortuga es dudosa y no hay un cuarto claro."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "🐆",
+						"reason": "Nombre ambiguo: leopardo, jaguar, guepardo o chita."
+					},
+					{
+						"word": "🍊",
+						"reason": "Nombre ambiguo: naranja o mandarina."
+					},
+					{
+						"word": "🗳",
+						"reason": "Puede leerse como urna, voto, boleta o casilla."
+					},
+					{
+						"word": "🛁",
+						"reason": "El nombre varía por región: tina, bañera o bañadera."
+					}
+				],
+				"unnaturalExpressions": [],
+				"invalidCategories": [
+					{
+						"words": [
+							"🍊",
+							"🌶",
+							"🐺",
+							"🐆"
+						],
+						"category": "Tienen piel",
+						"reason": "Regla demasiado amplia: también la cumplen otros animales del tablero, como el flamenco o el cisne. Es probable que la conexión prevista sea otra."
+					}
+				],
+				"notes": "Los grupos de huevos, llaves y papel son sólidos. El cuarto sale por eliminación: confío más en sus miembros que en su categoría. No encontré otra partición completa defendible."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Nacen de un huevo",
+						"solverCategory": "Animales que ponen huevos",
+						"solverConfidence": 0.85,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "___ electrónico/a",
+						"solverCategory": "Cosas que llevan papel",
+						"solverConfidence": 0.7,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Tienen llave, pero no la misma",
+						"solverCategory": "Cosas que tienen llave(s)",
+						"solverConfidence": 0.85,
+						"estimatedDifficulty": "purple"
+					},
+					{
+						"difficulty": "green",
+						"category": "Han sido mascotas de un Mundial",
+						"solverCategory": "Tienen piel (conexión tentativa)",
+						"solverConfidence": 0.2,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "invalid-category",
+						"difficulty": "green",
+						"words": [
+							"🍊",
+							"🌶",
+							"🐺",
+							"🐆"
+						],
+						"reason": "Tienen piel: Regla demasiado amplia: también la cumplen otros animales del tablero, como el flamenco o el cisne. Es probable que la conexión prevista sea otra."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "green",
+						"words": [
+							"🐆"
+						],
+						"reason": "Nombre ambiguo: leopardo, jaguar, guepardo o chita."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "green",
+						"words": [
+							"🍊"
+						],
+						"reason": "Nombre ambiguo: naranja o mandarina."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "blue",
+						"words": [
+							"🗳"
+						],
+						"reason": "Puede leerse como urna, voto, boleta o casilla."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"🛁"
+						],
+						"reason": "El nombre varía por región: tina, bañera o bañadera."
+					}
+				],
+				"solverConfidence": 0.55,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1359,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 7887
+				},
+				"costUsd": 0.090718,
+				"latencyMs": 11787,
+				"requestId": "ea0bf3fd-773d-45ff-98c4-7552c3f0ae71",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 92,
+					"solutionUniqueness": 93,
+					"misdirectionQuality": 72,
+					"categoryOriginality": 88,
+					"difficultyProgression": 77,
+					"vocabularyAccessibility": 90
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "All four groups are valid and the partition is unique. The blind solver recovered all 16 placements and found no other defensible partition. Keep all four groups.\n\n- Yellow «Nacen de un huevo»: clean and accessible. Exactly four of the six animals qualify, which makes good use of 🐺 and 🐆 as decoys.\n- Green «Han sido mascotas de un Mundial»: factually correct (Pique 1986, Naranjito 1982, Zabivaka 2018, Zakumi 2010, and Zayu 2026 if 🐆 is read as a jaguar). It is culturally strong for Mexico. The solver's «Tienen piel» was a guess by elimination, not a flaw in the intended category. The main weakness is progression: the solver never found the connection, so green probably plays harder than blue. If you revise, consider swapping the green and blue difficulties.\n- Blue «___ electrónico/a»: cigarro, libro, boleto and urna all give everyday expressions. The solver reached the same four through «Cosas que llevan papel», which confirms the grouping but lets players solve it without the expression. 🗳 works as either urna or voto. Replacing one paper item would make the expression matter more, but this is optional.\n- Purple «Tienen llave, pero no la misma»: the best group, with four distinct and familiar senses of «llave», obvious once seen. The label \"herramientas\" for 🧰 would be more accurate as \"caja de herramientas\" if the length limit allows; \"herramientas\" is acceptable.\n\nMisdirection is adequate but not strong. The declared false group «Animales salvajes» (🐺, 🐆, 🦩, 🐢) is loose, because 🦢 and 🦖 can also be read as wild animals. The trios «Noche en un club de jazz» and «Protagonistas de cuentos y fábulas» are plausible but mild. Most interference sits between yellow and green, while blue and purple have little pulling on them. If you revise, add one sharper decoy that crosses into blue or purple, and check that it does not create a second solution."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 92,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 72,
+					"categoryOriginality": 88,
+					"difficultyProgression": 77,
+					"vocabularyAccessibility": 90
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 87.3,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 74751,
+				"cacheReadInputTokens": 9678,
+				"cacheCreationInputTokens": 21648
+			},
+			"costUsd": 1.670164,
+			"latencyMs": 685411
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1353,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1553
+					},
+					"costUsd": 0.039981,
+					"latencyMs": 13460,
+					"requestId": "4d096860-4275-4656-8f18-7a1a976b110a",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Antes de dar su primer paso, todos tuvieron que romper algo."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Cada uno tuvo su mes de fama, entre goles y estadios llenos."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Con una misma palabra detrás, todos se modernizan y dejan el papel."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Tienen algo que se llama igual, pero en uno abre y en otro hace música."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1353,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1553
+		},
+		"costUsd": 0.039981,
+		"latencyMs": 13460
+	}
+}
