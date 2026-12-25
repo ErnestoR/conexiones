@@ -1,0 +1,669 @@
+{
+	"id": 199,
+	"createdAt": "2026-12-25T06:40:17.109Z",
+	"runId": "2026-12-25T06-38-00Z-0aae",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "on-uncertainty",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 88.8,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 16234,
+			"cacheReadInputTokens": 10243,
+			"cacheCreationInputTokens": 31327
+		},
+		"costUsd": 0.577377,
+		"latencyMs": 136986
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T06:38:00.069Z",
+			"finishedAt": "2026-12-25T06:39:59.252Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 11076,
+					"cacheReadInputTokens": 3574,
+					"cacheCreationInputTokens": 23542
+				},
+				"costUsd": 0.410579,
+				"latencyMs": 92746,
+				"requestId": "7ac51d9d-35b3-4b0d-9f8f-36d3680dbb63",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Arquitecto",
+					"Estanque",
+					"Galeno",
+					"Puesto",
+					"Narciso",
+					"Marchante",
+					"Riachuelo",
+					"Arroyo",
+					"Orquídea",
+					"Cenote",
+					"Regateo",
+					"Mecenas",
+					"Pilón",
+					"Benjamín",
+					"Manantial",
+					"Abuelito"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Cuerpos de agua",
+						"mechanic": "Conexión semántica con un quinto candidato que pertenece a otro grupo",
+						"words": [
+							"Arroyo",
+							"Estanque",
+							"Cenote",
+							"Manantial"
+						],
+						"explanation": "Los cuatro son lugares donde corre, brota o se junta el agua. Riachuelo también cabría, pero hace falta en otro grupo."
+					},
+					{
+						"difficulty": "green",
+						"category": "En el tianguis",
+						"mechanic": "Contexto cultural mexicano",
+						"words": [
+							"Marchante",
+							"Pilón",
+							"Puesto",
+							"Regateo"
+						],
+						"explanation": "En el tianguis, el marchante atiende su puesto, acepta el regateo y, si anda de buenas, te da tu pilón: un poquito extra sin costo."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Nombres propios que hoy describen a un tipo de persona",
+						"mechanic": "Significado secundario: nombres propios convertidos en sustantivos comunes",
+						"words": [
+							"Benjamín",
+							"Galeno",
+							"Mecenas",
+							"Narciso"
+						],
+						"explanation": "Un benjamín es el hijo menor; un galeno, un médico; un mecenas, quien patrocina a los artistas; y un narciso, alguien enamorado de sí mismo. Los cuatro vienen del nombre de un personaje."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Tienen las cinco vocales, una sola vez cada una",
+						"mechanic": "Patrón ortográfico: A, E, I, O y U sin repetir ninguna",
+						"words": [
+							"Abuelito",
+							"Arquitecto",
+							"Orquídea",
+							"Riachuelo"
+						],
+						"explanation": "AbUElItO, ArqUItEctO, OrqUÍdEA y rIAchUElO usan A, E, I, O y U exactamente una vez. No importa qué significan, sino cómo se escriben."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Corrientes y depósitos de agua",
+						"words": [
+							"Riachuelo",
+							"Arroyo",
+							"Manantial",
+							"Estanque"
+						],
+						"type": "false-group",
+						"explanation": "Los cuatro son cuerpos de agua, pero al elegirlos Cenote se queda sin grupo y falta una palabra con las cinco vocales."
+					},
+					{
+						"apparentCategory": "Personas, según su papel u ocupación",
+						"words": [
+							"Abuelito",
+							"Arquitecto",
+							"Marchante",
+							"Mecenas"
+						],
+						"type": "false-group",
+						"explanation": "Todos nombran personas, pero vienen de tres grupos distintos y juntarlos impide completar el tablero."
+					},
+					{
+						"apparentCategory": "Oficios y profesiones",
+						"words": [
+							"Arquitecto",
+							"Galeno",
+							"Marchante"
+						],
+						"type": "near-miss",
+						"explanation": "Un arquitecto, un médico y un comerciante sugieren profesiones, pero no hay una cuarta: cada uno pertenece a un grupo distinto."
+					},
+					{
+						"apparentCategory": "En un jardín elegante",
+						"words": [
+							"Orquídea",
+							"Narciso",
+							"Estanque"
+						],
+						"type": "near-miss",
+						"explanation": "Dos flores y un estanque pintan un jardín, pero falta el cuarto elemento y cada palabra va en un grupo diferente."
+					},
+					{
+						"apparentCategory": "En el mundo del arte",
+						"words": [
+							"Mecenas",
+							"Marchante",
+							"Arquitecto"
+						],
+						"type": "near-miss",
+						"explanation": "El mecenas patrocina, el marchante vende obras y el arquitecto crea, pero no hay una cuarta figura del arte."
+					},
+					{
+						"apparentCategory": "Cuerpos de agua o palabras con las cinco vocales",
+						"words": [
+							"Riachuelo"
+						],
+						"type": "ambiguous",
+						"explanation": "Por su significado va con Arroyo; por su ortografía completa el grupo de las cinco vocales."
+					},
+					{
+						"apparentCategory": "Flores, mitología griega o tipos de persona",
+						"words": [
+							"Narciso"
+						],
+						"type": "ambiguous",
+						"explanation": "Es una flor que invita a buscar a Orquídea, un personaje mitológico y también una persona vanidosa."
+					},
+					{
+						"apparentCategory": "Comercio de arte, oficios o tianguis",
+						"words": [
+							"Marchante"
+						],
+						"type": "ambiguous",
+						"explanation": "Puede ser quien vende obras de arte, pero en México es también el trato común entre vendedor y cliente del tianguis."
+					},
+					{
+						"apparentCategory": "Familia o nombres propios",
+						"words": [
+							"Benjamín"
+						],
+						"type": "ambiguous",
+						"explanation": "Como hijo menor parece pareja familiar de Abuelito, pero lo que cuenta es que su nombre propio se volvió sustantivo común."
+					},
+					{
+						"apparentCategory": "Empleo o tianguis",
+						"words": [
+							"Puesto"
+						],
+						"type": "ambiguous",
+						"explanation": "Junto a Arquitecto sugiere un cargo laboral, pero aquí es el local del vendedor."
+					},
+					{
+						"apparentCategory": "Fuentes de agua o tianguis",
+						"words": [
+							"Pilón"
+						],
+						"type": "ambiguous",
+						"explanation": "También es la pila donde cae el agua de una fuente, lo que lo acerca a Estanque; aquí es el extra que regala el vendedor."
+					},
+					{
+						"apparentCategory": "Profesiones",
+						"words": [
+							"Arquitecto"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece una profesión, pero hay que dejar de pensar en la persona y fijarse en las vocales de la palabra."
+					},
+					{
+						"apparentCategory": "Flores",
+						"words": [
+							"Orquídea"
+						],
+						"type": "reinterpretation",
+						"explanation": "Invita a buscar flores, pero su lugar depende de sus letras: contiene las cinco vocales sin repetir."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "El tablero tiene cinco cuerpos de agua para cuatro lugares. La duda se resuelve sin excepciones: solo Abuelito, Arquitecto, Orquídea y Riachuelo contienen las cinco vocales, así que Riachuelo no puede quedarse en el grupo amarillo. Se revisaron las vocales de las otras doce palabras y ninguna cumple la regla. Hay siete palabras que nombran personas, repartidas en tres grupos, lo que provoca intentos falsos con oficios, arte y familia. Marchante y Arquitecto no pueden entrar al grupo azul porque no provienen de nombres propios. El vocabulario es de uso común; Galeno y Mecenas son las palabras más cultas, pero aparecen con frecuencia en la prensa. No se identificó otra partición completa defendible."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:199:1",
+			"board": [
+				"Mecenas",
+				"Arquitecto",
+				"Arroyo",
+				"Cenote",
+				"Narciso",
+				"Abuelito",
+				"Regateo",
+				"Pilón",
+				"Riachuelo",
+				"Galeno",
+				"Benjamín",
+				"Manantial",
+				"Estanque",
+				"Orquídea",
+				"Puesto",
+				"Marchante"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1996,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 754
+				},
+				"costUsd": 0.046371,
+				"latencyMs": 14935,
+				"requestId": "32814c2f-61f7-4177-a7d8-fc45d8c3d4c0",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"REGATEO",
+							"PILÓN",
+							"PUESTO",
+							"MARCHANTE"
+						],
+						"category": "En el mercado o tianguis",
+						"explanation": "Elementos típicos de la compra en un mercado mexicano: el regateo del precio, el pilón (lo que se da de más), el puesto y el marchante.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"ARROYO",
+							"CENOTE",
+							"MANANTIAL",
+							"ESTANQUE"
+						],
+						"category": "Cuerpos de agua",
+						"explanation": "Todos son cuerpos o fuentes de agua dulce. RIACHUELO también cabría, pero se necesita en el grupo de las cinco vocales.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"MECENAS",
+							"NARCISO",
+							"GALENO",
+							"BENJAMÍN"
+						],
+						"category": "Nombres propios convertidos en sustantivos comunes (epónimos)",
+						"explanation": "Mecenas (protector de las artes), Narciso (persona vanidosa), Galeno (médico) y Benjamín (hijo menor) provienen de personajes históricos, mitológicos o bíblicos.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"ARQUITECTO",
+							"ABUELITO",
+							"RIACHUELO",
+							"ORQUÍDEA"
+						],
+						"category": "Palabras con las cinco vocales, una vez cada una",
+						"explanation": "ArqUItEctO, AbUElItO, rIAchUElO y OrqUÍdEA contienen a, e, i, o, u sin repetir ninguna.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"ARROYO",
+							"RIACHUELO",
+							"CENOTE",
+							"MANANTIAL",
+							"ESTANQUE"
+						],
+						"apparentCategory": "Cuerpos de agua",
+						"whyRejected": "Son cinco candidatos; RIACHUELO es el único con las cinco vocales y hace falta para completar ese grupo."
+					},
+					{
+						"words": [
+							"NARCISO",
+							"ORQUÍDEA"
+						],
+						"apparentCategory": "Flores",
+						"whyRejected": "Solo hay dos flores en el tablero; NARCISO es epónimo y ORQUÍDEA es pentavocálica."
+					},
+					{
+						"words": [
+							"ABUELITO",
+							"BENJAMÍN"
+						],
+						"apparentCategory": "Miembros de la familia",
+						"whyRejected": "Solo hay dos entradas; no se llega a cuatro."
+					},
+					{
+						"words": [
+							"ARQUITECTO",
+							"GALENO",
+							"MARCHANTE",
+							"MECENAS"
+						],
+						"apparentCategory": "Profesiones u ocupaciones",
+						"whyRejected": "MECENAS no es propiamente una profesión, y al usar este grupo quedan incompletos los de mercado, epónimos y cinco vocales."
+					},
+					{
+						"words": [
+							"PILÓN",
+							"ESTANQUE"
+						],
+						"apparentCategory": "Depósitos de agua",
+						"whyRejected": "PILÓN puede ser una pila de agua, pero se necesita en el grupo del mercado."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "GALENO",
+						"reason": "Sinónimo culto o periodístico de médico; conocido por adultos educados, pero poco coloquial."
+					},
+					{
+						"word": "PILÓN",
+						"reason": "El sentido de «lo que se da de más» es sobre todo mexicano; en otros países se dice ñapa, yapa o vendaje."
+					},
+					{
+						"word": "MARCHANTE",
+						"reason": "El uso para vendedor o cliente del mercado es principalmente mexicano y de algunas zonas de Latinoamérica."
+					}
+				],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Solución única: solo cuatro entradas tienen las cinco vocales, y eso resuelve el quinto candidato de agua (RIACHUELO). El tablero está bien construido y tiene un sesgo mexicano en el grupo del mercado."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "green",
+						"category": "En el tianguis",
+						"solverCategory": "En el mercado o tianguis",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Cuerpos de agua",
+						"solverCategory": "Cuerpos de agua",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Nombres propios que hoy describen a un tipo de persona",
+						"solverCategory": "Nombres propios convertidos en sustantivos comunes (epónimos)",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Tienen las cinco vocales, una sola vez cada una",
+						"solverCategory": "Palabras con las cinco vocales, una vez cada una",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "obscure-word",
+						"difficulty": "blue",
+						"words": [
+							"GALENO"
+						],
+						"reason": "Sinónimo culto o periodístico de médico; conocido por adultos educados, pero poco coloquial."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "green",
+						"words": [
+							"PILÓN"
+						],
+						"reason": "El sentido de «lo que se da de más» es sobre todo mexicano; en otros países se dice ñapa, yapa o vendaje."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "green",
+						"words": [
+							"MARCHANTE"
+						],
+						"reason": "El uso para vendedor o cliente del mercado es principalmente mexicano y de algunas zonas de Latinoamérica."
+					}
+				],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1275,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 5695
+				},
+				"costUsd": 0.071502,
+				"latencyMs": 11449,
+				"requestId": "9d12f565-71dc-4140-b1f9-e31c7d62a85d",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 96,
+					"solutionUniqueness": 97,
+					"misdirectionQuality": 80,
+					"categoryOriginality": 78,
+					"difficultyProgression": 82,
+					"vocabularyAccessibility": 89
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Strong, fair board; all four groups can be kept.\n\nValidity: \"Abuelito\", \"Arquitecto\", \"Orquídea\" and \"Riachuelo\" each contain the five vowels exactly once, and none of the other twelve entries does. \"Benjamín\", \"Galeno\", \"Mecenas\" and \"Narciso\" are all genuine proper names turned into common nouns.\n\nUniqueness: \"Riachuelo\" is the only real overlap. The vowel rule forces it into purple, so the water group resolves to \"Arroyo\", \"Cenote\", \"Estanque\" and \"Manantial\". No other complete partition is defensible.\n\nMisdirection: the best decoys are the five-candidate water set and the seven person words spread over three groups. \"Arquitecto\", \"Galeno\", \"Marchante\" and \"Mecenas\" also work as a loose false group of occupations or roles, so the claim that the professions trio has no fourth candidate is slightly understated. The flower decoy is thin, with only \"Orquídea\" and \"Narciso\", and \"Estanque\" is a stretch as its third member. The green group has little real interference: \"Puesto\", \"Regateo\" and \"Pilón\" point quickly to the market.\n\nDifficulty: the blind solver found all four groups with high confidence, so this sits at the softer end of hard. The five-vowel pattern is also a familiar wordplay device in Spanish.\n\nOptional improvements, not required:\n1. Swap one green entry for a market word that also fits the water, person or flower decoys, to increase interference there.\n2. If you change any entry, recheck that no word outside purple contains all five vowels once each.\n\nVocabulary: \"Pilón\" and \"Marchante\" are used in a mainly Mexican sense, which suits the register and is signalled by the \"En el tianguis\" category. \"Galeno\" is somewhat literary but known to educated adults."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 96,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 80,
+					"categoryOriginality": 78,
+					"difficultyProgression": 82,
+					"vocabularyAccessibility": 89
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 88.8,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 14347,
+				"cacheReadInputTokens": 7796,
+				"cacheCreationInputTokens": 29991
+			},
+			"costUsd": 0.528452,
+			"latencyMs": 119130
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1887,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1336
+					},
+					"costUsd": 0.048925,
+					"latencyMs": 17856,
+					"requestId": "8b0664fb-c501-4dd3-ad74-7fb831db290d",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "En un día de calor, dan ganas de meter ahí los pies."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Agarra tu bolsa del mandado y los irás encontrando entre la fruta y los gritos."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "A mucha gente se le dice así por culpa de alguien que así se llamaba."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Deletréalas: ahí está, completo y sin repetir, lo primero que aprendiste a leer."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1887,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1336
+		},
+		"costUsd": 0.048925,
+		"latencyMs": 17856
+	}
+}
