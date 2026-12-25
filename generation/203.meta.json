@@ -1,0 +1,898 @@
+{
+	"id": 203,
+	"createdAt": "2026-12-25T06:56:11.405Z",
+	"runId": "2026-12-25T06-53-18Z-n4yp",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v2",
+			"clues": "v2"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "hard",
+			"promptVersion": "v1",
+			"promptSha256": "f53ea8607e42d8f2852690bc044f3e03ed373d92d1cec9e936961899d188676d"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": {
+			"text": "New Year's Eve and New Year's Day as they are lived in Mexico: the countdown, midnight rituals and superstitions, resolutions, the dinner and the toast, parties, the calendar and the passing of time, and the songs and sayings that see the old year out.",
+			"theme": "ano-nuevo",
+			"promptVersion": "v1",
+			"promptSha256": "89e2e62e7fa1550d5d1eb290d902642c0bef008808934f7358f926ab76ba84be"
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 25,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 20,
+				"categoryOriginality": 15,
+				"difficultyProgression": 10,
+				"vocabularyAccessibility": 10
+			},
+			"misdirection": {
+				"nearMiss": 2,
+				"falseGroup": 1,
+				"ambiguous": 4,
+				"reinterpretation": 1,
+				"crossGroup": 2
+			},
+			"acceptance": {
+				"minTotal": 70,
+				"minPerDimension": {
+					"linguisticValidity": 60,
+					"solutionUniqueness": 50
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones"
+	},
+	"summary": {
+		"attemptsUsed": 2,
+		"acceptedAttempt": 2,
+		"finalScore": 87.8,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 10,
+			"outputTokens": 20646,
+			"cacheReadInputTokens": 15557,
+			"cacheCreationInputTokens": 61711
+		},
+		"costUsd": 0.90976,
+		"latencyMs": 173096
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-25T06:53:18.168Z",
+			"finishedAt": "2026-12-25T06:55:09.748Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 12978,
+					"cacheReadInputTokens": 4444,
+					"cacheCreationInputTokens": 24982
+				},
+				"costUsd": 0.460313,
+				"latencyMs": 111515,
+				"requestId": "3682b609-b9ff-4221-ba79-9063e2890466",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Abril",
+					"Pasa",
+					"Julio",
+					"Pancita",
+					"Corre",
+					"Domingo",
+					"Vuelve a la vida",
+					"Septiembre",
+					"Próspero",
+					"Chilaquiles",
+					"Junio",
+					"Vuela",
+					"Birria",
+					"Noviembre",
+					"Dirá",
+					"Silvestre"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Platillos con fama de curar la cruda",
+						"mechanic": "Conexión semántica y cultural, con dos nombres que se disfrazan de otra cosa",
+						"words": [
+							"Chilaquiles",
+							"Birria",
+							"Pancita",
+							"Vuelve a la vida"
+						],
+						"explanation": "Son los platillos que muchos buscan el 1 de enero para reponerse del brindis. La pancita es el caldo que en otras regiones se llama menudo, y el vuelve a la vida es un coctel de mariscos."
+					},
+					{
+						"difficulty": "green",
+						"category": "Meses de treinta días",
+						"mechanic": "Conjunto exacto del calendario",
+						"words": [
+							"Abril",
+							"Junio",
+							"Septiembre",
+							"Noviembre"
+						],
+						"explanation": "Son los únicos cuatro meses del año con treinta días, los mismos de la rima que aprendemos de niños. Julio también es un mes, pero tiene treinta y uno."
+					},
+					{
+						"difficulty": "blue",
+						"category": "El tiempo ___",
+						"mechanic": "Completar una frase hecha; verbos que parecen órdenes o un alimento",
+						"words": [
+							"Vuela",
+							"Pasa",
+							"Corre",
+							"Dirá"
+						],
+						"explanation": "El tiempo vuela, el tiempo pasa, el tiempo corre y el tiempo dirá: frases que se oyen cuando se va otro año."
+					},
+					{
+						"difficulty": "purple",
+						"category": "También son nombres de hombre",
+						"mechanic": "Reinterpretación: un mes, un día y dos adjetivos se leen como nombres propios",
+						"words": [
+							"Próspero",
+							"Silvestre",
+							"Julio",
+							"Domingo"
+						],
+						"explanation": "Próspero parece salido de «próspero año nuevo» y Silvestre parece hablar de flores del campo, pero los cuatro son nombres de hombre. San Silvestre, además, se celebra el 31 de diciembre."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Meses del año",
+						"words": [
+							"Abril",
+							"Junio",
+							"Julio",
+							"Septiembre"
+						],
+						"type": "false-group",
+						"explanation": "Hay cinco meses en el tablero, así que cuatro de ellos no bastan para decidir. Si entra Julio, queda fuera un mes de treinta días que no cabe en ningún otro grupo, y los nombres de hombre se quedan con tres."
+					},
+					{
+						"apparentCategory": "Cosas que se comen",
+						"words": [
+							"Chilaquiles",
+							"Birria",
+							"Pancita",
+							"Pasa"
+						],
+						"type": "false-group",
+						"explanation": "La pasa es una uva seca, pero no es un platillo para la cruda. Si se elige aquí, Vuelve a la vida se queda sin grupo y a «El tiempo ___» le falta una palabra."
+					},
+					{
+						"apparentCategory": "Nombres de persona sacados del calendario",
+						"words": [
+							"Abril",
+							"Julio",
+							"Domingo"
+						],
+						"type": "near-miss",
+						"explanation": "Los tres son nombres de persona y están en el calendario, pero no hay un cuarto. Abril es nombre de mujer y hace falta para completar los meses de treinta días."
+					},
+					{
+						"apparentCategory": "Verbos de movimiento",
+						"words": [
+							"Corre",
+							"Vuela",
+							"Pasa"
+						],
+						"type": "near-miss",
+						"explanation": "El cuarto parece ser Vuelve a la vida, que empieza con un verbo de movimiento, pero es un coctel de mariscos. El cuarto verdadero es Dirá, que no indica movimiento."
+					},
+					{
+						"apparentCategory": "Propósitos para ponerse en forma",
+						"words": [
+							"Pancita",
+							"Corre",
+							"Vuelve a la vida"
+						],
+						"type": "red-herring",
+						"explanation": "Bajar la pancita, salir a correr y volver a la vida suenan a la lista de enero, pero dos son platillos y Corre completa una frase sobre el tiempo."
+					},
+					{
+						"apparentCategory": "Mes o nombre de hombre",
+						"words": [
+							"Julio"
+						],
+						"type": "ambiguous",
+						"explanation": "Se lee primero como mes, pero tiene treinta y un días. Solo cabe entre los nombres de hombre."
+					},
+					{
+						"apparentCategory": "Mes o nombre de mujer",
+						"words": [
+							"Abril"
+						],
+						"type": "ambiguous",
+						"explanation": "Podría acompañar a Julio y Domingo como nombre, pero es de mujer y el grupo pide nombres de hombre."
+					},
+					{
+						"apparentCategory": "Fruta seca, invitación a entrar o verbo",
+						"words": [
+							"Pasa"
+						],
+						"type": "ambiguous",
+						"explanation": "Junto a la comida parece una uva pasa y en la puerta es una invitación. Aquí es lo que hace el tiempo."
+					},
+					{
+						"apparentCategory": "Día de la semana, parte del calendario o nombre",
+						"words": [
+							"Domingo"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece ir con los meses por ser parte del calendario, pero es un día. Encaja como nombre de hombre."
+					},
+					{
+						"apparentCategory": "Parte del cuerpo o platillo",
+						"words": [
+							"Pancita"
+						],
+						"type": "ambiguous",
+						"explanation": "Sugiere lo que crece con tanta cena, pero aquí es el caldo que se sirve bien caliente."
+					},
+					{
+						"apparentCategory": "Deseo de Año Nuevo",
+						"words": [
+							"Próspero"
+						],
+						"type": "reinterpretation",
+						"explanation": "El tema invita a leerlo como el adjetivo de «próspero año nuevo». Hay que releerlo como nombre propio."
+					},
+					{
+						"apparentCategory": "Frase de ánimo para empezar el año",
+						"words": [
+							"Vuelve a la vida"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece una orden o un buen deseo, pero es el nombre de un coctel de mariscos."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "Se probó cada palabra contra las cuatro categorías. Los meses de treinta días son un conjunto cerrado de cuatro, así que Abril, Junio, Septiembre y Noviembre quedan fijos y Julio debe salir. Chilaquiles, Birria, Pancita y Vuelve a la vida son los únicos platillos; Pasa es un ingrediente y completa «El tiempo pasa». Dirá solo funciona en «El tiempo dirá» y sirve de ancla para el grupo azul. Próspero, Silvestre, Julio y Domingo son los únicos nombres de hombre; Abril es nombre de mujer. No se encontró ningún intercambio de dos palabras que conserve ambos grupos. Se reutilizan solo dos palabras de juegos anteriores: Julio y Domingo. El punto más delicado es Pancita, nombre usual en el centro del país de lo que en otras regiones se llama menudo; la explicación lo aclara."
+				}
+			},
+			"validation": {
+				"ok": false,
+				"issues": [
+					{
+						"code": "text-too-long",
+						"difficulty": "yellow",
+						"words": [
+							"Vuelve a la vida"
+						],
+						"message": "\"Vuelve a la vida\" (yellow) stacks into too many lines for its tile on a small phone. Use an entry of fewer or shorter words."
+					}
+				]
+			},
+			"boardSeed": null,
+			"board": null,
+			"solver": null,
+			"solverOutput": null,
+			"reconciliation": null,
+			"judge": null,
+			"judgeOutput": null,
+			"score": null,
+			"decision": "rejected-structural",
+			"rejectionReasons": [
+				"[text-too-long] \"Vuelve a la vida\" (yellow) stacks into too many lines for its tile on a small phone. Use an entry of fewer or shorter words."
+			],
+			"feedback": "Your previous puzzle failed deterministic validation and was rejected before any editorial review. Fix every problem below.\n\n- [text-too-long] \"Vuelve a la vida\" (yellow) stacks into too many lines for its tile on a small phone. Use an entry of fewer or shorter words.\n\nReturn the complete revised puzzle (all 16 entries, four groups, misdirections and validation), not a diff.",
+			"usage": {
+				"inputTokens": 2,
+				"outputTokens": 12978,
+				"cacheReadInputTokens": 4444,
+				"cacheCreationInputTokens": 24982
+			},
+			"costUsd": 0.460313,
+			"latencyMs": 111515
+		},
+		{
+			"attempt": 2,
+			"startedAt": "2026-12-25T06:55:09.774Z",
+			"finishedAt": "2026-12-25T06:56:01.615Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "6ef39552b342df596787769d21cf3bc29df0d8447d60a45222aecd7c76e464aa",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 3,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 3957,
+					"cacheReadInputTokens": 4444,
+					"cacheCreationInputTokens": 28027
+				},
+				"costUsd": 0.304253,
+				"latencyMs": 29610,
+				"requestId": "0ec37554-bc1f-48d9-975c-2fc5b8c5c42f",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "hard",
+				"words": [
+					"Abril",
+					"Pasa",
+					"Julio",
+					"Pancita",
+					"Corre",
+					"Domingo",
+					"Barbacoa",
+					"Septiembre",
+					"Próspero",
+					"Chilaquiles",
+					"Junio",
+					"Vuela",
+					"Birria",
+					"Noviembre",
+					"Dirá",
+					"Silvestre"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Platillos con fama de curar la cruda",
+						"mechanic": "Conexión semántica y cultural, con un platillo que se disfraza de parte del cuerpo",
+						"words": [
+							"Chilaquiles",
+							"Birria",
+							"Pancita",
+							"Barbacoa"
+						],
+						"explanation": "Son los platillos que muchos buscan el 1 de enero para reponerse del brindis. La pancita es el caldo que en otras regiones se llama menudo, y la barbacoa se acompaña con su consomé bien caliente."
+					},
+					{
+						"difficulty": "green",
+						"category": "Meses de treinta días",
+						"mechanic": "Conjunto exacto del calendario",
+						"words": [
+							"Abril",
+							"Junio",
+							"Septiembre",
+							"Noviembre"
+						],
+						"explanation": "Son los únicos cuatro meses del año con treinta días, los mismos de la rima que aprendemos de niños. Julio también es un mes, pero tiene treinta y uno."
+					},
+					{
+						"difficulty": "blue",
+						"category": "El tiempo ___",
+						"mechanic": "Completar una frase hecha con verbos que, sueltos, parecen órdenes o un alimento",
+						"words": [
+							"Vuela",
+							"Pasa",
+							"Corre",
+							"Dirá"
+						],
+						"explanation": "El tiempo vuela, el tiempo pasa, el tiempo corre y el tiempo dirá: frases que se oyen cuando se va otro año."
+					},
+					{
+						"difficulty": "purple",
+						"category": "También son nombres de hombre",
+						"mechanic": "Reinterpretación: un mes, un día y dos adjetivos se leen como nombres propios",
+						"words": [
+							"Próspero",
+							"Silvestre",
+							"Julio",
+							"Domingo"
+						],
+						"explanation": "Próspero parece salido de «próspero año nuevo» y Silvestre parece hablar de flores del campo, pero los cuatro son nombres de hombre. San Silvestre, además, se celebra el 31 de diciembre."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Meses del año",
+						"words": [
+							"Abril",
+							"Junio",
+							"Julio",
+							"Septiembre"
+						],
+						"type": "false-group",
+						"explanation": "Hay cinco meses en el tablero, así que ser mes no basta para decidir. Si entra Julio, queda fuera un mes de treinta días que no cabe en ningún otro grupo, y los nombres de hombre se quedan con tres."
+					},
+					{
+						"apparentCategory": "Cosas que se comen",
+						"words": [
+							"Chilaquiles",
+							"Birria",
+							"Pancita",
+							"Pasa"
+						],
+						"type": "false-group",
+						"explanation": "La pasa es una uva seca, pero no es un platillo para la cruda. Si se elige aquí, Barbacoa se queda sin grupo y a «El tiempo ___» le falta una palabra."
+					},
+					{
+						"apparentCategory": "Nombres de persona sacados del calendario",
+						"words": [
+							"Abril",
+							"Julio",
+							"Domingo"
+						],
+						"type": "near-miss",
+						"explanation": "Los tres son nombres de persona y también un mes o un día, pero no hay un cuarto. Abril es nombre de mujer y hace falta para completar los meses de treinta días."
+					},
+					{
+						"apparentCategory": "Verbos de movimiento",
+						"words": [
+							"Corre",
+							"Vuela",
+							"Pasa"
+						],
+						"type": "near-miss",
+						"explanation": "Los tres indican movimiento, pero no hay un cuarto verbo de ese tipo. El que completa el grupo es Dirá, y solo se entiende al pensar en el tiempo."
+					},
+					{
+						"apparentCategory": "Antojo de fin de semana",
+						"words": [
+							"Domingo",
+							"Barbacoa",
+							"Pancita",
+							"Birria"
+						],
+						"type": "red-herring",
+						"explanation": "La barbacoa, la pancita y la birria son clásicos del domingo por la mañana, pero Domingo no es un platillo: es el día que también sirve de nombre de hombre."
+					},
+					{
+						"apparentCategory": "Mes o nombre de hombre",
+						"words": [
+							"Julio"
+						],
+						"type": "ambiguous",
+						"explanation": "Se lee primero como mes, pero tiene treinta y un días. Solo cabe entre los nombres de hombre."
+					},
+					{
+						"apparentCategory": "Mes o nombre de mujer",
+						"words": [
+							"Abril"
+						],
+						"type": "ambiguous",
+						"explanation": "Podría acompañar a Julio y Domingo como nombre, pero es de mujer y el grupo pide nombres de hombre."
+					},
+					{
+						"apparentCategory": "Fruta seca, invitación a entrar o verbo",
+						"words": [
+							"Pasa"
+						],
+						"type": "ambiguous",
+						"explanation": "Junto a la comida parece una uva pasa y en la puerta es una invitación. Aquí es lo que hace el tiempo."
+					},
+					{
+						"apparentCategory": "Día de la semana o nombre de hombre",
+						"words": [
+							"Domingo"
+						],
+						"type": "ambiguous",
+						"explanation": "Parece ir con los meses por ser parte del calendario, pero es un día. Encaja como nombre de hombre."
+					},
+					{
+						"apparentCategory": "Parte del cuerpo o platillo",
+						"words": [
+							"Pancita"
+						],
+						"type": "ambiguous",
+						"explanation": "Sugiere lo que crece con tanta cena y se quiere bajar en enero, pero aquí es el caldo que se sirve bien caliente."
+					},
+					{
+						"apparentCategory": "Deseo de Año Nuevo",
+						"words": [
+							"Próspero"
+						],
+						"type": "reinterpretation",
+						"explanation": "El tema invita a leerlo como el adjetivo de «próspero año nuevo». Hay que releerlo como nombre propio."
+					},
+					{
+						"apparentCategory": "Adjetivo para lo que crece en el campo",
+						"words": [
+							"Silvestre"
+						],
+						"type": "reinterpretation",
+						"explanation": "Parece describir una flor o una planta, pero aquí es el nombre del santo que se celebra el 31 de diciembre."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "Se cambió «Vuelve a la vida» por «Barbacoa», una sola palabra corta, y se rehicieron los señuelos que dependían de la entrada anterior. Se probó cada palabra contra las cuatro categorías. Los meses de treinta días son un conjunto cerrado de cuatro, así que Abril, Junio, Septiembre y Noviembre quedan fijos y Julio debe salir. Chilaquiles, Birria, Pancita y Barbacoa son los únicos platillos; Pasa es un ingrediente y completa «El tiempo pasa». Dirá solo funciona en «El tiempo dirá» y sirve de ancla para el grupo azul. Próspero, Silvestre, Julio y Domingo son los únicos nombres de hombre; Abril es nombre de mujer. No se encontró ningún intercambio de dos palabras que conserve ambos grupos. Solo se reutilizan dos palabras de juegos anteriores: Julio y Domingo. El punto más delicado es Pancita, nombre usual en el centro del país de lo que en otras regiones se llama menudo; la explicación lo aclara."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:203:2",
+			"board": [
+				"Dirá",
+				"Corre",
+				"Chilaquiles",
+				"Birria",
+				"Abril",
+				"Julio",
+				"Noviembre",
+				"Vuela",
+				"Barbacoa",
+				"Domingo",
+				"Junio",
+				"Pancita",
+				"Pasa",
+				"Septiembre",
+				"Próspero",
+				"Silvestre"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1596,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 776
+				},
+				"costUsd": 0.038547,
+				"latencyMs": 11876,
+				"requestId": "a1a80e6e-c69e-4f5a-808c-c900e01354e1",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"CHILAQUILES",
+							"BIRRIA",
+							"BARBACOA",
+							"PANCITA"
+						],
+						"category": "Comida para curar la cruda",
+						"explanation": "Platillos mexicanos que tradicionalmente se comen al día siguiente de la fiesta, como el 1 de enero.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"ABRIL",
+							"JUNIO",
+							"SEPTIEMBRE",
+							"NOVIEMBRE"
+						],
+						"category": "Meses de 30 días",
+						"explanation": "Son exactamente los cuatro meses del año con 30 días; julio tiene 31.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"DIRÁ",
+							"CORRE",
+							"VUELA",
+							"PASA"
+						],
+						"category": "El tiempo ___",
+						"explanation": "Completan frases hechas: el tiempo dirá, el tiempo corre, el tiempo vuela, el tiempo pasa.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"JULIO",
+							"DOMINGO",
+							"PRÓSPERO",
+							"SILVESTRE"
+						],
+						"category": "Nombres de pila masculinos",
+						"explanation": "Los cuatro son nombres de hombre que se disfrazan de otra cosa: mes, día de la semana, adjetivo de 'próspero Año Nuevo' y San Silvestre (31 de diciembre).",
+						"confidence": 0.95,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.96,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"ABRIL",
+							"JUNIO",
+							"JULIO",
+							"SEPTIEMBRE",
+							"NOVIEMBRE"
+						],
+						"apparentCategory": "Meses del año",
+						"whyRejected": "Hay cinco meses; la regla precisa es tener 30 días, lo que excluye a JULIO (31), que además es nombre masculino."
+					},
+					{
+						"words": [
+							"PRÓSPERO",
+							"SILVESTRE",
+							"DOMINGO"
+						],
+						"apparentCategory": "Palabras asociadas con Año Nuevo o el calendario",
+						"whyRejected": "No hay una regla única y precisa que dé cuatro entradas; funcionan mejor como nombres propios."
+					},
+					{
+						"words": [
+							"CORRE",
+							"VUELA",
+							"PASA",
+							"SILVESTRE"
+						],
+						"apparentCategory": "Movimiento o carrera (San Silvestre)",
+						"whyRejected": "SILVESTRE no es verbo, y DIRÁ quedaría sin grupo."
+					},
+					{
+						"words": [
+							"ABRIL",
+							"JULIO",
+							"DOMINGO",
+							"SILVESTRE"
+						],
+						"apparentCategory": "Nombres de persona",
+						"whyRejected": "ABRIL es nombre femenino y se necesita para completar los meses de 30 días."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "PRÓSPERO",
+						"reason": "Es poco frecuente como nombre de pila actual, aunque se reconoce por el personaje de 'La tempestad' y por la frase 'próspero Año Nuevo'."
+					},
+					{
+						"word": "PANCITA",
+						"reason": "Como platillo es un uso del centro de México; en otras regiones se dice menudo o mondongo."
+					}
+				],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Partición única: los meses de 30 días fijan a JULIO entre los nombres. DIRÁ, en futuro, delata la frase 'el tiempo dirá'. El grupo de la cruda es muy mexicano y puede ser menos claro en otros países."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Platillos con fama de curar la cruda",
+						"solverCategory": "Comida para curar la cruda",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Meses de treinta días",
+						"solverCategory": "Meses de 30 días",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "El tiempo ___",
+						"solverCategory": "El tiempo ___",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "También son nombres de hombre",
+						"solverCategory": "Nombres de pila masculinos",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"PRÓSPERO"
+						],
+						"reason": "Es poco frecuente como nombre de pila actual, aunque se reconoce por el personaje de 'La tempestad' y por la frase 'próspero Año Nuevo'."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "yellow",
+						"words": [
+							"PANCITA"
+						],
+						"reason": "Como platillo es un uso del centro de México; en otras regiones se dice menudo o mondongo."
+					}
+				],
+				"solverConfidence": 0.96,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v2",
+				"promptSha256": "d0afe268424e6334946d8c683fdebfa0a6bc58d8f6320c5cc1892f0369c81262",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1142,
+					"cacheReadInputTokens": 2168,
+					"cacheCreationInputTokens": 6606
+				},
+				"costUsd": 0.07613,
+				"latencyMs": 10306,
+				"requestId": "eec0a26b-9940-4d70-af75-6f0455734710",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 95,
+					"solutionUniqueness": 96,
+					"misdirectionQuality": 78,
+					"categoryOriginality": 77,
+					"difficultyProgression": 77,
+					"vocabularyAccessibility": 92
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Sound puzzle with one provable solution; all four groups can stay. The thirty-day months are a closed set of four, which forces \"Julio\" into the men's names. \"Dirá\" anchors \"El tiempo ___\", and the four dishes are the only dishes on the board. \"Abril\" cannot join purple because it is a woman's name. No two words of different groups can trade places.\n\nStrengths:\n- The five months, with \"Julio\" as the intruder, make a convincing trap.\n- \"Próspero\" and \"Silvestre\" are well tied to the subject and require a real change of reading.\n- \"Pasa\" works as a decoy among the foods, and \"Domingo\" pulls toward both the calendar and weekend food.\n\nWeaknesses, all optional to fix:\n1. The puzzle is mild for the hard tier. The blind solver found every group with at least 0.95 confidence. Blue is a direct fill-in that \"Dirá\" gives away, and purple is a familiar \"also a name\" reinterpretation. If you revise, strengthen the interference between blue and the other groups, or make the purple connection less direct, without opening a second solution.\n2. \"Meses de treinta días\" is the least festive group. It relates to the subject only through the calendar, and its category is a familiar one. Keep it for its role in the \"Julio\" trap; replace it only if the new group gives an equally closed set.\n3. \"Pancita\" as a dish is central Mexican usage, and \"Próspero\" is uncommon as a current given name. Both are fair and recognizable, and the explanation already clarifies \"Pancita\". No replacement is needed.\n4. The \"Cosas que se comen\" and \"Antojo de fin de semana\" decoys both lean on the yellow dishes, which are easy to spot as a set. A food-related double meaning in another group would spread the interference better."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 95,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 78,
+					"categoryOriginality": 77,
+					"difficultyProgression": 77,
+					"vocabularyAccessibility": 92
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 87.8,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 6695,
+				"cacheReadInputTokens": 8666,
+				"cacheCreationInputTokens": 35409
+			},
+			"costUsd": 0.41893,
+			"latencyMs": 51792
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v2",
+					"promptSha256": "86f3ef27ff230f59031ad2188810d13fd5813821febfe4fbd2854a5d0fbb4449",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 973,
+						"cacheReadInputTokens": 2447,
+						"cacheCreationInputTokens": 1320
+					},
+					"costUsd": 0.030517,
+					"latencyMs": 9789,
+					"requestId": "ebfe218a-ea22-4fa6-91c4-1b89766a663e",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Caen de maravilla la mañana después de tanto brindis."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Si los cuentas con los nudillos, todos quedan en los huecos."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "¿Quién hace todo eso mientras tú miras el reloj?"
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Grítalos en la plaza y más de un abuelito va a voltear."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 973,
+			"cacheReadInputTokens": 2447,
+			"cacheCreationInputTokens": 1320
+		},
+		"costUsd": 0.030517,
+		"latencyMs": 9789
+	}
+}
