@@ -1,42 +1,26 @@
-import type { ReactNode, Ref } from "react";
-import type { TileKind } from "~/data/schema";
+import { isKids, type Puzzle } from "~/data/schema";
+import { entryName } from "./entryName";
 import { InstallHelp } from "./InstallHelp";
+import { KidsHelp } from "./KidsHelp";
+import { helpEntries } from "./tutorialScenes";
 
-/** `¿Cómo se juega?`, closed until it is asked for. */
-export function HelpBox({
-	children,
-	ref,
-}: {
-	children: ReactNode;
-	ref: Ref<HTMLDetailsElement>;
-}) {
-	return (
-		<details
-			className="flex-1 rounded-lg border border-stone-200 px-4 py-3 text-sm dark:border-stone-800"
-			ref={ref}
-		>
-			<summary className="cursor-pointer font-semibold">
-				¿Cómo se juega?
-			</summary>
-			{children}
-		</details>
-	);
-}
-
+/** All the rules in writing, to look one thing up without playing the tutorial. */
 export function HelpPanel({
-	tiles,
-	ref,
+	puzzle,
 }: {
-	tiles: TileKind;
-	ref: Ref<HTMLDetailsElement>;
+	puzzle: Pick<Puzzle, "audience" | "tiles">;
 }) {
-	// Both are feminine, so every sentence agrees with either.
-	const entries = tiles === "pictogram" ? "imágenes" : "palabras";
+	if (isKids(puzzle)) return <KidsHelp entries={entryName(puzzle)} />;
+	const entries = helpEntries(puzzle);
 	return (
-		<HelpBox ref={ref}>
-			<ul className="mt-2 list-disc space-y-1 pl-5">
+		<>
+			<ul className="list-disc space-y-1 pl-5">
 				<li>
 					Encuentra los grupos de cuatro {entries} que tienen algo en común.
+				</li>
+				<li>
+					Cada grupo puede ser de un tipo muy distinto: cosas que se parecen,
+					frases por completar, juegos con los nombres…
 				</li>
 				<li>
 					Toca cuatro {entries} y pulsa «Enviar» para comprobar tu respuesta.
@@ -64,6 +48,6 @@ export function HelpPanel({
 				</li>
 			</ul>
 			<InstallHelp />
-		</HelpBox>
+		</>
 	);
 }

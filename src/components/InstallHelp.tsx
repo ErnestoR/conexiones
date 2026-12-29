@@ -5,9 +5,9 @@ export function InstallHelp() {
 			aria-labelledby="install-title"
 			className="standalone:hidden mt-4 border-t border-stone-200 pt-3 dark:border-stone-800"
 		>
-			<h2 className="font-semibold" id="install-title">
+			<h3 className="font-semibold" id="install-title">
 				Juega desde tu pantalla de inicio
-			</h2>
+			</h3>
 			<p className="mt-1">
 				Instala Conexiones como app: se abre en pantalla completa y funciona sin
 				conexión.
