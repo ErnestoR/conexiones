@@ -26,10 +26,8 @@ const TIMES = {
 
 /** Time to find a new sentence. */
 const LOOK_MS = 900;
-/** Reading time of a letter, 18 a second, for who reads while the board moves. */
-const LETTER_MS = 55;
-/** Reading time of a word in the kids section, 110 a minute. A child looks at the board first or reads first, so none of it is while something moves. */
-const KIDS_WORD_MS = 60_000 / 110;
+/** Reading time of a word: 180 a minute, and 110 in the kids section. Who watches the board is not reading, so none of it is while something moves. */
+const WORD_MS = { ordinary: 60_000 / 180, kids: 60_000 / 110 };
 /** From the last thing that moves to the next scene, at least: longer to take in what joined a group, and to look at the tiles that a scene is about. */
 const REST_MS = { group: 2300, tiles: 3000, other: 1300 };
 /** Their sentence is about some of the tiles: which four look right, which one was wrong, which two go together. */
@@ -74,7 +72,7 @@ function ordinaryTexts(puzzle: Asked, { trap, odd }: Demo): Texts {
 		},
 		shuffle: {
 			title: "Mezclar",
-			text: "Otro orden da nuevas ideas, y no cuesta nada.",
+			text: "Otro orden da ideas, y no cuesta nada.",
 		},
 		doubt: { title: "¿Y estas cuatro?", text: trap },
 		oneAway: {
@@ -169,7 +167,7 @@ export function countWords(text: string): number {
 	return text.split(/\s+/).filter((word) => /[\p{L}\p{N}]/u.test(word)).length;
 }
 
-/** What a tip says on the board, which a child reads too. */
+/** What a tip says on the board, which is read too. */
 function tipText(puzzle: Asked, tip: Tip | undefined): string {
 	switch (tip?.kind) {
 		case "clue":
@@ -222,16 +220,14 @@ export function tutorialScenes(puzzle: Asked): Scene[] {
 		const { title, text } = sentence;
 		const tip = shownTips(end.game).at(-1);
 		const words = countWords(`${title} ${text} ${tipText(puzzle, tip)}`);
-		const letters =
-			title.length + text.length + (tip?.kind === "clue" ? tip.clue.length : 0);
 		const rest = groupOfScene(demo, name)
 			? REST_MS.group
 			: TILE_SCENES.has(name)
 				? REST_MS.tiles
 				: REST_MS.other;
-		const reading = kids
-			? words * KIDS_WORD_MS + Math.max(0, LOOK_MS - moving)
-			: LOOK_MS + letters * LETTER_MS - moving;
+		const reading =
+			words * WORD_MS[kids ? "kids" : "ordinary"] +
+			Math.max(0, LOOK_MS - moving);
 		return [
 			{
 				name,

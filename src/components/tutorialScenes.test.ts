@@ -20,17 +20,27 @@ describe.each(all)("the tutorial with %s", (_, audience, tiles) => {
 			.filter(({ name }) => names.includes(name))
 			.reduce((sum, scene) => sum + sceneMs(scene), 0);
 
-	it("gets to its last scene in at most 75 seconds, or 100 for children", () => {
+	it("gets to its last scene in at most 90 seconds, or 100 for children", () => {
 		const names = scenes.slice(0, -1).map(({ name }) => name);
-		expect(ms(names)).toBeLessThanOrEqual(kids ? 100_000 : 75_000);
+		expect(ms(names)).toBeLessThanOrEqual(kids ? 100_000 : 90_000);
 	});
 
-	it("leaves time to read every sentence, and to look at what it did", () => {
-		for (const { name, title, text, ...scene } of scenes) {
-			const letters = title.length + text.length;
-			const perSecond = letters / (sceneMs(scene) / 1000);
-			expect(perSecond, name).toBeLessThan(17);
-			expect(scene.frames.at(-1)?.ms, name).toBeGreaterThanOrEqual(1300);
+	it("can be read at 180 words a minute, or 110 for children, once the board stops", () => {
+		for (const { name, title, text, words, frames } of scenes) {
+			const still = (frames.at(-1)?.ms ?? 0) / 60_000;
+			expect(words / still, name).toBeLessThanOrEqual(kids ? 110.01 : 180.01);
+			expect(words, name).toBeGreaterThanOrEqual(
+				countWords(`${title} ${text}`),
+			);
+		}
+	});
+
+	it("counts what the tips say on the board as words to read", () => {
+		for (const { name, title, text, words } of scenes) {
+			const tip = ["clue", "pair", "category"].includes(name);
+			const sentence = countWords(`${title} ${text}`);
+			if (tip) expect(words, name).toBeGreaterThan(sentence);
+			else expect(words, name).toBe(sentence);
 		}
 	});
 
@@ -55,19 +65,6 @@ describe.each(all)("the tutorial with %s", (_, audience, tiles) => {
 });
 
 describe("the kids tutorial", () => {
-	it.each(["text", "pictogram"] as const)(
-		"with %s can be read at 110 words a minute, once the board stops",
-		(tiles) => {
-			for (const scene of tutorialScenes({ audience: "kids", tiles })) {
-				const still = (scene.frames.at(-1)?.ms ?? 0) / 60_000;
-				expect(scene.words / still, scene.name).toBeLessThanOrEqual(110.01);
-				expect(scene.words, scene.name).toBeGreaterThanOrEqual(
-					countWords(`${scene.title} ${scene.text}`),
-				);
-			}
-		},
-	);
-
 	it("says nothing about the ordinary game", () => {
 		for (const tiles of ["text", "pictogram"] as const) {
 			const scenes = tutorialScenes({ audience: "kids", tiles });

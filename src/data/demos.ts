@@ -121,7 +121,7 @@ const WORDS = demo({
 			name: "Sinónimos",
 			category: "Platicar",
 			words: ["Hablar", "Charlar", "Conversar", "Dialogar"],
-			text: "Hablar, charlar, conversar y dialogar quieren decir lo mismo.",
+			text: "Hablar, charlar, conversar y dialogar significan lo mismo.",
 		},
 		{
 			name: "Completan una frase",
@@ -177,13 +177,13 @@ const PICTURES = demo({
 			name: "Cosas del mismo tipo",
 			category: "Relojes",
 			words: CLOCKS,
-			text: "Un despertador, uno de pulsera, uno de arena y uno de mesa: son relojes.",
+			text: "Relojes: despertador, de pulsera, de arena y de mesa.",
 		},
 		{
 			name: "Se parecen en algo",
 			category: "Pesan mucho",
 			words: ["🐘", "🚚", "🪨", "⚓"],
-			text: "Un elefante, un camión, una roca y un ancla pesan mucho.",
+			text: "Elefante, camión, roca y ancla pesan mucho.",
 		},
 		{
 			name: "Completan una frase",
@@ -198,7 +198,7 @@ const PICTURES = demo({
 			text: "Campana, ventana, manzana y rana terminan igual.",
 		},
 	],
-	clue: "Antes de sus nombres va siempre lo mismo.",
+	clue: "Antes de sus nombres va lo mismo.",
 	wrong: ["🌽", "🥜", "🥥", "🍎"],
 	trap: "Las cuatro son de comer.",
 	odd: "la manzana",

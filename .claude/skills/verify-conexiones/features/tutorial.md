@@ -22,7 +22,7 @@ Open the site in a private window, or tap `¿Cómo se juega?`.
 
 - `pnpm smoke tutorial`. Every other part marks both tutorials as seen before a page loads (`browser.newContext`); `newVisitor(options)` is a browser that has seen none.
 - `tutorial(page)` is the dialog, `tutorialButton(page, name)` one of its own buttons, `tutorialState(page)` the scene (`data-scene`), what is said, the tiles and the mistakes left. The demo's board is a second `Tablero` in the page while it is open: scope your locators to one of the two.
-- With `page.clock.install` and `runFor`, a minute takes no time. `src/components/tutorialScenes.test.ts` has the exact length and the reading time of each sentence: at most 75 s for the ordinary demos and 100 s for the kids ones, whose words are counted (`countWords`).
+- With `page.clock.install` and `runFor`, a minute takes no time. `src/components/tutorialScenes.test.ts` has the exact length and the reading time of each sentence: at most 90 s for the ordinary demos and 100 s for the kids ones, with time for every word (`countWords`) at 180 or 110 a minute once the board stops.
 - `tutorialLayoutJourney` goes from 320 × 480 up, also with letters at 130% and 200% (`letters`, the root's `font-size`), and writes `tutorial-<ordinary|kids>-<words|pictures>-<size>-<n>-<scene>.png`: invented boards, safe to share.
 
 ## Gotchas
