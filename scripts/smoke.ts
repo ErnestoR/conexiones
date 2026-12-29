@@ -6315,6 +6315,23 @@ async function keyboardGameJourney() {
 			await page.getByRole("button", { name: "Ver tablero" }).focus();
 			await page.keyboard.press("Enter");
 			await untilFocusOn(endButton(page), "after `Ver tablero`");
+			await page.keyboard.press("Enter");
+			await untilFocusOn(endHeading(page), "when it opens once more");
+			// Whoever is on another button right after it closes stays there.
+			expect(
+				await page.evaluate(async () => {
+					const [help, close] = ["¿Cómo se juega?", "Ver tablero"].map((name) =>
+						[...document.querySelectorAll("button")].find(
+							(el) => el.textContent === name,
+						),
+					);
+					close?.click();
+					help?.focus();
+					await new Promise((resolve) => setTimeout(resolve, 200));
+					return document.activeElement === help;
+				}),
+				"a closed end screen should not take the focus back later",
+			);
 			await helpByKeyboard(page);
 			await context.close();
 		}),

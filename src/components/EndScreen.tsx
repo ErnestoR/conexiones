@@ -41,7 +41,7 @@ interface EndScreenProps {
 	/** What came of sharing. */
 	toast: string | null;
 	onShare: () => void;
-	/** After `Ver tablero`, `Escape` or, on Android, the back button. */
+	/** `Ver tablero`, `Escape` or, on Android, the back button. Takes the dialog off the page. */
 	onClose: () => void;
 }
 
@@ -189,7 +189,8 @@ export function EndScreen({
 					<div className="flex gap-2">
 						<button
 							className={outline}
-							onClick={() => dialog.current?.close()}
+							// At once: the browser tells of a closed dialog a moment later, when the player can be on another button.
+							onClick={onClose}
 							type="button"
 						>
 							Ver tablero
