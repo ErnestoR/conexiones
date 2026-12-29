@@ -28,6 +28,8 @@ export interface Demo {
 	kinds: readonly GroupKind[];
 	/** Why the wrong guess looks right. */
 	trap: string;
+	/** What the sentence calls the one entry of the guess that is of another group. */
+	odd: string;
 }
 
 type Four = Group["words"];
@@ -45,6 +47,7 @@ function demo({
 	clue,
 	wrong,
 	trap,
+	odd,
 }: {
 	audience?: Audience;
 	words: readonly string[];
@@ -53,8 +56,10 @@ function demo({
 	groups: readonly [DemoGroup, DemoGroup, DemoGroup, DemoGroup];
 	/** The first tip, about the third group. */
 	clue: string;
+	/** The last one is the odd one. */
 	wrong: Four;
 	trap: string;
+	odd: string;
 }): Demo {
 	const group = (i: 0 | 1 | 2 | 3): Group => ({
 		difficulty: DIFFICULTIES[i],
@@ -94,34 +99,35 @@ function demo({
 			: { ...puzzle, tiles: "text" },
 		kinds: groups.map(({ name, text }) => ({ name, text })),
 		trap,
+		odd,
 	};
 }
 
 const WORDS = demo({
 	words: [
-		...["Bello", "Rato", "Trenza", "Semana"],
-		...["Chongo", "Familia", "Precioso", "Cero"],
-		...["Noche", "Lindo", "Pero", "Fleco"],
-		...["Oro", "Coleta", "Tarde", "Hermoso"],
+		...["Charlar", "Rato", "Norte", "Semana"],
+		...["Sur", "Familia", "Conversar", "Cero"],
+		...["Noche", "Hablar", "Pero", "Este"],
+		...["Oro", "Oeste", "Tarde", "Dialogar"],
 	],
 	groups: [
 		{
 			name: "Cosas del mismo tipo",
-			category: "Peinados",
-			words: ["Trenza", "Chongo", "Fleco", "Coleta"],
-			text: "Trenza, chongo, fleco y coleta son peinados.",
+			category: "Puntos cardinales",
+			words: ["Norte", "Sur", "Este", "Oeste"],
+			text: "Norte, sur, este y oeste son puntos cardinales.",
 		},
 		{
 			name: "Sinónimos",
-			category: "Bonito",
-			words: ["Lindo", "Bello", "Hermoso", "Precioso"],
-			text: "Lindo, bello, hermoso y precioso quieren decir lo mismo.",
+			category: "Platicar",
+			words: ["Hablar", "Charlar", "Conversar", "Dialogar"],
+			text: "Hablar, charlar, conversar y dialogar quieren decir lo mismo.",
 		},
 		{
 			name: "Completan una frase",
 			category: "Toda la ___",
 			words: ["Noche", "Semana", "Tarde", "Familia"],
-			text: "Toda la noche, toda la semana, toda la tarde, toda la familia.",
+			text: "Toda la noche, la semana, la tarde, la familia.",
 		},
 		{
 			name: "Juego de palabras",
@@ -133,25 +139,26 @@ const WORDS = demo({
 	clue: "Dos palabras cortas van antes de cada una.",
 	wrong: ["Noche", "Semana", "Tarde", "Rato"],
 	trap: "Las cuatro hablan de tiempo.",
+	odd: "«Rato»",
 });
 
-const FACES: Four = ["😀", "😢", "😡", "😴"];
-const FACE_NAMES = {
-	"😀": "carita feliz",
-	"😢": "carita triste",
-	"😡": "carita enojada",
-	"😴": "carita dormida",
+const CLOCKS: Four = ["⏰", "⌚", "⏳", "🕰"];
+const CLOCK_NAMES = {
+	"⏰": "despertador",
+	"⌚": "reloj de pulsera",
+	"⏳": "reloj de arena",
+	"🕰": "reloj de mesa",
 };
 
 const PICTURES = demo({
 	words: [
-		...["🐘", "🌽", "😢", "🍎"],
-		...["🥜", "😴", "🪟", "⚓"],
-		...["😀", "🐸", "🚚", "🍄"],
-		...["🔔", "🥥", "😡", "🪨"],
+		...["🐘", "🌽", "⏳", "🍎"],
+		...["🥜", "🕰", "🪟", "⚓"],
+		...["⏰", "🐸", "🚚", "🍄"],
+		...["🔔", "🥥", "⌚", "🪨"],
 	],
 	labels: {
-		...FACE_NAMES,
+		...CLOCK_NAMES,
 		"🐘": "elefante",
 		"🚚": "camión",
 		"🪨": "roca",
@@ -168,9 +175,9 @@ const PICTURES = demo({
 	groups: [
 		{
 			name: "Cosas del mismo tipo",
-			category: "Caritas",
-			words: FACES,
-			text: "Una feliz, una triste, una enojada y una dormida: son caritas.",
+			category: "Relojes",
+			words: CLOCKS,
+			text: "Un despertador, uno de pulsera, uno de arena y uno de mesa: son relojes.",
 		},
 		{
 			name: "Se parecen en algo",
@@ -194,6 +201,7 @@ const PICTURES = demo({
 	clue: "Antes de sus nombres va siempre lo mismo.",
 	wrong: ["🌽", "🥜", "🥥", "🍎"],
 	trap: "Las cuatro son de comer.",
+	odd: "la manzana",
 });
 
 const KIDS_WORDS = demo({
@@ -209,84 +217,86 @@ const KIDS_WORDS = demo({
 			name: "Cosas del mismo tipo",
 			category: "Números",
 			words: ["Dos", "Tres", "Cinco", "Seis"],
-			text: "Dos, tres, cinco y seis son números.",
+			text: "Son números.",
 		},
 		{
 			name: "Cosas que haces",
 			category: "En el recreo",
 			words: ["Jugar", "Correr", "Platicar", "Descansar"],
-			text: "Jugar, correr, platicar y descansar: eso haces en el recreo.",
+			text: "Eso haces en el recreo.",
 		},
 		{
 			name: "Cosas del mismo lugar",
 			category: "En un castillo",
 			words: ["Rey", "Reina", "Dragón", "Torre"],
-			text: "El rey, la reina, el dragón y la torre están en un castillo.",
+			text: "Están en un castillo.",
 		},
 		{
 			name: "Dicen cómo es algo",
 			category: "Tamaños",
 			words: ["Chico", "Mediano", "Grande", "Gigante"],
-			text: "Chico, mediano, grande y gigante son tamaños.",
+			text: "Son tamaños.",
 		},
 	],
-	clue: "Piensa en una casa enorme, de hace muchos años.",
+	clue: "Es una casa enorme.",
 	wrong: ["Rey", "Reina", "Dragón", "Gigante"],
-	trap: "Las cuatro son de un cuento.",
+	trap: "Todas son de un cuento.",
+	odd: "«Gigante»",
 });
 
 const KIDS_PICTURES = demo({
 	audience: "kids",
 	words: [
-		...["🐎", "📖", "😡", "🐻"],
-		...["😀", "🌲", "🐇", "🎁"],
-		...["🦅", "😴", "🚪", "🍄"],
-		...["🦉", "☂", "😢", "🚀"],
+		...["🪁", "🍞", "⏳", "🐜"],
+		...["⏰", "🥕", "🍿", "🚩"],
+		...["🌹", "🕰", "☁", "🥔"],
+		...["🪱", "⛵", "⌚", "🍫"],
 	],
 	labels: {
-		...FACE_NAMES,
-		"🚪": "puerta",
-		"🎁": "regalo",
-		"📖": "libro",
-		"☂": "paraguas",
-		"🐎": "caballo",
-		"🐇": "conejo",
-		"🦅": "águila",
-		"🚀": "cohete",
-		"🌲": "árbol",
-		"🍄": "hongo",
-		"🦉": "búho",
-		"🐻": "oso",
+		...CLOCK_NAMES,
+		"🪁": "papalote",
+		"☁": "nube",
+		"⛵": "velero",
+		"🚩": "bandera",
+		"🍿": "palomitas",
+		"🍞": "pan",
+		"🍫": "chocolate",
+		"🌹": "rosa",
+		"🥕": "zanahoria",
+		"🥔": "papa",
+		"🪱": "lombriz",
+		"🐜": "hormiga",
 	},
 	groups: [
 		{
 			name: "Cosas del mismo tipo",
-			category: "Caritas",
-			words: FACES,
-			text: "Una feliz, una triste, una enojada y una dormida: son caritas.",
+			category: "Relojes",
+			words: CLOCKS,
+			text: "Son relojes.",
 		},
 		{
-			name: "Hacen lo mismo",
-			category: "Se abren",
-			words: ["🚪", "🎁", "📖", "☂"],
-			text: "La puerta, el regalo, el libro y el paraguas se abren.",
+			name: "Les pasa lo mismo",
+			category: "El viento los mueve",
+			words: ["🪁", "☁", "⛵", "🚩"],
+			text: "El viento los mueve.",
 		},
 		{
 			name: "Se parecen en algo",
-			category: "Son rápidos",
-			words: ["🐎", "🐇", "🦅", "🚀"],
-			text: "El caballo, el conejo, el águila y el cohete son rápidos.",
+			category: "Huelen rico",
+			words: ["🍿", "🍞", "🍫", "🌹"],
+			text: "Huelen rico.",
 		},
 		{
 			name: "Cosas del mismo lugar",
-			category: "En el bosque",
-			words: ["🌲", "🍄", "🦉", "🐻"],
-			text: "El árbol, el hongo, el búho y el oso están en el bosque.",
+			category: "Bajo la tierra",
+			words: ["🥕", "🥔", "🪱", "🐜"],
+			text: "Están bajo la tierra.",
 		},
 	],
-	clue: "Ganarían una carrera.",
-	wrong: ["🐎", "🐇", "🦅", "🐻"],
-	trap: "Los cuatro son animales.",
+	clue: "Acércales la nariz.",
+	wrong: ["🍿", "🍞", "🍫", "🥕"],
+	trap: "Todos se comen.",
+	odd: "la zanahoria",
 });
 
 export const DEMOS: Record<"ordinary" | "kids", Record<TileKind, Demo>> = {

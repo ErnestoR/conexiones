@@ -9,7 +9,7 @@ export function KidsHelp({
 	return (
 		<ul className="list-disc space-y-1 pl-5">
 			<li>
-				Busca cuatro {entries} que van en el mismo grupo, por ejemplo, cuatro
+				Busca cuatro {entries} que vayan en el mismo grupo, por ejemplo, cuatro
 				animales.
 			</li>
 			<li>

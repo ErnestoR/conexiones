@@ -10,6 +10,7 @@ import {
 } from "~/game/tutorial";
 import { entryName } from "./entryName";
 import { BOUNCE_TOTAL_MS, MOTION } from "./motion";
+import { pairTip } from "./TipList";
 
 /** Pace of the demo's taps, slow enough to follow with the eyes. The rest is the game's own. */
 const TIMES = {
@@ -20,13 +21,23 @@ const TIMES = {
 	move: MOTION.move,
 	merge: MOTION.merge,
 	shake: MOTION.shake,
+	notice: 1400,
 };
 
-/** Time to find a new sentence, and to read each of its letters: 18 a second, 15 in the kids section. */
+/** Time to find a new sentence. */
 const LOOK_MS = 900;
-const LETTER_MS = { ordinary: 55, kids: 66 };
-/** From the last thing that moves to the next scene: longer once a group is in its bar, to take in what joined it. */
-const REST_MS = { group: 2400, other: 1300 };
+/** Reading time of a letter, 18 a second, for who reads while the board moves. */
+const LETTER_MS = 55;
+/** Reading time of a word in the kids section, 110 a minute. A child looks at the board first or reads first, so none of it is while something moves. */
+const KIDS_WORD_MS = 60_000 / 110;
+/** From the last thing that moves to the next scene, at least: longer to take in what joined a group, and to look at the tiles that a scene is about. */
+const REST_MS = { group: 2300, tiles: 3000, other: 1300 };
+/** Their sentence is about some of the tiles: which four look right, which one was wrong, which two go together. */
+const TILE_SCENES: ReadonlySet<SceneName> = new Set([
+	"doubt",
+	"oneAway",
+	"pair",
+]);
 
 export interface Scene {
 	name: SceneName;
@@ -34,6 +45,8 @@ export interface Scene {
 	text: string;
 	/** What happens on the board, for who only hears the tutorial. */
 	heard: string;
+	/** How many words there are to read: the sentence, and what a tip says on the board. */
+	words: number;
 	/** The last one stays until there was time to read the sentence. */
 	frames: readonly Frame[];
 }
@@ -53,20 +66,20 @@ export function helpEntries({
 	return tiles === "pictogram" ? "imágenes" : "palabras";
 }
 
-function ordinaryTexts(puzzle: Asked, { trap }: Demo): Texts {
+function ordinaryTexts(puzzle: Asked, { trap, odd }: Demo): Texts {
 	return {
 		start: {
 			title: "Cuatro grupos de cuatro",
-			text: `Busca ${helpEntries(puzzle)} que van juntas. Cada grupo puede ser de un tipo muy distinto.`,
+			text: `Busca cuatro ${helpEntries(puzzle)} que vayan juntas y pulsa «Enviar». Cada grupo puede ser muy distinto.`,
 		},
 		shuffle: {
 			title: "Mezclar",
-			text: "Otro orden ayuda a ver otras conexiones, y no cuesta nada.",
+			text: "Otro orden da nuevas ideas, y no cuesta nada.",
 		},
 		doubt: { title: "¿Y estas cuatro?", text: trap },
 		oneAway: {
 			title: "¡Casi!",
-			text: "Tres van juntas y una es de otro grupo. Es un error: al cuarto se acaba la partida.",
+			text: `Tres van juntas y una no: aquí, ${odd}. Cuesta un error, y con cuatro pierdes.`,
 		},
 		clue: {
 			title: "Pista 1: una idea",
@@ -74,30 +87,30 @@ function ordinaryTexts(puzzle: Asked, { trap }: Demo): Texts {
 		},
 		pair: { title: "Pista 2: una pareja", text: "Marca dos que van juntas." },
 		category: {
-			title: "Pista 3: el nombre del grupo",
+			title: "Pista 3: el grupo",
 			text: "Las pistas no cuentan como errores.",
 		},
 		kinds: {
 			title: "Cuatro grupos, cuatro tipos",
-			text: "Los colores van del más fácil al más difícil.",
+			text: "¿No ves un grupo? Piensa en otro tipo.",
 		},
 		calendar: {
 			title: "Tu calendario, en «Archivo»",
-			text: "Ahí ves tus resultados y juegas los que te faltan. Cada día se abre a la medianoche.",
+			text: "Ahí ves tus resultados y juegas los que te faltan. Cada día abre a la medianoche.",
 		},
 		kids: {
 			title: "Para niños",
-			text: "La carita abre un rompecabezas sencillo al día, aparte de tu racha y tus estadísticas.",
+			text: "La carita abre rompecabezas sencillos, aparte de tu racha y tus estadísticas.",
 		},
 		end: {
 			title: "¡Listo!",
-			text: "Puedes ver esto otra vez en «¿Cómo se juega?».",
+			text: "Los colores van del grupo más fácil al más difícil. Puedes ver esto otra vez en «¿Cómo se juega?».",
 		},
 	};
 }
 
 /** The same in fewer and simpler words, and only about the kids section: it has no `kids` scene. */
-function kidsTexts(puzzle: Asked, { trap }: Demo): Texts {
+function kidsTexts(puzzle: Asked, { trap, odd }: Demo): Texts {
 	const entries = entryName(puzzle);
 	const [these, together, one] =
 		entries === "palabras"
@@ -105,37 +118,31 @@ function kidsTexts(puzzle: Asked, { trap }: Demo): Texts {
 			: ["estos", "juntos", "uno"];
 	return {
 		start: {
-			title: "Cuatro grupos de cuatro",
-			text: `Busca ${entries} que van ${together}. ¡Cada grupo es diferente!`,
+			title: "¡Cuatro grupos diferentes!",
+			text: `Busca cuatro ${entries} que vayan ${together} y toca «Enviar».`,
 		},
-		shuffle: {
-			title: "Mezclar",
-			text: "¿No ves otro grupo? Cambia el orden. No cuesta nada.",
-		},
+		shuffle: { title: "Mezclar", text: "Cambia el orden. No cuesta nada." },
 		doubt: { title: `¿Y ${these} cuatro?`, text: trap },
 		oneAway: {
 			title: "¡Casi!",
-			text: `Tres van ${together} y ${one} es de otro grupo. Puedes fallar tres veces. A la cuarta, se acaba.`,
+			text: `Tres van ${together} y ${one} no: ${odd}. Al cuarto error, se acaba.`,
 		},
 		clue: {
 			title: "Pista 1: una idea",
-			text: "¿No sabes cuál sigue? Toca «Pista».",
+			text: "¿No sabes cuál? Toca «Pista».",
 		},
 		pair: {
 			title: "Pista 2: una pareja",
-			text: `Marca dos que van ${together}.`,
+			text: "¡Las pistas no son errores!",
 		},
-		category: {
-			title: "Pista 3: el grupo",
-			text: "Te dice cuál es. ¡Las pistas no son errores!",
-		},
+		category: { title: "Pista 3: el grupo", text: "Te dice cuál es." },
 		kinds: {
 			title: "¡Los cuatro grupos!",
 			text: "Mira qué diferentes son.",
 		},
 		calendar: {
 			title: "Otros días, en «Días»",
-			text: "Ahí ves cómo te fue y juegas los que te faltan. Los del candado se abren cuando llega su día.",
+			text: "Juega los que te faltan. El candado se abre en su día.",
 		},
 		end: {
 			title: "¡Ya sabes jugar!",
@@ -152,6 +159,25 @@ function tipHeard(demo: Demo, tip: Tip | undefined): string {
 			return `En el ejemplo son ${entryNames(demo, tip.words)}.`;
 		case "category":
 			return `En el ejemplo es «${tip.category}».`;
+		default:
+			return "";
+	}
+}
+
+/** How many words somebody reads: `«Enviar».` is one, `___` is none. */
+export function countWords(text: string): number {
+	return text.split(/\s+/).filter((word) => /[\p{L}\p{N}]/u.test(word)).length;
+}
+
+/** What a tip says on the board, which a child reads too. */
+function tipText(puzzle: Asked, tip: Tip | undefined): string {
+	switch (tip?.kind) {
+		case "clue":
+			return tip.clue;
+		case "pair":
+			return pairTip(puzzle);
+		case "category":
+			return `Busca el grupo «${tip.category}»`;
 		default:
 			return "";
 	}
@@ -193,22 +219,28 @@ export function tutorialScenes(puzzle: Asked): Scene[] {
 		const end = frames.at(-1);
 		if (!sentence || !end) return [];
 		const moving = frames.slice(0, -1).reduce((sum, { ms }) => sum + ms, 0);
-		// The first tip is a sentence too, on the board.
-		const [clue] = name === "clue" ? shownTips(end.game) : [];
+		const { title, text } = sentence;
+		const tip = shownTips(end.game).at(-1);
+		const words = countWords(`${title} ${text} ${tipText(puzzle, tip)}`);
 		const letters =
-			sentence.title.length +
-			sentence.text.length +
-			(clue?.kind === "clue" ? clue.clue.length : 0);
-		const reading = LOOK_MS + letters * LETTER_MS[kids ? "kids" : "ordinary"];
-		const rest = REST_MS[groupOfScene(demo, name) ? "group" : "other"];
+			title.length + text.length + (tip?.kind === "clue" ? tip.clue.length : 0);
+		const rest = groupOfScene(demo, name)
+			? REST_MS.group
+			: TILE_SCENES.has(name)
+				? REST_MS.tiles
+				: REST_MS.other;
+		const reading = kids
+			? words * KIDS_WORD_MS + Math.max(0, LOOK_MS - moving)
+			: LOOK_MS + letters * LETTER_MS - moving;
 		return [
 			{
 				name,
 				...sentence,
 				heard: heardIn(demo, name, end),
+				words,
 				frames: [
 					...frames.slice(0, -1),
-					{ ...end, ms: Math.max(rest, reading - moving) },
+					{ ...end, ms: Math.max(rest, reading) },
 				],
 			},
 		];
