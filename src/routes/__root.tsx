@@ -8,6 +8,7 @@ import {
 } from "@tanstack/react-router";
 import { type ReactNode, useEffect, useState } from "react";
 import { Header } from "~/components/Header";
+import { usePageFocus } from "~/components/usePageFocus";
 import { startOffline } from "~/offline/page";
 import appCss from "../styles.css?url";
 
@@ -73,12 +74,16 @@ function useShell(): boolean {
 
 function RootComponent() {
 	const shell = useShell();
+	const opened = usePageFocus();
 	useEffect(startOffline, []);
 	return (
 		<RootDocument shell={shell}>
 			{/* The shell's header marks `Hoy`. A new key draws it again, because hydration does not correct attributes. */}
 			<Header key={shell ? "shell" : "page"} shell={shell} />
 			{shell ? null : <Outlet />}
+			<p className="sr-only" role="status">
+				{opened}
+			</p>
 		</RootDocument>
 	);
 }

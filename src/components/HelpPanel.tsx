@@ -1,6 +1,7 @@
 import { isKids, type Puzzle } from "~/data/schema";
 import { entryName } from "./entryName";
 import { InstallHelp } from "./InstallHelp";
+import { KeyboardHelp } from "./KeyboardHelp";
 import { KidsHelp } from "./KidsHelp";
 import { helpEntries } from "./tutorialScenes";
 
@@ -46,6 +47,7 @@ export function HelpPanel({
 					Los rompecabezas de cada día se abren a la medianoche. En «Archivo»
 					está el calendario con tus resultados.
 				</li>
+				<KeyboardHelp />
 			</ul>
 			<InstallHelp />
 		</>

@@ -49,8 +49,18 @@
 	}
 }
 
-/* While the tutorial is open, a finger or a wheel over it does not scroll the page behind. */
 @layer base {
+	/* Where the keyboard is. The gap, in the page's color, sets the ring off from any tile or button; a mouse or a finger never sees it. */
+	:focus-visible {
+		@apply outline-3 outline-offset-2 outline-blue-700 dark:outline-sky-300;
+		scroll-margin-block: calc(0.75rem + env(safe-area-inset-top))
+			calc(0.75rem + env(safe-area-inset-bottom));
+	}
+	/* A heading gets the focus to read on from there, also after a tap, and nothing can be done with it. */
+	:is(h1, h2):focus-visible {
+		outline: none;
+	}
+	/* While a dialog is open, a finger or a wheel over it does not scroll the page behind. */
 	html:has(dialog:modal) {
 		overflow: hidden;
 	}

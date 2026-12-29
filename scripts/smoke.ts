@@ -1029,15 +1029,11 @@ async function mainJourneys(browser: Browser) {
 	await dialog.getByRole("button", { name: "Compartir" }).click();
 	const toast = page.getByText("Resultado copiado", { exact: true });
 	await toast.waitFor();
-	// The toast ignores pointer events, so hit testing cannot see it: compare the layers instead.
+	// The toast ignores pointer events, so hit testing cannot see it: it has to be a layer of the dialog, after the panel.
 	expect(
-		await page.evaluate(() => {
-			const layer = (el: Element | null) =>
-				el ? Number(getComputedStyle(el).zIndex) : Number.NaN;
-			return (
-				layer(document.querySelector('[aria-live="assertive"]')) >
-				layer(document.querySelector('[role="dialog"]')?.parentElement ?? null)
-			);
+		await toast.evaluate((el) => {
+			const layer = el.closest("dialog:modal > :last-child");
+			return layer !== null && Number(getComputedStyle(layer).zIndex) > 0;
 		}),
 		"the toast should render above the end screen",
 	);
@@ -1378,12 +1374,10 @@ async function lossJourney(browser: Browser) {
 				(await gamesPlayed(page)) === 1,
 				`a loss should count at once ${what}`,
 			);
-			// The browser takes the focus off `Enviar`, which the loss disables, when it next draws the page.
 			const place = () =>
-				page.evaluate(() => {
-					const focus = document.activeElement;
-					return `${scrollY}px, ${focus?.matches(":disabled") ? "BODY" : focus?.tagName}`;
-				});
+				page.evaluate(
+					() => `${scrollY}px, ${document.activeElement?.textContent}`,
+				);
 			await reveal();
 			await expectLossInView(page, `after the loss ${what}`);
 			const scrolls = await page.evaluate(
@@ -1395,7 +1389,7 @@ async function lossJourney(browser: Browser) {
 			);
 			const before = await place();
 			expect(
-				before.endsWith(" BODY"),
+				before.endsWith(" Enviar"),
 				`the loss should not move the focus ${what}, got ${before}`,
 			);
 			await page.clock.runFor(LOSS_END_SCREEN_MS - 1000);
@@ -2321,7 +2315,12 @@ async function daySwitchJourney(browser: Browser) {
 	await links.first().focus();
 	await page.keyboard.press("Enter");
 	await page.waitForURL(`${ORIGIN}${BASE}/rompecabezas/${first.id}`);
-	await untilFocused(page, first, "on a puzzle's own page");
+	// It is finished, so its end screen is what opens.
+	await untilCount(
+		dialog.locator("h2:focus"),
+		1,
+		"the end screen's title, focused, on a puzzle's own page",
+	);
 	console.log(
 		`✔ the day's puzzles follow one another, from the first that is not finished (${day.length} on ${date})`,
 	);
@@ -2954,10 +2953,11 @@ function wordFitProblems(): string[] {
 		}
 		if (bar.scrollWidth > bar.clientWidth)
 			problems.push(`solved bar ${i + 1} is too narrow for its text`);
+		// It grows with its text only for players who set letters or lines wider apart.
+		if (box.height > (innerWidth < 640 ? 64 : 80))
+			problems.push(`solved bar ${i + 1} is taller than a tile`);
 	}
-	for (const box of document.querySelectorAll(
-		'[role="dialog"], [role="dialog"] li',
-	))
+	for (const box of document.querySelectorAll("dialog > div, dialog li"))
 		if (box.scrollWidth > box.clientWidth)
 			problems.push(`the end screen's ${box.tagName} is too narrow`);
 	return problems;
@@ -3158,12 +3158,16 @@ async function expectTips(page: Page, left: number, texts: RegExp[]) {
 				? "Pista, queda 1"
 				: `Pista, quedan ${left}`;
 	await page.getByRole("button", { name, exact: true }).waitFor();
-	const face = (await tipButton(page).innerText()).trim();
+	const face = (
+		await tipButton(page).locator("[aria-hidden]").last().innerText()
+	).trim();
 	expect(face === `Pista · ${left}`, `the button should count, got ${face}`);
 	// While a group turns into its bar, every control is off.
 	await untilCount(
 		tipButton(page).and(
-			page.locator(left === 0 ? "button:disabled" : "button:enabled"),
+			page.locator(
+				left === 0 ? "[aria-disabled]" : "button:not([aria-disabled])",
+			),
 		),
 		1,
 		`Pista, ${left === 0 ? "off" : "on"} with ${left} left,`,
@@ -3611,7 +3615,7 @@ async function winSoundJourney(browser: Browser) {
 		page,
 		() =>
 			document
-				.querySelector('[role="dialog"] [role="switch"]')
+				.querySelector('dialog [role="switch"]')
 				?.getAttribute("aria-checked") === "false",
 		"the switch to stay off after a reload",
 	);
@@ -4285,7 +4289,7 @@ async function safeAreaJourney(browser: Browser) {
 	await solveAll(page, invented);
 	const dialog = page.getByRole("dialog");
 	await dialog.waitFor();
-	await clear(dialog, "the end screen");
+	await clear(dialog.locator("> div").first(), "the end screen");
 	const shot = join(EVIDENCE_DIR, "safe-area-end.png");
 	await page.screenshot({ path: shot });
 	console.log(`✔ the notch and the home indicator cover nothing (${shot})`);
@@ -5123,13 +5127,14 @@ function barProblems(oneLine: boolean): string[] {
 	scrollTo(0, 0);
 	if (document.documentElement.scrollWidth > innerWidth)
 		found.push("the page scrolls sideways");
-	const bar = [...document.querySelectorAll("header :is(a, button)")].map(
-		(element) => {
-			const box = element.getBoundingClientRect();
-			const name = element.getAttribute("aria-label") ?? element.textContent;
-			return { element, name, box, middle: box.y + box.height / 2 };
-		},
-	);
+	// Without the button that skips it, which only the keyboard sees.
+	const bar = [
+		...document.querySelectorAll("header :is(a, button):not([data-skip])"),
+	].map((element) => {
+		const box = element.getBoundingClientRect();
+		const name = element.getAttribute("aria-label") ?? element.textContent;
+		return { element, name, box, middle: box.y + box.height / 2 };
+	});
 	const names = bar.map(({ name }) => name).join(", ");
 	if (!/^Conexiones, Niños, Hoy, (Archivo|Días), Sonido al ganar$/.test(names))
 		found.push(`the bar has ${names}`);
@@ -5147,8 +5152,7 @@ function barProblems(oneLine: boolean): string[] {
 			)
 				found.push(`${name} and ${other.name} overlap`);
 		// The title is as tall as its text, and the end screen covers the bar.
-		if (name === "Conexiones" || document.querySelector('[role="dialog"]'))
-			return;
+		if (name === "Conexiones" || document.querySelector("dialog:modal")) return;
 		// 40px each way, up to the last pixel. A link takes taps a little above and below its box.
 		const taps = [middle - 19, middle + 19].every(
 			(y) =>

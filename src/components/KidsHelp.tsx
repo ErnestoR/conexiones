@@ -1,4 +1,5 @@
 import type { entryName } from "./entryName";
+import { KeyboardHelp } from "./KeyboardHelp";
 
 /** The rules in fewer and simpler words, and the way back to the ordinary game. */
 export function KidsHelp({
@@ -22,6 +23,7 @@ export function KidsHelp({
 			<li>¿No sabes cuál sigue? Toca «Pista». Tienes tres.</li>
 			<li>En «Días» puedes jugar los de otros días.</li>
 			<li>Para volver al juego de siempre, toca «Conexiones», arriba.</li>
+			<KeyboardHelp />
 		</ul>
 	);
 }

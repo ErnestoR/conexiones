@@ -47,7 +47,9 @@ import {
 } from "~/game/storage";
 import { askTip, shownTips, tipsLeft } from "~/game/tips";
 import { holdReload, keepProgress } from "~/offline/page";
+import { guessHeard } from "./announcements";
 import { Board } from "./Board";
+import { useBoardKeys } from "./boardKeys";
 import { Confetti } from "./Confetti";
 import { Controls } from "./Controls";
 import { DaySwitch } from "./DaySwitch";
@@ -112,6 +114,8 @@ export function Game({
 	const [state, setState] = useState<GameState>(() => createGame(puzzle));
 	const [loaded, setLoaded] = useState(false);
 	const [toast, setToast] = useState<string | null>(null);
+	/** What a screen reader has heard last. The number makes it hear the same words twice. */
+	const [said, setSaid] = useState({ times: 0, text: "" });
 	const [shaking, setShaking] = useState<readonly string[]>([]);
 	const [bouncing, setBouncing] = useState<readonly string[]>([]);
 	const [collapse, setCollapse] = useState<Collapse | null>(null);
@@ -146,6 +150,8 @@ export function Game({
 	const tipPanel = useRef<HTMLDivElement>(null);
 	const title = useRef<HTMLHeadingElement>(null);
 	const helpButton = useRef<HTMLButtonElement>(null);
+	const endButton = useRef<HTMLButtonElement>(null);
+	const boardKeys = useBoardKeys();
 	/** How the tutorial was opened, while it is open. */
 	const [tutorial, setTutorial] = useState<Opened | null>(null);
 	const tutorialOpen = useRef(false);
@@ -156,6 +162,9 @@ export function Game({
 		if (ms <= 0) fn();
 		else timers.current.push(setTimeout(fn, ms));
 	}, []);
+
+	const say = (text: string) =>
+		setSaid(({ times }) => ({ times: times + 1, text }));
 
 	const showToast = useCallback(
 		(message: string) => {
@@ -264,13 +273,21 @@ export function Game({
 		openEnd();
 	};
 
+	/** The focus goes to the button that opens the end screen again, which takes its place on the page. */
+	const closeEnd = () => {
+		flushSync(() => setShowEnd(false));
+		endButton.current?.focus({ preventScroll: true });
+	};
+
 	/** Brings `Ver resultado` into view when it appears, at a loss or when the end screen closes: on a short phone it is under the fold. */
 	const showEndButton = useCallback(
-		(button: HTMLButtonElement | null) =>
+		(button: HTMLButtonElement | null) => {
+			endButton.current = button;
 			button?.scrollIntoView({
 				block: "nearest",
 				behavior: reduced ? "instant" : "smooth",
-			}),
+			});
+		},
 		[reduced],
 	);
 
@@ -341,6 +358,7 @@ export function Game({
 		const { state: next, outcome } = submitGuess(state);
 		if (outcome.kind === "repeat") {
 			showToast("Ya lo intentaste");
+			say(guessHeard(outcome, next));
 			return;
 		}
 		if (playsWinSound(outcome, isSoundOn())) readyWinSound();
@@ -354,6 +372,7 @@ export function Game({
 		}
 		later(() => {
 			setState(next);
+			say(guessHeard(outcome, next));
 			if (outcome.kind === "correct") {
 				if (outcome.status === "won") finish(next);
 				collapseGroup(
@@ -385,6 +404,18 @@ export function Game({
 			}
 			later(() => setBusy(false), reduced ? 0 : MOTION.shake);
 		}, bounceMs);
+	};
+
+	const onToggle = (word: string) => {
+		// The board shows it by doing nothing.
+		if (state.selected.length === GROUP_SIZE && !state.selected.includes(word))
+			say("Solo puedes elegir cuatro.");
+		setState((s) => toggleWord(s, word));
+	};
+
+	const onShuffle = () => {
+		setState((s) => shuffleBoard(s));
+		say("Tablero mezclado.");
 	};
 
 	/** Gives the next tip and brings it into view: on a short phone it opens under the fold. */
@@ -467,56 +498,51 @@ export function Game({
 				home={home}
 				progressOf={progressNow}
 			/>
-			<Board
-				bouncing={bouncing}
-				disabled={!playing || busy}
-				hinted={visibleTips.flatMap((tip) =>
-					tip.kind === "pair" ? tip.words : [],
-				)}
-				labels={labels}
-				merging={merging}
-				onToggle={(word) => setState((s) => toggleWord(s, word))}
-				selected={selected}
-				shaking={shaking}
-				solved={bars}
-				words={words}
-			/>
-			{/* Remounted once saved progress is in, so restored mistakes do not pop out on load. */}
-			<Mistakes
-				key={loaded ? "loaded" : "loading"}
-				left={mistakesLeft(state)}
-			/>
-			{/* Tips open below the controls, so no button moves under the player's finger. */}
-			<div
-				className="scroll-mb-[max(1rem,env(safe-area-inset-bottom))]"
-				ref={tipPanel}
-			>
-				<Controls
-					canDeselect={state.selected.length > 0}
-					canSubmit={state.selected.length === GROUP_SIZE}
+			<div className="contents" {...boardKeys}>
+				<Board
+					bouncing={bouncing}
 					disabled={!playing || busy}
-					onDeselect={() => setState((s) => clearSelection(s))}
-					onShuffle={() => setState((s) => shuffleBoard(s))}
-					onSubmit={onSubmit}
-					onTip={onTip}
-					tipsLeft={tipsLeft(state)}
+					hinted={visibleTips.flatMap((tip) =>
+						tip.kind === "pair" ? tip.words : [],
+					)}
+					labels={labels}
+					merging={merging}
+					onToggle={onToggle}
+					selected={selected}
+					shaking={shaking}
+					solved={bars}
+					words={words}
 				/>
-				{/* Remounted once saved progress is in, so restored tips are not read out as new. */}
-				<TipList
+				{/* Remounted once saved progress is in, so restored mistakes do not pop out on load. */}
+				<Mistakes
 					key={loaded ? "loaded" : "loading"}
-					puzzle={puzzle}
-					tips={visibleTips}
+					left={mistakesLeft(state)}
 				/>
+				{/* Tips open below the controls, so no button moves under the player's finger. */}
+				<div
+					className="scroll-mb-[max(1rem,env(safe-area-inset-bottom))]"
+					ref={tipPanel}
+				>
+					<Controls
+						canDeselect={state.selected.length > 0}
+						canSubmit={state.selected.length === GROUP_SIZE}
+						disabled={!playing || busy}
+						onDeselect={() => setState((s) => clearSelection(s))}
+						onShuffle={onShuffle}
+						onSubmit={onSubmit}
+						onTip={onTip}
+						tipsLeft={tipsLeft(state)}
+					/>
+					{/* Remounted once saved progress is in, so restored tips are not read out as new. */}
+					<TipList
+						key={loaded ? "loaded" : "loading"}
+						puzzle={puzzle}
+						tips={visibleTips}
+					/>
+				</div>
 			</div>
-			{/* Remounted once saved progress is in, so an old loss is not read out as new. */}
-			<p
-				className="sr-only"
-				key={loaded ? "over" : "over-loading"}
-				role="status"
-			>
-				{gameStatus === "lost"
-					? "Fin de la partida: ya no te quedan errores. Estos son los grupos."
-					: null}
+			<p className="sr-only" role="status">
+				<span key={said.times}>{said.text}</span>
 			</p>
 			{!playing && !showEnd && !busy ? (
 				<button
@@ -543,24 +569,27 @@ export function Game({
 			{tutorial ? (
 				<Tutorial {...tutorial} onClose={closeTutorial} puzzle={puzzle} />
 			) : null}
-			<Toast message={toast} />
-			{celebrating ? <Confetti onDone={() => setCelebrating(false)} /> : null}
-			{showEnd ? (
+			<Toast message={showEnd ? null : toast} />
+			{/* Not over the tutorial, which can be open since the confetti. */}
+			{showEnd && !tutorial ? (
 				<EndScreen
 					groups={puzzle.groups}
 					home={home}
 					labels={labels}
 					mistakes={mistakesMade(state)}
 					next={next}
-					onClose={() => setShowEnd(false)}
+					onClose={closeEnd}
 					onShare={onShare}
 					puzzle={puzzle}
 					rows={guessDifficulties(state)}
 					stats={stats}
 					tips={tips.length}
+					toast={toast}
 					won={gameStatus === "won"}
 				/>
 			) : null}
+			{/* After the end screen, to open over it. */}
+			{celebrating ? <Confetti onDone={() => setCelebrating(false)} /> : null}
 		</div>
 	);
 }

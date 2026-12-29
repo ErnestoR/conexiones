@@ -76,7 +76,7 @@ function emptyText(filter: ArchiveFilter | null, month: Month): string {
 }
 
 const chip =
-	"inline-flex min-h-10 items-center gap-1.5 whitespace-nowrap rounded-full border border-stone-300 px-3.5 font-medium text-sm hover:bg-stone-200 aria-pressed:border-stone-900 aria-pressed:bg-stone-900 aria-pressed:text-stone-50 aria-pressed:hover:bg-stone-700 dark:border-stone-700 dark:hover:bg-stone-800 dark:aria-pressed:border-stone-100 dark:aria-pressed:bg-stone-100 dark:aria-pressed:text-stone-900 dark:aria-pressed:hover:bg-stone-300";
+	"inline-flex min-h-10 items-center gap-1.5 whitespace-nowrap rounded-full border border-stone-300 px-3.5 font-medium text-sm hover:bg-stone-200 aria-pressed:border-stone-900 aria-pressed:bg-stone-900 aria-pressed:text-stone-50 aria-pressed:hover:bg-stone-700 aria-pressed:forced-color-adjust-none dark:border-stone-700 dark:hover:bg-stone-800 dark:aria-pressed:border-stone-100 dark:aria-pressed:bg-stone-100 dark:aria-pressed:text-stone-900 dark:aria-pressed:hover:bg-stone-300";
 
 function Archive() {
 	return (
@@ -179,11 +179,15 @@ function Results() {
 						</button>
 					))}
 				</fieldset>
-				{days.length === 0 ? (
-					<p className="rounded-lg border border-dashed border-stone-300 px-4 py-8 text-center text-stone-600 dark:border-stone-700 dark:text-stone-400">
-						{emptyText(selected, month)}
-					</p>
-				) : (
+				{/* Always there, because a screen reader only hears what changes in it. */}
+				<div role="status">
+					{days.length === 0 ? (
+						<p className="rounded-lg border border-dashed border-stone-300 px-4 py-8 text-center text-stone-600 dark:border-stone-700 dark:text-stone-400">
+							{emptyText(selected, month)}
+						</p>
+					) : null}
+				</div>
+				{days.length === 0 ? null : (
 					<div className="space-y-4">
 						{days.map(({ date, day }) => {
 							const isToday = date === dateOf(today);

@@ -1,11 +1,12 @@
 import { useEffect, useRef } from "react";
 
 /**
- * When the puzzle on the page changes, the link or button that changed it can
- * go away with the old board, and the focus with it. It moves to the new
- * puzzle's heading, so that keyboards and screen readers go on from there.
+ * When the puzzle on a page changes, or opens, the link or button that had the
+ * focus can go away, and the focus with it. It moves to the puzzle's heading, so
+ * that keyboards and screen readers go on from there. `usePageFocus` does the
+ * same from one page to another.
  */
-export function useHeadingFocus(shown: string | number | undefined): void {
+export function useHeadingFocus(shown: string | boolean | undefined): void {
 	const before = useRef(shown);
 	useEffect(() => {
 		if (before.current === shown) return;

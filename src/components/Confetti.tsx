@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 
 interface ConfettiProps {
 	/** Called once the burst has faded out, so the parent can unmount it. */
@@ -58,9 +58,20 @@ function burst(width: number, height: number): Particle[] {
  * win and only by the client; the parent skips it under reduced motion.
  */
 export function Confetti({ onDone }: ConfettiProps) {
+	const layer = useRef<HTMLDivElement>(null);
 	const ref = useRef<HTMLCanvasElement>(null);
 	const done = useRef(onDone);
 	done.current = onDone;
+
+	// The browser paints a modal dialog over the whole page, and a popover over
+	// what was there before it. So it opens again after every change of the game:
+	// one of them is the end screen, which the confetti falls over. Browsers
+	// without popovers let it fall behind.
+	useLayoutEffect(() => {
+		const popover = layer.current;
+		popover?.showPopover?.();
+		return () => popover?.hidePopover?.();
+	});
 
 	useEffect(() => {
 		const canvas = ref.current;
@@ -115,8 +126,10 @@ export function Confetti({ onDone }: ConfettiProps) {
 	return (
 		<div
 			aria-hidden="true"
-			className="pointer-events-none fixed inset-0 z-[60]"
+			className="pointer-events-none fixed inset-0 z-[60] h-full w-full overflow-hidden bg-transparent"
 			data-confetti
+			popover="manual"
+			ref={layer}
 		>
 			<canvas className="h-full w-full" ref={ref} />
 		</div>

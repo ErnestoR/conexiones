@@ -1,12 +1,21 @@
 import { Link, useMatchRoute } from "@tanstack/react-router";
+import { PRIMARY_CLASS } from "./Controls";
 import { KidsIcon } from "./KidsIcon";
 import { SoundSwitch } from "./SoundSwitch";
 
 const pill = "rounded-full hover:bg-stone-200 dark:hover:bg-stone-800";
 /** The box behind the text is 32px tall; a tap counts 4px above and below it too. */
-const navLink = `${pill} relative px-3 py-1.5 font-medium text-sm [&.active]:bg-stone-900 [&.active]:text-stone-50 dark:[&.active]:bg-stone-100 dark:[&.active]:text-stone-900 after:absolute after:inset-x-0 after:-inset-y-1 max-[359px]:px-2`;
+const navLink = `${pill} relative px-3 py-1.5 font-medium text-sm [&.active]:bg-stone-900 [&.active]:text-stone-50 [&.active]:forced-color-adjust-none dark:[&.active]:bg-stone-100 dark:[&.active]:text-stone-900 after:absolute after:inset-x-0 after:-inset-y-1 max-[359px]:px-2`;
 /** While in the section, dark on an amber disc in both modes: light on dark, its hair would turn white. */
-const kidsLink = `${pill} -my-1 flex size-10 items-center justify-center [&.active]:bg-amber-300 [&.active]:text-stone-900 [&.active]:ring-1 [&.active]:ring-stone-900`;
+const kidsLink = `${pill} -my-1 flex size-10 items-center justify-center [&.active]:bg-amber-300 [&.active]:text-stone-900 [&.active]:ring-1 [&.active]:ring-stone-900 [&.active]:forced-color-adjust-none`;
+
+/** Past the bar and the day's other puzzles: to the first tile or, without a board, to the page's heading. */
+function skip() {
+	const main = document.querySelector("main");
+	const heading = main?.querySelector("h1");
+	if (heading) heading.tabIndex = -1;
+	(main?.querySelector<HTMLElement>("[data-word]") ?? heading)?.focus();
+}
 
 /**
  * The title, the links between pages and the sound switch. The kids section has
@@ -18,6 +27,15 @@ export function Header({ shell }: { shell: boolean }) {
 	const kids = !shell && matchRoute({ to: "/ninos", fuzzy: true }) !== false;
 	return (
 		<header className="border-b border-stone-200 dark:border-stone-800">
+			{/* The first stop of the keyboard, out of sight until it gets there. */}
+			<button
+				className={`${PRIMARY_CLASS} absolute top-[calc(0.5rem+env(safe-area-inset-top))] left-[calc(0.5rem+env(safe-area-inset-left))] z-10 not-focus:sr-only`}
+				data-skip
+				onClick={skip}
+				type="button"
+			>
+				Saltar al contenido
+			</button>
 			{/* Under 360px everything is a little closer, to stay on one line down to 320px. On a narrower or enlarged screen the links and the switch drop, whole, under the title. */}
 			<div className="mx-auto flex max-w-lg flex-wrap items-center justify-between gap-y-2 px-4 py-3">
 				<div className="flex items-center gap-1.5 max-[359px]:gap-1">

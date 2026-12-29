@@ -19,6 +19,7 @@ import {
 	RESULT_NAMES,
 	type Result,
 } from "./ProgressMark";
+import { pressable } from "./pressable";
 import { ThemeMark } from "./ThemeMark";
 import { themeLabel, themeTint } from "./theme";
 
@@ -73,10 +74,11 @@ export function ResultsCalendar({
 
 	const step = (by: 1 | -1, name: string, arrow: string) => (
 		<button
+			{...pressable(!hasMonth(dates, nextMonth(month, by), now), () =>
+				onMonth(nextMonth(month, by)),
+			)}
 			aria-label={name}
-			className="size-10 rounded-full text-xl hover:bg-stone-200 disabled:cursor-not-allowed disabled:opacity-30 dark:hover:bg-stone-800"
-			disabled={!hasMonth(dates, nextMonth(month, by), now)}
-			onClick={() => onMonth(nextMonth(month, by))}
+			className="size-10 rounded-full text-xl hover:bg-stone-200 aria-disabled:cursor-not-allowed aria-disabled:text-stone-900/30 aria-disabled:hover:bg-stone-200/30 dark:hover:bg-stone-800 dark:aria-disabled:text-stone-100/30 dark:aria-disabled:hover:bg-stone-800/30"
 			type="button"
 		>
 			<span aria-hidden="true">{arrow}</span>
