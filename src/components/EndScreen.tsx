@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import type { Ref } from "react";
 import {
 	DIFFICULTY_NAMES,
 	type Difficulty,
@@ -18,6 +19,8 @@ import { SoundSwitch } from "./SoundSwitch";
 import { ThemeMark } from "./ThemeMark";
 
 interface EndScreenProps {
+	/** Its heading, which can take the focus. */
+	ref?: Ref<HTMLHeadingElement>;
 	won: boolean;
 	mistakes: number;
 	/** Tips used in the game. */
@@ -83,6 +86,7 @@ const outline =
 	"flex-1 rounded-full border border-stone-900 px-4 py-2.5 font-semibold text-sm hover:bg-stone-200 dark:border-stone-100 dark:hover:bg-stone-800";
 
 export function EndScreen({
+	ref,
 	won,
 	mistakes,
 	tips,
@@ -107,7 +111,12 @@ export function EndScreen({
 			>
 				<SoundSwitch className="absolute top-2 right-2" />
 				{/* The padding keeps a long title clear of the switch. */}
-				<h2 className="px-6 text-2xl font-black text-balance" id="end-title">
+				<h2
+					className="px-6 text-2xl font-black text-balance"
+					id="end-title"
+					ref={ref}
+					tabIndex={-1}
+				>
 					{title(won, mistakes)}
 				</h2>
 				<p className="mt-1 flex flex-wrap items-center justify-center gap-x-2 text-stone-600 dark:text-stone-400">
