@@ -17,7 +17,9 @@ export function KidsHelp({
 				que haces…
 			</li>
 			<li>Toca las cuatro fichas y luego «Enviar».</li>
-			<li>Si sale «¡Casi!», acertaste en tres.</li>
+			<li>
+				Si sale «¡Casi!», sabes que acertaste en tres, pero no cuál sobra.
+			</li>
 			<li>Puedes fallar tres veces. A la cuarta, se acaba el juego.</li>
 			<li>¿No sabes cuál sigue? Toca «Pista». Tienes tres.</li>
 			<li>En «Días» puedes jugar los de otros días.</li>

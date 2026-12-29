@@ -123,7 +123,7 @@ function kidsTexts(puzzle: Asked, { trap, odd }: Demo): Texts {
 		doubt: { title: `¿Y ${these} cuatro?`, text: trap },
 		oneAway: {
 			title: "¡Casi!",
-			text: `Tres van ${together} y ${one} no: ${odd}. Al cuarto error, se acaba.`,
+			text: `Tres van ${together} y ${one} no: aquí, ${odd}. Al cuarto error, se acaba.`,
 		},
 		clue: {
 			title: "Pista 1: una idea",

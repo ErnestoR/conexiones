@@ -48,9 +48,9 @@ describe.each(all)("the tutorial with %s", (_, audience, tiles) => {
 		expect(holdOf("doubt")).toBeGreaterThanOrEqual(3000);
 	});
 
-	it("says which one was wrong", () => {
+	it("says which one was wrong, only here: the game never does", () => {
 		const oneAway = scenes.find(({ name }) => name === "oneAway");
-		expect(oneAway?.text).toContain(demoFor(puzzle).odd);
+		expect(oneAway?.text).toContain(`aquí, ${demoFor(puzzle).odd}.`);
 	});
 
 	it("says at once to choose four and send them", () => {

@@ -105,10 +105,10 @@ function demo({
 
 const WORDS = demo({
 	words: [
-		...["Charlar", "Rato", "Norte", "Semana"],
-		...["Sur", "Familia", "Conversar", "Cero"],
-		...["Noche", "Hablar", "Pero", "Este"],
-		...["Oro", "Oeste", "Tarde", "Dialogar"],
+		...["Charlar", "Ojo", "Norte", "Uñas"],
+		...["Sur", "Dientes", "Conversar", "Ala"],
+		...["Pelo", "Hablar", "Radar", "Este"],
+		...["Reconocer", "Oeste", "Alambre", "Dialogar"],
 	],
 	groups: [
 		{
@@ -125,21 +125,21 @@ const WORDS = demo({
 		},
 		{
 			name: "Completan una frase",
-			category: "Toda la ___",
-			words: ["Noche", "Semana", "Tarde", "Familia"],
-			text: "Toda la noche, la semana, la tarde, la familia.",
+			category: "Cepillo de ___",
+			words: ["Dientes", "Uñas", "Pelo", "Alambre"],
+			text: "Cepillo de dientes, de uñas, de pelo, de alambre.",
 		},
 		{
 			name: "Juego de palabras",
-			category: "Con una letra más son animales",
-			words: ["Rato", "Oro", "Cero", "Pero"],
-			text: "Con una letra más son animales: ratón, loro, cerdo y perro.",
+			category: "Se leen igual al revés",
+			words: ["Ojo", "Ala", "Radar", "Reconocer"],
+			text: "Ojo, ala, radar y reconocer se leen igual al revés.",
 		},
 	],
-	clue: "Dos palabras cortas van antes de cada una.",
-	wrong: ["Noche", "Semana", "Tarde", "Rato"],
-	trap: "Las cuatro hablan de tiempo.",
-	odd: "«Rato»",
+	clue: "Antes de cada una va algo del baño.",
+	wrong: ["Dientes", "Uñas", "Pelo", "Ojo"],
+	trap: "Las cuatro son del cuerpo.",
+	odd: "«Ojo»",
 });
 
 const CLOCKS: Four = ["⏰", "⌚", "⏳", "🕰"];
