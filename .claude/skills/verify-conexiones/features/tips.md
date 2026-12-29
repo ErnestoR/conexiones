@@ -20,7 +20,7 @@ A game has three tips, given one at a time with `Pista`, each stronger than the 
 
 ## How to get to it (user POV)
 
-Any puzzle page, `Pista` under the board, first of the four controls. `¿Cómo se juega?` explains it.
+Any puzzle page, `Pista` under the board, first of the four controls. The [tutorial](./tutorial.md) shows the three.
 
 ## Driving it with Playwright
 
