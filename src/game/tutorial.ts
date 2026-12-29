@@ -45,10 +45,13 @@ export interface DemoTimes {
 	move: number;
 	merge: number;
 	shake: number;
+	/** `¡Casi!`, before the demo takes out the entry that is of another group. */
+	notice: number;
 }
 
 type Act =
 	| { do: "select"; words: readonly string[] }
+	| { do: "takeOut"; word: string }
 	| { do: "submit" }
 	| { do: "shuffle" }
 	| { do: "tip" };
@@ -87,6 +90,8 @@ function play(game: GameState, act: Act, times: DemoTimes): Frame[] {
 			}
 			return frames;
 		}
+		case "takeOut":
+			return [{ ...resting(toggleWord(game, act.word)), oneAway: true }];
 		case "shuffle":
 			return [
 				pressed("shuffle"),
@@ -103,7 +108,7 @@ function play(game: GameState, act: Act, times: DemoTimes): Frame[] {
 			];
 			if (outcome.kind !== "correct") {
 				const oneAway = outcome.kind === "one-away";
-				const after = { ...resting(state), oneAway };
+				const after = { ...resting(state, times.notice), oneAway };
 				return [...sent, { ...after, shaking: guess, ms: times.shake }, after];
 			}
 			const gathered = raiseToTopRow(board(game), guess);
@@ -149,6 +154,7 @@ export type SceneName = (typeof SCENES)[number];
 function actsOf({ puzzle }: Demo): Partial<Record<SceneName, Act[]>> {
 	const [yellow, green, blue, purple] = puzzle.groups;
 	const wrong = puzzle.misdirections[0]?.words ?? [];
+	const odd = wrong.filter((word) => !blue.words.includes(word));
 	const solve = ({ words }: Group): Act[] => [
 		{ do: "select", words },
 		{ do: "submit" },
@@ -158,18 +164,19 @@ function actsOf({ puzzle }: Demo): Partial<Record<SceneName, Act[]>> {
 		green: solve(green),
 		shuffle: [{ do: "shuffle" }],
 		doubt: [{ do: "select", words: wrong }],
-		oneAway: [{ do: "submit" }],
+		// Which one it was, the game does not say: the demo does, and goes on without it.
+		oneAway: [
+			{ do: "submit" },
+			...odd.map((word): Act => ({ do: "takeOut", word })),
+		],
 		clue: [{ do: "tip" }],
 		pair: [{ do: "tip" }],
 		category: [{ do: "tip" }],
+		// The three that were right are still taken.
 		blue: [
-			// Takes out the one that was wrong, and adds the one that was missing.
 			{
 				do: "select",
-				words: [
-					...wrong.filter((word) => !blue.words.includes(word)),
-					...blue.words.filter((word) => !wrong.includes(word)),
-				],
+				words: blue.words.filter((word) => !wrong.includes(word)),
 			},
 			{ do: "submit" },
 		],

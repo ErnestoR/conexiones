@@ -74,6 +74,10 @@
 	@media (orientation: landscape) and (max-height: 30rem)
 );
 
+/* `short:` and `narrow:`: the tutorial has little room for its text, on a small phone or with large letters. `rem` here grows with the letters. */
+@custom-variant short (@container tutorial (height < 36rem));
+@custom-variant narrow (@container tutorial (width < 17rem));
+
 /* `safe-p-4`: padding of at least that much, and enough to clear the notch and the home indicator. */
 @utility safe-p-* {
 	padding-top: max(--spacing(--value(integer)), env(safe-area-inset-top));

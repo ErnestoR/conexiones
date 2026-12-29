@@ -6,6 +6,13 @@ import { TipIcon } from "./TipIcon";
 /** Describes the two marked tiles to screen readers (`Tile`). */
 export const PAIR_TIP_ID = "pair-tip";
 
+/** What the second tip says; the board shows which two. */
+export function pairTip(puzzle: Pick<Puzzle, "audience" | "tiles">): string {
+	return puzzle.tiles === "pictogram"
+		? `Los dos ${entryName(puzzle)} marcados van juntos`
+		: "Las dos palabras marcadas van juntas";
+}
+
 function TipText({ tip, puzzle }: { tip: Tip; puzzle: Puzzle }) {
 	switch (tip.kind) {
 		case "clue":
@@ -15,9 +22,7 @@ function TipText({ tip, puzzle }: { tip: Tip; puzzle: Puzzle }) {
 			const names = tip.words.map((word) => labels?.[word] ?? word).join(", ");
 			return (
 				<p id={PAIR_TIP_ID}>
-					{labels
-						? `Los dos ${entryName(puzzle)} marcados van juntos`
-						: "Las dos palabras marcadas van juntas"}
+					{pairTip(puzzle)}
 					{/* The board shows which two; a screen reader has to hear them. */}
 					<span className="sr-only">: {names}</span>.
 				</p>

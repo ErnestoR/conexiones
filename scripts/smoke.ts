@@ -465,6 +465,7 @@ const PARTS = {
 		tutorialPlaysJourney,
 		tutorialOnceJourney,
 		tutorialMidGameJourney,
+		tutorialOverEndJourney,
 		tutorialByHandJourney,
 		tutorialLayoutJourney,
 		tutorialOfflineJourney,
@@ -5369,7 +5370,11 @@ function tutorialButton(page: Page, name: string): Locator {
 
 /** Closed, and out of the page too: the browser tells the page of it in the next frame. */
 function untilTutorialCloses(page: Page): Promise<void> {
-	return untilCount(page.locator("dialog"), 0, "the tutorial");
+	return untilCount(
+		page.locator("dialog:not([aria-labelledby='end-title'])"),
+		0,
+		"the tutorial",
+	);
 }
 
 async function openRules(page: Page) {
@@ -5454,6 +5459,8 @@ async function tutorialPlaysJourney() {
 			const said = new Set<string>();
 			let shuffled = "";
 			let stopped = false;
+			/** How long the four that look right stay in sight before `Enviar`. */
+			let looking = 0;
 			let ms = 0;
 			for (let now = await tutorialState(page); ; now = await run(STEP_MS)) {
 				const { scene = "", tiles, taken, left, oneAway } = now;
@@ -5463,7 +5470,7 @@ async function tutorialPlaysJourney() {
 				}
 				if (scene === "end") break;
 				ms += STEP_MS;
-				expect(ms < 100_000, `the demo should be over by now, at ${scene}`);
+				expect(ms < 115_000, `the demo should be over by now, at ${scene}`);
 				expect(
 					left === undefined ||
 						scene === "oneAway" ||
@@ -5481,6 +5488,11 @@ async function tutorialPlaysJourney() {
 					await setVisibility(page, "visible");
 					await settle(page);
 				}
+				if (scene === "doubt" && taken.length === 4) looking += STEP_MS;
+				expect(
+					scene !== "clue" || taken.length === 3,
+					"the wrong tile should be out before the tips",
+				);
 				if (scene === "shuffle") {
 					shuffled ||= `${tiles}`;
 					if (`${tiles}` !== shuffled) shuffled = "yes";
@@ -5492,6 +5504,10 @@ async function tutorialPlaysJourney() {
 			);
 			expect(said.size === scenes.length, "each scene has its own sentence");
 			expect(stopped, "the demo should have been paused");
+			expect(
+				looking >= 3000,
+				`the four that look right should stay in sight, got ${looking} ms`,
+			);
 			expect(shuffled === "yes", "Mezclar should move the tiles");
 
 			await tutorialButton(page, "Ver otra vez").click();
@@ -5722,6 +5738,55 @@ async function tutorialMidGameJourney(browser: Browser) {
 	);
 }
 
+/** Opened between the confetti and the end screen, it leaves the focus on the end screen, which opened meanwhile. */
+async function tutorialOverEndJourney(browser: Browser) {
+	const context = await browser.newContext({ viewport: PHONE });
+	const page = watched(await context.newPage());
+	await page.clock.install({ time: noonOf(lastDay) });
+	await page.goto(`${ORIGIN}${BASE}${pathOf(puzzle)}`);
+	const last = puzzle.groups[3];
+	for (const group of puzzle.groups.slice(0, 3))
+		await solveGroup(page, puzzle, group);
+	const board = page.getByLabel("Tablero").first();
+	for (const name of last.words)
+		await board.getByRole("button", { name, exact: true }).click();
+	await page.clock.pauseAt((await page.evaluate(() => Date.now())) + 1000);
+	await page.getByRole("button", { name: "Enviar" }).click();
+	// A little at a time: each step of the win waits for the page to draw the one before.
+	const confetti = page.locator("[data-confetti]");
+	for (let i = 0; i < 60 && (await confetti.count()) === 0; i++) {
+		await page.clock.runFor(50);
+		await settle(page);
+	}
+	await helpButton(page).click();
+	await tutorial(page).waitFor();
+	const end = page.locator("#end-title");
+	await page.clock.runFor(2000);
+	await settle(page);
+	expect(
+		(await end.count()) === 0,
+		"the end screen should wait for the tutorial to close",
+	);
+	await page.keyboard.press("Escape");
+	await untilTutorialCloses(page);
+	await until(
+		page,
+		() => document.activeElement?.id === "end-title",
+		"the focus to go to the end screen",
+	);
+	await page.keyboard.press("Tab");
+	expect(
+		await page.evaluate(
+			() =>
+				document.activeElement?.closest('[aria-labelledby="end-title"]') !==
+				null,
+		),
+		"the next button should be one of the end screen",
+	);
+	await context.close();
+	console.log("✔ closed over the end screen, the tutorial gives it the focus");
+}
+
 /** With reduced motion nothing runs or moves: the same scenes, by hand, each at its end. */
 async function tutorialByHandJourney() {
 	const context = await newVisitor({
@@ -5776,9 +5841,20 @@ function tutorialProblems(dialog: Element): string[] {
 	if (dialog.scrollHeight > dialog.clientHeight) problems.push("scrolls");
 	const stage = dialog.querySelector("[data-scene]") as HTMLElement;
 	const room = stage.getBoundingClientRect();
-	const shown = (
-		stage.querySelector(":scope > * > *") as HTMLElement
-	).getBoundingClientRect();
+	const picture = stage.querySelector(":scope > * > *") as HTMLElement;
+	const shown = picture.getBoundingClientRect();
+	const said = dialog.querySelector("[aria-live]") as HTMLElement;
+	if (said.scrollHeight > said.clientHeight + 1)
+		problems.push("the sentence does not fit its room");
+	if (stage.dataset.scene === "calendar") {
+		const scale = shown.width / picture.offsetWidth;
+		const sizes = [...stage.querySelectorAll("a, h2, th, td span span")].map(
+			(el) => Number.parseFloat(getComputedStyle(el).fontSize) * scale,
+		);
+		const smallest = Math.min(...sizes);
+		if (smallest < 9)
+			problems.push(`the calendar has ${smallest.toFixed(1)}px letters`);
+	}
 	if (shown.bottom > room.bottom + 1 || shown.right > room.right + 1)
 		problems.push("the board is larger than its room");
 	for (const button of dialog.querySelectorAll("button")) {
@@ -5802,43 +5878,54 @@ function tutorialProblems(dialog: Element): string[] {
 	return problems;
 }
 
-/** Every scene of every demo fits, from 320 px up and on a phone's side, in light and dark, and calls the tiles what they are. */
+/** Every scene of every demo fits, from 320 px up, on a phone's side and with large letters, in light and dark, and calls the tiles what they are. */
 async function tutorialLayoutJourney() {
+	/** `letters`: how large the player has them, in percent. */
 	const screens = [
-		{ width: 320, height: 568 },
-		{ width: 390, height: 664 },
-		PHONE,
-		{ width: 667, height: 375 },
-		{ width: 1280, height: 800 },
+		{ width: 320, height: 480, letters: 100 },
+		{ width: 320, height: 568, letters: 100 },
+		{ width: 320, height: 568, letters: 130 },
+		{ width: 390, height: 664, letters: 100 },
+		{ ...PHONE, letters: 100 },
+		{ ...PHONE, letters: 200 },
+		{ width: 667, height: 375, letters: 100 },
+		{ width: 1280, height: 800, letters: 100 },
 	];
+	type Screen = (typeof screens)[number];
+	const nameOf = ({ width, height, letters }: Screen) =>
+		`${width}x${height}${letters === 100 ? "" : `-letters-${letters}`}`;
 	const problems: string[] = [];
 	let shots = 0;
-	const visit = async (p: Puzzle, i: number) => {
+	/** `only`: on one screen, and with the button to pause the demo, which reduced motion does without: the row with the least room. */
+	const visit = async (p: Puzzle, i: number, only?: Screen) => {
 		const context = await newVisitor({
-			reducedMotion: "reduce",
+			reducedMotion: only ? "no-preference" : "reduce",
+			viewport: only ?? PHONE,
 			colorScheme: i % 2 === 0 ? "light" : "dark",
 			deviceScaleFactor: 2,
 		});
 		const page = watched(await context.newPage());
-		const kind = kindOf(p);
+		const kind = only ? `${kindOf(p)}, playing` : kindOf(p);
 		await page.goto(`${ORIGIN}${BASE}${pathOf(p)}`);
 		await tutorial(page).waitFor();
+		// From here on, each scene waits, and its name for the button is the longest one.
+		if (only) await tutorialButton(page, "Pausar").click();
 		await page.evaluate(() => document.fonts.ready);
 		for (const [at, scene] of scenesOf(p).entries()) {
-			for (const viewport of screens) {
-				await page.setViewportSize(viewport);
+			for (const screen of only ? [only] : screens) {
+				await page.setViewportSize(screen);
 				// The board takes its new size in the next frame.
-				await page.evaluate(
-					() =>
-						new Promise((done) =>
-							requestAnimationFrame(() => requestAnimationFrame(done)),
-						),
-				);
-				const size = `${viewport.width}x${viewport.height}`;
+				await page.evaluate((letters) => {
+					document.documentElement.style.fontSize = `${letters}%`;
+					return new Promise((done) =>
+						requestAnimationFrame(() => requestAnimationFrame(done)),
+					);
+				}, screen.letters);
+				const size = nameOf(screen);
 				for (const problem of await tutorial(page).evaluate(tutorialProblems))
 					problems.push(`${kind}, ${scene} at ${size}: ${problem}`);
-				if (viewport.width > PHONE.width) continue;
-				const shot = `tutorial-${kind}-${viewport.width}x${viewport.height}-${String(at + 1).padStart(2, "0")}-${scene}.png`;
+				if (only || screen.width > PHONE.width) continue;
+				const shot = `tutorial-${kind}-${size}-${String(at + 1).padStart(2, "0")}-${scene}.png`;
 				await page.screenshot({ path: join(EVIDENCE_DIR, shot) });
 				shots++;
 			}
@@ -5851,13 +5938,18 @@ async function tutorialLayoutJourney() {
 		}
 		await context.close();
 	};
-	await Promise.all(TUTORIAL_KINDS.map(visit));
+	await Promise.all([
+		...TUTORIAL_KINDS.map((p, i) => visit(p, i)),
+		...screens
+			.filter(({ width }) => width <= PHONE.width)
+			.map((screen) => visit(puzzle, 0, screen)),
+	]);
 	expect(
 		problems.length === 0,
 		`the tutorial should fit, got ${problems.length} problem(s):\n  ${problems.join("\n  ")}`,
 	);
 	console.log(
-		`✔ every scene fits ${screens.map((s) => `${s.width}x${s.height}`).join(", ")} (${shots} screenshots, ${EVIDENCE_DIR}/tutorial-*.png)`,
+		`✔ every scene fits ${screens.map(nameOf).join(", ")} (${shots} screenshots, ${EVIDENCE_DIR}/tutorial-*.png)`,
 	);
 }
 

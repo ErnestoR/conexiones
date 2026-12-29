@@ -53,6 +53,8 @@ interface ResultsCalendarProps {
 	onMonth: (month: Month) => void;
 	/** The calendar of the kids section: one puzzle a day, with a larger mark, and links that stay in the section. */
 	kids?: boolean;
+	/** What each mark and each place in a day means, under the month. */
+	legend?: boolean;
 }
 
 /** One month of results: every puzzle of every day, by its place, and a way into the days that have opened. */
@@ -63,6 +65,7 @@ export function ResultsCalendar({
 	month,
 	onMonth,
 	kids = false,
+	legend = true,
 }: ResultsCalendarProps) {
 	const names = kids ? KIDS_RESULT_NAMES : RESULT_NAMES;
 	/** The archive goes on to the current month, also when it has no puzzle yet; the kids calendar does not. */
@@ -138,18 +141,20 @@ export function ResultsCalendar({
 					))}
 				</tbody>
 			</table>
-			<ul
-				aria-label="Lo que dice cada marca"
-				className="mt-2 flex flex-wrap justify-center gap-x-3 gap-y-1 text-xs text-stone-600 dark:text-stone-400"
-			>
-				{RESULTS.map((result) => (
-					<li className="flex items-center gap-1" key={result}>
-						<ProgressMark result={result} />
-						{names[result]}
-					</li>
-				))}
-			</ul>
-			{kids ? null : (
+			{legend ? (
+				<ul
+					aria-label="Lo que dice cada marca"
+					className="mt-2 flex flex-wrap justify-center gap-x-3 gap-y-1 text-xs text-stone-600 dark:text-stone-400"
+				>
+					{RESULTS.map((result) => (
+						<li className="flex items-center gap-1" key={result}>
+							<ProgressMark result={result} />
+							{names[result]}
+						</li>
+					))}
+				</ul>
+			) : null}
+			{kids || !legend ? null : (
 				<p className="mt-1 text-center text-xs text-balance text-stone-600 dark:text-stone-400">
 					En cada día, arriba: fácil y media; abajo: pictogramas
 					{hasHard ? " y difícil" : ""}.

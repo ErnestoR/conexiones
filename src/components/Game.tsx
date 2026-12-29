@@ -190,7 +190,7 @@ export function Game({
 
 	const closeTutorial = () => {
 		setTutorial(null);
-		// To the button that opened it, which Safari does not do by itself: a click does not focus a button there. Without one, the page starts at its puzzle.
+		// To the button that opened it, which Safari does not do by itself: a click does not focus a button there. Without one, the page starts at its puzzle. An end screen that was waiting for this opens now, and takes the focus from both.
 		const back = tutorial?.first ? title : helpButton;
 		back.current?.focus({ preventScroll: true });
 	};
