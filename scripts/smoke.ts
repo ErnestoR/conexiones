@@ -9,6 +9,7 @@ import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { delimiter, join } from "node:path";
+import axe from "axe-core";
 import type { Browser, BrowserContext, Locator, Page } from "playwright";
 import {
 	BOUNCE_TOTAL_MS,
@@ -470,6 +471,13 @@ const PARTS = {
 		tutorialLayoutJourney,
 		tutorialOfflineJourney,
 	],
+	a11y: [
+		keyboardGameJourney,
+		keyboardLossJourney,
+		keyboardPagesJourney,
+		focusRingJourney,
+		axeJourney,
+	],
 	offline: [
 		installJourney,
 		safeAreaJourney,
@@ -557,6 +565,7 @@ try {
 } finally {
 	await browser.close();
 	server.close();
+	(await kidsSite?.catch(() => undefined))?.pages.close();
 	// A journey that failed left its own server running, and that would keep Node alive.
 	if (process.exitCode) process.exit();
 }
@@ -4688,7 +4697,8 @@ function openKidsSite(): Promise<KidsSite> {
 				date: dateOf(ORDINARY_DAY),
 			}),
 		};
-		const site = await buildSite("kids", async (copy) => {
+		// Two parts use it, and they can run side by side on different ports.
+		const site = await buildSite(`kids-${PORT}`, async (copy) => {
 			for (const { id } of everyPlayable.filter(isKids))
 				await rm(join(copy, "puzzles", filenameForId(id)));
 			for (const p of [...all, ordinary.words, ordinary.pictures])
@@ -5349,7 +5359,6 @@ async function kidsOfflineJourney(browser: Browser) {
 	console.log("✔ the kids section works offline");
 	await context.close();
 	pages.close();
-	site.close();
 }
 
 function helpButton(page: Page): Locator {
@@ -5990,6 +5999,693 @@ async function tutorialOfflineJourney(browser: Browser) {
 	await context.close();
 	pages.close();
 	console.log("✔ the tutorial works offline, in both sections");
+}
+
+/** Init script: records into `window.heard` what a screen reader reads out by itself, which is whatever appears in a live region that it can reach. */
+function recordHeard() {
+	const heard: string[] = [];
+	Object.assign(window, { heard });
+	const hidden = '[aria-hidden="true"], [inert]';
+	new MutationObserver((changes) => {
+		const whole = new Set<Element>();
+		for (const { target, addedNodes } of changes) {
+			const from = target instanceof Element ? target : target.parentElement;
+			const region = from?.closest('[role="status"], [aria-live]');
+			if (!region || region.closest(hidden)) continue;
+			// What is outside a modal dialog is not there for a screen reader.
+			const modal = document.querySelector("dialog:modal");
+			if (modal && !modal.contains(region)) continue;
+			if (region.matches('[role="status"], [aria-atomic="true"]'))
+				whole.add(region);
+			else
+				for (const node of addedNodes)
+					if (node.textContent) heard.push(node.textContent);
+		}
+		for (const { textContent } of whole)
+			if (textContent) heard.push(textContent);
+	}).observe(document, { childList: true, characterData: true, subtree: true });
+}
+
+/** What has been read out since the last time. */
+function heardNow(page: Page): Promise<string[]> {
+	return page.evaluate(() =>
+		(window as unknown as { heard: string[] }).heard.splice(0),
+	);
+}
+
+/** Exactly these texts are read out, each once, and nothing else. */
+async function expectHeard(
+	page: Page,
+	expected: readonly (string | RegExp)[],
+	when: string,
+) {
+	const heard: string[] = [];
+	for (let i = 0; i < 100 && heard.length < expected.length; i++) {
+		heard.push(...(await heardNow(page)));
+		await sleep(50);
+	}
+	await sleep(150);
+	heard.push(...(await heardNow(page)));
+	expect(
+		heard.length === expected.length &&
+			expected.every((text, i) =>
+				typeof text === "string"
+					? text === heard[i]
+					: text.test(heard[i] as string),
+			),
+		`${when} a screen reader should say [${expected.join(" | ")}], got [${heard.join(" | ")}]`,
+	);
+}
+
+async function untilFocusOn(locator: Locator, when: string) {
+	for (let i = 0; i < 100; i++) {
+		if (
+			(await locator.count()) === 1 &&
+			(await locator.evaluate((el) => el === document.activeElement))
+		)
+			return;
+		await sleep(50);
+	}
+	const now = await locator.page().evaluate(() => {
+		const { tagName, ariaLabel, textContent } =
+			document.activeElement as HTMLElement;
+		return `${tagName} "${(ariaLabel ?? textContent ?? "").slice(0, 40)}"`;
+	});
+	throw new Error(`✖ the focus should be on ${locator} ${when}, got ${now}`);
+}
+
+/** With the arrows alone, from wherever the focus is on the board or its buttons, to a tile. */
+async function arrowTo(page: Page, name: string) {
+	for (let i = 0; i < 12; i++) {
+		const key = await page.evaluate((name) => {
+			const tiles = [
+				...document.querySelectorAll<HTMLElement>("main [data-word]"),
+			];
+			const from = tiles.indexOf(document.activeElement as HTMLElement);
+			const to = tiles.findIndex(
+				(el) => (el.getAttribute("aria-label") ?? el.textContent) === name,
+			);
+			const rows = Math.floor(to / 4) - Math.floor(from / 4);
+			if (from === -1 || rows < 0) return "ArrowUp";
+			if (rows > 0) return "ArrowDown";
+			return to === from ? null : to > from ? "ArrowRight" : "ArrowLeft";
+		}, name);
+		if (!key) return;
+		await page.keyboard.press(key);
+	}
+	throw new Error(`✖ the arrows should reach the tile ${name}`);
+}
+
+/** With the arrows alone, to a button under the board. */
+async function arrowToButton(page: Page, name: RegExp) {
+	for (let i = 0; i < 8; i++) {
+		const { on, at, to } = await page.evaluate((source) => {
+			const active = document.activeElement as HTMLElement;
+			const enviar = [...document.querySelectorAll("main button")].find(
+				(el) => el.textContent === "Enviar",
+			);
+			const row = [
+				...(enviar?.parentElement?.parentElement?.querySelectorAll("button") ??
+					[]),
+			];
+			return {
+				on: active.dataset.word === undefined ? "button" : "tile",
+				at: row.indexOf(active as HTMLButtonElement),
+				to: row.findIndex((el) =>
+					new RegExp(source).test(el.textContent ?? ""),
+				),
+			};
+		}, name.source);
+		if (on === "button" && at === to) return;
+		await page.keyboard.press(
+			on === "tile" ? "ArrowDown" : to > at ? "ArrowRight" : "ArrowLeft",
+		);
+	}
+	throw new Error(`✖ the arrows should reach the button ${name}`);
+}
+
+/** Selects these four, one by one, with `Space` and `Enter` in turn, and goes down to `Enviar`. */
+async function pickByKeyboard(page: Page, names: readonly string[]) {
+	const board = page.getByLabel("Tablero").first();
+	for (const [i, name] of names.entries()) {
+		await arrowTo(page, name);
+		await page.keyboard.press(i % 2 ? "Enter" : "Space");
+		const tile = board.getByRole("button", { name, exact: true });
+		await until(
+			page,
+			() => document.activeElement?.getAttribute("aria-pressed") === "true",
+			"the tile to say that it is selected",
+		);
+		await untilFocusOn(tile, "after it is selected");
+	}
+	await arrowToButton(page, /^Enviar$/);
+}
+
+/** `Tab` goes round and round in the open dialog, both ways, and never to the page behind it. */
+async function expectFocusInside(page: Page, what: string) {
+	for (const key of ["Tab", "Shift+Tab"])
+		for (let i = 0; i < 12; i++) {
+			await page.keyboard.press(key);
+			expect(
+				await page.evaluate(
+					() =>
+						document.activeElement === document.body ||
+						document.activeElement?.closest("dialog:modal") !== null,
+				),
+				`${key} should stay in ${what}`,
+			);
+		}
+}
+
+function endHeading(page: Page): Locator {
+	return page.locator("dialog h2#end-title");
+}
+
+function enviarButton(page: Page): Locator {
+	return page
+		.locator("main")
+		.getByRole("button", { name: "Enviar", exact: true });
+}
+
+/** The tutorial and the rules by keyboard, from the button that opens them and back to it. */
+async function helpByKeyboard(page: Page) {
+	await helpButton(page).focus();
+	await page.keyboard.press("Enter");
+	await tutorial(page).waitFor();
+	await expectFocusInside(page, "the tutorial");
+	await page.keyboard.press("Escape");
+	await untilTutorialCloses(page);
+	await untilFocusOn(helpButton(page), "after the tutorial closes");
+	await page.keyboard.press("Enter");
+	await tutorialButton(page, "Reglas").focus();
+	await page.keyboard.press("Enter");
+	await tutorial(page).getByText("Con el teclado:").waitFor();
+	await expectFocusInside(page, "the rules");
+	await page.keyboard.press("Escape");
+	await untilTutorialCloses(page);
+	await untilFocusOn(helpButton(page), "after the rules close");
+}
+
+/** A whole game without a mouse, from the first visit to the end screen: words, pictures and the kids section. The focus is never lost, and a screen reader hears every result once. */
+async function keyboardGameJourney() {
+	const { pages, themed, ordinary } = await openKidsSite();
+	const games = [
+		{
+			p: ordinary.words,
+			day: ORDINARY_DAY - 1,
+			reducedMotion: "no-preference",
+		},
+		{ p: ordinary.pictures, day: ORDINARY_DAY, reducedMotion: "reduce" },
+		{ p: themed, day: dayOf(KIDS_TODAY), reducedMotion: "reduce" },
+	] as const;
+	await Promise.all(
+		games.map(async ({ p, day, reducedMotion }) => {
+			const context = await newVisitor({ viewport: PHONE, reducedMotion });
+			await context.addInitScript(recordHeard);
+			const page = watched(await context.newPage());
+			await page.clock.setFixedTime(noonOf(day));
+			await page.goto(`${pages.origin}${BASE}${pathOf(p)}`);
+			const labels = pictogramLabels(p);
+			const names = (words: readonly string[]) =>
+				words.map((word) => labels?.[word] ?? word);
+			const button = (name: string | RegExp) =>
+				page.locator("main").getByRole("button", { name });
+
+			// The first visit: the tutorial is open, and `Escape` leaves it.
+			await tutorial(page).waitFor();
+			await expectFocusInside(page, "the tutorial of the first visit");
+			await page.keyboard.press("Escape");
+			await untilTutorialCloses(page);
+			await untilFocusOn(
+				page.locator("main h1"),
+				"after the first visit's tutorial",
+			);
+			await page.reload();
+			await page.getByLabel("Tablero").locator("[data-word]").first().waitFor();
+			await page.keyboard.press("Tab");
+			await untilFocusOn(
+				page.getByRole("button", { name: "Saltar al contenido" }),
+				"at the first Tab",
+			);
+			await page.keyboard.press("Enter");
+			await untilFocusOn(
+				page.getByLabel("Tablero").locator("[data-word]").first(),
+				"after skipping the bar",
+			);
+			await heardNow(page);
+
+			const [yellow, green] = p.groups;
+			const almost = names([...yellow.words.slice(0, 3), green.words[0]]);
+			await pickByKeyboard(page, almost);
+			await arrowTo(page, names(green.words)[1] as string);
+			await page.keyboard.press("Space");
+			await expectHeard(
+				page,
+				["Solo puedes elegir cuatro."],
+				"at a fifth tile",
+			);
+			await arrowToButton(page, /^Enviar$/);
+			await page.keyboard.press("Enter");
+			await expectHeard(
+				page,
+				["¡Casi! Errores restantes: 3."],
+				"after three of four",
+			);
+			await untilCount(
+				enviarButton(page).and(page.locator(":not([aria-disabled])")),
+				1,
+				"`Enviar`, ready again,",
+			);
+			await untilFocusOn(enviarButton(page), "after a wrong guess");
+			await page.keyboard.press("Enter");
+			await expectHeard(page, ["Ya lo intentaste."], "after the same again");
+			await arrowToButton(page, /^Deseleccionar todo$/);
+			await page.keyboard.press("Enter");
+			await until(
+				page,
+				() => !document.querySelector('main [aria-pressed="true"]'),
+				"nothing to be selected",
+			);
+			await untilFocusOn(button("Deseleccionar todo"), "after it is pressed");
+			await arrowToButton(page, /^Mezclar$/);
+			await page.keyboard.press("Enter");
+			await expectHeard(page, ["Tablero mezclado."], "after a shuffle");
+			await untilFocusOn(button("Mezclar"), "after a shuffle");
+			await arrowToButton(page, /^Pista/);
+			for (const text of [
+				clueText(yellow),
+				pairText(p, yellow),
+				categoryText(yellow),
+			]) {
+				await page.keyboard.press("Enter");
+				await expectHeard(page, [text], "after a tip");
+				await untilFocusOn(button(/^Pista,/), "after a tip");
+				await sleep(TIP_GUARD_MS);
+			}
+
+			for (const [i, group] of p.groups.entries()) {
+				await pickByKeyboard(page, names(group.words));
+				await page.keyboard.press("Enter");
+				if (i === 3) break;
+				await expectHeard(
+					page,
+					[
+						`Grupo resuelto: ${group.category}. ${names(group.words).join(", ")}.`,
+					],
+					"after a group",
+				);
+				await untilCount(
+					page
+						.getByLabel("Tablero")
+						.locator("[data-word]:not([aria-disabled])"),
+					12 - 4 * i,
+					"the tiles left",
+				);
+				await untilFocusOn(enviarButton(page), "after a group");
+			}
+
+			// The end screen, by itself, with `Escape` and with its button.
+			await untilFocusOn(endHeading(page), "when the end screen opens");
+			await expectFocusInside(page, "the end screen");
+			await page.keyboard.press("Escape");
+			await untilCount(page.locator("dialog"), 0, "the end screen");
+			await untilFocusOn(endButton(page), "after `Escape` on the end screen");
+			await page.keyboard.press("Enter");
+			await untilFocusOn(endHeading(page), "when it opens again");
+			await page.getByRole("button", { name: "Ver tablero" }).focus();
+			await page.keyboard.press("Enter");
+			await untilFocusOn(endButton(page), "after `Ver tablero`");
+			await helpByKeyboard(page);
+			await context.close();
+		}),
+	);
+	console.log(
+		"✔ a whole game with the keyboard alone, every dialog closed with `Escape`, the focus never lost and every result read out once (words, pictures, kids)",
+	);
+}
+
+/** The last mistake by keyboard: the focus waits on `Enviar` until the end screen takes it. And a guess sent as a screen reader does, with the focus on a tile that goes away. */
+async function keyboardLossJourney(browser: Browser) {
+	const { pages, ordinary } = await openKidsSite();
+	const p = ordinary.words;
+	const context = await browser.newContext({
+		viewport: PHONE,
+		reducedMotion: "reduce",
+	});
+	await context.addInitScript(recordHeard);
+	const page = watched(await context.newPage());
+	await page.clock.install({ time: noonOf(ORDINARY_DAY - 1) });
+	await page.goto(`${pages.origin}${BASE}${pathOf(p)}`);
+	const board = page.getByLabel("Tablero");
+	await board.locator("[data-word]").first().focus();
+	const [yellow, green, blue, purple] = p.groups;
+	await pickByKeyboard(page, green.words);
+	await arrowTo(page, green.words[3] as string);
+	const place = await board
+		.locator("[data-word]")
+		.evaluateAll((all) => all.indexOf(document.activeElement as HTMLElement));
+	await enviarButton(page).evaluate((el: HTMLElement) => el.click());
+	await untilCount(board.locator("[data-word]"), 12, "the tiles left");
+	await untilFocusOn(
+		board.locator("[data-word]").nth(Math.min(place, 11)),
+		"after its tile became part of a group",
+	);
+	await heardNow(page);
+
+	for (const [i, words] of [
+		[...yellow.words.slice(0, 3), blue.words[0]],
+		[...yellow.words.slice(0, 3), blue.words[1]],
+		[...yellow.words.slice(0, 2), ...blue.words.slice(0, 2)],
+		[...yellow.words.slice(0, 2), ...purple.words.slice(0, 2)],
+	].entries()) {
+		if (i > 0) {
+			await arrowToButton(page, /^Deseleccionar todo$/);
+			await page.keyboard.press("Enter");
+		}
+		await pickByKeyboard(page, words as string[]);
+		await page.keyboard.press("Enter");
+		await expectHeard(
+			page,
+			[
+				i === 3
+					? /^Fin de la partida/
+					: `${i < 2 ? "¡Casi!" : "No es un grupo."} Errores restantes: ${3 - i}.`,
+			],
+			`after mistake ${i + 1}`,
+		);
+		await page.clock.runFor(1000);
+	}
+	await page.clock.runFor(3 * MOTION.revealGap);
+	await expectRevealed(page, p);
+	await untilFocusOn(enviarButton(page), "after a loss");
+	await page.keyboard.press("Tab");
+	await untilFocusOn(endButton(page), "one Tab after a loss");
+	await page.clock.runFor(LOSS_END_SCREEN_MS);
+	await untilFocusOn(endHeading(page), "when the end screen opens by itself");
+	expect((await heardNow(page)).length === 0, "nothing more should be said");
+	await page.keyboard.press("Escape");
+	await untilFocusOn(endButton(page), "after `Escape`");
+	await context.close();
+	console.log(
+		"✔ a loss leaves the focus in its place until the end screen opens; a tile that goes away passes it to the next",
+	);
+}
+
+/** From page to page: the focus goes to what opened, comes back to the link that led there, and stays on what is pressed again and again. */
+async function keyboardPagesJourney(browser: Browser) {
+	const { words, themed, ordinary } = await openKidsSite();
+	const press = async (locator: Locator) => {
+		await locator.focus();
+		await page.keyboard.press("Enter");
+	};
+	const { page, open } = await kidsPage(browser, ORDINARY_DAY);
+	const heading = page.locator("main h1");
+	const nav = page.getByRole("navigation", { name: "Principal" });
+	await open("/archivo");
+	const row = archiveList(page).getByRole("link", {
+		name: new RegExp(`#${ordinary.words.id}`),
+	});
+	await press(row);
+	await page.getByLabel("Tablero").waitFor();
+	await untilFocusOn(heading, "on a page opened from the archive");
+	await page.goBack();
+	await untilFocusOn(row, "back in the archive");
+	const earlier = page.getByRole("button", { name: "Mes anterior" });
+	await earlier.focus();
+	for (
+		let i = 0;
+		i < 40 && (await earlier.getAttribute("aria-disabled")) === null;
+		i++
+	) {
+		await page.keyboard.press("Enter");
+		await settle(page);
+	}
+	await untilFocusOn(earlier, "on the first month");
+	await press(nav.getByRole("link", { name: "Hoy" }));
+	await page.getByLabel("Tablero").waitFor();
+	await untilFocusOn(
+		nav.getByRole("link", { name: "Hoy" }),
+		"after a link of the top bar",
+	);
+	const title = await page.title();
+	await page
+		.getByRole("status")
+		.getByText(title, { exact: true })
+		.waitFor({ state: "attached" });
+	await page.context().close();
+
+	const kids = await kidsPage(browser, dayOf(KIDS_TODAY));
+	await kids.open("/ninos/dias");
+	const day = calendarDay(kids.page, words.date).getByRole("link");
+	await day.focus();
+	await kids.page.keyboard.press("Enter");
+	await kidsHeading(kids.page, words).waitFor();
+	await untilFocusOn(
+		kids.page.locator("main h1"),
+		"on a day opened from the calendar",
+	);
+	await kids.page.goBack();
+	await untilFocusOn(day, "back on the calendar");
+	await kids.open("/ninos");
+	await kidsHeading(kids.page, themed, true).waitFor();
+	await kids.page.context().close();
+	console.log(
+		"✔ from page to page the focus goes to what opened, and back to the link that led there",
+	);
+}
+
+interface Screen {
+	name: string;
+	path: string;
+	day: number;
+	saved?: [string, string][];
+	/** What to do on it first. */
+	first?: (page: Page) => Promise<unknown>;
+}
+
+/** The main screens, on invented boards. */
+async function mainScreens(): Promise<Screen[]> {
+	const { words, pictures, themed, locked, ordinary } = await openKidsSite();
+	const today = dayOf(KIDS_TODAY);
+	const game = (p: Puzzle, day: number) => ({ path: pathOf(p), day });
+	const won = (p: Puzzle) => savedGame(p, "won");
+	const inDialog = (page: Page) => page.getByRole("dialog").waitFor();
+	return [
+		{
+			name: "words, with tips",
+			...game(ordinary.words, ORDINARY_DAY),
+			first: async (page) => {
+				for (let i = 0; i < 2; i++) {
+					await tipButton(page).click();
+					await untilCount(tipItems(page), i + 1, "the tips");
+					await page.clock.runFor(TIP_GUARD_MS);
+				}
+				await page.locator("main [data-word]").first().click();
+			},
+		},
+		{ name: "pictures", ...game(ordinary.pictures, ORDINARY_DAY) },
+		{ name: "the home page", path: "/", day: ORDINARY_DAY },
+		{
+			name: "a win",
+			...game(ordinary.words, ORDINARY_DAY),
+			saved: won(ordinary.words),
+			first: inDialog,
+		},
+		{
+			name: "a loss, with pictures",
+			...game(ordinary.pictures, ORDINARY_DAY),
+			saved: savedGame(ordinary.pictures, "lost"),
+			first: inDialog,
+		},
+		{
+			name: "a finished board",
+			...game(ordinary.words, ORDINARY_DAY),
+			saved: savedGame(ordinary.words, "lost"),
+			first: async (page) => {
+				await inDialog(page);
+				await page.keyboard.press("Escape");
+				await endButton(page).waitFor();
+			},
+		},
+		{
+			name: "the tutorial",
+			...game(ordinary.words, ORDINARY_DAY),
+			first: (page) => helpButton(page).click(),
+		},
+		{
+			name: "the rules",
+			...game(ordinary.words, ORDINARY_DAY),
+			first: openRules,
+		},
+		{
+			name: "the archive",
+			path: "/archivo",
+			day: ORDINARY_DAY,
+			saved: won(ordinary.words),
+			first: (page) => archiveList(page).getByRole("link").first().waitFor(),
+		},
+		{ name: "a locked puzzle", ...game(ordinary.words, today) },
+		{ name: "an unknown puzzle", path: "/rompecabezas/99999", day: today },
+		{ name: "the kids section", ...game(themed, today), path: "/ninos" },
+		{
+			name: "the kids end screen",
+			...game(words, today),
+			saved: won(words),
+			first: inDialog,
+		},
+		{
+			name: "the kids calendar",
+			path: "/ninos/dias",
+			day: today,
+			saved: [...won(words), ...savedGame(pictures, "lost")],
+			first: (page) => page.getByRole("table").waitFor(),
+		},
+		{ name: "a locked kids puzzle", ...game(locked, today) },
+	];
+}
+
+/** Opens every main screen on a small phone in light and on a computer in dark, a few at a time. */
+async function onMainScreens(
+	browser: Browser,
+	look: (page: Page, where: string) => Promise<void>,
+): Promise<number> {
+	const { pages } = await openKidsSite();
+	const screens = await mainScreens();
+	const queue = screens.flatMap((screen) => [
+		{ ...screen, width: 320, height: 568, dark: false },
+		{ ...screen, width: 1280, height: 800, dark: true },
+	]);
+	const total = queue.length;
+	const visitAll = async () => {
+		for (let at = queue.shift(); at; at = queue.shift()) {
+			const { width, height, dark } = at;
+			const context = await browser.newContext({
+				viewport: { width, height },
+				reducedMotion: "reduce",
+				colorScheme: dark ? "dark" : "light",
+			});
+			await context.addInitScript((entries) => {
+				for (const [key, value] of entries) localStorage.setItem(key, value);
+			}, at.saved ?? []);
+			const page = watched(await context.newPage());
+			await page.clock.install({ time: noonOf(at.day) });
+			await page.goto(`${pages.origin}${BASE}${at.path}`);
+			await page.locator("main :is(h1, p)").first().waitFor();
+			await at.first?.(page);
+			await page.evaluate(() => document.fonts.ready);
+			await settle(page);
+			// A button that has just come on is still changing color.
+			await finishAnimations(page);
+			await look(page, `${at.name}, ${width}px, ${dark ? "dark" : "light"}`);
+			await context.close();
+		}
+	};
+	await Promise.all([visitAll(), visitAll(), visitAll(), visitAll()]);
+	return total;
+}
+
+/** Every stop of `Tab` has the ring around it, whole and with nothing over what it marks. A tap never shows it. */
+async function focusRingJourney(browser: Browser) {
+	const problems: string[] = [];
+	let stops = 0;
+	const total = await onMainScreens(browser, async (page, where) => {
+		const seen = new Set<string>();
+		for (let i = 0; i < 80; i++) {
+			await page.keyboard.press("Tab");
+			// It scrolls into view when the page is next drawn.
+			await settle(page);
+			const stop = await page.evaluate(() => {
+				const el = document.activeElement as HTMLElement;
+				if (el === document.body) return null;
+				const { outlineStyle, outlineWidth, outlineOffset } =
+					getComputedStyle(el);
+				const { left, right, top, bottom } = el.getBoundingClientRect();
+				const over = document.elementFromPoint(
+					(left + right) / 2,
+					(top + bottom) / 2,
+				);
+				const name = el.getAttribute("aria-label") ?? el.textContent;
+				return {
+					id: `${[...document.querySelectorAll("*")].indexOf(el)} ${name}`,
+					ring:
+						el.matches(":focus-visible") &&
+						`${outlineStyle} ${outlineWidth} ${outlineOffset}` ===
+							"solid 3px 2px",
+					whole:
+						left >= 0 &&
+						right <= innerWidth &&
+						top >= 0 &&
+						bottom <= innerHeight &&
+						(el.contains(over) || over?.contains(el)),
+				};
+			});
+			if (!stop) continue;
+			if (seen.has(stop.id)) break;
+			seen.add(stop.id);
+			if (!stop.ring) problems.push(`${where}: no ring on ${stop.id}`);
+			if (!stop.whole) problems.push(`${where}: ${stop.id} is out of sight`);
+		}
+		stops += seen.size;
+		if (seen.size === 0) problems.push(`${where}: Tab leads nowhere`);
+	});
+	expect(
+		problems.length === 0,
+		`every stop of the keyboard should be marked and in sight, got:\n  ${problems.join("\n  ")}`,
+	);
+
+	const { ordinary } = await openKidsSite();
+	const { page, open } = await kidsPage(browser, ORDINARY_DAY);
+	const expectNoRing = async (when: string) =>
+		expect(
+			await page.evaluate(
+				() =>
+					getComputedStyle(document.activeElement as Element).outlineStyle ===
+					"none",
+			),
+			`a player with a mouse should see no ring ${when}`,
+		);
+	await open(pathOf(ordinary.words));
+	await page.locator("main [data-word]").first().click();
+	await expectNoRing("on a tile");
+	await page.getByRole("button", { name: "Deseleccionar todo" }).click();
+	await solveAll(page, ordinary.words);
+	await untilFocusOn(endHeading(page), "when the end screen opens");
+	await expectNoRing("on the end screen");
+	await page.getByRole("button", { name: "Ver tablero" }).click();
+	await untilFocusOn(endButton(page), "after `Ver tablero`");
+	await expectNoRing("after the end screen");
+	await page.context().close();
+	console.log(
+		`✔ every stop of the keyboard has its ring, whole and in sight (${stops} on ${total} screens), and a mouse never shows it`,
+	);
+}
+
+/** An automatic scan of the main screens against WCAG 2.2 AA. It finds what a machine can; the journeys above cover some of the rest. */
+async function axeJourney(browser: Browser) {
+	const problems = new Set<string>();
+	const total = await onMainScreens(browser, async (page, where) => {
+		await page.evaluate(axe.source);
+		const violations = await page.evaluate(async () => {
+			const { violations } = await (
+				window as unknown as { axe: typeof axe }
+			).axe.run(document, {
+				resultTypes: ["violations"],
+				// Experimental, and so off by default, but level A.
+				rules: { "label-content-name-mismatch": { enabled: true } },
+			});
+			return violations.flatMap(({ id, help, nodes }) =>
+				nodes.map(({ target }) => `${id} (${help}): ${target.join(" ")}`),
+			);
+		});
+		for (const violation of violations) problems.add(`${where}: ${violation}`);
+	});
+	expect(
+		problems.size === 0,
+		`axe should find nothing, got:\n  ${[...problems].join("\n  ")}`,
+	);
+	console.log(
+		`✔ axe ${axe.version} finds nothing against WCAG 2.2 AA (${total} screens, light and dark)`,
+	);
 }
 
 /** Records a solve and a shuffle to VIDEO_DIR as WebM. */

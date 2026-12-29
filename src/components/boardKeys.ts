@@ -116,7 +116,7 @@ export function useBoardKeys(): {
 				event.key,
 				{ on, at },
 				parts.tile.length,
-				parts.button.map((el) => el.ariaDisabled !== "true"),
+				parts.button.map((el) => !el.hasAttribute("aria-disabled")),
 			);
 			if (!to) return;
 			event.preventDefault();

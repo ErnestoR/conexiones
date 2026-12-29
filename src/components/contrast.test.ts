@@ -25,6 +25,11 @@ const TEXT_MINIMUM = 4.5;
 /** The page's background, in `__root.tsx`. */
 const PAGE = "bg-stone-50 dark:bg-stone-900";
 
+/** The ring around whatever has the keyboard's focus. */
+const RING = /:focus-visible \{\s*@apply ([^;]+);/.exec(
+	readFileSync(new URL("../styles.css", import.meta.url), "utf8"),
+)?.[1] as string;
+
 /** Linear red, green and blue, 0 to 1. */
 type Color = [number, number, number];
 
@@ -88,7 +93,7 @@ function classColor(
 				(token) =>
 					token.match(
 						new RegExp(
-							`^${variant}${prefix}(?:${property})-([a-z]+-\\d+|\\[#[0-9a-f]{6}\\])$`,
+							`^${variant}${prefix}(?:${property})-([a-z]+-\\d{2,3}|\\[#[0-9a-f]{6}\\])$`,
 						),
 					)?.[1],
 			)
@@ -197,6 +202,13 @@ describe.each(MODES)("in %s mode, at least 3:1", (mode) => {
 		expectReadable("the speaker", classColor(SOUND_CLASS, mode, "", "text"), [
 			["the page", classColor(PAGE, mode)],
 			["its hovered box", classColor(SOUND_CLASS, mode, "hover:", "bg")],
+		]);
+	});
+
+	it("the ring of the keyboard's focus", () => {
+		expectReadable("the ring", classColor(RING, mode, "", "outline"), [
+			...rows,
+			["today's tint", classColor(TODAY_TINT, mode)],
 		]);
 	});
 
