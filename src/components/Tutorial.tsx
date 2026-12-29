@@ -101,6 +101,8 @@ function LineIcon({ path }: { path: string }) {
 }
 
 const button = "flex items-center justify-center gap-1.5 whitespace-nowrap";
+/** The name of a button that shows only its icon where three do not fit in a row. */
+const iconOnly = "narrow:sr-only";
 const link =
 	"rounded-full px-2.5 py-2 text-sm font-semibold whitespace-nowrap underline underline-offset-4 hover:bg-stone-200 dark:hover:bg-stone-800";
 
@@ -139,7 +141,7 @@ export function Tutorial({
 		if (dialog.current?.open) return;
 		dialog.current?.showModal();
 		// First, the button that stops it: nobody has to look for it.
-		(pauseButton.current ?? mainButton.current)?.focus();
+		(pauseButton.current ?? mainButton.current)?.focus({ preventScroll: true });
 	}, []);
 	// Opened by itself, it would not open again after a reload.
 	useEffect(() => holdReload(), []);
@@ -153,7 +155,7 @@ export function Tutorial({
 	return (
 		<dialog
 			aria-labelledby={titleId}
-			className="safe-p-4 animate-pop sideways:h-dvh sideways:max-w-none sideways:rounded-none m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto overscroll-contain bg-stone-50 text-stone-900 backdrop:bg-black/50 motion-reduce:animate-none sm:m-auto sm:h-[min(46rem,92dvh)] sm:max-w-lg sm:rounded-2xl sm:shadow-xl dark:bg-stone-900 dark:text-stone-100"
+			className="safe-p-4 animate-pop sideways:h-dvh sideways:max-w-none sideways:rounded-none m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto overscroll-contain bg-stone-50 text-stone-900 [container:tutorial/size] backdrop:bg-black/50 motion-reduce:animate-none sm:m-auto sm:h-[min(46rem,92dvh)] sm:max-w-lg sm:rounded-2xl sm:shadow-xl dark:bg-stone-900 dark:text-stone-100"
 			onClose={onClose}
 			onKeyDown={(event) => {
 				if (event.key === "Tab") player.waitForTaps();
@@ -161,13 +163,13 @@ export function Tutorial({
 			ref={dialog}
 		>
 			<div
-				className={`flex flex-col gap-3 ${rules ? "" : "sideways:grid sideways:grid-cols-2 sideways:grid-rows-[auto_auto_1fr_auto] sideways:gap-x-6 h-full"}`}
+				className={`short:gap-2 flex flex-col gap-3 ${rules ? "" : "sideways:grid sideways:grid-cols-2 sideways:grid-rows-[auto_auto_1fr_auto] sideways:gap-x-6 h-full"}`}
 			>
-				<div className="flex items-center justify-between gap-1">
-					<h2 className="font-bold" id={titleId}>
+				<div className="flex flex-wrap items-center justify-between gap-x-1">
+					<h2 className="narrow:sr-only font-bold" id={titleId}>
 						{rules ? "Las reglas" : "¿Cómo se juega?"}
 					</h2>
-					<div className="-mr-2.5 flex">
+					<div className="narrow:-ml-2.5 -mr-2.5 flex">
 						<button
 							className={link}
 							onClick={() => setRules(!rules)}
@@ -194,8 +196,12 @@ export function Tutorial({
 								/>
 							))}
 						</div>
-						<div aria-atomic="true" aria-live="polite" className="min-h-25">
-							<p className="text-xl leading-7 font-black text-balance">
+						<div
+							aria-atomic="true"
+							aria-live="polite"
+							className="short:min-h-20 short:text-sm min-h-25 shrink-0"
+						>
+							<p className="short:text-base short:leading-5 text-xl leading-7 font-black text-balance">
 								{scene.title}
 							</p>
 							<p>{scene.text}</p>
@@ -204,7 +210,7 @@ export function Tutorial({
 							</p>
 						</div>
 						{/* On a phone held sideways, next to everything else. */}
-						<div className="sideways:col-start-2 sideways:row-span-4 sideways:row-start-1 min-h-48 flex-1">
+						<div className="sideways:col-start-2 sideways:row-span-4 sideways:row-start-1 short:min-h-36 min-h-48 flex-1">
 							<TutorialStage
 								frame={player.frame}
 								puzzle={puzzle}
@@ -212,10 +218,10 @@ export function Tutorial({
 							/>
 						</div>
 						{/* The last two buttons change what they do at the end, and stay in the page, so the focus does too. */}
-						<div className="flex gap-1.5">
+						<div className="narrow:gap-1 flex flex-wrap gap-1.5">
 							<button
 								aria-label="Anterior"
-								className={`${SECONDARY_CLASS} ${button} px-3!`}
+								className={`${SECONDARY_CLASS} ${button} narrow:px-2! px-3!`}
 								onClick={goByTap(-1)}
 								type="button"
 							>
@@ -233,12 +239,12 @@ export function Tutorial({
 									) : auto ? (
 										<>
 											<LineIcon path="M8 5v14M16 5v14" />
-											Pausar
+											<span className={iconOnly}>Pausar</span>
 										</>
 									) : (
 										<>
-											<PlayIcon className="size-3 shrink-0" />
-											Reproducir
+											<PlayIcon className="narrow:size-4 size-3 shrink-0" />
+											<span className={iconOnly}>Reproducir</span>
 										</>
 									)}
 								</button>

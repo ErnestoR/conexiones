@@ -4,7 +4,7 @@
 
 ## Decision
 
-The first puzzle that somebody opens in a section starts with a demonstration: an invented board that plays itself, one sentence a scene, in about 75 seconds. `¿Cómo se juega?` opens it again, with the written rules one tap away.
+The first puzzle that somebody opens in a section starts with a demonstration: an invented board that plays itself, one sentence a scene, in up to 90 seconds, or 100 in the kids section. `¿Cómo se juega?` opens it again, with the written rules one tap away.
 
 - It counts as seen when it opens. A save with a guess or a tip means that the player needs none; a puzzle that was only opened does not.
 - The board is a real `Puzzle` played by the game's own rules and components.
@@ -23,4 +23,4 @@ The price: a puzzle that is like a demo's group fails a unit test, and it is the
 ## What would change our mind
 
 - Players who skip it and then ask what `¡Casi!` means.
-- Rules that no longer fit in 75 seconds.
+- Rules that no longer fit in 90 seconds.

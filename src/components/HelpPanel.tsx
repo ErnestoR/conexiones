@@ -27,7 +27,7 @@ export function HelpPanel({
 				</li>
 				<li>
 					Tienes cuatro errores permitidos. Si tres de cuatro {entries} son
-					correctas, verás «¡Casi!».
+					correctas, verás «¡Casi!», pero no cuál sobra.
 				</li>
 				<li>
 					Cada grupo tiene un color según su dificultad:{" "}

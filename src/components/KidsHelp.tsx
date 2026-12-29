@@ -9,7 +9,7 @@ export function KidsHelp({
 	return (
 		<ul className="list-disc space-y-1 pl-5">
 			<li>
-				Busca cuatro {entries} que van en el mismo grupo, por ejemplo, cuatro
+				Busca cuatro {entries} que vayan en el mismo grupo, por ejemplo, cuatro
 				animales.
 			</li>
 			<li>
@@ -17,7 +17,9 @@ export function KidsHelp({
 				que haces…
 			</li>
 			<li>Toca las cuatro fichas y luego «Enviar».</li>
-			<li>Si sale «¡Casi!», acertaste en tres.</li>
+			<li>
+				Si sale «¡Casi!», sabes que acertaste en tres, pero no cuál sobra.
+			</li>
 			<li>Puedes fallar tres veces. A la cuarta, se acaba el juego.</li>
 			<li>¿No sabes cuál sigue? Toca «Pista». Tienes tres.</li>
 			<li>En «Días» puedes jugar los de otros días.</li>

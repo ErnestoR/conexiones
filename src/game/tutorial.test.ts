@@ -23,6 +23,7 @@ const TIMES = {
 	move: 5,
 	merge: 6,
 	shake: 7,
+	notice: 8,
 };
 
 const demo = DEMOS.ordinary.text;
@@ -84,6 +85,15 @@ describe("playDemo", () => {
 		expect(endOf("oneAway").oneAway).toBe(true);
 		expect(mistakesMade(endOf("oneAway").game)).toBe(1);
 		expect(framesOf("clue").some(({ oneAway }) => oneAway)).toBe(false);
+	});
+
+	it("then takes out the one that is of another group, before the tips", () => {
+		const said = framesOf("oneAway").filter(({ oneAway }) => oneAway);
+		expect(said.map(({ selected }) => selected.length)).toEqual([4, 4, 3]);
+		expect(said.map(({ ms }) => ms).slice(0, 2)).toEqual([7, 8]);
+		for (const word of endOf("oneAway").selected)
+			expect(blue.words).toContain(word);
+		expect(framesOf("clue")[0]?.selected).toHaveLength(3);
 	});
 
 	it("uses the three tips on the group it got wrong, at no cost", () => {

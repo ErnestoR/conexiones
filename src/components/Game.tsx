@@ -146,6 +146,7 @@ export function Game({
 	const tipPanel = useRef<HTMLDivElement>(null);
 	const title = useRef<HTMLHeadingElement>(null);
 	const helpButton = useRef<HTMLButtonElement>(null);
+	const endTitle = useRef<HTMLHeadingElement>(null);
 	/** How the tutorial was opened, while it is open. */
 	const [tutorial, setTutorial] = useState<Opened | null>(null);
 	const tutorialOpen = useRef(false);
@@ -181,8 +182,8 @@ export function Game({
 
 	const closeTutorial = () => {
 		setTutorial(null);
-		// To the button that opened it, which Safari does not do by itself: a click does not focus a button there. Without one, the page starts at its puzzle.
-		const back = tutorial?.first ? title : helpButton;
+		// To the button that opened it, which Safari does not do by itself: a click does not focus a button there. Without one, the page starts at its puzzle. The end screen may have opened meanwhile, over both.
+		const back = showEnd ? endTitle : tutorial?.first ? title : helpButton;
 		back.current?.focus({ preventScroll: true });
 	};
 
@@ -555,6 +556,7 @@ export function Game({
 					onClose={() => setShowEnd(false)}
 					onShare={onShare}
 					puzzle={puzzle}
+					ref={endTitle}
 					rows={guessDifficulties(state)}
 					stats={stats}
 					tips={tips.length}
