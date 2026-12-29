@@ -1,29 +1,35 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import { demoFor } from "~/data/demos";
 import type { Puzzle } from "~/data/schema";
 import { pictogramPuzzle, testPuzzle } from "~/game/fixtures";
-import { entryName } from "./entryName";
 import { HelpPanel } from "./HelpPanel";
-import { KidsHelp } from "./KidsHelp";
 import { TipList } from "./TipList";
+import { tutorialScenes } from "./tutorialScenes";
 
 const kids = { audience: "kids", difficulty: "easy" } as const;
 const WORDS = /palabra/i;
 const PICTURES = /imagen|imágenes|pictograma|dibujo/i;
 
-/** The help and the pair tip of a puzzle, as text. */
+/** Everything that the tutorial says and shows in writing. */
+function tutorial(puzzle: Puzzle): string[] {
+	const { groups } = demoFor(puzzle).puzzle;
+	return [
+		...tutorialScenes(puzzle).flatMap((s) => [s.title, s.text, s.heard]),
+		...groups.flatMap(({ category, clue }) => [category, clue]),
+	];
+}
+
+/** The help, the tutorial and the pair tip of a puzzle, as text. */
 function instructions(puzzle: Puzzle): string {
-	const ref = null;
-	const entries = entryName(puzzle);
 	const [a, b] = puzzle.groups[0].words;
 	return [
-		puzzle.audience
-			? createElement(KidsHelp, { entries, ref })
-			: createElement(HelpPanel, { tiles: puzzle.tiles, ref }),
+		createElement(HelpPanel, { puzzle }),
 		createElement(TipList, { puzzle, tips: [{ kind: "pair", words: [a, b] }] }),
 	]
 		.map((element) => renderToStaticMarkup(element).replace(/<[^>]*>/g, ""))
+		.concat(tutorial(puzzle))
 		.join("\n");
 }
 

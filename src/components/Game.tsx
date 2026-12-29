@@ -2,11 +2,12 @@ import {
 	type ReactNode,
 	useCallback,
 	useEffect,
+	useLayoutEffect,
 	useRef,
 	useState,
 } from "react";
 import { flushSync } from "react-dom";
-import { puzzles } from "~/data/puzzles";
+import { kidsPuzzles, puzzles } from "~/data/puzzles";
 import {
 	type Group,
 	isKids,
@@ -33,6 +34,7 @@ import {
 	toggleWord,
 	unsolvedGroups,
 } from "~/game/engine";
+import { takeFirstVisit } from "~/game/firstVisit";
 import { isFinished, progressIn, progressOf } from "~/game/progress";
 import { share, shareText } from "~/game/share";
 import {
@@ -52,8 +54,6 @@ import { DaySwitch } from "./DaySwitch";
 import { DifficultyIndicator } from "./DifficultyIndicator";
 import { EndScreen } from "./EndScreen";
 import { entryName } from "./entryName";
-import { HelpPanel } from "./HelpPanel";
-import { KidsHelp } from "./KidsHelp";
 import { Mistakes } from "./Mistakes";
 import {
 	BOUNCE_TOTAL_MS,
@@ -61,10 +61,12 @@ import {
 	MOTION,
 	TIP_GUARD_MS,
 } from "./motion";
+import { PlayIcon } from "./PlayIcon";
 import { isSoundOn, playWinSound, readyWinSound, stopWinSound } from "./sound";
 import { ThemeMark } from "./ThemeMark";
 import { TipList } from "./TipList";
 import { Toast } from "./Toast";
+import { Tutorial } from "./Tutorial";
 import { useReducedMotion } from "./useReducedMotion";
 import { playsWinSound } from "./winSound";
 
@@ -92,6 +94,12 @@ interface Collapse {
 	phase: "move" | "merge";
 	/** Solved groups travel as selected tiles; groups revealed after a loss do not. */
 	kind: "solve" | "reveal";
+}
+
+/** `first`: by itself, for somebody who has not played yet. `byHand`: with a key or a screen reader, so it waits for more of them. */
+interface Opened {
+	first: boolean;
+	byHand: boolean;
 }
 
 export function Game({
@@ -136,7 +144,11 @@ export function Game({
 	);
 	const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
 	const tipPanel = useRef<HTMLDivElement>(null);
-	const help = useRef<HTMLDetailsElement>(null);
+	const title = useRef<HTMLHeadingElement>(null);
+	const helpButton = useRef<HTMLButtonElement>(null);
+	/** How the tutorial was opened, while it is open. */
+	const [tutorial, setTutorial] = useState<Opened | null>(null);
+	const tutorialOpen = useRef(false);
 	const lastTipAt = useRef(Number.NEGATIVE_INFINITY);
 
 	/** Runs `fn` after `ms`, or right away when there is nothing to wait for. */
@@ -155,6 +167,24 @@ export function Game({
 		},
 		[later],
 	);
+
+	// Before the first paint, so that a new player never sees the board without it.
+	useLayoutEffect(() => {
+		if (
+			takeFirstVisit(kids ? "kids" : "ordinary", kids ? kidsPuzzles : puzzles)
+		)
+			setTutorial({ first: true, byHand: false });
+	}, [kids]);
+	useEffect(() => {
+		tutorialOpen.current = tutorial !== null;
+	}, [tutorial]);
+
+	const closeTutorial = () => {
+		setTutorial(null);
+		// To the button that opened it, which Safari does not do by itself: a click does not focus a button there. Without one, the page starts at its puzzle.
+		const back = tutorial?.first ? title : helpButton;
+		back.current?.focus({ preventScroll: true });
+	};
 
 	// Reading what is saved happens after hydration: progress and stats.
 	useEffect(() => {
@@ -248,8 +278,8 @@ export function Game({
 		if (!endPending) return;
 		const timer = setTimeout(() => {
 			setEndPending(false);
-			// Not over the help, if the player is reading it.
-			if (!help.current?.open) setShowEnd(true);
+			// Not under the tutorial, if the player is watching it.
+			if (!tutorialOpen.current) setShowEnd(true);
 		}, LOSS_END_SCREEN_MS);
 		const cancelIfAway = () => {
 			if (document.visibilityState === "hidden") setEndPending(false);
@@ -410,7 +440,11 @@ export function Game({
 		<div className="flex flex-col gap-4">
 			<div className="text-center">
 				<div className="flex flex-wrap items-center justify-center gap-x-2">
-					<h1 className="text-lg font-bold text-balance" tabIndex={-1}>
+					<h1
+						className="text-lg font-bold text-balance"
+						ref={title}
+						tabIndex={-1}
+					>
 						{heading}
 					</h1>
 					{kids ? null : (
@@ -494,13 +528,21 @@ export function Game({
 					Ver resultado
 				</button>
 			) : null}
-			<div className="flex items-start gap-2">
-				{kids ? (
-					<KidsHelp entries={entryName(puzzle)} ref={help} />
-				) : (
-					<HelpPanel ref={help} tiles={puzzle.tiles} />
-				)}
-			</div>
+			<button
+				aria-haspopup="dialog"
+				className="flex items-center gap-1.5 rounded-lg border border-stone-200 px-4 py-3 text-sm font-semibold hover:bg-stone-200 dark:border-stone-800 dark:hover:bg-stone-800"
+				onClick={({ detail }) =>
+					setTutorial({ first: false, byHand: detail === 0 })
+				}
+				ref={helpButton}
+				type="button"
+			>
+				<PlayIcon className="size-2.5" />
+				¿Cómo se juega?
+			</button>
+			{tutorial ? (
+				<Tutorial {...tutorial} onClose={closeTutorial} puzzle={puzzle} />
+			) : null}
 			<Toast message={toast} />
 			{celebrating ? <Confetti onDone={() => setCelebrating(false)} /> : null}
 			{showEnd ? (

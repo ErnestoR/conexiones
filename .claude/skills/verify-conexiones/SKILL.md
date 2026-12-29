@@ -18,7 +18,7 @@ pnpm build                                              # builds the pictogram f
 
 Ready means `dist/client/index.html`, `dist/client/404.html`, `dist/client/sw.js`, `dist/client/release.json`, `dist/client/archivo/index.html` and one `dist/client/rompecabezas/<id>/index.html` per playable puzzle (`dist/client/ninos/<id>/index.html` for a kids one) exist (placeholders 900-999 get no page once a real puzzle exists).
 
-`pnpm smoke` starts its own static server on port 4173 (override with `PORT=...`) that mimics GitHub Pages (`scripts/pages-server.ts`), runs the journeys below, and stops the server. Nothing stays running. `pnpm smoke play`, `loss`, `looks`, `days`, `sound`, `tips`, `kids` or `offline` runs one part, so the parts can run side by side, each with its own `PORT`; `pnpm smoke --list` prints them as JSON. For manual poking, `pnpm preview` serves the build at http://localhost:4173/conexiones/. Set `VIDEO_DIR=<dir>` to also record a short WebM clip of a solve and a shuffle.
+`pnpm smoke` starts its own static server on port 4173 (override with `PORT=...`) that mimics GitHub Pages (`scripts/pages-server.ts`), runs the journeys below, and stops the server. Nothing stays running. `pnpm smoke play`, `loss`, `looks`, `days`, `sound`, `tips`, `kids`, `tutorial` or `offline` runs one part, so the parts can run side by side, each with its own `PORT`; `pnpm smoke --list` prints them as JSON. For manual poking, `pnpm preview` serves the build at http://localhost:4173/conexiones/. Set `VIDEO_DIR=<dir>` to also record a short WebM clip of a solve and a shuffle.
 
 ## Doctor
 
@@ -27,7 +27,7 @@ Run these before trusting any result:
 ```sh
 pnpm check                        # typecheck, lint, unit tests, puzzle validation
 ls dist/client/rompecabezas       # one folder per puzzle id
-ls src/assets/pictograms          # font.css and noto-emoji-*.woff2, rebuilt by `pnpm build` from the pictogram puzzles
+ls src/assets/pictograms          # font.css and noto-emoji-*.woff2, rebuilt by `pnpm build` from the pictogram puzzles and the tutorial
 lsof -i :4173                     # another workspace's preview may hold it: run with PORT=<free port>, kill only a process you started
 ```
 
@@ -49,6 +49,7 @@ Handles that are stable:
 - Board: `getByLabel("Tablero")`, tiles are `getByRole("button", { name: "<Word>", exact: true })` inside it. Names are the stored word (`Bolígrafo`), not the uppercase rendering. The selection is `getByRole("button", { pressed: true })`; a wrong guess keeps it (the fourth mistake clears it), so clear it (`Deseleccionar todo`) before the next guess.
 - Controls: `getByRole("button", { name: "Enviar" | "Mezclar" | "Deseleccionar todo" })`.
 - Tips: `getByRole("button", { name: /^Pista,/ })` (`Pista, quedan 3`, `Pista, queda 1`, `Pista, no quedan`; keep the comma, a word can start with "pista"); the tips in sight are `getByRole("list", { name: "Pistas" }).getByRole("listitem")`; a marked tile holds `[data-tip-mark]`. See [features/tips.md](./features/tips.md).
+- Tutorial: opens by itself over the first puzzle of somebody new, so it hides the board. `pnpm smoke` marks it as seen in every part but `tutorial`; in your own script set `conexiones:tutorial` and `conexiones:tutorial:kids` to `true` in localStorage before the page loads (see [features/tutorial.md](./features/tutorial.md)).
 - Mistakes: `getByLabel("<n> de 4")` on the dots.
 - Toasts: `getByText("¡Casi!")`, `getByText("Ya lo intentaste")`, `getByText("Resultado copiado")`.
 - Solved bars show the group category (`getByText("Para escribir")`); the newest bar is `board.locator("> div").first()` only for the first solve, bars stack in solve order above the tiles.
@@ -63,7 +64,7 @@ Handles that are stable:
 - Clock: every context starts at noon of the last date with a puzzle, when all of them are open (`browser.newContext` in `scripts/smoke.ts`). A journey about another day sets its own time: `page.clock.setFixedTime` for a day, `page.clock.install({ time })` seconds before midnight to watch it pass.
 - Archive: everything under the calendar is `getByRole("region", { name: "Rompecabezas abiertos" })`, and its rows are the `listitem`s in it, only those of the month in sight (`?mes=2026-12`; `archiveOf(puzzle)` in `scripts/smoke.ts` is the URL that lists a puzzle). Each day is a level 3 heading (`jueves 24 de diciembre Hoy`) and a list of the same name. It opens scrolled to today; the filter chips are buttons in `getByRole("group", { name: "Filtrar rompecabezas" })` (`Todos`, `Fácil`, `Media`, `Difícil`, `Pictogramas`, the active one has `aria-pressed="true"`) and drive `?dificultad=facil|media|dificil|pictogramas`.
 - Kids section: `getByRole("banner").getByRole("link", { name: "Niños", exact: true })` opens it, with `aria-current="page"` while inside; headings name the day (`Rompecabezas de hoy`, `Rompecabezas del 4 de diciembre`) and results read `Resuelto`, `No salió`, `Sin terminar`, `Sin jugar`, `Cerrado` (see [features/kids.md](./features/kids.md)).
-- Service worker: blocked in every part but `offline`, so a journey is a first visit; see [features/offline.md](./features/offline.md).
+- Service worker: blocked in every part but `offline` (and the offline journeys of `kids` and `tutorial`), so a journey is a first visit; see [features/offline.md](./features/offline.md).
 - Routes: `/conexiones/` (daily, client-only), `/conexiones/ninos`, `/conexiones/ninos/<id>`, `/conexiones/ninos/dias`, `/conexiones/rompecabezas/<id>`, `/conexiones/archivo` (optionally `?mes=<month>` and `?dificultad=<slug>`). To see an archive state without playing it, seed `conexiones:puzzle:<id>` in localStorage (`savedGame` in `scripts/smoke.ts`) and choose today with `page.clock.setFixedTime(noonOf(dayOf(puzzle.date)))`. Append `?spa` to any URL on the smoke server to force the `404.html` fallback path.
 
 The script picks the first playable puzzle from `puzzles/` with the app's rule (`playablePuzzles` in `src/data/schema.ts`: placeholders 900-999 only while no real puzzle exists) and derives every word from its groups, so it keeps working when the real set lands or the placeholders are deleted. It also groups the playable puzzles by tier, so the archive-filter assertions and the per-tier header screenshots follow whatever `puzzles/` contains.

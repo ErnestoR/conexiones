@@ -4,7 +4,7 @@ The site installs as an app and plays without a network after one visit. A servi
 
 ## Sub-features
 
-- **Install help** at the end of `¿Cómo se juega?` (`Juega desde tu pantalla de inicio`), hidden when the page runs as the installed app (`display-mode: standalone`).
+- **Install help** at the end of the rules in `¿Cómo se juega?` (`Reglas`, then `Juega desde tu pantalla de inicio`), hidden when the page runs as the installed app (`display-mode: standalone`).
 - **Offline:** the daily puzzle, the archive with its filters, every published puzzle, pictograms, tips and the win sound. Unknown URLs say so, as online.
 - **A new deploy** shows on the next launch. If it cannot be had in three seconds, the kept release opens and the page reloads itself when the download ends, unless the player has touched it or has tiles selected; then it waits until they come back to the app.
 - **When things fail:** a launch whose requests are lost does not hold up the next one; without room for a new release the page comes from the network; a copy that cannot be read is deleted and downloaded again.
@@ -14,7 +14,7 @@ The site installs as an app and plays without a network after one visit. A servi
 
 ## How to get to it (user POV)
 
-Open the site once with a network, switch to airplane mode, open it again. To install: `¿Cómo se juega?` says how on iPhone and Android.
+Open the site once with a network, switch to airplane mode, open it again. To install: `Reglas`, in `¿Cómo se juega?`, says how on iPhone and Android.
 
 ## Driving it with Playwright
 

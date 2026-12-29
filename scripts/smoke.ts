@@ -16,6 +16,7 @@ import {
 	MOTION,
 	TIP_GUARD_MS,
 } from "../src/components/motion.ts";
+import { DEMOS } from "../src/data/demos.ts";
 import {
 	ARCHIVE_FILTERS,
 	type ArchiveFilter,
@@ -378,6 +379,24 @@ const ARCHIVE_STATES = {
 } as const;
 type ArchiveState = keyof typeof ARCHIVE_STATES;
 
+/** The scenes in their order. The kids section has all but the one about it. */
+const TUTORIAL_SCENES =
+	"start yellow green shuffle doubt oneAway clue pair category blue purple kinds calendar kids end".split(
+		" ",
+	);
+const scenesOf = (p: Puzzle) =>
+	TUTORIAL_SCENES.filter((scene) => !isKids(p) || scene !== "kids");
+
+/** One puzzle of each kind that has a demo of its own. */
+const TUTORIAL_KINDS = [puzzle, pictogram, ...["text", "pictogram"]].flatMap(
+	(p) =>
+		(typeof p === "string"
+			? everyPlayable.find((q) => isKids(q) && q.tiles === p)
+			: p) ?? [],
+);
+const kindOf = (p: Puzzle) =>
+	`${isKids(p) ? "kids" : "ordinary"}-${p.tiles === "pictogram" ? "pictures" : "words"}`;
+
 /** What a build of the site is made from. */
 const APP_PATHS = [
 	"src",
@@ -442,6 +461,14 @@ const PARTS = {
 		oldSaveTipJourney,
 		tipLayoutJourney,
 	],
+	tutorial: [
+		tutorialPlaysJourney,
+		tutorialOnceJourney,
+		tutorialMidGameJourney,
+		tutorialByHandJourney,
+		tutorialLayoutJourney,
+		tutorialOfflineJourney,
+	],
 	offline: [
 		installJourney,
 		safeAreaJourney,
@@ -483,12 +510,23 @@ const browser = await openBrowser("chromium", {
 	// As strict as a phone: no audio until the player taps.
 	args: ["--autoplay-policy=user-gesture-required"],
 });
-// Each journey sees the site as on a first visit, at noon of the last day with a puzzle, when all of
+// Each journey sees the site without any saved game, at noon of the last day with a puzzle, when all of
 // them are open. The `offline` part lets the service worker in.
 const newContext = browser.newContext.bind(browser);
-browser.newContext = async (options) => {
+/** The browser of somebody who has never been here, which only the `tutorial` part wants: the tutorial opens over the board. */
+const newVisitor: Browser["newContext"] = async (options) => {
 	const context = await newContext({ serviceWorkers: "block", ...options });
 	await context.clock.setSystemTime(noonOf(lastDay));
+	return context;
+};
+browser.newContext = async (options) => {
+	const context = await newVisitor(options);
+	await context.addInitScript(() => {
+		// A blank page has no storage.
+		if (origin === "null") return;
+		for (const key of ["conexiones:tutorial", "conexiones:tutorial:kids"])
+			localStorage.setItem(key, "true");
+	});
 	return context;
 };
 console.log(
@@ -1420,8 +1458,15 @@ async function lossInterruptedJourney(browser: Browser) {
 
 	const reading = await lose(browser, p);
 	await reading.reveal();
-	await reading.page.getByText("¿Cómo se juega?", { exact: true }).click();
-	await expectNeverOpens(reading.page, p, "over the open help");
+	await helpButton(reading.page).click();
+	await reading.page.clock.runFor(FOR_EVER);
+	await settle(reading.page);
+	expect(
+		(await reading.page.getByRole("dialog").count()) === 1,
+		"the end screen should not open under the help",
+	);
+	await tutorial(reading.page).getByRole("button", { name: "Cerrar" }).click();
+	await expectNeverOpens(reading.page, p, "after the help");
 	await reading.close();
 
 	const [next] = puzzlesFor(dayOf(p.date)).filter(({ id }) => id !== p.id);
@@ -3041,15 +3086,18 @@ function dailyHeading(page: Page, id: number | undefined): Locator {
 
 /** The page goes out of view and back, as when the player switches apps. */
 async function comeBack(page: Page) {
-	await page.evaluate(() => {
-		for (const value of ["hidden", "visible"]) {
-			Object.defineProperty(document, "visibilityState", {
-				configurable: true,
-				value,
-			});
-			document.dispatchEvent(new Event("visibilitychange"));
-		}
-	});
+	await setVisibility(page, "hidden");
+	await setVisibility(page, "visible");
+}
+
+async function setVisibility(page: Page, value: DocumentVisibilityState) {
+	await page.evaluate((value) => {
+		Object.defineProperty(document, "visibilityState", {
+			configurable: true,
+			value,
+		});
+		document.dispatchEvent(new Event("visibilitychange"));
+	}, value);
 }
 
 /** With prefers-reduced-motion the same solve happens with no movement at all. */
@@ -4047,13 +4095,14 @@ function buildDeploy(kind: "next" | "retired"): Promise<Deploy> {
 async function phoneOn(
 	browser: Browser,
 	site: string,
+	newPhone: Browser["newContext"] = browser.newContext,
 ): Promise<{
 	pages: PagesServer;
 	context: BrowserContext;
 	open: (path: string) => Promise<Page>;
 }> {
 	const pages = await servePages(site, 0);
-	const context = await browser.newContext({
+	const context = await newPhone({
 		viewport: PHONE,
 		deviceScaleFactor: 2,
 		reducedMotion: "reduce",
@@ -4153,8 +4202,7 @@ async function installJourney(browser: Browser) {
 		name: "Juega desde tu pantalla de inicio",
 	});
 	expect(!(await help.isVisible()), "the install help should wait to be asked");
-	const summary = page.getByText("¿Cómo se juega?", { exact: true });
-	await summary.click();
+	await openRules(page);
 	await help.waitFor();
 	for (const text of ["«Agregar a Inicio»", "«Instalar»"])
 		expect(
@@ -4180,7 +4228,7 @@ async function installJourney(browser: Browser) {
 		});
 	});
 	await inApp.goto(`${pages.origin}${BASE}/rompecabezas/${invented.id}`);
-	await inApp.getByText("¿Cómo se juega?", { exact: true }).click();
+	await openRules(inApp);
 	await inApp.getByText("Toca cuatro palabras").waitFor();
 	expect(
 		!(await inApp
@@ -4214,9 +4262,20 @@ async function safeAreaJourney(browser: Browser) {
 	const links = page.getByRole("navigation", { name: "Principal" });
 	await clear(links, "the links between pages");
 	await clear(soundSwitch(page), "the sound switch");
-	await page.getByText("¿Cómo se juega?", { exact: true }).click();
 	await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
-	await clear(page.locator("details p").last(), "the end of the page");
+	await clear(helpButton(page), "the end of the page");
+	await helpButton(page).click();
+	const help = tutorial(page);
+	for (const name of ["Cerrar", "Siguiente"])
+		await clear(
+			help.getByRole("button", { name, exact: true }),
+			`${name}, in the tutorial,`,
+		);
+	await help.getByRole("button", { name: "Reglas" }).click();
+	await help.evaluate((dialog) => dialog.scrollTo(0, dialog.scrollHeight));
+	await clear(help.locator("p").last(), "the end of the rules");
+	await help.evaluate((dialog) => dialog.scrollTo(0, 0));
+	await help.getByRole("button", { name: "Cerrar" }).click();
 
 	await page.evaluate(() => scrollTo(0, 0));
 	await links.getByRole("link", { name: "Archivo" }).click();
@@ -5209,27 +5268,23 @@ async function instructionsJourney(browser: Browser) {
 		};
 		await open(pathOf(p));
 		await page.getByText(`Forma cuatro grupos de cuatro ${entries}.`).waitFor();
-		const help = page.locator("details");
-		await help.getByText("¿Cómo se juega?").click();
+		await openRules(page);
+		const help = tutorial(page);
 		await help.getByText(`cuatro ${inHelp}`).first().waitFor();
 		await expectRight("the help");
 		for (const width of [320, PHONE.width]) {
 			await page.setViewportSize({ width, height: PHONE.height });
 			expect(
-				await page.evaluate(
-					() => document.documentElement.scrollWidth <= innerWidth,
-				),
+				await help.evaluate((el) => el.scrollWidth <= el.clientWidth),
 				`the help should fit ${width}px`,
 			);
 			await page.evaluate(() => document.fonts.ready);
 			const kind = `${isKids(p) ? "kids" : "ordinary"}-${p.tiles}`;
 			const shot = `help-${kind}-${width}.png`;
-			await page.screenshot({
-				path: join(EVIDENCE_DIR, shot),
-				fullPage: true,
-			});
+			await page.screenshot({ path: join(EVIDENCE_DIR, shot) });
 			shots.push(shot);
 		}
+		await help.getByRole("button", { name: "Cerrar" }).click();
 		for (const left of [2, 1, 0]) {
 			await tipButton(page).click();
 			await untilCount(tipItems(page), 3 - left, "the tips in sight");
@@ -5290,6 +5345,555 @@ async function kidsOfflineJourney(browser: Browser) {
 	await context.close();
 	pages.close();
 	site.close();
+}
+
+function helpButton(page: Page): Locator {
+	return page.getByRole("button", { name: "¿Cómo se juega?", exact: true });
+}
+
+/** The tutorial, on its demo or on the written rules. */
+function tutorial(page: Page): Locator {
+	return page.getByRole("dialog", {
+		name: /^(¿Cómo se juega\?|Las reglas)$/,
+	});
+}
+
+/** One of the tutorial's own buttons; its board has some of the game's. */
+function tutorialButton(page: Page, name: string): Locator {
+	return tutorial(page).getByRole("button", { name, exact: true });
+}
+
+/** Closed, and out of the page too: the browser tells the page of it in the next frame. */
+function untilTutorialCloses(page: Page): Promise<void> {
+	return untilCount(page.locator("dialog"), 0, "the tutorial");
+}
+
+async function openRules(page: Page) {
+	await helpButton(page).click();
+	await tutorialButton(page, "Reglas").click();
+}
+
+/** What the tutorial shows: its scene and, on its board, the tiles in order, the taken ones and the mistakes left. */
+function tutorialState(page: Page) {
+	return tutorial(page).evaluate((dialog) => {
+		const words = (selector: string) =>
+			[...dialog.querySelectorAll<HTMLElement>(selector)].map(
+				(tile) => tile.dataset.word,
+			);
+		const said = dialog.querySelector("[aria-live]") as HTMLElement;
+		return {
+			scene: dialog.querySelector<HTMLElement>("[data-scene]")?.dataset.scene,
+			said: said.textContent ?? "",
+			tiles: words("[data-word]"),
+			taken: words('[data-word][aria-pressed="true"]'),
+			left: dialog
+				.querySelector('[role="img"][aria-label$="de 4"]')
+				?.getAttribute("aria-label"),
+			oneAway: [...dialog.querySelectorAll("[data-scene] p")].some(
+				(p) => p.textContent === "¡Casi!",
+			),
+		};
+	});
+}
+
+/** Everything that the site has saved, but for whether the tutorials were seen. */
+function savedNow(page: Page) {
+	return page.evaluate(() =>
+		JSON.stringify(
+			Object.entries(localStorage)
+				.filter(([key]) => !key.startsWith("conexiones:tutorial"))
+				.sort(),
+		),
+	);
+}
+
+/** Asserts that no tutorial is open, once whatever opens it has had its chance. */
+async function expectNoTutorial(page: Page, when: string) {
+	await page.getByRole("main").getByRole("heading").first().waitFor();
+	await settle(page);
+	expect((await tutorial(page).count()) === 0, `no tutorial ${when}`);
+}
+
+/**
+ * The first visit, left alone: the demo goes through its scenes by itself, stops
+ * when it is paused or out of sight, and leaves the puzzle behind it untouched
+ * and silent. The unit tests have its exact length.
+ */
+async function tutorialPlaysJourney() {
+	/** Shorter than any moment of the demo, so none goes by unseen; each one ends up to this much later than it would. */
+	const STEP_MS = 250;
+	const played = await Promise.all(
+		TUTORIAL_KINDS.map(async (p) => {
+			const context = await newVisitor({ viewport: PHONE });
+			await context.addInitScript(recordAudio);
+			const page = watched(await context.newPage());
+			const start = noonOf(lastDay).getTime();
+			await page.clock.install({ time: start });
+			await page.goto(`${ORIGIN}${BASE}${pathOf(p)}`);
+			await tutorial(page).waitFor();
+			await page.clock.pauseAt(start + 60_000);
+			// The jump may have gone on to the second moment, or the second scene.
+			await tutorialButton(page, "Anterior").click();
+			await settle(page);
+			const run = async (ms: number) => {
+				await page.clock.runFor(ms);
+				await settle(page);
+				return tutorialState(page);
+			};
+			const stays = async (when: string) => {
+				const before = JSON.stringify(await tutorialState(page));
+				const after = JSON.stringify(await run(60_000));
+				expect(before === after, `the demo should stop ${when}`);
+			};
+
+			const scenes: string[] = [];
+			const said = new Set<string>();
+			let shuffled = "";
+			let stopped = false;
+			let ms = 0;
+			for (let now = await tutorialState(page); ; now = await run(STEP_MS)) {
+				const { scene = "", tiles, taken, left, oneAway } = now;
+				if (scene !== scenes.at(-1)) {
+					scenes.push(scene);
+					said.add(now.said);
+				}
+				if (scene === "end") break;
+				ms += STEP_MS;
+				expect(ms < 100_000, `the demo should be over by now, at ${scene}`);
+				expect(
+					left === undefined ||
+						scene === "oneAway" ||
+						left === (scenes.includes("oneAway") ? "3 de 4" : "4 de 4"),
+					`only ¡Casi! should cost a mistake: ${left} left in ${scene}`,
+				);
+				expect(!oneAway || scene === "oneAway", `¡Casi! shows in ${scene}`);
+				if (scene === "green" && taken.length === 2 && !stopped) {
+					stopped = true;
+					await tutorialButton(page, "Pausar").click();
+					await stays("when it is paused");
+					await tutorialButton(page, "Reproducir").click();
+					await setVisibility(page, "hidden");
+					await stays("while nobody can see it");
+					await setVisibility(page, "visible");
+					await settle(page);
+				}
+				if (scene === "shuffle") {
+					shuffled ||= `${tiles}`;
+					if (`${tiles}` !== shuffled) shuffled = "yes";
+				}
+			}
+			expect(
+				`${scenes}` === `${scenesOf(p)}`,
+				`the demo of ${kindOf(p)} should go through ${scenesOf(p)}, got ${scenes}`,
+			);
+			expect(said.size === scenes.length, "each scene has its own sentence");
+			expect(stopped, "the demo should have been paused");
+			expect(shuffled === "yes", "Mezclar should move the tiles");
+
+			await tutorialButton(page, "Ver otra vez").click();
+			await settle(page);
+			const { scene, tiles } = await tutorialState(page);
+			expect(
+				scene === "start" && tiles.length === 16,
+				"Ver otra vez should start over",
+			);
+			while ((await tutorialState(page)).scene !== "end")
+				await tutorialButton(page, "Siguiente").click();
+			await tutorialButton(page, "Empezar a jugar").click();
+			await untilTutorialCloses(page);
+			await expectSounds(page, 0, "the tutorial");
+			expect(
+				(await page.locator("[data-confetti]").count()) === 0 &&
+					(await page.evaluate(() =>
+						localStorage.getItem("conexiones:stats"),
+					)) === null,
+				"the tutorial should have no confetti and touch no stats",
+			);
+			const [[key, value]] = JSON.parse(await savedNow(page));
+			expect(
+				key === `conexiones:puzzle:${p.id}` &&
+					JSON.parse(value).guesses.length === 0 &&
+					JSON.parse(value).tips.length === 0 &&
+					(await pressed(page.getByLabel("Tablero")).count()) === 0,
+				"the puzzle behind the tutorial should be as it was",
+			);
+			await until(
+				page,
+				() => document.activeElement === document.querySelector("main h1"),
+				"the focus to go to the puzzle's heading",
+			);
+			await context.close();
+			return kindOf(p);
+		}),
+	);
+	console.log(
+		`✔ the tutorial plays by itself, stops and starts over (${played.join(", ")})`,
+	);
+}
+
+/** It opens by itself once in each section, for somebody who has not played there, and leads to the puzzle that was open. */
+async function tutorialOnceJourney() {
+	const kids = everyPlayable.find(isKids);
+	const visitor = async (saved: [string, string][] = []) => {
+		const context = await newVisitor({ viewport: PHONE });
+		const page = watched(await context.newPage());
+		await page.addInitScript((entries) => {
+			for (const [key, value] of entries)
+				if (!localStorage.getItem(key)) localStorage.setItem(key, value);
+		}, saved);
+		return {
+			page,
+			open: (path: string) => page.goto(`${ORIGIN}${BASE}${path}`),
+		};
+	};
+	const close = (page: Page) => page.context().close();
+
+	for (const leave of ["Saltar", "Escape", "reload"]) {
+		const { page, open } = await visitor();
+		await open("/archivo");
+		await expectNoTutorial(page, "in the archive");
+		await open(pathOf(other));
+		await tutorial(page).waitFor();
+		if (leave === "Saltar") await tutorialButton(page, leave).click();
+		else if (leave === "Escape") await page.keyboard.press("Escape");
+		else await page.reload();
+		await untilTutorialCloses(page);
+		await page
+			.getByRole("heading", { name: `Rompecabezas #${other.id}`, exact: true })
+			.waitFor();
+		expect(
+			page.url().replace(/\/$/, "").endsWith(pathOf(other)),
+			"a direct link should still lead to its puzzle",
+		);
+		await untilCount(
+			page.getByLabel("Tablero").getByRole("button"),
+			16,
+			"the board",
+		);
+		for (const path of [pathOf(other), "/"]) {
+			await open(path);
+			await expectNoTutorial(page, `in ${path} after ${leave}`);
+		}
+		if (kids) {
+			await open("/ninos");
+			await tutorial(page).waitFor();
+			await tutorialButton(page, "Saltar").click();
+			await page.reload();
+			await expectNoTutorial(page, "in the kids section, the second time");
+		}
+		await close(page);
+	}
+
+	const played = await visitor(savedGame(puzzle, "playing"));
+	await played.open("/");
+	await expectNoTutorial(played.page, "for somebody with a saved game");
+	if (kids) {
+		await played.open("/ninos");
+		await tutorial(played.page).waitFor();
+	}
+	await close(played.page);
+
+	// Opening a puzzle saves it, but it is not playing.
+	const [[key, value]] = savedGame(puzzle, "playing") as [[string, string]];
+	const looked = await visitor([
+		[key, JSON.stringify({ ...JSON.parse(value), guesses: [] })],
+	]);
+	await looked.open("/");
+	await tutorial(looked.page).waitFor();
+	await close(looked.page);
+	console.log(
+		"✔ the tutorial opens by itself once in each section, and never for who has played",
+	);
+}
+
+/** `¿Cómo se juega?` in the middle of a game: the board comes back as it was, tiles taken included. With the keyboard, the demo waits. */
+async function tutorialMidGameJourney(browser: Browser) {
+	// So short that the page scrolls.
+	const context = await browser.newContext({
+		viewport: { width: PHONE.width, height: 500 },
+	});
+	const page = watched(await context.newPage());
+	const start = noonOf(lastDay).getTime();
+	await page.clock.install({ time: start });
+	await page.goto(`${ORIGIN}${BASE}${pathOf(puzzle)}`);
+	const board = page.getByLabel("Tablero").first();
+	const tap = async (words: readonly string[]) => {
+		for (const name of words)
+			await board.getByRole("button", { name, exact: true }).click();
+	};
+	await tap([...yellow.words.slice(0, 3), green.words[0]]);
+	await page.getByRole("button", { name: "Enviar" }).click();
+	await mistakeDots(page, 3).waitFor();
+	await page.clock.runFor(2000);
+	await tap(yellow.words.slice(0, 1));
+	await untilCount(pressed(board), 3, "the selection");
+	const game = async () =>
+		`${await savedNow(page)} ${await board
+			.locator("[data-word]")
+			.evaluateAll((tiles) =>
+				tiles.map(
+					(tile) =>
+						`${(tile as HTMLElement).dataset.word} ${tile.getAttribute("aria-pressed")}`,
+				),
+			)}`;
+	const before = await game();
+	const expectSame = async (when: string) => {
+		await untilTutorialCloses(page);
+		expect(
+			(await game()) === before,
+			`the game should be as it was after ${when}`,
+		);
+		await until(
+			page,
+			() => document.activeElement?.textContent === "¿Cómo se juega?",
+			`the focus to be back on ¿Cómo se juega? after ${when}`,
+		);
+	};
+
+	await helpButton(page).click();
+	await tutorial(page).waitFor();
+	const place = await page.evaluate(() => scrollY);
+	expect(place > 0, "the page should be scrolled down to ¿Cómo se juega?");
+	await page.mouse.move(PHONE.width / 2, 250);
+	await page.mouse.wheel(0, -400);
+	await page.clock.runFor(20_000);
+	expect(
+		(await page.evaluate(() => scrollY)) === place,
+		"the page should not scroll behind the tutorial",
+	);
+	await tutorialButton(page, "Reglas").click();
+	await tutorial(page).getByText("Tienes cuatro errores permitidos").waitFor();
+	await tutorialButton(page, "Demostración").click();
+	await tutorialButton(page, "Cerrar").click();
+	await expectSame("closing it");
+	await helpButton(page).click();
+	await tutorial(page).waitFor();
+	await page.keyboard.press("Escape");
+	await expectSame("Escape");
+
+	await helpButton(page).focus();
+	await page.keyboard.press("Enter");
+	await tutorialButton(page, "Reproducir").waitFor();
+	const expectWaiting = async (scene: string) => {
+		await page.clock.runFor(60_000);
+		await settle(page);
+		const now = (await tutorialState(page)).scene;
+		expect(now === scene, `the demo should wait at ${scene}, got ${now}`);
+	};
+	await expectWaiting("start");
+	await page.keyboard.press("Tab");
+	for (const scene of scenesOf(puzzle).slice(1)) {
+		await page.keyboard.press("Enter");
+		await expectWaiting(scene);
+	}
+	expect(
+		await tutorialButton(page, "Volver al juego").evaluate(
+			(el) => el === document.activeElement,
+		),
+		"the button should keep the focus when it changes",
+	);
+	await page.keyboard.press("Enter");
+	await expectSame("going through it with the keyboard");
+
+	// Playing by itself, it waits from the moment that somebody takes the keyboard.
+	await helpButton(page).click();
+	await tutorialButton(page, "Pausar").waitFor();
+	await page.keyboard.press("Tab");
+	await tutorialButton(page, "Reproducir").waitFor();
+	for (let i = 0; i < 12; i++) {
+		await page.keyboard.press("Tab");
+		expect(
+			await page.evaluate(
+				() =>
+					document.activeElement === document.body ||
+					(document.activeElement?.closest("dialog") !== null &&
+						document.activeElement?.closest("[data-scene]") === null),
+			),
+			"the focus should stay on the tutorial's own buttons",
+		);
+	}
+	await context.close();
+	console.log(
+		"✔ the tutorial opens in the middle of a game and leaves it as it was; with the keyboard it waits",
+	);
+}
+
+/** With reduced motion nothing runs or moves: the same scenes, by hand, each at its end. */
+async function tutorialByHandJourney() {
+	const context = await newVisitor({
+		viewport: PHONE,
+		reducedMotion: "reduce",
+	});
+	const page = watched(await context.newPage());
+	await page.clock.install({ time: noonOf(lastDay) });
+	await page.goto(`${ORIGIN}${BASE}${pathOf(puzzle)}`);
+	await tutorial(page).waitFor();
+	const said = new Set<string>();
+	for (const scene of scenesOf(puzzle)) {
+		const before = await tutorialState(page);
+		await page.clock.runFor(60_000);
+		await settle(page);
+		const now = await tutorialState(page);
+		expect(
+			now.scene === scene && JSON.stringify(now) === JSON.stringify(before),
+			`${scene} should stay as it is under reduced motion`,
+		);
+		said.add(now.said);
+		const moving = await page.evaluate(
+			() =>
+				document
+					.getAnimations()
+					.filter((a) => a.id === "flip" || a instanceof CSSAnimation).length,
+		);
+		expect(moving === 0, `${scene} should start no moves, found ${moving}`);
+		if (scene === "end") break;
+		expect(
+			(await tutorialButton(page, "Pausar").count()) === 0,
+			"there is nothing to pause under reduced motion",
+		);
+		await tutorialButton(page, "Siguiente").click();
+	}
+	expect(
+		said.size === scenesOf(puzzle).length,
+		"every scene should say its own sentence",
+	);
+	await tutorialButton(page, "Ver otra vez").click();
+	await context.close();
+	console.log(
+		"✔ under reduced motion the tutorial goes by hand, without moves",
+	);
+}
+
+/** What does not fit in the tutorial right now: the dialog scrolls, the board leaves its room, or a word leaves its tile. */
+function tutorialProblems(dialog: Element): string[] {
+	const problems: string[] = [];
+	if (dialog.scrollWidth > dialog.clientWidth)
+		problems.push("scrolls sideways");
+	if (dialog.scrollHeight > dialog.clientHeight) problems.push("scrolls");
+	const stage = dialog.querySelector("[data-scene]") as HTMLElement;
+	const room = stage.getBoundingClientRect();
+	const shown = (
+		stage.querySelector(":scope > * > *") as HTMLElement
+	).getBoundingClientRect();
+	if (shown.bottom > room.bottom + 1 || shown.right > room.right + 1)
+		problems.push("the board is larger than its room");
+	for (const button of dialog.querySelectorAll("button")) {
+		if (button.closest("[data-scene]")) continue;
+		const box = button.getBoundingClientRect();
+		const name = button.textContent || button.ariaLabel;
+		if (box.top < 0 || box.bottom > innerHeight || box.right > innerWidth)
+			problems.push(`${name} is out of sight`);
+		if (box.height < 36) problems.push(`${name} is ${box.height}px tall`);
+		if (button.scrollWidth > button.clientWidth)
+			problems.push(`${name} does not fit its button`);
+	}
+	for (const [i, tile] of stage.querySelectorAll("[data-word]").entries()) {
+		const box = tile.getBoundingClientRect();
+		const range = document.createRange();
+		range.selectNodeContents(tile.firstElementChild as Element);
+		const text = range.getBoundingClientRect();
+		if (text.left < box.left || text.right > box.right)
+			problems.push(`tile ${i + 1} does not hold its word`);
+	}
+	return problems;
+}
+
+/** Every scene of every demo fits, from 320 px up and on a phone's side, in light and dark, and calls the tiles what they are. */
+async function tutorialLayoutJourney() {
+	const screens = [
+		{ width: 320, height: 568 },
+		{ width: 390, height: 664 },
+		PHONE,
+		{ width: 667, height: 375 },
+		{ width: 1280, height: 800 },
+	];
+	const problems: string[] = [];
+	let shots = 0;
+	const visit = async (p: Puzzle, i: number) => {
+		const context = await newVisitor({
+			reducedMotion: "reduce",
+			colorScheme: i % 2 === 0 ? "light" : "dark",
+			deviceScaleFactor: 2,
+		});
+		const page = watched(await context.newPage());
+		const kind = kindOf(p);
+		await page.goto(`${ORIGIN}${BASE}${pathOf(p)}`);
+		await tutorial(page).waitFor();
+		await page.evaluate(() => document.fonts.ready);
+		for (const [at, scene] of scenesOf(p).entries()) {
+			for (const viewport of screens) {
+				await page.setViewportSize(viewport);
+				// The board takes its new size in the next frame.
+				await page.evaluate(
+					() =>
+						new Promise((done) =>
+							requestAnimationFrame(() => requestAnimationFrame(done)),
+						),
+				);
+				const size = `${viewport.width}x${viewport.height}`;
+				for (const problem of await tutorial(page).evaluate(tutorialProblems))
+					problems.push(`${kind}, ${scene} at ${size}: ${problem}`);
+				if (viewport.width > PHONE.width) continue;
+				const shot = `tutorial-${kind}-${viewport.width}x${viewport.height}-${String(at + 1).padStart(2, "0")}-${scene}.png`;
+				await page.screenshot({ path: join(EVIDENCE_DIR, shot) });
+				shots++;
+			}
+			const text = await tutorial(page).innerText();
+			const wrong =
+				p.tiles === "pictogram" ? /palabra/i : /imagen|imágenes|dibujo/i;
+			if (wrong.test(text))
+				problems.push(`${kind}, ${scene} calls the tiles something else`);
+			if (scene !== "end") await tutorialButton(page, "Siguiente").click();
+		}
+		await context.close();
+	};
+	await Promise.all(TUTORIAL_KINDS.map(visit));
+	expect(
+		problems.length === 0,
+		`the tutorial should fit, got ${problems.length} problem(s):\n  ${problems.join("\n  ")}`,
+	);
+	console.log(
+		`✔ every scene fits ${screens.map((s) => `${s.width}x${s.height}`).join(", ")} (${shots} screenshots, ${EVIDENCE_DIR}/tutorial-*.png)`,
+	);
+}
+
+/** After one visit it opens without a network, in the section not seen yet and with the drawings of its boards. */
+async function tutorialOfflineJourney(browser: Browser) {
+	const { pages, context, open } = await phoneOn(browser, ROOT, newVisitor);
+	const first = await open("/");
+	await tutorialButton(first, "Saltar").click();
+	await untilOffline(first);
+	await first.close();
+	pages.network = "down";
+	for (const p of TUTORIAL_KINDS) {
+		const page = await open(pathOf(p));
+		await page.getByRole("main").getByRole("heading").first().waitFor();
+		await settle(page);
+		if ((await tutorial(page).count()) === 0) await helpButton(page).click();
+		await tutorial(page).waitFor();
+		for (const scene of scenesOf(p)) {
+			await until(
+				page,
+				() => document.querySelector("dialog [data-scene]") !== null,
+				scene,
+			);
+			if (scene !== "end") await tutorialButton(page, "Siguiente").click();
+		}
+		await page.evaluate(() => document.fonts.ready);
+		const glyphs = DEMOS[isKids(p) ? "kids" : "ordinary"].pictogram.puzzle;
+		if (p.tiles === "pictogram")
+			expect(
+				await page.evaluate(
+					(text) => document.fonts.check('32px "Noto Emoji"', text),
+					glyphs.words.join(""),
+				),
+				"the demo should have its drawings offline",
+			);
+		await page.close();
+	}
+	await context.close();
+	pages.close();
+	console.log("✔ the tutorial works offline, in both sections");
 }
 
 /** Records a solve and a shuffle to VIDEO_DIR as WebM. */

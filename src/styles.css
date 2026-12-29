@@ -49,8 +49,20 @@
 	}
 }
 
+/* While the tutorial is open, a finger or a wheel over it does not scroll the page behind. */
+@layer base {
+	html:has(dialog:modal) {
+		overflow: hidden;
+	}
+}
+
 /* `standalone:`: inside the installed app, not in a browser tab. */
 @custom-variant standalone (@media (display-mode: standalone));
+
+/* `sideways:`: a phone held on its side, wide and with little height. */
+@custom-variant sideways (
+	@media (orientation: landscape) and (max-height: 30rem)
+);
 
 /* `safe-p-4`: padding of at least that much, and enough to clear the notch and the home indicator. */
 @utility safe-p-* {

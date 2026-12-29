@@ -21,6 +21,8 @@
 
 Cuidado: algunas fichas parecen encajar en más de un grupo.
 
+La primera vez que entras, una demostración juega sola y lo explica en poco más de un minuto; **¿Cómo se juega?** la vuelve a abrir.
+
 ## Qué ofrece
 
 - **Cuatro rompecabezas al día:** uno fácil, uno de dificultad media, uno difícil y uno de pictogramas. Se abren a la medianoche de donde estés y ya no se cierran.

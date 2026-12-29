@@ -88,6 +88,21 @@ export function saveSoundOn(on: boolean): void {
 	write("sound", on);
 }
 
+/** The two games that a phone can be shared by. Each has a tutorial of its own. */
+export type Section = "ordinary" | "kids";
+
+const tutorialKey = (section: Section) =>
+	section === "kids" ? "tutorial:kids" : "tutorial";
+
+/** Whether the section has already decided if its tutorial opens by itself. */
+export function loadTutorialSeen(section: Section): boolean {
+	return read(tutorialKey(section), z.boolean()) ?? false;
+}
+
+export function saveTutorialSeen(section: Section): void {
+	write(tutorialKey(section), true);
+}
+
 /** A finished game that counts for the streak. */
 export interface DailyResult extends StreakDay {
 	/** Every puzzle of that day is finished, so this was the last chance to win it. */
