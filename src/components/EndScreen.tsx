@@ -36,8 +36,6 @@ interface EndScreenProps {
 	/** The first of the day's puzzles left to finish. */
 	next: Puzzle | undefined;
 	home: boolean;
-	soundOn: boolean;
-	onToggleSound: () => void;
 	onShare: () => void;
 	onClose: () => void;
 }
@@ -95,8 +93,6 @@ export function EndScreen({
 	stats,
 	next,
 	home,
-	soundOn,
-	onToggleSound,
 	onShare,
 	onClose,
 }: EndScreenProps) {
@@ -109,11 +105,7 @@ export function EndScreen({
 				className="animate-pop relative max-h-[min(92dvh,100%)] w-full max-w-sm overflow-y-auto rounded-2xl bg-stone-50 p-6 text-center shadow-xl motion-reduce:animate-none dark:bg-stone-900"
 				role="dialog"
 			>
-				<SoundSwitch
-					className="absolute top-2 right-2"
-					on={soundOn}
-					onToggle={onToggleSound}
-				/>
+				<SoundSwitch className="absolute top-2 right-2" />
 				{/* The padding keeps a long title clear of the switch. */}
 				<h2 className="px-6 text-2xl font-black text-balance" id="end-title">
 					{title(won, mistakes)}

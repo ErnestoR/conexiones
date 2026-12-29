@@ -26,7 +26,7 @@ Cuidado: algunas fichas parecen encajar en más de un grupo.
 - **Cuatro rompecabezas al día:** uno fácil, uno de dificultad media, uno difícil y uno de pictogramas. Se abren a la medianoche de donde estés y ya no se cierran.
 - **Pictogramas:** 16 imágenes en lugar de palabras. Se agrupan por lo que muestran o por su nombre en español, que aparece al terminar.
 - **Tres pistas por partida:** una idea, dos fichas que van juntas y el nombre de un grupo. No cuentan como errores, pero al final se ve cuántas usaste.
-- **Confeti y melodía al ganar.** El botón del altavoz apaga o enciende el sonido.
+- **Confeti y melodía al ganar.** El altavoz de la barra de arriba apaga o enciende el sonido.
 - **Compartir:** manda tu partida en cuadritos de colores, sin revelar ninguna palabra.
 - **Archivo:** un calendario con tus resultados, todos los rompecabezas que ya se abrieron, día por día, y un botón **Aleatorio**. Los de días que no han llegado están bloqueados.
 - **Racha:** cuenta días. Basta con ganar uno de los rompecabezas del día.

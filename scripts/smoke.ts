@@ -436,6 +436,7 @@ const PARTS = {
 	],
 	sound: [
 		winSoundJourney,
+		soundInBarJourney,
 		brokenAudioJourney,
 		soundSwitchLayoutJourney,
 		winSoundRender,
@@ -3451,7 +3452,6 @@ async function tipLayoutJourney(browser: Browser) {
 						boxOf(page.getByRole("button", { name, exact: true })),
 					),
 				)),
-				await boxOf(soundSwitch(page)),
 			];
 			for (const [i, a] of boxes.entries()) {
 				expect(
@@ -3526,7 +3526,7 @@ async function winSoundJourney(browser: Browser) {
 	const dialog = page.getByRole("dialog");
 	const open = async (p: Puzzle) => {
 		await page.goto(`${ORIGIN}${BASE}/rompecabezas/${p.id}`);
-		await soundSwitch(page).first().waitFor();
+		await page.getByLabel("Tablero").waitFor();
 	};
 	const expectSwitch = async (on: boolean, when: string) => {
 		for (const each of await soundSwitch(page).all())
@@ -3582,7 +3582,7 @@ async function winSoundJourney(browser: Browser) {
 		await expectSounds(page, 0, "a win with the sound off");
 	}
 
-	// On again, from the board and with the keyboard: it plays as a sample, once.
+	// On again, from the top bar and with the keyboard: it plays as a sample, once.
 	await dialog.getByRole("button", { name: "Ver tablero" }).click();
 	await soundSwitch(page).focus();
 	await page.keyboard.press("Space");
@@ -3602,6 +3602,78 @@ async function winSoundJourney(browser: Browser) {
 		.waitFor();
 	console.log(
 		"✔ the win sound plays once on a win and as the switch's sample, never on a reload or with the switch off",
+	);
+	await context.close();
+}
+
+/** The switch is in the top bar of every page, and nowhere else. One tap turns it over, for both sections, and a reload keeps it. */
+async function soundInBarJourney(browser: Browser) {
+	const context = await browser.newContext({
+		viewport: PHONE,
+		reducedMotion: "reduce",
+	});
+	await context.addInitScript(recordAudio);
+	const page = watched(await context.newPage());
+	const own = soundSwitch(page.getByRole("banner"));
+	/** Waits for that state, and returns what the icon shows next to the speaker. */
+	const drawing = async (on: boolean, where: string) => {
+		await page
+			.getByRole("banner")
+			.getByRole("switch", { checked: on })
+			.waitFor();
+		expect(
+			(await soundSwitch(page).count()) === 1,
+			`the top bar should have the only switch ${where}`,
+		);
+		return own.locator("path").nth(1).getAttribute("d");
+	};
+	const urls = [
+		"/",
+		`/rompecabezas/${puzzle.id}`,
+		"/archivo",
+		"/ninos/dias",
+		"/ninos",
+	];
+	for (const url of urls) {
+		await page.goto(`${ORIGIN}${BASE}${url}`);
+		await drawing(true, `on ${url}`);
+	}
+
+	// Off in the kids section: off in the ordinary game too, there and after a reload.
+	const waves = await drawing(true, "before a tap");
+	await own.click();
+	const cross = await drawing(false, "after a tap");
+	expect(waves !== cross, "the icon should show whether the sound is on");
+	await page
+		.getByRole("banner")
+		.getByRole("link", { name: "Conexiones" })
+		.click();
+	await page.getByLabel("Tablero").waitFor();
+	await drawing(false, "in the ordinary game");
+	await page.reload();
+	await page.getByLabel("Tablero").waitFor();
+	expect(
+		(await drawing(false, "after a reload")) === cross,
+		"the icon should be crossed out after a reload",
+	);
+	await expectSounds(page, 0, "turning the sound off");
+
+	// And on again from there, with its sample.
+	await own.click();
+	await drawing(true, "after another tap");
+	await untilPlayed(page);
+	await kidsIcon(page).click();
+	await page
+		.getByRole("banner")
+		.getByRole("link", { name: "Días", exact: true })
+		.waitFor();
+	await drawing(true, "back in the kids section");
+	await expectSounds(page, 1, "turning the sound on in the top bar");
+	await page.reload();
+	await drawing(true, "after a reload with the sound on");
+	await expectSounds(page, 0, "a reload with the sound on");
+	console.log(
+		`✔ the sound switch is in the top bar of every page (${urls.length}), one for both sections`,
 	);
 	await context.close();
 }
@@ -3650,6 +3722,8 @@ async function brokenAudioJourney(browser: Browser) {
 				errors.push(message.text());
 		});
 		await page.goto(`${ORIGIN}${BASE}/rompecabezas/${puzzle.id}`);
+		// The bar is there before the page works.
+		await page.getByLabel("Tablero").waitFor();
 		await soundSwitch(page).click();
 		await soundSwitch(page).click();
 		await solveAll(page, puzzle);
@@ -3669,49 +3743,49 @@ async function brokenAudioJourney(browser: Browser) {
 	);
 }
 
-/** At 320 px the switch is easy to tap, on the screen, and clear of everything around it, on the board and on the end screen. */
+/** At 320 px the end screen's switch is easy to tap, on the screen and clear of the longest title. The one in the top bar: `barProblems`. */
 async function soundSwitchLayoutJourney(browser: Browser) {
 	const context = await browser.newContext({
 		viewport: { width: 320, height: 640 },
 		deviceScaleFactor: 2,
+		// The dialog grows as it opens, and with it the switch.
+		reducedMotion: "reduce",
 	});
 	const page = await context.newPage();
-	const check = async (scope: Page | Locator, neighbor: Locator) => {
-		const own = await boxOf(soundSwitch(scope));
-		expect(
-			own.width >= 44 && own.height >= 44,
-			`the switch should be at least 44px, got ${own.width}x${own.height}`,
-		);
-		// The text itself, not its box: a heading's box spans the whole dialog.
-		const text = await neighbor.evaluate((el) => {
+	await page.addInitScript(
+		([key, value]) => localStorage.setItem(key, value),
+		savedGame(puzzle, "lost")[0] as [string, string],
+	);
+	await page.goto(`${ORIGIN}${BASE}/rompecabezas/${puzzle.id}`);
+	const dialog = page.getByRole("dialog");
+	await dialog.waitFor();
+	const own = await boxOf(soundSwitch(dialog));
+	expect(
+		own.width >= 44 && own.height >= 44,
+		`the switch should be at least 44px, got ${own.width}x${own.height}`,
+	);
+	// The text itself, not its box, which spans the whole dialog.
+	const title = await dialog
+		.getByRole("heading", { level: 2 })
+		.evaluate((el) => {
 			const range = document.createRange();
 			range.selectNodeContents(el);
 			return range.getBoundingClientRect().right;
 		});
-		expect(
-			own.x >= text && own.x + own.width <= 320,
-			`the switch should sit right of its neighbor and on the screen, got ${text} | ${own.x}-${own.x + own.width}`,
-		);
-		expect(
-			await page.evaluate(
-				() => document.documentElement.scrollWidth <= window.innerWidth,
-			),
-			"the switch should not make the page scroll sideways",
-		);
-	};
-	await page.goto(`${ORIGIN}${BASE}/rompecabezas/${puzzle.id}`);
-	await page.getByLabel("Tablero").waitFor();
-	await check(page, page.getByText("¿Cómo se juega?"));
+	expect(
+		own.x >= title && own.x + own.width <= 320,
+		`the switch should sit right of the title and on the screen, got ${title} | ${own.x}-${own.x + own.width}`,
+	);
+	expect(
+		await page.evaluate(
+			() => document.documentElement.scrollWidth <= window.innerWidth,
+		),
+		"the switch should not make the page scroll sideways",
+	);
+	await dialog.getByRole("button", { name: "Ver tablero" }).click();
 	const path = join(EVIDENCE_DIR, "sound-switch-320.png");
-	await page.screenshot({ path });
-	// The longest title, on a lost game.
-	const [lost] = savedGame(puzzle, "lost") as [[string, string]];
-	await page.evaluate(([key, value]) => localStorage.setItem(key, value), lost);
-	await page.reload();
-	const dialog = page.getByRole("dialog");
-	await dialog.waitFor();
-	await check(dialog, dialog.getByRole("heading", { level: 2 }));
-	console.log(`✔ the sound switch fits at 320px (${path})`);
+	await page.getByRole("banner").screenshot({ path });
+	console.log(`✔ the sound switch fits the end screen at 320px (${path})`);
 	await context.close();
 }
 
@@ -3733,7 +3807,7 @@ async function winSoundRender(browser: Browser) {
 	}, RATE);
 	const page = await context.newPage();
 	await page.goto(`${ORIGIN}${BASE}/rompecabezas/${puzzle.id}`);
-	await soundSwitch(page).waitFor();
+	await page.getByLabel("Tablero").waitFor();
 	const encoded = await page.evaluate(async () => {
 		const { offline } = window as unknown as { offline: OfflineAudioContext };
 		// Every source must be scheduled before rendering starts.
@@ -4128,6 +4202,7 @@ async function safeAreaJourney(browser: Browser) {
 	};
 	const links = page.getByRole("navigation", { name: "Principal" });
 	await clear(links, "the links between pages");
+	await clear(soundSwitch(page), "the sound switch");
 	await page.getByText("¿Cómo se juega?", { exact: true }).click();
 	await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
 	await clear(page.locator("details p").last(), "the end of the page");
@@ -4971,25 +5046,47 @@ async function kidsLockedJourney(browser: Browser) {
 	);
 }
 
-/** Everything wrong with how the top bar fits the screen: links cut off, on top of each other or, when it has to be `oneLine`, not on the same line. */
+/** Everything wrong with how the top bar fits the screen: a link or the sound switch missing, cut off, hard to tap, on top of another or, when it has to be `oneLine`, not on the same line. */
 function barProblems(oneLine: boolean): string[] {
 	const found: string[] = [];
+	// The archive opens scrolled to today.
+	scrollTo(0, 0);
 	if (document.documentElement.scrollWidth > innerWidth)
 		found.push("the page scrolls sideways");
-	const bar = [...document.querySelectorAll("header a")].map((a) =>
-		a.getBoundingClientRect(),
+	const bar = [...document.querySelectorAll("header :is(a, button)")].map(
+		(element) => {
+			const box = element.getBoundingClientRect();
+			const name = element.getAttribute("aria-label") ?? element.textContent;
+			return { element, name, box, middle: box.y + box.height / 2 };
+		},
 	);
-	bar.forEach((box, i) => {
+	const names = bar.map(({ name }) => name).join(", ");
+	if (!/^Conexiones, Niños, Hoy, (Archivo|Días), Sonido al ganar$/.test(names))
+		found.push(`the bar has ${names}`);
+	bar.forEach(({ element, name, box, middle }, i) => {
 		if (box.left < 0 || box.right > innerWidth)
-			found.push(`link ${i + 1} of the bar leaves the screen`);
-		const next = bar[i + 1];
-		if (!next) return;
-		const sameLine =
-			Math.abs(next.y + next.height / 2 - (box.y + box.height / 2)) <= 3;
-		if (oneLine && !sameLine)
-			found.push(`link ${i + 2} of the bar is on another line`);
-		if (sameLine ? next.left < box.right : next.top < box.bottom)
-			found.push(`link ${i + 2} of the bar covers the one before it`);
+			found.push(`${name} leaves the screen`);
+		if (oneLine && Math.abs(middle - (bar[0]?.middle ?? 0)) > 3)
+			found.push(`${name} is on another line`);
+		for (const other of bar.slice(i + 1))
+			if (
+				box.left < other.box.right - 0.1 &&
+				other.box.left < box.right - 0.1 &&
+				box.top < other.box.bottom &&
+				other.box.top < box.bottom
+			)
+				found.push(`${name} and ${other.name} overlap`);
+		// The title is as tall as its text, and the end screen covers the bar.
+		if (name === "Conexiones" || document.querySelector('[role="dialog"]'))
+			return;
+		// 40px each way, up to the last pixel. A link takes taps a little above and below its box.
+		const taps = [middle - 19, middle + 19].every(
+			(y) =>
+				document
+					.elementFromPoint(box.x + box.width / 2, y)
+					?.closest("a, button") === element,
+		);
+		if (box.width < 40 || !taps) found.push(`${name} is hard to tap`);
 	});
 	return found;
 }
@@ -5045,6 +5142,7 @@ async function kidsLayoutJourney(browser: Browser) {
 		}
 	// Where the bar has no room for one line: a very narrow screen, and larger text.
 	const tight: [width: number, text: number][] = [
+		[280, 100],
 		[300, 100],
 		[320, 110],
 		[360, 125],
