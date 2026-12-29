@@ -33,7 +33,18 @@ lsof -i :4173                     # another workspace's preview may hold it: run
 
 ## Drive
 
-`scripts/smoke.ts` is the harness: a Playwright script with a Pages-like server. Handles that are stable:
+`scripts/smoke.ts` is the harness: a Playwright script with a Pages-like server.
+
+**Nobody may hear a test.** The computer it runs on is somebody's, and a win plays a sound. Open every browser with the helper, in throwaway scripts too, headless or with a window:
+
+```ts
+import { openBrowser } from "../../scripts/silent-browser.ts"; // from .context/tmp
+const browser = await openBrowser("webkit"); // or "chromium", and Playwright's launch options
+```
+
+Never call `chromium.launch` or `webkit.launch`: Playwright mutes only a headless Chromium, so WebKit, and any browser with a window, plays aloud. In a browser that the helper cannot open, set `conexiones:sound` to `false` in localStorage before the page loads, and leave the switch alone. Check the sound by what the page schedules or by an offline render ([features/win-sound.md](./features/win-sound.md)); never play it, or `win-sound.wav`, aloud.
+
+Handles that are stable:
 
 - Board: `getByLabel("Tablero")`, tiles are `getByRole("button", { name: "<Word>", exact: true })` inside it. Names are the stored word (`Bolígrafo`), not the uppercase rendering. The selection is `getByRole("button", { pressed: true })`; a wrong guess keeps it (the fourth mistake clears it), so clear it (`Deseleccionar todo`) before the next guess.
 - Controls: `getByRole("button", { name: "Enviar" | "Mezclar" | "Deseleccionar todo" })`.
@@ -43,7 +54,7 @@ lsof -i :4173                     # another workspace's preview may hold it: run
 - Solved bars show the group category (`getByText("Para escribir")`); the newest bar is `board.locator("> div").first()` only for the first solve, bars stack in solve order above the tiles.
 - Motion: moves are Web Animations with `id === "flip"`; `page.clock` (installed before navigating) pauses the game's timers while `document.getAnimations()` is paused at a chosen time for a screenshot. Durations come from `src/components/motion.ts`. A context with `reducedMotion: "reduce"` must create no `flip` animation and no `CSSAnimation`.
 - Win: `[data-confetti]` mounts before the dialog; a loss never mounts it.
-- Win sound: `getByRole("switch", { name: "Sonido al ganar" })` in the top bar of every page and, once the game is over, another in the dialog (scope the locator: `getByRole("banner")` or the dialog). The bar is in the built page, so wait for the board before you tap it. Nothing can be heard in a headless browser, so assert on the Web Audio calls (`recordAudio` in `scripts/smoke.ts`); see [features/win-sound.md](./features/win-sound.md).
+- Win sound: `getByRole("switch", { name: "Sonido al ganar" })` in the top bar of every page and, once the game is over, another in the dialog (scope the locator: `getByRole("banner")` or the dialog). The bar is in the built page, so wait for the board before you tap it. No test browser can be heard, so assert on the Web Audio calls (`recordAudio` in `scripts/smoke.ts`); see [features/win-sound.md](./features/win-sound.md).
 - End screen: `getByRole("dialog")`; after a loss it opens by itself only after `LOSS_END_SCREEN_MS`, so press `Ver resultado` or move a fake clock (see [features/end-screen.md](./features/end-screen.md)); the result grid is `getByRole("list", { name: "Intentos" })` with one `Intento n: ...` listitem per guess, the list below shows each group's explanation. The emoji grid exists only in the shared text (clipboard in headless Chromium; grant `clipboard-read` and `clipboard-write` on the context), whose second line is `Dificultad: <tier>`, followed by `Pistas usadas: <n>` when there were any.
 - Tier meter: `getByRole("img", { name: "Dificultad: fácil|media|difícil", exact: true })` next to the puzzle heading, in the dialog, and in each archive row; `data-tier` names the tier, bars carry `data-lit`. On a pictogram puzzle the same `img` is named `Pictogramas` and holds an icon (an inline `svg`) instead of bars, `data-tier` still `medium`.
 - Pictogram puzzles (`tiles: "pictogram"`): tiles are `getByRole("button", { name: labels[glyph], exact: true })` and their text is the glyph; no label text is visible on the board; the solved bar holds the glyphs in an `aria-hidden` span and the names in a `sr-only` one; the header and the dialog print `Pictogramas` beside the icon, and the dialog lists `glyph NAME` pairs; the shared text starts `Conexiones #id · Pictogramas`; the archive row shows the icon alone. The font is proven with `document.fonts.check` and the `FontFace` statuses (see [features/pictograms.md](./features/pictograms.md)).
@@ -81,6 +92,7 @@ Add a journey by extending `scripts/smoke.ts`; keep each step asserting on what 
 ## Helpers
 
 - `scripts/smoke.ts` (run with `pnpm smoke`): server + journeys + screenshots, plus an optional clip.
+- `scripts/silent-browser.ts`: `openBrowser` opens Chromium or WebKit so that nobody hears it, and the page notices nothing.
 - `scripts/spoilers.ts`: replaces puzzle texts by their place in what the smoke test logs about a failure.
 - `scripts/pages-server.ts`: a local GitHub Pages that can go down, get stuck or deploy another build.
 - `scripts/validate-puzzles.ts` (run with `pnpm validate:puzzles`): data rules for `puzzles/*.json` (`src/data/schema.ts`, the same ones the generator holds its candidates to), and one puzzle of each type a day.

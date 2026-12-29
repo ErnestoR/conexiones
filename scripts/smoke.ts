@@ -9,13 +9,7 @@ import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { delimiter, join } from "node:path";
-import {
-	type Browser,
-	type BrowserContext,
-	chromium,
-	type Locator,
-	type Page,
-} from "playwright";
+import type { Browser, BrowserContext, Locator, Page } from "playwright";
 import {
 	BOUNCE_TOTAL_MS,
 	LOSS_END_SCREEN_MS,
@@ -59,6 +53,7 @@ import { pictogramPuzzle, testPuzzle } from "../src/game/fixtures.ts";
 import { tipPair } from "../src/game/tips.ts";
 import { BASE, HOST, type PagesServer, servePages } from "./pages-server.ts";
 import { PUZZLES_DIR, puzzleFileNames } from "./puzzle-files.ts";
+import { openBrowser } from "./silent-browser.ts";
 import { spoilerFilter } from "./spoilers.ts";
 
 const ROOT = join(import.meta.dirname, "..", "dist", "client");
@@ -484,7 +479,7 @@ console.log(
 );
 
 const server = await servePages(ROOT, PORT);
-const browser = await chromium.launch({
+const browser = await openBrowser("chromium", {
 	// As strict as a phone: no audio until the player taps.
 	args: ["--autoplay-policy=user-gesture-required"],
 });
@@ -556,7 +551,7 @@ async function reportFailure(error: unknown) {
 	console.error(redact(`\n✖ ${running} failed\n${what}`));
 }
 
-/** What the page has done with audio since it loaded. A headless browser cannot be heard, so the journeys assert on this. */
+/** What the page has done with audio since it loaded. Nobody hears a test browser (`openBrowser`), so the journeys assert on this. */
 interface AudioLog {
 	/** Per `AudioContext`: the event being handled when it was opened. */
 	opened: string[];
@@ -3672,6 +3667,22 @@ async function soundInBarJourney(browser: Browser) {
 	await page.reload();
 	await drawing(true, "after a reload with the sound on");
 	await expectSounds(page, 0, "a reload with the sound on");
+
+	// Another open tab follows without a reload: a win there stays quiet.
+	const tab = watched(await context.newPage());
+	await tab.goto(`${ORIGIN}${BASE}/rompecabezas/${puzzle.id}`);
+	await tab.getByLabel("Tablero").waitFor();
+	await soundSwitch(tab)
+		.and(tab.getByRole("switch", { checked: true }))
+		.waitFor();
+	await own.click();
+	await soundSwitch(tab)
+		.and(tab.getByRole("switch", { checked: false }))
+		.waitFor({ timeout: 5000 });
+	await solveAll(tab, puzzle);
+	await tab.getByRole("dialog").waitFor();
+	await sleep(400);
+	await expectSounds(tab, 0, "a win after another tab turned the sound off");
 	console.log(
 		`✔ the sound switch is in the top bar of every page (${urls.length}), one for both sections`,
 	);
