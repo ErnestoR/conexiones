@@ -67,10 +67,10 @@ export function iconSvg(corner = 0): string {
 export const FAVICON = iconSvg(22);
 
 if (import.meta.main) {
-	const { chromium } = await import("playwright");
+	const { openBrowser } = await import("./silent-browser.ts");
 	writeFileSync(join(PUBLIC_DIR, "favicon.svg"), FAVICON);
 	mkdirSync(join(PUBLIC_DIR, "icons"), { recursive: true });
-	const browser = await chromium.launch();
+	const browser = await openBrowser("chromium");
 	for (const [name, side] of Object.entries(PNG_ICONS)) {
 		const page = await browser.newPage({
 			viewport: { width: side, height: side },

@@ -25,7 +25,7 @@ Open the site once with a network, switch to airplane mode, open it again. To in
 - A full phone: `Storage.overrideQuotaForOrigin` over CDP, a little above the current usage.
 - Coming back to the app: set `document.visibilityState` and dispatch `visibilitychange` (`comeBack` in `scripts/smoke.ts`).
 - Chrome's own check of the manifest: `Page.getInstallabilityErrors` over CDP. A notch: `Emulation.setSafeAreaInsetsOverride`.
-- WebKit: `playwright install webkit`, then the same steps. Use `launchPersistentContext` to measure downloads: an ordinary context has no HTTP cache there and fetches everything twice.
+- WebKit: `playwright install webkit`, then the same steps with `openBrowser("webkit")`. To measure downloads use `launchPersistentContext`, because an ordinary context has no HTTP cache there and fetches everything twice; `openBrowser` does not cover it, so call `context.addInitScript(muteSpeakers)` (`scripts/silent-browser.ts`) before you open a page.
 
 ## Gotchas
 

@@ -32,6 +32,19 @@
 		"enabled": true,
 		"rules": {
 			"preset": "recommended",
+			"style": {
+				"noRestrictedImports": {
+					"level": "error",
+					"options": {
+						"paths": {
+							"playwright": {
+								"importNames": ["chromium", "firefox", "webkit"],
+								"message": "Open test browsers with openBrowser (scripts/silent-browser.ts): nobody may hear them."
+							}
+						}
+					}
+				}
+			},
 			"nursery": {
 				"useTailwindSortedClasses": {
 					"level": "warn",
@@ -55,6 +68,13 @@
 	},
 	"tailwind": { "mergeFunctions": ["clsx", "cn"], "variantFunctions": ["cva"] },
 	"overrides": [
+		{
+			"includes": [
+				"scripts/silent-browser.ts",
+				"scripts/silent-browser.test.ts"
+			],
+			"linter": { "rules": { "style": { "noRestrictedImports": "off" } } }
+		},
 		{
 			// Machine-written data: the pipeline serializes with one entry per line,
 			// so the formatter must not collapse short arrays onto one line here.
