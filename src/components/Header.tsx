@@ -1,25 +1,30 @@
 import { Link, useMatchRoute } from "@tanstack/react-router";
 import { KidsIcon } from "./KidsIcon";
+import { SoundSwitch } from "./SoundSwitch";
 
 const pill = "rounded-full hover:bg-stone-200 dark:hover:bg-stone-800";
-const navLink = `${pill} px-3 py-1.5 font-medium text-sm [&.active]:bg-stone-900 [&.active]:text-stone-50 dark:[&.active]:bg-stone-100 dark:[&.active]:text-stone-900`;
+/** The box behind the text is 32px tall; a tap counts 4px above and below it too. */
+const navLink = `${pill} relative px-3 py-1.5 font-medium text-sm [&.active]:bg-stone-900 [&.active]:text-stone-50 dark:[&.active]:bg-stone-100 dark:[&.active]:text-stone-900 after:absolute after:inset-x-0 after:-inset-y-1 max-[359px]:px-2`;
 /** While in the section, dark on an amber disc in both modes: light on dark, its hair would turn white. */
 const kidsLink = `${pill} -my-1 flex size-10 items-center justify-center [&.active]:bg-amber-300 [&.active]:text-stone-900 [&.active]:ring-1 [&.active]:ring-stone-900`;
 
 /**
- * The title and the links between pages. The kids section has links of its
- * own, which stay in it; the title leads back to the ordinary game. `shell`:
- * the page built for no URL in particular, which has the ordinary links.
+ * The title, the links between pages and the sound switch. The kids section has
+ * links of its own, which stay in it; the title leads back to the ordinary game.
+ * `shell`: the page built for no URL in particular, which has the ordinary links.
  */
 export function Header({ shell }: { shell: boolean }) {
 	const matchRoute = useMatchRoute();
 	const kids = !shell && matchRoute({ to: "/ninos", fuzzy: true }) !== false;
 	return (
 		<header className="border-b border-stone-200 dark:border-stone-800">
-			{/* On a very narrow or enlarged screen the links drop, whole, under the title. */}
+			{/* Under 360px everything is a little closer, to stay on one line down to 320px. On a narrower or enlarged screen the links and the switch drop, whole, under the title. */}
 			<div className="mx-auto flex max-w-lg flex-wrap items-center justify-between gap-y-2 px-4 py-3">
-				<div className="flex items-center gap-1.5">
-					<Link className="text-xl font-black tracking-tight" to="/">
+				<div className="flex items-center gap-1.5 max-[359px]:gap-1">
+					<Link
+						className="text-xl font-black tracking-tight max-[359px]:text-lg"
+						to="/"
+					>
 						Conexiones
 					</Link>
 					<Link
@@ -31,24 +36,28 @@ export function Header({ shell }: { shell: boolean }) {
 						<KidsIcon className="size-6" />
 					</Link>
 				</div>
-				<nav aria-label="Principal" className="ml-auto flex gap-1">
-					<Link
-						activeOptions={{ exact: true, includeSearch: false }}
-						className={navLink}
-						to={kids ? "/ninos" : "/"}
-					>
-						Hoy
-					</Link>
-					{kids ? (
-						<Link className={navLink} to="/ninos/dias">
-							Días
+				<div className="ml-auto flex items-center">
+					<nav aria-label="Principal" className="flex gap-1 max-[359px]:gap-0">
+						<Link
+							activeOptions={{ exact: true, includeSearch: false }}
+							className={navLink}
+							to={kids ? "/ninos" : "/"}
+						>
+							Hoy
 						</Link>
-					) : (
-						<Link className={navLink} to="/archivo">
-							Archivo
-						</Link>
-					)}
-				</nav>
+						{kids ? (
+							<Link className={navLink} to="/ninos/dias">
+								Días
+							</Link>
+						) : (
+							<Link className={navLink} to="/archivo">
+								Archivo
+							</Link>
+						)}
+					</nav>
+					{/* Its margin reaches into the page's, so that the speaker, not the box around it, ends where the page does. */}
+					<SoundSwitch className="-my-1.5 -mr-3" />
+				</div>
 			</div>
 		</header>
 	);

@@ -6,6 +6,7 @@ import { THEME_IDS, THEMES } from "~/data/themes";
 import { SECONDARY_CLASS } from "./Controls";
 import { PICTOGRAM_CLASS, TIER_CLASSES, UNLIT_CLASS } from "./difficulty";
 import { RESULT_CLASSES } from "./ProgressMark";
+import { SOUND_CLASS } from "./SoundSwitch";
 import { TIP_DISC_CLASS, tileClasses } from "./Tile";
 import {
 	DAY_ROWS,
@@ -189,6 +190,13 @@ describe.each(MODES)("in %s mode, at least 3:1", (mode) => {
 		]);
 		expectReadable("the disc", disc, [
 			["its ring", classColor(TIP_DISC_CLASS, mode, "", "ring")],
+		]);
+	});
+
+	it("the sound switch, resting or hovered", () => {
+		expectReadable("the speaker", classColor(SOUND_CLASS, mode, "", "text"), [
+			["the page", classColor(PAGE, mode)],
+			["its hovered box", classColor(SOUND_CLASS, mode, "hover:", "bg")],
 		]);
 	});
 
