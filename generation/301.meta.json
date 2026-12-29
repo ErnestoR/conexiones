@@ -1,0 +1,575 @@
+{
+	"id": 301,
+	"createdAt": "2026-12-29T23:09:24.761Z",
+	"runId": "2026-12-29T23-08-08Z-x8o3",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v1",
+			"clues": "v1"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "ca167a75da7ecf6bf804396307cc99f3069f469b3b903c00112f6ad4613b96a5"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "cb1cce09dc88145ec47722aab6134f77ee72b6decb534c9f9a7295e80472ee98"
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 15,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 15,
+				"categoryOriginality": 5,
+				"difficultyProgression": 5,
+				"vocabularyAccessibility": 40
+			},
+			"misdirection": {
+				"nearMiss": 0,
+				"falseGroup": 0,
+				"ambiguous": 0,
+				"reinterpretation": 0,
+				"crossGroup": 0
+			},
+			"acceptance": {
+				"minTotal": 80,
+				"minPerDimension": {
+					"linguisticValidity": 70,
+					"solutionUniqueness": 70,
+					"misdirectionQuality": 60,
+					"vocabularyAccessibility": 85
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"expectedMiss": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"audience": "kids"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 94.2,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 8761,
+			"cacheReadInputTokens": 9943,
+			"cacheCreationInputTokens": 10709
+		},
+		"costUsd": 0.262912,
+		"latencyMs": 76058
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-29T23:08:08.596Z",
+			"finishedAt": "2026-12-29T23:09:16.037Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "79d02be3c92426322744e8df109b2a6ae80f59fcdea3341a14060ab72167b3b1",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 5634,
+					"cacheReadInputTokens": 3862,
+					"cacheCreationInputTokens": 3687
+				},
+				"costUsd": 0.142956,
+				"latencyMs": 47543,
+				"requestId": "d6a3a633-8b55-41b7-87aa-b9215db25805",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"🍔",
+					"🐢",
+					"⚽",
+					"⛰",
+					"🥅",
+					"🍟",
+					"🌵",
+					"🐣",
+					"☁",
+					"🐊",
+					"👟",
+					"🍕",
+					"👕",
+					"🌳",
+					"🌭",
+					"🐧"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Comida rápida",
+						"mechanic": "concrete category: fast food",
+						"words": [
+							"🍔",
+							"🍕",
+							"🌭",
+							"🍟"
+						],
+						"explanation": "La hamburguesa, la pizza, el hot dog y las papas son comida rápida."
+					},
+					{
+						"difficulty": "green",
+						"category": "Para jugar futbol",
+						"mechanic": "shared use: things for a soccer match",
+						"words": [
+							"⚽",
+							"🥅",
+							"👟",
+							"👕"
+						],
+						"explanation": "Con el balón, la portería, los tenis y la playera, ¡ya puedes jugar futbol!"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Lo que ves en la carretera",
+						"mechanic": "shared place: scenery seen on a road trip",
+						"words": [
+							"⛰",
+							"🌵",
+							"🌳",
+							"☁"
+						],
+						"explanation": "Desde el carro ves una montaña, un cactus, un árbol y una nube."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Nacen de un huevo",
+						"mechanic": "shared trait: animals that hatch from an egg",
+						"words": [
+							"🐣",
+							"🐢",
+							"🐊",
+							"🐧"
+						],
+						"explanation": "El pollito, la tortuga, el cocodrilo y el pingüino rompen el cascarón para salir."
+					}
+				],
+				"misdirections": [],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "Los cuatro mundos quedan separados: comida, futbol, paisaje y animales. Los únicos animales del tablero son los cuatro que nacen de un huevo, y el pollito con su cascarón da la pista. El mundo del museo se cambió por el futbol porque pedía dibujos menos conocidos, como el jarrón, y el dinosaurio también nace de un huevo. El mundo del pan se convirtió en comida rápida para tener cuatro dibujos muy claros. En la carretera no hay vehículos, para no repetir otros grupos. No se usa ningún pictograma de la lista del mes."
+				},
+				"labels": [
+					{
+						"glyph": "🍔",
+						"label": "hamburguesa"
+					},
+					{
+						"glyph": "🍕",
+						"label": "pizza"
+					},
+					{
+						"glyph": "🌭",
+						"label": "hot dog"
+					},
+					{
+						"glyph": "🍟",
+						"label": "papas"
+					},
+					{
+						"glyph": "⚽",
+						"label": "balón"
+					},
+					{
+						"glyph": "🥅",
+						"label": "portería"
+					},
+					{
+						"glyph": "👟",
+						"label": "tenis"
+					},
+					{
+						"glyph": "👕",
+						"label": "playera"
+					},
+					{
+						"glyph": "⛰",
+						"label": "montaña"
+					},
+					{
+						"glyph": "🌵",
+						"label": "cactus"
+					},
+					{
+						"glyph": "🌳",
+						"label": "árbol"
+					},
+					{
+						"glyph": "☁",
+						"label": "nube"
+					},
+					{
+						"glyph": "🐣",
+						"label": "pollito"
+					},
+					{
+						"glyph": "🐢",
+						"label": "tortuga"
+					},
+					{
+						"glyph": "🐊",
+						"label": "cocodrilo"
+					},
+					{
+						"glyph": "🐧",
+						"label": "pingüino"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:295:1",
+			"board": [
+				"🌳",
+				"👟",
+				"🐢",
+				"🍔",
+				"🌭",
+				"☁",
+				"🐣",
+				"🐊",
+				"🥅",
+				"⛰",
+				"👕",
+				"🍟",
+				"🌵",
+				"🐧",
+				"🍕",
+				"⚽"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1365,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 798
+				},
+				"costUsd": 0.034103,
+				"latencyMs": 10817,
+				"requestId": "eac2ddb9-421f-42d4-967e-3d3f9d727cdd",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🍔",
+							"🌭",
+							"🍟",
+							"🍕"
+						],
+						"category": "Comida rápida",
+						"explanation": "Hamburguesa, hot dog, papas fritas y pizza son comida rápida típica.",
+						"confidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"👟",
+							"🥅",
+							"👕",
+							"⚽"
+						],
+						"category": "Para jugar futbol",
+						"explanation": "Tenis, portería, playera y balón: equipo y elementos de un partido de futbol.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🌳",
+							"☁",
+							"⛰",
+							"🌵"
+						],
+						"category": "Elementos del paisaje natural",
+						"explanation": "Árbol, nube, montaña y cactus (nopal) son elementos no animales de un paisaje.",
+						"confidence": 0.92,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🐢",
+							"🐣",
+							"🐊",
+							"🐧"
+						],
+						"category": "Animales que nacen de un huevo (ovíparos)",
+						"explanation": "Tortuga, pollito, cocodrilo y pingüino nacen de huevos; el pollito aparece saliendo del cascarón.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.95,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"🌳",
+							"🐢",
+							"🐊",
+							"🌵"
+						],
+						"apparentCategory": "Cosas verdes",
+						"whyRejected": "Los cuatro son verdes, pero dejaría juntos nube, montaña, pollito y pingüino, que no comparten una regla precisa."
+					},
+					{
+						"words": [
+							"🐢",
+							"🐊",
+							"🐧"
+						],
+						"apparentCategory": "Animales que nadan o viven entre agua y tierra",
+						"whyRejected": "El cuarto animal, el pollito, no es acuático; la regla que cubre a los cuatro es nacer de un huevo."
+					},
+					{
+						"words": [
+							"🐣",
+							"🐧"
+						],
+						"apparentCategory": "Aves",
+						"whyRejected": "Solo hay dos aves en el tablero."
+					},
+					{
+						"words": [
+							"👟",
+							"👕"
+						],
+						"apparentCategory": "Ropa y calzado",
+						"whyRejected": "Solo hay dos prendas; encajan con balón y portería en futbol."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Tablero accesible con partición única. Observaciones menores: 👟 es un tenis genérico, no un zapato de futbol con tacos, y la categoría del paisaje es algo amplia. Como los únicos cuatro animales forman un grupo, la regla de los ovíparos puede resolverse simplemente como \"animales\". Los nombres de algunos pictogramas varían por región (tenis/zapatilla, playera/camiseta, portería/arco), sin afectar la solución."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Comida rápida",
+						"solverCategory": "Comida rápida",
+						"solverConfidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Para jugar futbol",
+						"solverCategory": "Para jugar futbol",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Lo que ves en la carretera",
+						"solverCategory": "Elementos del paisaje natural",
+						"solverConfidence": 0.92,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Nacen de un huevo",
+						"solverCategory": "Animales que nacen de un huevo (ovíparos)",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.95,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "264d721de948f1fe5748e91660129df85db68ea5033023bb76cf7d86fc5b336d",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 951,
+					"cacheReadInputTokens": 2311,
+					"cacheCreationInputTokens": 5030
+				},
+				"costUsd": 0.05973,
+				"latencyMs": 8975,
+				"requestId": "4fdfd306-2c87-416b-b392-973bc2a0a915",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"unfamiliarEntries": [],
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 96,
+					"misdirectionQuality": 94,
+					"categoryOriginality": 80,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 94
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups. Food, soccer, landscape and animals stay well apart, every picture is something these children name themselves, and the blind solver found the exact solution. 🥅 is the least obvious drawing on its own, but ⚽ beside it makes it clear. Some children may say «nopal» for 🌵 or «cerro» for ⛰; this does not affect the group, and the labels «cactus» and «montaña» are fine. «Nacen de un huevo» is a nice purple: 🐣 shows the rule, and a child who only thinks «animales» still gets there. The one soft spot is the blue title: «Lo que ves en la carretera» is true but a little loose, since many things can be seen from a road. Optional: a plainer title such as «Lo que ves en un paisaje». No entry needs replacing."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 94,
+					"categoryOriginality": 80,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 94
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 94.2,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 7950,
+				"cacheReadInputTokens": 8227,
+				"cacheCreationInputTokens": 9515
+			},
+			"costUsd": 0.236789,
+			"latencyMs": 67335
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v1",
+					"promptSha256": "cde04c303c648b51fc04860e10970274e6e4e215e3e822cd5d5def89176e20f5",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 811,
+						"cacheReadInputTokens": 1716,
+						"cacheCreationInputTokens": 1194
+					},
+					"costUsd": 0.026123,
+					"latencyMs": 8723,
+					"requestId": "7cec87e9-fc6f-4967-9add-846de9a90d25",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "¿Qué se te antoja con un refresco bien frío?"
+					},
+					{
+						"difficulty": "green",
+						"clue": "¡Con todo esto ya puedes meter un gol!"
+					},
+					{
+						"difficulty": "blue",
+						"clue": "En un viaje largo, asómate por la ventana del carro."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Cuando eran bebés, tuvieron que romper algo para salir."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 811,
+			"cacheReadInputTokens": 1716,
+			"cacheCreationInputTokens": 1194
+		},
+		"costUsd": 0.026123,
+		"latencyMs": 8723
+	}
+}

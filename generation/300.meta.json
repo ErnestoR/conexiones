@@ -1,0 +1,513 @@
+{
+	"id": 300,
+	"createdAt": "2026-12-29T23:23:12.812Z",
+	"runId": "2026-12-29T23-22-13Z-mxbe",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v1",
+			"clues": "v1"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "ca167a75da7ecf6bf804396307cc99f3069f469b3b903c00112f6ad4613b96a5"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 15,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 15,
+				"categoryOriginality": 5,
+				"difficultyProgression": 5,
+				"vocabularyAccessibility": 40
+			},
+			"misdirection": {
+				"nearMiss": 0,
+				"falseGroup": 0,
+				"ambiguous": 0,
+				"reinterpretation": 0,
+				"crossGroup": 0
+			},
+			"acceptance": {
+				"minTotal": 80,
+				"minPerDimension": {
+					"linguisticValidity": 70,
+					"solutionUniqueness": 70,
+					"misdirectionQuality": 60,
+					"vocabularyAccessibility": 85
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"expectedMiss": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"audience": "kids"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 93.6,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 6732,
+			"cacheReadInputTokens": 9145,
+			"cacheCreationInputTokens": 12166
+		},
+		"costUsd": 0.233829,
+		"latencyMs": 59285
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-29T23:22:13.419Z",
+			"finishedAt": "2026-12-29T23:22:59.691Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "79d02be3c92426322744e8df109b2a6ae80f59fcdea3341a14060ab72167b3b1",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 3337,
+					"cacheReadInputTokens": 3064,
+					"cacheCreationInputTokens": 6493
+				},
+				"costUsd": 0.119305,
+				"latencyMs": 28661,
+				"requestId": "afb3c513-8646-4397-9adf-445c88b7a6b9",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Trompo",
+					"Hambre",
+					"Leche",
+					"Brincar",
+					"Sed",
+					"Rueda",
+					"Reír",
+					"Nube",
+					"Ventilador",
+					"Abrazar",
+					"Sal",
+					"Sueño",
+					"Aplaudir",
+					"Papel de baño",
+					"Frío",
+					"Carrusel"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Lo que haces si estás feliz",
+						"mechanic": "simple actions that show joy",
+						"words": [
+							"Reír",
+							"Brincar",
+							"Aplaudir",
+							"Abrazar"
+						],
+						"explanation": "Cuando estás muy feliz, te dan ganas de hacer todo esto."
+					},
+					{
+						"difficulty": "green",
+						"category": "Lo que te avisa tu cuerpo",
+						"mechanic": "everyday body signals",
+						"words": [
+							"Hambre",
+							"Sed",
+							"Sueño",
+							"Frío"
+						],
+						"explanation": "Tu cuerpo te avisa cuando necesitas comer, tomar agua, dormir o taparte."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Cosas que dan vueltas",
+						"mechanic": "things that spin, a trait you can see",
+						"words": [
+							"Trompo",
+							"Rueda",
+							"Ventilador",
+							"Carrusel"
+						],
+						"explanation": "Todas estas cosas giran y giran."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Cosas blancas",
+						"mechanic": "things that share a color",
+						"words": [
+							"Leche",
+							"Sal",
+							"Nube",
+							"Papel de baño"
+						],
+						"explanation": "Si las dibujas, las puedes dejar de color blanco."
+					}
+				],
+				"misdirections": [],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.94,
+					"editorialNotes": "Los cuatro grupos vienen de mundos separados: acciones, avisos del cuerpo, cosas que giran y cosas blancas. Ninguna entrada cabe en un segundo grupo. Se repiten cuatro palabras de puzzles anteriores (Aplaudir, Ventilador, Carrusel y Nube), dentro del límite permitido. Se evitó Algodón porque, junto con Carrusel y Rueda, podía sugerir un grupo de la feria."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:319:1",
+			"board": [
+				"Sueño",
+				"Aplaudir",
+				"Carrusel",
+				"Papel de baño",
+				"Frío",
+				"Nube",
+				"Brincar",
+				"Ventilador",
+				"Abrazar",
+				"Sal",
+				"Sed",
+				"Leche",
+				"Reír",
+				"Trompo",
+				"Hambre",
+				"Rueda"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1463,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 780
+				},
+				"costUsd": 0.035919,
+				"latencyMs": 11612,
+				"requestId": "6f43ce30-46c8-4c07-a43b-38343efe702b",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"SUEÑO",
+							"FRÍO",
+							"SED",
+							"HAMBRE"
+						],
+						"category": "Sensaciones corporales que se \"tienen\" (tener ___)",
+						"explanation": "Todas son necesidades o sensaciones físicas que se expresan con el verbo tener: tener sueño, frío, sed, hambre.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"CARRUSEL",
+							"VENTILADOR",
+							"TROMPO",
+							"RUEDA"
+						],
+						"category": "Cosas que giran",
+						"explanation": "Son objetos cuya función o movimiento característico es girar.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"PAPEL DE BAÑO",
+							"NUBE",
+							"SAL",
+							"LECHE"
+						],
+						"category": "Cosas blancas",
+						"explanation": "Todas son típicamente de color blanco.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"APLAUDIR",
+							"BRINCAR",
+							"ABRAZAR",
+							"REÍR"
+						],
+						"category": "Acciones con las que se expresa alegría",
+						"explanation": "Son acciones físicas que se hacen al celebrar o estar contento.",
+						"confidence": 0.92,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.96,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"PAPEL DE BAÑO",
+							"CARRUSEL",
+							"TROMPO",
+							"RUEDA"
+						],
+						"apparentCategory": "Cosas que giran",
+						"whyRejected": "El rollo de papel de baño gira al usarse, pero se necesita entre las cosas blancas; VENTILADOR no es blanco por definición y quedaría sin grupo."
+					},
+					{
+						"words": [
+							"CARRUSEL",
+							"TROMPO",
+							"RUEDA",
+							"BRINCAR"
+						],
+						"apparentCategory": "Juegos y diversiones infantiles",
+						"whyRejected": "BRINCAR es un verbo y no un juguete o juego como los demás; además, VENTILADOR quedaría sin grupo."
+					},
+					{
+						"words": [
+							"SAL",
+							"LECHE",
+							"HAMBRE",
+							"SED"
+						],
+						"apparentCategory": "Comida y bebida",
+						"whyRejected": "Mezcla alimentos con sensaciones; no hay una regla única para los cuatro."
+					},
+					{
+						"words": [
+							"NUBE",
+							"FRÍO",
+							"VENTILADOR"
+						],
+						"apparentCategory": "Clima o aire fresco",
+						"whyRejected": "Solo hay tres entradas y la conexión es vaga."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Partición prácticamente única. El grupo de los verbos se reconoce de inmediato por ser los únicos infinitivos, aunque su categoría exacta (alegría, celebración) admite varios matices. SAL también puede leerse como imperativo de salir y RUEDA como forma de rodar, sin formar otro grupo. PAPEL DE BAÑO es la forma natural en México. Tablero fácil."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "green",
+						"category": "Lo que te avisa tu cuerpo",
+						"solverCategory": "Sensaciones corporales que se \"tienen\" (tener ___)",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Cosas que dan vueltas",
+						"solverCategory": "Cosas que giran",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Cosas blancas",
+						"solverCategory": "Cosas blancas",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Lo que haces si estás feliz",
+						"solverCategory": "Acciones con las que se expresa alegría",
+						"solverConfidence": 0.92,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.96,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "264d721de948f1fe5748e91660129df85db68ea5033023bb76cf7d86fc5b336d",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 669,
+					"cacheReadInputTokens": 2311,
+					"cacheCreationInputTokens": 3864
+				},
+				"costUsd": 0.044762,
+				"latencyMs": 5893,
+				"requestId": "4f682e30-3d2f-4a54-8bee-b15aaf2f9289",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"unfamiliarEntries": [],
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 92,
+					"solutionUniqueness": 97,
+					"misdirectionQuality": 93,
+					"categoryOriginality": 84,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 93
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups. The words are everyday ones for children in Mexico, the rules are concrete, and the four worlds stay apart. «Carrusel» is the least certain word, since some children say «los caballitos», but they know it from fairs and it is fine here. «Papel de baño» also rolls, but it clearly belongs with the white things, so it is only a small surprise. Optional polish: the purple explanation «Si las dibujas, las puedes dejar de color blanco» is roundabout; «Todas estas cosas son de color blanco» is plainer. No entry needs replacing."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 92,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 93,
+					"categoryOriginality": 84,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 93
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 93.6,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 5469,
+				"cacheReadInputTokens": 7429,
+				"cacheCreationInputTokens": 11137
+			},
+			"costUsd": 0.199986,
+			"latencyMs": 46166
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v1",
+					"promptSha256": "cde04c303c648b51fc04860e10970274e6e4e215e3e822cd5d5def89176e20f5",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1263,
+						"cacheReadInputTokens": 1716,
+						"cacheCreationInputTokens": 1029
+					},
+					"costUsd": 0.033843,
+					"latencyMs": 13119,
+					"requestId": "9e73dfc6-3b68-4fb6-a62c-0520765700b2",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Así festejas cuando tu equipo mete un gol."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Se te quitan si comes, tomas agua, duermes o te tapas."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Te puedes marear si los miras mucho rato."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "¿Qué tiene el mismo color que tus dientes?"
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1263,
+			"cacheReadInputTokens": 1716,
+			"cacheCreationInputTokens": 1029
+		},
+		"costUsd": 0.033843,
+		"latencyMs": 13119
+	}
+}

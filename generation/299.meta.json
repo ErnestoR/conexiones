@@ -1,0 +1,597 @@
+{
+	"id": 299,
+	"createdAt": "2026-12-29T23:16:28.609Z",
+	"runId": "2026-12-29T23-14-48Z-i45i",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v1",
+			"clues": "v1"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "ca167a75da7ecf6bf804396307cc99f3069f469b3b903c00112f6ad4613b96a5"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "cb1cce09dc88145ec47722aab6134f77ee72b6decb534c9f9a7295e80472ee98"
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 15,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 15,
+				"categoryOriginality": 5,
+				"difficultyProgression": 5,
+				"vocabularyAccessibility": 40
+			},
+			"misdirection": {
+				"nearMiss": 0,
+				"falseGroup": 0,
+				"ambiguous": 0,
+				"reinterpretation": 0,
+				"crossGroup": 0
+			},
+			"acceptance": {
+				"minTotal": 80,
+				"minPerDimension": {
+					"linguisticValidity": 70,
+					"solutionUniqueness": 70,
+					"misdirectionQuality": 60,
+					"vocabularyAccessibility": 85
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"expectedMiss": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"audience": "kids"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 91.8,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 11380,
+			"cacheReadInputTokens": 9943,
+			"cacheCreationInputTokens": 12459
+		},
+		"costUsd": 0.329292,
+		"latencyMs": 99752
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-29T23:14:48.777Z",
+			"finishedAt": "2026-12-29T23:16:18.137Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "79d02be3c92426322744e8df109b2a6ae80f59fcdea3341a14060ab72167b3b1",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 7508,
+					"cacheReadInputTokens": 3862,
+					"cacheCreationInputTokens": 5228
+				},
+				"costUsd": 0.192764,
+				"latencyMs": 65063,
+				"requestId": "5e8eafdf-85ec-4e92-a74a-a5148707e4e6",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"🐅",
+					"🌽",
+					"🔑",
+					"🍩",
+					"🥕",
+					"💍",
+					"🐒",
+					"👓",
+					"📱",
+					"🦎",
+					"🌶",
+					"🛞",
+					"🧻",
+					"💄",
+					"🐎",
+					"🍌"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Comida larguita",
+						"mechanic": "food with a long shape",
+						"words": [
+							"🌽",
+							"🥕",
+							"🌶",
+							"🍌"
+						],
+						"explanation": "El elote, la zanahoria, el chile y el plátano se comen y tienen forma larga."
+					},
+					{
+						"difficulty": "green",
+						"category": "Animales con cola larga",
+						"mechanic": "animals with a long tail",
+						"words": [
+							"🐅",
+							"🐒",
+							"🦎",
+							"🐎"
+						],
+						"explanation": "El tigre, el chango, la lagartija y el caballo tienen una cola larga."
+					},
+					{
+						"difficulty": "blue",
+						"category": "En la bolsa de mamá",
+						"mechanic": "things a mother carries in her handbag",
+						"words": [
+							"🔑",
+							"👓",
+							"📱",
+							"💄"
+						],
+						"explanation": "En su bolsa, mamá puede llevar la llave, los lentes, el celular y el labial."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Tienen un hoyo en medio",
+						"mechanic": "things with a visible hole in the middle",
+						"words": [
+							"🍩",
+							"💍",
+							"🛞",
+							"🧻"
+						],
+						"explanation": "La dona, el anillo, la llanta y el papel de baño tienen un hoyo en medio."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "En la bolsa de mamá",
+						"words": [
+							"💍"
+						],
+						"type": "ambiguous",
+						"explanation": "El anillo puede ser de mamá, pero se lleva en el dedo y tiene un hoyo en medio, como la dona."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "Cambié el mundo de las cosas con cuerda porque ya existe la categoría «Tienen hilo o cuerda»; en su lugar va un grupo que se descubre mirando: cosas con un hoyo en medio. La dona es comida, pero es redonda y no cabe en «Comida larguita». El anillo es la única ficha que puede hacer dudar; la llave, los lentes, el celular y el labial no tienen un hoyo en medio, así que la solución es única. Se repiten cuatro pictogramas del mes: zanahoria, plátano, chango y llanta."
+				},
+				"labels": [
+					{
+						"glyph": "🐅",
+						"label": "tigre"
+					},
+					{
+						"glyph": "🌽",
+						"label": "elote"
+					},
+					{
+						"glyph": "🔑",
+						"label": "llave"
+					},
+					{
+						"glyph": "🍩",
+						"label": "dona"
+					},
+					{
+						"glyph": "🥕",
+						"label": "zanahoria"
+					},
+					{
+						"glyph": "💍",
+						"label": "anillo"
+					},
+					{
+						"glyph": "🐒",
+						"label": "chango"
+					},
+					{
+						"glyph": "👓",
+						"label": "lentes"
+					},
+					{
+						"glyph": "📱",
+						"label": "celular"
+					},
+					{
+						"glyph": "🦎",
+						"label": "lagartija"
+					},
+					{
+						"glyph": "🌶",
+						"label": "chile"
+					},
+					{
+						"glyph": "🛞",
+						"label": "llanta"
+					},
+					{
+						"glyph": "🧻",
+						"label": "papel de baño"
+					},
+					{
+						"glyph": "💄",
+						"label": "labial"
+					},
+					{
+						"glyph": "🐎",
+						"label": "caballo"
+					},
+					{
+						"glyph": "🍌",
+						"label": "plátano"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:313:1",
+			"board": [
+				"🐎",
+				"💄",
+				"🥕",
+				"📱",
+				"💍",
+				"🌽",
+				"🍩",
+				"👓",
+				"🔑",
+				"🦎",
+				"🛞",
+				"🍌",
+				"🧻",
+				"🌶",
+				"🐅",
+				"🐒"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1724,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 797
+				},
+				"costUsd": 0.041275,
+				"latencyMs": 14031,
+				"requestId": "70418b1e-cdce-4d5e-b20a-4e4d5e10b5a7",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🐎",
+							"🦎",
+							"🐅",
+							"🐒"
+						],
+						"category": "Animales",
+						"explanation": "Caballo, lagartija, tigre y mono (chango): son los únicos cuatro animales del tablero, todos de cuerpo entero y con cola visible.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🥕",
+							"🌽",
+							"🍌",
+							"🌶"
+						],
+						"category": "Alimentos vegetales de forma alargada",
+						"explanation": "Zanahoria, elote, plátano y chile: frutas y verduras alargadas. La dona también es comida, pero no es un vegetal ni es alargada.",
+						"confidence": 0.94,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"💄",
+							"📱",
+							"👓",
+							"🔑"
+						],
+						"category": "Cosas que se llevan en la bolsa",
+						"explanation": "Labial, celular, lentes y llaves: objetos personales que se suelen cargar en la bolsa.",
+						"confidence": 0.93,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"💍",
+							"🍩",
+							"🛞",
+							"🧻"
+						],
+						"category": "Cosas con un agujero en el centro",
+						"explanation": "Anillo, dona, llanta y rollo de papel de baño: todos tienen forma de aro o un hueco central.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.94,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"🥕",
+							"🌽",
+							"🍌",
+							"🌶",
+							"🍩"
+						],
+						"apparentCategory": "Comida",
+						"whyRejected": "Son cinco candidatos; la dona es necesaria en el grupo de cosas con agujero y es la única que no es un vegetal alargado."
+					},
+					{
+						"words": [
+							"💍",
+							"💄",
+							"👓"
+						],
+						"apparentCategory": "Accesorios y arreglo personal",
+						"whyRejected": "Solo hay tres candidatos claros; el anillo hace falta en el grupo de cosas con agujero."
+					},
+					{
+						"words": [
+							"🐎",
+							"🐅",
+							"🐒"
+						],
+						"apparentCategory": "Horóscopo chino",
+						"whyRejected": "Solo hay tres; la lagartija no es un signo del zodiaco chino."
+					},
+					{
+						"words": [
+							"🔑",
+							"💍",
+							"🍩",
+							"🛞",
+							"🧻"
+						],
+						"apparentCategory": "Cosas con agujero",
+						"whyRejected": "La llave tiene un orificio en la cabeza, pero no es un aro ni tiene el hueco en el centro, y se necesita en el grupo de la bolsa."
+					},
+					{
+						"words": [
+							"🐒",
+							"🍌"
+						],
+						"apparentCategory": "El mono y su plátano",
+						"whyRejected": "Es una asociación de pareja que no llega a formar un grupo de cuatro."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "La partición parece única. Los nombres varían según la región (elote/maíz/choclo, llanta/rueda, mono/chango, lagartija/lagarto), pero no afecta porque los grupos se basan en lo que muestran las imágenes. La categoría de animales es muy amplia; quizá la regla prevista sea más específica, con los mismos cuatro elementos."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "green",
+						"category": "Animales con cola larga",
+						"solverCategory": "Animales",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Comida larguita",
+						"solverCategory": "Alimentos vegetales de forma alargada",
+						"solverConfidence": 0.94,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "En la bolsa de mamá",
+						"solverCategory": "Cosas que se llevan en la bolsa",
+						"solverConfidence": 0.93,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Tienen un hoyo en medio",
+						"solverCategory": "Cosas con un agujero en el centro",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.94,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "264d721de948f1fe5748e91660129df85db68ea5033023bb76cf7d86fc5b336d",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1090,
+					"cacheReadInputTokens": 2311,
+					"cacheCreationInputTokens": 5255
+				},
+				"costUsd": 0.06431,
+				"latencyMs": 10188,
+				"requestId": "85ca3992-0ab4-4bf2-b4e5-7a7a79229e5b",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"unfamiliarEntries": [],
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 94,
+					"solutionUniqueness": 95,
+					"misdirectionQuality": 83,
+					"categoryOriginality": 86,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 91
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups. Every picture shows something children in Mexico see and name every day, and the blind solver found the exact solution. «Tienen un hoyo en medio» is the best group: a child discovers it by looking. «Comida larguita» is warm and plain, and its rule keeps 🍩 out because the dona is round. The only animals on the board are the four in «Animales con cola larga», so that group is safe.\n\nThe one real doubt is 💍, which could also go in «En la bolsa de mamá». It is a fair small surprise, because without it the hole group has only three. 🔑 has a small hole in its head, but not in the middle, so it does not break the rule.\n\nMinor notes, no change required: some children say «mono» for 🐒 («chango»), «rueda» for 🛞 («llanta») or «pintalabios» for 💄 («labial»). They still know the things at once, and the groups do not depend on the names. If you ever revise the blue group, 💄 is the entry with the least settled name."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 94,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 83,
+					"categoryOriginality": 86,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 91
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 91.8,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 10322,
+				"cacheReadInputTokens": 8227,
+				"cacheCreationInputTokens": 11280
+			},
+			"costUsd": 0.298349,
+			"latencyMs": 89282
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v1",
+					"promptSha256": "cde04c303c648b51fc04860e10970274e6e4e215e3e822cd5d5def89176e20f5",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1058,
+						"cacheReadInputTokens": 1716,
+						"cacheCreationInputTokens": 1179
+					},
+					"costUsd": 0.030943,
+					"latencyMs": 10470,
+					"requestId": "c6453310-a014-48a9-8f57-41f7f73e6804",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "En el mercado están cerca de los jitomates y las manzanas."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Mira qué se les mueve atrás cuando caminan."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "¿Qué guarda tu tía cuando va a salir de casa?"
+					},
+					{
+						"difficulty": "purple",
+						"clue": "¡Si metes un dedo, sale por el otro lado!"
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1058,
+			"cacheReadInputTokens": 1716,
+			"cacheCreationInputTokens": 1179
+		},
+		"costUsd": 0.030943,
+		"latencyMs": 10470
+	}
+}

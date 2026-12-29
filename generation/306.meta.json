@@ -1,0 +1,513 @@
+{
+	"id": 306,
+	"createdAt": "2026-12-29T23:09:09.078Z",
+	"runId": "2026-12-29T23-08-19Z-g2q2",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v1",
+			"clues": "v1"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "ca167a75da7ecf6bf804396307cc99f3069f469b3b903c00112f6ad4613b96a5"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 15,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 15,
+				"categoryOriginality": 5,
+				"difficultyProgression": 5,
+				"vocabularyAccessibility": 40
+			},
+			"misdirection": {
+				"nearMiss": 0,
+				"falseGroup": 0,
+				"ambiguous": 0,
+				"reinterpretation": 0,
+				"crossGroup": 0
+			},
+			"acceptance": {
+				"minTotal": 80,
+				"minPerDimension": {
+					"linguisticValidity": 70,
+					"solutionUniqueness": 70,
+					"misdirectionQuality": 60,
+					"vocabularyAccessibility": 85
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"expectedMiss": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"audience": "kids"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 92.6,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 5756,
+			"cacheReadInputTokens": 9145,
+			"cacheCreationInputTokens": 10659
+		},
+		"costUsd": 0.202253,
+		"latencyMs": 49729
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-29T23:08:19.208Z",
+			"finishedAt": "2026-12-29T23:09:00.232Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "79d02be3c92426322744e8df109b2a6ae80f59fcdea3341a14060ab72167b3b1",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2831,
+					"cacheReadInputTokens": 3064,
+					"cacheCreationInputTokens": 5028
+				},
+				"costUsd": 0.097465,
+				"latencyMs": 23561,
+				"requestId": "0ff44209-2017-4015-9ba6-441a19df8366",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Limón",
+					"Pedal",
+					"Campana",
+					"Mochila",
+					"Timbre",
+					"Maestra",
+					"Salsa",
+					"Cadena",
+					"Escritorio",
+					"Silbato",
+					"Llanta",
+					"Cebolla",
+					"Frenos",
+					"Carne",
+					"Pizarrón",
+					"Alarma"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Para ponerle al taco",
+						"mechanic": "concrete category: taco fillings and toppings",
+						"words": [
+							"Limón",
+							"Salsa",
+							"Cebolla",
+							"Carne"
+						],
+						"explanation": "Todo esto se lo puedes poner a un taco."
+					},
+					{
+						"difficulty": "green",
+						"category": "Lo que tiene una bici",
+						"mechanic": "concrete category: parts of a bicycle",
+						"words": [
+							"Pedal",
+							"Cadena",
+							"Llanta",
+							"Frenos"
+						],
+						"explanation": "Una bici tiene todo esto para que puedas pasear."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Dentro del salón de clases",
+						"mechanic": "concrete category: what you see in a classroom",
+						"words": [
+							"Mochila",
+							"Maestra",
+							"Escritorio",
+							"Pizarrón"
+						],
+						"explanation": "Mira tu salón de clases y ahí los vas a encontrar."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Suenan para avisarte",
+						"mechanic": "shared function: things that sound to tell you something",
+						"words": [
+							"Campana",
+							"Timbre",
+							"Silbato",
+							"Alarma"
+						],
+						"explanation": "Cuando suenan, te avisan que algo pasa."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Lo que tiene una bici",
+						"words": [
+							"Timbre"
+						],
+						"type": "ambiguous",
+						"explanation": "Algunas bicis tienen timbre, pero aquí va con las cosas que suenan para avisarte."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "Los cuatro grupos vienen de mundos separados: comida, bici, salón y sonidos. Solo «Timbre» puede parecer de otro grupo (la bici), pero pedal, cadena, llanta y frenos no suenan para avisar, así que la solución es única. Se repiten dos palabras de juegos anteriores: «Mochila» y «Llanta»."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:296:1",
+			"board": [
+				"Frenos",
+				"Carne",
+				"Campana",
+				"Alarma",
+				"Salsa",
+				"Pizarrón",
+				"Cadena",
+				"Pedal",
+				"Maestra",
+				"Silbato",
+				"Limón",
+				"Llanta",
+				"Cebolla",
+				"Mochila",
+				"Timbre",
+				"Escritorio"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1320,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 780
+				},
+				"costUsd": 0.033059,
+				"latencyMs": 10170,
+				"requestId": "ae0305ba-798f-4965-b27d-0e92ac90d977",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"CARNE",
+							"SALSA",
+							"LIMÓN",
+							"CEBOLLA"
+						],
+						"category": "Lo que lleva un taco",
+						"explanation": "Ingredientes y complementos típicos de los tacos mexicanos.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"PIZARRÓN",
+							"MAESTRA",
+							"MOCHILA",
+							"ESCRITORIO"
+						],
+						"category": "En el salón de clases",
+						"explanation": "Personas y objetos que se encuentran en un salón de clases.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"FRENOS",
+							"CADENA",
+							"PEDAL",
+							"LLANTA"
+						],
+						"category": "Partes de una bicicleta",
+						"explanation": "Componentes de una bicicleta.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"CAMPANA",
+							"ALARMA",
+							"SILBATO",
+							"TIMBRE"
+						],
+						"category": "Cosas que suenan para avisar",
+						"explanation": "Objetos o dispositivos que emiten un sonido como señal o aviso.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.96,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"TIMBRE",
+							"CADENA",
+							"PEDAL",
+							"FRENOS"
+						],
+						"apparentCategory": "Partes de una bicicleta",
+						"whyRejected": "El timbre también va en una bicicleta, pero LLANTA no tiene otro grupo y ALARMA, SILBATO y CAMPANA necesitan a TIMBRE."
+					},
+					{
+						"words": [
+							"TIMBRE",
+							"CAMPANA",
+							"PIZARRÓN",
+							"MAESTRA"
+						],
+						"apparentCategory": "La escuela",
+						"whyRejected": "El timbre y la campana marcan el recreo, pero MOCHILA y ESCRITORIO solo caben en el grupo escolar, y sin ellos los avisos sonoros quedan incompletos."
+					},
+					{
+						"words": [
+							"FRENOS",
+							"PEDAL",
+							"LLANTA",
+							"ALARMA"
+						],
+						"apparentCategory": "Partes de un coche",
+						"whyRejected": "La alarma es un accesorio de coche, pero CADENA apunta a bicicleta y ALARMA hace falta entre los avisos sonoros."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Partición única: TIMBRE y CAMPANA son los principales cruces, pero ALARMA y SILBATO los fijan en el grupo de avisos sonoros. Las cuatro categorías son semánticas directas, sin juego de palabras, así que el tablero resulta fácil. FRENOS es la única entrada en plural. Vocabulario natural en México; PIZARRÓN y LLANTA son usos latinoamericanos."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Para ponerle al taco",
+						"solverCategory": "Lo que lleva un taco",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Dentro del salón de clases",
+						"solverCategory": "En el salón de clases",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "green",
+						"category": "Lo que tiene una bici",
+						"solverCategory": "Partes de una bicicleta",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Suenan para avisarte",
+						"solverCategory": "Cosas que suenan para avisar",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.96,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "264d721de948f1fe5748e91660129df85db68ea5033023bb76cf7d86fc5b336d",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 736,
+					"cacheReadInputTokens": 2311,
+					"cacheCreationInputTokens": 3847
+				},
+				"costUsd": 0.045966,
+				"latencyMs": 7154,
+				"requestId": "6fb17a84-f88b-4a43-954f-89369322e689",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"unfamiliarEntries": [],
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 94,
+					"solutionUniqueness": 95,
+					"misdirectionQuality": 82,
+					"categoryOriginality": 82,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 94
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups. The words are everyday ones for children in Mexico: the taco, the bici, the classroom, and the bell or whistle at recess and in PE. The titles are short and each states one clear rule. «TIMBRE» is the only real crossover, since some bikes have one, but «PEDAL», «CADENA», «LLANTA» and «FRENOS» fill the bike group and the sound group needs «TIMBRE». «CAMPANA» may remind a child of school, but the title «Dentro del salón de clases» keeps it out. Optional polish: the blue explanation says «los vas a encontrar»; «Todo esto lo ves en tu salón» would be plainer. No replacements needed."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 94,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 82,
+					"categoryOriginality": 82,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 94
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 92.6,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 4887,
+				"cacheReadInputTokens": 7429,
+				"cacheCreationInputTokens": 9655
+			},
+			"costUsd": 0.17649,
+			"latencyMs": 40885
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v1",
+					"promptSha256": "cde04c303c648b51fc04860e10970274e6e4e215e3e822cd5d5def89176e20f5",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 869,
+						"cacheReadInputTokens": 1716,
+						"cacheCreationInputTokens": 1004
+					},
+					"costUsd": 0.025763,
+					"latencyMs": 8844,
+					"requestId": "93fa5e99-c67e-45e3-acca-d73b831317d3",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "¡Qué ricos saben en una tortilla calientita!"
+					},
+					{
+						"difficulty": "green",
+						"clue": "¡Ponte el casco y vamos a pasear al parque!"
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Los ves cerca de ti cuando aprendes a sumar."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Si te tapas los oídos, no te enteras."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 869,
+			"cacheReadInputTokens": 1716,
+			"cacheCreationInputTokens": 1004
+		},
+		"costUsd": 0.025763,
+		"latencyMs": 8844
+	}
+}

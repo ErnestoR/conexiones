@@ -1,0 +1,492 @@
+{
+	"id": 302,
+	"createdAt": "2026-12-29T23:10:48.354Z",
+	"runId": "2026-12-29T23-10-02Z-gl8m",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v1",
+			"clues": "v1"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "ca167a75da7ecf6bf804396307cc99f3069f469b3b903c00112f6ad4613b96a5"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 15,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 15,
+				"categoryOriginality": 5,
+				"difficultyProgression": 5,
+				"vocabularyAccessibility": 40
+			},
+			"misdirection": {
+				"nearMiss": 0,
+				"falseGroup": 0,
+				"ambiguous": 0,
+				"reinterpretation": 0,
+				"crossGroup": 0
+			},
+			"acceptance": {
+				"minTotal": 80,
+				"minPerDimension": {
+					"linguisticValidity": 70,
+					"solutionUniqueness": 70,
+					"misdirectionQuality": 60,
+					"vocabularyAccessibility": 85
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"expectedMiss": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"audience": "kids"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 95.2,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 5330,
+			"cacheReadInputTokens": 9145,
+			"cacheCreationInputTokens": 10841
+		},
+		"costUsd": 0.195189,
+		"latencyMs": 45970
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-29T23:10:02.306Z",
+			"finishedAt": "2026-12-29T23:10:38.243Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "79d02be3c92426322744e8df109b2a6ae80f59fcdea3341a14060ab72167b3b1",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2347,
+					"cacheReadInputTokens": 3064,
+					"cacheCreationInputTokens": 5485
+				},
+				"costUsd": 0.091441,
+				"latencyMs": 19177,
+				"requestId": "abc11cfc-6010-4fdb-9be8-f22478a0adfd",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Miel",
+					"Montaña",
+					"Corazón",
+					"Hoy",
+					"Hueso",
+					"Ayer",
+					"Slime",
+					"Río",
+					"Pegamento",
+					"Bosque",
+					"Ahorita",
+					"Cerebro",
+					"Mañana",
+					"Estómago",
+					"Mar",
+					"Chicle"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Lugares de la naturaleza",
+						"mechanic": "concrete category: natural landscapes",
+						"words": [
+							"Montaña",
+							"Río",
+							"Bosque",
+							"Mar"
+						],
+						"explanation": "Son lugares de la naturaleza, no los hicieron las personas."
+					},
+					{
+						"difficulty": "green",
+						"category": "Están dentro de tu cuerpo",
+						"mechanic": "concrete category: things inside the body",
+						"words": [
+							"Corazón",
+							"Hueso",
+							"Cerebro",
+							"Estómago"
+						],
+						"explanation": "No los ves, pero los tienes adentro y te ayudan todos los días."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Cosas pegajosas",
+						"mechanic": "shared trait you can touch: sticky",
+						"words": [
+							"Miel",
+							"Chicle",
+							"Pegamento",
+							"Slime"
+						],
+						"explanation": "Si los tocas, ¡se te pegan en los dedos!"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Dicen cuándo pasa algo",
+						"mechanic": "everyday words that say when",
+						"words": [
+							"Ayer",
+							"Hoy",
+							"Mañana",
+							"Ahorita"
+						],
+						"explanation": "Con estas palabras dices cuándo pasa algo."
+					}
+				],
+				"misdirections": [],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.95,
+					"editorialNotes": "Cuatro mundos bien separados: naturaleza, cuerpo por dentro, cosas pegajosas y palabras de tiempo. Ninguna palabra cabe en otro grupo. Solo se repiten dos palabras de puzzles anteriores: Chicle y Hueso. «Mañana» funciona como el día que sigue a hoy."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:301:1",
+			"board": [
+				"Corazón",
+				"Ahorita",
+				"Hoy",
+				"Bosque",
+				"Pegamento",
+				"Miel",
+				"Mañana",
+				"Río",
+				"Mar",
+				"Hueso",
+				"Cerebro",
+				"Montaña",
+				"Ayer",
+				"Estómago",
+				"Chicle",
+				"Slime"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1260,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 774
+				},
+				"costUsd": 0.031811,
+				"latencyMs": 10006,
+				"requestId": "a015c8a4-555e-41b7-88cf-c125f62b405d",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"AHORITA",
+							"HOY",
+							"MAÑANA",
+							"AYER"
+						],
+						"category": "Adverbios de tiempo",
+						"explanation": "Las cuatro palabras sitúan una acción en el tiempo y responden a «¿cuándo?».",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"CORAZÓN",
+							"HUESO",
+							"CEREBRO",
+							"ESTÓMAGO"
+						],
+						"category": "Partes del cuerpo",
+						"explanation": "Las cuatro son partes internas del cuerpo humano.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"BOSQUE",
+							"RÍO",
+							"MAR",
+							"MONTAÑA"
+						],
+						"category": "Lugares de la naturaleza",
+						"explanation": "Las cuatro son elementos del paisaje natural.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"PEGAMENTO",
+							"MIEL",
+							"CHICLE",
+							"SLIME"
+						],
+						"category": "Cosas pegajosas",
+						"explanation": "Las cuatro son sustancias que se pegan a los dedos o a las superficies.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.98,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"CORAZÓN",
+							"HUESO",
+							"MIEL"
+						],
+						"apparentCategory": "Cosas relacionadas con la fruta o lo comestible (corazón de manzana, hueso de durazno, miel)",
+						"whyRejected": "No hay una cuarta entrada clara, y CORAZÓN y HUESO son necesarias en el grupo del cuerpo."
+					},
+					{
+						"words": [
+							"MIEL",
+							"CORAZÓN",
+							"CHICLE"
+						],
+						"apparentCategory": "Dulzura o apelativos cariñosos",
+						"whyRejected": "La relación es vaga, CHICLE no es un apelativo y falta una cuarta entrada."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Tablero muy directo: cuatro categorías semánticas sin cruces reales. HUESO no es un órgano en el uso común, así que conviene titular el grupo «Partes del cuerpo» y no «Órganos». SLIME es un anglicismo, pero de uso corriente en Latinoamérica. MAÑANA también es sustantivo (parte del día), sin que eso genere ambigüedad."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "purple",
+						"category": "Dicen cuándo pasa algo",
+						"solverCategory": "Adverbios de tiempo",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Están dentro de tu cuerpo",
+						"solverCategory": "Partes del cuerpo",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Lugares de la naturaleza",
+						"solverCategory": "Lugares de la naturaleza",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Cosas pegajosas",
+						"solverCategory": "Cosas pegajosas",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.98,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "264d721de948f1fe5748e91660129df85db68ea5033023bb76cf7d86fc5b336d",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 706,
+					"cacheReadInputTokens": 2311,
+					"cacheCreationInputTokens": 3568
+				},
+				"costUsd": 0.043134,
+				"latencyMs": 6678,
+				"requestId": "99412f86-9710-4951-b568-07bec5ecfd8e",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"unfamiliarEntries": [],
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 95,
+					"solutionUniqueness": 99,
+					"misdirectionQuality": 97,
+					"categoryOriginality": 85,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 94
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups. The worlds stay apart, every entry has only one home, and the solver found everything. \"Cosas pegajosas\" is the most fun group, and \"Ahorita\" is a very Mexican word that children use all day. \"Cerebro\" and \"Estómago\" are the least simple words, but children say them at home and at school (\"me duele el estómago\"), so they can stay. Optional polish: the title \"Están dentro de tu cuerpo\" could be shortened to \"Dentro de tu cuerpo\". No replacements needed."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 95,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 97,
+					"categoryOriginality": 85,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 94
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 95.2,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 4313,
+				"cacheReadInputTokens": 7429,
+				"cacheCreationInputTokens": 9827
+			},
+			"costUsd": 0.166386,
+			"latencyMs": 35861
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v1",
+					"promptSha256": "cde04c303c648b51fc04860e10970274e6e4e215e3e822cd5d5def89176e20f5",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1017,
+						"cacheReadInputTokens": 1716,
+						"cacheCreationInputTokens": 1014
+					},
+					"costUsd": 0.028803,
+					"latencyMs": 10109,
+					"requestId": "e09cd04f-0cfd-4b7c-b6fe-c3df5c8d8bb2",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "¿A dónde te gustaría ir de excursión con tu familia?"
+					},
+					{
+						"difficulty": "green",
+						"clue": "Tú también los tienes, pero no los ves en el espejo."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "¡Uy, qué difícil es quitarlos del pelo!"
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Te sirven para contar si ya hiciste la tarea o si te falta."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1017,
+			"cacheReadInputTokens": 1716,
+			"cacheCreationInputTokens": 1014
+		},
+		"costUsd": 0.028803,
+		"latencyMs": 10109
+	}
+}

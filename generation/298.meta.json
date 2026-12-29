@@ -1,0 +1,492 @@
+{
+	"id": 298,
+	"createdAt": "2026-12-29T23:12:55.627Z",
+	"runId": "2026-12-29T23-12-14Z-4w76",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v1",
+			"clues": "v1"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "ca167a75da7ecf6bf804396307cc99f3069f469b3b903c00112f6ad4613b96a5"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 15,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 15,
+				"categoryOriginality": 5,
+				"difficultyProgression": 5,
+				"vocabularyAccessibility": 40
+			},
+			"misdirection": {
+				"nearMiss": 0,
+				"falseGroup": 0,
+				"ambiguous": 0,
+				"reinterpretation": 0,
+				"crossGroup": 0
+			},
+			"acceptance": {
+				"minTotal": 80,
+				"minPerDimension": {
+					"linguisticValidity": 70,
+					"solutionUniqueness": 70,
+					"misdirectionQuality": 60,
+					"vocabularyAccessibility": 85
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"expectedMiss": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"audience": "kids"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 95.4,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 4770,
+			"cacheReadInputTokens": 9145,
+			"cacheCreationInputTokens": 11212
+		},
+		"costUsd": 0.186957,
+		"latencyMs": 40784
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-29T23:12:14.765Z",
+			"finishedAt": "2026-12-29T23:12:47.142Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "79d02be3c92426322744e8df109b2a6ae80f59fcdea3341a14060ab72167b3b1",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2142,
+					"cacheReadInputTokens": 3064,
+					"cacheCreationInputTokens": 5895
+				},
+				"costUsd": 0.090621,
+				"latencyMs": 16879,
+				"requestId": "99b2e24a-d43d-4e69-9dc1-0d993a553ed8",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Codo",
+					"Arriba",
+					"Lodo",
+					"Cantante",
+					"Afuera",
+					"Mole",
+					"Rodilla",
+					"Doctora",
+					"Catsup",
+					"Adentro",
+					"Astronauta",
+					"Cuello",
+					"Abajo",
+					"Pintura",
+					"Cocinero",
+					"Dedo"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "En qué trabaja la gente",
+						"mechanic": "Category members: familiar jobs",
+						"words": [
+							"Doctora",
+							"Cocinero",
+							"Cantante",
+							"Astronauta"
+						],
+						"explanation": "Son trabajos que puedes tener cuando seas grande."
+					},
+					{
+						"difficulty": "green",
+						"category": "Manchan tu ropa",
+						"mechanic": "Shared effect: things that stain clothes",
+						"words": [
+							"Lodo",
+							"Catsup",
+							"Mole",
+							"Pintura"
+						],
+						"explanation": "Si te caen en la ropa, ¡dejan una mancha!"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Se doblan cuando te mueves",
+						"mechanic": "Shared trait: body parts that bend",
+						"words": [
+							"Codo",
+							"Rodilla",
+							"Dedo",
+							"Cuello"
+						],
+						"explanation": "Son partes de tu cuerpo que puedes doblar. ¡Haz la prueba!"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Dicen dónde está algo",
+						"mechanic": "Shared function: everyday place words",
+						"words": [
+							"Arriba",
+							"Abajo",
+							"Adentro",
+							"Afuera"
+						],
+						"explanation": "Con estas palabras dices dónde está tu juguete."
+					}
+				],
+				"misdirections": [],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.95,
+					"editorialNotes": "Las 16 palabras son de uso diario para niños de primaria en México y ninguna está en la lista de palabras ya usadas. Los cuatro mundos (trabajos, manchas, cuerpo y lugar) no se cruzan. Se evitó «Pintor» para que no se confunda con «Pintura», y «Muñeca» porque también es un juguete. El grupo morado pide pensar un poco más porque sus palabras no son cosas, pero los niños las dicen todos los días."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:307:1",
+			"board": [
+				"Cantante",
+				"Cocinero",
+				"Pintura",
+				"Abajo",
+				"Lodo",
+				"Afuera",
+				"Adentro",
+				"Catsup",
+				"Rodilla",
+				"Astronauta",
+				"Cuello",
+				"Mole",
+				"Doctora",
+				"Arriba",
+				"Codo",
+				"Dedo"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1226,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 772
+				},
+				"costUsd": 0.031115,
+				"latencyMs": 9760,
+				"requestId": "d3f0a650-2b3f-4e5a-8966-ef6034aaf3e3",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"ABAJO",
+							"AFUERA",
+							"ADENTRO",
+							"ARRIBA"
+						],
+						"category": "Adverbios de lugar",
+						"explanation": "Los cuatro son adverbios que indican ubicación o dirección en el espacio.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"RODILLA",
+							"CUELLO",
+							"CODO",
+							"DEDO"
+						],
+						"category": "Partes del cuerpo",
+						"explanation": "Las cuatro son partes externas del cuerpo humano.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"CANTANTE",
+							"COCINERO",
+							"ASTRONAUTA",
+							"DOCTORA"
+						],
+						"category": "Profesiones",
+						"explanation": "Las cuatro nombran a una persona por su oficio o profesión.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"PINTURA",
+							"LODO",
+							"CATSUP",
+							"MOLE"
+						],
+						"category": "Cosas que manchan la ropa",
+						"explanation": "Las cuatro son sustancias que típicamente dejan manchas en la ropa.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"LODO",
+							"CODO",
+							"DEDO"
+						],
+						"apparentCategory": "Palabras de cuatro letras terminadas en -DO, casi iguales entre sí",
+						"whyRejected": "Solo hay tres entradas; CODO y DEDO se necesitan en partes del cuerpo y LODO en cosas que manchan."
+					},
+					{
+						"words": [
+							"COCINERO",
+							"CATSUP",
+							"MOLE"
+						],
+						"apparentCategory": "Cocina y comida",
+						"whyRejected": "Solo hay tres, y COCINERO es una persona, no un alimento; encaja en profesiones."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Tablero muy directo, casi sin cruces entre grupos; solo el grupo de las manchas exige una inferencia. CATSUP y MOLE son de registro mexicano, pero ampliamente comprensibles."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "purple",
+						"category": "Dicen dónde está algo",
+						"solverCategory": "Adverbios de lugar",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Se doblan cuando te mueves",
+						"solverCategory": "Partes del cuerpo",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "En qué trabaja la gente",
+						"solverCategory": "Profesiones",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "green",
+						"category": "Manchan tu ropa",
+						"solverCategory": "Cosas que manchan la ropa",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "264d721de948f1fe5748e91660129df85db68ea5033023bb76cf7d86fc5b336d",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 581,
+					"cacheReadInputTokens": 2311,
+					"cacheCreationInputTokens": 3526
+				},
+				"costUsd": 0.040298,
+				"latencyMs": 5662,
+				"requestId": "659a72a7-223a-4ae4-baca-3f7fbe70ff4b",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"unfamiliarEntries": [],
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 95,
+					"solutionUniqueness": 98,
+					"misdirectionQuality": 95,
+					"categoryOriginality": 82,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 96
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups. Every entry is a word that primary school children in Mexico say themselves, and the four worlds stay apart. «Manchan tu ropa» is the most fun group: «Lodo», «Catsup», «Mole» and «Pintura» are all everyday stains. «Se doblan cuando te mueves» is concrete and a child can test it on their own body. «Arriba», «Abajo», «Adentro», «Afuera» is easy and closed. The only faint pull is «Cocinero» towards the foods «Catsup» and «Mole», but it is clearly a person and a job, so it does no harm. Optional polish: the yellow title could be plainer, such as «Trabajos». No replacement is needed."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 95,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 95,
+					"categoryOriginality": 82,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 96
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 95.4,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 3949,
+				"cacheReadInputTokens": 7429,
+				"cacheCreationInputTokens": 10193
+			},
+			"costUsd": 0.162034,
+			"latencyMs": 32301
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v1",
+					"promptSha256": "cde04c303c648b51fc04860e10970274e6e4e215e3e822cd5d5def89176e20f5",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 821,
+						"cacheReadInputTokens": 1716,
+						"cacheCreationInputTokens": 1019
+					},
+					"costUsd": 0.024923,
+					"latencyMs": 8483,
+					"requestId": "d472e123-f3f8-40c3-9d2c-d304c2070429",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "¿Qué te gustaría ser de grande?"
+					},
+					{
+						"difficulty": "green",
+						"clue": "Si te caen en la playera, hay que lavarla."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Baila como robot y fíjate en tu cuerpo."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Estas palabras te ayudan a encontrar un juguete perdido."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 821,
+			"cacheReadInputTokens": 1716,
+			"cacheCreationInputTokens": 1019
+		},
+		"costUsd": 0.024923,
+		"latencyMs": 8483
+	}
+}

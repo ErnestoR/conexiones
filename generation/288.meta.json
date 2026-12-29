@@ -1,0 +1,473 @@
+{
+	"id": 288,
+	"createdAt": "2026-12-29T23:12:32.150Z",
+	"runId": "2026-12-29T23-11-44Z-jhmh",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v1",
+			"clues": "v1"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "ca167a75da7ecf6bf804396307cc99f3069f469b3b903c00112f6ad4613b96a5"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 15,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 15,
+				"categoryOriginality": 5,
+				"difficultyProgression": 5,
+				"vocabularyAccessibility": 40
+			},
+			"misdirection": {
+				"nearMiss": 0,
+				"falseGroup": 0,
+				"ambiguous": 0,
+				"reinterpretation": 0,
+				"crossGroup": 0
+			},
+			"acceptance": {
+				"minTotal": 80,
+				"minPerDimension": {
+					"linguisticValidity": 70,
+					"solutionUniqueness": 70,
+					"misdirectionQuality": 60,
+					"vocabularyAccessibility": 85
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"expectedMiss": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"audience": "kids"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 95.2,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 5207,
+			"cacheReadInputTokens": 9145,
+			"cacheCreationInputTokens": 10875
+		},
+		"costUsd": 0.193001,
+		"latencyMs": 47165
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-29T23:11:44.919Z",
+			"finishedAt": "2026-12-29T23:12:24.269Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "79d02be3c92426322744e8df109b2a6ae80f59fcdea3341a14060ab72167b3b1",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 3041,
+					"cacheReadInputTokens": 3064,
+					"cacheCreationInputTokens": 5810
+				},
+				"costUsd": 0.107921,
+				"latencyMs": 26048,
+				"requestId": "7399a3f5-265a-4fe0-a4ed-39171c911205",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Cocina",
+					"Guau",
+					"Anillo",
+					"Karate",
+					"Miau",
+					"Collar",
+					"Beisbol",
+					"Sala",
+					"Natación",
+					"Baño",
+					"Muu",
+					"Pulsera",
+					"Comedor",
+					"Basquetbol",
+					"Aretes",
+					"Pío pío"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Así hablan los animales",
+						"mechanic": "Animal sounds as children say them",
+						"words": [
+							"Guau",
+							"Miau",
+							"Muu",
+							"Pío pío"
+						],
+						"explanation": "Son los sonidos que hacen el perro, el gato, la vaca y el pollito."
+					},
+					{
+						"difficulty": "green",
+						"category": "Cuartos de una casa",
+						"mechanic": "Rooms of a house",
+						"words": [
+							"Cocina",
+							"Sala",
+							"Baño",
+							"Comedor"
+						],
+						"explanation": "Son lugares que hay dentro de una casa."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Deportes para aprender",
+						"mechanic": "Sports a child can learn",
+						"words": [
+							"Karate",
+							"Natación",
+							"Beisbol",
+							"Basquetbol"
+						],
+						"explanation": "Son deportes que puedes aprender y practicar con tus amigos."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Adornos para ponerte",
+						"mechanic": "Things worn on the body as decoration",
+						"words": [
+							"Collar",
+							"Pulsera",
+							"Anillo",
+							"Aretes"
+						],
+						"explanation": "Te los pones en el cuello, en las manos o en las orejas para adornarte."
+					}
+				],
+				"misdirections": [],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.95,
+					"editorialNotes": "Se cambió el mundo del doctor por el de los adornos que uno se pone, porque la cuarta palabra (estetoscopio, jeringa) era difícil o daba miedo. Los cuatro mundos quedan separados y ninguna entrada cabe en otro grupo. No se repite ninguna palabra de los juegos anteriores. El grupo de los cuartos es distinto de «Partes de una casa», porque aquí solo hay lugares de adentro y no paredes, techos ni puertas."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:305:1",
+			"board": [
+				"Karate",
+				"Miau",
+				"Aretes",
+				"Natación",
+				"Beisbol",
+				"Collar",
+				"Pulsera",
+				"Guau",
+				"Sala",
+				"Pío pío",
+				"Baño",
+				"Basquetbol",
+				"Muu",
+				"Cocina",
+				"Comedor",
+				"Anillo"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 755,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 771
+				},
+				"costUsd": 0.021687,
+				"latencyMs": 6670,
+				"requestId": "a8899dbf-23b4-47a9-8dc9-6bd2ead6b0e9",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"MIAU",
+							"GUAU",
+							"PÍO PÍO",
+							"MUU"
+						],
+						"category": "Sonidos de animales",
+						"explanation": "Onomatopeyas del gato, el perro, el pollito y la vaca.",
+						"confidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"SALA",
+							"BAÑO",
+							"COCINA",
+							"COMEDOR"
+						],
+						"category": "Partes de la casa",
+						"explanation": "Son habitaciones o espacios de una casa.",
+						"confidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"ARETES",
+							"COLLAR",
+							"PULSERA",
+							"ANILLO"
+						],
+						"category": "Joyería y accesorios",
+						"explanation": "Son piezas de joyería que se llevan puestas.",
+						"confidence": 0.99,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"KARATE",
+							"NATACIÓN",
+							"BEISBOL",
+							"BASQUETBOL"
+						],
+						"category": "Deportes",
+						"explanation": "Son disciplinas deportivas.",
+						"confidence": 0.99,
+						"estimatedDifficulty": "green"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.99,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Tablero muy directo: cuatro categorías semánticas sin cruces reales ni pistas falsas. Las cuatro tienen dificultad similar, sin un grupo claramente azul o morado. COLLAR podría asociarse con mascotas junto a MIAU y GUAU, pero no llega a formar un grupo. Vocabulario natural en México y Latinoamérica."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Así hablan los animales",
+						"solverCategory": "Sonidos de animales",
+						"solverConfidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Cuartos de una casa",
+						"solverCategory": "Partes de la casa",
+						"solverConfidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Adornos para ponerte",
+						"solverCategory": "Joyería y accesorios",
+						"solverConfidence": 0.99,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Deportes para aprender",
+						"solverCategory": "Deportes",
+						"solverConfidence": 0.99,
+						"estimatedDifficulty": "green"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.99,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "264d721de948f1fe5748e91660129df85db68ea5033023bb76cf7d86fc5b336d",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 725,
+					"cacheReadInputTokens": 2311,
+					"cacheCreationInputTokens": 3287
+				},
+				"costUsd": 0.041266,
+				"latencyMs": 6567,
+				"requestId": "4865c31b-c6d8-4776-a741-deefdc8d1d97",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"unfamiliarEntries": [],
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 99,
+					"misdirectionQuality": 96,
+					"categoryOriginality": 80,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 96
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups. Children in Mexico say all 16 words themselves, the four worlds stay apart, and the solver found every group. \"COLLAR\" could briefly suggest a pet's collar next to \"GUAU\" and \"MIAU\", but it forms no second group, so it is a fine small surprise. The animal sounds are the most fun group. Optional polish, no entry needs replacing: shorten the title «Deportes para aprender» to «Deportes», since \"para aprender\" adds nothing to the rule; in that explanation, «con tus amigos» is not needed. In the purple explanation, «en el cuello, en las manos o en las orejas» could say «en el brazo» too, because a \"PULSERA\" goes on the wrist."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 96,
+					"categoryOriginality": 80,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 96
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 95.2,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 4521,
+				"cacheReadInputTokens": 7429,
+				"cacheCreationInputTokens": 9868
+			},
+			"costUsd": 0.170874,
+			"latencyMs": 39285
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v1",
+					"promptSha256": "cde04c303c648b51fc04860e10970274e6e4e215e3e822cd5d5def89176e20f5",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 686,
+						"cacheReadInputTokens": 1716,
+						"cacheCreationInputTokens": 1007
+					},
+					"costUsd": 0.022127,
+					"latencyMs": 7880,
+					"requestId": "b56d0a76-7c9f-489b-850b-1e2fa58b27aa",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "¿Qué se oye cuando visitas una granja?"
+					},
+					{
+						"difficulty": "green",
+						"clue": "Aquí hay que barrer y trapear seguido."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Mueves todo el cuerpo y terminas con mucha sed."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Se guardan en una cajita y se lucen en las fiestas."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 686,
+			"cacheReadInputTokens": 1716,
+			"cacheCreationInputTokens": 1007
+		},
+		"costUsd": 0.022127,
+		"latencyMs": 7880
+	}
+}

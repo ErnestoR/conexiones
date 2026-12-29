@@ -1,0 +1,586 @@
+{
+	"id": 297,
+	"createdAt": "2026-12-29T23:19:58.967Z",
+	"runId": "2026-12-29T23-18-26Z-fmhr",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v1",
+			"clues": "v1"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "ca167a75da7ecf6bf804396307cc99f3069f469b3b903c00112f6ad4613b96a5"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "cb1cce09dc88145ec47722aab6134f77ee72b6decb534c9f9a7295e80472ee98"
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 15,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 15,
+				"categoryOriginality": 5,
+				"difficultyProgression": 5,
+				"vocabularyAccessibility": 40
+			},
+			"misdirection": {
+				"nearMiss": 0,
+				"falseGroup": 0,
+				"ambiguous": 0,
+				"reinterpretation": 0,
+				"crossGroup": 0
+			},
+			"acceptance": {
+				"minTotal": 80,
+				"minPerDimension": {
+					"linguisticValidity": 70,
+					"solutionUniqueness": 70,
+					"misdirectionQuality": 60,
+					"vocabularyAccessibility": 85
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"expectedMiss": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"audience": "kids"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 92,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 10585,
+			"cacheReadInputTokens": 9943,
+			"cacheCreationInputTokens": 12640
+		},
+		"costUsd": 0.31484,
+		"latencyMs": 92787
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-29T23:18:26.098Z",
+			"finishedAt": "2026-12-29T23:19:49.098Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "79d02be3c92426322744e8df109b2a6ae80f59fcdea3341a14060ab72167b3b1",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 6925,
+					"cacheReadInputTokens": 3862,
+					"cacheCreationInputTokens": 5410
+				},
+				"costUsd": 0.18256,
+				"latencyMs": 59717,
+				"requestId": "a64b4133-9ae7-48aa-a78d-2cea4f39dce2",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"🐸",
+					"🧢",
+					"🍗",
+					"⛲",
+					"🥞",
+					"🕷",
+					"🛝",
+					"🕶",
+					"🌷",
+					"🥩",
+					"⛱",
+					"🦎",
+					"🦇",
+					"🛹",
+					"🍳",
+					"👒"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Te cuidan del sol",
+						"mechanic": "shared purpose: sun protection",
+						"words": [
+							"🧢",
+							"🕶",
+							"⛱",
+							"👒"
+						],
+						"explanation": "La gorra, los lentes de sol, la sombrilla y el sombrero te cuidan cuando hay mucho sol."
+					},
+					{
+						"difficulty": "green",
+						"category": "Lo que ves en el parque",
+						"mechanic": "things found in one place: the park",
+						"words": [
+							"🛝",
+							"⛲",
+							"🌷",
+							"🛹"
+						],
+						"explanation": "En el parque ves la resbaladilla, la fuente, una flor y una patineta."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Se cocinan en el sartén",
+						"mechanic": "foods cooked the same way: in a frying pan",
+						"words": [
+							"🍳",
+							"🥞",
+							"🥩",
+							"🍗"
+						],
+						"explanation": "El huevo, los hot cakes, la carne y el pollo se cocinan en un sartén calientito."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Animales que comen bichos",
+						"mechanic": "animals that share a diet: insects",
+						"words": [
+							"🐸",
+							"🕷",
+							"🦎",
+							"🦇"
+						],
+						"explanation": "La rana, la araña, la lagartija y el murciélago comen bichos, como moscas y mosquitos."
+					}
+				],
+				"misdirections": [],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "Los cuatro grupos vienen de mundos separados: sol, parque, comida y animales. Los únicos animales del tablero son los cuatro que comen bichos, y la única comida es la del sartén. Se evitó el árbol en el parque porque también da sombra, y el pájaro porque también se ve en el parque. El desayuno se cambió por una idea que no depende de cada familia: lo que se cocina en el sartén. Se repiten cuatro pictogramas o nombres del mes: huevo, hot cakes, lagartija y sombrero (con otro dibujo). La resbaladilla es de Unicode 14; conviene confirmar que la fuente la dibuja."
+				},
+				"labels": [
+					{
+						"glyph": "🐸",
+						"label": "rana"
+					},
+					{
+						"glyph": "🧢",
+						"label": "gorra"
+					},
+					{
+						"glyph": "🍗",
+						"label": "pollo"
+					},
+					{
+						"glyph": "⛲",
+						"label": "fuente"
+					},
+					{
+						"glyph": "🥞",
+						"label": "hot cakes"
+					},
+					{
+						"glyph": "🕷",
+						"label": "araña"
+					},
+					{
+						"glyph": "🛝",
+						"label": "resbaladilla"
+					},
+					{
+						"glyph": "🕶",
+						"label": "lentes de sol"
+					},
+					{
+						"glyph": "🌷",
+						"label": "flor"
+					},
+					{
+						"glyph": "🥩",
+						"label": "carne"
+					},
+					{
+						"glyph": "⛱",
+						"label": "sombrilla"
+					},
+					{
+						"glyph": "🦎",
+						"label": "lagartija"
+					},
+					{
+						"glyph": "🦇",
+						"label": "murciélago"
+					},
+					{
+						"glyph": "🛹",
+						"label": "patineta"
+					},
+					{
+						"glyph": "🍳",
+						"label": "huevo"
+					},
+					{
+						"glyph": "👒",
+						"label": "sombrero"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:316:1",
+			"board": [
+				"🦎",
+				"🥞",
+				"🌷",
+				"🍗",
+				"🛝",
+				"🐸",
+				"🧢",
+				"🕷",
+				"🍳",
+				"🛹",
+				"🦇",
+				"🕶",
+				"👒",
+				"⛲",
+				"🥩",
+				"⛱"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1525,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 800
+				},
+				"costUsd": 0.037319,
+				"latencyMs": 11939,
+				"requestId": "b56d3d1f-49c6-4b3e-acf3-0d2c19b7d6a1",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🧢",
+							"🕶",
+							"👒",
+							"⛱"
+						],
+						"category": "Cosas para protegerse del sol",
+						"explanation": "Gorra, lentes de sol, sombrero y sombrilla sirven para cubrirse del sol.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🥞",
+							"🍗",
+							"🍳",
+							"🥩"
+						],
+						"category": "Comida (platillos que se cocinan en sartén, parrilla o plancha)",
+						"explanation": "Hotcakes, pierna de pollo, huevo frito y bistec son los únicos alimentos del tablero.",
+						"confidence": 0.93,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🛝",
+							"🛹",
+							"⛲",
+							"🌷"
+						],
+						"category": "Cosas que se ven en un parque",
+						"explanation": "Resbaladilla, patineta, fuente y flores son elementos típicos de un parque.",
+						"confidence": 0.93,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🦎",
+							"🐸",
+							"🕷",
+							"🦇"
+						],
+						"category": "Animales que comen insectos",
+						"explanation": "Lagartija, rana, araña y murciélago se alimentan de insectos (en el caso del murciélago, la mayoría de las especies).",
+						"confidence": 0.92,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.93,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"⛱",
+							"🕶",
+							"👒",
+							"🛝"
+						],
+						"apparentCategory": "Cosas de playa o alberca",
+						"whyRejected": "La resbaladilla (tobogán) hace falta en el grupo del parque, y la gorra se quedaría sin grupo."
+					},
+					{
+						"words": [
+							"🕷",
+							"🦇",
+							"🐸"
+						],
+						"apparentCategory": "Halloween / brujería",
+						"whyRejected": "Solo hay tres claros; la lagartija completa mejor el grupo como animal insectívoro."
+					},
+					{
+						"words": [
+							"🕷",
+							"🦇"
+						],
+						"apparentCategory": "Superhéroes (Hombre Araña, Hombre Murciélago)",
+						"whyRejected": "Solo hay dos entradas que cumplen la regla."
+					},
+					{
+						"words": [
+							"⛱",
+							"⛲",
+							"🛝",
+							"🌷"
+						],
+						"apparentCategory": "Cosas al aire libre o en un parque",
+						"whyRejected": "La sombrilla es necesaria para el grupo de protección solar, y la patineta quedaría suelta."
+					},
+					{
+						"words": [
+							"🧢",
+							"🛹",
+							"🕶"
+						],
+						"apparentCategory": "Estilo skater",
+						"whyRejected": "Solo hay tres y no se encuentra un cuarto elemento claro."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Tablero limpio, con solución aparentemente única. El grupo de animales también se resuelve solo por ser los únicos cuatro animales. La regla exacta de la comida es incierta (comida en general, cosas de sartén, etc.), pero sus miembros no cambian. Los nombres varían por región (resbaladilla/tobogán, hotcakes/panqueques, patineta/skate), sin afectar la solución."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Te cuidan del sol",
+						"solverCategory": "Cosas para protegerse del sol",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Se cocinan en el sartén",
+						"solverCategory": "Comida (platillos que se cocinan en sartén, parrilla o plancha)",
+						"solverConfidence": 0.93,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Lo que ves en el parque",
+						"solverCategory": "Cosas que se ven en un parque",
+						"solverConfidence": 0.93,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Animales que comen bichos",
+						"solverCategory": "Animales que comen insectos",
+						"solverConfidence": 0.92,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.93,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "264d721de948f1fe5748e91660129df85db68ea5033023bb76cf7d86fc5b336d",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1159,
+					"cacheReadInputTokens": 2311,
+					"cacheCreationInputTokens": 5204
+				},
+				"costUsd": 0.065282,
+				"latencyMs": 11263,
+				"requestId": "1b120c90-8143-4116-b88f-a8f93fa59ed5",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"unfamiliarEntries": [],
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 95,
+					"misdirectionQuality": 87,
+					"categoryOriginality": 84,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 91
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups. The worlds stay apart: the only animals are the four that eat bugs, and the only food is the four things cooked in a pan, so a child can finish the board by looking. The names are everyday words in Mexico («resbaladilla», «patineta», «lagartija», «hot cakes»), and the titles are short and plain.\n\nSmall points, none of which blocks the puzzle:\n- ⛱ («sombrilla») could also be seen in a park, but its purpose places it clearly with the cap, the hat and the sunglasses. It is the one small surprise allowed.\n- 🥩 («carne») is the least obvious outline in one color. The other three foods make it clear, but check it at 36 pixels. If it looks weak, 🥓 («tocino») is a possible replacement, subject to the same check.\n- 🍗 («pollo») is a drumstick, which some families fry in a pot or roast. The rule is still true and children will accept it.\n- 🦇 («murciélago»): some bats eat fruit, but many eat insects, so the title holds. Children can also solve the group because these are the only animals.\n- 🛝 is from Unicode 14, so confirm that the font draws it."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 87,
+					"categoryOriginality": 84,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 91
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 92,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 9609,
+				"cacheReadInputTokens": 8227,
+				"cacheCreationInputTokens": 11414
+			},
+			"costUsd": 0.285161,
+			"latencyMs": 82919
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v1",
+					"promptSha256": "cde04c303c648b51fc04860e10970274e6e4e215e3e822cd5d5def89176e20f5",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 976,
+						"cacheReadInputTokens": 1716,
+						"cacheCreationInputTokens": 1226
+					},
+					"costUsd": 0.029679,
+					"latencyMs": 9868,
+					"requestId": "bb3b155d-6999-45d8-aaad-6a96a0b10d04",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "¿Qué llevas a la playa cuando hace mucho calor?"
+					},
+					{
+						"difficulty": "green",
+						"clue": "Búscalos cerca de los columpios."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Cuando están en la estufa, huelen muy rico."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Si pasa un mosquito, lo quieren atrapar."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 976,
+			"cacheReadInputTokens": 1716,
+			"cacheCreationInputTokens": 1226
+		},
+		"costUsd": 0.029679,
+		"latencyMs": 9868
+	}
+}

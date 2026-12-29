@@ -1,0 +1,796 @@
+{
+	"id": 307,
+	"createdAt": "2026-12-29T23:12:14.167Z",
+	"runId": "2026-12-29T23-10-48Z-02nx",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v1",
+			"clues": "v1"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "ca167a75da7ecf6bf804396307cc99f3069f469b3b903c00112f6ad4613b96a5"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "cb1cce09dc88145ec47722aab6134f77ee72b6decb534c9f9a7295e80472ee98"
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 15,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 15,
+				"categoryOriginality": 5,
+				"difficultyProgression": 5,
+				"vocabularyAccessibility": 40
+			},
+			"misdirection": {
+				"nearMiss": 0,
+				"falseGroup": 0,
+				"ambiguous": 0,
+				"reinterpretation": 0,
+				"crossGroup": 0
+			},
+			"acceptance": {
+				"minTotal": 80,
+				"minPerDimension": {
+					"linguisticValidity": 70,
+					"solutionUniqueness": 70,
+					"misdirectionQuality": 60,
+					"vocabularyAccessibility": 85
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"expectedMiss": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"audience": "kids"
+	},
+	"summary": {
+		"attemptsUsed": 2,
+		"acceptedAttempt": 2,
+		"finalScore": 91.7,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 10,
+			"outputTokens": 9971,
+			"cacheReadInputTokens": 13805,
+			"cacheCreationInputTokens": 17851
+		},
+		"costUsd": 0.345028,
+		"latencyMs": 85106
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-29T23:10:48.907Z",
+			"finishedAt": "2026-12-29T23:11:22.167Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "79d02be3c92426322744e8df109b2a6ae80f59fcdea3341a14060ab72167b3b1",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 4039,
+					"cacheReadInputTokens": 3862,
+					"cacheCreationInputTokens": 4259
+				},
+				"costUsd": 0.115632,
+				"latencyMs": 33190,
+				"requestId": "548df15f-28f0-4293-8980-19421429f79a",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"🍝",
+					"🐒",
+					"🏁",
+					"🎈",
+					"🏆",
+					"🎁",
+					"🥞",
+					"🐈",
+					"👟",
+					"🥗",
+					"🐨",
+					"🏎",
+					"🐿",
+					"🛞",
+					"🎀",
+					"🍳"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Se comen con tenedor",
+						"mechanic": "foods eaten with a fork",
+						"words": [
+							"🍝",
+							"🥞",
+							"🥗",
+							"🍳"
+						],
+						"explanation": "El espagueti, los hot cakes, la ensalada y el huevo se comen con tenedor."
+					},
+					{
+						"difficulty": "green",
+						"category": "En una carrera de carros",
+						"mechanic": "things seen at a car race",
+						"words": [
+							"🏎",
+							"🏁",
+							"🏆",
+							"🛞"
+						],
+						"explanation": "En la carrera ves el carro, sus llantas, la bandera de la meta y el trofeo para quien gana."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Animales que trepan árboles",
+						"mechanic": "animals that share an ability: climbing trees",
+						"words": [
+							"🐒",
+							"🐿",
+							"🐈",
+							"🐨"
+						],
+						"explanation": "El mono, la ardilla, el gato y el koala saben subirse a los árboles."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Cosas que se amarran",
+						"mechanic": "things you tie with a knot or a bow",
+						"words": [
+							"👟",
+							"🎁",
+							"🎈",
+							"🎀"
+						],
+						"explanation": "Amarras las agujetas de los tenis, el listón del regalo, la punta del globo y el moño."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "En una carrera de carros",
+						"words": [
+							"👟"
+						],
+						"type": "ambiguous",
+						"explanation": "Los tenis sirven para correr en una carrera, pero esta carrera es de carros. Los tenis van con las cosas que se amarran."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "Cuatro mundos separados: comida, carrera de carros, animales y cosas que se amarran. Solo los tenis pueden hacer dudar, por la palabra carrera, pero el título aclara que es de carros. El globo, el regalo y el moño recuerdan una fiesta, pero están en el mismo grupo y no hay pastel ni otra cosa de fiesta en el tablero. Se repiten tres pictogramas del mes: koala, tenis y globo. La llanta es de Unicode 14; conviene confirmar que la fuente la dibuja."
+				},
+				"labels": [
+					{
+						"glyph": "🍝",
+						"label": "espagueti"
+					},
+					{
+						"glyph": "🥞",
+						"label": "hot cakes"
+					},
+					{
+						"glyph": "🥗",
+						"label": "ensalada"
+					},
+					{
+						"glyph": "🍳",
+						"label": "huevo"
+					},
+					{
+						"glyph": "🏎",
+						"label": "carro de carreras"
+					},
+					{
+						"glyph": "🏁",
+						"label": "bandera"
+					},
+					{
+						"glyph": "🏆",
+						"label": "trofeo"
+					},
+					{
+						"glyph": "🛞",
+						"label": "llanta"
+					},
+					{
+						"glyph": "🐒",
+						"label": "mono"
+					},
+					{
+						"glyph": "🐿",
+						"label": "ardilla"
+					},
+					{
+						"glyph": "🐈",
+						"label": "gato"
+					},
+					{
+						"glyph": "🐨",
+						"label": "koala"
+					},
+					{
+						"glyph": "👟",
+						"label": "tenis"
+					},
+					{
+						"glyph": "🎁",
+						"label": "regalo"
+					},
+					{
+						"glyph": "🎈",
+						"label": "globo"
+					},
+					{
+						"glyph": "🎀",
+						"label": "moño"
+					}
+				]
+			},
+			"validation": {
+				"ok": false,
+				"issues": [
+					{
+						"code": "label-repeated",
+						"message": "Two glyphs share the label \"mono\"; names must be unique."
+					}
+				]
+			},
+			"boardSeed": null,
+			"board": null,
+			"solver": null,
+			"solverOutput": null,
+			"reconciliation": null,
+			"judge": null,
+			"judgeOutput": null,
+			"score": null,
+			"decision": "rejected-structural",
+			"rejectionReasons": [
+				"[label-repeated] Two glyphs share the label \"mono\"; names must be unique."
+			],
+			"feedback": "Your previous puzzle failed deterministic validation and was rejected before any editorial review. Fix every problem below.\n\n- [label-repeated] Two glyphs share the label \"mono\"; names must be unique.\n\nReturn the complete revised puzzle (all 16 entries, four groups, misdirections and validation), not a diff.",
+			"usage": {
+				"inputTokens": 2,
+				"outputTokens": 4039,
+				"cacheReadInputTokens": 3862,
+				"cacheCreationInputTokens": 4259
+			},
+			"costUsd": 0.115632,
+			"latencyMs": 33190
+		},
+		{
+			"attempt": 2,
+			"startedAt": "2026-12-29T23:11:22.197Z",
+			"finishedAt": "2026-12-29T23:12:03.939Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "79d02be3c92426322744e8df109b2a6ae80f59fcdea3341a14060ab72167b3b1",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 3,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2268,
+					"cacheReadInputTokens": 3862,
+					"cacheCreationInputTokens": 6223
+				},
+				"costUsd": 0.095924,
+				"latencyMs": 17260,
+				"requestId": "078b59d8-90d0-42df-b06c-5b8afa988bba",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"🍝",
+					"🐒",
+					"🏁",
+					"🎈",
+					"🏆",
+					"🎁",
+					"🥞",
+					"🐈",
+					"👟",
+					"🥗",
+					"🐨",
+					"🏎",
+					"🐿",
+					"🛞",
+					"🎀",
+					"🍳"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Se comen con tenedor",
+						"mechanic": "foods eaten with a fork",
+						"words": [
+							"🍝",
+							"🥞",
+							"🥗",
+							"🍳"
+						],
+						"explanation": "El espagueti, los hot cakes, la ensalada y el huevo se comen con tenedor."
+					},
+					{
+						"difficulty": "green",
+						"category": "En una carrera de carros",
+						"mechanic": "things seen at a car race",
+						"words": [
+							"🏎",
+							"🏁",
+							"🏆",
+							"🛞"
+						],
+						"explanation": "En la carrera ves el carro, sus llantas, la bandera de la meta y el trofeo para quien gana."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Animales que trepan árboles",
+						"mechanic": "animals that share an ability: climbing trees",
+						"words": [
+							"🐒",
+							"🐿",
+							"🐈",
+							"🐨"
+						],
+						"explanation": "El chango, la ardilla, el gato y el koala saben subirse a los árboles."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Cosas que se amarran",
+						"mechanic": "things you tie with a knot or a bow",
+						"words": [
+							"👟",
+							"🎁",
+							"🎈",
+							"🎀"
+						],
+						"explanation": "Amarras las agujetas de los tenis, el listón del regalo, la punta del globo y el moño."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "En una carrera de carros",
+						"words": [
+							"👟"
+						],
+						"type": "ambiguous",
+						"explanation": "Los tenis sirven para correr en una carrera, pero esta carrera es de carros. Los tenis van con las cosas que se amarran."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "Se corrigió el nombre repetido: «mono» y «moño» se leían igual sin la tilde de la ñ, así que el animal ahora se llama «chango», palabra común entre los niños de México. Cuatro mundos separados: comida, carrera de carros, animales y cosas que se amarran. Solo los tenis pueden hacer dudar, por la palabra carrera, pero el título aclara que es de carros. El globo, el regalo y el moño recuerdan una fiesta, pero están en el mismo grupo y no hay pastel ni otra cosa de fiesta en el tablero. Se repiten cuatro pictogramas del mes, por dibujo o por nombre, que es el máximo permitido: koala, tenis, globo y gato. La llanta es de Unicode 14; conviene confirmar que la fuente la dibuja."
+				},
+				"labels": [
+					{
+						"glyph": "🍝",
+						"label": "espagueti"
+					},
+					{
+						"glyph": "🥞",
+						"label": "hot cakes"
+					},
+					{
+						"glyph": "🥗",
+						"label": "ensalada"
+					},
+					{
+						"glyph": "🍳",
+						"label": "huevo"
+					},
+					{
+						"glyph": "🏎",
+						"label": "carro de carreras"
+					},
+					{
+						"glyph": "🏁",
+						"label": "bandera"
+					},
+					{
+						"glyph": "🏆",
+						"label": "trofeo"
+					},
+					{
+						"glyph": "🛞",
+						"label": "llanta"
+					},
+					{
+						"glyph": "🐒",
+						"label": "chango"
+					},
+					{
+						"glyph": "🐿",
+						"label": "ardilla"
+					},
+					{
+						"glyph": "🐈",
+						"label": "gato"
+					},
+					{
+						"glyph": "🐨",
+						"label": "koala"
+					},
+					{
+						"glyph": "👟",
+						"label": "tenis"
+					},
+					{
+						"glyph": "🎁",
+						"label": "regalo"
+					},
+					{
+						"glyph": "🎈",
+						"label": "globo"
+					},
+					{
+						"glyph": "🎀",
+						"label": "moño"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:302:2",
+			"board": [
+				"🐒",
+				"🥗",
+				"👟",
+				"🥞",
+				"🏆",
+				"🐨",
+				"🏁",
+				"🎀",
+				"🐿",
+				"🏎",
+				"🐈",
+				"🛞",
+				"🍝",
+				"🎈",
+				"🍳",
+				"🎁"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1719,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 800
+				},
+				"costUsd": 0.041199,
+				"latencyMs": 14645,
+				"requestId": "046519f8-4e07-41f6-898f-ec4c7d188390",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🥗",
+							"🥞",
+							"🍝",
+							"🍳"
+						],
+						"category": "Platillos / comida preparada",
+						"explanation": "Ensalada, hot cakes, espagueti y huevo estrellado: todos son platos de comida servidos o en preparación.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🏆",
+							"🏁",
+							"🏎",
+							"🛞"
+						],
+						"category": "Carreras de autos",
+						"explanation": "Trofeo, bandera a cuadros, auto de carreras y llanta: elementos de una competencia automovilística.",
+						"confidence": 0.93,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🐒",
+							"🐨",
+							"🐿",
+							"🐈"
+						],
+						"category": "Animales que trepan árboles",
+						"explanation": "Mono, koala, ardilla y gato: todos son animales trepadores.",
+						"confidence": 0.94,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"👟",
+							"🎀",
+							"🎈",
+							"🎁"
+						],
+						"category": "Cosas que se amarran (llevan nudo, moño o agujeta)",
+						"explanation": "Los tenis se amarran con agujetas, el moño se hace anudando un listón, el globo se amarra para que no se desinfle y el regalo se ata con listón.",
+						"confidence": 0.88,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.91,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"🎀",
+							"🎈",
+							"🎁",
+							"🏆"
+						],
+						"apparentCategory": "Fiesta de cumpleaños / celebración",
+						"whyRejected": "Solo moño, globo y regalo son claramente de fiesta. El trofeo encaja mejor en las carreras y, si se usa aquí, el tenis tendría que pasar a las carreras de autos, donde no encaja."
+					},
+					{
+						"words": [
+							"👟",
+							"🏆",
+							"🏁",
+							"🏎"
+						],
+						"apparentCategory": "Carreras o deporte en general",
+						"whyRejected": "El tenis sugiere carreras a pie, pero la llanta quedaría sin grupo: no es algo de fiesta ni que se amarre."
+					},
+					{
+						"words": [
+							"🐈",
+							"🛞",
+							"🏎"
+						],
+						"apparentCategory": "Cosas del automóvil (gato hidráulico, llanta, auto)",
+						"whyRejected": "El doble sentido de «gato» es tentador, pero solo hay cuatro animales y el gato es necesario para completar ese grupo."
+					},
+					{
+						"words": [
+							"🐒",
+							"🎀"
+						],
+						"apparentCategory": "Mono / moño (cambio de n por ñ)",
+						"whyRejected": "Es solo una pareja; no hay otras entradas que completen un grupo con ese juego."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "El grupo de cosas que se amarran es el menos evidente: el tenis es la clave que descarta «fiesta». Varios nombres cambian según la región (tenis/zapatilla, moño/lazo, llanta/rueda, hot cakes/panqueques), pero la solución no depende de ellos. 🍳 puede leerse como huevo, sartén o cocinar; en cualquier caso queda en comida. El grupo de animales también funciona simplemente como «animales»."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Se comen con tenedor",
+						"solverCategory": "Platillos / comida preparada",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "En una carrera de carros",
+						"solverCategory": "Carreras de autos",
+						"solverConfidence": 0.93,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Animales que trepan árboles",
+						"solverCategory": "Animales que trepan árboles",
+						"solverConfidence": 0.94,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Cosas que se amarran",
+						"solverCategory": "Cosas que se amarran (llevan nudo, moño o agujeta)",
+						"solverConfidence": 0.88,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.91,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "264d721de948f1fe5748e91660129df85db68ea5033023bb76cf7d86fc5b336d",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 979,
+					"cacheReadInputTokens": 2311,
+					"cacheCreationInputTokens": 5364
+				},
+				"costUsd": 0.062962,
+				"latencyMs": 9783,
+				"requestId": "e6ba7a14-d429-447b-8cfa-aa2eb7712b58",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"unfamiliarEntries": [],
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 94,
+					"misdirectionQuality": 82,
+					"categoryOriginality": 86,
+					"difficultyProgression": 87,
+					"vocabularyAccessibility": 92
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups. The pictures show things that children in Mexico know and name, the four worlds stay apart, and the blind solver found every group. Only 👟 «tenis» seems to fit a second group (the race), and «carrera de carros» settles it. 🎁, 🎈 and 🎀 suggest a party, but they are together in purple and no fourth party item competes, so a child can still finish. Purple is the loosest group, since a child ties the ribbon and not the gift itself, but the explanation makes that clear. Two small points, neither a reason to reject: 🍳 may be called «sartén» by some children, though it still lands with the food; and 🛞 «llanta» is a recent glyph, so confirm that the font draws it clearly at small size. Optional: «Animales que se suben a los árboles» is a little plainer than «trepan», but it is over the 30-character guide, so the current title is fine."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 82,
+					"categoryOriginality": 86,
+					"difficultyProgression": 87,
+					"vocabularyAccessibility": 92
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 91.7,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 4966,
+				"cacheReadInputTokens": 8227,
+				"cacheCreationInputTokens": 12387
+			},
+			"costUsd": 0.200085,
+			"latencyMs": 41688
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v1",
+					"promptSha256": "cde04c303c648b51fc04860e10970274e6e4e215e3e822cd5d5def89176e20f5",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 966,
+						"cacheReadInputTokens": 1716,
+						"cacheCreationInputTokens": 1205
+					},
+					"costUsd": 0.029311,
+					"latencyMs": 10228,
+					"requestId": "3403e1be-0e36-4e04-a279-fba8f6e1e46e",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "¿Qué te sirven en un plato cuando tienes hambre?"
+					},
+					{
+						"difficulty": "green",
+						"clue": "Los ves donde los pilotos manejan a toda velocidad."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Se agarran fuerte con sus patas para no caerse de las ramas."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Quedan listos cuando les haces un buen nudo."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 966,
+			"cacheReadInputTokens": 1716,
+			"cacheCreationInputTokens": 1205
+		},
+		"costUsd": 0.029311,
+		"latencyMs": 10228
+	}
+}

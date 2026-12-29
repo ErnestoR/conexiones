@@ -1,0 +1,510 @@
+{
+	"id": 312,
+	"createdAt": "2026-12-29T23:11:44.161Z",
+	"runId": "2026-12-29T23-10-52Z-g5t5",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v1",
+			"clues": "v1"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "ca167a75da7ecf6bf804396307cc99f3069f469b3b903c00112f6ad4613b96a5"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 15,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 15,
+				"categoryOriginality": 5,
+				"difficultyProgression": 5,
+				"vocabularyAccessibility": 40
+			},
+			"misdirection": {
+				"nearMiss": 0,
+				"falseGroup": 0,
+				"ambiguous": 0,
+				"reinterpretation": 0,
+				"crossGroup": 0
+			},
+			"acceptance": {
+				"minTotal": 80,
+				"minPerDimension": {
+					"linguisticValidity": 70,
+					"solutionUniqueness": 70,
+					"misdirectionQuality": 60,
+					"vocabularyAccessibility": 85
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"expectedMiss": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"audience": "kids"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 94.1,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 5914,
+			"cacheReadInputTokens": 9145,
+			"cacheCreationInputTokens": 11211
+		},
+		"costUsd": 0.209829,
+		"latencyMs": 51509
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-29T23:10:52.583Z",
+			"finishedAt": "2026-12-29T23:11:32.285Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "79d02be3c92426322744e8df109b2a6ae80f59fcdea3341a14060ab72167b3b1",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2747,
+					"cacheReadInputTokens": 3064,
+					"cacheCreationInputTokens": 5647
+				},
+				"costUsd": 0.100737,
+				"latencyMs": 23146,
+				"requestId": "a7d5c4da-9ac9-4b93-9c6c-80ce02a837f0",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Botella",
+					"Suave",
+					"Elevador",
+					"Gel",
+					"Mojado",
+					"Cepillo",
+					"Papel",
+					"Calculadora",
+					"Liga",
+					"Microondas",
+					"Duro",
+					"Lata",
+					"Control remoto",
+					"Cartón",
+					"Diadema",
+					"Pegajoso"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Para peinarte",
+						"mechanic": "things used to do your hair",
+						"words": [
+							"Cepillo",
+							"Gel",
+							"Liga",
+							"Diadema"
+						],
+						"explanation": "Con estas cosas te arreglas el pelo y quedas muy bien."
+					},
+					{
+						"difficulty": "green",
+						"category": "Cosas para reciclar",
+						"mechanic": "things you can recycle",
+						"words": [
+							"Botella",
+							"Lata",
+							"Cartón",
+							"Papel"
+						],
+						"explanation": "Si las reciclas, se pueden volver cosas nuevas."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Les aprietas los botones",
+						"mechanic": "things with buttons that you press",
+						"words": [
+							"Elevador",
+							"Microondas",
+							"Control remoto",
+							"Calculadora"
+						],
+						"explanation": "Aprietas un botón con el dedo y hacen lo que les pides."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Lo que sientes al tocar",
+						"mechanic": "words for how things feel to the touch",
+						"words": [
+							"Suave",
+							"Duro",
+							"Mojado",
+							"Pegajoso"
+						],
+						"explanation": "Cuando tocas algo, tus dedos sienten cómo es."
+					}
+				],
+				"misdirections": [],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.94,
+					"editorialNotes": "Cuatro mundos separados: el pelo, el reciclaje, los botones y el tacto. El grupo morado es el único de palabras que dicen cómo es algo; los otros tres son de objetos, así que no se cruzan. Solo se repiten dos palabras de rompecabezas anteriores: Papel y Calculadora. No hay pistas falsas a propósito."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:303:1",
+			"board": [
+				"Liga",
+				"Botella",
+				"Control remoto",
+				"Pegajoso",
+				"Cartón",
+				"Duro",
+				"Papel",
+				"Calculadora",
+				"Gel",
+				"Diadema",
+				"Elevador",
+				"Microondas",
+				"Cepillo",
+				"Mojado",
+				"Lata",
+				"Suave"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1371,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 781
+				},
+				"costUsd": 0.034087,
+				"latencyMs": 10738,
+				"requestId": "da7413f0-2892-43d0-a4a3-e35355a6b1d4",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"PEGAJOSO",
+							"DURO",
+							"MOJADO",
+							"SUAVE"
+						],
+						"category": "Cómo se siente algo al tacto",
+						"explanation": "Los cuatro son adjetivos que describen una sensación táctil.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"LIGA",
+							"GEL",
+							"DIADEMA",
+							"CEPILLO"
+						],
+						"category": "Cosas para peinarse o arreglarse el cabello",
+						"explanation": "Los cuatro son productos o accesorios que se usan para peinar o sujetar el cabello.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"BOTELLA",
+							"CARTÓN",
+							"PAPEL",
+							"LATA"
+						],
+						"category": "Cosas que se reciclan",
+						"explanation": "Los cuatro son materiales o envases que suelen separarse para reciclar.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"CONTROL REMOTO",
+							"CALCULADORA",
+							"ELEVADOR",
+							"MICROONDAS"
+						],
+						"category": "Cosas con botones numerados",
+						"explanation": "Los cuatro se operan con un tablero de botones, normalmente con números.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.96,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"BOTELLA",
+							"CARTÓN",
+							"LATA"
+						],
+						"apparentCategory": "Envases de bebidas",
+						"whyRejected": "Solo hay tres envases claros; PAPEL entra si la regla es el reciclaje."
+					},
+					{
+						"words": [
+							"GEL",
+							"PEGAJOSO",
+							"MOJADO",
+							"SUAVE"
+						],
+						"apparentCategory": "Características o efectos del gel",
+						"whyRejected": "GEL es un producto y no un adjetivo; además, DURO quedaría sin grupo."
+					},
+					{
+						"words": [
+							"PAPEL",
+							"MOJADO"
+						],
+						"apparentCategory": "Expresión «papel mojado»",
+						"whyRejected": "Es solo una pareja y no se extiende a un grupo de cuatro."
+					},
+					{
+						"words": [
+							"CONTROL REMOTO",
+							"MICROONDAS",
+							"CALCULADORA"
+						],
+						"apparentCategory": "Aparatos electrónicos del hogar",
+						"whyRejected": "ELEVADOR no es un aparato doméstico; la regla que cubre a los cuatro es tener botones."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Tablero limpio y accesible, con poca ambigüedad. LIGA (para el cabello), DIADEMA y ELEVADOR son usos naturales en México; en otros países se dice «ascensor», «vincha» o «cintillo». En el grupo de reciclaje se mezclan materiales (PAPEL, CARTÓN) y envases (BOTELLA, LATA), pero la regla se cumple en los cuatro."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "purple",
+						"category": "Lo que sientes al tocar",
+						"solverCategory": "Cómo se siente algo al tacto",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Para peinarte",
+						"solverCategory": "Cosas para peinarse o arreglarse el cabello",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Cosas para reciclar",
+						"solverCategory": "Cosas que se reciclan",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Les aprietas los botones",
+						"solverCategory": "Cosas con botones numerados",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.96,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "264d721de948f1fe5748e91660129df85db68ea5033023bb76cf7d86fc5b336d",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 593,
+					"cacheReadInputTokens": 2311,
+					"cacheCreationInputTokens": 3774
+				},
+				"costUsd": 0.042522,
+				"latencyMs": 5750,
+				"requestId": "2d3f3c11-0440-44ab-bea9-63c256291ce6",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"unfamiliarEntries": [],
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 94,
+					"solutionUniqueness": 97,
+					"misdirectionQuality": 93,
+					"categoryOriginality": 86,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 93
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups. The worlds stay apart, each rule is concrete, and the blind solver found the exact solution with no alternative. All 16 entries are words that children in Mexico use at home or at school: \"Liga\", \"Diadema\" and \"Gel\" belong to getting ready for school, \"Cartón\" and \"Lata\" to recycling and school projects, and \"Pegajoso\" to sticky hands. \"Elevador\" and \"Control remoto\" are the right Mexican words; many children say just \"control\", but they understand the full name at once. The purple group is the only one of describing words, which makes it easy to name at the end. Optional polish: the yellow title \"Para peinarte\" could be \"Cosas para el pelo\", which fits \"Diadema\" a little better. No replacement is needed."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 94,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 93,
+					"categoryOriginality": 86,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 93
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 94.1,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 4711,
+				"cacheReadInputTokens": 7429,
+				"cacheCreationInputTokens": 10202
+			},
+			"costUsd": 0.177346,
+			"latencyMs": 39634
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v1",
+					"promptSha256": "cde04c303c648b51fc04860e10970274e6e4e215e3e822cd5d5def89176e20f5",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1203,
+						"cacheReadInputTokens": 1716,
+						"cacheCreationInputTokens": 1009
+					},
+					"costUsd": 0.032483,
+					"latencyMs": 11875,
+					"requestId": "1d92a311-f5e1-42d1-80dd-1021d63e198d",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "¿Qué usas frente al espejo antes de ir a la escuela?"
+					},
+					{
+						"difficulty": "green",
+						"clue": "Al sacar la basura, van en un bote aparte."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Tienen números y con un dedo les dices qué hacer."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Cierra los ojos: ¿cómo es lo que tienes en la mano?"
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1203,
+			"cacheReadInputTokens": 1716,
+			"cacheCreationInputTokens": 1009
+		},
+		"costUsd": 0.032483,
+		"latencyMs": 11875
+	}
+}

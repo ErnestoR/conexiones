@@ -1,0 +1,492 @@
+{
+	"id": 290,
+	"createdAt": "2026-12-29T23:06:49.127Z",
+	"runId": "2026-12-29T23-06-03Z-evso",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v1",
+			"clues": "v1"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "ca167a75da7ecf6bf804396307cc99f3069f469b3b903c00112f6ad4613b96a5"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 15,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 15,
+				"categoryOriginality": 5,
+				"difficultyProgression": 5,
+				"vocabularyAccessibility": 40
+			},
+			"misdirection": {
+				"nearMiss": 0,
+				"falseGroup": 0,
+				"ambiguous": 0,
+				"reinterpretation": 0,
+				"crossGroup": 0
+			},
+			"acceptance": {
+				"minTotal": 80,
+				"minPerDimension": {
+					"linguisticValidity": 70,
+					"solutionUniqueness": 70,
+					"misdirectionQuality": 60,
+					"vocabularyAccessibility": 85
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"expectedMiss": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"audience": "kids"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 95.1,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 5076,
+			"cacheReadInputTokens": 9145,
+			"cacheCreationInputTokens": 9868
+		},
+		"costUsd": 0.182325,
+		"latencyMs": 45475
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-29T23:06:03.596Z",
+			"finishedAt": "2026-12-29T23:06:37.044Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "79d02be3c92426322744e8df109b2a6ae80f59fcdea3341a14060ab72167b3b1",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2066,
+					"cacheReadInputTokens": 3064,
+					"cacheCreationInputTokens": 4590
+				},
+				"costUsd": 0.078661,
+				"latencyMs": 16703,
+				"requestId": "78787518-7450-4c8d-b0d7-932f32183c33",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Nido",
+					"Sopa",
+					"Verano",
+					"Bigote",
+					"Cereal",
+					"Otoño",
+					"Pestañas",
+					"Telaraña",
+					"Primavera",
+					"Barba",
+					"Hormiguero",
+					"Yogur",
+					"Cejas",
+					"Pecera",
+					"Gelatina",
+					"Invierno"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Se comen con cuchara",
+						"mechanic": "foods eaten with a spoon",
+						"words": [
+							"Sopa",
+							"Cereal",
+							"Yogur",
+							"Gelatina"
+						],
+						"explanation": "Para comer todo esto usas una cuchara."
+					},
+					{
+						"difficulty": "green",
+						"category": "Pelos en la cara",
+						"mechanic": "hair that grows on a face",
+						"words": [
+							"Bigote",
+							"Barba",
+							"Cejas",
+							"Pestañas"
+						],
+						"explanation": "Todos son pelos que salen en la cara."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Casas de animales",
+						"mechanic": "places where animals live",
+						"words": [
+							"Nido",
+							"Telaraña",
+							"Hormiguero",
+							"Pecera"
+						],
+						"explanation": "Ahí viven los pájaros, las arañas, las hormigas y los peces."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Las estaciones del año",
+						"mechanic": "the four seasons",
+						"words": [
+							"Primavera",
+							"Verano",
+							"Otoño",
+							"Invierno"
+						],
+						"explanation": "Cada año pasan las cuatro, una después de otra."
+					}
+				],
+				"misdirections": [],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.96,
+					"editorialNotes": "Cuatro mundos separados: comida, cara, animales y el año. Ninguna palabra cabe en otro grupo y no hay grupos falsos. Solo se repiten dos palabras de juegos anteriores: Gelatina y Pecera. «Cejas» y «Pestañas» van en plural porque así se dicen siempre."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:288:1",
+			"board": [
+				"Cereal",
+				"Pestañas",
+				"Barba",
+				"Otoño",
+				"Verano",
+				"Yogur",
+				"Bigote",
+				"Gelatina",
+				"Pecera",
+				"Hormiguero",
+				"Cejas",
+				"Invierno",
+				"Sopa",
+				"Telaraña",
+				"Primavera",
+				"Nido"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1224,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 779
+				},
+				"costUsd": 0.031131,
+				"latencyMs": 9790,
+				"requestId": "baa2c8eb-dca7-4736-9102-deb41b39838e",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"OTOÑO",
+							"VERANO",
+							"INVIERNO",
+							"PRIMAVERA"
+						],
+						"category": "Estaciones del año",
+						"explanation": "Son las cuatro estaciones del año; el conjunto es cerrado y está completo.",
+						"confidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"PESTAÑAS",
+							"BARBA",
+							"BIGOTE",
+							"CEJAS"
+						],
+						"category": "Vello de la cara",
+						"explanation": "Los cuatro son pelo que crece en el rostro.",
+						"confidence": 0.99,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"PECERA",
+							"HORMIGUERO",
+							"TELARAÑA",
+							"NIDO"
+						],
+						"category": "Lugares donde viven animales",
+						"explanation": "Cada uno es la morada de un animal: peces, hormigas, araña y aves.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"CEREAL",
+							"YOGUR",
+							"GELATINA",
+							"SOPA"
+						],
+						"category": "Alimentos que se comen con cuchara",
+						"explanation": "Los cuatro se comen habitualmente con cuchara.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.98,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"PECERA",
+							"HORMIGUERO",
+							"TELARAÑA"
+						],
+						"apparentCategory": "Palabras derivadas del nombre de un animal (pez, hormiga, araña)",
+						"whyRejected": "Solo hay tres; NIDO no contiene ni deriva del nombre de un animal, pero sí encaja en la regla más amplia de moradas de animales."
+					},
+					{
+						"words": [
+							"PESTAÑAS",
+							"OTOÑO",
+							"TELARAÑA"
+						],
+						"apparentCategory": "Palabras con Ñ",
+						"whyRejected": "Solo hay tres entradas con Ñ y cada una tiene un grupo semántico claro."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Tablero muy directo, con cuatro campos semánticos separados y casi sin cruces. TELARAÑA es estrictamente una trampa y PECERA un recipiente artificial, por lo que «casas de animales» conviene formularse de manera amplia. El grupo de la cuchara es el único que exige inferir la regla."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "purple",
+						"category": "Las estaciones del año",
+						"solverCategory": "Estaciones del año",
+						"solverConfidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Pelos en la cara",
+						"solverCategory": "Vello de la cara",
+						"solverConfidence": 0.99,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Casas de animales",
+						"solverCategory": "Lugares donde viven animales",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Se comen con cuchara",
+						"solverCategory": "Alimentos que se comen con cuchara",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.98,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "264d721de948f1fe5748e91660129df85db68ea5033023bb76cf7d86fc5b336d",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 661,
+					"cacheReadInputTokens": 2311,
+					"cacheCreationInputTokens": 3503
+				},
+				"costUsd": 0.041714,
+				"latencyMs": 6900,
+				"requestId": "733e33c4-4ae2-4574-a8cf-c1b5f5db2431",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"unfamiliarEntries": [],
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 95,
+					"solutionUniqueness": 99,
+					"misdirectionQuality": 98,
+					"categoryOriginality": 82,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 94
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups. The worlds stay apart, each rule is one a child can say, and no entry fits a second group. \"Pelos en la cara\" and \"Casas de animales\" are fun and concrete. \"Hormiguero\" is the longest and least frequent word, but children see and name anthills in the schoolyard and the park, so it stays. \"Telaraña\" and \"Pecera\" are everyday words, and children readily accept both as animal homes. \"Las estaciones del año\" is the most school-like group and is no harder than the others. That is fine for this level, though \"Casas de animales\" could be purple if you want a slightly better progression. No replacements needed."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 95,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 98,
+					"categoryOriginality": 82,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 94
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 95.1,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 3951,
+				"cacheReadInputTokens": 7429,
+				"cacheCreationInputTokens": 8872
+			},
+			"costUsd": 0.151506,
+			"latencyMs": 33393
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v1",
+					"promptSha256": "cde04c303c648b51fc04860e10970274e6e4e215e3e822cd5d5def89176e20f5",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1125,
+						"cacheReadInputTokens": 1716,
+						"cacheCreationInputTokens": 996
+					},
+					"costUsd": 0.030819,
+					"latencyMs": 12082,
+					"requestId": "aacd7ae7-c364-4118-b104-0fde8f4a1f89",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Están muy ricos y no necesitas tenedor ni cuchillo."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Cuando dibujas a un señor, se los pones con rayitas."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Acércate sin hacer ruido y mira quién está ahí."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "¿Toca ponerte suéter o traje de baño?"
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1125,
+			"cacheReadInputTokens": 1716,
+			"cacheCreationInputTokens": 996
+		},
+		"costUsd": 0.030819,
+		"latencyMs": 12082
+	}
+}

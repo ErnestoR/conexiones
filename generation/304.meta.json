@@ -1,0 +1,529 @@
+{
+	"id": 304,
+	"createdAt": "2026-12-29T23:05:19.918Z",
+	"runId": "2026-12-29T23-04-28Z-dy4q",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v1",
+			"clues": "v1"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "ca167a75da7ecf6bf804396307cc99f3069f469b3b903c00112f6ad4613b96a5"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 15,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 15,
+				"categoryOriginality": 5,
+				"difficultyProgression": 5,
+				"vocabularyAccessibility": 40
+			},
+			"misdirection": {
+				"nearMiss": 0,
+				"falseGroup": 0,
+				"ambiguous": 0,
+				"reinterpretation": 0,
+				"crossGroup": 0
+			},
+			"acceptance": {
+				"minTotal": 80,
+				"minPerDimension": {
+					"linguisticValidity": 70,
+					"solutionUniqueness": 70,
+					"misdirectionQuality": 60,
+					"vocabularyAccessibility": 85
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"expectedMiss": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"audience": "kids"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 93,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 5699,
+			"cacheReadInputTokens": 0,
+			"cacheCreationInputTokens": 19237
+		},
+		"costUsd": 0.267908,
+		"latencyMs": 51702
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-29T23:04:28.158Z",
+			"finishedAt": "2026-12-29T23:05:12.404Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "79d02be3c92426322744e8df109b2a6ae80f59fcdea3341a14060ab72167b3b1",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2677,
+					"cacheReadInputTokens": 0,
+					"cacheCreationInputTokens": 7211
+				},
+				"costUsd": 0.111236,
+				"latencyMs": 24736,
+				"requestId": "60c741e9-85bb-4c0f-a4b9-88c1d654b12c",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Nadar",
+					"Ventana",
+					"Cena",
+					"Futbol",
+					"Espejo",
+					"Flotar",
+					"Escondidas",
+					"Lunch",
+					"Salpicar",
+					"Pecera",
+					"Comida",
+					"Las traes",
+					"Foco",
+					"Desayuno",
+					"Carreritas",
+					"Bañarse"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Lo que haces en el agua",
+						"mechanic": "simple actions in one place",
+						"words": [
+							"Nadar",
+							"Flotar",
+							"Salpicar",
+							"Bañarse"
+						],
+						"explanation": "Todo esto lo haces en el agua, ¡y acabas mojado!"
+					},
+					{
+						"difficulty": "green",
+						"category": "Horas de comer",
+						"mechanic": "meals of the day",
+						"words": [
+							"Desayuno",
+							"Lunch",
+							"Comida",
+							"Cena"
+						],
+						"explanation": "En cada uno de estos momentos del día te toca comer."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Juegos para correr",
+						"mechanic": "running games",
+						"words": [
+							"Las traes",
+							"Escondidas",
+							"Carreritas",
+							"Futbol"
+						],
+						"explanation": "En estos juegos corres mucho con tus amigos."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Tienen vidrio",
+						"mechanic": "shared material",
+						"words": [
+							"Ventana",
+							"Espejo",
+							"Foco",
+							"Pecera"
+						],
+						"explanation": "Todas estas cosas tienen vidrio, por eso las tocas con cuidado."
+					}
+				],
+				"misdirections": [],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.95,
+					"editorialNotes": "Los cuatro mundos quedan separados: acciones en el agua, comidas del día, juegos para correr y cosas con vidrio. «Lunch» es lo que los niños en México comen en el recreo, distinto de la «Comida» de la tarde. «Pecera» lleva agua, pero no es una acción, así que solo cabe en el grupo del vidrio. Ninguna palabra se repite de la lista de palabras ya usadas."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:284:1",
+			"board": [
+				"Las traes",
+				"Foco",
+				"Carreritas",
+				"Comida",
+				"Cena",
+				"Nadar",
+				"Flotar",
+				"Pecera",
+				"Escondidas",
+				"Bañarse",
+				"Salpicar",
+				"Desayuno",
+				"Lunch",
+				"Ventana",
+				"Futbol",
+				"Espejo"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1499,
+					"cacheReadInputTokens": 0,
+					"cacheCreationInputTokens": 2835
+				},
+				"costUsd": 0.052668,
+				"latencyMs": 11656,
+				"requestId": "d61a4b9a-d493-443d-b818-2ac615b5888f",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"COMIDA",
+							"CENA",
+							"DESAYUNO",
+							"LUNCH"
+						],
+						"category": "Comidas del día",
+						"explanation": "Cada entrada nombra un tiempo de comida de la jornada; en México, LUNCH es el refrigerio de media mañana o el almuerzo.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"LAS TRAES",
+							"CARRERITAS",
+							"ESCONDIDAS",
+							"FUTBOL"
+						],
+						"category": "Juegos del recreo",
+						"explanation": "Todos son juegos que los niños juegan en el patio: 'jugar a las traes', 'a las carreritas', 'a las escondidas', 'futbol'.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"NADAR",
+							"FLOTAR",
+							"BAÑARSE",
+							"SALPICAR"
+						],
+						"category": "Cosas que se hacen en el agua (o en la alberca)",
+						"explanation": "Los cuatro son verbos de acciones que se realizan en el agua.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"FOCO",
+							"PECERA",
+							"VENTANA",
+							"ESPEJO"
+						],
+						"category": "Cosas hechas de vidrio",
+						"explanation": "Los cuatro son objetos que tradicionalmente están hechos de vidrio o lo tienen como parte principal.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"PECERA",
+							"NADAR",
+							"FLOTAR",
+							"SALPICAR"
+						],
+						"apparentCategory": "Relacionado con el agua o los peces",
+						"whyRejected": "PECERA es un objeto, no una acción; BAÑARSE completa el grupo de verbos y PECERA hace falta en el grupo de vidrio."
+					},
+					{
+						"words": [
+							"ESPEJO",
+							"VENTANA",
+							"FOCO",
+							"BAÑARSE"
+						],
+						"apparentCategory": "Cosas del baño o de la casa",
+						"whyRejected": "BAÑARSE es un verbo y no un objeto; los otros tres comparten con PECERA la regla más precisa del vidrio."
+					},
+					{
+						"words": [
+							"NADAR",
+							"FUTBOL",
+							"CARRERITAS"
+						],
+						"apparentCategory": "Deportes",
+						"whyRejected": "Solo hay tres candidatos, CARRERITAS es un juego infantil y NADAR es un verbo, no el nombre del deporte."
+					}
+				],
+				"obscureWords": [
+					{
+						"word": "LAS TRAES",
+						"reason": "Muy conocido en México, pero fuera de ahí el juego tiene otros nombres (la mancha, la lleva, la roña)."
+					},
+					{
+						"word": "FOCO",
+						"reason": "Natural en México y varios países, aunque en otros se dice bombillo, bombilla, ampolleta o lamparita."
+					}
+				],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Tablero limpio y de solución única; los cuatro grupos son semánticos directos, así que resulta fácil y carece de una categoría claramente morada. LUNCH es un anglicismo de uso corriente en México. LAS TRAES conserva el artículo, a diferencia de CARRERITAS y ESCONDIDAS, sin afectar la regla. Hoy algunas peceras y focos son de acrílico o plástico, pero la categoría de vidrio sigue siendo defendible."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "green",
+						"category": "Horas de comer",
+						"solverCategory": "Comidas del día",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Juegos para correr",
+						"solverCategory": "Juegos del recreo",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Lo que haces en el agua",
+						"solverCategory": "Cosas que se hacen en el agua (o en la alberca)",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Tienen vidrio",
+						"solverCategory": "Cosas hechas de vidrio",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "obscure-word",
+						"difficulty": "blue",
+						"words": [
+							"LAS TRAES"
+						],
+						"reason": "Muy conocido en México, pero fuera de ahí el juego tiene otros nombres (la mancha, la lleva, la roña)."
+					},
+					{
+						"kind": "obscure-word",
+						"difficulty": "purple",
+						"words": [
+							"FOCO"
+						],
+						"reason": "Natural en México y varios países, aunque en otros se dice bombillo, bombilla, ampolleta o lamparita."
+					}
+				],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "264d721de948f1fe5748e91660129df85db68ea5033023bb76cf7d86fc5b336d",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 772,
+					"cacheReadInputTokens": 0,
+					"cacheCreationInputTokens": 6465
+				},
+				"costUsd": 0.067168,
+				"latencyMs": 7797,
+				"requestId": "1e7334e8-9a61-48ee-93a0-0b8bcdc09786",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"unfamiliarEntries": [],
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 94,
+					"solutionUniqueness": 97,
+					"misdirectionQuality": 88,
+					"categoryOriginality": 82,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 93
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups. The words are ones that children in Mexico say themselves, including «Las traes», «Carreritas», «Lunch» and «Foco», and «Salpicar» and «Flotar» are everyday words at the pool or in the bath. The four worlds stay apart, and the blind solver found every group. The only small pull is «Pecera» toward the water group, but it is a thing and not an action, so it is a fair surprise. Optional polish: «Foco» is the least firm entry in «Tienen vidrio», because many bulbs today are plastic. If you ever revise the group, a plainer glass object would be safer, but it does not need to change now."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 94,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 88,
+					"categoryOriginality": 82,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 93
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 93,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 4948,
+				"cacheReadInputTokens": 0,
+				"cacheCreationInputTokens": 16511
+			},
+			"costUsd": 0.231072,
+			"latencyMs": 44189
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v1",
+					"promptSha256": "cde04c303c648b51fc04860e10970274e6e4e215e3e822cd5d5def89176e20f5",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 751,
+						"cacheReadInputTokens": 0,
+						"cacheCreationInputTokens": 2726
+					},
+					"costUsd": 0.036836,
+					"latencyMs": 7513,
+					"requestId": "87f8736d-5feb-47f1-960a-d6f4d5269be3",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Cuando terminas, necesitas una toalla."
+					},
+					{
+						"difficulty": "green",
+						"clue": "¿En qué momentos del día te ruge la panza?"
+					},
+					{
+						"difficulty": "blue",
+						"clue": "En el recreo te hacen sudar y reír con tus amigos."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Con un golpe fuerte se rompen en pedacitos."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 751,
+			"cacheReadInputTokens": 0,
+			"cacheCreationInputTokens": 2726
+		},
+		"costUsd": 0.036836,
+		"latencyMs": 7513
+	}
+}

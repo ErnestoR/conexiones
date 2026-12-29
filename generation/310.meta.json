@@ -1,0 +1,498 @@
+{
+	"id": 310,
+	"createdAt": "2026-12-29T23:07:44.317Z",
+	"runId": "2026-12-29T23-06-53Z-fsds",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v1",
+			"clues": "v1"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "ca167a75da7ecf6bf804396307cc99f3069f469b3b903c00112f6ad4613b96a5"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 15,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 15,
+				"categoryOriginality": 5,
+				"difficultyProgression": 5,
+				"vocabularyAccessibility": 40
+			},
+			"misdirection": {
+				"nearMiss": 0,
+				"falseGroup": 0,
+				"ambiguous": 0,
+				"reinterpretation": 0,
+				"crossGroup": 0
+			},
+			"acceptance": {
+				"minTotal": 80,
+				"minPerDimension": {
+					"linguisticValidity": 70,
+					"solutionUniqueness": 70,
+					"misdirectionQuality": 60,
+					"vocabularyAccessibility": 85
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"expectedMiss": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"audience": "kids"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 93.8,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 5871,
+			"cacheReadInputTokens": 9145,
+			"cacheCreationInputTokens": 9876
+		},
+		"costUsd": 0.198289,
+		"latencyMs": 50989
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-29T23:06:53.278Z",
+			"finishedAt": "2026-12-29T23:07:36.450Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "79d02be3c92426322744e8df109b2a6ae80f59fcdea3341a14060ab72167b3b1",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 3053,
+					"cacheReadInputTokens": 3064,
+					"cacheCreationInputTokens": 4570
+				},
+				"costUsd": 0.098241,
+				"latencyMs": 25734,
+				"requestId": "4351b029-0d24-4d67-be26-e1ccb2ff9502",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Silla",
+					"Rana",
+					"Inglés",
+					"Bailar",
+					"Cactus",
+					"Gatear",
+					"Mesa",
+					"Español",
+					"Rodar",
+					"Matemáticas",
+					"Pasto",
+					"Sillón",
+					"Cocodrilo",
+					"Cama",
+					"Ciencias",
+					"Trepar"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Muebles de tu casa",
+						"mechanic": "Simple category: furniture",
+						"words": [
+							"Silla",
+							"Mesa",
+							"Cama",
+							"Sillón"
+						],
+						"explanation": "Son muebles que usas en casa todos los días."
+					},
+					{
+						"difficulty": "green",
+						"category": "Clases de la escuela",
+						"mechanic": "Simple category: school subjects",
+						"words": [
+							"Matemáticas",
+							"Español",
+							"Inglés",
+							"Ciencias"
+						],
+						"explanation": "Son clases donde aprendes cosas nuevas con tus maestros."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Mueves todo el cuerpo",
+						"mechanic": "Actions: whole-body movements",
+						"words": [
+							"Gatear",
+							"Rodar",
+							"Trepar",
+							"Bailar"
+						],
+						"explanation": "Cuando haces esto, ¡se mueve todo tu cuerpo!"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Animales y plantas verdes",
+						"mechanic": "Shared visible trait: green living things",
+						"words": [
+							"Rana",
+							"Cocodrilo",
+							"Cactus",
+							"Pasto"
+						],
+						"explanation": "Son animales y plantas de color verde."
+					}
+				],
+				"misdirections": [],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "Cuatro mundos separados: muebles, clases, movimientos y seres vivos verdes. Solo se repiten tres palabras de puzzles anteriores: Cama, Rana y Pasto. El grupo morado pide pensar un poco más porque junta animales y plantas por su color. No hay pistas falsas a propósito."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:291:1",
+			"board": [
+				"Silla",
+				"Cactus",
+				"Trepar",
+				"Cocodrilo",
+				"Mesa",
+				"Pasto",
+				"Inglés",
+				"Español",
+				"Gatear",
+				"Matemáticas",
+				"Rodar",
+				"Cama",
+				"Rana",
+				"Sillón",
+				"Ciencias",
+				"Bailar"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1179,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 775
+				},
+				"costUsd": 0.030199,
+				"latencyMs": 9079,
+				"requestId": "0df6ba60-48bc-480f-8ce7-8779117f2f8c",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"SILLA",
+							"MESA",
+							"CAMA",
+							"SILLÓN"
+						],
+						"category": "Muebles",
+						"explanation": "Los cuatro son muebles comunes de una casa.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"INGLÉS",
+							"ESPAÑOL",
+							"MATEMÁTICAS",
+							"CIENCIAS"
+						],
+						"category": "Materias escolares",
+						"explanation": "Las cuatro son asignaturas habituales de la escuela.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"CACTUS",
+							"COCODRILO",
+							"PASTO",
+							"RANA"
+						],
+						"category": "Cosas típicamente verdes",
+						"explanation": "Plantas y animales que se asocian con el color verde.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "purple"
+					},
+					{
+						"words": [
+							"TREPAR",
+							"GATEAR",
+							"RODAR",
+							"BAILAR"
+						],
+						"category": "Formas de moverse",
+						"explanation": "Verbos en infinitivo que nombran movimientos o acciones corporales.",
+						"confidence": 0.94,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.96,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"COCODRILO",
+							"RANA"
+						],
+						"apparentCategory": "Animales",
+						"whyRejected": "Solo hay dos animales en el tablero; ambos encajan con CACTUS y PASTO por el color verde."
+					},
+					{
+						"words": [
+							"CACTUS",
+							"PASTO"
+						],
+						"apparentCategory": "Plantas",
+						"whyRejected": "Solo hay dos plantas; no se llega a cuatro."
+					},
+					{
+						"words": [
+							"INGLÉS",
+							"ESPAÑOL"
+						],
+						"apparentCategory": "Idiomas o gentilicios",
+						"whyRejected": "Solo hay dos; se completan con MATEMÁTICAS y CIENCIAS como materias escolares."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Tablero muy directo, con categorías semánticas y casi sin pistas falsas. BAILAR es el verbo menos preciso del grupo de movimiento, pues no implica necesariamente desplazarse; conviene una categoría amplia como \"formas de moverse\". SILLA y SILLÓN comparten raíz, lo que facilita el grupo de muebles."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Muebles de tu casa",
+						"solverCategory": "Muebles",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Clases de la escuela",
+						"solverCategory": "Materias escolares",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Animales y plantas verdes",
+						"solverCategory": "Cosas típicamente verdes",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "purple"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Mueves todo el cuerpo",
+						"solverCategory": "Formas de moverse",
+						"solverConfidence": 0.94,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.96,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "264d721de948f1fe5748e91660129df85db68ea5033023bb76cf7d86fc5b336d",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 911,
+					"cacheReadInputTokens": 2311,
+					"cacheCreationInputTokens": 3527
+				},
+				"costUsd": 0.046906,
+				"latencyMs": 8310,
+				"requestId": "6a858250-b390-455d-b85f-1eabaa2ebf2b",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"unfamiliarEntries": [],
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 94,
+					"solutionUniqueness": 98,
+					"misdirectionQuality": 97,
+					"categoryOriginality": 77,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 92
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups. The words are everyday ones for children in Mexico, the four worlds stay apart, and no entry fits a second group. The purple group is the best one: \"Rana\", \"Cocodrilo\", \"Cactus\" and \"Pasto\" share a color that children can picture, and joining animals with plants asks for just a little more thought. \"Rodar\" and \"Trepar\" are the least frequent words, but children use them at play (\"rodar en el pasto\", \"treparse a un árbol\"), so they can stay. Optional polish: \"Silla\" and \"Sillón\" look and sound alike; they are different pieces of furniture, so this is not an error, but \"Ropero\" would not be a plainer replacement, so leave them. The furniture and school groups are plain but fine for this level."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 94,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 97,
+					"categoryOriginality": 77,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 92
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 93.8,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 5143,
+				"cacheReadInputTokens": 7429,
+				"cacheCreationInputTokens": 8872
+			},
+			"costUsd": 0.175346,
+			"latencyMs": 43123
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v1",
+					"promptSha256": "cde04c303c648b51fc04860e10970274e6e4e215e3e822cd5d5def89176e20f5",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 728,
+						"cacheReadInputTokens": 1716,
+						"cacheCreationInputTokens": 1004
+					},
+					"costUsd": 0.022943,
+					"latencyMs": 7866,
+					"requestId": "663f81ac-b275-4f2c-98f5-a1ee3071e3f8",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Búscalos en la sala, el comedor o la recámara."
+					},
+					{
+						"difficulty": "green",
+						"clue": "¿Qué cuadernos llevas en la mochila?"
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Si lo haces mucho rato, te cansas y sudas."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Se pintan con el mismo crayón que las hojas de un árbol."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 728,
+			"cacheReadInputTokens": 1716,
+			"cacheCreationInputTokens": 1004
+		},
+		"costUsd": 0.022943,
+		"latencyMs": 7866
+	}
+}
