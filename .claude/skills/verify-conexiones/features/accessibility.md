@@ -1,0 +1,33 @@
+# Keyboard and screen readers
+
+The same page for everybody, playable without a mouse and without seeing it. The aim is WCAG 2.2 AA. Why it works as it does: [record 19](../../../../docs/adr/0019-the-board-is-buttons-and-no-press-drops-the-focus.md).
+
+## Sub-features
+
+- **Keys.** The arrows move around the board without going past its edges, and down from the last row to `Enviar`, once four tiles are selected, or else to `Pista`. Left and right go along the buttons, and up goes back to the board. `Space` or `Enter` presses. `Tab` stops at every tile and button that can be pressed. An arrow with `Alt`, `Ctrl`, `Cmd` or `Shift` belongs to the browser.
+- **Skipping.** The first stop of every page is `Saltar al contenido`, out of sight until it has the focus. It leads to the first tile or, without a board, to the heading.
+- **Dialogs.** The tutorial with the rules, and the end screen, are modal `<dialog>`s. `Escape` closes them. The focus goes back to `¿Cómo se juega?`, to the heading after a tutorial that opened by itself, or to `Ver resultado`. An end screen that comes due while the tutorial is open waits for it to close.
+- **Where the focus stays.** On the button that was pressed, after a guess, a group, a tip or a shuffle; on `Enviar` through a loss until the end screen opens. A tile that goes away with the focus on it, which happens with a screen reader, passes it to the tile that takes its place.
+- **From page to page.** To the heading of what opened, and on the way back to the link that led there. A link of the top bar keeps it, and the title of the new page is read out.
+- **What is read out.** One hidden `status` in the game says each result once: `¡Casi! Errores restantes: 3.`, `No es un grupo. Errores restantes: 2.`, `Grupo resuelto: <categoría>. <las cuatro>.`, `Ya lo intentaste.`, `Tablero mezclado.`, `Solo puedes elegir cuatro.`, `Fin de la partida: …`. The tips are read by their own list. Toasts over the page are `aria-hidden`.
+- **The ring.** 3 px, 2 px away from what it marks, blue in light and sky blue in dark mode. Only for the keyboard; a heading that takes the focus has none.
+- **The rule in the help.** `Con el teclado: …` is the last of the written rules, only on a device with a mouse or a trackpad (`any-pointer: fine`).
+
+## How to get to it (user POV)
+
+Press `Tab` on any page.
+
+## Driving it with Playwright
+
+`pnpm smoke a11y`, on a build with invented puzzles (`openKidsSite`), so its failures and screenshots spoil nothing.
+
+- `arrowTo(page, name)` and `arrowToButton(page, /^Enviar$/)` press only arrows; `pickByKeyboard` selects four and goes down to `Enviar`. `untilFocusOn(locator, when)` waits for the focus.
+- `recordHeard`, an init script, collects what appears in the live regions that a screen reader can reach: not hidden, not inert, not behind a modal dialog. `expectHeard(page, texts, when)` wants exactly those texts, each once.
+- `mainScreens` is the list of screens that `focusRingJourney` and `axeJourney` go through, at 320 px in light and 1280 px in dark mode. Add a new screen there.
+- For a second opinion, run the same journeys in WebKit from a throwaway copy: `Alt+Tab` instead of `Tab`, because Safari's `Tab` skips buttons and links by default, and no clipboard permissions.
+
+## Gotchas
+
+- axe reports some things as `incomplete`, which the journey ignores: the name of a glyph, and the contrast under the mark of a tip. `contrast.test.ts` and the names in the tests cover those.
+- Under reduced motion the winning guess opens the end screen at once, so the last group is not read out by itself: the title of the dialog is.
+- No test runs a real screen reader. What VoiceOver, TalkBack or NVDA make of it has to be heard.
