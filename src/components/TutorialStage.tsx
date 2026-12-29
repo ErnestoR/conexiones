@@ -9,6 +9,7 @@ import { DEMOS, type Demo, demoFor } from "~/data/demos";
 import {
 	FIRST_DATE,
 	isKids,
+	PUZZLE_TYPES,
 	type Puzzle,
 	type PuzzleType,
 	pictogramLabels,
@@ -26,14 +27,11 @@ import { ResultsCalendar } from "./ResultsCalendar";
 import { TipList } from "./TipList";
 import { Toast } from "./Toast";
 
-/** Smaller than this, nothing can be read: the tutorial scrolls instead. */
-const MIN_SCALE = 0.5;
-
 /**
  * Shrinks what it holds, as a picture of the game, until all of it is in sight.
- * What it holds gets wider to make up for it, so its lines can break elsewhere:
- * while the room stays the same it only ever shrinks, or it could go back and
- * forth between two sizes.
+ * What it holds gets wider to make up for it, so its lines break elsewhere and
+ * it has to be measured again. It only ever shrinks while the room stays the
+ * same, or it could go back and forth between two sizes.
  */
 function Fit({ children }: { children: ReactNode }) {
 	const room = useRef<HTMLDivElement>(null);
@@ -42,12 +40,16 @@ function Fit({ children }: { children: ReactNode }) {
 	const resize = useCallback(() => {
 		if (!room.current || !content.current) return;
 		const { clientWidth: width, clientHeight: height } = room.current;
-		const { style, offsetHeight } = content.current;
+		const { style } = content.current;
 		const same = last.current.width === width && last.current.height === height;
-		const most = same ? last.current.scale : 1;
-		const scale = Math.max(MIN_SCALE, Math.min(most, height / offsetHeight));
+		let scale = same ? last.current.scale : 1;
+		for (let tries = 0; tries < 9; tries++) {
+			style.width = `${100 / scale}%`;
+			const fitting = height / content.current.offsetHeight;
+			if (fitting >= scale) break;
+			scale = fitting;
+		}
 		last.current = { width, height, scale };
-		style.width = `${100 / scale}%`;
 		style.transform = `scale(${scale})`;
 	}, []);
 	useLayoutEffect(resize);
@@ -64,6 +66,9 @@ function Fit({ children }: { children: ReactNode }) {
 		</div>
 	);
 }
+
+/** In a small room the tiles and the bars are lower, so that the words in them can be larger. */
+const LOW_TILES = "short:[&_.h-16]:h-11";
 
 /** The board that plays by itself, with the game's own pieces. */
 function DemoBoard({
@@ -86,7 +91,7 @@ function DemoBoard({
 			}))
 		: frame.solved;
 	return (
-		<div className="relative flex flex-col gap-4">
+		<div className={`short:gap-2 relative flex flex-col gap-4 ${LOW_TILES}`}>
 			<Board
 				bouncing={frame.bouncing}
 				disabled={false}
@@ -116,26 +121,26 @@ function DemoBoard({
 						pressed={frame.pressed === "submit"}
 					/>
 				</div>
-				{/* Room for the tip of the moment, so that the board keeps its size. */}
-				<div className="flow-root min-h-[3.875rem]">
+				{/* Room for the tip of the moment, so that the board keeps its size, and for `¡Casi!`, which would cover a group on the board. */}
+				<div className="relative flow-root min-h-[3.875rem]">
 					<TipList puzzle={demo.puzzle} tips={tips.slice(-1)} />
+					<Toast
+						message={frame.oneAway ? "¡Casi!" : null}
+						place="absolute top-4"
+					/>
 				</div>
 			</div>
-			<Toast
-				message={frame.oneAway ? "¡Casi!" : null}
-				place="absolute top-3.5 sm:top-5.5"
-			/>
 		</div>
 	);
 }
 
 /** The calendar's invented month: today is the 17th. */
 const TODAY = dayOf(FIRST_DATE) + 16;
-const DAILY: readonly PuzzleType[] = ["easy", "medium", "pictogram"];
 /** The results of its days until today, by type: won, lost, still being played or not played. */
-const RESULTS: Partial<Record<PuzzleType, string>> = {
+const RESULTS: Record<PuzzleType, string> = {
 	easy: "wwwlww-wwwwwlwww-",
 	medium: "wlww-w-wwlww-wwp-",
+	hard: "lw-w-w-lw-wwlw---",
 	pictogram: "ww-lww-wwwwlwww--",
 };
 const PROGRESS: Record<string, Progress> = {
@@ -147,25 +152,17 @@ const PROGRESS: Record<string, Progress> = {
 /** An invented month of puzzles, with the results of somebody who plays most days. */
 function demoMonth({ puzzle }: Demo) {
 	const progress = new Map<number, Progress>();
-	const puzzles = (isKids(puzzle) ? DAILY.slice(0, 1) : DAILY).flatMap(
-		(type, place) =>
-			Array.from({ length: 31 }, (_, i): Puzzle => {
-				const id = place * 31 + i + 1;
-				progress.set(id, PROGRESS[RESULTS[type]?.[i] ?? ""] ?? "none");
-				const date = dateOf(dayOf(FIRST_DATE) + i);
-				// The calendar tells a type by these two, and reads nothing else.
-				const difficulty = type === "easy" ? "easy" : "medium";
-				return type === "pictogram"
-					? { ...DEMOS.ordinary.pictogram.puzzle, id, date }
-					: {
-							...puzzle,
-							tiles: "text",
-							labels: undefined,
-							id,
-							date,
-							difficulty,
-						};
-			}),
+	const types: readonly PuzzleType[] = isKids(puzzle) ? ["easy"] : PUZZLE_TYPES;
+	const puzzles = types.flatMap((type, place) =>
+		Array.from({ length: 31 }, (_, i): Puzzle => {
+			const id = place * 31 + i + 1;
+			progress.set(id, PROGRESS[RESULTS[type][i] ?? ""] ?? "none");
+			const date = dateOf(dayOf(FIRST_DATE) + i);
+			// The calendar tells a type by these two, and reads nothing else.
+			return type === "pictogram"
+				? { ...DEMOS.ordinary.pictogram.puzzle, id, date }
+				: { ...DEMOS.ordinary.text.puzzle, id, date, difficulty: type };
+		}),
 	);
 	return {
 		puzzles,
@@ -196,13 +193,17 @@ function DemoCalendar({ demo }: { demo: Demo }) {
 	return (
 		<>
 			<MarkedHeader mark={kids ? MARK.days : MARK.archive} />
-			<ResultsCalendar
-				{...demoMonth(demo)}
-				kids={kids}
-				month={FIRST_DATE.slice(0, 7)}
-				onMonth={() => {}}
-				today={TODAY}
-			/>
+			{/* In a small room, only the weeks until today's, with larger numbers, so that they can be read. */}
+			<div className="short:[&_table_.text-xs]:text-base short:[&_tbody_tr:nth-child(n+4)]:hidden [&>section]:mb-0">
+				<ResultsCalendar
+					{...demoMonth(demo)}
+					kids={kids}
+					legend={false}
+					month={FIRST_DATE.slice(0, 7)}
+					onMonth={() => {}}
+					today={TODAY}
+				/>
+			</div>
 		</>
 	);
 }
@@ -216,18 +217,20 @@ function DemoKids({ demo }: { demo: Demo }) {
 			<p className="mt-6 mb-3 text-center text-lg font-bold">
 				Conexiones para niños
 			</p>
-			<Board
-				bouncing={[]}
-				disabled={false}
-				hinted={[]}
-				labels={pictogramLabels(puzzle)}
-				merging={null}
-				onToggle={() => {}}
-				selected={[]}
-				shaking={[]}
-				solved={[]}
-				words={puzzle.words}
-			/>
+			<div className={LOW_TILES}>
+				<Board
+					bouncing={[]}
+					disabled={false}
+					hinted={[]}
+					labels={pictogramLabels(puzzle)}
+					merging={null}
+					onToggle={() => {}}
+					selected={[]}
+					shaking={[]}
+					solved={[]}
+					words={puzzle.words}
+				/>
+			</div>
 		</>
 	);
 }
