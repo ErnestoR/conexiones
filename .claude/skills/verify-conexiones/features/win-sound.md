@@ -6,7 +6,7 @@ Solving the fourth group plays one short celebration: a party popper as the conf
 
 - Plays once per win, at the moment the confetti mounts. Silent on a loss, a wrong or repeated guess, `Mezclar`, tile taps, and when a finished puzzle is opened or reloaded.
 - `prefers-reduced-motion` removes the confetti, not the sound: it plays as the last bar appears.
-- The switch is named `Sonido al ganar` (`role="switch"`, `aria-checked`), on by default, saved as `conexiones:sound`. It is the last thing in the top bar of every page, in both sections, and in the top right corner of the end screen, which covers the bar; all show the same state, and there is one setting for both sections. Off shows a crossed-out speaker; the built page shows the speaker alone until it has read the setting.
+- The switch is named `Sonido al ganar` (`role="switch"`, `aria-checked`), on by default, saved as `conexiones:sound`. It is the last thing in the top bar of every page, in both sections, and in the top right corner of the end screen, which covers the bar; all show the same state, and there is one setting for both sections. Another open tab follows it without a reload. Off shows a crossed-out speaker; the built page shows the speaker alone until it has read the setting.
 - Turning it on plays the whole sound once as a sample. Turning it off silences one that is playing.
 - Where the browser has the Audio Session API (Safari 16.4 and later) the page asks for `ambient`: it mixes with music from other apps and follows the iPhone's silent switch.
 - Without audio, or when the browser refuses it, the game goes on with a clean console.

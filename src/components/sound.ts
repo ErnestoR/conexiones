@@ -17,6 +17,17 @@ export function isSoundOn(): boolean {
 	return on;
 }
 
+function tellListeners(): void {
+	for (const listener of listeners) listener();
+}
+
+// Another open tab has saved something, maybe this: read it again. There is no window while the site is built.
+if (typeof window !== "undefined")
+	window.addEventListener("storage", () => {
+		on = undefined;
+		tellListeners();
+	});
+
 function subscribe(listener: () => void): () => void {
 	listeners.add(listener);
 	return () => listeners.delete(listener);
@@ -45,7 +56,7 @@ export function stopWinSound(): void {
 export function toggleSound(): void {
 	on = !isSoundOn();
 	saveSoundOn(on);
-	for (const listener of listeners) listener();
+	tellListeners();
 	if (!on) {
 		stopWinSound();
 		return;

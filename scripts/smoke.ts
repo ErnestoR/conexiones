@@ -3667,6 +3667,22 @@ async function soundInBarJourney(browser: Browser) {
 	await page.reload();
 	await drawing(true, "after a reload with the sound on");
 	await expectSounds(page, 0, "a reload with the sound on");
+
+	// Another open tab follows without a reload: a win there stays quiet.
+	const tab = watched(await context.newPage());
+	await tab.goto(`${ORIGIN}${BASE}/rompecabezas/${puzzle.id}`);
+	await tab.getByLabel("Tablero").waitFor();
+	await soundSwitch(tab)
+		.and(tab.getByRole("switch", { checked: true }))
+		.waitFor();
+	await own.click();
+	await soundSwitch(tab)
+		.and(tab.getByRole("switch", { checked: false }))
+		.waitFor({ timeout: 5000 });
+	await solveAll(tab, puzzle);
+	await tab.getByRole("dialog").waitFor();
+	await sleep(400);
+	await expectSounds(tab, 0, "a win after another tab turned the sound off");
 	console.log(
 		`✔ the sound switch is in the top bar of every page (${urls.length}), one for both sections`,
 	);

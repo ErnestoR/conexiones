@@ -13,6 +13,8 @@ vi.mock("./winSound", () => ({
 }));
 
 const saved = new Map<string, string>();
+/** Per tab, in the order in which they were opened: what the browser calls when another tab saves something. */
+let onStorage: (() => void)[];
 
 /** The module as a page that has just loaded gets it: only what is saved is left. */
 function load() {
@@ -22,8 +24,12 @@ function load() {
 
 beforeEach(() => {
 	opened = [];
+	onStorage = [];
 	saved.clear();
 	vi.stubGlobal("window", {
+		addEventListener: (type: string, listener: () => void) => {
+			if (type === "storage") onStorage.push(listener);
+		},
 		localStorage: {
 			getItem: (key: string) => saved.get(key) ?? null,
 			setItem: (key: string, value: string) => saved.set(key, value),
@@ -51,8 +57,23 @@ describe("the sound setting", () => {
 		expect((await load()).isSoundOn()).toBe(true);
 	});
 
+	it("follows a change in another tab, without a reload", async () => {
+		const tab = await load();
+		const other = await load();
+		expect(other.isSoundOn()).toBe(true);
+		tab.toggleSound();
+		onStorage[1]?.();
+		expect(other.isSoundOn()).toBe(false);
+		other.toggleSound();
+		onStorage[0]?.();
+		expect(tab.isSoundOn()).toBe(true);
+		// Only the tab that was tapped plays the sample.
+		expect(opened).toEqual([["play"]]);
+	});
+
 	it("can be changed for as long as the page is open when nothing can be saved", async () => {
 		vi.stubGlobal("window", {
+			addEventListener: () => {},
 			get localStorage() {
 				throw new Error("denied");
 			},
