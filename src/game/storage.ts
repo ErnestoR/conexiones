@@ -71,12 +71,16 @@ function write(key: string, value: unknown): void {
 	}
 }
 
-/** Null also for a game from before the player erased their progress, which another tab can have saved in the same moment. */
+/**
+ * Null also for a game from before the player erased their progress, which
+ * another tab can have saved in the same moment. Without the count, lost or
+ * damaged, no game is from before.
+ */
 export function loadGame(puzzleId: number): SavedGame | null {
 	const saved = read(`puzzle:${puzzleId}`, savedGameSchema);
 	if (!saved) return null;
 	const { resets, ...game } = saved;
-	return resets === loadResets() ? game : null;
+	return resets >= loadResets() ? game : null;
 }
 
 export function loadStats(): Stats {

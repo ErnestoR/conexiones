@@ -7,7 +7,7 @@
 `Borrar progreso` deletes every game and the stats, of the ordinary game and of the kids section, and then adds one to a number on the device, `conexiones:resets`.
 
 - A game saves only while the number is the one that it opened with (`openProgress`, the only way to save progress).
-- Every saved game carries the number, and one with another number is not loaded.
+- Every saved game carries the number, and one with a lower number is not loaded. If the number on the device is lost or damaged it counts as zero, and every game loads.
 - The open puzzle starts again when the number changes, in every tab.
 - The kids section has no `Borrar progreso`. In the ordinary menu it asks first, and the question names the kids section too.
 

@@ -349,6 +349,23 @@ describe("erasing the progress", () => {
 		expect(loadGame(3)).toEqual(game);
 	});
 
+	it.each([null, "", "null", "NaN", "-1", "1.5", '"2"', "{", "[2]", "true"])(
+		"costs no game when its count is lost or damaged: %j",
+		(count) => {
+			eraseProgress(1);
+			eraseProgress(2);
+			openProgress().saveGame(3, game);
+			if (count === null) device.removeItem("conexiones:resets");
+			else device.setItem("conexiones:resets", count);
+			expect(loadGame(3)).toEqual(game);
+			// Opening the puzzle saves it again.
+			openProgress().saveGame(3, game);
+			expect(loadGame(3)).toEqual(game);
+			eraseProgress(loadResets() + 1);
+			expect(loadGame(3)).toBeNull();
+		},
+	);
+
 	it("works on a device with no room left, where the games made way for it", () => {
 		const before = openProgress();
 		before.saveGame(3, game);
