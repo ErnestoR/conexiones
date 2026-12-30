@@ -32,4 +32,4 @@ paths:
 - Repeats and rejected ideas count apart for kids puzzles and ordinary ones, and only new candidates are checked.
 - What is known about a run (attempts, scores, cost) goes to `generation/`, never into the puzzle file. Paths in it start at the repo root (`repoPath`) and errors say `~` for the home folder (`describeError`).
 - `ANTHROPIC_API_KEY` comes from the shell or a gitignored `.env`.
-- Tests never call a model. Run `pnpm -C tools/puzzle-pipeline check`; the root's `pnpm check` does not cover this package, but the check at the end of a chat does when it changed.
+- Tests never call a model. Run `pnpm -C tools/puzzle-pipeline check`; the root's `pnpm check` does not cover this package, and the check at the end of a chat runs it only for changes that are not committed yet.
