@@ -1,7 +1,9 @@
 // Builds the pictogram font: the glyphs of every pictogram puzzle in puzzles/
 // and of the tutorial's boards (src/data/demos.ts), cut out of Noto Emoji (SIL OFL 1.1, from
-// @fontsource-variable/noto-emoji) into one small woff2 per source file, plus
-// the @font-face rules that load them. Writes src/assets/pictograms/, which is
+// @fontsource-variable/noto-emoji) into small woff2 files, plus the @font-face
+// rules that load them. Each source file gives one a month, with the glyphs that
+// this month shows first: a new month adds files and leaves the others as they
+// are, so nobody downloads them again. Writes src/assets/pictograms/, which is
 // gitignored: `pnpm dev` and `pnpm build` run this first. By hand:
 //   node scripts/build-pictogram-font.ts
 import {
@@ -18,6 +20,7 @@ import subsetFont from "subset-font";
 import { DEMOS } from "../src/data/demos.ts";
 import { stripVariationSelectors } from "../src/data/pictograms.ts";
 import { puzzleSchema } from "../src/data/puzzleFile.ts";
+import { type Month, monthOf } from "../src/game/calendar.ts";
 import { PUZZLES_DIR, puzzleFileNames } from "./puzzle-files.ts";
 
 /** Family name the app's `font-emoji` utility asks for (see src/styles.css). */
@@ -28,23 +31,26 @@ const WEIGHT = 600;
 const root = join(import.meta.dirname, "..");
 const outDir = join(root, "src", "assets", "pictograms");
 
-/** Code point -> glyph, over every pictogram puzzle and demo. */
-const glyphs = new Map<number, string>();
+/** Every code point that a pictogram puzzle or a demo shows, and the first month that does. */
+const firstMonth = new Map<number, Month>();
 const puzzles = [
 	...puzzleFileNames().map((name) =>
 		puzzleSchema.parse(
 			JSON.parse(readFileSync(join(PUZZLES_DIR, name), "utf8")),
 		),
 	),
+	// Their date is the calendar's first day.
 	...Object.values(DEMOS).map((demos) => demos.pictogram.puzzle),
-];
+].sort((a, b) => a.date.localeCompare(b.date));
 for (const puzzle of puzzles) {
 	if (puzzle.tiles !== "pictogram") continue;
-	for (const glyph of puzzle.groups.flatMap((g) => g.words)) {
-		const bare = stripVariationSelectors(glyph);
-		glyphs.set(bare.codePointAt(0) as number, bare);
+	for (const glyph of puzzle.words) {
+		const codePoint = stripVariationSelectors(glyph).codePointAt(0) as number;
+		if (!firstMonth.has(codePoint))
+			firstMonth.set(codePoint, monthOf(puzzle.date));
 	}
 }
+const months = [...new Set(firstMonth.values())];
 
 const packageDir = dirname(
 	fileURLToPath(
@@ -65,41 +71,47 @@ const chunks = readdirSync(filesDir)
 	.filter((name) => name.endsWith(".woff2"))
 	.sort();
 for (const chunk of chunks) {
-	const font = createFont(readFileSync(join(filesDir, chunk)));
+	const source = readFileSync(join(filesDir, chunk));
+	const font = createFont(source);
 	if (!("characterSet" in font)) continue;
-	const here = font.characterSet
-		.filter((codePoint) => glyphs.has(codePoint) && !covered.has(codePoint))
+	const fresh = font.characterSet
+		.filter((codePoint) => !covered.has(codePoint))
 		.sort((a, b) => a - b);
-	if (here.length === 0) continue;
-	const text = here
-		.map((codePoint) => String.fromCodePoint(codePoint))
-		.join("");
-	const woff2 = await subsetFont(readFileSync(join(filesDir, chunk)), text, {
-		targetFormat: "woff2",
-		variationAxes: { wght: WEIGHT },
-	});
-	const file = chunk.replace(/-wght-normal\.woff2$/, ".woff2");
-	writeFileSync(join(outDir, file), woff2);
-	bytes += woff2.byteLength;
-	for (const codePoint of here) covered.add(codePoint);
-	faces.push(
-		[
-			"@font-face {",
-			`\tfont-family: "${FAMILY}";`,
-			"\tfont-style: normal;",
-			`\tfont-weight: ${WEIGHT};`,
-			"\tfont-display: block;",
-			`\tsrc: url("./${file}") format("woff2");`,
-			`\tunicode-range: ${here.map(hex).join(", ")};`,
-			"}",
-		].join("\n"),
-	);
+	for (const month of months) {
+		const here = fresh.filter(
+			(codePoint) => firstMonth.get(codePoint) === month,
+		);
+		if (here.length === 0) continue;
+		const woff2 = await subsetFont(source, String.fromCodePoint(...here), {
+			targetFormat: "woff2",
+			variationAxes: { wght: WEIGHT },
+		});
+		const slice = /\d+/.exec(chunk)?.[0];
+		const file = `noto-emoji-${month}-${slice}.woff2`;
+		writeFileSync(join(outDir, file), woff2);
+		bytes += woff2.byteLength;
+		for (const codePoint of here) covered.add(codePoint);
+		faces.push(
+			[
+				"@font-face {",
+				`\tfont-family: "${FAMILY}";`,
+				"\tfont-style: normal;",
+				`\tfont-weight: ${WEIGHT};`,
+				"\tfont-display: block;",
+				`\tsrc: url("./${file}") format("woff2");`,
+				`\tunicode-range: ${here.map(hex).join(", ")};`,
+				"}",
+			].join("\n"),
+		);
+	}
 }
 
-const missing = [...glyphs].filter(([codePoint]) => !covered.has(codePoint));
+const missing = [...firstMonth.keys()].filter(
+	(codePoint) => !covered.has(codePoint),
+);
 if (missing.length > 0) {
 	console.error(
-		`✖ not in the font: ${missing.map(([, glyph]) => glyph).join(" ")}`,
+		`✖ not in the font: ${missing.map((codePoint) => String.fromCodePoint(codePoint)).join(" ")}`,
 	);
 	process.exit(1);
 }
@@ -107,11 +119,11 @@ writeFileSync(
 	join(outDir, "font.css"),
 	[
 		"/* Generated by scripts/build-pictogram-font.ts; do not edit. */",
-		`/* ${FAMILY}: Noto Emoji (SIL Open Font License 1.1) subset to the ${glyphs.size} glyph(s) of the pictogram puzzles and the tutorial. */`,
+		`/* ${FAMILY}: Noto Emoji (SIL Open Font License 1.1) subset to the ${firstMonth.size} glyph(s) of the pictogram puzzles and the tutorial. */`,
 		...faces,
 		"",
 	].join("\n"),
 );
 console.log(
-	`✔ pictogram font: ${glyphs.size} glyph(s) in ${faces.length} file(s), ${bytes} bytes -> ${outDir}`,
+	`✔ pictogram font: ${firstMonth.size} glyph(s) in ${faces.length} file(s), ${bytes} bytes -> ${outDir}`,
 );
