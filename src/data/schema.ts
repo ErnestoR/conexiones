@@ -1,5 +1,5 @@
 import type { z } from "zod";
-import type { groupSchema, puzzleSchema } from "./puzzleFile.ts";
+import type { playerSchema } from "./puzzleFile.ts";
 
 /** Group difficulties in display order, easiest first. */
 export const DIFFICULTIES = ["yellow", "green", "blue", "purple"] as const;
@@ -103,8 +103,9 @@ export const FILTER_SLUGS: Record<ArchiveFilter, string> = {
 	pictogram: "pictogramas",
 };
 
-export type Group = z.infer<typeof groupSchema>;
-export type Puzzle = z.infer<typeof puzzleSchema>;
+/** A puzzle as the game knows it, without the editor's notes that its file has (`PuzzleFile`). */
+export type Puzzle = z.infer<typeof playerSchema>;
+export type Group = Puzzle["groups"][number];
 export type PictogramPuzzle = Extract<Puzzle, { tiles: "pictogram" }>;
 
 /** The glyph names of a pictogram puzzle; null for a text puzzle, whose tiles show the words themselves. */

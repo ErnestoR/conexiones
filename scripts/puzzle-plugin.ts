@@ -1,11 +1,12 @@
 import { basename } from "node:path";
 import type { Plugin } from "vite";
-import { puzzleSchema, validatePuzzleFile } from "../src/data/puzzleFile.ts";
+import { playerSchema, validatePuzzleFile } from "../src/data/puzzleFile.ts";
 
 /**
- * Checks every puzzle file on its way into the app, which trusts what it gets:
- * a broken one stops the build, `pnpm dev` and the tests that read it.
- * `pnpm validate:puzzles` also checks the files against each other.
+ * Checks every puzzle file on its way into the app, which trusts what it gets,
+ * and leaves out the editor's notes. A broken file stops the build, `pnpm dev`
+ * and the tests that read it; `pnpm validate:puzzles` also checks the files
+ * against each other.
  */
 export function puzzleFiles(): Plugin {
 	return {
@@ -22,7 +23,7 @@ export function puzzleFiles(): Plugin {
 					this.error(
 						`puzzles/${file}: ${issues.map(({ message }) => message).join("; ")}`,
 					);
-				return { code: JSON.stringify(puzzleSchema.parse(raw)), map: null };
+				return { code: JSON.stringify(playerSchema.parse(raw)), map: null };
 			},
 		},
 	};

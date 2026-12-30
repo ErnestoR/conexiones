@@ -17,7 +17,7 @@ import {
 	TIP_GUARD_MS,
 } from "../src/components/motion.ts";
 import { DEMOS } from "../src/data/demos.ts";
-import { puzzleSchema } from "../src/data/puzzleFile.ts";
+import { type PuzzleFile, puzzleSchema } from "../src/data/puzzleFile.ts";
 import {
 	ARCHIVE_FILTERS,
 	type ArchiveFilter,
@@ -165,7 +165,7 @@ await mkdir(EVIDENCE_DIR, { recursive: true });
 if (VIDEO_DIR) await mkdir(VIDEO_DIR, { recursive: true });
 
 // Same selection rule as the app: placeholders (900-999) only while no real puzzle exists.
-const allPuzzles = await Promise.all(
+const allPuzzles: Puzzle[] = await Promise.all(
 	puzzleFileNames().map(async (name) =>
 		puzzleSchema.parse(
 			JSON.parse(await readFile(join(PUZZLES_DIR, name), "utf8")),
@@ -3992,7 +3992,7 @@ function wav(samples: Float32Array, rate: number): Buffer {
 }
 
 /** A puzzle nobody will ever play, for a deploy that changes what today shows and for screenshots that spoil nothing. */
-function inventedPuzzle(date: string): Puzzle {
+function inventedPuzzle(date: string): PuzzleFile {
 	const groups = [
 		["yellow", "Frutas", ["Mango", "Piña", "Papaya", "Melón"]],
 		["green", "Instrumentos", ["Flauta", "Arpa", "Tambor", "Violín"]],
@@ -4056,7 +4056,7 @@ async function buildSite(
 	return join(copy, "dist", "client");
 }
 
-function writePuzzle(copy: string, added: Puzzle): Promise<void> {
+function writePuzzle(copy: string, added: PuzzleFile): Promise<void> {
 	return writeFile(
 		join(copy, "puzzles", filenameForId(added.id)),
 		JSON.stringify(added),
@@ -4691,10 +4691,10 @@ function openKidsSite(): Promise<KidsSite> {
 				await writePuzzle(copy, p);
 		});
 		const [words, pictures, themed, locked] = all as [
-			Puzzle,
-			Puzzle,
-			Puzzle,
-			Puzzle,
+			PuzzleFile,
+			PuzzleFile,
+			PuzzleFile,
+			PuzzleFile,
 		];
 		const pages = await servePages(site, 0);
 		return { pages, words, pictures, themed, locked, all, ordinary };

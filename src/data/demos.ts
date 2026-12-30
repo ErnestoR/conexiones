@@ -67,31 +67,16 @@ function demo({
 		words: groups[i].words,
 		clue: i === 2 ? clue : "",
 		// The demo has no end screen.
-		mechanic: "",
 		explanation: "",
 	});
 	const puzzle = {
 		id: 1,
-		language: "es-MX",
 		audience,
 		difficulty: audience || !labels ? ("easy" as const) : ("medium" as const),
 		date: FIRST_DATE,
 		words: [...words],
 		groups: [group(0), group(1), group(2), group(3)] as Puzzle["groups"],
-		misdirections: [
-			{
-				apparentCategory: trap,
-				words: wrong,
-				type: "near-miss",
-				explanation: "",
-			},
-		],
-		validation: {
-			uniqueWords: 16,
-			alternativeCompleteSolutionsFound: 0,
-			confidence: 1,
-			editorialNotes: "demostración",
-		},
+		misdirections: [{ words: wrong }],
 	};
 	return {
 		puzzle: labels

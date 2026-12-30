@@ -97,20 +97,47 @@ function defaultTiles(raw: unknown): unknown {
 		: raw;
 }
 
+const textTiles = {
+	tiles: z.literal("text"),
+	labels: z
+		.undefined({ error: "`labels` belongs to pictogram puzzles only" })
+		.optional(),
+};
+const pictogramTiles = {
+	tiles: z.literal("pictogram"),
+	/** The Spanish name of every glyph, keyed by the glyph: the tile's accessible name and the end screen's caption. */
+	labels: z.record(z.string(), text),
+};
+
 export const puzzleSchema = z.preprocess(
 	defaultTiles,
 	z.discriminatedUnion("tiles", [
-		puzzleBase.extend({
-			tiles: z.literal("text"),
-			labels: z
-				.undefined({ error: "`labels` belongs to pictogram puzzles only" })
-				.optional(),
-		}),
-		puzzleBase.extend({
-			tiles: z.literal("pictogram"),
-			/** The Spanish name of every glyph, keyed by the glyph: the tile's accessible name and the end screen's caption. */
-			labels: z.record(z.string(), text),
-		}),
+		puzzleBase.extend(textTiles),
+		puzzleBase.extend(pictogramTiles),
+	]),
+);
+/** A puzzle with everything its file has, the editor's notes too. */
+export type PuzzleFile = z.infer<typeof puzzleSchema>;
+
+const playerGroup = groupSchema.omit({ mechanic: true });
+const playerBase = puzzleBase
+	.omit({ language: true, validation: true })
+	.extend({
+		groups: z.tuple([playerGroup, playerGroup, playerGroup, playerGroup]),
+		/** Only the words, for the second tip. */
+		misdirections: z.array(misdirectionSchema.pick({ words: true })),
+	});
+
+/**
+ * What the game gets of a puzzle file, as `Puzzle`: the build drops the rest,
+ * which is for editors and was over a quarter of all that a player downloaded. To
+ * give the game something more of a file, add it here.
+ */
+export const playerSchema = z.preprocess(
+	defaultTiles,
+	z.discriminatedUnion("tiles", [
+		playerBase.extend(textTiles),
+		playerBase.extend(pictogramTiles),
 	]),
 );
 

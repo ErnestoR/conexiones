@@ -28,7 +28,21 @@ async function built(puzzle: object): Promise<unknown> {
 }
 
 describe("the build", () => {
-	it("takes a sound puzzle, and says that one without `tiles` has words", async () => {
+	it("gives the game a puzzle without the editor's notes", async () => {
+		const { language: _, validation: __, ...puzzle } = testPuzzle;
+		expect(await built(testPuzzle)).toEqual({
+			...puzzle,
+			groups: puzzle.groups.map(({ mechanic: _, ...group }) => group),
+			misdirections: puzzle.misdirections.map(({ words }) => ({ words })),
+		});
+	});
+
+	it("gives it nothing that the schema does not name", async () => {
+		const noted = { ...testPuzzle, draft: "para el editor" };
+		expect(await built(noted)).not.toHaveProperty("draft");
+	});
+
+	it("says that a puzzle without `tiles` has words", async () => {
 		const { tiles: _, ...file } = testPuzzle;
 		expect(await built(file)).toMatchObject({ id: 1, tiles: "text" });
 	});
