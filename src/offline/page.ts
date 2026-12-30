@@ -7,13 +7,13 @@ import { OFFLINE_PLAY } from "./switch";
  * one, so its own name tells one release from another.
  */
 const SCRIPT = new URL(import.meta.url).pathname;
-const RELOADED_KEY = "conexiones:reloaded";
+const RELOADED_KEY = `conexiones:reloaded:${SCRIPT}`;
 
-/** Whether it does: only once per script, because if the reload brings the same one back, another would too. */
+/** Whether it does: only once per script in a tab. When a reload brings back one that has done it, the same one or one of two that take turns, another would too. */
 function reload(): boolean {
 	try {
-		if (sessionStorage.getItem(RELOADED_KEY) === SCRIPT) return false;
-		sessionStorage.setItem(RELOADED_KEY, SCRIPT);
+		if (sessionStorage.getItem(RELOADED_KEY) !== null) return false;
+		sessionStorage.setItem(RELOADED_KEY, "");
 	} catch {
 		return false;
 	}

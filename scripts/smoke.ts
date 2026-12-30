@@ -5074,6 +5074,26 @@ async function monthRemovedJourney(browser: Browser) {
 	await sleep(300);
 	expect(again.count === 2, `one reload at most, got ${again.count - 1}`);
 	await stale.close();
+
+	// Servers that do not agree yet answer now with one version, now with the other, and neither has the month.
+	const torn = await visitorOn(browser, noonOf(lastDay), { site });
+	await torn.page.route(/\/puzzles-[^/]*\.json$/, (route) => route.abort());
+	await torn.page.route("**/release.json", (route) =>
+		route.fulfill({ json: { files: {} } }),
+	);
+	const turns = countLoads(torn.page);
+	torn.page.on("domcontentloaded", () => {
+		torn.pages.site = torn.pages.site === site ? ROOT : site;
+	});
+	// The shell, because the browser keeps the page of a puzzle for a while.
+	await torn.open(`${pathOf(old)}?spa`);
+	await torn.page.getByRole("button", { name: "Reintentar" }).waitFor();
+	await sleep(500);
+	expect(
+		turns.count === 3,
+		`one reload for each of two versions, got ${turns.count - 1}`,
+	);
+	await torn.close();
 	await rm(site, { recursive: true, force: true });
 	console.log(
 		"✔ a page whose month is gone from the site loads the new version, once",
@@ -5216,26 +5236,6 @@ async function slowMonthJourney(browser: Browser) {
 			await left.close();
 		}
 
-		// A link to a puzzle of that month opens after a second at most, and says what it waits for.
-		const late = await visitorOn(browser, noonOf(lastDay));
-		late.pages.sticks = pages.sticks;
-		late.pages.network = "stuck";
-		await late.open(`${path}?mes=${monthOf(untouched.date)}`);
-		await calendarDay(late.page, untouched.date).getByRole("link").focus();
-		await late.page.keyboard.press("Enter");
-		const heading = late.page.locator("main h1");
-		await heading.getByText("Cargando el rompecabezas").waitFor();
-		await untilFocusOn(heading, "while the puzzle is coming");
-		late.pages.network = "up";
-		await untilCount(
-			late.page.getByLabel("Tablero").getByRole("button"),
-			16,
-			"the board that took its time",
-		);
-		await untilFocusOn(heading, "on the puzzle that took its time");
-		await late.close();
-
-		const lost = await visitorOn(browser, noonOf(lastDay), { saved });
 		// A connection that hangs keeps back the results and nothing else, for as long as it takes to give up.
 		const hung = await visitorOn(browser, noonOf(lastDay), {
 			saved,
@@ -5266,6 +5266,26 @@ async function slowMonthJourney(browser: Browser) {
 		);
 		await hung.close();
 
+		// A link to a puzzle of that month opens after a second at most, and says what it waits for.
+		const late = await visitorOn(browser, noonOf(lastDay));
+		late.pages.sticks = pages.sticks;
+		late.pages.network = "stuck";
+		await late.open(`${path}?mes=${monthOf(untouched.date)}`);
+		await calendarDay(late.page, untouched.date).getByRole("link").focus();
+		await late.page.keyboard.press("Enter");
+		const heading = late.page.locator("main h1");
+		await heading.getByText("Cargando el rompecabezas").waitFor();
+		await untilFocusOn(heading, "while the puzzle is coming");
+		late.pages.network = "up";
+		await untilCount(
+			late.page.getByLabel("Tablero").getByRole("button"),
+			16,
+			"the board that took its time",
+		);
+		await untilFocusOn(heading, "on the puzzle that took its time");
+		await late.close();
+
+		const lost = await visitorOn(browser, noonOf(lastDay), { saved });
 		await lost.page.route(new RegExp(`/${monthFileOf(won)}-`), (route) =>
 			route.abort(),
 		);
