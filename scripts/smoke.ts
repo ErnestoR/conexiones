@@ -5145,6 +5145,9 @@ async function slowMonthJourney(browser: Browser) {
 		};
 		const back = (page: Page) =>
 			page.getByRole("button", { name: "Mes anterior" });
+		// The one that was pressed or, when no month is left that way, the other one.
+		const changer = (page: Page) =>
+			page.locator('button[aria-label^="Mes "]:focus');
 
 		const slow = await visitorOn(browser, noonOf(lastDay), { saved });
 		const { pages, page } = slow;
@@ -5159,7 +5162,7 @@ async function slowMonthJourney(browser: Browser) {
 				.getByRole("link", { name: new RegExp(`#${won.id}(?!\\d)`) })
 				.getByText("Por cargar")
 				.waitFor();
-		await untilFocusOn(back(page), "while the month's results are coming");
+		await untilFocusOn(changer(page), "while the month's results are coming");
 		await day(page).focus();
 		pages.network = "up";
 		await nameHas(page, "Resuelto");
@@ -5225,7 +5228,7 @@ async function slowMonthJourney(browser: Browser) {
 		await lost.page
 			.getByText("No pudimos cargar los resultados de este mes")
 			.waitFor();
-		await untilFocusOn(back(lost.page), "when the results do not come");
+		await untilFocusOn(changer(lost.page), "when the results do not come");
 		await nameHas(lost.page, "Por cargar");
 		const again = lost.page.getByRole("button", { name: "Reintentar" });
 		await again.scrollIntoViewIfNeeded();
