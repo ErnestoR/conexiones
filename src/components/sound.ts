@@ -1,4 +1,5 @@
 import { loadSoundOn, saveSoundOn } from "~/game/storage";
+import { quietly } from "./quietly";
 import { setting } from "./setting";
 import { openWinSound, type WinSound } from "./winSound";
 
@@ -16,15 +17,17 @@ export const useSoundOn = soundOn.use;
 /** Readies a fresh win sound, silencing the one before. Only inside a tap (see `openWinSound`). */
 export function readyWinSound(): void {
 	stopWinSound();
-	winSound = openWinSound();
+	quietly(() => {
+		winSound = openWinSound();
+	});
 }
 
 export function playWinSound(): void {
-	winSound?.play();
+	quietly(() => winSound?.play());
 }
 
 export function stopWinSound(): void {
-	winSound?.stop();
+	quietly(() => winSound?.stop());
 }
 
 /** Only inside a tap: turning the sound on plays it, so the player hears what they get. */

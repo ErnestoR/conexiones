@@ -17,6 +17,7 @@ import { Knob } from "./Knob";
 import { LineIcon } from "./LineIcon";
 import { setMenu, useMenu } from "./menuState";
 import { TOAST_MS } from "./motion";
+import { OverPage } from "./Part";
 import { pressOnce } from "./pressable";
 import { resetProgress } from "./reset";
 import { SOUND_NAME, SoundIcon } from "./SoundSwitch";
@@ -253,22 +254,26 @@ export function Menu({
 				<LineIcon path="M4 6.5h16M4 12h16M4 17.5h16" />
 			</button>
 			{open === "menu" ? (
-				<Items
-					id="menu"
-					kids={kids}
-					onClose={close}
-					onErase={() => setMenu("erase")}
-				/>
+				<OverPage onClose={() => setMenu(null)}>
+					<Items
+						id="menu"
+						kids={kids}
+						onClose={close}
+						onErase={() => setMenu("erase")}
+					/>
+				</OverPage>
 			) : null}
 			{open === "erase" ? (
-				<EraseProgress
-					onClose={close}
-					onErase={() => {
-						resetProgress();
-						close();
-						setErased(true);
-					}}
-				/>
+				<OverPage onClose={() => setMenu(null)}>
+					<EraseProgress
+						onClose={close}
+						onErase={() => {
+							resetProgress();
+							close();
+							setErased(true);
+						}}
+					/>
+				</OverPage>
 			) : null}
 			<Toast live message={erased ? "Progreso borrado" : null} />
 		</div>

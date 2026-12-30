@@ -31,6 +31,13 @@ Why: [record 19](../../docs/adr/0019-the-board-is-buttons-and-no-press-drops-the
 - What happens is read out once: a guess by the one region in `Game` (`guessHeard`), a tip by its list. Toasts over the page are silent. A live region is there before it has something to say, and inside the dialog when one is open.
 - Add a new screen to `mainScreens` in `scripts/smoke.ts`, for the axe scan and the ring, then try it with the keyboard and look at what is read out: a machine finds only some of the problems.
 
+## When something breaks
+
+What it does: [errors](../skills/verify-conexiones/features/errors.md). Why: [record 28](../../docs/adr/0028-an-error-takes-away-only-its-own-part.md).
+
+- What opens over the page goes in `OverPage`, what nobody would miss in `Part` or `quietly`, so that the board stays. `ErrorPage` uses nothing of the page, the router or the network.
+- Nothing loads again by itself, erases a save or sends an error.
+
 ## Pages
 
 - Every page links to `Hoy` and `Archivo`, in the kids section to `Hoy` and `Días`: the installed app has no browser buttons. The top bar is one line at 320 px; what does not fit drops whole to a second one.

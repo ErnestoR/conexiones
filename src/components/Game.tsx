@@ -38,6 +38,7 @@ import { takeFirstVisit } from "~/game/firstVisit";
 import { isFinished, progressIn, progressOf } from "~/game/progress";
 import { share, shareText } from "~/game/share";
 import {
+	isFromNewer,
 	loadGame,
 	loadStats,
 	openProgress,
@@ -65,6 +66,8 @@ import {
 	MOTION,
 	TOAST_MS,
 } from "./motion";
+import { NewerNotice } from "./NewerNotice";
+import { OverPage, Part } from "./Part";
 import { PlayIcon } from "./PlayIcon";
 import { useResets } from "./reset";
 import { isSoundOn, playWinSound, readyWinSound, stopWinSound } from "./sound";
@@ -263,6 +266,8 @@ function OpenGame({
 
 	const finish = useCallback(
 		(final: GameState) => {
+			// What a newer version saved of this puzzle may be in the stats already.
+			if (isFromNewer(puzzle.id)) return;
 			// The stats and the streak are those of the ordinary puzzles.
 			if (kids) return;
 			if (recorded.current || savedNow()?.recorded) {
@@ -275,11 +280,14 @@ function OpenGame({
 			const over = day.every(
 				(p) => p.id === puzzle.id || isFinished(progressOf(p)),
 			);
-			const next = recordResult(loadStats(), {
-				won: status(final) === "won",
-				daily: streak && { ...streak, over },
-			});
-			progress.saveStats(next);
+			const before = loadStats();
+			const next =
+				before &&
+				recordResult(before, {
+					won: status(final) === "won",
+					daily: streak && { ...streak, over },
+				});
+			if (next) progress.saveStats(next);
 			setStats(next);
 			save(final);
 		},
@@ -526,6 +534,7 @@ function OpenGame({
 					{puzzle.theme ? <ThemeMark showLabel theme={puzzle.theme} /> : null}
 				</div>
 				{note}
+				<NewerNotice puzzle={puzzle} />
 				<p className="text-sm text-stone-600 dark:text-stone-400">
 					Forma cuatro grupos de cuatro {entryName(puzzle)}.
 				</p>
@@ -607,29 +616,37 @@ function OpenGame({
 				¿Cómo se juega?
 			</button>
 			{tutorial ? (
-				<Tutorial {...tutorial} onClose={closeTutorial} puzzle={puzzle} />
+				<OverPage onClose={() => setTutorial(null)}>
+					<Tutorial {...tutorial} onClose={closeTutorial} puzzle={puzzle} />
+				</OverPage>
 			) : null}
 			<Toast message={showEnd ? null : toast} />
 			{/* Not over the tutorial or the menu, which can be open since the confetti. */}
 			{showEnd && !tutorial && !menuOpen ? (
-				<EndScreen
-					groups={puzzle.groups}
-					home={home}
-					labels={labels}
-					mistakes={mistakesMade(state)}
-					next={next}
-					onClose={closeEnd}
-					onShare={onShare}
-					puzzle={puzzle}
-					rows={guessDifficulties(state)}
-					stats={stats}
-					tips={tips.length}
-					toast={toast}
-					won={gameStatus === "won"}
-				/>
+				<OverPage onClose={() => setShowEnd(false)}>
+					<EndScreen
+						groups={puzzle.groups}
+						home={home}
+						labels={labels}
+						mistakes={mistakesMade(state)}
+						next={next}
+						onClose={closeEnd}
+						onShare={onShare}
+						puzzle={puzzle}
+						rows={guessDifficulties(state)}
+						stats={stats}
+						tips={tips.length}
+						toast={toast}
+						won={gameStatus === "won"}
+					/>
+				</OverPage>
 			) : null}
 			{/* After the end screen, to open over it. */}
-			{celebrating ? <Confetti onDone={() => setCelebrating(false)} /> : null}
+			{celebrating ? (
+				<Part>
+					<Confetti onDone={() => setCelebrating(false)} />
+				</Part>
+			) : null}
 		</div>
 	);
 }
