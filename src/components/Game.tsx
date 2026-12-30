@@ -46,6 +46,7 @@ import {
 	saveStats,
 } from "~/game/storage";
 import { askTip, shownTips, tipsLeft } from "~/game/tips";
+import { countFinish, countStart } from "~/metrics/page";
 import { holdReload, keepProgress } from "~/offline/page";
 import { guessHeard } from "./announcements";
 import { Board } from "./Board";
@@ -195,11 +196,16 @@ export function Game({
 		back.current?.focus({ preventScroll: true });
 	};
 
+	/** What is saved now: another tab can have played this puzzle since this one opened it. Another puzzle's save is ignored whole, `recorded` included: this game still has to count. */
+	const savedNow = useCallback(() => {
+		const saved = loadGame(puzzle.id);
+		return saved && savedGameFits(puzzle, saved) ? saved : null;
+	}, [puzzle]);
+
 	// Reading what is saved happens after hydration: progress and stats.
 	useEffect(() => {
-		const saved = loadGame(puzzle.id);
-		// Another puzzle's save is ignored whole, `recorded` included: this game still has to count.
-		if (saved && savedGameFits(puzzle, saved)) {
+		const saved = savedNow();
+		if (saved) {
 			const restored = restoreGame(puzzle, saved);
 			recorded.current = saved.recorded;
 			setState(restored);
@@ -214,18 +220,28 @@ export function Game({
 			for (const t of timers.current) clearTimeout(t);
 			stopWinSound();
 		};
-	}, [puzzle, kids]);
+	}, [puzzle, kids, savedNow]);
 
 	const save = useCallback(
-		({ order, guesses, tips }: Pick<GameState, "order" | "guesses" | "tips">) =>
+		({
+			order,
+			guesses,
+			tips,
+		}: Pick<GameState, "order" | "guesses" | "tips">) => {
+			const saved = savedNow();
+			// A tab where nothing was guessed does not undo what another one did.
+			if (saved && saved.guesses.length > 0 && guesses.length === 0) return;
+			// Counted in any tab is counted: once per device.
+			recorded.current ||= saved?.recorded ?? false;
 			saveGame(puzzle.id, {
 				v: 1,
 				order: [...order],
 				guesses: guesses.map((g) => [...g]),
 				tips: [...tips],
 				recorded: recorded.current,
-			}),
-		[puzzle.id],
+			});
+		},
+		[puzzle.id, savedNow],
 	);
 
 	const { order, guesses, tips } = state;
@@ -240,21 +256,26 @@ export function Game({
 	const finish = useCallback(
 		(final: GameState) => {
 			// The stats and the streak are those of the ordinary puzzles.
-			if (!kids && !recorded.current) {
-				recorded.current = true;
-				const over = day.every(
-					(p) => p.id === puzzle.id || isFinished(progressOf(p)),
-				);
-				const next = recordResult(loadStats(), {
-					won: status(final) === "won",
-					daily: streak && { ...streak, over },
-				});
-				saveStats(next);
-				setStats(next);
-				save(final);
+			if (kids) return;
+			if (recorded.current || savedNow()?.recorded) {
+				// Another tab counted it, after this one read the stats.
+				setStats(loadStats());
+				return;
 			}
+			recorded.current = true;
+			countFinish(final);
+			const over = day.every(
+				(p) => p.id === puzzle.id || isFinished(progressOf(p)),
+			);
+			const next = recordResult(loadStats(), {
+				won: status(final) === "won",
+				daily: streak && { ...streak, over },
+			});
+			saveStats(next);
+			setStats(next);
+			save(final);
 		},
-		[save, day, streak, kids, puzzle.id],
+		[save, savedNow, day, streak, kids, puzzle.id],
 	);
 
 	/** Opens the end screen and gives the board back (only `Ver resultado` is left to press). */
@@ -363,6 +384,8 @@ export function Game({
 		}
 		if (playsWinSound(outcome, isSoundOn())) readyWinSound();
 		void keepProgress();
+		if (state.guesses.length === 0 && !savedNow()?.guesses.length)
+			countStart(puzzle);
 		const guess = state.selected;
 		setBusy(true);
 		const bounceMs = reduced ? 0 : BOUNCE_TOTAL_MS;

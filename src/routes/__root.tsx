@@ -11,6 +11,7 @@ import { Header } from "~/components/Header";
 import { FOCUS_CLASS } from "~/components/levels";
 import { useLastInput } from "~/components/useLastInput";
 import { usePageFocus } from "~/components/usePageFocus";
+import { useVisits } from "~/metrics/page";
 import { startOffline } from "~/offline/page";
 import appCss from "../styles.css?url";
 
@@ -78,6 +79,7 @@ function RootComponent() {
 	const shell = useShell();
 	const opened = usePageFocus();
 	useLastInput();
+	useVisits();
 	useEffect(startOffline, []);
 	return (
 		<RootDocument shell={shell}>

@@ -3,6 +3,7 @@ import { entryName } from "./entryName";
 import { InstallHelp } from "./InstallHelp";
 import { KeyboardHelp } from "./KeyboardHelp";
 import { KidsHelp } from "./KidsHelp";
+import { MetricsNote } from "./MetricsNote";
 import { helpEntries } from "./tutorialScenes";
 
 /** All the rules in writing, to look one thing up without playing the tutorial. */
@@ -50,6 +51,7 @@ export function HelpPanel({
 				<KeyboardHelp />
 			</ul>
 			<InstallHelp />
+			<MetricsNote />
 		</>
 	);
 }
