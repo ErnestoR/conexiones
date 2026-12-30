@@ -7563,7 +7563,7 @@ async function kidsNotCountedJourney(browser: Browser) {
 		.getByRole("dialog")
 		.getByRole("link", { name: "Otros días" })
 		.click();
-	await page.getByRole("table").waitFor();
+	await page.getByRole("grid").waitFor();
 	await expectCounted(phone, [], "the kids calendar");
 	// The number of a kids puzzle in an ordinary address, which moves to the section.
 	const another = kids[1] ?? child;
