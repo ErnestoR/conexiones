@@ -541,6 +541,7 @@ const PARTS = {
 		keyboardGameJourney,
 		arrowsJourney,
 		calendarKeysJourney,
+		archiveKeysJourney,
 		keyboardLossJourney,
 		keyboardPagesJourney,
 		keyboardMenuJourney,
@@ -2693,11 +2694,15 @@ async function archiveOpeningJourney(browser: Browser) {
 		}
 		const back = other && other < month ? "Mes anterior" : "Mes siguiente";
 		const forth = back === "Mes anterior" ? "Mes siguiente" : "Mes anterior";
-		if (other)
+		if (other) {
+			// With its buttons in sight. From further down Chromium scrolls by the week that a month has more, so that nothing moves on the screen.
+			await page.evaluate(() => scrollTo(0, 40));
+			const { y: near } = await settled();
 			for (const step of [back, forth]) {
 				await tap(page.getByRole("button", { name: step }));
-				await expectStill(visit, y, `after a tap on ${step} ${size}`);
+				await expectStill(visit, near, `after a tap on ${step} ${size}`);
 			}
+		}
 
 		// Its link opens it again, on today, and back finds what the player left.
 		const link = page.getByRole("link", { name: "Archivo", exact: true });
@@ -7462,8 +7467,14 @@ async function calendarKeysJourney() {
 		const end = beside(`${nextMonth(month)}-01`, -1);
 		for (let i = 0; i < 31; i++) await press("ArrowRight");
 		await expectDay(end, "at the end of the last month");
+		// Under the last week are the filters, and the way back up leads to the same day.
 		await press("ArrowDown");
-		await expectDay(end, "under the last week");
+		await untilFocusOn(
+			page.getByRole("button", { name: "Todos" }),
+			"under the last week",
+		);
+		await press("ArrowUp");
+		await expectDay(end, "back from the filters");
 		// Faster than the months can show.
 		await press("PageUp", "PageUp", "PageUp", "ArrowLeft", "ArrowRight");
 		const third = nextMonth(nextMonth(before, -1), -1);
@@ -7585,6 +7596,11 @@ async function calendarKeysJourney() {
 			await page.evaluate(() => !!document.activeElement?.closest("td")),
 			"with no other month, up should stay on the days",
 		);
+		for (let i = 0; i < 7; i++) await press("ArrowDown");
+		expect(
+			await page.evaluate(() => !!document.activeElement?.closest("td")),
+			"with nothing under the calendar, down should stay on the days",
+		);
 
 		// With a mouse there is no ring, and the arrows go on from there.
 		await day(locked.date).click({ force: true });
@@ -7622,6 +7638,313 @@ async function calendarKeysJourney() {
 	await safari.close();
 	console.log(
 		"✔ the arrows go around the calendar and its months, also in Safari's engine, and it is one stop of `Tab`",
+	);
+}
+
+/** The archive by keyboard: from the calendar down through the filters into the list, which is one stop of `Tab`, and back. Whatever happens to the list meanwhile, the focus is not lost. */
+async function archiveKeysJourney() {
+	const upTo = (today: string) =>
+		dates
+			.filter((d) => monthOf(d) === monthOf(today) && d <= today)
+			.reverse()
+			.map((d) => puzzlesOn(playable, d));
+	const today = dates.findLast((d) => upTo(d).length >= 3);
+	if (!today) {
+		console.log("· no month has three days of puzzles; not exercised");
+		return;
+	}
+	const days = upTo(today);
+	const all = days.flat();
+	const [first, last] = [all[0] as Puzzle, all.at(-1) as Puzzle];
+	const startOf = (day: number) => days[day]?.[0] as Puzzle;
+	const { pages: invented, ordinary } = await openKidsSite();
+
+	const play = async (newVisitor: Browser["newContext"]) => {
+		const pages = await servePages(ROOT, 0);
+		const context = await newVisitor({
+			viewport: { width: 320, height: 640 },
+			reducedMotion: "reduce",
+		});
+		await context.addInitScript(
+			([seen, ...saved]) => {
+				if (origin === "null") return;
+				for (const [key, value] of [seen, ...saved] as [string, string][])
+					if (!localStorage.getItem(key)) localStorage.setItem(key, value);
+			},
+			[["conexiones:tutorial", "true"], ...savedGame(first, "won")],
+		);
+		const page = watched(await context.newPage());
+		const press = async (...keys: string[]) => {
+			for (const key of keys) await page.keyboard.press(key);
+		};
+		const row = (p: Puzzle, on = page) =>
+			archiveList(on).getByRole("link", {
+				name: new RegExp(`#${p.id}(?!\\d)`),
+			});
+		const button = (name: string | RegExp) =>
+			archiveList(page).getByRole("button", { name });
+		const visit = async (path: string, at: Date, origin = pages.origin) => {
+			await page.goto("about:blank");
+			await page.clock.setFixedTime(at);
+			await page.goto(`${origin}${BASE}${path}`);
+			await page.getByRole("grid").waitFor();
+			await settle(page);
+		};
+		const inList = () =>
+			page.evaluate(() => !!document.activeElement?.closest("ol"));
+		/** On a row, the one stop of the list, with the whole ring in sight and, on the first of a day, the day's title. */
+		const expectRow = async (p: Puzzle, when: string) => {
+			await untilFocusOn(row(p), when);
+			await settle(page);
+			const ring = await ringNow(page);
+			const place = await page.evaluate(ringPlace);
+			expect(
+				ring === "ours" && place?.bed && place.whole,
+				`#${p.id} should have the ring, all of it in sight, ${when}: ${ring}, ${JSON.stringify(place)}`,
+			);
+			const { stops, title } = await page.evaluate(() => {
+				const el = document.activeElement as HTMLElement;
+				const title = el.matches("li:first-child > *")
+					? el.closest("ol")?.previousElementSibling
+					: null;
+				return {
+					stops: document.querySelectorAll('section ol a[tabindex="0"]').length,
+					title: title?.getBoundingClientRect().top,
+				};
+			});
+			expect(stops === 1, `the list should be one stop ${when}, got ${stops}`);
+			expect(
+				title === undefined || title >= 0,
+				`the title of the day should be in sight ${when}, got ${title}`,
+			);
+		};
+		const expectButton = async (name: string | RegExp, when: string) => {
+			await untilFocusOn(button(name), when);
+			const ring = await ringNow(page);
+			expect(ring === "ours", `${name} should have the ring ${when}: ${ring}`);
+		};
+
+		// `Tab` stops at the list once, on today's first puzzle.
+		const noon = noonOf(dayOf(today));
+		await visit("/archivo", noon);
+		for (let i = 0; i < 25 && !(await inList()); i++) await press("Tab");
+		await expectRow(first, "where `Tab` enters");
+		await press("Tab");
+		expect(!(await inList()), "another `Tab` should leave the list");
+
+		// Down from the calendar, along the filters, and back up to the same day.
+		await visit("/archivo", noon);
+		await press("ArrowLeft");
+		const dayNow = () =>
+			page.evaluate(
+				() => (document.activeElement as HTMLElement).dataset.date ?? "",
+			);
+		let left = await dayNow();
+		for (let i = 0; i < 6 && (await dayNow()); i++) {
+			left = await dayNow();
+			await press("ArrowDown");
+		}
+		await expectButton("Todos", "under the calendar");
+		await press("ArrowUp");
+		expect(
+			(await dayNow()) === left,
+			`up from the filters should lead back to ${left}, got ${await dayNow()}`,
+		);
+		await press("ArrowDown");
+		for (const filter of ARCHIVE_FILTERS) {
+			await press("ArrowRight");
+			await expectButton(chipFor(filter), "along the filters");
+		}
+		await press("ArrowRight");
+		await expectButton("Pictogramas", "at the end of the row");
+		for (const _ of ARCHIVE_FILTERS) await press("ArrowLeft");
+		await expectButton("Todos", "back along the filters");
+		await press("ArrowLeft");
+		await expectButton("Aleatorio", "before the filters");
+		await press("ArrowLeft");
+		await expectButton("Aleatorio", "at the start of the row");
+		await press("ArrowDown");
+
+		// One by one through three days, then by days, and to both ends.
+		for (const [i, p] of days.slice(0, 3).flat().entries()) {
+			if (i > 0) await press("ArrowDown");
+			await expectRow(p, `${i} times down`);
+		}
+		await press("End");
+		await expectRow(last, "at `End`");
+		await press("ArrowDown", "PageDown");
+		await expectRow(last, "under the last puzzle");
+		await press("Home");
+		await expectRow(first, "at `Home`");
+		await press("PageUp");
+		await expectRow(first, "at `PageUp` on the first day");
+		await press("ArrowUp");
+		await expectButton("Todos", "over the first puzzle");
+		await press("ArrowDown", "PageDown");
+		await expectRow(startOf(1), "a day down");
+		await press("PageDown");
+		await expectRow(startOf(2), "two days down");
+		await press("ArrowUp");
+		await expectRow(days[1]?.at(-1) as Puzzle, "up over a day's title");
+		await press("PageUp");
+		await expectRow(first, "at `PageUp`");
+
+		// `Tab` comes back to the last one, and so does the way back from its page. The arrows go on from there.
+		await press("PageDown", "Shift+Tab");
+		expect(!(await inList()), "`Shift+Tab` should leave the list");
+		await press("Tab");
+		await expectRow(startOf(1), "when `Tab` comes back");
+		await press("Enter");
+		await page.waitForURL(`**${pathOf(startOf(1))}`);
+		await page.getByLabel("Tablero").waitFor();
+		await page.goBack();
+		await expectRow(startOf(1), "back from its page");
+		await press("PageDown");
+		await expectRow(startOf(2), "on from there");
+
+		// The menu keeps the arrows for itself.
+		await menuButton(page).focus();
+		await press("Enter", "ArrowDown", "ArrowDown");
+		expect(
+			await menu(page).evaluate((el) => el.contains(document.activeElement)),
+			"with the menu open the arrows should stay in it",
+		);
+		await press("Escape");
+		await untilFocusOn(menuButton(page), "after the menu");
+
+		// A tap shows no ring, and the arrows go on from it. A filter that comes back takes the row away.
+		await button("Fácil").click();
+		await page.waitForURL(/dificultad=facil/);
+		await untilFocusOn(button("Fácil"), "after a tap");
+		expect((await ringNow(page)) === "none", "a tap should show no ring");
+		const easy = all.filter((p) => p.difficulty === "easy");
+		const hidden = all.find((p) => p.difficulty !== "easy") as Puzzle;
+		await page.goBack();
+		await row(hidden).waitFor();
+		await row(hidden).focus();
+		await page.goForward();
+		await row(hidden).waitFor({ state: "detached" });
+		await untilFocusOn(
+			row(easy[0] as Puzzle),
+			"when a filter takes the focused puzzle away",
+		);
+
+		// A month without puzzles has nothing under the filters.
+		const empty = lastDay + 40;
+		await visit(`/archivo?mes=${monthOf(dateOf(empty))}`, noonOf(empty));
+		await button("Todos").focus();
+		await press("ArrowDown");
+		await untilFocusOn(button("Todos"), "over an empty month");
+
+		// Results that come late change nothing for whoever is in the list already.
+		const files = /\/puzzles-[^/]*\.json$/;
+		// Not from the browser's cache.
+		await page.route(files, (route) => route.continue());
+		pages.sticks = (file) => files.test(file);
+		pages.network = "stuck";
+		await visit("/archivo", noon);
+		await row(first).getByText("Por cargar").waitFor();
+		await row(first).focus();
+		await press("ArrowDown", "ArrowUp");
+		await expectRow(first, "before the results are here");
+		pages.network = "up";
+		await row(first).getByText("Resuelto").waitFor();
+		await expectRow(first, "when they are");
+
+		// And when they do not come, no row gets the focus under the message that says so.
+		await page.route(files, (route) => route.abort());
+		await visit("/archivo", noon);
+		await page.getByRole("button", { name: "Reintentar" }).waitFor();
+		await row(first).focus();
+		await press("Home");
+		for (const p of all.slice(0, 12)) {
+			await expectRow(p, "without the results");
+			await press("ArrowDown");
+		}
+		await press("End");
+		await expectRow(last, "at the end, without the results");
+
+		// The message goes when another tab erases the progress, and the focus stays.
+		const tab = watched(await context.newPage());
+		await tab.clock.setFixedTime(noon);
+		await tab.goto(`${pages.origin}${BASE}/archivo`);
+		const question = await openErase(tab);
+		await sleep(TIP_GUARD_MS);
+		await question.getByRole("button", { name: "Borrar progreso" }).click();
+		await page.bringToFront();
+		await row(first).getByText("Sin jugar").waitFor();
+		await untilCount(
+			page.getByRole("button", { name: "Reintentar" }),
+			0,
+			"the message",
+		);
+		await expectRow(last, "when the progress is erased");
+		await tab.close();
+		await page.unroute(files);
+
+		// Every row's ring, on invented puzzles.
+		if (page.context().browser() === browser)
+			for (const colorScheme of ["light", "dark"] as const) {
+				await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+				await visit("/archivo", noonOf(ORDINARY_DAY), invented.origin);
+				await row(ordinary.pictures).focus();
+				await press("End", "Home");
+				await expectRow(ordinary.pictures, `in ${colorScheme}`);
+				await page.screenshot({
+					path: join(EVIDENCE_DIR, `archive-focus-${colorScheme}.png`),
+				});
+			}
+		await context.close();
+		pages.close();
+	};
+
+	/** At midnight new puzzles come in at the top, and with a new month the old ones go. */
+	const midnight = async (newVisitor: Browser["newContext"], at: number) => {
+		const pages = await servePages(ROOT, 0);
+		const context = await newVisitor({
+			viewport: { width: 320, height: 640 },
+			reducedMotion: "reduce",
+		});
+		const page = watched(await context.newPage());
+		await page.clock.install({
+			time: new Date(midnightOf(at + 1).getTime() - 5000),
+		});
+		await page.goto(`${pages.origin}${BASE}/archivo`);
+		const row = (p: Puzzle | undefined) =>
+			archiveList(page).getByRole("link", {
+				name: new RegExp(`#${p?.id}(?!\\d)`),
+			});
+		const [held, opening] = [puzzlesFor(at)[0], puzzlesFor(at + 1)[0]];
+		await row(held).focus();
+		await page.keyboard.press("ArrowDown");
+		await page.keyboard.press("ArrowUp");
+		await untilFocusOn(row(held), "before midnight");
+		await page.clock.runFor(10_000);
+		await row(opening).waitFor();
+		const same = monthOf(dateOf(at)) === monthOf(dateOf(at + 1));
+		await untilFocusOn(
+			row(same ? held : opening),
+			`at midnight, in ${same ? "the same" : "a new"} month`,
+		);
+		await page.keyboard.press("Home");
+		await untilFocusOn(row(opening), "on what has opened");
+		await context.close();
+		pages.close();
+	};
+	const nights = [dayOf(dates[0] as string), monthEnd()].filter(
+		(day) => day !== undefined && dates.includes(dateOf(day + 1)),
+	) as number[];
+
+	const safari = await openBrowser("webkit");
+	await Promise.all(
+		[newVisitor, visitorsOf(safari)].flatMap((visitor) => [
+			play(visitor),
+			...nights.map((day) => midnight(visitor, day)),
+		]),
+	);
+	await safari.close();
+	console.log(
+		"✔ the arrows go from the calendar through the filters into the archive's list and back, also in Safari's engine, and the list is one stop of `Tab`",
 	);
 }
 

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+	bottomDay,
 	columnOf,
 	dayName,
 	dayTarget,
@@ -184,6 +185,14 @@ describe("the days of a month", () => {
 		]);
 		// Fills its weeks exactly.
 		expect(topDay("2026-02", 0)).toBe("2026-02-01");
+	});
+
+	it("end with the last one of a column", () => {
+		expect(bottomDay("2026-12-02")).toBe("2026-12-30");
+		expect(bottomDay("2026-12-31")).toBe("2026-12-31");
+		// A Saturday, which the last week does not have.
+		expect(bottomDay("2026-12-05")).toBe("2026-12-26");
+		expect(bottomDay("2028-02-01")).toBe("2028-02-29");
 	});
 
 	it("are entered on the last one used, or today, or the first that opens", () => {
