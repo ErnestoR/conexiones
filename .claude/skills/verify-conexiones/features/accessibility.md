@@ -26,9 +26,10 @@ Press `Tab` on any page.
 - `recordHeard`, an init script, collects what appears in the live regions that a screen reader can reach: not hidden, not inert, not behind a modal dialog. `expectHeard(page, texts, when)` wants exactly those texts, each once.
 - `ringNow(page)` says whether what has the focus has our ring, `none`, or what is wrong with it. WebKit shows no ring on what a script focuses after a click: press a key first, or `focus({ focusVisible: true })`.
 - `mainScreens` is the list of screens that `focusRingJourney` and `axeJourney` go through, at 320 px in light and 1280 px in dark mode. Add a new screen there.
-- `arrowsJourney` plays with the arrows and no `Tab`, `calendarKeysJourney` goes through the calendars, and `archiveKeysJourney` through the archive's filters and list, in Chromium and in WebKit, because Safari's `Tab` skips buttons and links by default and a click there focuses no button. `keyboardMenuJourney` goes through the menu in both. They need `playwright install webkit`; in CI only the `a11y` job installs it.
+- `arrowsJourney` plays with the arrows and no `Tab`, and `calendarKeysJourney` goes through the calendars, in Chromium and in WebKit, because Safari's `Tab` skips buttons and links by default and a click there focuses no button. `keyboardMenuJourney` goes through the menu in both. They need `playwright install webkit`; in CI only the `a11y` job installs it.
 - For a second opinion, run the other journeys in WebKit from a throwaway copy: `Alt+Tab` instead of `Tab`, and no clipboard permissions.
 - `scrollbarJourney` opens a Chromium of its own with scrollbars that take up room, which Playwright and macOS hide.
+- `archiveKeysJourney` goes through [the archive's filters and list](./persistence-archive.md), also in WebKit.
 
 ## Gotchas
 
