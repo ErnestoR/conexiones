@@ -10,7 +10,7 @@ pnpm -C tools/puzzle-pipeline install
 cd tools/puzzle-pipeline
 ```
 
-Without the first one every command stops with `Cannot find package 'zod' imported from .../src/data/schema.ts`.
+Without the first one every command stops with `Cannot find package 'zod' imported from .../src/data/puzzleFile.ts`.
 
 No API key is needed when Claude Code is signed in on this machine (`claude auth login`, once): the default provider `auto` runs every model call through the local Claude Code login. To bill an Anthropic API key instead, put `ANTHROPIC_API_KEY` in the shell or in a gitignored `.env` (here or at the repo root, see `.env.example`); `auto` then picks the SDK. Default model for every role is `claude-opus-5-6` (needs 30-day data retention); change per role in `config.json`.
 

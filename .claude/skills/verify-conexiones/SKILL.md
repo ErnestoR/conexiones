@@ -13,7 +13,7 @@ Conexiones is a static site. There is no backend: the production build in `dist/
 ```sh
 pnpm install
 pnpm exec playwright install chromium-headless-shell webkit   # once per machine; WebKit is for one journey of `a11y`
-pnpm build                                              # builds the pictogram font subset, then writes dist/client, ends with "✔ release <id>: N files to play offline"
+pnpm build                                              # builds the pictogram font subset, then writes dist/client, ends with "✔ release <id>: N files to play offline" and what the first board needs
 ```
 
 Ready means `dist/client/index.html`, `dist/client/404.html`, `dist/client/sw.js`, `dist/client/release.json`, `dist/client/archivo/index.html` and one `dist/client/rompecabezas/<id>/index.html` per playable puzzle (`dist/client/ninos/<id>/index.html` for a kids one) exist (placeholders 900-999 get no page once a real puzzle exists).
@@ -123,7 +123,8 @@ gh pr view <number> --json body -q .body | perl -pe 's/!\[(.*?)\]\((\S+?)\)/<img
 - `scripts/silent-browser.ts`: `openBrowser` opens Chromium or WebKit so that nobody hears it, and the page notices nothing.
 - `scripts/spoilers.ts`: replaces puzzle texts by their place in what the smoke test logs about a failure.
 - `scripts/pages-server.ts`: a local GitHub Pages that can go down, get stuck or deploy another build.
-- `scripts/validate-puzzles.ts` (run with `pnpm validate:puzzles`): data rules for `puzzles/*.json` (`src/data/schema.ts`, the same ones the generator holds its candidates to), and one puzzle of each type a day.
+- `scripts/validate-puzzles.ts` (run with `pnpm validate:puzzles`): data rules for `puzzles/*.json` (`src/data/puzzleFile.ts`, the same ones the generator holds its candidates to), and one puzzle of each type a day.
+- `scripts/first-board.ts` (last step of `pnpm build`, or `node scripts/first-board.ts` on the build that is there): how much JavaScript the home page needs before its board, against its limits.
 - `scripts/schedule-puzzles.ts` (run with `pnpm schedule:puzzles`): prints every day's puzzles and what is missing; writes dates only when asked to (`--write`, or `37=2026-12-26`).
 
 See [features/README.md](./features/README.md) for the feature map.

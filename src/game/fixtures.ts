@@ -1,7 +1,7 @@
-import type { PictogramPuzzle, Puzzle } from "~/data/schema";
+import type { PuzzleFile } from "~/data/puzzleFile";
 
 /** A small, obviously-structured puzzle for tests, in the puzzles/NNN.json shape. */
-export const testPuzzle: Puzzle = {
+export const testPuzzle: PuzzleFile = {
 	id: 1,
 	language: "es-MX",
 	difficulty: "easy",
@@ -76,7 +76,7 @@ export const testPuzzle: Puzzle = {
 };
 
 /** A pictogram puzzle for tests: every tile is one emoji glyph with its Spanish name in `labels`. */
-export const pictogramPuzzle: PictogramPuzzle = {
+export const pictogramPuzzle: Extract<PuzzleFile, { tiles: "pictogram" }> = {
 	id: 2,
 	language: "es-MX",
 	difficulty: "medium",

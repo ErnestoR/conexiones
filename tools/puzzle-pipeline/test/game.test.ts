@@ -4,6 +4,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import * as clues from "../../../src/data/clues.ts";
 import * as pictograms from "../../../src/data/pictograms.ts";
+import * as puzzleFile from "../../../src/data/puzzleFile.ts";
 import * as schema from "../../../src/data/schema.ts";
 import * as themes from "../../../src/data/themes.ts";
 import { PACKAGE_DIR } from "../src/config.js";
@@ -50,6 +51,7 @@ describe("the game's rules have one copy", () => {
 		const names = Object.keys({
 			...clues,
 			...pictograms,
+			...puzzleFile,
 			...schema,
 			...themes,
 		}).join("|");
@@ -139,9 +141,9 @@ describe("what the game would refuse", () => {
 			const data: unknown = JSON.parse(
 				readFileSync(path.join(dirs.puzzlesDir, "001.json"), "utf8"),
 			);
-			expect(schema.validatePuzzleFiles([{ file: "001.json", data }])).toEqual(
-				[],
-			);
+			expect(
+				puzzleFile.validatePuzzleFiles([{ file: "001.json", data }]),
+			).toEqual([]);
 		},
 	);
 });
