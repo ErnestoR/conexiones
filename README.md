@@ -113,6 +113,7 @@ Es un sitio estático: no hay servidor ni cuentas. Los rompecabezas son archivos
 
 - **[TanStack Start](https://tanstack.com/start)** (React 19 y TypeScript) con **Vite**: todas las páginas se generan al construir el sitio, que vive en **GitHub Pages**.
 - **Tailwind CSS 4** para el diseño, y un _service worker_ propio para jugar sin conexión, que [busca primero la versión más reciente](./docs/adr/0009-offline-play-asks-for-the-newest-deploy-first.md).
+- **Poca descarga:** al construir el sitio se revisa cada rompecabezas y se quitan las notas del editor. Las bibliotecas y cada mes de rompecabezas van en archivos aparte, para que una actualización [baje solo lo que cambió](./docs/adr/0020-an-update-downloads-only-what-changed.md).
 - **Vitest** y **Playwright** para las pruebas, **Biome** para el formato y el estilo.
 
 Para correrlo hacen falta Node 24 y pnpm:
@@ -121,7 +122,7 @@ Para correrlo hacen falta Node 24 y pnpm:
 pnpm install
 pnpm dev        # http://localhost:3000/conexiones/
 pnpm check      # tipos, estilo, pruebas y validación de los rompecabezas
-pnpm build      # sitio estático en dist/client
+pnpm build      # sitio estático en dist/client; falla si el primer tablero necesita demasiado JavaScript
 pnpm preview    # sirve ese sitio
 
 pnpm exec playwright install chromium-headless-shell webkit   # solo la primera vez

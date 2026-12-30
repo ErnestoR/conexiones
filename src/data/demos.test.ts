@@ -2,13 +2,9 @@ import { describe, expect, it } from "vitest";
 import { createGame, submitGuess, toggleWord } from "~/game/engine";
 import { clueIssues } from "./clues";
 import { DEMOS } from "./demos";
+import { contentIssues, normalizeWord } from "./puzzleFile";
 import { kidsPuzzles, puzzles } from "./puzzles";
-import {
-	contentIssues,
-	normalizeWord,
-	type Puzzle,
-	pictogramLabels,
-} from "./schema";
+import { type Puzzle, pictogramLabels } from "./schema";
 
 const demos = [
 	["words", DEMOS.ordinary.text],
@@ -23,13 +19,14 @@ function named(puzzle: Puzzle, words: readonly string[]): string[] {
 	return words.map((word) => normalizeWord(labels?.[word] ?? word));
 }
 
-describe.each(demos)("the demo with %s", (_, { puzzle, kinds }) => {
+describe.each(demos)("the demo with %s", (_, { puzzle, kinds, trap }) => {
 	const [, , blue, purple] = puzzle.groups;
 	const wrong = puzzle.misdirections[0]?.words ?? [];
 
 	it("follows the rules of the puzzles", () => {
 		const labels = Object.entries(pictogramLabels(puzzle) ?? {});
-		expect(contentIssues({ ...puzzle, labels })).toEqual([]);
+		const misdirections = [{ apparentCategory: trap, words: wrong }];
+		expect(contentIssues({ ...puzzle, misdirections, labels })).toEqual([]);
 		const entries = [...blue.words, ...named(puzzle, blue.words)];
 		expect(clueIssues(blue.clue, { category: blue.category, entries })).toEqual(
 			[],

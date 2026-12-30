@@ -1,4 +1,5 @@
-import { z } from "zod";
+// The small zod: the game downloads it, and the whole one is 20 KB more.
+import * as z from "zod/mini";
 import { DIFFICULTIES } from "~/data/schema";
 import type { StreakDay } from "./daily";
 import { TIP_KINDS } from "./tips";
@@ -10,20 +11,24 @@ const savedGameSchema = z.object({
 	order: z.array(z.string()),
 	guesses: z.array(z.array(z.string())),
 	/** The group each used tip was about, in order. Games saved before tips existed have none, and broken ones never cost the rest of the game. */
-	tips: z.array(z.enum(DIFFICULTIES)).max(TIP_KINDS.length).catch([]),
+	tips: z.catch(
+		z.array(z.enum(DIFFICULTIES)).check(z.maxLength(TIP_KINDS.length)),
+		[],
+	),
 	/** Set once the finished game has been counted in the stats. */
-	recorded: z.boolean().default(false),
+	recorded: z._default(z.boolean(), false),
 });
 export type SavedGame = z.infer<typeof savedGameSchema>;
 
+const count = z.int().check(z.nonnegative());
 const statsSchema = z.object({
 	v: z.literal(1),
-	played: z.number().int().nonnegative(),
-	won: z.number().int().nonnegative(),
-	currentStreak: z.number().int().nonnegative(),
-	maxStreak: z.number().int().nonnegative(),
+	played: count,
+	won: count,
+	currentStreak: count,
+	maxStreak: count,
 	/** Day number of the last day that was won, for streaks. */
-	lastWonDay: z.number().int().nullable(),
+	lastWonDay: z.nullable(z.int()),
 });
 export type Stats = z.infer<typeof statsSchema>;
 
@@ -44,7 +49,7 @@ function storage(): Storage | null {
 	}
 }
 
-function read<T>(key: string, schema: z.ZodType<T>): T | null {
+function read<T>(key: string, schema: z.ZodMiniType<T>): T | null {
 	const raw = storage()?.getItem(PREFIX + key);
 	if (!raw) return null;
 	try {

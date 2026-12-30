@@ -136,12 +136,7 @@ describe("after the game", () => {
 describe("the pair", () => {
 	const withDecoys = (...decoys: string[][]): Puzzle => ({
 		...testPuzzle,
-		misdirections: decoys.map((words) => ({
-			apparentCategory: "distractor",
-			words,
-			type: "near-miss",
-			explanation: "distractor de pruebas",
-		})),
+		misdirections: decoys.map((words) => ({ words })),
 	});
 
 	it("is two words of the group, the first two when no decoy joins them", () => {
