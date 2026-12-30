@@ -49,8 +49,14 @@ export function ResultsFailed({ results: { missing } }: { results: Results }) {
 	const failed = missing !== null && missing.failures > 0;
 	const before = useRef(false);
 	useEffect(() => {
-		// `Reintentar` goes away with the message, and may have had the focus. What the player was looking at stays in sight.
-		if (before.current && !failed) focusHeading({ preventScroll: true });
+		// `Reintentar` goes away with the message, and may have had the focus: back to the list, where the player was, or else to the heading. What they were looking at stays in sight.
+		if (before.current && !failed) {
+			if (document.activeElement === document.body)
+				document
+					.querySelector<HTMLElement>('main ol a[tabindex="0"]')
+					?.focus({ preventScroll: true });
+			focusHeading({ preventScroll: true });
+		}
 		before.current = failed;
 	}, [failed]);
 	if (!failed) return null;

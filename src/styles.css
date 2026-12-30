@@ -107,13 +107,28 @@
 	[data-mode="dark"] ::selection {
 		@apply bg-fuchsia-700;
 	}
-	/* A message that stays at the end of the screen, where it moves nothing. Not on a low screen or with very large letters: it would cover half of it. What gets the focus is never under it. */
-	@media (height >= 30rem) {
+	/* A message that stays at the end of the screen, where it moves nothing. Not where it would cover half of it, on a screen both low and narrow. What gets the focus is never under it. */
+	@media (height >= 22rem), (width >= 26rem) {
 		[data-over-the-page] {
 			position: sticky;
 		}
+		/* It is in sight already: without this, the browser scrolls to get it out of that room. */
+		[data-over-the-page] button {
+			scroll-margin-bottom: -11rem;
+		}
 		html:has([data-over-the-page]) {
 			scroll-padding-bottom: 11rem;
+		}
+	}
+	@media (height < 22rem) and (width >= 26rem) {
+		html:has([data-over-the-page]) {
+			scroll-padding-bottom: 5.5rem;
+		}
+	}
+	/* With little room, only its title and its button are seen. The rest is still read out. */
+	@media (height < 22rem), (width < 20rem) {
+		[data-over-the-page] p + p {
+			@apply sr-only;
 		}
 	}
 	/* While a dialog is open, a finger or a wheel over it does not scroll the page behind. */

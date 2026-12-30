@@ -5448,12 +5448,25 @@ async function slowMonthJourney(browser: Browser) {
 			});
 		await lost.page.unroute(new RegExp(`/${monthFileOf(won)}-`));
 		await again.focus();
+		await settle(lost.page);
+		const place = await lost.page.evaluate(() => scrollY);
 		await lost.page.keyboard.press("Enter");
 		await nameHas(lost.page, "Resuelto");
 		await again.waitFor({ state: "detached" });
 		await untilFocusOn(
-			lost.page.locator("main h1"),
+			lost.page.locator(
+				section === "archive" ? 'main ol a[tabindex="0"]' : "main h1",
+			),
 			"when the results came after all",
+		);
+		expect(
+			(await ringNow(lost.page)) === "ours",
+			`the focus should show in ${path} when the results came after all`,
+		);
+		const now = await lost.page.evaluate(() => scrollY);
+		expect(
+			now === place,
+			`${path} should stay in its place when they came, went from ${place} to ${now}`,
 		);
 		await lost.close();
 		return true;
@@ -5522,6 +5535,7 @@ async function stillRowsJourney(browser: Browser) {
 		await untilCount(waiting, 0, "the results on their way");
 		await again.waitFor({ state: "detached" });
 		await expectStill("when they do");
+		expect((await ringNow(page)) === "none", "a tap should show no ring");
 		await close();
 	};
 	const letters = [16, 20, 24];
@@ -7864,7 +7878,50 @@ async function archiveKeysJourney() {
 		await press("End");
 		await expectRow(last, "at the end, without the results");
 
-		// The message goes when another tab erases the progress, and the focus stays.
+		// On its side, and at 200 % either way, the message is in sight too, and thin enough for a row with its ring over it.
+		const again = page.getByRole("button", { name: "Reintentar" });
+		const upright = page.viewportSize() ?? PHONE;
+		for (const [width, height] of [
+			[844, 390],
+			[320, 460],
+			[422, 195],
+			[195, 422],
+		] as const) {
+			await page.setViewportSize({ width, height });
+			await press("Home");
+			for (const [i, p] of all.slice(0, 6).entries()) {
+				if (i > 0) await press("ArrowDown");
+				const when = `over the message at ${width}x${height}`;
+				await untilFocusOn(row(p), when);
+				await settle(page);
+				const { bar, room } = await page.evaluate(() => {
+					const boxOf = (el: Element | null) =>
+						el?.getBoundingClientRect() ?? new DOMRect();
+					const bar = boxOf(document.querySelector("[data-over-the-page]"));
+					const row = boxOf(document.activeElement);
+					return {
+						bar: bar.bottom <= innerHeight ? bar.height / innerHeight : 1,
+						room: Math.min(bar.top - row.bottom, row.top),
+					};
+				});
+				expect(
+					bar > 0 && bar < 0.4 && room >= 5,
+					`#${p.id} should be ${when}, which has ${Math.round(bar * 100)} % of the screen, with ${room}px for its ring`,
+				);
+			}
+		}
+		await page.setViewportSize(upright);
+		await press("End");
+
+		// The message goes when another tab erases the progress. The focus was on its button, and goes back to the row that had it.
+		const y = () => page.evaluate(() => scrollY);
+		const before = await y();
+		await again.focus();
+		await settle(page);
+		expect(
+			Math.abs((await y()) - before) <= 1,
+			`the focus on \`Reintentar\` should not scroll the page, went from ${before} to ${await y()}`,
+		);
 		const tab = watched(await context.newPage());
 		await tab.clock.setFixedTime(noon);
 		await tab.goto(`${pages.origin}${BASE}/archivo`);
@@ -7873,12 +7930,8 @@ async function archiveKeysJourney() {
 		await question.getByRole("button", { name: "Borrar progreso" }).click();
 		await page.bringToFront();
 		await row(first).getByText("Sin jugar").waitFor();
-		await untilCount(
-			page.getByRole("button", { name: "Reintentar" }),
-			0,
-			"the message",
-		);
-		await expectRow(last, "when the progress is erased");
+		await untilCount(again, 0, "the message");
+		await untilFocusOn(row(last), "when the progress is erased");
 		await tab.close();
 		await page.unroute(files);
 
