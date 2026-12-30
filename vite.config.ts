@@ -4,6 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import viteReact from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
+import { chunkOf, pageScriptInMainFile } from "./scripts/chunks.ts";
 import { PUZZLES_DIR, puzzleFileNames } from "./scripts/puzzle-files.ts";
 import { puzzleFiles } from "./scripts/puzzle-plugin.ts";
 import { type Audience, isKids, playablePuzzles } from "./src/data/schema.ts";
@@ -37,8 +38,18 @@ export default defineConfig({
 			filePath.endsWith(".woff2") ? false : undefined,
 	},
 	resolve: { tsconfigPaths: true },
+	environments: {
+		client: {
+			build: {
+				rolldownOptions: {
+					output: { codeSplitting: { groups: [{ name: chunkOf }] } },
+				},
+			},
+		},
+	},
 	plugins: [
 		puzzleFiles(),
+		pageScriptInMainFile(),
 		tailwindcss(),
 		tanstackStart({
 			pages: puzzlePages,

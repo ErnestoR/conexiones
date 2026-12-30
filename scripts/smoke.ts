@@ -52,6 +52,7 @@ import {
 } from "../src/game/daily.ts";
 import { pictogramPuzzle, testPuzzle } from "../src/game/fixtures.ts";
 import { tipPair } from "../src/game/tips.ts";
+import { HASHED_FOLDER } from "../src/offline/releases.ts";
 import { BASE, HOST, type PagesServer, servePages } from "./pages-server.ts";
 import { PUZZLES_DIR, puzzleFileNames } from "./puzzle-files.ts";
 import { openBrowser } from "./silent-browser.ts";
@@ -476,6 +477,7 @@ const PARTS = {
 		offlineJourney,
 		offlineMidnightJourney,
 		deployJourney,
+		halfUpdateJourney,
 		openGameJourney,
 		slowNetworkJourney,
 		lostRequestJourney,
@@ -4442,11 +4444,89 @@ async function deployJourney(browser: Browser) {
 	const now = await saves(page);
 	for (const [key, value] of Object.entries(saved))
 		expect(now[key] === value, `${key} should survive the update`);
-	const sizes = pages.log.filter(({ file }) => file.endsWith(".woff2"));
-	expect(sizes.length === 0, "files that did not change should not be fetched");
+	const fetched = pages.log.map(({ file }) => file);
+	expect(
+		!fetched.some(
+			(file) => file.startsWith(HASHED_FOLDER) && existsSync(join(ROOT, file)),
+		),
+		`files that did not change should not be fetched, got ${fetched.join(", ")}`,
+	);
+	// One more puzzle changes the file of its month, and the libraries, the fonts and the other months stay.
+	const months = fetched.filter((file) => file.includes("/puzzles-"));
+	expect(
+		months.length === 1 &&
+			months[0]?.includes(`/puzzles-${monthOf(next.puzzle.date)}-`) &&
+			!fetched.some((file) => /\/vendor-|\.woff2$/.test(file)),
+		`a new puzzle should change only its month, got ${fetched.join(", ")}`,
+	);
 	const kilobytes = pages.log.reduce((sum, { bytes }) => sum + bytes, 0) / 1024;
 	console.log(
 		`✔ a new deploy shows on the next launch, progress kept (${Math.round(kilobytes)} KB)`,
+	);
+	await context.close();
+	pages.close();
+}
+
+/**
+ * An update that stops halfway, because the network goes away with some of its
+ * files on the device, changes nothing: the old release goes on being played,
+ * whole. The next launch with a network fetches the rest, and only the rest.
+ */
+async function halfUpdateJourney(browser: Browser) {
+	const next = await buildDeploy("next");
+	const { pages, context, open } = await phoneOn(browser, ROOT);
+	const first = await open(`/rompecabezas/${puzzle.id}`);
+	await untilOffline(first);
+	await solveGroup(first, puzzle, yellow);
+	await first.close();
+
+	pages.site = next.site;
+	pages.log.length = 0;
+	const arrived = () =>
+		pages.log
+			.map(({ file }) => file)
+			.filter((file) => file.startsWith(HASHED_FOLDER));
+	pages.sticks = (file) =>
+		file.startsWith(HASHED_FOLDER) && arrived().length >= 4;
+	pages.network = "stuck";
+	const old = await open(`/rompecabezas/${puzzle.id}`);
+	const tiles = old.getByLabel("Tablero").getByRole("button");
+	await untilCount(tiles, 12, "the saved game, on the old release");
+	const half = arrived();
+	expect(half.length >= 4, `some files should have arrived, got ${half}`);
+	await old.close();
+	pages.network = "down";
+	const played = new Set<string>();
+	context.on("requestfinished", (request) => {
+		played.add(new URL(request.url()).pathname.slice(BASE.length + 1));
+	});
+	const offline = await open("/");
+	await dailyHeading(offline, todayId(nextDay)).waitFor();
+	await offline.goto(`${pages.origin}${BASE}/rompecabezas/${puzzle.id}`);
+	await untilCount(
+		offline.getByLabel("Tablero").getByRole("button"),
+		12,
+		"the saved game, offline",
+	);
+	const scripts = [...played].filter((file) => file.endsWith(".js"));
+	const strange = scripts.filter((file) => !existsSync(join(ROOT, file)));
+	expect(
+		scripts.length > 1 && strange.length === 0,
+		`the old release should run on its own files, got ${strange} of ${scripts}`,
+	);
+	await offline.close();
+
+	pages.network = "up";
+	pages.log.length = 0;
+	const page = await open("/");
+	await dailyHeading(page, next.puzzle.id).waitFor();
+	const rest = arrived();
+	expect(
+		rest.length > 0 && !rest.some((file) => half.includes(file)),
+		`only the rest should be fetched, got ${half} and then ${rest}`,
+	);
+	console.log(
+		"✔ an update that stops halfway changes nothing, and the next launch ends it",
 	);
 	await context.close();
 	pages.close();
@@ -4546,7 +4626,7 @@ async function slowNetworkJourney(browser: Browser) {
 	pages.network = "up";
 
 	pages.site = next.site;
-	pages.sticks = (file) => file.startsWith("assets/");
+	pages.sticks = (file) => file.startsWith(HASHED_FOLDER);
 	pages.network = "stuck";
 	const slow = await launch("a slow download");
 	await untilCount(
