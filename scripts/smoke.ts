@@ -6822,6 +6822,8 @@ async function tutorialLayoutJourney() {
 						requestAnimationFrame(() => requestAnimationFrame(done)),
 					);
 				}, screen.letters);
+				// On their way to their places, tiles can stick out for a moment.
+				await finishAnimations(page);
 				const size = nameOf(screen);
 				for (const problem of await tutorial(page).evaluate(tutorialProblems))
 					problems.push(`${kind}, ${scene} at ${size}: ${problem}`);
