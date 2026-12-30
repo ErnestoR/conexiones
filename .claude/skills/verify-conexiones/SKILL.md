@@ -18,7 +18,7 @@ pnpm build                                              # builds the pictogram f
 
 Ready means `dist/client/index.html`, `dist/client/404.html`, `dist/client/sw.js`, `dist/client/release.json`, `dist/client/archivo/index.html` and one `dist/client/rompecabezas/<id>/index.html` per playable puzzle (`dist/client/ninos/<id>/index.html` for a kids one) exist (placeholders 900-999 get no page once a real puzzle exists).
 
-`pnpm smoke` starts its own static server on port 4173 (override with `PORT=...`) that mimics GitHub Pages (`scripts/pages-server.ts`), runs the journeys below, and stops the server. Nothing stays running. `pnpm smoke play`, `loss`, `looks`, `days`, `kids`, `menu`, `sound`, `tips`, `tutorial`, `a11y` or `offline` runs one part, so the parts can run side by side, each with its own `PORT`; `pnpm smoke --list` prints them as JSON. For manual poking, `pnpm preview` serves the build at http://localhost:4173/conexiones/. Set `VIDEO_DIR=<dir>` to also record a short WebM clip of a solve and a shuffle.
+`pnpm smoke` starts its own static server on port 4173 (override with `PORT=...`) that mimics GitHub Pages (`scripts/pages-server.ts`), runs the journeys below, and stops the server. Nothing stays running. `pnpm smoke play`, `loss`, `looks`, `days`, `kids`, `menu`, `sound`, `tips`, `tutorial`, `a11y`, `metrics` or `offline` runs one part, so the parts can run side by side, each with its own `PORT`; `pnpm smoke --list` prints them as JSON. For manual poking, `pnpm preview` serves the build at http://localhost:4173/conexiones/. Set `VIDEO_DIR=<dir>` to also record a short WebM clip of a solve and a shuffle.
 
 ## Doctor
 
@@ -69,6 +69,7 @@ Handles that are stable:
 - Archive: everything under the calendar is `getByRole("region", { name: "Rompecabezas abiertos" })`, and its rows are the `listitem`s in it, only those of the month in sight (`?mes=2026-12`; `archiveOf(puzzle)` in `scripts/smoke.ts` is the URL that lists a puzzle). Each day is a level 3 heading (`jueves 24 de diciembre Hoy`) and a list of the same name. It opens scrolled to today; the filter chips are buttons in `getByRole("group", { name: "Filtrar rompecabezas" })` (`Todos`, `Fácil`, `Media`, `Difícil`, `Pictogramas`, the active one has `aria-pressed="true"`) and drive `?dificultad=facil|media|dificil|pictogramas`.
 - Kids section: `getByRole("banner").getByRole("link", { name: "Niños", exact: true })` opens it, with `aria-current="page"` while inside; headings name the day (`Rompecabezas de hoy`, `Rompecabezas del 4 de diciembre`) and results read `Resuelto`, `No salió`, `Sin terminar`, `Sin jugar`, `Cerrado` (see [features/kids.md](./features/kids.md)).
 - Service worker: blocked in every part but `offline` (and the offline journeys of `kids` and `tutorial`), so a journey is a first visit; see [features/offline.md](./features/offline.md).
+- Statistics: nothing counts at a local address. `pnpm smoke metrics` opens the build at the published one and catches what it sends; see [features/metrics.md](./features/metrics.md), and never let a test reach the counter.
 - Routes: `/conexiones/` (daily, client-only), `/conexiones/ninos`, `/conexiones/ninos/<id>`, `/conexiones/ninos/dias`, `/conexiones/rompecabezas/<id>`, `/conexiones/archivo` (optionally `?mes=<month>` and `?dificultad=<slug>`). To see an archive state without playing it, seed `conexiones:puzzle:<id>` in localStorage (`savedGame` in `scripts/smoke.ts`) and choose today with `page.clock.setFixedTime(noonOf(dayOf(puzzle.date)))`. Append `?spa` to any URL on the smoke server to force the `404.html` fallback path.
 
 The script picks the first playable puzzle from `puzzles/` with the app's rule (`playablePuzzles` in `src/data/schema.ts`: placeholders 900-999 only while no real puzzle exists) and derives every word from its groups, so it keeps working when the real set lands or the placeholders are deleted. It also groups the playable puzzles by tier, so the archive-filter assertions and the per-tier header screenshots follow whatever `puzzles/` contains.
@@ -109,7 +110,7 @@ gh pr view <number> --json body -q .body | perl -pe 's/!\[(.*?)\]\((\S+?)\)/<img
 
 ## In CI
 
-- `.github/workflows/ci.yml` runs `pnpm check` and `pnpm build` once for each push to a pull request. On `main` the deploy runs both. A pushed branch without a pull request runs nothing by itself; start this workflow with `gh workflow run ci.yml --ref <branch>`.
+- `.github/workflows/ci.yml` runs `pnpm check` and `pnpm build` once for each push to a pull request, and not at all while it conflicts with `main`: resolve that first. On `main` the deploy runs both. A pushed branch without a pull request runs nothing by itself; start this workflow with `gh workflow run ci.yml --ref <branch>`.
 - `.github/workflows/full-tests.yml` runs on every pull request that changes more than Markdown (the generator's prompts count as code): one build, then a job for each part of `pnpm smoke --list` against it, and `pnpm -C tools/puzzle-pipeline check` in a job of its own. A part added to `PARTS` in `scripts/smoke.ts` gets its job without touching the workflow. It informs and does not block the merge.
 - `.github/workflows/deploy.yml` calls that same workflow after a merge and publishes the build it tested only if everything passes ([why, and how to publish anyway](../../../docs/adr/0010-full-tests-block-the-deploy-not-the-merge.md)). A newer push to `main` cancels a deploy that is still building or testing, so a cancelled one with a newer deploy after it is not a failure. A deploy waits for the one before it, and fails with an error that says what to do if that takes 25 minutes ([when, and why](../../../docs/adr/0013-a-newer-push-replaces-a-deploy-until-it-publishes.md)).
 - The runner draws text in Liberation Sans, as wide as Arial: over Android's Roboto, under San Francisco, which iPhones and a local run on a Mac use. A word can therefore pass in CI and fail locally; the local result is the stricter one.
@@ -122,7 +123,7 @@ gh pr view <number> --json body -q .body | perl -pe 's/!\[(.*?)\]\((\S+?)\)/<img
 ## Helpers
 
 - `scripts/smoke.ts` (run with `pnpm smoke`): server + journeys + screenshots, plus an optional clip.
-- `scripts/silent-browser.ts`: `openBrowser` opens Chromium or WebKit so that nobody hears it, and the page notices nothing.
+- `scripts/silent-browser.ts`: `openBrowser` opens Chromium or WebKit so that nobody hears it, and the page notices nothing. Chromium does not find the site's counter either.
 - `scripts/spoilers.ts`: replaces puzzle texts by their place in what the smoke test logs about a failure.
 - `scripts/pages-server.ts`: a local GitHub Pages that can go down, get stuck or deploy another build.
 - `scripts/validate-puzzles.ts` (run with `pnpm validate:puzzles`): data rules for `puzzles/*.json` (`src/data/puzzleFile.ts`, the same ones the generator holds its candidates to), and one puzzle of each type a day.

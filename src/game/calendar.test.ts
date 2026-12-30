@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
+	columnOf,
 	dayName,
+	dayTarget,
+	entryDay,
 	hasMonth,
 	isMonth,
 	longDayName,
@@ -8,6 +11,7 @@ import {
 	monthOf,
 	nextMonth,
 	shownMonth,
+	topDay,
 	weeksOf,
 } from "./calendar";
 import { dayOf } from "./daily";
@@ -109,6 +113,87 @@ describe("the months of the archive", () => {
 		expect(shown(undefined, "2026-10-09")).toBe("2026-12");
 		expect(shown("2026-10", "2026-10-09")).toBe("2026-12");
 		expect(shownMonth([], undefined, dayOf("2026-10-09"))).toBe("2026-10");
+	});
+});
+
+describe("the keys on a day", () => {
+	const go = (key: string, from: string) => dayTarget(key, from);
+
+	it.each([
+		["ArrowLeft", "2026-12-16", "2026-12-15"],
+		["ArrowRight", "2026-12-16", "2026-12-17"],
+		["ArrowUp", "2026-12-16", "2026-12-09"],
+		["ArrowDown", "2026-12-16", "2026-12-23"],
+		["Home", "2026-12-16", "2026-12-13"],
+		["End", "2026-12-16", "2026-12-19"],
+		["PageUp", "2027-01-16", "2026-12-16"],
+		["PageDown", "2026-12-16", "2027-01-16"],
+	])("%s leads from %s to %s", (key, from, to) => {
+		expect(go(key, from)).toBe(to);
+	});
+
+	it("go on into the month beside, also across the year", () => {
+		expect(go("ArrowRight", "2026-12-31")).toBe("2027-01-01");
+		expect(go("ArrowLeft", "2027-01-01")).toBe("2026-12-31");
+		expect(go("ArrowRight", "2027-02-28")).toBe("2027-03-01");
+		expect(go("ArrowRight", "2028-02-28")).toBe("2028-02-29");
+		expect(go("ArrowLeft", "2028-03-01")).toBe("2028-02-29");
+	});
+
+	it("land on the last day of a shorter month", () => {
+		expect(go("PageDown", "2027-01-31")).toBe("2027-02-28");
+		expect(go("PageDown", "2028-01-31")).toBe("2028-02-29");
+		expect(go("PageUp", "2028-03-30")).toBe("2028-02-29");
+		expect(go("PageUp", "2027-07-31")).toBe("2027-06-30");
+		expect(go("PageDown", "2027-02-28")).toBe("2027-03-28");
+	});
+
+	it("up and down end with the days in sight", () => {
+		// December starts on a Tuesday, so there is no Sunday over the 6th.
+		for (const day of ["2026-12-01", "2026-12-05", "2026-12-06"])
+			expect(go("ArrowUp", day)).toBeNull();
+		expect(go("ArrowUp", "2026-12-08")).toBe("2026-12-01");
+		for (const day of ["2026-12-25", "2026-12-26", "2026-12-31"])
+			expect(go("ArrowDown", day)).toBeNull();
+		expect(go("ArrowDown", "2026-12-24")).toBe("2026-12-31");
+	});
+
+	it("`Home` and `End` stay in a week that the month cuts", () => {
+		expect(go("Home", "2026-12-03")).toBe("2026-12-01");
+		expect(go("End", "2026-12-03")).toBe("2026-12-05");
+		expect(go("Home", "2026-12-31")).toBe("2026-12-27");
+		expect(go("End", "2026-12-29")).toBe("2026-12-31");
+		expect(go("Home", "2026-12-06")).toBe("2026-12-06");
+	});
+
+	it("are no others", () => {
+		for (const key of ["Enter", " ", "Tab", "a"])
+			expect(go(key, "2026-12-16")).toBeNull();
+	});
+});
+
+describe("the days of a month", () => {
+	it("have a column, and each column a first day", () => {
+		expect(columnOf("2026-12-06")).toBe(0);
+		expect(columnOf("2026-12-05")).toBe(6);
+		expect([0, 1, 2, 6].map((column) => topDay("2026-12", column))).toEqual([
+			"2026-12-06",
+			"2026-12-07",
+			"2026-12-01",
+			"2026-12-05",
+		]);
+		// Fills its weeks exactly.
+		expect(topDay("2026-02", 0)).toBe("2026-02-01");
+	});
+
+	it("are entered on the last one used, or today, or the first that opens", () => {
+		const open = ["2026-12-09", "2026-12-04"];
+		const enter = (month: string, last: string | null, today: string) =>
+			entryDay(month, last, today, open);
+		expect(enter("2026-12", "2026-12-20", "2026-12-15")).toBe("2026-12-20");
+		expect(enter("2026-12", "2027-01-20", "2026-12-15")).toBe("2026-12-15");
+		expect(enter("2026-12", null, "2027-01-15")).toBe("2026-12-04");
+		expect(entryDay("2027-02", null, "2027-01-15", [])).toBe("2027-02-01");
 	});
 });
 

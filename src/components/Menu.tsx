@@ -10,7 +10,7 @@ import {
 import { flushSync } from "react-dom";
 import type { Appearance } from "~/game/storage";
 import { appearance } from "./appearance";
-import { isAlone } from "./boardKeys";
+import { isAlone } from "./arrowKeys";
 import { ROUND_CLASS } from "./Controls";
 import { EraseProgress } from "./EraseProgress";
 import { LineIcon } from "./LineIcon";

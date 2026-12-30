@@ -87,11 +87,12 @@ const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 /** Polls the page until `predicate` holds. Works while the page's fake clock is paused. */
 async function until(
 	page: Page,
-	predicate: () => boolean | Promise<boolean>,
+	predicate: (arg: string) => boolean | undefined | Promise<boolean>,
 	what: string,
+	arg = "",
 ): Promise<void> {
 	for (let i = 0; i < 100; i++) {
-		if (await page.evaluate(predicate)) return;
+		if (await page.evaluate(predicate, arg)) return;
 		await sleep(50);
 	}
 	throw new Error(`✖ timed out waiting for ${what}`);
@@ -437,6 +438,15 @@ const CHOICES = [
 	{ chosen: "system", dark: true, look: DARK },
 ] as const;
 let kidsSite: Promise<KidsSite> | undefined;
+/** Where the site is published. Only there does it count. */
+const PUBLISHED = "https://ernestor.github.io";
+/** By then a page has counted all it will (`FIRST_COUNT_MS` in src/metrics/page.ts, and some more). */
+const COUNTED_MS = 1500;
+/** The contexts of the `metrics` part, which are at that address. Any other that tries to count fails its journey. */
+const published = new Set<BrowserContext>();
+
+const isCount = (url: string) =>
+	new URL(url).hostname.endsWith("goatcounter.com");
 /** The later deploys that this run has built. */
 const deploys = new Map<string, Promise<Deploy>>();
 
@@ -507,6 +517,7 @@ const PARTS = {
 	a11y: [
 		keyboardGameJourney,
 		arrowsJourney,
+		calendarKeysJourney,
 		keyboardLossJourney,
 		keyboardPagesJourney,
 		keyboardMenuJourney,
@@ -514,6 +525,7 @@ const PARTS = {
 		scrollbarJourney,
 		axeJourney,
 	],
+	metrics: [metricsJourneys],
 	offline: [
 		installJourney,
 		safeAreaJourney,
@@ -607,6 +619,12 @@ function visitorsOf(browser: Browser): Browser["newContext"] {
 	return async (options) => {
 		const context = await newContext({ serviceWorkers: "block", ...options });
 		await context.clock.setSystemTime(noonOf(lastDay));
+		context.on("request", (request) => {
+			expect(
+				published.has(context) || !isCount(request.url()),
+				`only the published site should count, got ${request.url()} from ${ORIGIN}`,
+			);
+		});
 		return context;
 	};
 }
@@ -2036,8 +2054,12 @@ function daySwitch(page: Page): Locator {
 /** The calendar's square of a date, which says everything it shows. */
 function calendarDay(page: Page, date: string): Locator {
 	return page
-		.getByRole("table")
-		.getByRole("cell", { name: new RegExp(`^${dayName(date)}(,|\\.)`) });
+		.getByRole("grid")
+		.locator("td")
+		.filter({
+			has: page.locator(`[data-date="${date}"]`),
+		})
+		.or(page.getByRole("grid").locator(`td[data-date="${date}"]`));
 }
 
 function lockedNotice(page: Page): Locator {
@@ -2100,7 +2122,7 @@ async function dailyPuzzlesJourney(browser: Browser) {
 		);
 
 		await page.goto(`${ORIGIN}${BASE}/archivo`);
-		await page.getByRole("table").waitFor();
+		await page.getByRole("grid").waitFor();
 		const open = playable.filter((p) => isOpen(p, day));
 		await expectArchiveDays(page, open, day, `on ${dateOf(day)}`);
 		const linked = await page
@@ -2451,26 +2473,29 @@ async function calendarJourney(browser: Browser) {
 	await page.goto(`${ORIGIN}${BASE}/archivo?mes=${first}`);
 	const previous = page.getByRole("button", { name: "Mes anterior" });
 	const next = page.getByRole("button", { name: "Mes siguiente" });
-	await page.getByRole("table", { name: monthName(first) }).waitFor();
+	await page.getByRole("grid", { name: monthName(first) }).waitFor();
 	expect(await previous.isDisabled(), "the calendar starts at its first month");
 	for (let month = first; month <= last; month = nextMonth(month)) {
-		const table = page.getByRole("table", { name: monthName(month) });
+		const table = page.getByRole("grid", { name: monthName(month) });
 		await table.waitFor();
 		for (const date of dates.filter((d) => monthOf(d) === month)) {
 			const day = puzzlesFor(dayOf(date));
 			const open = dayOf(date) <= today;
 			const theme = day.find((p) => p.theme)?.theme ?? themeOfDay(date);
 			const cell = calendarDay(page, date);
-			const text = (await cell.getByRole("link").count())
-				? await cell.getByRole("link").getAttribute("aria-label")
-				: await cell.locator(".sr-only").textContent();
+			const text = await page
+				.locator(`[data-date="${date}"]`)
+				.getAttribute("aria-label");
+			const types = day.map(typeName);
 			const expected = [
-				dayName(date) + (dayOf(date) === today ? ", hoy" : ""),
+				longDayName(date) + (dayOf(date) === today ? ", hoy" : ""),
 				...(theme ? [`Tema: ${THEMES[theme].name}`] : []),
-				...day.map(
-					(p) =>
-						`${typeName(p)}: ${(open ? (states[playable.indexOf(p) % 4] as string) : "Bloqueado").toLowerCase()}`,
-				),
+				...(open
+					? day.map(
+							(p, i) =>
+								`${types[i]}: ${(states[playable.indexOf(p) % 4] as string).toLowerCase()}`,
+						)
+					: [`Bloqueado hasta ese día: ${types.join(", ").toLowerCase()}`]),
 			].join(". ");
 			expect(
 				text === expected,
@@ -2490,7 +2515,7 @@ async function calendarJourney(browser: Browser) {
 		"the calendar ends at its last month",
 	);
 	await page.reload();
-	await page.getByRole("table", { name: monthName(last) }).waitFor();
+	await page.getByRole("grid", { name: monthName(last) }).waitFor();
 	// A month that does not exist is no month: the current one shows.
 	for (const wrong of ["2026-13", "2026-1", "2027-00", "nada"]) {
 		await page.goto(`${ORIGIN}${BASE}/archivo?mes=${wrong}`);
@@ -2732,7 +2757,7 @@ async function monthWithoutPuzzlesJourney(browser: Browser) {
 	const page = watched(await context.newPage());
 	await page.clock.setFixedTime(noonOf(today));
 	const expectMonth = async (month: Month, when: string) => {
-		await page.getByRole("table", { name: monthName(month) }).waitFor();
+		await page.getByRole("grid", { name: monthName(month) }).waitFor();
 		await expectArchiveDays(page, playable, today, when, month);
 	};
 	const link = page.getByRole("link", { name: "Archivo", exact: true });
@@ -5018,10 +5043,10 @@ async function kidsPlayJourney(browser: Browser) {
 
 	await dialog.getByRole("link", { name: "Otros días" }).click();
 	const states = async (expected: Map<Puzzle, string>) => {
-		await page.getByRole("table").waitFor();
+		await page.getByRole("grid").waitFor();
 		for (const [p, state] of expected)
-			await calendarDay(page, p.date)
-				.filter({ has: page.getByText(state).or(page.getByLabel(state)) })
+			await page
+				.locator(`[data-date="${p.date}"][aria-label*="${state}"]`)
 				.waitFor();
 	};
 	await states(
@@ -5145,7 +5170,7 @@ async function kidsEveryDayJourney(browser: Browser) {
 			await expectInKids(page, when);
 
 			await open("/ninos/dias");
-			await page.getByRole("table").waitFor();
+			await page.getByRole("grid").waitFor();
 			const linked = await page
 				.locator("main table a")
 				.evaluateAll((links) => links.length);
@@ -5156,7 +5181,7 @@ async function kidsEveryDayJourney(browser: Browser) {
 					`${step} should lead to no month without kids puzzles ${when}`,
 				);
 			await open("/ninos/dias?mes=2027-01");
-			await page.getByRole("table", { name: "diciembre de 2026" }).waitFor();
+			await page.getByRole("grid", { name: "diciembre de 2026" }).waitFor();
 			expect(
 				linked === all.filter((p) => isOpen(p, day)).length,
 				`the kids calendar should lead to every open puzzle and to no other ${when}, got ${linked}`,
@@ -5170,7 +5195,7 @@ async function kidsEveryDayJourney(browser: Browser) {
 			).waitFor();
 			await expectOutsideKids(page, `on the home page ${when}`);
 			await open("/archivo");
-			await page.getByRole("table").waitFor();
+			await page.getByRole("grid").waitFor();
 			await expectArchiveDays(
 				page,
 				playable.filter((p) => isOpen(p, day)),
@@ -5264,7 +5289,22 @@ async function kidsLockedJourney(browser: Browser) {
 				(await day.getByRole("link").count()) === 0,
 				"a kids day should not open before midnight",
 			);
+			await days.setViewportSize({ width: 390, height: 240 });
+			await day.focus();
+			const place = await days.evaluate(() => {
+				scrollTo(0, document.body.scrollHeight);
+				return scrollY;
+			});
 			await day.getByRole("link").waitFor();
+			await untilFocusOn(
+				day.getByRole("link"),
+				"on the day that had it when it opened",
+			);
+			const now = await days.evaluate(() => scrollY);
+			expect(
+				place > 200 && now === place,
+				`midnight should not scroll the page, which was at ${place} and is at ${now}`,
+			);
 		})(),
 	]);
 	for (const page of [own, home, days]) await page.context().close();
@@ -5339,7 +5379,7 @@ async function kidsLayoutJourney(browser: Browser) {
 			] as const) {
 				await open(path);
 				await (path === "/ninos/dias"
-					? page.getByRole("table")
+					? page.getByRole("grid")
 					: page.getByLabel("Tablero")
 				).waitFor();
 				if (name === "pictures") {
@@ -5381,7 +5421,7 @@ async function kidsLayoutJourney(browser: Browser) {
 				await open(path);
 				await page
 					.getByLabel("Tablero")
-					.or(page.getByRole("table"))
+					.or(page.getByRole("grid"))
 					.first()
 					.waitFor();
 				await page.addStyleTag({ content: `html{font-size:${text}%}` });
@@ -6156,7 +6196,7 @@ function recordHeard() {
 	const hidden = '[aria-hidden="true"], [inert]';
 	new MutationObserver((changes) => {
 		const whole = new Set<Element>();
-		for (const { target, addedNodes } of changes) {
+		for (const { target, addedNodes, type } of changes) {
 			const from = target instanceof Element ? target : target.parentElement;
 			const region = from?.closest('[role="status"], [aria-live]');
 			if (!region || region.closest(hidden)) continue;
@@ -6166,7 +6206,7 @@ function recordHeard() {
 			if (region.matches('[role="status"], [aria-atomic="true"]'))
 				whole.add(region);
 			else
-				for (const node of addedNodes)
+				for (const node of type === "characterData" ? [target] : addedNodes)
 					if (node.textContent) heard.push(node.textContent);
 		}
 		for (const { textContent } of whole)
@@ -6617,6 +6657,264 @@ async function arrowsJourney() {
 	);
 }
 
+/**
+ * The results calendar by keyboard, in the archive and in the kids section, in
+ * Chromium and in WebKit: one stop of `Tab`, the arrows from day to day, into
+ * the month beside and up to the month changer, and a focus that is never lost.
+ */
+async function calendarKeysJourney() {
+	const { pages, words, themed, locked, ordinary } = await openKidsSite();
+	const today = dateOf(ORDINARY_DAY);
+	const beside = (date: string, by: number) => dateOf(dayOf(date) + by);
+	const play = async (newVisitor: Browser["newContext"]) => {
+		const context = await newVisitor({
+			viewport: { width: 320, height: 640 },
+			reducedMotion: "reduce",
+		});
+		await context.addInitScript(recordHeard);
+		const page = watched(await context.newPage());
+		const press = async (...keys: string[]) => {
+			for (const key of keys) await page.keyboard.press(key);
+		};
+		const day = (date: string) => page.locator(`[data-date="${date}"]`);
+		const step = (name: "Mes anterior" | "Mes siguiente") =>
+			page.getByRole("button", { name });
+		const expectDay = async (date: string, when: string) => {
+			await untilFocusOn(day(date), when);
+			const ring = await ringNow(page);
+			expect(ring === "ours", `${date} should have the ring ${when}: ${ring}`);
+			const stops = await page.locator('[data-date][tabindex="0"]').count();
+			expect(stops === 1, `the days should be one stop ${when}, got ${stops}`);
+		};
+		const visit = async (path: string, date: string) => {
+			await page.goto("about:blank");
+			await page.clock.setFixedTime(noonOf(dayOf(date)));
+			await page.goto(`${pages.origin}${BASE}${path}`);
+			await page.getByRole("grid").waitFor();
+			await settle(page);
+		};
+
+		// The archive, after its last puzzle: this month, and a year of months with nothing behind it.
+		await visit("/archivo", today);
+		let tabs = 0;
+		while (
+			!(await page.evaluate(() => document.activeElement?.closest("td")))
+		) {
+			expect(++tabs < 20, "`Tab` should lead to the calendar");
+			await press("Tab");
+		}
+		await expectDay(today, "where `Tab` enters");
+		await press("Tab");
+		expect(
+			await page.evaluate(() => !document.activeElement?.closest("td")),
+			"another `Tab` should leave the days",
+		);
+		await visit("/archivo", today);
+		await press("ArrowDown");
+		expect(
+			await page.evaluate(() => document.activeElement === document.body),
+			"with the focus nowhere, up and down should scroll the page",
+		);
+		await press("ArrowLeft");
+		await expectDay(today, "at the first arrow");
+		await press("ArrowLeft");
+		await expectDay(beside(today, -1), "at `ArrowLeft`");
+		await press("Shift+ArrowLeft", "ArrowRight");
+		await expectDay(today, "at `ArrowRight`, and not with `Shift`");
+		const column = new Date(today).getUTCDay();
+		await press("End");
+		await expectDay(beside(today, 6 - column), "at `End`");
+		await press("Home");
+		await expectDay(beside(today, -column), "at `Home`");
+
+		// Into the month beside, and nowhere past the last one.
+		const month = monthOf(today);
+		const before = nextMonth(month, -1);
+		const first = `${month}-01`;
+		await heardNow(page);
+		while (!(await day(first).evaluate((el) => el === document.activeElement)))
+			await press("ArrowLeft");
+		await press("ArrowLeft");
+		await expectDay(beside(first, -1), "on the last day of the month before");
+		await expectHeard(
+			page,
+			[monthName(before), /^No hay rompecabezas abiertos en /],
+			"in another month",
+		);
+		await press("ArrowRight");
+		await expectDay(first, "back over the edge");
+		await press("PageUp");
+		await expectDay(`${before}-01`, "at `PageUp`");
+		await press("PageDown");
+		await expectDay(first, "at `PageDown`");
+		await press("PageDown", "PageDown");
+		await expectDay(first, "at `PageDown` in the last month");
+		const end = beside(`${nextMonth(month)}-01`, -1);
+		for (let i = 0; i < 31; i++) await press("ArrowRight");
+		await expectDay(end, "at the end of the last month");
+		await press("ArrowDown");
+		await expectDay(end, "under the last week");
+		// Faster than the months can show.
+		await press("PageUp", "PageUp", "PageUp", "ArrowLeft", "ArrowRight");
+		const third = nextMonth(nextMonth(before, -1), -1);
+		await page.getByRole("grid", { name: monthName(third) }).waitFor();
+		await until(
+			page,
+			(month) =>
+				(document.activeElement as HTMLElement).dataset.date?.startsWith(month),
+			"the focus to be three months back",
+			third,
+		);
+
+		// The month changer: up from the first week, along it, and down again.
+		await visit("/archivo", today);
+		const topIn = (month: string, column: number) => {
+			let date = `${month}-01`;
+			while (new Date(date).getUTCDay() !== column) date = beside(date, 1);
+			return date;
+		};
+		await press("ArrowLeft");
+		for (let i = 0; i < 6; i++)
+			if (await page.evaluate(() => document.activeElement?.closest("td")))
+				await press("ArrowUp");
+		await untilFocusOn(
+			step("Mes anterior"),
+			"over the first week, on the only button that leads somewhere",
+		);
+		await press("ArrowDown");
+		await expectDay(topIn(month, column), "back from the month changer");
+		await press("ArrowUp");
+		await heardNow(page);
+		await press("Enter");
+		await page.getByRole("grid", { name: monthName(before) }).waitFor();
+		await untilFocusOn(step("Mes anterior"), "after changing the month");
+		await expectHeard(
+			page,
+			[monthName(before), /^No hay rompecabezas abiertos en /],
+			"after changing the month",
+		);
+		await press("ArrowRight");
+		await untilFocusOn(step("Mes siguiente"), "along the month changer");
+		await press("ArrowRight", "ArrowDown");
+		await until(
+			page,
+			(wanted) =>
+				(document.activeElement as HTMLElement).dataset.date === wanted,
+			"the focus to be on the first day of the same column",
+			topIn(before, column),
+		);
+		// Up goes to the nearer one, which on the last month keeps the focus, does nothing more and says so.
+		await press("Home");
+		for (let i = 0; i < 2; i++) await press("ArrowRight");
+		while (
+			(await page.evaluate(() =>
+				new Date(
+					(document.activeElement as HTMLElement).dataset.date ?? "",
+				).getUTCDay(),
+			)) !== 6
+		)
+			await press("ArrowRight");
+		for (let i = 0; i < 2; i++)
+			if (await page.evaluate(() => document.activeElement?.closest("td")))
+				await press("ArrowUp");
+		await untilFocusOn(step("Mes siguiente"), "over a Saturday");
+		await press("Space");
+		await page.getByRole("grid", { name: monthName(month) }).waitFor();
+		for (const key of ["Space", "Enter"]) {
+			await untilFocusOn(
+				page.getByRole("button", { name: "Mes siguiente", disabled: true }),
+				`on the last month, before \`${key}\``,
+			);
+			const ring = await ringNow(page);
+			expect(ring === "ours", `a button that is off should have it: ${ring}`);
+			await press(key);
+			await settle(page);
+		}
+		await page.getByRole("grid", { name: monthName(month) }).waitFor();
+		await press("ArrowLeft");
+		await untilFocusOn(step("Mes anterior"), "from a button that is off");
+		await press("ArrowUp", "ArrowDown");
+		await expectDay(topIn(month, 6), "down from the month changer");
+
+		// A day opens, and the way back leads to it.
+		await visit("/archivo", today);
+		const played = ordinary.words.date;
+		await press("ArrowLeft", "ArrowLeft");
+		if (monthOf(played) === month) await expectDay(played, "before opening it");
+		await press("Enter");
+		await page.waitForURL(`**${pathOf(ordinary.words)}`);
+		await tutorial(page).waitFor();
+		await press("Escape");
+		await page.goBack();
+		await expectDay(played, "back from it");
+
+		// The kids calendar, with one month: days that have not opened, and days without a puzzle.
+		await visit("/ninos/dias", themed.date);
+		await press("ArrowRight");
+		await expectDay(themed.date, "at the first arrow in the kids section");
+		await press("ArrowRight");
+		await expectDay(locked.date, "on a locked day");
+		const url = page.url();
+		const says = async (date: string) =>
+			`${await day(date).getAttribute("aria-label")}${(await day(date).getAttribute("aria-disabled")) ? " (off)" : ""}`;
+		const empty = beside(locked.date, 1);
+		const said = [themed.date, locked.date, empty].map(says);
+		expect(
+			(await Promise.all(said)).join(" | ") ===
+				`${longDayName(themed.date)}, hoy. Tema: Navidad. Sin jugar | ${longDayName(locked.date)}. Cerrado hasta ese día (off) | ${longDayName(empty)}. Sin rompecabezas (off)`,
+			`each day should say why it opens or not, got ${(await Promise.all(said)).join(" | ")}`,
+		);
+		await press("Enter", "ArrowRight");
+		await expectDay(empty, "on a day without a puzzle");
+		await press("Enter", "PageUp", "PageDown");
+		await expectDay(empty, "with no other month");
+		expect(page.url() === url, "a day with nothing to open should not open");
+		await press("Home");
+		for (let i = 0; i < 3; i++) await press("ArrowUp");
+		expect(
+			await page.evaluate(() => !!document.activeElement?.closest("td")),
+			"with no other month, up should stay on the days",
+		);
+
+		// With a mouse there is no ring, and the arrows go on from there.
+		await day(locked.date).click({ force: true });
+		await untilFocusOn(day(locked.date), "after a click");
+		expect((await ringNow(page)) === "none", "a click should show no ring");
+		await press("ArrowLeft");
+		await expectDay(themed.date, "at an arrow after a click");
+
+		// Around every day, at 320 px, the ring is whole.
+		for (const colorScheme of ["light", "dark"] as const) {
+			await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+			await day(words.date).focus();
+			await press("Home");
+			for (let date = "2026-12-01"; monthOf(date) === "2026-12"; ) {
+				await expectDay(date, `in ${colorScheme}`);
+				await settle(page);
+				const place = await page.evaluate(ringPlace);
+				expect(
+					!!place?.bed && !!place.whole,
+					`the ring of ${date} should be whole in ${colorScheme}`,
+				);
+				date = beside(date, 1);
+				if (monthOf(date) === "2026-12") await press("ArrowRight");
+			}
+			if (page.context().browser() !== browser) continue;
+			await day(themed.date).focus();
+			await page.screenshot({
+				path: join(EVIDENCE_DIR, `calendar-focus-${colorScheme}.png`),
+			});
+		}
+		await context.close();
+	};
+	const safari = await openBrowser("webkit");
+	await Promise.all([play(newVisitor), play(visitorsOf(safari))]);
+	await safari.close();
+	console.log(
+		"✔ the arrows go around the calendar and its months, also in Safari's engine, and it is one stop of `Tab`",
+	);
+}
+
 /** The last mistake by keyboard: the focus waits on `Enviar` until the end screen takes it. And a guess sent as a screen reader does, with the focus on a tile that goes away. */
 async function keyboardLossJourney(browser: Browser) {
 	const { pages, ordinary } = await openKidsSite();
@@ -7010,7 +7308,7 @@ async function appearanceJourney(browser: Browser) {
 	await expectLook(page, DARK, "after a reload");
 	pages.network = "down";
 	await page.goto(`${pages.origin}${BASE}/archivo`);
-	await page.getByRole("table").waitFor();
+	await page.getByRole("grid").waitFor();
 	await expectLook(page, DARK, "without a network");
 	await kidsIcon(page).click();
 	await page.getByLabel("Tablero").waitFor();
@@ -7665,7 +7963,7 @@ async function mainScreens(): Promise<Screen[]> {
 			path: "/ninos/dias",
 			day: today,
 			saved: [...won(words), ...savedGame(pictures, "lost")],
-			first: (page) => page.getByRole("table").waitFor(),
+			first: (page) => page.getByRole("grid").waitFor(),
 		},
 		{ name: "a locked kids puzzle", ...game(locked, today) },
 		{
@@ -7716,6 +8014,36 @@ async function onMainScreens(
 	return total;
 }
 
+/** On the page: what has the focus, whether its ring has a bed in the page's color, and whether all of it is in sight. Null when nothing has the focus. */
+function ringPlace() {
+	const el = document.activeElement as HTMLElement;
+	if (el === document.body) return null;
+	const { boxShadow, outlineOffset, outlineWidth } = getComputedStyle(el);
+	const { left, right, top, bottom } = el.getBoundingClientRect();
+	const out =
+		Number.parseFloat(outlineOffset) + Number.parseFloat(outlineWidth);
+	const over = document.elementFromPoint(
+		(left + right) / 2,
+		(top + bottom) / 2,
+	);
+	const name = el.getAttribute("aria-label") ?? el.textContent;
+	return {
+		id: `${[...document.querySelectorAll("*")].indexOf(el)} ${name}`,
+		// Not on a dialog and the round buttons, which have the ring inside, nor on the open link to the kids section, which has a line of its own.
+		bed:
+			boxShadow.includes(`0px 0px 0px ${out + 1}px`) ||
+			el.matches(
+				'dialog, [role="switch"], [aria-haspopup="menu"], .active[href$="/ninos"]',
+			),
+		whole:
+			left - out >= 0 &&
+			right + out <= innerWidth &&
+			top - out >= 0 &&
+			bottom + out <= innerHeight &&
+			(el.contains(over) || over?.contains(el)),
+	};
+}
+
 /** Every stop of `Tab` has the ring around it, whole and with nothing over what it marks. A tap never shows it. */
 async function focusRingJourney(browser: Browser) {
 	const problems: string[] = [];
@@ -7726,34 +8054,7 @@ async function focusRingJourney(browser: Browser) {
 			await page.keyboard.press("Tab");
 			// It scrolls into view when the page is next drawn.
 			await settle(page);
-			const stop = await page.evaluate(() => {
-				const el = document.activeElement as HTMLElement;
-				if (el === document.body) return null;
-				const { boxShadow, outlineOffset, outlineWidth } = getComputedStyle(el);
-				const { left, right, top, bottom } = el.getBoundingClientRect();
-				const out =
-					Number.parseFloat(outlineOffset) + Number.parseFloat(outlineWidth);
-				const over = document.elementFromPoint(
-					(left + right) / 2,
-					(top + bottom) / 2,
-				);
-				const name = el.getAttribute("aria-label") ?? el.textContent;
-				return {
-					id: `${[...document.querySelectorAll("*")].indexOf(el)} ${name}`,
-					// Not on a dialog and the round buttons, which have the ring inside, nor on the open link to the kids section, which has a line of its own.
-					bed:
-						boxShadow.includes("0px 0px 0px 6px") ||
-						el.matches(
-							'dialog, [role="switch"], [aria-haspopup="menu"], .active[href$="/ninos"]',
-						),
-					whole:
-						left - out >= 0 &&
-						right + out <= innerWidth &&
-						top - out >= 0 &&
-						bottom + out <= innerHeight &&
-						(el.contains(over) || over?.contains(el)),
-				};
-			});
+			const stop = await page.evaluate(ringPlace);
 			if (!stop) continue;
 			if (seen.has(stop.id)) break;
 			seen.add(stop.id);
@@ -7870,6 +8171,515 @@ async function axeJourney(browser: Browser) {
 	console.log(
 		`✔ axe ${axe.version} finds nothing against WCAG 2.2 AA (${total} screens, light and dark)`,
 	);
+}
+
+/** All about the statistics. Side by side, because most of the time each waits to see that nothing is counted. */
+async function metricsJourneys(browser: Browser) {
+	await Promise.all(
+		[
+			visitsJourney,
+			gamesCountedJourney,
+			kidsNotCountedJourney,
+			lostCountsJourney,
+			notCountedJourney,
+		].map((journey) => journey(browser)),
+	);
+}
+
+interface PublishedPhone {
+	context: BrowserContext;
+	/** A new tab, at a path of the site. */
+	open: (path: string) => Promise<Page>;
+	/** Every count since the last look, in order: `easy-won tips-2`. */
+	counted: () => string[];
+	/** What happens to a count: the counter takes it, an ad blocker stops it, or it never answers. */
+	counter: "up" | "blocked" | "stuck" | "broken";
+	/** Every address asked for anything. */
+	origins: Set<string>;
+	pages: PagesServer;
+	close: () => Promise<void>;
+}
+
+type TilesWindow = Window & { tilesAtCount?: number };
+
+/** Init script: how many tiles there are in the moment when the page first counts something. */
+function recordTiles() {
+	const page = window as unknown as TilesWindow;
+	const fetch = window.fetch;
+	window.fetch = (input, init) => {
+		if (String(input).includes("goatcounter"))
+			page.tilesAtCount ??= document.querySelectorAll("[data-word]").length;
+		return fetch(input, init);
+	};
+}
+
+/**
+ * A phone on the published site, address and all, which this computer answers
+ * with the build under test. No count leaves it: each is written down, with a
+ * check that it has nothing in it but what a count may say.
+ */
+async function publishedPhone(
+	browser: Browser,
+	{ offline = false, driven = false } = {},
+): Promise<PublishedPhone> {
+	const pages = await servePages(ROOT, 0);
+	const context = await browser.newContext({
+		viewport: PHONE,
+		reducedMotion: "reduce",
+		serviceWorkers: offline ? "allow" : "block",
+	});
+	published.add(context);
+	context.on("weberror", (error) => {
+		throw error.error();
+	});
+	if (!driven)
+		await context.addInitScript(() =>
+			Object.defineProperty(Navigator.prototype, "webdriver", {
+				get: () => false,
+			}),
+		);
+	await context.addInitScript(recordTiles);
+	const sent: string[] = [];
+	const phone: PublishedPhone = {
+		context,
+		open: async (path) => {
+			const page = await context.newPage();
+			await page.goto(`${PUBLISHED}${BASE}${path}`);
+			return page;
+		},
+		counted: () => sent.splice(0),
+		counter: "up",
+		origins: new Set(),
+		pages,
+		close: async () => {
+			await context.close();
+			published.delete(context);
+			pages.close();
+		},
+	};
+	context.on("request", (request) => {
+		if (!/^(blob|data):/.test(request.url()))
+			phone.origins.add(new URL(request.url()).origin);
+	});
+	await context.route(`${PUBLISHED}/**`, async (route) => {
+		const url = route.request().url().replace(PUBLISHED, pages.origin);
+		const response = await route.fetch({ url }).catch(() => null);
+		await (response
+			? route.fulfill({ response })
+			: route.abort("internetdisconnected"));
+	});
+	await context.route(
+		(url) => isCount(url.href),
+		async (route) => {
+			const request = route.request();
+			const url = new URL(request.url());
+			const { p, r, ...rest } = Object.fromEntries(url.searchParams);
+			const headers = await request.allHeaders();
+			expect(
+				`${url.origin}${url.pathname}` ===
+					"https://ernestor.goatcounter.com/count" &&
+					request.method() === "POST" &&
+					request.postData() === null &&
+					Object.keys(rest).every((key) => ["t", "e", "ns"].includes(key)) &&
+					headers.cookie === undefined &&
+					(headers.referer ?? `${PUBLISHED}/`) === `${PUBLISHED}/`,
+				`a count should carry its name, its title and nothing else, got ${request.method()} ${url} with ${JSON.stringify(headers)}`,
+			);
+			sent.push(r ? `${p} ${r}` : (p as string));
+			if (phone.counter === "blocked") await route.abort("blockedbyclient");
+			else if (phone.counter === "broken") await route.fulfill({ status: 500 });
+			else if (phone.counter === "up") await route.fulfill({ status: 200 });
+		},
+	);
+	return phone;
+}
+
+/** Asserts what was counted since the last look: all of it, and nothing more in the moment after. */
+async function expectCounted(
+	phone: PublishedPhone,
+	expected: string[],
+	when: string,
+) {
+	const counted: string[] = [];
+	const look = () => counted.push(...phone.counted());
+	for (let i = 0; i < 100 && counted.length < expected.length; i++) {
+		await sleep(50);
+		look();
+	}
+	// What counts does so at once, except on a page that has just loaded.
+	await sleep(expected.length > 0 ? 300 : COUNTED_MS);
+	look();
+	expect(
+		counted.join() === expected.join(),
+		`${when} should count [${expected}], got [${counted}]`,
+	);
+}
+
+/** Plays four wrong guesses, each one word away from a group. */
+async function loseAll(page: Page, p: Puzzle) {
+	const board = page.getByLabel("Tablero");
+	const labels = pictogramLabels(p);
+	for (const [i, group] of p.groups.entries()) {
+		const next = p.groups[(i + 1) % 4] as Group;
+		for (const word of [...group.words.slice(0, 3), next.words[0]])
+			await board
+				.getByRole("button", { name: labels?.[word] ?? word, exact: true })
+				.click();
+		await page.getByRole("button", { name: "Enviar" }).click();
+		if (i < 3)
+			await page.getByRole("button", { name: "Deseleccionar todo" }).click();
+	}
+	await endButton(page).waitFor();
+}
+
+/** A visit to each page counts once, after the board is there, whatever the player does on it and however often they come by. */
+async function visitsJourney(browser: Browser) {
+	const phone = await publishedPhone(browser);
+	const page = await phone.open("/");
+	await expectCounted(phone, ["/"], "the home page");
+	const tiles = await page.evaluate(
+		() => (window as unknown as TilesWindow).tilesAtCount,
+	);
+	expect(
+		tiles === 16,
+		`the board should be there before anything is counted, got ${tiles} tiles`,
+	);
+	await daySwitch(page).getByRole("link").last().click();
+	await expectCounted(phone, [], "another puzzle of the day");
+
+	const nav = page.getByRole("navigation", { name: "Principal" });
+	await nav.getByRole("link", { name: "Archivo" }).click();
+	await expectCounted(phone, ["/archivo"], "the archive");
+	await page.getByRole("button", { name: "Media", exact: true }).click();
+	await page.getByRole("button", { name: "Mes anterior" }).click();
+	await expectCounted(phone, [], "a filter and another month");
+	await page.goto(`${PUBLISHED}${BASE}/archivo`);
+	await expectCounted(phone, ["/archivo"], "the archive, loaded again");
+	const row = archiveList(page).getByRole("link");
+	await row.first().click();
+	await expectCounted(phone, ["/rompecabezas"], "a puzzle of the archive");
+	await page.goBack();
+	await row.last().click();
+	await page.getByLabel("Tablero").waitFor();
+	await expectCounted(phone, [], "the archive and a puzzle once more");
+
+	// An app that stays open: a glance at another app is the same visit, and the next day is another.
+	await comeBack(page);
+	await expectCounted(phone, [], "coming back after a moment");
+	await phone.context.clock.setSystemTime(noonOf(lastDay + 1));
+	await comeBack(page);
+	await expectCounted(phone, ["/rompecabezas"], "coming back the next day");
+
+	for (const path of ["/nada", `/rompecabezas/${missingId}`]) {
+		await page.goto(`${PUBLISHED}${BASE}${path}`);
+		await expectCounted(phone, [], `${path}, which does not exist`);
+	}
+	console.log("✔ each page counts once a visit, after the board");
+	await phone.close();
+}
+
+/** A puzzle counts when it starts and when it ends, each once per device: a reload, an old result and other tabs add nothing. */
+async function gamesCountedJourney(browser: Browser) {
+	const phone = await publishedPhone(browser);
+	const type = puzzleType(puzzle);
+	const path = `/rompecabezas/${puzzle.id}`;
+	// Three tabs that were open before the puzzle was played in a fourth.
+	const played = await phone.open(path);
+	const shuffled = await phone.open(path);
+	const second = await phone.open(path);
+	const page = await phone.open(path);
+	for (const tab of [played, shuffled, second, page])
+		await tab.getByLabel("Tablero").getByRole("button").first().waitFor();
+	await sleep(COUNTED_MS);
+	phone.counted();
+
+	await tipButton(page).click();
+	await sleep(TIP_GUARD_MS);
+	await tipButton(page).click();
+	await page.getByRole("button", { name: "Mezclar" }).click();
+	await expectCounted(phone, [], "asking for tips and shuffling");
+	await solveGroup(page, puzzle, yellow);
+	await expectCounted(phone, ["play", `${type}-started`], "the first guess");
+	await page.reload();
+	await expectCounted(phone, ["/rompecabezas"], "a reload halfway");
+	for (const group of [green, blue, purple])
+		await solveGroup(page, puzzle, group);
+	await page.getByRole("dialog").waitFor();
+	await expectCounted(
+		phone,
+		[`${type}-won tips-2`, `${type}-tips`],
+		"a win with two tips",
+	);
+	await page.reload();
+	await page.getByRole("dialog").waitFor();
+	await expectCounted(phone, ["/rompecabezas"], "opening an old result");
+
+	await shuffled.getByRole("button", { name: "Mezclar" }).click();
+	await shuffled.reload();
+	await shuffled.getByRole("dialog").waitFor();
+	await expectCounted(
+		phone,
+		["/rompecabezas"],
+		"shuffling in a tab from before, which keeps the result",
+	);
+	await solveAll(second, puzzle);
+	await second.getByRole("dialog").waitFor();
+	await expectCounted(phone, [], "winning it in a tab from before");
+	const shown = await second
+		.getByRole("dialog")
+		.locator("dl > div")
+		.allInnerTexts();
+	expect(
+		["Jugados 1", "Ganados 1"].every((stat) =>
+			shown.some((text) => text.replace(/\s+/g, " ") === stat),
+		),
+		`that tab should show the stats with the win in them, got ${JSON.stringify(shown)}`,
+	);
+	await solveGroup(played, puzzle, yellow);
+	await played.reload();
+	for (const group of [green, blue, purple])
+		await solveGroup(played, puzzle, group);
+	await played.getByRole("dialog").waitFor();
+	await expectCounted(
+		phone,
+		["/rompecabezas"],
+		"playing it again in a tab from before",
+	);
+	expect(
+		(await gamesPlayed(played)) === 1,
+		`one puzzle should count once in the stats, got ${await gamesPlayed(played)}`,
+	);
+	console.log("✔ a win and its tips count once, whatever tab it is in");
+
+	// Another type of words, and pictures, lost and without tips.
+	const words = playable.find(
+		(p) => p.tiles !== "pictogram" && puzzleType(p) !== type,
+	);
+	for (const p of [words, pictogram]) {
+		if (!p) continue;
+		await page.goto(`${PUBLISHED}${BASE}/rompecabezas/${p.id}`);
+		await expectCounted(phone, ["/rompecabezas"], `opening #${p.id}`);
+		await loseAll(page, p);
+		await expectCounted(
+			phone,
+			["play", `${puzzleType(p)}-started`, `${puzzleType(p)}-lost tips-0`],
+			`losing #${p.id}`,
+		);
+	}
+	console.log("✔ a loss counts by its type");
+	await phone.close();
+}
+
+/** Nothing of the kids section counts, nor going there or coming back from it. */
+async function kidsNotCountedJourney(browser: Browser) {
+	const kids = everyPlayable.filter(isKids);
+	const [child] = kids;
+	expect(child, "there should be a kids puzzle");
+	const phone = await publishedPhone(browser);
+	const page = await phone.open("/ninos");
+	await page.getByLabel("Tablero").getByRole("button").first().waitFor();
+	await expectCounted(phone, [], "the kids puzzle of today");
+	await page.goto(`${PUBLISHED}${BASE}${pathOf(child)}`);
+	await tipButton(page).click();
+	await solveAll(page, child);
+	await page.getByRole("dialog").waitFor();
+	await expectCounted(phone, [], "a kids win with a tip");
+	await page
+		.getByRole("dialog")
+		.getByRole("link", { name: "Otros días" })
+		.click();
+	await page.getByRole("grid").waitFor();
+	await expectCounted(phone, [], "the kids calendar");
+	// The number of a kids puzzle in an ordinary address, which moves to the section.
+	const another = kids[1] ?? child;
+	await page.goto(`${PUBLISHED}${BASE}/rompecabezas/${another.id}`);
+	await page.waitForURL(`**/ninos/${another.id}`);
+	await loseAll(page, another);
+	await comeBack(page);
+	await expectCounted(phone, [], "a kids loss, from an ordinary link");
+	expect(
+		[...phone.origins].join() === PUBLISHED,
+		`the kids section should ask nobody else for anything, got ${[...phone.origins]}`,
+	);
+
+	await page
+		.getByRole("banner")
+		.getByRole("link", { name: "Conexiones" })
+		.click();
+	await expectCounted(phone, ["/"], "the ordinary game after it");
+	await kidsIcon(page).click();
+	await page.waitForURL("**/ninos");
+	await expectCounted(phone, [], "going to the kids section");
+	await page.goBack();
+	await dailyHeading(page, todayId(lastDay)).waitFor();
+	await expectCounted(phone, [], "coming back from it");
+
+	// Off to the kids section before the home page counts, on a slow network: the address is the section's while the page is still the home page.
+	const hasty = await phone.open("/");
+	const held: string[] = [];
+	let release = () => {};
+	const network = new Promise<void>((resolve) => {
+		release = resolve;
+	});
+	await phone.context.route(`${PUBLISHED}${BASE}/assets/**`, async (route) => {
+		held.push(route.request().url());
+		await network;
+		await route.fallback();
+	});
+	await kidsIcon(hasty).click();
+	await hasty.waitForURL("**/ninos");
+	await expectCounted(phone, [], "the way to the kids section");
+	expect(
+		held.length > 0 &&
+			(await dailyHeading(hasty, todayId(lastDay)).isVisible()),
+		"the home page should still be there while the kids section loads",
+	);
+	release();
+	await hasty
+		.getByRole("banner")
+		.getByRole("link", { name: "Días", exact: true })
+		.waitFor();
+	await expectCounted(phone, [], "the kids section, there at last");
+	console.log("✔ nothing of the kids section counts");
+	await phone.close();
+}
+
+/** The game does not notice a counter that is blocked, broken or silent, nor a missing network, and no count is kept for later. */
+async function lostCountsJourney(browser: Browser) {
+	for (const counter of ["blocked", "broken", "stuck"] as const) {
+		const phone = await publishedPhone(browser);
+		phone.counter = counter;
+		const page = await phone.open(`/rompecabezas/${puzzle.id}`);
+		await solveAll(page, puzzle);
+		await page.getByRole("dialog").getByText("¡Perfecto!").waitFor();
+		await sleep(COUNTED_MS);
+		const tried = phone.counted().sort().join();
+		const type = puzzleType(puzzle);
+		expect(
+			tried ===
+				["/rompecabezas", "play", `${type}-started`, `${type}-won tips-0`]
+					.sort()
+					.join(),
+			`a ${counter} counter should be asked once for each count, got ${tried}`,
+		);
+		await phone.close();
+	}
+	console.log("✔ the game plays the same with a blocked or silent counter");
+
+	const phone = await publishedPhone(browser, { offline: true });
+	const first = await phone.open("/");
+	await untilOffline(first);
+	await expectCounted(phone, ["/"], "the visit with a network");
+	phone.pages.network = "down";
+	phone.counter = "blocked";
+	await first.close();
+	const page = await phone.open(`/rompecabezas/${puzzle.id}`);
+	await solveAll(page, puzzle);
+	await page.getByRole("dialog").getByText("¡Perfecto!").waitFor();
+	await sleep(COUNTED_MS);
+	phone.counted();
+	phone.pages.network = "up";
+	phone.counter = "up";
+	await page.reload();
+	await page.getByRole("dialog").waitFor();
+	await expectCounted(
+		phone,
+		["/rompecabezas"],
+		"the network that is back, for the new visit alone,",
+	);
+	const kept = await page.evaluate(async () => {
+		const urls: string[] = [];
+		for (const name of await caches.keys())
+			for (const request of await (await caches.open(name)).keys())
+				urls.push(request.url);
+		return urls;
+	});
+	expect(
+		kept.length > 0 && !kept.some(isCount),
+		"the service worker should keep the site and nothing of the counter",
+	);
+	console.log("✔ offline the game plays, and its counts are gone for good");
+	await phone.close();
+}
+
+/** Who does not count: any other address, a browser that a script drives, and a device that was left out, in the rules or by GoatCounter's link. */
+async function notCountedJourney(browser: Browser) {
+	const local = await browser.newContext({
+		viewport: PHONE,
+		reducedMotion: "reduce",
+	});
+	await local.addInitScript(() =>
+		Object.defineProperty(Navigator.prototype, "webdriver", {
+			get: () => false,
+		}),
+	);
+	const preview = watched(await local.newPage());
+	await preview.goto(`${ORIGIN}${BASE}/rompecabezas/${puzzle.id}`);
+	await solveAll(preview, puzzle);
+	await preview.getByRole("dialog").waitFor();
+	// The context's own guard (`visitorsOf`) fails if it counts.
+	await sleep(COUNTED_MS);
+	await local.close();
+
+	const driven = await publishedPhone(browser, { driven: true });
+	const test = await driven.open(`/rompecabezas/${puzzle.id}`);
+	await solveAll(test, puzzle);
+	await test.getByRole("dialog").waitFor();
+	await expectCounted(driven, [], "a browser that a script drives");
+	await driven.close();
+
+	const phone = await publishedPhone(browser);
+	const page = await phone.open("/");
+	await expectCounted(phone, ["/"], "a device that counts");
+	const box = tutorial(page).getByRole("checkbox", {
+		name: "Contar este dispositivo",
+	});
+	await openRules(page);
+	expect(await box.isChecked(), "a device should count until it is left out");
+	await box.uncheck();
+	await tutorialButton(page, "Cerrar").click();
+	await page.goto(`${PUBLISHED}${BASE}/rompecabezas/${puzzle.id}`);
+	await solveAll(page, puzzle);
+	await page.getByRole("dialog").waitFor();
+	await expectCounted(phone, [], "a device that was left out");
+	await page.goto(`${PUBLISHED}${BASE}/`);
+	await openRules(page);
+	expect(!(await box.isChecked()), "it should stay left out");
+	await box.check();
+	await page.reload();
+	await expectCounted(phone, ["/"], "the device, taken back in");
+
+	const said: string[] = [];
+	page.on("dialog", (dialog) => {
+		said.push(dialog.message());
+		void dialog.accept();
+	});
+	// Without the slash, as GoatCounter's settings page links to it.
+	await page.goto("about:blank");
+	await page.goto(`${PUBLISHED}${BASE}#toggle-goatcounter`);
+	await dailyHeading(page, todayId(lastDay)).waitFor();
+	await expectCounted(phone, [], "GoatCounter's own link");
+	expect(
+		said.join() === "Este dispositivo ya no cuenta en las estadísticas." &&
+			new URL(page.url()).hash === "",
+		`the link should say what it did and go away, got [${said}] at ${page.url()}`,
+	);
+	await page.reload();
+	await dailyHeading(page, todayId(lastDay)).waitFor();
+	await expectCounted(phone, [], "a reload after it");
+	// Typed into the address of the open page, which loads nothing.
+	await page.evaluate(() => {
+		location.hash = "#toggle-goatcounter";
+	});
+	await expectCounted(phone, ["/"], "the link once more");
+	expect(
+		said.at(-1) === "Este dispositivo cuenta en las estadísticas.",
+		`the link should take the device back in, got [${said}]`,
+	);
+	console.log(
+		"✔ previews, scripts and devices that were left out do not count",
+	);
+	await phone.close();
 }
 
 /** Records a solve and a shuffle to VIDEO_DIR as WebM. */

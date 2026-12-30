@@ -2,8 +2,8 @@ import { Link } from "@tanstack/react-router";
 import { type Puzzle, type PuzzleType, puzzleType } from "~/data/schema";
 import { themeOfDay } from "~/data/themes";
 import {
-	dayName,
 	hasMonth,
+	longDayName,
 	type Month,
 	monthName,
 	monthOf,
@@ -12,6 +12,7 @@ import {
 } from "~/game/calendar";
 import { currentDate, dateOf, isOpen, puzzlesOn } from "~/game/daily";
 import { isFinished, type Progress } from "~/game/progress";
+import { useCalendarKeys } from "./calendarKeys";
 import { typeName } from "./difficulty";
 import {
 	KIDS_RESULT_NAMES,
@@ -40,6 +41,8 @@ const PLACES: Record<PuzzleType, string> = {
 	pictogram: "col-start-1 row-start-2",
 	hard: "col-start-2 row-start-2",
 };
+
+const CELL = "h-16 p-0.5";
 
 const RESULTS: Result[] = ["won", "lost", "playing", "none", "locked"];
 
@@ -74,10 +77,18 @@ export function ResultsCalendar({
 	const shown = puzzles.filter(({ date }) => monthOf(date) === month);
 	const hasHard = shown.some((puzzle) => puzzleType(puzzle) === "hard");
 	const daily = currentDate(puzzles, today);
+	const has = (other: Month) => hasMonth(dates, other, now);
+	const { entry, ...keys } = useCalendarKeys({
+		month,
+		today: dateOf(today),
+		open: shown.filter((puzzle) => isOpen(puzzle, today)).map((p) => p.date),
+		has,
+		onMonth,
+	});
 
 	const step = (by: 1 | -1, name: string, arrow: string) => (
 		<button
-			{...pressable(!hasMonth(dates, nextMonth(month, by), now), () =>
+			{...pressable(!has(nextMonth(month, by)), () =>
 				onMonth(nextMonth(month, by)),
 			)}
 			aria-label={name}
@@ -89,7 +100,7 @@ export function ResultsCalendar({
 	);
 
 	return (
-		<section aria-labelledby="calendar-month" className="mb-8">
+		<section aria-labelledby="calendar-month" className="mb-8" {...keys}>
 			<div className="mb-1 flex items-center justify-between">
 				{step(-1, "Mes anterior", "‹")}
 				<h2
@@ -103,7 +114,9 @@ export function ResultsCalendar({
 			</div>
 			<table
 				aria-labelledby="calendar-month"
-				className="-mx-0.5 w-[calc(100%+0.25rem)] table-fixed"
+				className="-mx-0.5 w-[calc(100%+0.25rem)] table-fixed border-separate border-spacing-0"
+				// biome-ignore lint/a11y/noNoninteractiveElementToInteractiveRole: a calendar that goes by the arrows is a table with this role, says WAI-ARIA
+				role="grid"
 			>
 				<thead>
 					<tr>
@@ -122,21 +135,23 @@ export function ResultsCalendar({
 				<tbody>
 					{weeksOf(month).map((week) => (
 						<tr key={week.find(Boolean)}>
-							{week.map((date, weekday) => (
-								<td className="h-16 p-0.5" key={WEEKDAYS[weekday]}>
-									{date ? (
-										<Day
-											date={date}
-											day={puzzlesOn(shown, date)}
-											isDaily={date === daily}
-											isToday={date === dateOf(today)}
-											kids={kids}
-											progressOf={progressOf}
-											today={today}
-										/>
-									) : null}
-								</td>
-							))}
+							{week.map((date, weekday) =>
+								date ? (
+									<Day
+										date={date}
+										day={puzzlesOn(shown, date)}
+										isDaily={date === daily}
+										isEntry={date === entry}
+										isToday={date === dateOf(today)}
+										key={date}
+										kids={kids}
+										progressOf={progressOf}
+										today={today}
+									/>
+								) : (
+									<td className={CELL} key={WEEKDAYS[weekday]} />
+								),
+							)}
 						</tr>
 					))}
 				</tbody>
@@ -164,10 +179,12 @@ export function ResultsCalendar({
 	);
 }
 
+/** A square of the month. Every day can have the keyboard's focus, and says why it leads nowhere when it does not. */
 function Day({
 	date,
 	day,
 	isDaily,
+	isEntry,
 	isToday,
 	kids,
 	progressOf,
@@ -177,6 +194,8 @@ function Day({
 	day: readonly Puzzle[];
 	/** Its puzzles are the ones on the home page. */
 	isDaily: boolean;
+	/** The one stop of `Tab` among the days. */
+	isEntry: boolean;
 	isToday: boolean;
 	kids: boolean;
 	progressOf: (puzzle: Puzzle) => Progress;
@@ -186,15 +205,17 @@ function Day({
 	const open = isOpen({ date }, today);
 	const resultOf = (puzzle: Puzzle): Result =>
 		open ? progressOf(puzzle) : "locked";
+	const names = kids ? KIDS_RESULT_NAMES : RESULT_NAMES;
+	const types = day.map((puzzle) => typeName(puzzleType(puzzle)));
+	const results = day.map((puzzle, i) => {
+		const name = names[resultOf(puzzle)];
+		return kids ? name : `${types[i]}: ${name.toLowerCase()}`;
+	});
+	const locked = `${names.locked} hasta ese día${kids ? "" : `: ${types.join(", ").toLowerCase()}`}`;
 	const label = [
-		isToday ? `${dayName(date)}, hoy` : dayName(date),
+		isToday ? `${longDayName(date)}, hoy` : longDayName(date),
 		...(theme ? [themeLabel(theme)] : []),
-		...day.map((puzzle) =>
-			kids
-				? KIDS_RESULT_NAMES[resultOf(puzzle)]
-				: `${typeName(puzzleType(puzzle))}: ${RESULT_NAMES[resultOf(puzzle)].toLowerCase()}`,
-		),
-		...(day.length === 0 ? ["Sin rompecabezas"] : []),
+		...(day.length === 0 ? ["Sin rompecabezas"] : open ? results : [locked]),
 	].join(". ");
 
 	const face = (
@@ -222,35 +243,51 @@ function Day({
 			</span>
 		</span>
 	);
+	const square = {
+		"aria-label": label,
+		"data-date": date,
+		tabIndex: isEntry ? 0 : -1,
+	};
 	const box = "block h-full rounded-lg border px-px py-0.5 min-[380px]:px-0.5";
+	// Nothing to open: the focus is on the square itself, not on something in it. The keys make another square of it at midnight, which gets the focus back.
 	if (!open || day.length === 0)
 		return (
-			<span
-				className={`${box} ${day.length === 0 ? "border-transparent" : "border-dashed border-stone-300 dark:border-stone-700"}`}
+			<td
+				{...square}
+				aria-disabled="true"
+				className={`relative ${CELL}`}
+				key="closed"
 			>
-				{face}
-				<span className="sr-only">{label}</span>
-			</span>
+				<span
+					className={`${box} ${day.length === 0 ? "border-transparent" : "border-dashed border-stone-300 dark:border-stone-700"}`}
+				>
+					{face}
+				</span>
+			</td>
 		);
 
 	const { className, style } = themeTint(theme);
 	const link = {
-		"aria-label": label,
-		className: `${box} border-stone-300 dark:border-stone-700 ${className}`,
+		...square,
+		className: `relative ${box} border-stone-300 dark:border-stone-700 ${className}`,
 		style,
 	};
 	const start = day.find((puzzle) => !isFinished(progressOf(puzzle))) ?? day[0];
-	return isDaily ? (
-		<Link {...link} to={kids ? "/ninos" : "/"}>
-			{face}
-		</Link>
-	) : (
-		<Link
-			{...link}
-			params={{ id: String((start as Puzzle).id) }}
-			to={kids ? "/ninos/$id" : "/rompecabezas/$id"}
-		>
-			{face}
-		</Link>
+	return (
+		<td className={CELL} key="open">
+			{isDaily ? (
+				<Link {...link} to={kids ? "/ninos" : "/"}>
+					{face}
+				</Link>
+			) : (
+				<Link
+					{...link}
+					params={{ id: String((start as Puzzle).id) }}
+					to={kids ? "/ninos/$id" : "/rompecabezas/$id"}
+				>
+					{face}
+				</Link>
+			)}
+		</td>
 	);
 }

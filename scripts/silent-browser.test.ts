@@ -12,12 +12,13 @@ afterEach(() => {
 });
 
 describe("openBrowser", () => {
-	it("mutes Chromium, also with a window, and keeps the caller's arguments", async () => {
+	it("mutes Chromium, also with a window, keeps it from the counter, and keeps the caller's arguments", async () => {
+		const noCounter = "--host-resolver-rules=MAP *.goatcounter.com ~NOTFOUND";
 		await openBrowser("chromium");
 		await openBrowser("chromium", { headless: false, args: ["--other"] });
 		expect(vi.mocked(chromium.launch).mock.calls).toEqual([
-			[{ args: ["--mute-audio"] }],
-			[{ headless: false, args: ["--other", "--mute-audio"] }],
+			[{ args: ["--mute-audio", noCounter] }],
+			[{ headless: false, args: ["--other", "--mute-audio", noCounter] }],
 		]);
 	});
 
