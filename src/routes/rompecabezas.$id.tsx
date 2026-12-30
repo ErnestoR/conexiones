@@ -16,7 +16,7 @@ import { puzzleOf, puzzles } from "~/data/puzzles";
 import { isKids, monthFile, type PuzzleCard } from "~/data/schema";
 import { longDayName } from "~/game/calendar";
 import { isOpen, puzzlesOn } from "~/game/daily";
-import { headLinks } from "~/headLinks";
+import { headDownloads } from "~/headDownloads";
 
 export const Route = createFileRoute("/rompecabezas/$id")({
 	loader: async ({ params }) => {
@@ -33,7 +33,7 @@ export const Route = createFileRoute("/rompecabezas/$id")({
 		meta: [
 			{ title: loaderData ? `Conexiones #${loaderData.id}` : "Conexiones" },
 		],
-		links: headLinks(puzzleOf(Number(loaderData?.id))),
+		...headDownloads(puzzleOf(Number(loaderData?.id))),
 	}),
 	notFoundComponent: () => (
 		<main className="mx-auto max-w-lg p-6 text-center">

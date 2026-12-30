@@ -11,7 +11,7 @@ import { kidsPuzzles, puzzleOf } from "~/data/puzzles";
 import { monthFile, type PuzzleCard } from "~/data/schema";
 import { dayName } from "~/game/calendar";
 import { isOpen } from "~/game/daily";
-import { headLinks } from "~/headLinks";
+import { headDownloads } from "~/headDownloads";
 
 export const Route = createFileRoute("/ninos/$id")({
 	loader: async ({ params }) => {
@@ -23,7 +23,7 @@ export const Route = createFileRoute("/ninos/$id")({
 	},
 	head: ({ loaderData }) => ({
 		meta: [{ title: "Conexiones para niños" }],
-		links: headLinks(puzzleOf(Number(loaderData?.id))),
+		...headDownloads(puzzleOf(Number(loaderData?.id))),
 	}),
 	notFoundComponent: () => (
 		<main className="mx-auto max-w-lg p-6 text-center">

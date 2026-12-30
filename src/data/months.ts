@@ -27,16 +27,47 @@ const coming = new Map<MonthFile, Promise<Contents>>();
 /** They did not arrive the last time, and the browser may have kept the wrong answer. */
 const lost = new Set<MonthFile>();
 
+/** A file that has been asked for, and a way to give up on it. */
+interface Asked {
+	url: string;
+	answer: Promise<Response>;
+	stop: AbortController;
+}
+
+declare global {
+	interface Window {
+		/** What a page asked for before its scripts were here (`ask`), until they take it over. */
+		earlyMonth?: Asked;
+	}
+}
+
+function request(url: string, cache: RequestCache): Asked {
+	const stop = new AbortController();
+	return { url, stop, answer: fetch(url, { cache, signal: stop.signal }) };
+}
+
+/** Only once: when it fails, the next try is a new one. */
+function takeEarly(url: string): Asked | undefined {
+	const early = window.earlyMonth;
+	if (early?.url !== url) return undefined;
+	window.earlyMonth = undefined;
+	return early;
+}
+
 async function download(file: MonthFile): Promise<Contents> {
 	const url = urlOf(file);
 	if (!url) return new Map();
-	const response = await fetch(url, {
-		cache: lost.has(file) ? "reload" : "default",
-		signal: AbortSignal.timeout(GIVE_UP_MS),
-	});
-	if (!response.ok) throw new Error(`${file}: ${response.status}`);
-	const puzzles = (await response.json()) as readonly Puzzle[];
-	return new Map(puzzles.map((puzzle) => [puzzle.id, puzzle]));
+	const { answer, stop } =
+		takeEarly(url) ?? request(url, lost.has(file) ? "reload" : "default");
+	const timer = setTimeout(() => stop.abort(), GIVE_UP_MS);
+	try {
+		const response = await answer;
+		if (!response.ok) throw new Error(`${file}: ${response.status}`);
+		const puzzles = (await response.json()) as readonly Puzzle[];
+		return new Map(puzzles.map((puzzle) => [puzzle.id, puzzle]));
+	} finally {
+		clearTimeout(timer);
+	}
 }
 
 /** The puzzles of a file, if they are here already. */
@@ -86,13 +117,24 @@ export async function untilMonth(file: MonthFile | undefined): Promise<void> {
 	]);
 }
 
-/** The head link of a puzzle's built page, so that its month comes along with the scripts. In the browser the loader asks for it. */
-export function monthLinks(file: MonthFile | undefined) {
-	const href = file && urlOf(file);
-	if (!import.meta.env.SSR || !href) return [];
-	return [
-		{ rel: "preload", as: "fetch", href, crossOrigin: "anonymous" as const },
-	];
+/**
+ * Asks for a file in a built page, before its first script arrives, and keeps
+ * the answer for `download`. Not with a preload link: WebKit asks for the file
+ * again when the script does. What fails before that is as if nobody had asked.
+ */
+const ask = `function(u,e){
+e={url:u,stop:new AbortController};e.answer=fetch(u,{signal:e.stop.signal});window.earlyMonth=e;
+e.answer.catch(function(){if(window.earlyMonth==e)window.earlyMonth=void 0})}`;
+
+/** As a URL, for an async script: React puts the stylesheet before an inline one, which would wait for it in every browser, not only in WebKit. */
+const asUrl = (script: string) =>
+	`data:text/javascript,${encodeURIComponent(script)}`;
+
+/** The head script of a puzzle's built page, so that its month comes along with the other scripts. In the browser the loader asks for it. */
+export function monthScripts(file: MonthFile | undefined) {
+	const url = file && urlOf(file);
+	if (!import.meta.env.SSR || !url) return [];
+	return [{ async: true, src: asUrl(`(${ask})(${JSON.stringify(url)})`) }];
 }
 
 /** Every month of a section, from the first. */
@@ -113,12 +155,11 @@ function monthsOf(section: "puzzles" | "kids"): [string, string][] {
  * this month's puzzles or, while it has none, the ones before. A calendar with a
  * month in its URL waits for its script.
  */
-export const askForTheMonth = `data:text/javascript,${encodeURIComponent(`(function(m,d,u,l){
+export const askForTheMonth = asUrl(`(function(m,d,u){
 m={"":0,archivo:0,ninos:1,"ninos/dias":1}[location.pathname.slice(${import.meta.env.BASE_URL.length}).replace(/\\/$/,"")];
 if(m==null||/[?&]mes=/.test(location.search))return;
 m=${JSON.stringify([monthsOf("puzzles"), monthsOf("kids")])}[m];
 d=new Date;d=d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2);
 m.forEach(function(f){if(f[0]<=d)u=f[1]});
-if(!u)return;
-l=document.createElement("link");l.rel="preload";l.as="fetch";l.crossOrigin="anonymous";l.href=u;document.head.append(l)
-})()`)}`;
+if(u)(${ask})(u)
+})()`);

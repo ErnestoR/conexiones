@@ -1,4 +1,4 @@
-import { monthLinks } from "./data/months";
+import { monthScripts } from "./data/months";
 import { monthFile, type PuzzleCard } from "./data/schema";
 import { monthOf } from "./game/calendar";
 
@@ -15,16 +15,16 @@ const fonts = Object.entries(
 }));
 
 /**
- * The head links of a puzzle's page: what is in the puzzle and, on a pictogram
- * puzzle, the font start downloading with the page, not after a script or the
- * stylesheet asks for them. The font files of later months have none of its pictures.
+ * What a puzzle's page downloads along with its scripts, for its `head()`: what
+ * is in the puzzle and, on a pictogram puzzle, the font. The font files of later
+ * months have none of its pictures.
  */
-export function headLinks(puzzle: PuzzleCard | undefined) {
-	if (!puzzle) return [];
+export function headDownloads(puzzle: PuzzleCard | undefined) {
+	if (!puzzle) return {};
 	const { tiles, date } = puzzle;
-	return [
-		...monthLinks(monthFile(puzzle)),
-		...(tiles === "pictogram" ? fonts : [])
+	return {
+		scripts: monthScripts(monthFile(puzzle)),
+		links: (tiles === "pictogram" ? fonts : [])
 			.filter(({ month }) => month <= monthOf(date))
 			.map(({ href }) => ({
 				rel: "preload",
@@ -33,5 +33,5 @@ export function headLinks(puzzle: PuzzleCard | undefined) {
 				href,
 				crossOrigin: "anonymous" as const,
 			})),
-	];
+	};
 }

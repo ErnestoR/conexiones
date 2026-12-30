@@ -4836,7 +4836,7 @@ async function visitorOn(
 	};
 }
 
-/** A page asks for the puzzles of its own month, once and before its scripts are here, and for no other's. */
+/** A page asks for the puzzles of its own month, once and before its scripts are here, and for no other's. WebKit asks a second time for what a preload link has brought. */
 async function ownMonthJourney(browser: Browser) {
 	const [first, last] = [playable, kidsPuzzles].map((all) => {
 		const byDate = [...all].sort((a, b) => a.date.localeCompare(b.date));
@@ -4857,14 +4857,17 @@ async function ownMonthJourney(browser: Browser) {
 		})),
 		{ path: `${pathOf(first[0])}?spa`, file: monthFileOf(first[0]) },
 	];
-	const visit = async ({ path, file, built }: (typeof visits)[number]) => {
+	const visit = async (
+		browser: Browser,
+		late: RegExp,
+		{ path, file, built }: (typeof visits)[number],
+	) => {
 		const { pages, page, open, close } = await visitorOn(
 			browser,
 			noonOf(today),
 		);
 		if (built) {
-			// Nor for the stylesheet, which holds up the scripts after it.
-			pages.sticks = (file) => /\.(js|css)$/.test(file);
+			pages.sticks = (file) => late.test(file);
 			pages.network = "stuck";
 			await page.goto(`${pages.origin}${BASE}${path}`, {
 				waitUntil: "commit",
@@ -4889,14 +4892,25 @@ async function ownMonthJourney(browser: Browser) {
 		);
 		await close();
 	};
-	const queue = [...visits];
-	await Promise.all(
-		Array.from({ length: 4 }, async () => {
-			for (let at = queue.shift(); at; at = queue.shift()) await visit(at);
-		}),
-	);
+	/** `late` are the files that a page does not wait for before it asks. */
+	const visitAll = async (browser: Browser, late: RegExp) => {
+		const queue = [...visits];
+		await Promise.all(
+			Array.from({ length: 4 }, async () => {
+				for (let at = queue.shift(); at; at = queue.shift())
+					await visit(browser, late, at);
+			}),
+		);
+	};
+	await visitAll(browser, /\.(js|css)$/);
+	const safari = await openBrowser("webkit");
+	safari.newContext = visitorsOf(safari);
+	// There even an async script waits for the stylesheet. Without that the board was no sooner.
+	await visitAll(safari, /\.js$/);
+	const version = safari.version();
+	await safari.close();
 	console.log(
-		`✔ ${visits.length} pages ask for the puzzles of their own month, before their scripts are here, and for no others`,
+		`✔ ${visits.length} pages ask for the puzzles of their own month, once, before their scripts are here, and for no others, also in Safari's engine (WebKit ${version})`,
 	);
 }
 

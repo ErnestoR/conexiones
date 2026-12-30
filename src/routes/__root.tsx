@@ -102,7 +102,6 @@ function RootDocument({
 		<html className={FOCUS_CLASS} data-shell={shell ? "" : undefined} lang="es">
 			<head>
 				<meta charSet="utf-8" />
-				{/* Inline, it would wait for the stylesheet, which React puts before it. */}
 				<script async src={askForTheMonth} />
 				<HeadContent />
 				{/* Not in `head()`, which keeps only one tag per name. */}
