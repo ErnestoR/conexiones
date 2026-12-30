@@ -2,6 +2,7 @@ import {
 	type FocusEvent,
 	type KeyboardEvent,
 	type RefObject,
+	useEffect,
 	useLayoutEffect,
 	useRef,
 } from "react";
@@ -57,6 +58,17 @@ export function arrowTarget(
 	}
 }
 
+/**
+ * Where the focus is while the player has not put it anywhere: on nothing, or
+ * where the page left it, which is the heading or, once the rules are closed,
+ * the button that opened them.
+ */
+const NOWHERE = 'body, h1, [aria-haspopup="dialog"]';
+
+/** With another key, an arrow is the browser's or the screen reader's. */
+const isAlone = (event: KeyboardEvent | globalThis.KeyboardEvent) =>
+	!(event.altKey || event.ctrlKey || event.metaKey || event.shiftKey);
+
 function partsOf(area: HTMLElement | null) {
 	const all = [...(area?.querySelectorAll<HTMLButtonElement>("button") ?? [])];
 	return {
@@ -69,8 +81,11 @@ function partsOf(area: HTMLElement | null) {
  * The keyboard on the board and the buttons under it, for the element that
  * holds both. The arrows move the focus; `Tab` goes from one to the next, as on
  * any page. A tile that leaves the board with the focus on it passes it on.
+ *
+ * While the game is on, the first arrow leads to the first tile: nobody has to
+ * find the board with `Tab`, which in Safari skips every button.
  */
-export function useBoardKeys(): {
+export function useBoardKeys(playing: boolean): {
 	ref: RefObject<HTMLDivElement | null>;
 	onKeyDown: (event: KeyboardEvent) => void;
 	onFocus: (event: FocusEvent) => void;
@@ -91,6 +106,21 @@ export function useBoardKeys(): {
 		next?.focus({ preventScroll: true });
 	});
 
+	useEffect(() => {
+		if (!playing) return;
+		const onFirstArrow = (event: globalThis.KeyboardEvent) => {
+			if (!event.key.startsWith("Arrow") || !isAlone(event)) return;
+			if (!(event.target as Element).matches(NOWHERE)) return;
+			if (document.querySelector("dialog[open]")) return;
+			const [first] = partsOf(ref.current).tile;
+			if (!first) return;
+			event.preventDefault();
+			first.focus();
+		};
+		document.addEventListener("keydown", onFirstArrow);
+		return () => document.removeEventListener("keydown", onFirstArrow);
+	}, [playing]);
+
 	return {
 		ref,
 		onFocus: ({ target }) => {
@@ -104,9 +134,7 @@ export function useBoardKeys(): {
 		onKeyDown: (event) => {
 			// Held down, `Enter` would press again and again, and use up the tips.
 			if (event.key === "Enter" && event.repeat) event.preventDefault();
-			// With another key, an arrow is the browser's or the screen reader's.
-			if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey)
-				return;
+			if (!isAlone(event)) return;
 			const parts = partsOf(ref.current);
 			const from = event.target as HTMLButtonElement;
 			const on = parts.tile.includes(from) ? "tile" : "button";

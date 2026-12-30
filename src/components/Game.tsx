@@ -151,7 +151,7 @@ export function Game({
 	const title = useRef<HTMLHeadingElement>(null);
 	const helpButton = useRef<HTMLButtonElement>(null);
 	const endButton = useRef<HTMLButtonElement>(null);
-	const boardKeys = useBoardKeys();
+	const boardKeys = useBoardKeys(status(state) === "playing");
 	/** How the tutorial was opened, while it is open. */
 	const [tutorial, setTutorial] = useState<Opened | null>(null);
 	const tutorialOpen = useRef(false);

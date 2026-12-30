@@ -154,7 +154,11 @@ export function Tile({
 				hinted ? "z-10" : ""
 			}`}
 			data-word={word}
-			onClick={disabled ? undefined : () => onToggle(word)}
+			onClick={(event) => {
+				// Safari does not focus a button that is clicked, and the arrows go on from there.
+				event.currentTarget.focus({ preventScroll: true });
+				if (!disabled) onToggle(word);
+			}}
 			ref={ref}
 			type="button"
 		>
