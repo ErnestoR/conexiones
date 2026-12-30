@@ -55,9 +55,9 @@
 		z-index: 1;
 		outline: 3px solid var(--focus);
 		outline-offset: 2px;
-		box-shadow: 0 0 0 6px var(--color-stone-50);
+		box-shadow: 0 0 0 var(--bed, 6px) var(--color-stone-50);
 		@variant dark {
-			box-shadow: 0 0 0 6px var(--color-stone-900);
+			box-shadow: 0 0 0 var(--bed, 6px) var(--color-stone-900);
 		}
 		/* The system's own color, also where ours are kept. */
 		@media (forced-colors: active) {
@@ -73,6 +73,12 @@
 		border-radius: 0.25rem;
 		outline-offset: 1px;
 		box-shadow: none;
+	}
+	/* A day of a calendar with nothing to open. The square's own padding is the gap, so the ring is where the other days have it. */
+	td:focus-visible {
+		--bed: 4px;
+		border-radius: 0.625rem;
+		outline-offset: 0;
 	}
 	/* The page gives these the focus by itself, and the browser then shows the ring also to a player who has pressed no key: `useLastInput`. */
 	html:not([data-by-key]) :is(h1, h2, dialog *):focus-visible {

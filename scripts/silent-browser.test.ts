@@ -11,13 +11,15 @@ afterEach(() => {
 	vi.unstubAllGlobals();
 });
 
+const noCounter = "--host-resolver-rules=MAP *.goatcounter.com ~NOTFOUND";
+
 describe("openBrowser", () => {
-	it("mutes Chromium, also with a window, and keeps the caller's arguments", async () => {
+	it("mutes Chromium, also with a window, keeps it from the counter, and keeps the caller's arguments", async () => {
 		await openBrowser("chromium");
 		await openBrowser("chromium", { headless: false, args: ["--other"] });
 		expect(vi.mocked(chromium.launch).mock.calls).toEqual([
-			[{ args: ["--mute-audio"] }],
-			[{ headless: false, args: ["--other", "--mute-audio"] }],
+			[{ args: ["--mute-audio", noCounter] }],
+			[{ headless: false, args: ["--other", "--mute-audio", noCounter] }],
 		]);
 	});
 
@@ -32,10 +34,10 @@ describe("openBrowser", () => {
 		expect(addInitScript.mock.calls).toEqual([[muteSpeakers], [muteSpeakers]]);
 	});
 
-	it("mutes a browser with a profile on the disk too", async () => {
+	it("does the same to a browser with a profile on the disk", async () => {
 		await openBrowser("chromium", { profile: "a-folder" });
 		expect(vi.mocked(chromium.launchPersistentContext).mock.calls).toEqual([
-			["a-folder", { args: ["--mute-audio"] }],
+			["a-folder", { args: ["--mute-audio", noCounter] }],
 		]);
 		const addInitScript = vi.fn();
 		vi.mocked(webkit.launchPersistentContext).mockResolvedValue({

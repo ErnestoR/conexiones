@@ -62,6 +62,67 @@ export function weeksOf(month: Month): (string | null)[][] {
 	);
 }
 
+/** The place of a date in its week: 0 on a Sunday, 6 on a Saturday. */
+export function columnOf(date: string): number {
+	return new Date(date).getUTCDay();
+}
+
+/** The first day of a month in a column of its calendar. */
+export function topDay(month: Month, column: number): string {
+	const first = `${month}-01`;
+	return dateOf(dayOf(first) + ((column - columnOf(first) + 7) % 7));
+}
+
+/**
+ * The day that a key leads to from another, as in any calendar, or null when it
+ * leads to none. Left and right go on into the next month or the one before, and
+ * `PageUp` and `PageDown` to the same day there, or its last one. Up, down,
+ * `Home` and `End` stay among the days in sight, which are the month's.
+ */
+export function dayTarget(key: string, date: string): string | null {
+	const month = monthOf(date);
+	const days = (by: number) => dateOf(dayOf(date) + by);
+	const inSight = (to: string) => (monthOf(to) === month ? to : null);
+	switch (key) {
+		case "ArrowLeft":
+			return days(-1);
+		case "ArrowRight":
+			return days(1);
+		case "ArrowUp":
+			return inSight(days(-7));
+		case "ArrowDown":
+			return inSight(days(7));
+		case "Home":
+			return inSight(days(-columnOf(date))) ?? `${month}-01`;
+		case "End":
+			return inSight(days(6 - columnOf(date))) ?? lastDay(month);
+		case "PageUp":
+		case "PageDown": {
+			const there = nextMonth(month, key === "PageUp" ? -1 : 1);
+			const same = `${there}-${date.slice(8)}`;
+			return same < lastDay(there) ? same : lastDay(there);
+		}
+		default:
+			return null;
+	}
+}
+
+function lastDay(month: Month): string {
+	return dateOf(dayOf(`${nextMonth(month)}-01`) - 1);
+}
+
+/** The day of a month where `Tab` enters its calendar: the one that had the focus last, or today, or the first that can be opened. */
+export function entryDay(
+	month: Month,
+	last: string | null,
+	today: string,
+	open: readonly string[],
+): string {
+	const inSight = (date: string | null) =>
+		date !== null && monthOf(date) === month;
+	return [last, today, ...[...open].sort()].find(inSight) ?? `${month}-01`;
+}
+
 const format = (options: Intl.DateTimeFormatOptions) => {
 	const formatter = new Intl.DateTimeFormat("es-MX", {
 		...options,
