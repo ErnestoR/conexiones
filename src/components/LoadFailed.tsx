@@ -65,7 +65,7 @@ export function ResultsFailed({ results: { missing } }: { results: Results }) {
 	if (!failed) return null;
 	return (
 		<div
-			className="page-slides:[view-transition-name:failed] bottom-[calc(0.5rem+env(safe-area-inset-bottom))] z-10 mt-4 flex flex-wrap items-center justify-end gap-x-3 gap-y-2 rounded-2xl border border-stone-300 bg-stone-50 p-3 text-sm shadow-lg dark:border-stone-700 dark:bg-stone-900"
+			className="bottom-[calc(0.5rem+env(safe-area-inset-bottom))] z-10 mt-4 flex flex-wrap items-center justify-end gap-x-3 gap-y-2 rounded-2xl border border-stone-300 bg-stone-50 p-3 text-sm shadow-lg dark:border-stone-700 dark:bg-stone-900"
 			data-over-the-page
 		>
 			<div className="grow basis-44" role="alert">

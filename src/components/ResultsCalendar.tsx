@@ -1,5 +1,4 @@
-import { Link } from "@tanstack/react-router";
-import { useLayoutEffect, useRef } from "react";
+import { Link, useRouter } from "@tanstack/react-router";
 import { type PuzzleCard, type PuzzleType, puzzleType } from "~/data/schema";
 import { themeOfDay } from "~/data/themes";
 import {
@@ -77,6 +76,7 @@ export function ResultsCalendar({
 	kids = false,
 	legend = true,
 }: ResultsCalendarProps) {
+	const router = useRouter();
 	const names = kids ? KIDS_RESULT_NAMES : RESULT_NAMES;
 	/** The archive goes on to the current month, also when it has no puzzle yet; the kids calendar does not. */
 	const now = kids ? undefined : monthOf(dateOf(today));
@@ -85,16 +85,13 @@ export function ResultsCalendar({
 	const hasHard = shown.some((puzzle) => puzzleType(puzzle) === "hard");
 	const daily = currentDate(puzzles, today);
 	const has = (other: Month) => hasMonth(dates, other, now);
-	/** The month asked for last. It can still be on its way when a button is pressed again. */
-	const asked = useRef(month);
-	useLayoutEffect(() => {
-		asked.current = month;
-	}, [month]);
-	const goTo = (other: Month) => {
-		const slide = other > asked.current ? "later" : "earlier";
-		asked.current = other;
-		onMonth(other, slide);
+	/** The month asked for last. The page can still be on its way to it when a button is pressed again. */
+	const asked = () => {
+		const { mes } = router.latestLocation.search;
+		return mes && has(mes) ? mes : month;
 	};
+	const goTo = (other: Month) =>
+		onMonth(other, other > asked() ? "later" : "earlier");
 	const { entry, ...keys } = useCalendarKeys({
 		month,
 		today: dateOf(today),
@@ -106,7 +103,7 @@ export function ResultsCalendar({
 	const step = (by: 1 | -1, name: string, arrow: string) => (
 		<button
 			{...pressable(!has(nextMonth(month, by)), () => {
-				const other = nextMonth(asked.current, by);
+				const other = nextMonth(asked(), by);
 				if (has(other)) goTo(other);
 			})}
 			aria-label={name}
