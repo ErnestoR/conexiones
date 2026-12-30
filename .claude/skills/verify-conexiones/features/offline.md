@@ -28,6 +28,7 @@ Open the site once with a network, switch to airplane mode, open it again. To in
 - Coming back to the app: set `document.visibilityState` and dispatch `visibilitychange` (`comeBack` in `scripts/smoke.ts`).
 - Chrome's own check of the manifest: `Page.getInstallabilityErrors` over CDP. A notch: `Emulation.setSafeAreaInsetsOverride`.
 - WebKit: `playwright install webkit`, then the same steps with `openBrowser("webkit")`. Give it a `profile` folder, a new one for each phone: an ordinary context there is a private window, which has no HTTP cache, so it fetches everything twice, and loses its offline copy some seconds after its last page closes.
+- WebKit again: wait for the worker (`untilOffline`) before you close a phone's first tab. Closed sooner, a tab opened after it may never learn that the site has a worker (a bug of WebKit's: `getRegistration()` finds none). There, without a network, a page that this tab had opened before comes from its memory without the worker, so without scripts or styles, until a reload. It needs a browser that knows no other site with a worker.
 
 ## Gotchas
 
