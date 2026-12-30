@@ -473,9 +473,11 @@ const PARTS = {
 	],
 	a11y: [
 		keyboardGameJourney,
+		arrowsJourney,
 		keyboardLossJourney,
 		keyboardPagesJourney,
 		focusRingJourney,
+		scrollbarJourney,
 		axeJourney,
 	],
 	offline: [
@@ -521,13 +523,8 @@ const browser = await openBrowser("chromium", {
 });
 // Each journey sees the site without any saved game, at noon of the last day with a puzzle, when all of
 // them are open. The `offline` part lets the service worker in.
-const newContext = browser.newContext.bind(browser);
-/** The browser of somebody who has never been here, which only the `tutorial` part wants: the tutorial opens over the board. */
-const newVisitor: Browser["newContext"] = async (options) => {
-	const context = await newContext({ serviceWorkers: "block", ...options });
-	await context.clock.setSystemTime(noonOf(lastDay));
-	return context;
-};
+/** The browser of somebody who has never been here, which few journeys want: the tutorial opens over the board. */
+const newVisitor = visitorsOf(browser);
 browser.newContext = async (options) => {
 	const context = await newVisitor(options);
 	await context.addInitScript(() => {
@@ -568,6 +565,15 @@ try {
 	(await kidsSite?.catch(() => undefined))?.pages.close();
 	// A journey that failed left its own server running, and that would keep Node alive.
 	if (process.exitCode) process.exit();
+}
+
+function visitorsOf(browser: Browser): Browser["newContext"] {
+	const newContext = browser.newContext.bind(browser);
+	return async (options) => {
+		const context = await newContext({ serviceWorkers: "block", ...options });
+		await context.clock.setSystemTime(noonOf(lastDay));
+		return context;
+	};
 }
 
 /** Logs what every open page showed, as its accessibility tree, and then what failed, with the puzzles' texts replaced by their place in the file. */
@@ -6341,6 +6347,101 @@ async function keyboardGameJourney() {
 	);
 }
 
+/** A game with the arrows and no `Tab`, which in Safari skips every button, so in its engine too. They find the board from wherever the page or a click leaves the focus. */
+async function arrowsJourney() {
+	const { pages, ordinary } = await openKidsSite();
+	const p = ordinary.words;
+	const play = async (newVisitor: Browser["newContext"]) => {
+		const context = await newVisitor({
+			viewport: PHONE,
+			reducedMotion: "reduce",
+		});
+		const page = watched(await context.newPage());
+		await page.clock.setFixedTime(noonOf(ORDINARY_DAY - 1));
+		const tiles = page.getByLabel("Tablero").first().locator("[data-word]");
+		const button = (name: string) =>
+			page.locator("main").getByRole("button", { name, exact: true });
+		const ring = () =>
+			page.evaluate(
+				() =>
+					getComputedStyle(document.activeElement as Element).outlineStyle !==
+					"none",
+			);
+		const expectFirstTile = async (key: string, when: string) => {
+			await page.keyboard.press(key);
+			await untilFocusOn(tiles.first(), `at the first arrow ${when}`);
+			expect(await ring(), `the first tile should have the ring ${when}`);
+		};
+
+		await page.goto(`${pages.origin}${BASE}${pathOf(p)}`);
+		await tutorial(page).waitFor();
+		await page.keyboard.press("ArrowDown");
+		expect(
+			await page.evaluate(
+				() => !document.activeElement?.closest("main [data-word]"),
+			),
+			"an arrow should not leave the tutorial",
+		);
+		await page.keyboard.press("Escape");
+		await untilTutorialCloses(page);
+		await expectFirstTile("ArrowDown", "after the first visit's tutorial");
+
+		await page.reload();
+		await tiles.first().waitFor();
+		await settle(page);
+		await page.keyboard.press("Shift+ArrowDown");
+		expect(
+			await page.evaluate(() => document.activeElement === document.body),
+			"an arrow with another key should be the browser's",
+		);
+		await expectFirstTile("ArrowRight", "on a fresh page");
+
+		await tiles.nth(5).click();
+		await untilFocusOn(tiles.nth(5), "after a click");
+		expect(!(await ring()), "a click should not show the ring");
+		await page.keyboard.press("ArrowRight");
+		await untilFocusOn(tiles.nth(6), "at an arrow after a click");
+		await button("Deseleccionar todo").click();
+
+		await openRules(page);
+		await page.keyboard.press("Escape");
+		await untilTutorialCloses(page);
+		await expectFirstTile("ArrowLeft", "after the rules, which speak of them");
+
+		for (const [i, { words }] of p.groups.entries()) {
+			// A click on a button leaves the focus nowhere in Safari.
+			if (i === 1) await button("Mezclar").click();
+			await pickByKeyboard(page, words);
+			await page.keyboard.press("Enter");
+			await untilCount(tiles, 12 - 4 * i, "the tiles left");
+		}
+		await untilFocusOn(endHeading(page), "when the end screen opens");
+		await page.keyboard.press("Escape");
+		await untilFocusOn(endButton(page), "after `Escape` on the end screen");
+		expect(
+			await page.evaluate(() => {
+				(document.activeElement as HTMLElement).blur();
+				return document.body.dispatchEvent(
+					new KeyboardEvent("keydown", {
+						key: "ArrowDown",
+						bubbles: true,
+						cancelable: true,
+					}),
+				);
+			}),
+			"after the game the arrows should scroll the page",
+		);
+		await context.close();
+	};
+	const safari = await openBrowser("webkit");
+	await Promise.all([play(newVisitor), play(visitorsOf(safari))]);
+	const version = safari.version();
+	await safari.close();
+	console.log(
+		`✔ the arrows alone find the board and play a game, also in Safari's engine (WebKit ${version})`,
+	);
+}
+
 /** The last mistake by keyboard: the focus waits on `Enviar` until the end screen takes it. And a guess sent as a screen reader does, with the focus on a tile that goes away. */
 async function keyboardLossJourney(browser: Browser) {
 	const { pages, ordinary } = await openKidsSite();
@@ -6674,6 +6775,46 @@ async function focusRingJourney(browser: Browser) {
 	await page.context().close();
 	console.log(
 		`✔ every stop of the keyboard has its ring, whole and in sight (${stops} on ${total} screens), and a mouse never shows it`,
+	);
+}
+
+/** Where the scrollbar takes up room, the page behind a dialog does not move sideways when it comes and goes. */
+async function scrollbarJourney() {
+	const { pages, ordinary } = await openKidsSite();
+	const p = ordinary.words;
+	// Playwright hides the scrollbars of a headless browser, and macOS lays them over the page.
+	const desktop = await openBrowser("chromium", {
+		ignoreDefaultArgs: ["--hide-scrollbars"],
+		args: ["--disable-features=OverlayScrollbar"],
+	});
+	const context = await visitorsOf(desktop)({
+		viewport: { width: 1000, height: 500 },
+		reducedMotion: "reduce",
+	});
+	const page = watched(await context.newPage());
+	await page.clock.setFixedTime(noonOf(ORDINARY_DAY - 1));
+	const place = () =>
+		page.locator("main h1").evaluate((el) => el.getBoundingClientRect().x);
+	await page.goto(`${pages.origin}${BASE}${pathOf(p)}`);
+	await tutorial(page).waitFor();
+	const behindTutorial = await place();
+	await page.keyboard.press("Escape");
+	await untilTutorialCloses(page);
+	const bar = await page.evaluate(
+		() => innerWidth - document.documentElement.clientWidth,
+	);
+	expect(bar > 0, "the test needs a scrollbar that takes up room");
+	const open = await place();
+	await solveAll(page, p);
+	await untilFocusOn(endHeading(page), "when the end screen opens");
+	const behindEnd = await place();
+	expect(
+		behindTutorial === open && behindEnd === open,
+		`the page should stay in its place behind a dialog, got ${behindTutorial} and ${behindEnd} instead of ${open}`,
+	);
+	await desktop.close();
+	console.log(
+		`✔ the page stays in its place behind a dialog, with a scrollbar ${bar}px wide`,
 	);
 }
 

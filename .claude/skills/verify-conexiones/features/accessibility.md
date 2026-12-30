@@ -4,9 +4,9 @@ The same page for everybody, playable without a mouse and without seeing it. The
 
 ## Sub-features
 
-- **Keys.** The arrows move around the board without going past its edges, and down from the last row to `Enviar`, once four tiles are selected, or else to `Pista`. Left and right go along the buttons, and up goes back to the board. `Space` or `Enter` presses. `Tab` stops at every tile and button that can be pressed. An arrow with `Alt`, `Ctrl`, `Cmd` or `Shift` belongs to the browser.
+- **Keys.** The arrows move around the board without going past its edges, and down from the last row to `Enviar`, once four tiles are selected, or else to `Pista`. Left and right go along the buttons, and up goes back to the board. `Space` or `Enter` presses. While the game is on, the first arrow goes to the first tile if the focus is nowhere, on the heading or back on `¿Cómo se juega?`, and no dialog is open. A click on a tile gives it the focus, without the ring, so the arrows go on from there. After the game the arrows scroll the page. `Tab` stops at every tile and button that can be pressed. An arrow with `Alt`, `Ctrl`, `Cmd` or `Shift` belongs to the browser.
 - **Skipping.** The first stop of every page is `Saltar al contenido`, out of sight until it has the focus. It leads to the first tile or, without a board, to the heading.
-- **Dialogs.** The tutorial with the rules, and the end screen, are modal `<dialog>`s. `Escape` closes them. The focus goes back to `¿Cómo se juega?`, to the heading after a tutorial that opened by itself, or to `Ver resultado`. An end screen that comes due while the tutorial is open waits for it to close.
+- **Dialogs.** The tutorial with the rules, and the end screen, are modal `<dialog>`s, opened with `openModal`, which also keeps the page behind from moving sideways where the scrollbar takes up room. `Escape` closes them. The focus goes back to `¿Cómo se juega?`, to the heading after a tutorial that opened by itself, or to `Ver resultado`. An end screen that comes due while the tutorial is open waits for it to close.
 - **Where the focus stays.** On the button that was pressed, after a guess, a group, a tip or a shuffle; on `Enviar` through a loss until the end screen opens. A tile that goes away with the focus on it, which happens with a screen reader, passes it to the tile that takes its place.
 - **From page to page.** To the heading of what opened, and on the way back to the link that led there. A link of the top bar keeps it, and the title of the new page is read out.
 - **What is read out.** One hidden `status` in the game says each result once: `¡Casi! Errores restantes: 3.`, `No es un grupo. Errores restantes: 2.`, `Grupo resuelto: <categoría>. <las cuatro>.`, `Ya lo intentaste.`, `Tablero mezclado.`, `Solo puedes elegir cuatro.`, `Fin de la partida: …`. The tips are read by their own list. Toasts over the page are `aria-hidden`.
@@ -24,7 +24,9 @@ Press `Tab` on any page.
 - `arrowTo(page, name)` and `arrowToButton(page, /^Enviar$/)` press only arrows; `pickByKeyboard` selects four and goes down to `Enviar`. `untilFocusOn(locator, when)` waits for the focus.
 - `recordHeard`, an init script, collects what appears in the live regions that a screen reader can reach: not hidden, not inert, not behind a modal dialog. `expectHeard(page, texts, when)` wants exactly those texts, each once.
 - `mainScreens` is the list of screens that `focusRingJourney` and `axeJourney` go through, at 320 px in light and 1280 px in dark mode. Add a new screen there.
-- For a second opinion, run the same journeys in WebKit from a throwaway copy: `Alt+Tab` instead of `Tab`, because Safari's `Tab` skips buttons and links by default, and no clipboard permissions.
+- `arrowsJourney` plays with the arrows and no `Tab`, in Chromium and in WebKit, because Safari's `Tab` skips buttons and links by default and a click there focuses no button. It needs `playwright install webkit`; in CI only the `a11y` job installs it.
+- For a second opinion, run the other journeys in WebKit from a throwaway copy: `Alt+Tab` instead of `Tab`, and no clipboard permissions.
+- `scrollbarJourney` opens a Chromium of its own with scrollbars that take up room, which Playwright and macOS hide.
 
 ## Gotchas
 

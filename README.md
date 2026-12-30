@@ -124,7 +124,7 @@ pnpm check      # tipos, estilo, pruebas y validación de los rompecabezas
 pnpm build      # sitio estático en dist/client
 pnpm preview    # sirve ese sitio
 
-pnpm exec playwright install chromium-headless-shell   # solo la primera vez
+pnpm exec playwright install chromium-headless-shell webkit   # solo la primera vez
 pnpm smoke      # juega en un navegador el sitio que dejó pnpm build
 ```
 
