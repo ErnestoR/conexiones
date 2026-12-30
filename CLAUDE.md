@@ -6,7 +6,7 @@ This file is a map. The rules for one part of the code are in `.claude/rules/`, 
 
 ## Always
 
-- **Never spoil a puzzle: the owner plays them.** No word, picture, category, clue or label of a real puzzle in a message, commit, pull request, screenshot, log or test board. Name a puzzle by its number. Screenshots and tests show invented ones (`src/game/fixtures.ts`, `src/data/demos.ts`).
+- **Never spoil a puzzle: the owner plays them.** No word, picture, category, clue or label of a real puzzle in a message, commit, pull request, screenshot, log or test board. Name a puzzle by its number. `rg` skips the puzzles and the generator's logs (`.rgignore`), `git grep` and `grep -r` do not; `rg <text> puzzles/` searches them on purpose. Screenshots and tests show invented ones (`src/game/fixtures.ts`, `src/data/demos.ts`).
 - **Nobody hears a test, and no test reaches the real counter** at goatcounter.com. Every browser comes from `openBrowser` (`scripts/silent-browser.ts`), throwaway scripts included. Never play the win sound aloud. Try things on a local build, not on the published site.
 - **The repo, its pull requests and its Actions logs are public.** Nothing private in them: no email address, nothing about the owner's family or anybody's age, no folder of this Mac (write paths from the repo root), no API key.
 - **Saves, stats and streaks outlive every change.** They exist only on each player's device. What an older version saved has to load, and only `openProgress` saves progress. Read `game-logic.md` first.
