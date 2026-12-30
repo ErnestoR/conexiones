@@ -10927,8 +10927,10 @@ async function closeByLinkJourney() {
 				);
 			} else
 				await untilFocusOn(
-					// Safari does not focus a link that is clicked.
-					engine === "WebKit" ? page.locator("main h1") : link(page),
+					// On a Mac, WebKit does not focus a link that is clicked. On Linux it does.
+					engine === "WebKit" && process.platform === "darwin"
+						? page.locator("main h1")
+						: link(page),
 					what,
 				);
 
