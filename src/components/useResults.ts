@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { fetchEarly } from "~/data/months";
 import { monthFile, type PuzzleCard } from "~/data/schema";
 import { type Month, monthOf, nextMonth } from "~/game/calendar";
@@ -54,12 +54,4 @@ export function useResults(
 		progressOf: ({ id }) => progress.get(id),
 		missing: needed && !arrived ? wait : null,
 	};
-}
-
-/** Whether a page of results that opens has to wait. One that is open already never goes away for another month: what is not known yet says so. */
-export function useOpening({ missing }: Results): boolean {
-	const waits = missing?.failures === 0;
-	const [opening, setOpening] = useState(true);
-	if (opening && !waits) setOpening(false);
-	return opening && waits;
 }

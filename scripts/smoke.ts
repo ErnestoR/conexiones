@@ -5184,7 +5184,7 @@ async function slowMonthJourney(browser: Browser) {
 		await slow.close();
 
 		if (section === "archive") {
-			// The results that a reload waits for do not cost the player's place.
+			// Nor does a reload cost the player's place, before the results are here or after.
 			const left = await visitorOn(browser, noonOf(lastDay), { saved });
 			await left.open(`${path}?spa&mes=${monthOf(won.date)}`);
 			await nameHas(left.page, "Resuelto");
@@ -5193,22 +5193,26 @@ async function slowMonthJourney(browser: Browser) {
 			const { y } = await boxOf(last);
 			// The page hears of a scroll in the next frame.
 			await sleep(300);
-			await left.page.route(
-				new RegExp(`/${monthFileOf(won)}-`),
-				async (route) => {
-					await sleep(400);
-					await route.continue();
-				},
+			left.pages.sticks = pages.sticks;
+			left.pages.network = "stuck";
+			await left.page.route(new RegExp(`/${monthFileOf(won)}-`), (route) =>
+				// Not from the browser's cache.
+				route.continue(),
 			);
 			await left.page.reload();
-			await left.page.getByRole("status", { name: "Cargando" }).waitFor();
+			const expectPlace = async (when: string) => {
+				await sleep(200);
+				const after = (await boxOf(last)).y;
+				expect(
+					y < PHONE.height && Math.abs(after - y) <= 1,
+					`a reload should keep the place in the archive ${when}, went from ${y} to ${after}`,
+				);
+			};
+			await nameHas(left.page, "Por cargar");
+			await expectPlace("while the results are coming");
+			left.pages.network = "up";
 			await nameHas(left.page, "Resuelto");
-			await sleep(200);
-			const after = (await boxOf(last)).y;
-			expect(
-				y < PHONE.height && Math.abs(after - y) <= 1,
-				`a reload should keep the place in the archive, went from ${y} to ${after}`,
-			);
+			await expectPlace("when the results have come");
 			await left.close();
 		}
 
@@ -5232,6 +5236,36 @@ async function slowMonthJourney(browser: Browser) {
 		await late.close();
 
 		const lost = await visitorOn(browser, noonOf(lastDay), { saved });
+		// A connection that hangs keeps back the results and nothing else, for as long as it takes to give up.
+		const hung = await visitorOn(browser, noonOf(lastDay), {
+			saved,
+			runs: true,
+		});
+		hung.pages.sticks = (file) => file.includes(`/${monthFileOf(latest)}-`);
+		hung.pages.network = "lost";
+		await hung.open(path);
+		const its = calendarDay(hung.page, latest.date).getByRole("link");
+		await its.and(hung.page.getByLabel(/por cargar/i)).waitFor();
+		if (section === "archive") {
+			await archiveList(hung.page)
+				.getByRole("link", { name: new RegExp(`#${latest.id}(?!\\d)`) })
+				.getByText("Por cargar")
+				.waitFor();
+			await hung.page.getByRole("button", { name: "Todos" }).focus();
+		} else await its.focus();
+		const held = await hung.page.evaluateHandle(() => document.activeElement);
+		const sorry = hung.page.getByText(
+			"No pudimos cargar los resultados de este mes",
+		);
+		expect((await sorry.count()) === 0, "it should not give up at once");
+		await hung.page.clock.fastForward(31_000);
+		await sorry.waitFor();
+		expect(
+			await held.evaluate((el) => el === document.activeElement),
+			`the focus should stay in ${path} when a hung connection is given up`,
+		);
+		await hung.close();
+
 		await lost.page.route(new RegExp(`/${monthFileOf(won)}-`), (route) =>
 			route.abort(),
 		);

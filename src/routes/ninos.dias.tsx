@@ -2,7 +2,7 @@ import { ClientOnly, createFileRoute } from "@tanstack/react-router";
 import { ResultsFailed } from "~/components/LoadFailed";
 import { ResultsCalendar } from "~/components/ResultsCalendar";
 import { SkeletonBlock } from "~/components/Skeleton";
-import { useOpening, useResults } from "~/components/useResults";
+import { useResults } from "~/components/useResults";
 import { useToday } from "~/components/useToday";
 import { kidsPuzzles } from "~/data/puzzles";
 import { hasMonth, isMonth, type Month, shownMonth } from "~/game/calendar";
@@ -39,8 +39,6 @@ function Results() {
 	const asked = mes !== undefined && hasMonth(dates, mes) ? mes : undefined;
 	const month = shownMonth(kidsPuzzles, asked, today);
 	const results = useResults(kidsPuzzles, month, true);
-	const opening = useOpening(results);
-	if (opening) return <SkeletonBlock />;
 	return (
 		<>
 			<ResultsCalendar

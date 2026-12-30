@@ -20,7 +20,7 @@ import {
 	TODAY_TINT,
 } from "~/components/theme";
 import { useArchiveScroll } from "~/components/useArchiveScroll";
-import { type Results, useOpening, useResults } from "~/components/useResults";
+import { type Results, useResults } from "~/components/useResults";
 import { useToday } from "~/components/useToday";
 import { puzzles } from "~/data/puzzles";
 import {
@@ -94,25 +94,12 @@ function Archive() {
 }
 
 function Months() {
-	const today = useToday();
-	const month = shownMonth(puzzles, Route.useSearch().mes, today);
-	const results = useResults(puzzles, month);
-	const opening = useOpening(results);
-	if (opening) return <SkeletonBlock />;
-	return <MonthInSight month={month} results={results} today={today} />;
-}
-
-function MonthInSight({
-	month,
-	results,
-	today,
-}: {
-	month: Month;
-	results: Results;
-	today: number;
-}) {
 	const navigate = useNavigate({ from: Route.fullPath });
-	const selected = archiveFilter(Route.useSearch());
+	const search = Route.useSearch();
+	const today = useToday();
+	const month = shownMonth(puzzles, search.mes, today);
+	const results = useResults(puzzles, month);
+	const selected = archiveFilter(search);
 	const open = puzzles.filter((puzzle) => isOpen(puzzle, today));
 	const filtered = filterPuzzles(open, selected);
 	const days = puzzlesByDate(
