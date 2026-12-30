@@ -27,7 +27,7 @@ Open the site once with a network, switch to airplane mode, open it again. To in
 - Which files a page runs: listen to `requestfinished` on the context and skip the requests with a `serviceWorker()`, which are the worker's downloads. `performance` lists nothing under `page.clock`.
 - Coming back to the app: set `document.visibilityState` and dispatch `visibilitychange` (`comeBack` in `scripts/smoke.ts`).
 - Chrome's own check of the manifest: `Page.getInstallabilityErrors` over CDP. A notch: `Emulation.setSafeAreaInsetsOverride`.
-- WebKit: `playwright install webkit`, then the same steps with `openBrowser("webkit")`. To measure downloads use `launchPersistentContext`, because an ordinary context has no HTTP cache there and fetches everything twice; `openBrowser` does not cover it, so call `context.addInitScript(muteSpeakers)` (`scripts/silent-browser.ts`) before you open a page.
+- WebKit: `playwright install webkit`, then the same steps with `openBrowser("webkit")`. Give it a `profile` folder, a new one for each phone: an ordinary context there is a private window, which has no HTTP cache, so it fetches everything twice, and loses its offline copy some seconds after its last page closes.
 
 ## Gotchas
 

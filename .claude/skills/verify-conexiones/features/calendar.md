@@ -1,6 +1,6 @@
 # Results calendar
 
-The top of the archive is a month: for every day, its number, its theme's icon, and one mark per puzzle with how it went. Everything comes from the saves on the device (`progressOf` in `src/game/progress.ts`).
+The top of the archive is a month: for every day, its number, its theme's icon, and one mark per puzzle with how it went. Everything comes from the saves on the device (`progressOf` in `src/game/progress.ts`), and how a game went also needs [the puzzles of its month](./months.md).
 
 ## Sub-features
 

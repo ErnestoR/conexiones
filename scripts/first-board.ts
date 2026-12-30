@@ -54,7 +54,7 @@ export function weigh({ scripts, index, months }: Weights): {
 			);
 	if (index > LIMITS.index * 1000)
 		issues.push(
-			`the index of the puzzles is ${kb(index)} KB, over its ${LIMITS.index}. A month adds about ${INDEX_MONTH}: see whether \`cardOf\` in src/data/schema.ts has more than the lists need. If it is only the years, make the main script keep the latest ones and the calendars ask for the others (docs/adr/0021).`,
+			`the index of the puzzles is ${kb(index)} KB, over its ${LIMITS.index}. A month adds about ${INDEX_MONTH}: see whether \`cardOf\` in src/data/schema.ts has more than the lists need. If it is only the years, make the main script keep the latest ones and the calendars ask for the others (docs/adr/0023).`,
 		);
 	return {
 		summary: `the first board needs ${kb(scripts + largest)} KB at most: ${kb(code)} of code (limit ${LIMITS.code}), ${kb(largest)} for its month (${LIMITS.month}) and ${kb(index)} of index (${LIMITS.index}), which has room for ${room} more full months`,

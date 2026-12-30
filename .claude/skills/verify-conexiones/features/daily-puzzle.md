@@ -19,11 +19,11 @@ Open `/conexiones/`. The nav link `Hoy` returns here. For a lock, open `/conexio
 
 ## Driving it with Playwright
 
-`pnpm smoke days`. `dailyPuzzlesJourney` pins every kind of day; `lockedJourney` opens each locked link both ways (its own page and `404.html`) and compares all built pages: with their numbers taken out, only two may differ, text and pictograms; `midnightJourney` starts seconds before midnight on a locked page, the home page and the archive; `lateWinJourney` wins a day's second puzzle at 00:02, which still counts for that day; `timeZoneJourney` uses four `timezoneId`s; `daySwitchJourney` plays through the switch, and the focus follows to the new heading.
+`pnpm smoke days`. `dailyPuzzlesJourney` pins every kind of day; `lockedJourney` opens each locked link both ways (its own page and `404.html`) and compares all built pages: without their numbers and the names of their month's files, only text and pictograms may differ; `midnightJourney` starts seconds before midnight on a locked page, the home page and the archive; `lateWinJourney` wins a day's second puzzle at 00:02, which still counts for that day; `timeZoneJourney` uses four `timezoneId`s; `daySwitchJourney` plays through the switch, and the focus follows to the new heading.
 
 ## Gotchas
 
 - The prerendered HTML has a skeleton where the board goes; assertions must wait for hydration.
 - What "today" shows depends on the date, so pin it, and take what to expect from `puzzlesFor(day)` or `todayId(day)`.
 - `setFixedTime` freezes the date: use `install({ time })` when midnight has to come.
-- The words are in the site's JavaScript and in the repository. A lock is a courtesy, not a secret ([record 0014](../../../../docs/adr/0014-each-puzzle-has-its-date-and-opens-at-midnight.md)).
+- The words are in the site's files and in the repository. A lock is a courtesy, not a secret ([record 0014](../../../../docs/adr/0014-each-puzzle-has-its-date-and-opens-at-midnight.md)).
