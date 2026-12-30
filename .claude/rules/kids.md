@@ -4,7 +4,8 @@ paths:
 
 - "src/routes/ninos*"
 - "src/routes/rompecabezas*"
-- "src/components/{KidsIcon,KidsHelp,entryName,Header,PuzzleLink}*"
+- "src/components/{KidsIcon,KidsHelp,entryName,EndScreen,Header,LockedPuzzle,ProgressMark,PuzzleLink,ResultsCalendar}*"
+- "src/data/puzzles.ts"
 - "src/game/share*"
 
 ---

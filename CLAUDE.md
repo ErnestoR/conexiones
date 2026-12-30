@@ -10,7 +10,7 @@ This file is a map. The rules for one part of the code are in `.claude/rules/`, 
 - **Nobody hears a test, and no test reaches the real counter** at goatcounter.com. Every browser comes from `openBrowser` (`scripts/silent-browser.ts`), throwaway scripts included. Never play the win sound aloud. Try things on a local build, not on the published site.
 - **The repo, its pull requests and its Actions logs are public.** Nothing private in them: no email address, nothing about the owner's family or anybody's age, no folder of this Mac (write paths from the repo root), no API key.
 - **Saves, stats and streaks outlive every change.** They exist only on each player's device. What an older version saved has to load, and only `openProgress` saves progress. Read `game-logic.md` first.
-- **Published puzzles stay as they are.** Saves and shared results name a puzzle by its number: never renumber or delete one, and never change the date of one that has opened. A day has at most one puzzle of each type. Never run `generate --replace-all` on your own initiative.
+- **Published puzzles keep their number and their day.** Saves and shared results name a puzzle by its number: never renumber or delete one, and never change the date of one that has opened. A day has at most one puzzle of each type. Never run `generate --replace-all` on your own initiative.
 - **A puzzle is locked until midnight, where the player is, at the start of its date.** Before that no page, link, filter or built HTML shows what is in it, so a route's loader never returns a puzzle.
 - **The kids section (`/ninos`) stays apart** and is never counted: no link to an ordinary puzzle but the title, nothing of it in the ordinary days, archive, stats or streak, and no visit, event or request to the counter.
 - **`main` changes only through a pull request,** and you never merge one unless told to.
@@ -63,7 +63,7 @@ One name for each thing, in code and in docs:
 
 ## Pull requests
 
-One for each change, small, from a branch to `main`. Commit titles are `type(scope): subject`. The description is under 40 lines with these headings, without the empty ones: `Why`, `What changed`, `Scope`, `Tradeoffs`, `Blast Radius`, `Verification`. A change that players see shows screenshots with invented puzzles: [how](./.claude/skills/verify-conexiones/pull-request-screenshots.md). CI does not run while the branch conflicts with `main`.
+One for each change, small, from a branch to `main`. Commit titles are `type(scope): subject`, and the reason goes in the body. The description is under 40 lines with these headings, without the empty ones: `Why`, `What changed`, `Scope`, `Tradeoffs`, `Blast Radius`, `Verification`. A change that players see shows screenshots with invented puzzles: [how](./.claude/skills/verify-conexiones/pull-request-screenshots.md). CI does not run while the branch conflicts with `main`.
 
 The pstack plugin is on, but only the user can start most of its skills (`/pstack:poteto-mode`, `/pstack:interrogate`).
 

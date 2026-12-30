@@ -11,7 +11,7 @@ paths:
 
 What is sent, and how to test it: [metrics](../skills/verify-conexiones/features/metrics.md). Why, and the list of names: [record 24](../../docs/adr/0024-visits-and-games-are-counted-by-a-sender-of-our-own.md).
 
-- It counts visits to three pages and, by type, the puzzles started, won, lost and ended with tips. Nothing else: no number, word, category or clue, no guess, save or streak, nothing that tells players apart, no cookie.
+- It counts visits to three pages and, by type, the puzzles started, won, lost and ended with tips. Nothing else: no number, word, category or clue, no guess, save or streak, nothing that tells players apart, no cookie, and nothing kept on the device to count.
 - A new count is a new name in `counts.ts`, never a detail of a player. A name that is on the dashboard never changes.
 - **The kids section is never counted.** The pages that count are a list, so that a new route counts nothing until somebody adds it.
 - A puzzle counts once on a device; a reload, an old result or a second tab adds nothing.

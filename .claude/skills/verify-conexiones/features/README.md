@@ -6,7 +6,7 @@ One page for each thing that a player can do: what it is, how to get to it, how 
 - [calendar.md](./calendar.md): the results calendar [`days`, `looks`, `a11y`]
 - [daily-puzzle.md](./daily-puzzle.md): the day's puzzles, day switch, locks, midnight [`days`]
 - [deep-links.md](./deep-links.md): built pages, `404.html`, unknown addresses [`play`]
-- [difficulty.md](./difficulty.md): the meter and the archive's filters [`looks`]
+- [difficulty.md](./difficulty.md): the meter and the archive's filters [`play`, `looks`]
 - [end-screen.md](./end-screen.md): confetti, results, sharing, the wait after a loss [`play`, `loss`]
 - [kids.md](./kids.md): the kids section [`kids`]
 - [menu.md](./menu.md): settings, light and dark, `Borrar progreso`, `Privacidad` [`menu`]

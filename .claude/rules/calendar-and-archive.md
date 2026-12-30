@@ -20,4 +20,4 @@ What they do, key by key: [calendar](../skills/verify-conexiones/features/calend
 - **Late results:** the calendar and the list wait for no download. An unknown result says `Por cargar`, and no row moves when it comes or fails.
 - They read what is saved with `useResults`, which knows of a reset, and show nothing of a locked puzzle but its type and theme.
 
-Checks: `contrast.test.ts`; `pnpm smoke days` (what is listed, locks), `looks` (layout), `a11y` (keys, also in WebKit), `kids`.
+Checks: `contrast.test.ts`; `pnpm smoke days` (what is listed, locks), `play` (filters), `looks` (layout), `a11y` (keys, also in WebKit), `months` (late results), `menu` (after a reset), `kids`.

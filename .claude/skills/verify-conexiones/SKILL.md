@@ -29,7 +29,7 @@ import { openBrowser } from "../../scripts/silent-browser.ts";
 const browser = await openBrowser("webkit"); // or "chromium", and Playwright's launch options
 ```
 
-**Nobody may hear a test, and none may reach the counter.** Never call `chromium.launch` or `webkit.launch`: Playwright mutes only a headless Chromium. In a browser that the helper cannot open, set `conexiones:sound` to `false` in localStorage before the page loads.
+**Nobody may hear a test, and none may reach the counter.** Never call `chromium.launch` or `webkit.launch`: Playwright mutes only a headless Chromium. In a browser that the helper cannot open, set `conexiones:sound` to `false` in localStorage before the page loads, and leave the switch alone: turning it on plays the sound.
 
 What every script needs to know; the rest is in the [feature pages](./features/README.md):
 
