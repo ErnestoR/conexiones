@@ -37,9 +37,9 @@ function Privacy() {
 					La lleva <Out to="https://www.goatcounter.com">GoatCounter</Out>, un
 					servicio de estadísticas. Como cualquier sitio que visitas, recibe tu
 					dirección IP y el nombre de tu navegador. Los usa para no contar dos
-					veces la misma visita: los tiene en memoria 8 horas como máximo y no
-					los guarda en su base de datos. También puede sumar las visitas por
-					navegador, sistema, país e idioma. Lo explica en{" "}
+					veces la misma visita. Según su política, los tiene en memoria 8 horas
+					como máximo y no los guarda en su base de datos. También puede sumar
+					las visitas por navegador, sistema, país e idioma. Lo explica en{" "}
 					<Out to="https://www.goatcounter.com/help/privacy">
 						su política de privacidad
 					</Out>
