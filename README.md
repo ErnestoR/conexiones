@@ -109,6 +109,8 @@ Conexiones se instala desde el navegador y se abre en pantalla completa. Despué
 
 Es un sitio estático: no hay servidor ni cuentas. Los rompecabezas son archivos de este repositorio y el progreso se queda en cada dispositivo.
 
+[GoatCounter](https://www.goatcounter.com) cuenta las visitas y las partidas (tipo, resultado y pistas), [sin cookies y sin saber de quién son](./docs/adr/0024-visits-and-games-are-counted-by-a-sender-of-our-own.md). La sección para niños no se cuenta. Para dejar fuera un dispositivo, quita la marca de **Contar este dispositivo** al final de las reglas, en **¿Cómo se juega?**.
+
 ### Tecnología
 
 - **[TanStack Start](https://tanstack.com/start)** (React 19 y TypeScript) con **Vite**: todas las páginas se generan al construir el sitio, que vive en **GitHub Pages**.
@@ -136,6 +138,7 @@ pnpm smoke      # juega en un navegador el sitio que dejó pnpm build
 | `src/components/`, `src/routes/` | la interfaz y las páginas                                                   |
 | `src/data/`                      | el formato y las reglas de los rompecabezas, y los temas                    |
 | `src/offline/`                   | el juego sin conexión                                                       |
+| `src/metrics/`                   | lo que se cuenta de las visitas y las partidas                              |
 | `tools/puzzle-pipeline/`         | el generador de rompecabezas, un paquete aparte                             |
 | `scripts/`                       | validación, calendario, construcción y prueba de extremo a extremo          |
 | `docs/`                          | [decisiones](./docs/adr/README.md) y [guía de despliegue](./docs/deploy.md) |

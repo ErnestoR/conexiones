@@ -1,10 +1,15 @@
 import { type Browser, chromium, type LaunchOptions, webkit } from "playwright";
 
+/** The owner's statistics (`src/metrics/`), where no test may ever arrive. */
+const NO_COUNTER = "--host-resolver-rules=MAP *.goatcounter.com ~NOTFOUND";
+
 /**
  * Opens a test browser that nobody can hear, headless or with a window. Every
  * script that needs a browser gets it here, because the win sound would play
  * on the computer of whoever is working on it: Playwright mutes only a headless
  * Chromium by itself. The page notices nothing: its audio runs, on time.
+ * Chromium does not find the site's counter either. WebKit has no option for
+ * it; there the game itself does not count, because a script drives it.
  */
 export async function openBrowser(
 	engine: "chromium" | "webkit",
@@ -13,7 +18,7 @@ export async function openBrowser(
 	if (engine === "chromium")
 		return chromium.launch({
 			...options,
-			args: [...(options.args ?? []), "--mute-audio"],
+			args: [...(options.args ?? []), "--mute-audio", NO_COUNTER],
 		});
 	const browser = await webkit.launch(options);
 	const newContext = browser.newContext.bind(browser);
