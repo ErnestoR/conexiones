@@ -4012,34 +4012,12 @@ function wav(samples: Float32Array, rate: number): Buffer {
 
 /** A puzzle nobody will ever play, for a deploy that changes what today shows and for screenshots that spoil nothing. */
 function inventedPuzzle(date: string): Puzzle {
-	const groups = [
-		["yellow", "Frutas", ["Mango", "Piña", "Papaya", "Melón"]],
-		["green", "Instrumentos", ["Flauta", "Arpa", "Tambor", "Violín"]],
-		["blue", "Herramientas", ["Pala", "Pinza", "Lima", "Taladro"]],
-		["purple", "Prendas", ["Falda", "Gorra", "Bufanda", "Camisa"]],
-	].map(([difficulty, category, words]) => ({
-		difficulty,
-		category,
-		words,
-		clue: "Una idea de prueba.",
-		mechanic: "de prueba",
-		explanation: "Un grupo de prueba.",
-	}));
 	return puzzleSchema.parse({
+		...testPuzzle,
 		id: Math.max(...everyPlayable.map(({ id }) => id)) + 1,
-		language: "es-MX",
 		difficulty: "medium",
 		theme: "navidad",
 		date,
-		words: [0, 1, 2, 3].flatMap((i) => groups.map(({ words }) => words?.[i])),
-		groups,
-		misdirections: [],
-		validation: {
-			uniqueWords: 16,
-			alternativeCompleteSolutionsFound: 0,
-			confidence: 1,
-			editorialNotes: "de prueba",
-		},
 	});
 }
 

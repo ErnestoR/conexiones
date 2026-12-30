@@ -34,9 +34,9 @@ const categoryOf = (group: { category: string }) => ({
 });
 
 /** Four wrong guesses, none repeated. */
-const WRONG = ["Rojo", "Verde", "Azul", "Negro"].map((word, i) => [
-	"Pera",
-	"Uva",
+const WRONG = ["Florete", "Sable", "Careta", "Estocada"].map((word, i) => [
+	"Trilobite",
+	"Amonite",
 	word,
 	blue.words[i] as string,
 ]);
@@ -66,7 +66,7 @@ describe("the three tips", () => {
 	});
 
 	it("cost no mistake and leave the board and the selection alone", () => {
-		const before = toggleWord(createGame(testPuzzle), "Pera");
+		const before = toggleWord(createGame(testPuzzle), "Trilobite");
 		const after = tip(before, 3);
 		expect({ ...after, tips: [] }).toEqual(before);
 		expect(mistakesLeft(after)).toBe(4);
@@ -145,30 +145,28 @@ describe("the pair", () => {
 	});
 
 	it("is two words of the group, the first two when no decoy joins them", () => {
-		expect(tipPair(withDecoys(), yellow)).toEqual(["Manzana", "Pera"]);
-		expect(tipPair(withDecoys(["Manzana", "Rojo", "Marte"]), yellow)).toEqual([
-			"Manzana",
-			"Pera",
-		]);
+		expect(tipPair(withDecoys(), yellow)).toEqual(["Ámbar", "Trilobite"]);
+		expect(
+			tipPair(withDecoys(["Ámbar", "Florete", "Estalactita"]), yellow),
+		).toEqual(["Ámbar", "Trilobite"]);
 	});
 
 	it("skips two words that a decoy also joins", () => {
-		expect(tipPair(withDecoys(["Pera", "Rojo", "Manzana"]), yellow)).toEqual([
-			"Manzana",
-			"Uva",
-		]);
+		expect(
+			tipPair(withDecoys(["Trilobite", "Florete", "Ámbar"]), yellow),
+		).toEqual(["Ámbar", "Amonite"]);
 		expect(
 			tipPair(
-				withDecoys(["Manzana", "Pera", "Uva"], ["Mango", "Manzana"]),
+				withDecoys(["Ámbar", "Trilobite", "Amonite"], ["Estrato", "Ámbar"]),
 				yellow,
 			),
-		).toEqual(["Pera", "Mango"]);
+		).toEqual(["Trilobite", "Estrato"]);
 	});
 
 	it("falls back to the first two when decoys join every pair", () => {
 		expect(tipPair(withDecoys([...yellow.words]), yellow)).toEqual([
-			"Manzana",
-			"Pera",
+			"Ámbar",
+			"Trilobite",
 		]);
 	});
 
@@ -185,7 +183,7 @@ describe("the pair", () => {
 	it("is two glyphs on a pictogram puzzle", () => {
 		expect(shownTips(tip(createGame(pictogramPuzzle), 2))[1]).toEqual({
 			kind: "pair",
-			words: ["🍎", "🍌"],
+			words: ["🌑", "🌓"],
 		});
 	});
 });

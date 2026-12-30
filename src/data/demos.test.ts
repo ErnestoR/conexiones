@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { createGame, submitGuess, toggleWord } from "~/game/engine";
+import { pictogramPuzzle, testPuzzle } from "~/game/fixtures";
 import { clueIssues } from "./clues";
 import { DEMOS } from "./demos";
 import { kidsPuzzles, puzzles } from "./puzzles";
@@ -46,23 +47,29 @@ describe.each(demos)("the demo with %s", (_, { puzzle, kinds }) => {
 		const guess = wrong.reduce(toggleWord, createGame(puzzle));
 		expect(submitGuess(guess).outcome.kind).toBe("one-away");
 	});
+});
 
-	// Puzzles are added all the time: when a new one is like a demo, it is the demo that has to change.
-	it("gives away no group of a real puzzle", () => {
-		const alike = [...puzzles, ...kidsPuzzles].flatMap((real) =>
-			real.groups.flatMap((group) => {
-				const theirs = new Set(named(real, group.words));
-				return puzzle.groups.flatMap((own) => {
-					const same = named(puzzle, own.words).filter((w) => theirs.has(w));
-					return same.length > 2 ||
-						normalizeWord(own.category) === normalizeWord(group.category)
-						? [
-								`change the ${own.difficulty} group of this demo: a group of puzzle #${real.id} is like it`,
-							]
-						: [];
-				});
-			}),
-		);
-		expect(alike).toEqual([]);
-	});
+const shown = [
+	...demos.map(([name, { puzzle }]) => [`demo with ${name}`, puzzle] as const),
+	["test puzzle with words", testPuzzle] as const,
+	["test puzzle with pictures", pictogramPuzzle] as const,
+];
+
+// Puzzles are added all the time: when a new one is like one of these boards, it is the board that has to change.
+it.each(shown)("the %s gives away no group of a real puzzle", (_, puzzle) => {
+	const alike = [...puzzles, ...kidsPuzzles].flatMap((real) =>
+		real.groups.flatMap((group) => {
+			const theirs = new Set(named(real, group.words));
+			return puzzle.groups.flatMap((own) => {
+				const same = named(puzzle, own.words).filter((w) => theirs.has(w));
+				return same.length > 2 ||
+					normalizeWord(own.category) === normalizeWord(group.category)
+					? [
+							`change the ${own.difficulty} group of this board: a group of puzzle #${real.id} is like it`,
+						]
+					: [];
+			});
+		}),
+	);
+	expect(alike).toEqual([]);
 });

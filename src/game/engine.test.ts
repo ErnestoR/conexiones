@@ -44,16 +44,16 @@ describe("createGame", () => {
 
 describe("selection", () => {
 	it("toggles words and caps the selection at four", () => {
-		let state = toggleWord(fresh(), "Pera");
-		expect(state.selected).toEqual(["Pera"]);
-		state = toggleWord(state, "Pera");
+		let state = toggleWord(fresh(), "Trilobite");
+		expect(state.selected).toEqual(["Trilobite"]);
+		state = toggleWord(state, "Trilobite");
 		expect(state.selected).toEqual([]);
-		state = select(state, ["Pera", "Uva", "Rojo", "Oro"]);
-		expect(toggleWord(state, "Marte").selected).toEqual([
-			"Pera",
-			"Uva",
-			"Rojo",
-			"Oro",
+		state = select(state, ["Trilobite", "Amonite", "Florete", "Acta"]);
+		expect(toggleWord(state, "Estalactita").selected).toEqual([
+			"Trilobite",
+			"Amonite",
+			"Florete",
+			"Acta",
 		]);
 	});
 
@@ -63,7 +63,7 @@ describe("selection", () => {
 	});
 
 	it("clears the selection", () => {
-		const state = select(fresh(), ["Pera", "Uva"]);
+		const state = select(fresh(), ["Trilobite", "Amonite"]);
 		expect(clearSelection(state).selected).toEqual([]);
 	});
 
@@ -77,7 +77,7 @@ describe("selection", () => {
 
 describe("submitGuess", () => {
 	it("does nothing without four selected words", () => {
-		const state = select(fresh(), ["Pera", "Uva", "Mango"]);
+		const state = select(fresh(), ["Trilobite", "Amonite", "Estrato"]);
 		const { state: next, outcome } = submitGuess(state);
 		expect(next).toBe(state);
 		expect(outcome.kind).toBe("wrong");
@@ -86,90 +86,128 @@ describe("submitGuess", () => {
 
 	it("solves a group and removes its words from the board", () => {
 		const { state, outcome } = guess(fresh(), [
-			"Pera",
-			"Uva",
-			"Mango",
-			"Manzana",
+			"Trilobite",
+			"Amonite",
+			"Estrato",
+			"Ámbar",
 		]);
 		expect(outcome).toMatchObject({
 			kind: "correct",
-			group: { category: "Frutas" },
+			group: { category: "Fósiles" },
 			status: "playing",
 		});
-		expect(solvedGroups(state).map((g) => g.category)).toEqual(["Frutas"]);
+		expect(solvedGroups(state).map((g) => g.category)).toEqual(["Fósiles"]);
 		expect(board(state)).toHaveLength(12);
-		expect(board(state)).not.toContain("Pera");
+		expect(board(state)).not.toContain("Trilobite");
 		expect(state.selected).toEqual([]);
 		expect(mistakesLeft(state)).toBe(4);
 	});
 
 	it("raises a solved group to the first row and leaves the displaced words in its old places", () => {
-		// Row one is Rojo, Oro, Pera, Marte. Pera stays; Uva, Manzana and Mango
-		// take the slots of Rojo, Oro and Marte, which move to where those came from.
+		// Row one is Florete, Acta, Trilobite, Estalactita. Trilobite stays; Amonite, Ámbar and Estrato
+		// take the slots of Florete, Acta and Estalactita, which move to where those came from.
 		const before = fresh();
-		const { state } = guess(before, ["Pera", "Uva", "Mango", "Manzana"]);
+		const { state } = guess(before, [
+			"Trilobite",
+			"Amonite",
+			"Estrato",
+			"Ámbar",
+		]);
 		expect(board(state)).toEqual([
-			"Rojo",
-			"Plata",
-			"Verde",
-			"Venus",
-			"Oro",
-			"Azul",
-			"Cobre",
-			"Tierra",
-			"Negro",
-			"Marte",
-			"Júpiter",
-			"Hierro",
+			"Florete",
+			"Fedatario",
+			"Sable",
+			"Gruta",
+			"Acta",
+			"Careta",
+			"Escritura",
+			"Murciélago",
+			"Estocada",
+			"Estalactita",
+			"Galería",
+			"Protocolo",
 		]);
 		expect(board(state)).toEqual(
-			raiseToTopRow(board(before), ["Pera", "Uva", "Mango", "Manzana"]).slice(
-				4,
-			),
+			raiseToTopRow(board(before), [
+				"Trilobite",
+				"Amonite",
+				"Estrato",
+				"Ámbar",
+			]).slice(4),
 		);
 		expect([...state.order].sort()).toEqual([...before.order].sort());
 	});
 
 	it("reports one away when three of four words share a group", () => {
-		const { state, outcome } = guess(fresh(), ["Pera", "Uva", "Mango", "Rojo"]);
+		const { state, outcome } = guess(fresh(), [
+			"Trilobite",
+			"Amonite",
+			"Estrato",
+			"Florete",
+		]);
 		expect(outcome).toEqual({ kind: "one-away", status: "playing" });
 		expect(mistakesLeft(state)).toBe(3);
 		expect(board(state)).toHaveLength(16);
-		expect(state.selected).toEqual(["Pera", "Uva", "Mango", "Rojo"]);
+		expect(state.selected).toEqual([
+			"Trilobite",
+			"Amonite",
+			"Estrato",
+			"Florete",
+		]);
 	});
 
 	it("reports a plain wrong guess", () => {
-		const { state, outcome } = guess(fresh(), ["Pera", "Uva", "Rojo", "Oro"]);
+		const { state, outcome } = guess(fresh(), [
+			"Trilobite",
+			"Amonite",
+			"Florete",
+			"Acta",
+		]);
 		expect(outcome).toEqual({ kind: "wrong", status: "playing" });
 		expect(mistakesLeft(state)).toBe(3);
-		expect(state.selected).toEqual(["Pera", "Uva", "Rojo", "Oro"]);
+		expect(state.selected).toEqual(["Trilobite", "Amonite", "Florete", "Acta"]);
 		expect(board(state)).toEqual(testPuzzle.words);
 	});
 
 	it("lets the player adjust the kept selection after a wrong guess", () => {
-		const { state } = guess(fresh(), ["Pera", "Uva", "Mango", "Rojo"]);
-		expect(toggleWord(state, "Rojo").selected).toEqual([
-			"Pera",
-			"Uva",
-			"Mango",
+		const { state } = guess(fresh(), [
+			"Trilobite",
+			"Amonite",
+			"Estrato",
+			"Florete",
 		]);
-		expect(toggleWord(state, "Manzana").selected).toEqual([
-			"Pera",
-			"Uva",
-			"Mango",
-			"Rojo",
+		expect(toggleWord(state, "Florete").selected).toEqual([
+			"Trilobite",
+			"Amonite",
+			"Estrato",
+		]);
+		expect(toggleWord(state, "Ámbar").selected).toEqual([
+			"Trilobite",
+			"Amonite",
+			"Estrato",
+			"Florete",
 		]);
 		expect(clearSelection(state).selected).toEqual([]);
 		expect(submitGuess(state).outcome).toEqual({ kind: "repeat" });
 	});
 
 	it("rejects a repeated guess without spending a mistake", () => {
-		const first = guess(fresh(), ["Pera", "Uva", "Rojo", "Oro"]).state;
-		const { state, outcome } = guess(first, ["Oro", "Rojo", "Uva", "Pera"]);
+		const first = guess(fresh(), [
+			"Trilobite",
+			"Amonite",
+			"Florete",
+			"Acta",
+		]).state;
+		const { state, outcome } = guess(first, [
+			"Acta",
+			"Florete",
+			"Amonite",
+			"Trilobite",
+		]);
 		expect(outcome).toEqual({ kind: "repeat" });
 		expect(state.guesses).toHaveLength(1);
 		expect(mistakesLeft(state)).toBe(3);
-		expect(state.selected).toEqual(["Oro", "Rojo", "Uva", "Pera"]);
+		expect(state.selected).toEqual(["Acta", "Florete", "Amonite", "Trilobite"]);
 	});
 
 	it("wins after all four groups are solved", () => {
@@ -182,12 +220,17 @@ describe("submitGuess", () => {
 	});
 
 	it("loses after four mistakes and lists the unsolved groups easiest first", () => {
-		let state = guess(fresh(), ["Oro", "Plata", "Cobre", "Hierro"]).state;
+		let state = guess(fresh(), [
+			"Acta",
+			"Fedatario",
+			"Escritura",
+			"Protocolo",
+		]).state;
 		const wrongGuesses = [
-			["Pera", "Uva", "Rojo", "Marte"],
-			["Pera", "Uva", "Verde", "Venus"],
-			["Pera", "Uva", "Azul", "Tierra"],
-			["Pera", "Uva", "Negro", "Júpiter"],
+			["Trilobite", "Amonite", "Florete", "Estalactita"],
+			["Trilobite", "Amonite", "Sable", "Gruta"],
+			["Trilobite", "Amonite", "Careta", "Murciélago"],
+			["Trilobite", "Amonite", "Estocada", "Galería"],
 		];
 		for (const words of wrongGuesses) {
 			expect(status(state)).toBe("playing");
@@ -197,11 +240,11 @@ describe("submitGuess", () => {
 		expect(state.selected).toEqual([]);
 		expect(mistakesLeft(state)).toBe(0);
 		expect(unsolvedGroups(state).map((g) => g.category)).toEqual([
-			"Frutas",
-			"Colores",
-			"Planetas",
+			"Fósiles",
+			"Esgrima",
+			"Cuevas",
 		]);
-		expect(toggleWord(state, "Pera").selected).toEqual([]);
+		expect(toggleWord(state, "Trilobite").selected).toEqual([]);
 		expect(submitGuess(state).outcome).toEqual({
 			kind: "wrong",
 			status: "lost",
@@ -209,8 +252,13 @@ describe("submitGuess", () => {
 	});
 
 	it("maps each guess to the difficulties of its words for the share grid", () => {
-		let state = guess(fresh(), ["Pera", "Uva", "Mango", "Oro"]).state;
-		state = guess(state, ["Rojo", "Verde", "Azul", "Negro"]).state;
+		let state = guess(fresh(), [
+			"Trilobite",
+			"Amonite",
+			"Estrato",
+			"Acta",
+		]).state;
+		state = guess(state, ["Florete", "Sable", "Careta", "Estocada"]).state;
 		expect(guessDifficulties(state)).toEqual([
 			["yellow", "yellow", "yellow", "purple"],
 			["green", "green", "green", "green"],
@@ -263,8 +311,8 @@ describe("raiseToTopRow", () => {
 describe("restoreGame", () => {
 	it("rebuilds solved groups and mistakes from saved guesses", () => {
 		const played = guess(
-			guess(fresh(), ["Pera", "Uva", "Mango", "Manzana"]).state,
-			["Rojo", "Oro", "Marte", "Venus"],
+			guess(fresh(), ["Trilobite", "Amonite", "Estrato", "Ámbar"]).state,
+			["Florete", "Acta", "Estalactita", "Gruta"],
 		).state;
 		const restored = restoreGame(testPuzzle, {
 			order: played.order,
@@ -272,15 +320,15 @@ describe("restoreGame", () => {
 			tips: played.tips,
 		});
 		expect(board(restored)).toEqual(board(played));
-		expect(solvedGroups(restored).map((g) => g.category)).toEqual(["Frutas"]);
+		expect(solvedGroups(restored).map((g) => g.category)).toEqual(["Fósiles"]);
 		expect(mistakesLeft(restored)).toBe(3);
 		expect(restored.selected).toEqual([]);
 	});
 
 	it("starts fresh when the saved data does not match the puzzle", () => {
 		const restored = restoreGame(testPuzzle, {
-			order: ["Pera"],
-			guesses: [["Pera", "Uva", "Mango", "Banana"]],
+			order: ["Trilobite"],
+			guesses: [["Trilobite", "Amonite", "Estrato", "Banana"]],
 			tips: ["yellow"],
 		});
 		expect(board(restored)).toEqual(testPuzzle.words);
@@ -288,7 +336,7 @@ describe("restoreGame", () => {
 		expect(restored.tips).toEqual([]);
 		const duplicated = restoreGame(testPuzzle, {
 			order: testPuzzle.words,
-			guesses: [["Pera", "Pera", "Uva", "Mango"]],
+			guesses: [["Trilobite", "Trilobite", "Amonite", "Estrato"]],
 			tips: [],
 		});
 		expect(duplicated.guesses).toEqual([]);
@@ -320,7 +368,7 @@ describe("savedGameFits", () => {
 	});
 
 	it("rejects a save that shares all but one word", () => {
-		const order = testPuzzle.words.map((w) => (w === "Oro" ? "Zinc" : w));
+		const order = testPuzzle.words.map((w) => (w === "Acta" ? "Zinc" : w));
 		expect(savedGameFits(testPuzzle, { order, guesses: [] })).toBe(false);
 	});
 });
