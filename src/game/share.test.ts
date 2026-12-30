@@ -1,6 +1,6 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { pictogramPuzzle, testPuzzle } from "./fixtures";
-import { emojiGrid, SITE_URL, shareText } from "./share";
+import { emojiGrid, SITE_URL, share, shareText } from "./share";
 
 describe("shareText", () => {
 	it("renders the puzzle number and one emoji row per guess", () => {
@@ -54,5 +54,58 @@ describe("shareText", () => {
 			).toBe(
 				`Conexiones para niños · 1 de diciembre\nPistas usadas: 1\n🟩🟩🟩🟩\n${SITE_URL}ninos`,
 			);
+	});
+});
+
+describe("share", () => {
+	afterEach(() => {
+		vi.unstubAllGlobals();
+	});
+
+	/** A device whose share window, if it has one, and clipboard end like this. */
+	function device({
+		shares,
+		copies = async () => {},
+	}: {
+		shares?: () => Promise<void>;
+		copies?: () => Promise<void>;
+	}) {
+		const writeText = vi.fn(copies);
+		vi.stubGlobal("navigator", {
+			...(shares && { share: vi.fn(shares) }),
+			clipboard: { writeText },
+		});
+		return writeText;
+	}
+	const fails = (name: string) => () =>
+		Promise.reject(new DOMException("", name));
+
+	it("shares with the device's window, and copies nothing", async () => {
+		const writeText = device({ shares: async () => {} });
+		expect(await share("text")).toBe("shared");
+		expect(navigator.share).toHaveBeenCalledWith({ text: "text" });
+		expect(writeText).not.toHaveBeenCalled();
+	});
+
+	it("knows a window that the player closed from a failure, and copies nothing", async () => {
+		const writeText = device({ shares: fails("AbortError") });
+		expect(await share("text")).toBe("closed");
+		expect(writeText).not.toHaveBeenCalled();
+	});
+
+	it("copies on a device without that window, or when it fails", async () => {
+		for (const shares of [undefined, fails("NotAllowedError")]) {
+			const writeText = device({ shares });
+			expect(await share("text")).toBe("copied");
+			expect(writeText).toHaveBeenCalledWith("text");
+		}
+	});
+
+	it("says that it failed when nothing works", async () => {
+		const copies = fails("NotAllowedError");
+		device({ copies });
+		expect(await share("text")).toBe("failed");
+		device({ shares: fails("DataError"), copies });
+		expect(await share("text")).toBe("failed");
 	});
 });
