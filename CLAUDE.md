@@ -65,8 +65,6 @@ One name for each thing, in code and in docs:
 
 One for each change, small, from a branch to `main`. Commit titles are `type(scope): subject`, and the reason goes in the body. The description is under 40 lines with these headings, without the empty ones: `Why`, `What changed`, `Scope`, `Tradeoffs`, `Blast Radius`, `Verification`. A change that players see shows screenshots with invented puzzles: [how](./.claude/skills/verify-conexiones/pull-request-screenshots.md). CI does not run while the branch conflicts with `main`.
 
-The pstack plugin is on, but only the user can start most of its skills (`/pstack:poteto-mode`, `/pstack:interrogate`).
-
 ## Adding a rule
 
 First ask if a type, a test or the linter can hold it; then no text is needed. If not, write one line, without its history, in the file of `.claude/rules/` for that code. It goes here only if it matters in every task: `pnpm check` fails when this file grows past its limit.
