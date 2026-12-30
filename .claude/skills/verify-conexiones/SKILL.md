@@ -127,7 +127,7 @@ gh pr view <number> --json body -q .body | perl -pe 's/!\[(.*?)\]\((\S+?)\)/<img
 - `scripts/spoilers.ts`: replaces puzzle texts by their place in what the smoke test logs about a failure.
 - `scripts/pages-server.ts`: a local GitHub Pages that can go down, get stuck or deploy another build.
 - `scripts/validate-puzzles.ts` (run with `pnpm validate:puzzles`): data rules for `puzzles/*.json` (`src/data/puzzleFile.ts`, the same ones the generator holds its candidates to), and one puzzle of each type a day.
-- `scripts/first-board.ts` (last step of `pnpm build`, or `node scripts/first-board.ts` on the build that is there): what a page needs before its first board, code, month and index, against its limits.
+- `scripts/first-board.ts` (last step of `pnpm build`, or `node scripts/first-board.ts` on the build that is there): what a page needs before its first board, code, month and index, against its limits, and that no code comes after it.
 - `scripts/schedule-puzzles.ts` (run with `pnpm schedule:puzzles`): prints every day's puzzles and what is missing; writes dates only when asked to (`--write`, or `37=2026-12-26`).
 
 See [features/README.md](./features/README.md) for the feature map.

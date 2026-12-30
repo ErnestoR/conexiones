@@ -10,6 +10,7 @@ const now: Weights = {
 		"puzzles-2027-01-hash.json": 74_000,
 		"kids-2026-12-hash.json": 13_000,
 	},
+	late: [],
 };
 const issues = (change: Partial<Weights>) =>
 	weigh({ ...now, ...change }).issues;
@@ -46,6 +47,12 @@ describe("the limit of the first board", () => {
 		]);
 		expect(issues({ index: 26_000, scripts: 184_000 })).toEqual([
 			expect.stringContaining("cardOf"),
+		]);
+	});
+
+	it("stops code that comes after the page", () => {
+		expect(issues({ late: ["archivo-hash.js"] })).toEqual([
+			expect.stringMatching(/^archivo-hash\.js .*codeSplittingOptions/),
 		]);
 	});
 });

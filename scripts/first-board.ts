@@ -1,6 +1,7 @@
 // The last check of `pnpm build`: what a phone downloads before the home page
 // shows its board, compressed as GitHub Pages sends it, against a limit. More
-// months of puzzles never reach it; what does is a surprise.
+// months of puzzles never reach it; what does is a surprise. And no code comes
+// after that.
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
@@ -27,12 +28,14 @@ export interface Weights {
 	index: number;
 	/** Every month's file, by name. */
 	months: Readonly<Record<string, number>>;
+	/** The scripts that the page does not ask for, by name: a part of the code that comes later. */
+	late: readonly string[];
 }
 
 const kb = (bytes: number) => Math.round(bytes / 1000);
 
 /** What the first board downloads, in a line, and what is wrong with it, each with what to do. */
-export function weigh({ scripts, index, months }: Weights): {
+export function weigh({ scripts, index, months, late }: Weights): {
 	summary: string;
 	issues: string[];
 } {
@@ -55,6 +58,11 @@ export function weigh({ scripts, index, months }: Weights): {
 	if (index > LIMITS.index * 1000)
 		issues.push(
 			`the index of the puzzles is ${kb(index)} KB, over its ${LIMITS.index}. A month adds about ${INDEX_MONTH}: see whether \`cardOf\` in src/data/schema.ts has more than the lists need. If it is only the years, make the main script keep the latest ones and the calendars ask for the others (docs/adr/0023).`,
+		);
+	// The router loads a page again when the code of a route does not come, and in Safari's engine that takes the player back from the page they have just opened.
+	if (late.length > 0)
+		issues.push(
+			`${late.join(", ")} would come after the page. Keep the routes in the main script (\`codeSplittingOptions\` in vite.config.ts) and import nothing with \`import()\` (docs/adr/0023).`,
 		);
 	return {
 		summary: `the first board needs ${kb(scripts + largest)} KB at most: ${kb(code)} of code (limit ${LIMITS.code}), ${kb(largest)} for its month (${LIMITS.month}) and ${kb(index)} of index (${LIMITS.index}), which has room for ${room} more full months`,
@@ -80,14 +88,15 @@ function weightsOf(site: string): Weights {
 	const assets = join(site, HASHED_FOLDER);
 	const months = readdirSync(assets).filter((name) => name.endsWith(".json"));
 	if (months.length === 0) throw new Error("the build has no month of puzzles");
+	const scripts = scriptsOf(site, HOME_PAGE);
 	return {
-		scripts: scriptsOf(site, HOME_PAGE).reduce(
-			(sum, name) => sum + sent(join(assets, name)),
-			0,
-		),
+		scripts: scripts.reduce((sum, name) => sum + sent(join(assets, name)), 0),
 		index: sent(join(DATA_DIR, "index.json")),
 		months: Object.fromEntries(
 			months.map((name) => [name, sent(join(assets, name))]),
+		),
+		late: readdirSync(assets).filter(
+			(name) => name.endsWith(".js") && !scripts.includes(name),
 		),
 	};
 }
@@ -97,7 +106,7 @@ if (import.meta.main) {
 		weightsOf(join(import.meta.dirname, "..", "dist", "client")),
 	);
 	if (issues.length > 0) {
-		console.error("✖ the first board needs too much:");
+		console.error("✖ what a page downloads is not right:");
 		for (const issue of issues) console.error(`  ${issue}`);
 		process.exit(1);
 	}

@@ -15,7 +15,7 @@
 - The page's head asks with `fetch` and hands the answer to the scripts. With a preload link WebKit downloaded the month twice on nearly every visit: at 180 KB/s the board took 3 s instead of 2.
 - The files are data, not scripts: a script that fails to load cannot be asked for again on the same page.
 - The page before stays for a second at most, and then the new one has a placeholder of its own. The router's placeholder stays for 0.8 s even when the file is on the device, so every puzzle would open later without a network.
-- Files of their own for the routes made no page smaller, and the main file has to be the one that tells releases apart ([0009](./0009-offline-play-asks-for-the-newest-deploy-first.md)).
+- Files of their own for the routes made no page smaller, and the main file has to be the one that tells releases apart ([0009](./0009-offline-play-asks-for-the-newest-deploy-first.md)). They also did harm: when the code of a route does not come, the router loads the page again. In WebKit, opening a puzzle right after the archive stopped that download, and the reload took the player back: 9 of 30 times without a network, and 0 of 30 since. `pnpm build` fails when any code comes after the page.
 
 The price: a page can now be without its puzzles, which is one more thing to say, to test and to keep the focus through. A calendar does not know how a month's games went until that month is here.
 

@@ -52,7 +52,7 @@ export default defineConfig({
 		pageScriptInMainFile(),
 		tailwindcss(),
 		tanstackStart({
-			// The routes stay in the main file. Files of their own save a page nothing, and an update neither: a change in any of them changes them all.
+			// The routes stay in the main file. Files of their own save a page nothing, and an update neither: a change in any of them changes them all. And the router reloads a page whose file does not come, which in Safari's engine undoes the player's next step.
 			router: { codeSplittingOptions: { defaultBehavior: [] } },
 			// No built page links to the one about privacy either: the menu is closed.
 			pages: [...puzzlePages, { path: "/privacidad" }],
