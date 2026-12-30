@@ -12,7 +12,7 @@ Conexiones is a static site. There is no backend: the production build in `dist/
 
 ```sh
 pnpm install
-pnpm exec playwright install chromium-headless-shell webkit   # once per machine; WebKit is for one journey of `a11y`
+pnpm exec playwright install chromium-headless-shell webkit   # once per machine; WebKit is for two journeys of `a11y`
 pnpm build                                              # builds the pictogram font subset, then writes dist/client, ends with "✔ release <id>: N files to play offline" and what the first board needs
 ```
 
