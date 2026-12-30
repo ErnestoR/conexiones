@@ -147,7 +147,7 @@ function Months() {
 						Rompecabezas abiertos
 					</h2>
 					<button
-						className="rounded-full bg-stone-900 px-4 py-2 text-sm font-semibold text-stone-50 hover:bg-stone-700 aria-disabled:cursor-not-allowed aria-disabled:bg-stone-900/40 dark:bg-stone-100 dark:text-stone-900 dark:hover:bg-stone-300 dark:aria-disabled:bg-stone-100/40"
+						className="min-h-10 rounded-full bg-stone-900 px-4 py-2 text-sm font-semibold text-stone-50 hover:bg-stone-700 aria-disabled:cursor-not-allowed aria-disabled:bg-stone-900/40 dark:bg-stone-100 dark:text-stone-900 dark:hover:bg-stone-300 dark:aria-disabled:bg-stone-100/40"
 						{...pressable(filtered.length === 0, random)}
 						type="button"
 					>

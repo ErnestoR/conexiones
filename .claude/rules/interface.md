@@ -12,7 +12,7 @@ paths:
 
 What each part does, and how to drive it, is in its page in [`verify-conexiones/features/`](../skills/verify-conexiones/features/README.md).
 
-**Every change holds** from 320 px up, with letters at 200 %, in light and dark, with the keyboard alone, with a screen reader and under reduced motion. The page never scrolls sideways, and no word breaks. The top bar, the filters and the buttons under the board are 40 px tall.
+**Every change holds** from 320 px up, with letters at 200 %, in light and dark, with the keyboard alone, with a screen reader and under reduced motion. The page never scrolls sideways, and no word breaks. The top bar, the filters, `Aleatorio`, `Jugar` and the buttons under the board are 40 px tall.
 
 - **Text** is neutral Latin American Spanish with its accents. `pnpm smoke` looks for the fixed texts: search `scripts/smoke.ts` and the feature pages before you change one. The entries are `palabras`; on a pictogram puzzle `pictogramas` or `imágenes`, and in the kids section `dibujos`; a text about no puzzle in particular fits both.
 - **Dark mode** is `dark:`, never `prefers-color-scheme`, because the player can choose it.
