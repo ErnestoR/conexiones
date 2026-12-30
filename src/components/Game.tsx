@@ -586,7 +586,7 @@ function OpenGame({
 			</p>
 			{!playing && !showEnd && !busy ? (
 				<button
-					className="mx-auto scroll-mb-[max(1rem,env(safe-area-inset-bottom))] rounded-full border border-stone-900 px-4 py-2 text-sm font-semibold hover:bg-stone-200 dark:border-stone-100 dark:hover:bg-stone-800"
+					className="mx-auto min-h-10 scroll-mb-[max(1rem,env(safe-area-inset-bottom))] rounded-full border border-stone-900 px-4 py-2 text-sm font-semibold hover:bg-stone-200 dark:border-stone-100 dark:hover:bg-stone-800"
 					onClick={openEndNow}
 					ref={showEndButton}
 					type="button"
