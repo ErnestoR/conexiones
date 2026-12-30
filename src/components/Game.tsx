@@ -54,6 +54,7 @@ import { Confetti } from "./Confetti";
 import { Controls } from "./Controls";
 import { DaySwitch } from "./DaySwitch";
 import { DifficultyIndicator } from "./DifficultyIndicator";
+import { afterDoubleTap } from "./doubleTap";
 import { EndScreen } from "./EndScreen";
 import { entryName } from "./entryName";
 import { Mistakes } from "./Mistakes";
@@ -62,7 +63,6 @@ import {
 	BOUNCE_TOTAL_MS,
 	LOSS_END_SCREEN_MS,
 	MOTION,
-	TIP_GUARD_MS,
 	TOAST_MS,
 } from "./motion";
 import { PlayIcon } from "./PlayIcon";
@@ -163,7 +163,8 @@ function OpenGame({
 	/** How the tutorial was opened, while it is open. */
 	const [tutorial, setTutorial] = useState<Opened | null>(null);
 	const tutorialOpen = useRef(false);
-	const lastTipAt = useRef(Number.NEGATIVE_INFINITY);
+	/** Whether another tap would be the second one of a double tap on `Pista`. */
+	const tipJustGiven = useRef(false);
 
 	/** Runs `fn` after `ms`, or right away when there is nothing to wait for. */
 	const later = useCallback((fn: () => void, ms: number) => {
@@ -449,11 +450,17 @@ function OpenGame({
 		say("Tablero mezclado.");
 	};
 
+	/** What the buttons under the board do. Right after a tip, nothing: the page scrolls to it, and with large letters another button can stop under the finger, where a double tap would send the guess. */
+	const unlessTipJustGiven = (press: () => void) => () => {
+		if (!tipJustGiven.current) press();
+	};
+
 	/** Gives the next tip and brings it into view: on a short phone it opens under the fold. */
 	const onTip = () => {
-		const now = performance.now();
-		if (now - lastTipAt.current < TIP_GUARD_MS) return;
-		lastTipAt.current = now;
+		tipJustGiven.current = true;
+		afterDoubleTap(() => {
+			tipJustGiven.current = false;
+		});
 		flushSync(() => setState(askTip));
 		tipPanel.current?.scrollIntoView({
 			block: "nearest",
@@ -558,10 +565,12 @@ function OpenGame({
 						canDeselect={state.selected.length > 0}
 						canSubmit={state.selected.length === GROUP_SIZE}
 						disabled={!playing || busy}
-						onDeselect={() => setState((s) => clearSelection(s))}
-						onShuffle={onShuffle}
-						onSubmit={onSubmit}
-						onTip={onTip}
+						onDeselect={unlessTipJustGiven(() =>
+							setState((s) => clearSelection(s)),
+						)}
+						onShuffle={unlessTipJustGiven(onShuffle)}
+						onSubmit={unlessTipJustGiven(onSubmit)}
+						onTip={unlessTipJustGiven(onTip)}
 						tipsLeft={tipsLeft(state)}
 					/>
 					{/* Remounted once saved progress is in, so restored tips are not read out as new. */}

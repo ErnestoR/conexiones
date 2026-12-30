@@ -10,7 +10,7 @@ A game has three tips, given one at a time with `Pista`, each stronger than the 
 
 - Each tip is about the easiest group not solved when it is asked for (yellow, green, blue, purple). The three can be about one group or about several: a clue for yellow, and after solving it, a pair of green.
 - The tips stay in a panel below the controls until their group is solved, then leave together with the marks. Solving another group leaves them there.
-- `Pista · 3` counts down and is off at 0, while a guess plays out, and once the game ends. A second tap within 600 ms (`TIP_GUARD_MS`) is ignored, so a double tap costs one tip.
+- `Pista · 3` counts down and is off at 0, while a guess plays out, and once the game ends. A second tap within 600 ms (`TIP_GUARD_MS`) is ignored, so a double tap costs one tip, also when the page froze in between: `afterDoubleTap` in `src/components/doubleTap.ts` counts ticks, not the clock. Until then the other buttons under the board do nothing either: with large letters the page scrolls to the tip and can bring `Enviar` under the finger.
 - Tips cost no mistake and select nothing. A marked tile that is selected keeps its mark.
 - The pair is the same for every player: the group's first two words that no decoy holds together (`tipPair` in `src/game/tips.ts`).
 - Used tips are saved with the game. Restored ones are shown but not announced.
@@ -27,11 +27,13 @@ Any puzzle page, `Pista` under the board, first of the four controls. The [tutor
 `expectTips(page, left, texts)` in `scripts/smoke.ts` asserts the button's face, name and state, and the texts in sight; `expectPair` that exactly the pair is marked and described. The journeys are the part `pnpm smoke tips`:
 
 - `tipsJourney`: three tips on one group, by double tap, Enter and Space; no mistake, no button moves; reload; `En curso` in the archive; the group solved; `Pistas usadas: 3`.
+- `frozenTipJourney`: a second tap or key that waited for a frozen page (`page.clock.fastForward`) costs no tip.
+- `tipThenButtonJourney`: with text at 175 and 200%, the second tap of a double tap lands on `Deseleccionar todo` or `Enviar` and does nothing; 600 ms after the tip a tap or a key does.
 - `tipsAcrossGroupsJourney`: one tip per group, on a pictogram puzzle in dark mode.
 - `oldSaveTipJourney`: a save without `tips` goes on with its mistakes, on a themed puzzle, without motion; one tip and a loss.
-- `tipLayoutJourney`: at 320, 360, 390 and 640 px in light and dark, buttons whole, 40 px tall and 8 px apart, marks on the right edge, no sideways scroll, the new tip scrolled into view at 320 × 568.
+- `tipLayoutJourney`: at 320, 360, 390 and 640 px in light and dark, and with text up to 200% on the two smallest, buttons whole, 40 px tall and 8 px apart, no sideways scroll; marks on the right edge, the new tip scrolled into view at 320 × 568.
 
-Wait `TIP_GUARD_MS` between two tips. To open a board with tips given, seed `tips` in the save: `["yellow", "yellow"]` shows the clue and the pair of yellow.
+`takeTip(page)` asks for a tip and waits `GUARD_OVER_MS`, a little longer than `TIP_GUARD_MS`: before that, no button under the board does anything. To open a board with tips given, seed `tips` in the save: `["yellow", "yellow"]` shows the clue and the pair of yellow.
 
 ## Gotchas
 

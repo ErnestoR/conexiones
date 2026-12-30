@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from "react";
 import { PRIMARY_CLASS, SECONDARY_CLASS } from "./Controls";
-import { TIP_GUARD_MS } from "./motion";
+import { afterDoubleTap } from "./doubleTap";
 import { openModal } from "./openModal";
 import { pressOnce } from "./pressable";
 
@@ -15,21 +15,27 @@ export function EraseProgress({
 }) {
 	const dialog = useRef<HTMLDialogElement>(null);
 	const cancel = useRef<HTMLButtonElement>(null);
-	const openedAt = useRef(0);
+	/** Whether the button that erases works yet. */
+	const armed = useRef(false);
 	useLayoutEffect(() => {
 		if (!dialog.current?.open) openModal(dialog.current);
-		openedAt.current = performance.now();
 		// The title has the focus first. Safari scrolls to it from a timer, but to whatever has the focus by then: with large letters the button is far below. So this one comes after.
 		const timer = setTimeout(() =>
 			cancel.current?.focus({ preventScroll: true }),
 		);
-		return () => clearTimeout(timer);
+		const callOff = afterDoubleTap(() => {
+			armed.current = true;
+		});
+		return () => {
+			clearTimeout(timer);
+			callOff();
+		};
 	}, []);
 	return (
 		<dialog
 			aria-describedby="erase-what"
 			aria-labelledby="erase-title"
-			className="animate-pop m-auto max-h-[92dvh] w-[min(24rem,100vw-min(2rem,10vw))] overflow-y-auto overscroll-contain rounded-2xl bg-stone-50 p-[min(--spacing(5),6.25vw)] text-stone-900 shadow-xl backdrop:bg-black/50 motion-reduce:animate-none dark:bg-stone-900 dark:text-stone-100"
+			className="animate-pop m-auto max-h-[92dvh] w-[min(24rem,100vw-min(2.375rem,12vw))] max-w-none overflow-y-auto overscroll-contain rounded-2xl bg-stone-50 p-[min(--spacing(5),6.25vw)] text-stone-900 shadow-xl backdrop:bg-black/50 motion-reduce:animate-none dark:bg-stone-900 dark:text-stone-100"
 			onClose={onClose}
 			onKeyDown={pressOnce}
 			ref={dialog}
@@ -69,7 +75,7 @@ export function EraseProgress({
 					className={`${SECONDARY_CLASS} flex-auto border-red-700! text-red-700 dark:border-red-300! dark:text-red-300`}
 					// On a phone held sideways it is where the menu's item was, so a double tap on that one lands here.
 					onClick={() => {
-						if (performance.now() - openedAt.current >= TIP_GUARD_MS) onErase();
+						if (armed.current) onErase();
 					}}
 					type="button"
 				>

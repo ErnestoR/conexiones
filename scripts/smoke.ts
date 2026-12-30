@@ -427,6 +427,8 @@ const APP_PATHS = [
 const KIDS_TODAY = "2026-12-06";
 /** When the invented ordinary puzzles of that site are open: later than any day the journeys visit. */
 const ORDINARY_DAY = lastDay + 500;
+/** After this long a second tap surely counts: the page's ticks can come a little late. */
+const GUARD_OVER_MS = TIP_GUARD_MS + 200;
 /** What every menu holds, before anything is changed. */
 const SETTINGS = [
 	"menuitemcheckbox Sonido al ganar true",
@@ -524,6 +526,8 @@ const PARTS = {
 	],
 	tips: [
 		tipsJourney,
+		frozenTipJourney,
+		tipThenButtonJourney,
 		tipsAcrossGroupsJourney,
 		oldSaveTipJourney,
 		tipLayoutJourney,
@@ -540,6 +544,7 @@ const PARTS = {
 	a11y: [
 		keyboardGameJourney,
 		arrowsJourney,
+		largeLettersJourney,
 		calendarKeysJourney,
 		archiveKeysJourney,
 		keyboardLossJourney,
@@ -2419,25 +2424,42 @@ async function daySwitchJourney(browser: Browser) {
 		(await current.textContent()) === `${typeName(first)}, Sin jugar`,
 		"the switch should mark the puzzle on the board",
 	);
-	for (const width of [320, 360, PHONE.width]) {
+	for (const [width, text] of [
+		[320, 100],
+		[360, 100],
+		[PHONE.width, 100],
+		[320, 125],
+		[320, 150],
+	] as const) {
 		await page.setViewportSize({ width, height: PHONE.height });
+		await page.evaluate((text) => {
+			document.documentElement.style.fontSize = `${text}%`;
+		}, text);
 		const boxes = await links.evaluateAll((els) =>
-			els.map((el) => ({
-				top: el.getBoundingClientRect().top,
-				height: el.getBoundingClientRect().height,
-				cut: el.scrollWidth > el.clientWidth,
-			})),
+			els.map((el) => {
+				const { top, height, right } = el.getBoundingClientRect();
+				const cut = el.scrollWidth > el.clientWidth || right > innerWidth;
+				return { top, height, cut };
+			}),
 		);
+		const where = `at ${width}px with text at ${text}%, got ${JSON.stringify(boxes)}`;
 		expect(
-			boxes.every(
-				({ top, height, cut }) => top === boxes[0]?.top && height >= 44 && !cut,
-			) &&
+			boxes.every(({ height, cut }) => height >= 44 && !cut),
+			`the day's ${day.length} puzzles should be whole ${where}`,
+		);
+		// With larger letters they can take a second row, and the board's own buttons can be wider than the phone.
+		if (text > 125) continue;
+		expect(
+			boxes.every(({ top }) => top === boxes[0]?.top) &&
 				(await page.evaluate(
 					() => document.documentElement.scrollWidth <= window.innerWidth,
 				)),
-			`the day's ${day.length} puzzles should fit in one row at ${width}px, got ${JSON.stringify(boxes)}`,
+			`the day's ${day.length} puzzles should fit in one row ${where}`,
 		);
 	}
+	await page.evaluate(() =>
+		document.documentElement.style.removeProperty("font-size"),
+	);
 
 	// By keyboard, to the second one and back.
 	await links.nth(1).focus();
@@ -3308,6 +3330,12 @@ function tipItems(page: Page): Locator {
 	return page.getByRole("list", { name: "Pistas" }).getByRole("listitem");
 }
 
+/** Asks for a tip, and waits until the buttons under the board work again: a test is quicker than any player. */
+async function takeTip(page: Page) {
+	await tipButton(page).click();
+	await sleep(GUARD_OVER_MS);
+}
+
 /** The tiles a tip marks. */
 function markedTiles(page: Page): Locator {
 	return page.getByLabel("Tablero").locator("[data-word]:has([data-tip-mark])");
@@ -3456,7 +3484,7 @@ async function tipsJourney(browser: Browser) {
 	);
 
 	// The pair, with the keyboard. The marks are not a selection, and a selected tile keeps its mark.
-	await sleep(TIP_GUARD_MS);
+	await sleep(GUARD_OVER_MS);
 	await tipButton(page).focus();
 	await page.keyboard.press("Enter");
 	await expectTips(page, 1, [clueText(yellow), pairText(puzzle, yellow)]);
@@ -3472,7 +3500,7 @@ async function tipsJourney(browser: Browser) {
 		"a selected tile should keep its mark",
 	);
 
-	await sleep(TIP_GUARD_MS);
+	await sleep(GUARD_OVER_MS);
 	await tipButton(page).focus();
 	await page.keyboard.press("Space");
 	const all = [
@@ -3521,6 +3549,168 @@ async function tipsJourney(browser: Browser) {
 	await context.close();
 }
 
+/** A page that stops for a moment does not turn a double tap into two tips. */
+async function frozenTipJourney(browser: Browser) {
+	const context = await browser.newContext({
+		viewport: PHONE,
+		hasTouch: true,
+		reducedMotion: "reduce",
+	});
+	const page = watched(await context.newPage());
+	const start = noonOf(lastDay).getTime();
+	await page.clock.install({ time: start });
+	await page.goto(`${ORIGIN}${BASE}/rompecabezas/${puzzle.id}`);
+	await expectTips(page, 3, []);
+	await page.clock.pauseAt(start + 3_600_000);
+	const tips = [clueText(yellow), pairText(puzzle, yellow)];
+	for (const [i, press] of [
+		() => tipButton(page).tap(),
+		() => tipButton(page).press("Enter"),
+	].entries()) {
+		await press();
+		// The page did nothing meanwhile: its clock says that the second one is late, and it is not.
+		await page.clock.fastForward(2 * TIP_GUARD_MS);
+		await press();
+		await settle(page);
+		await expectTips(page, 2 - i, tips.slice(0, i + 1));
+		await page.clock.runFor(TIP_GUARD_MS);
+	}
+	await context.close();
+	console.log(
+		"✔ a second tap or key on `Pista` that waited for a frozen page costs no tip",
+	);
+}
+
+/** With very large letters the buttons are one under the other, and the page scrolls to a new tip: the second tap of a double tap lands on another button. It does nothing there, and a tap after that does. */
+async function tipThenButtonJourney(browser: Browser) {
+	/** Not `Mezclar`: the page is not always long enough for it to get there. */
+	const targets = ["Deseleccionar todo", "Enviar"] as const;
+	const almost = [...yellow.words.slice(0, 3), puzzle.groups[1].words[0]];
+	const play = async (width: number, height: number, text: number) => {
+		const where = `at ${width}x${height} with text at ${text}%`;
+		/** A page with four tiles selected and `Pista` at this height of the screen. */
+		const ready = async (y: number) => {
+			const context = await browser.newContext({
+				viewport: { width, height },
+				hasTouch: true,
+				reducedMotion: "reduce",
+			});
+			const page = watched(await context.newPage());
+			const start = noonOf(lastDay).getTime();
+			await page.clock.install({ time: start });
+			await page.goto(`${ORIGIN}${BASE}/rompecabezas/${puzzle.id}`);
+			await expectTips(page, 3, []);
+			await page.evaluate((text) => {
+				document.documentElement.style.fontSize = `${text}%`;
+			}, text);
+			const board = page.getByLabel("Tablero");
+			for (const word of almost)
+				await board.locator(`[data-word="${word}"]`).tap();
+			await untilCount(pressed(board), 4, "the selected tiles");
+			await page.clock.pauseAt(start + 3_600_000);
+			const middle = async (name: string) => {
+				const box = await boxOf(
+					name === "Pista"
+						? tipButton(page)
+						: page.getByRole("button", { name, exact: true }),
+				);
+				return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+			};
+			await page.evaluate(
+				(by) => scrollBy(0, by),
+				(await middle("Pista")).y - y,
+			);
+			const at = await middle("Pista");
+			expect(
+				Math.abs(at.y - y) < 2,
+				`the test needs \`Pista\` at ${y} ${where}, got ${at.y}`,
+			);
+			const order = () =>
+				board
+					.locator("[data-word]")
+					.evaluateAll((els) =>
+						els.map((el) => (el as HTMLElement).dataset.word).join(),
+					);
+			const before = await order();
+			/** Whether each button has done what it does. */
+			const done = async () => {
+				await settle(page);
+				return {
+					Mezclar: (await order()) !== before,
+					"Deseleccionar todo": (await pressed(board).count()) === 0,
+					Enviar: await mistakeDots(page, 3).isVisible(),
+				};
+			};
+			const expectNothing = async (when: string) => {
+				const what = Object.entries(await done()).filter(([, is]) => is);
+				expect(
+					what.length === 0,
+					`${when} should press nothing ${where}, but it pressed ${what.map(([name]) => name).join()}`,
+				);
+				await expectTips(page, 2, [clueText(yellow)]);
+			};
+			return { page, at, middle, done, expectNothing };
+		};
+
+		// Wherever `Pista` was, the tip is at the bottom afterwards, and so the buttons are always in the same place.
+		const first = await ready(height * 0.7);
+		await first.page.touchscreen.tap(first.at.x, first.at.y);
+		await expectTips(first.page, 2, [clueText(yellow)]);
+		const places = await Promise.all(targets.map(first.middle));
+		await first.page.context().close();
+
+		await Promise.all(
+			targets.map(async (name, i) => {
+				const { page, at, done, expectNothing } = await ready(
+					places[i]?.y as number,
+				);
+				const tap = () => page.touchscreen.tap(at.x, at.y);
+				await tap();
+				await page.clock.runFor(150);
+				expect(
+					await page
+						.getByRole("button", { name, exact: true })
+						.evaluate(
+							(el, { x, y }) => el.contains(document.elementFromPoint(x, y)),
+							at,
+						),
+					`the test needs ${name} under the finger ${where}`,
+				);
+				await tap();
+				await expectNothing(`a double tap on \`Pista\` over ${name}`);
+				await page.clock.runFor(TIP_GUARD_MS - 151);
+				await tap();
+				await expectNothing(`a third tap over ${name}`);
+				await page.clock.runFor(1);
+				await tap();
+				expect((await done())[name], `${name} should work again ${where}`);
+				await page.context().close();
+			}),
+		);
+
+		const { page, done, expectNothing } = await ready(height * 0.7);
+		await tipButton(page).focus();
+		await page.keyboard.press("Enter");
+		for (const name of ["Mezclar", ...targets]) {
+			await page.keyboard.press("ArrowRight");
+			await untilFocusOn(
+				page.getByRole("button", { name, exact: true }),
+				"after a tip",
+			);
+			await page.keyboard.press("Enter");
+			await expectNothing(`a key on ${name} right after a tip`);
+		}
+		await page.clock.runFor(TIP_GUARD_MS);
+		await page.keyboard.press("Enter");
+		expect((await done()).Enviar, `a later key should send it ${where}`);
+		await page.context().close();
+	};
+	await Promise.all([play(390, 664, 200), play(320, 568, 175)]);
+	console.log(
+		"✔ with large letters a double tap on `Pista` presses no other button, and a later tap or key does",
+	);
+}
+
 /** Each tip is about the easiest group left, on a pictogram puzzle when there is one, in dark mode. */
 async function tipsAcrossGroupsJourney(browser: Browser) {
 	const p = pictogram ?? other;
@@ -3536,19 +3726,19 @@ async function tipsAcrossGroupsJourney(browser: Browser) {
 	});
 	await page.goto(`${ORIGIN}${BASE}/rompecabezas/${p.id}`);
 	await expectTips(page, 3, []);
-	await tipButton(page).click();
+	await takeTip(page);
 	await expectTips(page, 2, [clueText(first)]);
 	// Another group solved: the tip stays. Its own: the tip goes, and the next one is about the third group.
 	await solveGroup(page, p, second);
 	await expectTips(page, 2, [clueText(first)]);
 	await solveGroup(page, p, first);
 	await expectTips(page, 2, []);
-	await tipButton(page).click();
+	await takeTip(page);
 	await expectTips(page, 1, [pairText(p, third)]);
 	await expectPair(page, p, third);
 	await solveGroup(page, p, third);
 	await expectTips(page, 1, []);
-	await tipButton(page).click();
+	await takeTip(page);
 	await expectTips(page, 0, [categoryText(fourth)]);
 	await solveGroup(page, p, fourth);
 	await page.getByRole("dialog").waitFor();
@@ -3591,6 +3781,7 @@ async function oldSaveTipJourney(browser: Browser) {
 			document.getAnimations().filter((a) => a instanceof CSSAnimation).length,
 	);
 	expect(motion === 0, `a tip should not move, found ${motion} animation(s)`);
+	await sleep(GUARD_OVER_MS);
 
 	const labels = pictogramLabels(p);
 	for (const word of wrong[3] as string[])
@@ -3654,8 +3845,21 @@ async function tipLayoutJourney(browser: Browser) {
 			last.y >= 0 && last.y + last.height <= 568,
 			"a new tip should be scrolled into view",
 		);
-		for (const width of [320, 360, PHONE.width, 640]) {
+		for (const [width, text] of [
+			[320, 125],
+			[320, 150],
+			[320, 200],
+			[360, 200],
+			[320, 100],
+			[360, 100],
+			[PHONE.width, 100],
+			[640, 100],
+		] as const) {
 			await page.setViewportSize({ width, height: PHONE.height });
+			await page.evaluate((text) => {
+				document.documentElement.style.fontSize = `${text}%`;
+			}, text);
+			const where = `at ${width}px with text at ${text}%`;
 			const boxes = [
 				await boxOf(tipButton(page)),
 				...(await Promise.all(
@@ -3665,9 +3869,13 @@ async function tipLayoutJourney(browser: Browser) {
 				)),
 			];
 			for (const [i, a] of boxes.entries()) {
+				// The ring needs 5px beside it. Only at 200% does the longest text take two lines.
 				expect(
-					a.height >= 40 && a.height < 50 && a.x >= 0 && a.x + a.width <= width,
-					`button ${i + 1} should be whole and on one line at ${width}px, got ${JSON.stringify(a)}`,
+					a.height >= 40 &&
+						a.height < (text === 200 ? 130 : text / 2) &&
+						a.x >= 5 &&
+						a.x + a.width <= width - 5,
+					`button ${i + 1} should be whole ${where}, got ${JSON.stringify(a)}`,
 				);
 				for (const b of boxes.slice(i + 1))
 					expect(
@@ -3675,9 +3883,16 @@ async function tipLayoutJourney(browser: Browser) {
 							b.x + b.width + 8 <= a.x ||
 							a.y + a.height + 8 <= b.y ||
 							b.y + b.height + 8 <= a.y,
-						`buttons should be 8px apart at ${width}px`,
+						`buttons should be 8px apart ${where}`,
 					);
 			}
+			expect(
+				await page.evaluate(
+					() => document.documentElement.scrollWidth <= window.innerWidth,
+				),
+				`the page should not scroll sideways ${where}`,
+			);
+			if (text !== 100) continue;
 			const marks = await markedTiles(page).evaluateAll((tiles) =>
 				tiles.map((tile) => {
 					const box = tile.getBoundingClientRect();
@@ -3707,12 +3922,6 @@ async function tipLayoutJourney(browser: Browser) {
 				),
 				`the marks should be dashed, on the screen and in the corner the words keep free at ${width}px, got ${JSON.stringify(marks)}`,
 			);
-			expect(
-				await page.evaluate(
-					() => document.documentElement.scrollWidth <= window.innerWidth,
-				),
-				`tips should not make the page scroll sideways at ${width}px`,
-			);
 		}
 		await page.setViewportSize({ width: 320, height: 720 });
 		const path = join(EVIDENCE_DIR, `tips-320-${colorScheme}.png`);
@@ -3720,7 +3929,9 @@ async function tipLayoutJourney(browser: Browser) {
 		shots.push(path);
 		await context.close();
 	}
-	console.log(`✔ tips fit from 320px up (${shots.join(", ")})`);
+	console.log(
+		`✔ the tips and the buttons fit from 320px up, also with large letters (${shots.join(", ")})`,
+	);
 }
 
 /** One switch for the win sound: when it plays, when it does not, and that the choice is kept. Reduced motion does not mute it. */
@@ -4491,7 +4702,7 @@ async function offlineJourney(browser: Browser) {
 	for (const p of [puzzle, ...(pictogram ? [pictogram] : [])]) {
 		await page.goto(`${pages.origin}${BASE}/rompecabezas/${p.id}`);
 		await untilCount(tiles, 16, `the board of #${p.id}`);
-		await tipButton(page).click();
+		await takeTip(page);
 		await expectTips(page, 2, [clueText(p.groups[0])]);
 		await solveAll(page, p);
 		await page.getByRole("dialog").waitFor();
@@ -4719,7 +4930,7 @@ async function openGameJourney(browser: Browser) {
 	const pick = (word: string) =>
 		board.getByRole("button", { name: word, exact: true }).click();
 	await solveGroup(page, puzzle, yellow);
-	await tipButton(page).click();
+	await takeTip(page);
 	for (const word of [...green.words.slice(0, 3), blue.words[0]])
 		await pick(word);
 	await page.getByRole("button", { name: "Enviar" }).click();
@@ -5734,7 +5945,7 @@ async function kidsPlayJourney(browser: Browser) {
 		(await daySwitch(page).count()) === 0,
 		"a kids puzzle should offer no other of its day",
 	);
-	await tipButton(page).click();
+	await takeTip(page);
 	await expectTips(page, 2, [clueText(themed.groups[0])]);
 	await solveAll(page, themed);
 	await dialog
@@ -6207,7 +6418,7 @@ async function instructionsJourney(browser: Browser) {
 		for (const left of [2, 1, 0]) {
 			await tipButton(page).click();
 			await untilCount(tipItems(page), 3 - left, "the tips in sight");
-			await sleep(TIP_GUARD_MS);
+			await sleep(GUARD_OVER_MS);
 		}
 		await tipItems(page)
 			.getByText(new RegExp(`${entries} marcad[ao]s van junt[ao]s`))
@@ -6840,6 +7051,8 @@ async function tutorialLayoutJourney() {
 						requestAnimationFrame(() => requestAnimationFrame(done)),
 					);
 				}, screen.letters);
+				// On their way to their places, tiles can stick out for a moment.
+				await finishAnimations(page);
 				const size = nameOf(screen);
 				for (const problem of await tutorial(page).evaluate(tutorialProblems))
 					problems.push(`${kind}, ${scene} at ${size}: ${problem}`);
@@ -7216,7 +7429,7 @@ async function keyboardGameJourney() {
 				await page.keyboard.press("Enter");
 				await expectHeard(page, [text], "after a tip");
 				await untilFocusOn(button(/^Pista,/), "after a tip");
-				await sleep(TIP_GUARD_MS);
+				await sleep(GUARD_OVER_MS);
 			}
 
 			for (const [i, group] of p.groups.entries()) {
@@ -7274,6 +7487,87 @@ async function keyboardGameJourney() {
 	);
 	console.log(
 		"✔ a whole game with the keyboard alone, every dialog closed with `Escape`, the focus never lost and every result read out once (words, pictures, kids)",
+	);
+}
+
+/** The buttons under the board, on several lines because the letters are large: the arrows lead to each of them and back, and nothing is cut off. */
+async function largeLettersJourney(browser: Browser) {
+	const { ordinary, words, pictures } = await openKidsSite();
+	const sizes = [
+		[320, 150],
+		[360, 200],
+	] as const;
+	const boards = [ordinary.words, ordinary.pictures, words, pictures];
+	const play = async (p: Puzzle, width: number, text: number) => {
+		const where = `on #${p.id} at ${width}px with text at ${text}%`;
+		const tips = { v: 1, order: p.words, guesses: [], tips: ["yellow"] };
+		const { page, open } = await kidsPage(browser, ORDINARY_DAY, {
+			width,
+			saved: [
+				[
+					`conexiones:puzzle:${p.id}`,
+					JSON.stringify({ ...tips, recorded: false }),
+				],
+			],
+		});
+		await open(pathOf(p));
+		await untilCount(tipItems(page), 1, "the tip in sight");
+		await page.evaluate((text) => {
+			document.documentElement.style.fontSize = `${text}%`;
+		}, text);
+		const tiles = page.getByLabel("Tablero").locator("[data-word]");
+		const button = (name: string) =>
+			page.locator("main").getByRole("button", { name, exact: true });
+		const press = async (key: string, to: Locator) => {
+			await page.keyboard.press(key);
+			await untilFocusOn(to, `after ${key} ${where}`);
+			await settle(page);
+			const [place, ring] = [
+				await page.evaluate(ringPlace),
+				await ringNow(page),
+			];
+			expect(
+				ring === "ours" && place?.bed === true && place.whole,
+				`the ring should be whole after ${key} ${where}, got ${ring} on ${JSON.stringify(place)}`,
+			);
+		};
+
+		await press("ArrowDown", tiles.first());
+		for (let i = 0; i < 4; i++) {
+			if (i > 0) await press("ArrowRight", tiles.nth(i));
+			await page.keyboard.press("Space");
+		}
+		for (const i of [7, 11, 15]) await press("ArrowDown", tiles.nth(i));
+		await press("ArrowDown", enviarButton(page));
+		const [deselect, submit] = [
+			await boxOf(button("Deseleccionar todo")),
+			await boxOf(enviarButton(page)),
+		];
+		expect(
+			submit.y >= deselect.y + deselect.height + 8,
+			`the test needs \`Enviar\` on a line of its own ${where}`,
+		);
+		await press("ArrowLeft", button("Deseleccionar todo"));
+		await press("ArrowLeft", button("Mezclar"));
+		await press("ArrowLeft", tipButton(page));
+		await press("ArrowUp", tiles.nth(12));
+		await press("ArrowDown", enviarButton(page));
+		await press("ArrowUp", tiles.nth(15));
+		expect(
+			await page.evaluate(
+				() => document.documentElement.scrollWidth <= window.innerWidth,
+			),
+			`the page should not scroll sideways ${where}`,
+		);
+		await page.context().close();
+	};
+	await Promise.all(
+		boards.map(async (p) => {
+			for (const [width, text] of sizes) await play(p, width, text);
+		}),
+	);
+	console.log(
+		`✔ with large letters the arrows reach every button under the board, with its ring whole (${boards.length} boards, ${sizes.map((size) => size.join("px at ")).join("% and ")}%)`,
 	);
 }
 
@@ -8399,6 +8693,7 @@ async function privacyJourney(browser: Browser) {
 		[PHONE.width, PHONE.height, 100],
 		[280, 653, 100],
 		[667, 375, 100],
+		[280, 653, 200],
 		[320, 568, 200],
 		[PHONE.width, PHONE.height, 200],
 	] as const)
@@ -8621,7 +8916,7 @@ async function eraseJourney(browser: Browser) {
 	await untilOffline(page);
 	await solveGroup(page, p, yellow);
 	await untilCount(tiles(page), 12, "the tiles left");
-	await tipButton(page).click();
+	await takeTip(page);
 	await untilCount(tipItems(page), 1, "the tips");
 	const inKids = watched(await open(pathOf(pictures)));
 	await solveGroup(inKids, pictures, pictures.groups[0]);
@@ -8683,7 +8978,7 @@ async function eraseJourney(browser: Browser) {
 	])
 		await question.getByText(text).waitFor();
 	await heardNow(page);
-	await sleep(TIP_GUARD_MS);
+	await sleep(GUARD_OVER_MS);
 	await question.getByRole("button", { name: "Borrar progreso" }).click();
 	await expectHeard(page, ["Progreso borrado"], "after the progress is erased");
 	await untilFocusOn(menuButton(page), "after the progress is erased");
@@ -8833,7 +9128,7 @@ async function eraseResultsJourney(browser: Browser) {
 			for (const tab of [page, kids]) await tab.getByText(sorry).waitFor();
 
 		const question = await openErase(page);
-		await sleep(TIP_GUARD_MS);
+		await sleep(GUARD_OVER_MS);
 		await question.getByRole("button", { name: "Borrar progreso" }).click();
 		await expectAll(([, none]) => none as string);
 		await untilFocusOn(menuButton(page), `after it is erased, ${months}`);
@@ -8877,7 +9172,7 @@ async function eraseResultsJourney(browser: Browser) {
 	const lost = page.getByRole("heading", { name: LOST_TITLE });
 	await lost.waitFor();
 	const question = await openErase(page);
-	await sleep(TIP_GUARD_MS);
+	await sleep(GUARD_OVER_MS);
 	await question.getByRole("button", { name: "Borrar progreso" }).click();
 	await untilFocusOn(menuButton(page), "after it is erased without a board");
 	await lost.waitFor();
@@ -8933,7 +9228,15 @@ async function eraseTwiceJourney(browser: Browser) {
 
 		// Where a player taps the menu.
 		await page.evaluate(() => scrollTo(0, 0));
-		for (const gap of [90, 300, TIP_GUARD_MS - 1]) {
+		for (const [gap, frozen] of [
+			[90, false],
+			[300, false],
+			[TIP_GUARD_MS - 1, false],
+			// The page did nothing meanwhile: its clock says that the second tap is late, and it is not.
+			[2 * TIP_GUARD_MS, true],
+		] as const) {
+			const wait = frozen ? "fastForward" : "runFor";
+			const apart = `${gap} ms${frozen ? " of a frozen page" : ""}`;
 			const item = (await openMenu(page)).getByRole("menuitem", {
 				name: "Borrar progreso",
 			});
@@ -8942,13 +9245,13 @@ async function eraseTwiceJourney(browser: Browser) {
 			const at = [box.x + box.width / 2, box.y + box.height / 2] as const;
 			await page.touchscreen.tap(...at);
 			await question.waitFor();
-			await page.clock.runFor(gap);
+			await page.clock[wait](gap);
 			await page.touchscreen.tap(...at);
-			await expectKept(`two taps ${gap} ms apart`);
+			await expectKept(`two taps ${apart} apart`);
 			// Where the button is depends on the font: this one hits it for sure.
 			if ((await question.count()) === 1) {
 				await confirm.tap();
-				await expectKept(`a tap on it after ${gap} ms`);
+				await expectKept(`a tap on it after ${apart}`);
 				await page.keyboard.press("Escape");
 			}
 			await untilCount(question, 0, "the question");
@@ -9070,6 +9373,7 @@ async function menuLayoutJourney(browser: Browser) {
 		[320, 568, 100],
 		[PHONE.width, PHONE.height, 100],
 		[280, 653, 100],
+		[280, 653, 200],
 		[320, 568, 130],
 		[320, 568, 200],
 		[PHONE.width, PHONE.height, 200],
@@ -9794,9 +10098,8 @@ async function gamesCountedJourney(browser: Browser) {
 	await sleep(COUNTED_MS);
 	phone.counted();
 
-	await tipButton(page).click();
-	await sleep(TIP_GUARD_MS);
-	await tipButton(page).click();
+	await takeTip(page);
+	await takeTip(page);
 	await page.getByRole("button", { name: "Mezclar" }).click();
 	await expectCounted(phone, [], "asking for tips and shuffling");
 	await solveGroup(page, puzzle, yellow);
@@ -9961,7 +10264,7 @@ async function kidsNotCountedJourney(browser: Browser) {
 	await page.getByLabel("Tablero").getByRole("button").first().waitFor();
 	await expectCounted(phone, [], "the kids puzzle of today");
 	await page.goto(`${PUBLISHED}${BASE}${pathOf(child)}`);
-	await tipButton(page).click();
+	await takeTip(page);
 	await solveAll(page, child);
 	await page.getByRole("dialog").waitFor();
 	await expectCounted(phone, [], "a kids win with a tip");
