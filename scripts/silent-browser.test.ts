@@ -56,6 +56,8 @@ describe("muteSpeakers", () => {
 		vi.stubGlobal("AudioContext", Live);
 		vi.stubGlobal("GainNode", Gain);
 		muteSpeakers();
+		// WebKit runs it twice in a popup.
+		muteSpeakers();
 		const live = new Live();
 		const out = live.destination;
 		expect(out).toMatchObject({

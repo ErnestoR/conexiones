@@ -38,6 +38,8 @@ export function muteSpeakers() {
 	)?.get as (this: AudioContext) => AudioDestinationNode;
 	const muted = new WeakMap<AudioContext, GainNode>();
 	Object.defineProperty(AudioContext.prototype, "destination", {
+		// A popup runs this twice.
+		configurable: true,
 		get(this: AudioContext) {
 			let out = muted.get(this);
 			if (!out) {
