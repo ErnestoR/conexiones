@@ -126,7 +126,7 @@ jobs:
           path: ~/.cache/ms-playwright
           key: ${{ runner.os }} ${{ needs.build.outputs.playwright }}${{ matrix.part == 'a11y' && ' webkit' || '' }}
       - run: pnpm exec playwright install chromium-headless-shell
-      # One journey of this part also runs in Safari's engine, which needs packages of the system.
+      # Two journeys of this part also run in Safari's engine, which needs packages of the system.
       - run: pnpm exec playwright install --with-deps webkit
         if: matrix.part == 'a11y'
       # The site is drawn in the system's font. The runner's is DejaVu, far wider than any

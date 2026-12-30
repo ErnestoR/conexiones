@@ -2,11 +2,11 @@ import {
 	type FocusEvent,
 	type KeyboardEvent,
 	type RefObject,
-	useEffect,
 	useLayoutEffect,
 	useRef,
 } from "react";
 import { GROUP_SIZE } from "~/game/engine";
+import { alongButtons, isAlone, isUsable, useFirstArrow } from "./arrowKeys";
 
 /** A tile, by its place on the board, or a button under it, by its place in the row. */
 export interface Place {
@@ -46,28 +46,12 @@ export function arrowTarget(
 			default:
 				return null;
 		}
-	switch (key) {
-		case "ArrowLeft":
-			return button(buttons.slice(0, at).lastIndexOf(true));
-		case "ArrowRight":
-			return button(buttons.indexOf(true, at + 1));
-		case "ArrowUp":
-			return tiles > 0 ? tile(tiles - GROUP_SIZE + column) : null;
-		default:
-			return null;
-	}
+	if (key === "ArrowUp")
+		return tiles > 0 ? tile(tiles - GROUP_SIZE + column) : null;
+	return button(alongButtons(key, at, buttons));
 }
 
-/**
- * Where the focus is while the player has not put it anywhere: on nothing, or
- * where the page left it, which is the heading or, once the rules are closed,
- * the button that opened them.
- */
-const NOWHERE = 'body, h1, [aria-haspopup="dialog"]';
-
-/** With another key, an arrow is the browser's or the screen reader's. */
-const isAlone = (event: KeyboardEvent | globalThis.KeyboardEvent) =>
-	!(event.altKey || event.ctrlKey || event.metaKey || event.shiftKey);
+const ANY_ARROW = /^Arrow/;
 
 function partsOf(area: HTMLElement | null) {
 	const all = [...(area?.querySelectorAll<HTMLButtonElement>("button") ?? [])];
@@ -82,8 +66,7 @@ function partsOf(area: HTMLElement | null) {
  * holds both. The arrows move the focus; `Tab` goes from one to the next, as on
  * any page. A tile that leaves the board with the focus on it passes it on.
  *
- * While the game is on, the first arrow leads to the first tile: nobody has to
- * find the board with `Tab`, which in Safari skips every button.
+ * While the game is on, the first arrow leads to the first tile.
  */
 export function useBoardKeys(playing: boolean): {
 	ref: RefObject<HTMLDivElement | null>;
@@ -106,20 +89,7 @@ export function useBoardKeys(playing: boolean): {
 		next?.focus({ preventScroll: true });
 	});
 
-	useEffect(() => {
-		if (!playing) return;
-		const onFirstArrow = (event: globalThis.KeyboardEvent) => {
-			if (!event.key.startsWith("Arrow") || !isAlone(event)) return;
-			if (!(event.target as Element).matches(NOWHERE)) return;
-			if (document.querySelector("dialog[open]")) return;
-			const [first] = partsOf(ref.current).tile;
-			if (!first) return;
-			event.preventDefault();
-			first.focus();
-		};
-		document.addEventListener("keydown", onFirstArrow);
-		return () => document.removeEventListener("keydown", onFirstArrow);
-	}, [playing]);
+	useFirstArrow(ref, "[data-word]", ANY_ARROW, playing);
 
 	return {
 		ref,
@@ -144,7 +114,7 @@ export function useBoardKeys(playing: boolean): {
 				event.key,
 				{ on, at },
 				parts.tile.length,
-				parts.button.map((el) => !el.hasAttribute("aria-disabled")),
+				parts.button.map(isUsable),
 			);
 			if (!to) return;
 			event.preventDefault();
