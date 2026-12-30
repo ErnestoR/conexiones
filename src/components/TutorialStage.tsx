@@ -9,8 +9,10 @@ import { DEMOS, type Demo, demoFor } from "~/data/demos";
 import {
 	FIRST_DATE,
 	isKids,
+	PICTOGRAM_TIER,
 	PUZZLE_TYPES,
 	type Puzzle,
+	type PuzzleCard,
 	type PuzzleType,
 	pictogramLabels,
 } from "~/data/schema";
@@ -154,19 +156,18 @@ function demoMonth({ puzzle }: Demo) {
 	const progress = new Map<number, Progress>();
 	const types: readonly PuzzleType[] = isKids(puzzle) ? ["easy"] : PUZZLE_TYPES;
 	const puzzles = types.flatMap((type, place) =>
-		Array.from({ length: 31 }, (_, i): Puzzle => {
+		Array.from({ length: 31 }, (_, i): PuzzleCard => {
 			const id = place * 31 + i + 1;
 			progress.set(id, PROGRESS[RESULTS[type][i] ?? ""] ?? "none");
 			const date = dateOf(dayOf(FIRST_DATE) + i);
-			// The calendar tells a type by these two, and reads nothing else.
 			return type === "pictogram"
-				? { ...DEMOS.ordinary.pictogram.puzzle, id, date }
-				: { ...DEMOS.ordinary.text.puzzle, id, date, difficulty: type };
+				? { id, date, difficulty: PICTOGRAM_TIER, tiles: type }
+				: { id, date, difficulty: type, tiles: "text" };
 		}),
 	);
 	return {
 		puzzles,
-		progressOf: ({ id }: Puzzle) => progress.get(id) ?? "none",
+		progressOf: ({ id }: PuzzleCard) => progress.get(id) ?? "none",
 	};
 }
 

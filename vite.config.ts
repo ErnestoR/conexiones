@@ -31,11 +31,11 @@ const puzzlePages = playablePuzzles(
 export default defineConfig({
 	base: "/conexiones/",
 	server: { port: 3000 },
-	// Fonts stay files: small woff2 subsets would otherwise be inlined into the
-	// stylesheet, which every page loads, and the puzzle pages preload them by URL.
+	// Fonts and months of puzzles stay files, also the small ones: Vite would put
+	// them into the stylesheet and the main script, which every page loads.
 	build: {
 		assetsInlineLimit: (filePath) =>
-			filePath.endsWith(".woff2") ? false : undefined,
+			/\.(woff2|json)$/.test(filePath) ? false : undefined,
 	},
 	resolve: { tsconfigPaths: true },
 	environments: {
@@ -52,6 +52,8 @@ export default defineConfig({
 		pageScriptInMainFile(),
 		tailwindcss(),
 		tanstackStart({
+			// The routes stay in the main file. Files of their own save a page nothing, and an update neither: a change in any of them changes them all. And the router reloads a page whose file does not come, which in Safari's engine undoes the player's next step.
+			router: { codeSplittingOptions: { defaultBehavior: [] } },
 			// No built page links to the one about privacy either: the menu is closed.
 			pages: [...puzzlePages, { path: "/privacidad" }],
 			prerender: {

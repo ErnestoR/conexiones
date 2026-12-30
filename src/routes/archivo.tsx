@@ -7,10 +7,11 @@ import {
 import { type Ref, useRef } from "react";
 import { DifficultyIndicator } from "~/components/DifficultyIndicator";
 import { PICTOGRAM_CLASS, typeName } from "~/components/difficulty";
+import { ResultsFailed } from "~/components/LoadFailed";
 import { PictogramIcon } from "~/components/PictogramIcon";
-import { RESULT_NAMES } from "~/components/ProgressMark";
+import { RESULT_NAMES, UNKNOWN_RESULT } from "~/components/ProgressMark";
 import { ResultsCalendar } from "~/components/ResultsCalendar";
-import { useResets } from "~/components/reset";
+import { SkeletonBlock } from "~/components/Skeleton";
 import { ThemeMark } from "~/components/ThemeMark";
 import {
 	archiveRow,
@@ -19,12 +20,13 @@ import {
 	TODAY_TINT,
 } from "~/components/theme";
 import { useArchiveScroll } from "~/components/useArchiveScroll";
+import { type Results, useResults } from "~/components/useResults";
 import { useToday } from "~/components/useToday";
 import { puzzles } from "~/data/puzzles";
 import {
 	ARCHIVE_FILTERS,
 	type ArchiveFilter,
-	type Puzzle,
+	type PuzzleCard,
 	TIER_NAMES,
 } from "~/data/schema";
 import {
@@ -44,7 +46,7 @@ import {
 	shownMonth,
 } from "~/game/calendar";
 import { dateOf, isOpen } from "~/game/daily";
-import { type Progress, progressOf } from "~/game/progress";
+import { isStarted, type Progress } from "~/game/progress";
 
 export const Route = createFileRoute("/archivo")({
 	// The router puts back what the URL had for a key that is left out, so a
@@ -84,34 +86,22 @@ function Archive() {
 		<main className="mx-auto max-w-lg px-4 py-4">
 			<h1 className="mb-2 text-lg font-bold">Archivo</h1>
 			{/* All of it depends on the date and the games saved on this device. */}
-			<ClientOnly
-				fallback={
-					<div
-						aria-busy="true"
-						aria-label="Cargando"
-						className="h-96 animate-pulse rounded-lg bg-stone-200 dark:bg-stone-700"
-						role="status"
-					/>
-				}
-			>
-				<Results />
+			<ClientOnly fallback={<SkeletonBlock />}>
+				<Months />
 			</ClientOnly>
 		</main>
 	);
 }
 
-function Results() {
+function Months() {
 	const navigate = useNavigate({ from: Route.fullPath });
 	const search = Route.useSearch();
 	const today = useToday();
-	// What is saved is read again below.
-	useResets();
-	const open = puzzles.filter((puzzle) => isOpen(puzzle, today));
-	const progress = new Map(open.map((p) => [p.id, progressOf(p)] as const));
-	const saved = (puzzle: Puzzle) => progress.get(puzzle.id) ?? "none";
-	const selected = archiveFilter(search);
-	const filtered = filterPuzzles(open, selected);
 	const month = shownMonth(puzzles, search.mes, today);
+	const results = useResults(puzzles, month);
+	const selected = archiveFilter(search);
+	const open = puzzles.filter((puzzle) => isOpen(puzzle, today));
+	const filtered = filterPuzzles(open, selected);
 	const days = puzzlesByDate(
 		filtered.filter(({ date }) => monthOf(date) === month),
 	);
@@ -120,7 +110,7 @@ function Results() {
 
 	// From every month, not only the one in sight.
 	const random = () => {
-		const pick = randomPuzzle(filtered, (p) => saved(p) === "none");
+		const pick = randomPuzzle(filtered, ({ id }) => !isStarted(id));
 		if (pick)
 			navigate({ to: "/rompecabezas/$id", params: { id: String(pick.id) } });
 	};
@@ -137,10 +127,11 @@ function Results() {
 						state: { inPlace: true },
 					})
 				}
-				progressOf={saved}
+				progressOf={results.progressOf}
 				puzzles={puzzles}
 				today={today}
 			/>
+			<ResultsFailed results={results} />
 			{/* As tall as the screen, so that a month or a filter with few puzzles does not pull the page from under the player's finger. */}
 			<section aria-labelledby="open-puzzles" className="min-h-dvh">
 				<div className="mb-4 flex items-center justify-between gap-4">
@@ -200,7 +191,7 @@ function Results() {
 									day={day}
 									isToday={isToday}
 									key={date}
-									progressOf={saved}
+									progressOf={results.progressOf}
 									ref={isToday ? todaysBlock : undefined}
 								/>
 							);
@@ -221,9 +212,9 @@ function ArchiveDay({
 	ref,
 }: {
 	date: string;
-	day: readonly Puzzle[];
+	day: readonly PuzzleCard[];
 	isToday: boolean;
-	progressOf: (puzzle: Puzzle) => Progress;
+	progressOf: Results["progressOf"];
 	ref: Ref<HTMLDivElement> | undefined;
 }) {
 	const title = `day-${date}`;
@@ -274,8 +265,14 @@ function ArchiveDay({
 									{puzzle.theme ? <ThemeMark theme={puzzle.theme} /> : null}
 								</span>
 								<span className="ml-auto text-sm whitespace-nowrap text-stone-600 dark:text-stone-400">
-									<span aria-hidden="true">{ICONS[progress]}</span>{" "}
-									{RESULT_NAMES[progress]}
+									{progress ? (
+										<>
+											<span aria-hidden="true">{ICONS[progress]}</span>{" "}
+											{RESULT_NAMES[progress]}
+										</>
+									) : (
+										UNKNOWN_RESULT
+									)}
 								</span>
 							</Link>
 						</li>

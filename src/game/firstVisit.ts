@@ -1,18 +1,6 @@
-import type { Puzzle } from "~/data/schema";
-import {
-	loadGame,
-	loadTutorialSeen,
-	type Section,
-	saveTutorialSeen,
-} from "./storage";
-
-/** Whether anything was played on this device: opening a puzzle saves it too, but without a guess or a tip. */
-function played(puzzles: readonly Pick<Puzzle, "id">[]): boolean {
-	return puzzles.some(({ id }) => {
-		const saved = loadGame(id);
-		return saved !== null && saved.guesses.length + saved.tips.length > 0;
-	});
-}
+import type { PuzzleCard } from "~/data/schema";
+import { isStarted } from "./progress";
+import { loadTutorialSeen, type Section, saveTutorialSeen } from "./storage";
 
 /**
  * Whether the tutorial opens by itself now: the first time that somebody opens
@@ -22,9 +10,9 @@ function played(puzzles: readonly Pick<Puzzle, "id">[]): boolean {
  */
 export function takeFirstVisit(
 	section: Section,
-	puzzles: readonly Pick<Puzzle, "id">[],
+	puzzles: readonly Pick<PuzzleCard, "id">[],
 ): boolean {
 	if (loadTutorialSeen(section)) return false;
 	saveTutorialSeen(section);
-	return loadTutorialSeen(section) && !played(puzzles);
+	return loadTutorialSeen(section) && !puzzles.some(({ id }) => isStarted(id));
 }

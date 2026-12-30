@@ -11,6 +11,12 @@ export function progressIn(game: GameState): Progress {
 		: status(game);
 }
 
+/** Whether anything was played of a puzzle on this device: opening one saves it too, but without a guess or a tip. Needs only its number, unlike how far the player got. */
+export function isStarted(id: number): boolean {
+	const saved = loadGame(id);
+	return saved !== null && saved.guesses.length + saved.tips.length > 0;
+}
+
 /** The progress that is saved. Another puzzle's save under this number counts as none (see `restoreGame`). */
 export function progressOf(puzzle: Puzzle): Progress {
 	const saved = loadGame(puzzle.id);

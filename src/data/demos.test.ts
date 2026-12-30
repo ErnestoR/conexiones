@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { createGame, submitGuess, toggleWord } from "~/game/engine";
 import { pictogramPuzzle, testPuzzle } from "~/game/fixtures";
+import { readPuzzles } from "../../scripts/puzzle-plugin";
 import { clueIssues } from "./clues";
 import { DEMOS } from "./demos";
 import { contentIssues, normalizeWord } from "./puzzleFile";
-import { kidsPuzzles, puzzles } from "./puzzles";
 import { type Puzzle, pictogramLabels } from "./schema";
 
 const demos = [
@@ -54,7 +54,7 @@ const shown = [
 
 // Puzzles are added all the time: when a new one is like one of these boards, it is the board that has to change.
 it.each(shown)("the %s gives away no group of a real puzzle", (_, puzzle) => {
-	const alike = [...puzzles, ...kidsPuzzles].flatMap((real) =>
+	const alike = readPuzzles().flatMap((real) =>
 		real.groups.flatMap((group) => {
 			const theirs = new Set(named(real, group.words));
 			return puzzle.groups.flatMap((own) => {

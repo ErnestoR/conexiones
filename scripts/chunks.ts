@@ -1,18 +1,12 @@
-import { readFileSync } from "node:fs";
 import type { Plugin } from "vite";
-import { monthOf } from "../src/game/calendar.ts";
 
 /**
  * The file of its own that a module goes into, by name, or null to leave it
  * where Vite puts it. A file's name has its hash in it, so an update downloads
  * only the files that changed: the libraries stay on the device when the
- * game's code changes, and the other months when a puzzle does.
+ * game's code changes.
  */
 export function chunkOf(id: string): string | null {
-	if (/\/puzzles\/[^/]+\.json$/.test(id)) {
-		const { date } = JSON.parse(readFileSync(id, "utf8"));
-		return `puzzles-${monthOf(date)}`;
-	}
 	const [, library] = /.*\/node_modules\/((?:@[^/]+\/)?[^/]+)/.exec(id) ?? [];
 	// TanStack Start imports the app's router: with it, the libraries' file would change whenever the app does.
 	if (library && !/^@tanstack\/(react-)?start\b/.test(library)) return "vendor";
