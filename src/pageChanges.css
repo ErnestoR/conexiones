@@ -153,6 +153,13 @@
 :root:active-view-transition-type(later, earlier) {
 	--side: 1;
 
+	/* What has no name is the same in both pages, and stays: the buttons of a calendar, its weekdays, the title over it. */
+	&::view-transition-old(root) {
+		display: none;
+	}
+	&::view-transition-new(root) {
+		animation: none;
+	}
 	&::view-transition-group(*) {
 		animation-duration: 320ms;
 		animation-timing-function: var(--calm);
@@ -186,6 +193,13 @@
 	}
 	&::view-transition-new(mark) {
 		animation: page-in 140ms 70ms ease-out both;
+	}
+	/* The rows of another month have as little in common, and nobody looks at them: they are quick. */
+	&::view-transition-old(list) {
+		animation: page-out 80ms ease-out both;
+	}
+	&::view-transition-new(list) {
+		animation: page-in 140ms 40ms ease-out both;
 	}
 	/* A mark or a word can turn into a wider one: each keeps its own size. */
 	&::view-transition-old(mark),

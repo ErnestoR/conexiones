@@ -44,11 +44,12 @@ function Results() {
 			<ResultsCalendar
 				kids
 				month={month}
-				onMonth={(month) =>
+				onMonth={(mes, slide) =>
 					navigate({
-						search: { mes: month },
+						search: { mes },
 						replace: true,
 						resetScroll: false,
+						state: { slide },
 					})
 				}
 				progressOf={results.progressOf}

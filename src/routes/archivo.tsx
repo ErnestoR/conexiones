@@ -129,12 +129,12 @@ function Months() {
 		<div {...keys}>
 			<ResultsCalendar
 				month={month}
-				onMonth={(mes) =>
+				onMonth={(mes, slide) =>
 					navigate({
 						search: (before) => ({ ...before, mes }),
 						replace: true,
 						resetScroll: false,
-						state: { inPlace: true },
+						state: { inPlace: true, slide },
 					})
 				}
 				progressOf={results.progressOf}
@@ -142,8 +142,12 @@ function Months() {
 				today={today}
 			/>
 			{/* As tall as the screen, so that a month or a filter with few puzzles does not pull the page from under the player's finger. */}
-			<section aria-labelledby="open-puzzles" className="min-h-dvh" ref={list}>
-				<div className="mb-4 flex items-center justify-between gap-4">
+			<section
+				aria-labelledby="open-puzzles"
+				className="page-slides:[view-transition-name:list] min-h-dvh"
+				ref={list}
+			>
+				<div className="page-slides:[view-transition-name:about] mb-4 flex items-center justify-between gap-4">
 					<h2 className="font-bold" id="open-puzzles">
 						Rompecabezas abiertos
 					</h2>
@@ -156,7 +160,7 @@ function Months() {
 					</button>
 				</div>
 				{/* A segmented control over the URL: `?dificultad=<slug>`, nothing for `Todos`. */}
-				<fieldset className="mb-4 flex flex-wrap gap-2">
+				<fieldset className="page-slides:[view-transition-name:filters] mb-4 flex flex-wrap gap-2">
 					<legend className="sr-only">Filtrar rompecabezas</legend>
 					{CHIPS.map((filter) => (
 						<button

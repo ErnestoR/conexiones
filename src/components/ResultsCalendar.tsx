@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { useLayoutEffect, useRef } from "react";
 import { type PuzzleCard, type PuzzleType, puzzleType } from "~/data/schema";
 import { themeOfDay } from "~/data/themes";
 import {
@@ -21,6 +22,7 @@ import {
 	type Result,
 	UNKNOWN_RESULT,
 } from "./ProgressMark";
+import type { Slide } from "./pageChange";
 import { opens } from "./pageChanges";
 import { pressable } from "./pressable";
 import { ThemeMark } from "./ThemeMark";
@@ -56,7 +58,8 @@ interface ResultsCalendarProps {
 	today: number;
 	/** The month it shows (`shownMonth`). */
 	month: Month;
-	onMonth: (month: Month) => void;
+	/** With the side that the other month comes from, for the state of its entry in the history. */
+	onMonth: (month: Month, slide: Slide) => void;
 	/** The calendar of the kids section: one puzzle a day, with a larger mark, and links that stay in the section. */
 	kids?: boolean;
 	/** What each mark and each place in a day means, under the month. */
@@ -81,19 +84,30 @@ export function ResultsCalendar({
 	const hasHard = shown.some((puzzle) => puzzleType(puzzle) === "hard");
 	const daily = currentDate(puzzles, today);
 	const has = (other: Month) => hasMonth(dates, other, now);
+	/** The month asked for last. It can still be on its way when a button is pressed again. */
+	const asked = useRef(month);
+	useLayoutEffect(() => {
+		asked.current = month;
+	}, [month]);
+	const goTo = (other: Month) => {
+		const slide = other > asked.current ? "later" : "earlier";
+		asked.current = other;
+		onMonth(other, slide);
+	};
 	const { entry, ...keys } = useCalendarKeys({
 		month,
 		today: dateOf(today),
 		open: shown.filter((puzzle) => isOpen(puzzle, today)).map((p) => p.date),
 		has,
-		onMonth,
+		onMonth: goTo,
 	});
 
 	const step = (by: 1 | -1, name: string, arrow: string) => (
 		<button
-			{...pressable(!has(nextMonth(month, by)), () =>
-				onMonth(nextMonth(month, by)),
-			)}
+			{...pressable(!has(nextMonth(month, by)), () => {
+				const other = nextMonth(asked.current, by);
+				if (has(other)) goTo(other);
+			})}
 			aria-label={name}
 			className="size-10 rounded-full text-xl hover:bg-stone-200 aria-disabled:cursor-not-allowed aria-disabled:text-stone-900/30 aria-disabled:hover:bg-stone-200/30 dark:hover:bg-stone-800 dark:aria-disabled:text-stone-100/30 dark:aria-disabled:hover:bg-stone-800/30"
 			type="button"
@@ -104,11 +118,11 @@ export function ResultsCalendar({
 
 	return (
 		<section aria-labelledby="calendar-month" className="mb-8" {...keys}>
-			<div className="mb-1 flex items-center justify-between">
+			<div className="mb-1 flex items-center">
 				{step(-1, "Mes anterior", "‹")}
 				<h2
 					aria-live="polite"
-					className="font-bold first-letter:uppercase"
+					className="page-slides:[view-transition-name:mark] flex-1 text-center font-bold first-letter:uppercase"
 					id="calendar-month"
 				>
 					{monthName(month)}
@@ -135,7 +149,7 @@ export function ResultsCalendar({
 						))}
 					</tr>
 				</thead>
-				<tbody>
+				<tbody className="page-slides:[view-transition-name:board]">
 					{weeksOf(month).map((week) => (
 						<tr key={week.find(Boolean)}>
 							{week.map((date, weekday) =>
@@ -160,24 +174,26 @@ export function ResultsCalendar({
 				</tbody>
 			</table>
 			{legend ? (
-				<ul
-					aria-label="Lo que dice cada marca"
-					className="mt-2 flex flex-wrap justify-center gap-x-3 gap-y-1 text-xs text-stone-600 dark:text-stone-400"
-				>
-					{RESULTS.map((result) => (
-						<li className="flex items-center gap-1" key={result}>
-							<ProgressMark result={result} />
-							{names[result]}
-						</li>
-					))}
-				</ul>
+				<div className="page-slides:[view-transition-name:legend] mt-2 text-center text-xs text-stone-600 dark:text-stone-400">
+					<ul
+						aria-label="Lo que dice cada marca"
+						className="flex flex-wrap justify-center gap-x-3 gap-y-1"
+					>
+						{RESULTS.map((result) => (
+							<li className="flex items-center gap-1" key={result}>
+								<ProgressMark result={result} />
+								{names[result]}
+							</li>
+						))}
+					</ul>
+					{kids ? null : (
+						<p className="mt-1 text-balance">
+							En cada día, arriba: fácil y media; abajo: pictogramas
+							{hasHard ? " y difícil" : ""}.
+						</p>
+					)}
+				</div>
 			) : null}
-			{kids || !legend ? null : (
-				<p className="mt-1 text-center text-xs text-balance text-stone-600 dark:text-stone-400">
-					En cada día, arriba: fácil y media; abajo: pictogramas
-					{hasHard ? " y difícil" : ""}.
-				</p>
-			)}
 		</section>
 	);
 }
