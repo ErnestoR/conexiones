@@ -7713,7 +7713,15 @@ async function eraseTwiceJourney(browser: Browser) {
 
 		// Where a player taps the menu.
 		await page.evaluate(() => scrollTo(0, 0));
-		for (const gap of [90, 300, TIP_GUARD_MS - 1]) {
+		for (const [gap, frozen] of [
+			[90, false],
+			[300, false],
+			[TIP_GUARD_MS - 1, false],
+			// The page did nothing meanwhile: its clock says that the second tap is late, and it is not.
+			[2 * TIP_GUARD_MS, true],
+		] as const) {
+			const wait = frozen ? "fastForward" : "runFor";
+			const apart = `${gap} ms${frozen ? " of a frozen page" : ""}`;
 			const item = (await openMenu(page)).getByRole("menuitem", {
 				name: "Borrar progreso",
 			});
@@ -7722,13 +7730,13 @@ async function eraseTwiceJourney(browser: Browser) {
 			const at = [box.x + box.width / 2, box.y + box.height / 2] as const;
 			await page.touchscreen.tap(...at);
 			await question.waitFor();
-			await page.clock.runFor(gap);
+			await page.clock[wait](gap);
 			await page.touchscreen.tap(...at);
-			await expectKept(`two taps ${gap} ms apart`);
+			await expectKept(`two taps ${apart} apart`);
 			// Where the button is depends on the font: this one hits it for sure.
 			if ((await question.count()) === 1) {
 				await confirm.tap();
-				await expectKept(`a tap on it after ${gap} ms`);
+				await expectKept(`a tap on it after ${apart}`);
 				await page.keyboard.press("Escape");
 			}
 			await untilCount(question, 0, "the question");

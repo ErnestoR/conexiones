@@ -4,6 +4,9 @@ import { TIP_GUARD_MS } from "./motion";
 import { openModal } from "./openModal";
 import { pressOnce } from "./pressable";
 
+/** How many parts `TIP_GUARD_MS` is counted in. */
+const TICKS = 6;
+
 /** Asks before it deletes what cannot be brought back. It opens on the button that deletes nothing. */
 export function EraseProgress({
 	onErase,
@@ -15,15 +18,26 @@ export function EraseProgress({
 }) {
 	const dialog = useRef<HTMLDialogElement>(null);
 	const cancel = useRef<HTMLButtonElement>(null);
-	const openedAt = useRef(0);
+	/** Whether the button that erases works yet. */
+	const armed = useRef(false);
 	useLayoutEffect(() => {
 		if (!dialog.current?.open) openModal(dialog.current);
-		openedAt.current = performance.now();
 		// The title has the focus first. Safari scrolls to it from a timer, but to whatever has the focus by then: with large letters the button is far below. So this one comes after.
 		const timer = setTimeout(() =>
 			cancel.current?.focus({ preventScroll: true }),
 		);
-		return () => clearTimeout(timer);
+		// Counted in ticks, not by a clock: a tap that waits while the page is frozen is handled before the ticks go on. Its own time says nothing, because Safari gives it the one at which it is handled.
+		let ticks = 0;
+		const guard = setInterval(() => {
+			ticks += 1;
+			if (ticks < TICKS) return;
+			armed.current = true;
+			clearInterval(guard);
+		}, TIP_GUARD_MS / TICKS);
+		return () => {
+			clearTimeout(timer);
+			clearInterval(guard);
+		};
 	}, []);
 	return (
 		<dialog
@@ -69,7 +83,7 @@ export function EraseProgress({
 					className={`${SECONDARY_CLASS} flex-auto border-red-700! text-red-700 dark:border-red-300! dark:text-red-300`}
 					// On a phone held sideways it is where the menu's item was, so a double tap on that one lands here.
 					onClick={() => {
-						if (performance.now() - openedAt.current >= TIP_GUARD_MS) onErase();
+						if (armed.current) onErase();
 					}}
 					type="button"
 				>
