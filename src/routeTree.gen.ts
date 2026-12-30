@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ArchivoRouteImport } from './routes/archivo'
+import { Route as PrivacidadRouteImport } from './routes/privacidad'
 import { Route as NinosIndexRouteImport } from './routes/ninos.index'
 import { Route as NinosIdRouteImport } from './routes/ninos.$id'
 import { Route as NinosDiasRouteImport } from './routes/ninos.dias'
@@ -24,6 +25,11 @@ const IndexRoute = IndexRouteImport.update({
 const ArchivoRoute = ArchivoRouteImport.update({
   id: '/archivo',
   path: '/archivo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacidadRoute = PrivacidadRouteImport.update({
+  id: '/privacidad',
+  path: '/privacidad',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NinosIndexRoute = NinosIndexRouteImport.update({
@@ -50,6 +56,7 @@ const RompecabezasIdRoute = RompecabezasIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/archivo': typeof ArchivoRoute
+  '/privacidad': typeof PrivacidadRoute
   '/ninos/$id': typeof NinosIdRoute
   '/ninos/dias': typeof NinosDiasRoute
   '/rompecabezas/$id': typeof RompecabezasIdRoute
@@ -58,6 +65,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/archivo': typeof ArchivoRoute
+  '/privacidad': typeof PrivacidadRoute
   '/ninos/$id': typeof NinosIdRoute
   '/ninos/dias': typeof NinosDiasRoute
   '/rompecabezas/$id': typeof RompecabezasIdRoute
@@ -67,6 +75,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/archivo': typeof ArchivoRoute
+  '/privacidad': typeof PrivacidadRoute
   '/ninos/$id': typeof NinosIdRoute
   '/ninos/dias': typeof NinosDiasRoute
   '/rompecabezas/$id': typeof RompecabezasIdRoute
@@ -77,6 +86,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/archivo'
+    | '/privacidad'
     | '/ninos/$id'
     | '/ninos/dias'
     | '/rompecabezas/$id'
@@ -85,6 +95,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/archivo'
+    | '/privacidad'
     | '/ninos/$id'
     | '/ninos/dias'
     | '/rompecabezas/$id'
@@ -93,6 +104,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/archivo'
+    | '/privacidad'
     | '/ninos/$id'
     | '/ninos/dias'
     | '/rompecabezas/$id'
@@ -102,6 +114,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ArchivoRoute: typeof ArchivoRoute
+  PrivacidadRoute: typeof PrivacidadRoute
   NinosIdRoute: typeof NinosIdRoute
   NinosDiasRoute: typeof NinosDiasRoute
   RompecabezasIdRoute: typeof RompecabezasIdRoute
@@ -122,6 +135,13 @@ declare module '@tanstack/react-router' {
       path: '/archivo'
       fullPath: '/archivo'
       preLoaderRoute: typeof ArchivoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacidad': {
+      id: '/privacidad'
+      path: '/privacidad'
+      fullPath: '/privacidad'
+      preLoaderRoute: typeof PrivacidadRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ninos/': {
@@ -158,6 +178,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ArchivoRoute: ArchivoRoute,
+  PrivacidadRoute: PrivacidadRoute,
   NinosIdRoute: NinosIdRoute,
   NinosDiasRoute: NinosDiasRoute,
   RompecabezasIdRoute: RompecabezasIdRoute,

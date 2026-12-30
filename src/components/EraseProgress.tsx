@@ -50,7 +50,10 @@ export function EraseProgress({
 					<li>Las estadísticas y la racha</li>
 					<li>Todo lo de la sección para niños</li>
 				</ul>
-				<p>El sonido y la apariencia se quedan como están.</p>
+				<p>
+					El sonido, la apariencia y lo que elegiste en «Privacidad» se quedan
+					como están.
+				</p>
 				<p className="font-bold">No se puede deshacer.</p>
 			</div>
 			<div className="mt-5 flex flex-wrap gap-2">

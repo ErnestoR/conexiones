@@ -52,7 +52,8 @@ export default defineConfig({
 		pageScriptInMainFile(),
 		tailwindcss(),
 		tanstackStart({
-			pages: puzzlePages,
+			// No built page links to the one about privacy either: the menu is closed.
+			pages: [...puzzlePages, { path: "/privacidad" }],
 			prerender: {
 				enabled: true,
 				crawlLinks: true,

@@ -43,8 +43,14 @@ describe("the pages that count", () => {
 		expect(pageCount("/rompecabezas/$id")?.name).toBe("/rompecabezas");
 	});
 
-	it("are none of the kids section, nor a page that does not exist", () => {
-		for (const route of ["/ninos/", "/ninos/$id", "/ninos/dias", "__root__"])
+	it("are none of the kids section, nor the one about privacy or one that does not exist", () => {
+		for (const route of [
+			"/ninos/",
+			"/ninos/$id",
+			"/ninos/dias",
+			"/privacidad",
+			"__root__",
+		])
 			expect(pageCount(route)).toBeUndefined();
 		expect(pageCount(undefined)).toBeUndefined();
 	});

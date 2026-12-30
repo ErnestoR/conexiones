@@ -36,8 +36,8 @@ export function Header({ shell }: { shell: boolean }) {
 			>
 				Saltar al contenido
 			</button>
-			{/* Under 360px everything is a little closer, to stay on one line down to 320px. On a narrower or enlarged screen the links and the menu drop, whole, under the title. */}
-			<div className="relative mx-auto flex max-w-lg flex-wrap items-center justify-between gap-y-2 px-4 py-3">
+			{/* Under 360px everything is a little closer, to stay on one line down to 320px. On a narrower or enlarged screen the links and the menu drop, whole, under the title, and with very large letters the margins shrink. */}
+			<div className="relative mx-auto flex max-w-lg flex-wrap items-center justify-between gap-y-2 px-[min(--spacing(4),5vw)] py-3">
 				<div className="flex items-center gap-1.5 max-[359px]:gap-1">
 					<Link
 						className="text-xl font-black tracking-tight max-[359px]:text-lg"
@@ -74,7 +74,10 @@ export function Header({ shell }: { shell: boolean }) {
 						)}
 					</nav>
 					{/* Its margin reaches into the page's, so that the icon, not the box around it, ends where the page does. */}
-					<Menu canErase={!kids} className="-my-1.5 -mr-3" />
+					<Menu
+						className="-my-1.5 -mr-[min(--spacing(3),3.75vw)]"
+						kids={kids}
+					/>
 				</div>
 			</div>
 		</header>

@@ -110,7 +110,7 @@ Conexiones se instala desde el navegador y se abre en pantalla completa. Despué
 
 Es un sitio estático: no hay servidor ni cuentas. Los rompecabezas son archivos de este repositorio y el progreso se queda en cada dispositivo.
 
-[GoatCounter](https://www.goatcounter.com) cuenta las visitas y las partidas (tipo, resultado y pistas), [sin cookies y sin saber de quién son](./docs/adr/0024-visits-and-games-are-counted-by-a-sender-of-our-own.md). La sección para niños no se cuenta. Para dejar fuera un dispositivo, quita la marca de **Contar este dispositivo** al final de las reglas, en **¿Cómo se juega?**.
+[GoatCounter](https://www.goatcounter.com) cuenta las visitas y las partidas (tipo, resultado y pistas), [sin cookies y sin saber de quién son](./docs/adr/0024-visits-and-games-are-counted-by-a-sender-of-our-own.md). La sección para niños no se cuenta. Todo esto lo explica la página [Privacidad](https://ernestor.github.io/conexiones/privacidad/), en el menú de arriba, donde también puedes dejar fuera tu dispositivo.
 
 ### Tecnología
 

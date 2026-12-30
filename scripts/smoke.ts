@@ -485,6 +485,7 @@ const PARTS = {
 	],
 	menu: [
 		menuJourney,
+		privacyJourney,
 		appearanceFirstPaintJourney,
 		appearanceJourney,
 		eraseJourney,
@@ -4481,6 +4482,8 @@ async function offlineJourney(browser: Browser) {
 	await page.getByText("Página no encontrada").waitFor();
 	await page.goto(`${pages.origin}${BASE}/archivo/`);
 	await page.getByRole("heading", { name: "Archivo" }).waitFor();
+	await page.goto(`${pages.origin}${BASE}/privacidad`);
+	await countSwitch(page).waitFor();
 	console.log("✔ deep links and unknown puzzles work offline");
 	await context.close();
 	pages.close();
@@ -7076,6 +7079,7 @@ async function menuJourney(browser: Browser) {
 		["/", false],
 		[pathOf(ordinary.words), false],
 		["/archivo", false],
+		["/privacidad", false],
 		["/nada", false],
 		["/ninos", true],
 		[pathOf(themed), true],
@@ -7087,7 +7091,7 @@ async function menuJourney(browser: Browser) {
 		const items = await menuItems(page);
 		const expected = [
 			...SETTINGS,
-			...(kids ? [] : ["menuitem Borrar progreso"]),
+			...(kids ? [] : ["menuitem Privacidad", "menuitem Borrar progreso"]),
 		];
 		expect(
 			items.join() === expected.join(),
@@ -7149,7 +7153,7 @@ async function menuJourney(browser: Browser) {
 	await untilCount(menu(page), 0, "the menu, back on the page before,");
 	await page.context().close();
 	console.log(
-		`✔ the menu is on every page (${pages.length}), with an icon for every item, and only the ordinary game's can erase the progress`,
+		`✔ the menu is on every page (${pages.length}), with an icon for every item, and only the ordinary game's leads to the page about privacy and can erase the progress`,
 	);
 }
 
@@ -7209,6 +7213,140 @@ async function expectLook(page: Page, look: Look, when: string) {
 	);
 }
 
+/** `Contar este dispositivo`, on the page about privacy. */
+function countSwitch(page: Page): Locator {
+	return page.getByRole("switch", { name: "Contar este dispositivo" });
+}
+
+/** The switch says whether the device counts, and that is what is kept. */
+async function expectSwitch(page: Page, on: boolean, when: string) {
+	await countSwitch(page)
+		.and(page.getByRole("switch", { checked: on }))
+		.waitFor()
+		.catch(() => {
+			throw new Error(`✖ the switch should be ${on ? "on" : "off"} ${when}`);
+		});
+	const kept = await page.evaluate(() => localStorage.getItem("skipgc"));
+	expect(
+		kept === (on ? null : "t"),
+		`the device should ${on ? "count" : "be left out"} ${when}, got ${kept}`,
+	);
+}
+
+/** The page about privacy: from the menu and by its address, with the keyboard, and whole on any phone and with large letters. */
+async function privacyJourney(browser: Browser) {
+	const { pages } = await openKidsSite();
+	const { page, open } = await kidsPage(browser, ORDINARY_DAY);
+	await page.context().addInitScript(recordHeard);
+	const heading = page.getByRole("heading", { name: "Privacidad", level: 1 });
+	const item = menu(page).getByRole("menuitem", { name: "Privacidad" });
+
+	await open("/");
+	await page.getByLabel("Tablero").waitFor();
+	await openMenu(page);
+	await heardNow(page);
+	await item.click();
+	await heading.waitFor();
+	await expectHeard(page, ["Conexiones · Privacidad"], "on the way there");
+	await untilFocusOn(menuButton(page), "on the page about privacy");
+	// There already, it closes the menu like anywhere else.
+	await openMenu(page);
+	await item.click();
+	await untilCount(menu(page), 0, "the menu");
+	await open("/");
+	await openMenu(page);
+	await item.click();
+	await heading.waitFor();
+	await page.goBack();
+	await page.getByLabel("Tablero").waitFor();
+	await openRules(page);
+	expect(
+		(await tutorial(page)
+			.getByText(/estadísticas|Contar/i)
+			.count()) === 0,
+		"the rules should leave this to the page about privacy",
+	);
+
+	// A page of its own on the server, readable before any script is there.
+	const response = await page.request.get(`${pages.origin}${BASE}/privacidad/`);
+	expect(
+		response.status() === 200 &&
+			(await response.text()).includes("Lo que se cuenta"),
+		"the page about privacy should be built",
+	);
+	await open("/privacidad");
+	await countSwitch(page).waitFor();
+	const stops: string[] = [];
+	for (let i = 0; i < 20 && stops.at(-1) !== "Contar este dispositivo"; i++) {
+		await page.keyboard.press("Tab");
+		stops.push(
+			await page.evaluate(() => document.activeElement?.textContent ?? ""),
+		);
+	}
+	expect(
+		stops.slice(-3).join() ===
+			"GoatCounter,su política de privacidad,Contar este dispositivo",
+		`Tab should go through the links to the switch, got [${stops}]`,
+	);
+	await page.keyboard.press("Space");
+	await expectSwitch(page, false, "after a key");
+	// Held down, it is one press.
+	await page.keyboard.down("Enter");
+	await page.keyboard.down("Enter");
+	await page.keyboard.up("Enter");
+	await expectSwitch(page, true, "after `Enter`, held down");
+	await page.context().close();
+
+	const shots: string[] = [];
+	for (const [width, height, text] of [
+		[320, 568, 100],
+		[PHONE.width, PHONE.height, 100],
+		[280, 653, 100],
+		[667, 375, 100],
+		[320, 568, 200],
+		[PHONE.width, PHONE.height, 200],
+	] as const)
+		for (const dark of [false, true]) {
+			const context = await browser.newContext({
+				viewport: { width, height },
+				deviceScaleFactor: 2,
+				reducedMotion: "reduce",
+				colorScheme: dark ? "dark" : "light",
+			});
+			const page = watched(await context.newPage());
+			await page.goto(`${pages.origin}${BASE}/privacidad`);
+			await countSwitch(page).waitFor();
+			await page.addStyleTag({ content: `html{font-size:${text}%}` });
+			const cut = await page.evaluate(() =>
+				[...document.querySelectorAll("header *, main *")]
+					.filter((el) => {
+						const { left, right } = el.getBoundingClientRect();
+						const box = el.closest("button")?.getBoundingClientRect();
+						return (
+							left < (box?.left ?? 0) || right > (box?.right ?? innerWidth)
+						);
+					})
+					.map((el) => el.textContent || el.tagName),
+			);
+			expect(
+				cut.length === 0,
+				`the page about privacy should fit ${width}x${height} with text at ${text}%, not so [${cut}]`,
+			);
+			if (text === 100 && width < height && width !== 280) {
+				const shot = `privacy-${width}${dark ? "-dark" : ""}.png`;
+				await page.screenshot({
+					path: join(EVIDENCE_DIR, shot),
+					fullPage: true,
+				});
+				shots.push(shot);
+			}
+			await context.close();
+		}
+	console.log(
+		`✔ the page about privacy opens from the menu and by its address, and fits from 280px up (${shots.length} screenshots, ${EVIDENCE_DIR}/privacy-*.png)`,
+	);
+}
+
 /** No page ever shows the wrong colors: neither while its scripts are still on their way nor when they arrive. */
 async function appearanceFirstPaintJourney(browser: Browser) {
 	const { pages: shared, ordinary, themed } = await openKidsSite();
@@ -7216,6 +7354,7 @@ async function appearanceFirstPaintJourney(browser: Browser) {
 		"/",
 		pathOf(ordinary.words),
 		"/archivo/",
+		"/privacidad/",
 		"/nada",
 		"/ninos/",
 		pathOf(themed),
@@ -7352,6 +7491,8 @@ async function eraseJourney(browser: Browser) {
 	const settings = {
 		"conexiones:appearance": '"dark"',
 		"conexiones:sound": "false",
+		// GoatCounter's own key for a device that is left out.
+		skipgc: "t",
 	};
 
 	const setUp = await open("/nada");
@@ -7439,6 +7580,7 @@ async function eraseJourney(browser: Browser) {
 		/resultados del calendario y del archivo/,
 		/estadísticas y la racha/,
 		/sección para niños/,
+		/lo que elegiste en «Privacidad» se quedan/,
 		/No se puede deshacer/,
 	])
 		await question.getByText(text).waitFor();
@@ -7665,9 +7807,12 @@ function overlayProblems(overlay: Element, pageWidth: number): string[] {
 	if (document.documentElement.scrollWidth > pageWidth)
 		found.push("it makes the page wider");
 	const inside = (el: Element) => {
-		const { left, right } = el.getBoundingClientRect();
-		return left >= 0 && right <= innerWidth;
+		const { left, right, top, bottom } = el.getBoundingClientRect();
+		return (
+			left >= 0 && right <= innerWidth && top >= 0 && bottom <= innerHeight
+		);
 	};
+	// What does not fit in it scrolls.
 	if (!inside(overlay)) found.push("it leaves the screen");
 	for (const el of overlay.querySelectorAll<HTMLElement>("button, p, li, h2")) {
 		const name = el.textContent;
@@ -7708,6 +7853,7 @@ async function menuLayoutJourney(browser: Browser) {
 		[320, 568, 130],
 		[320, 568, 200],
 		[PHONE.width, PHONE.height, 200],
+		[667, 375, 100],
 		[568, 320, 100],
 	] as const)
 		for (const dark of [false, true]) {
@@ -7794,10 +7940,10 @@ async function keyboardMenuJourney() {
 			["ArrowDown", 2],
 			["ArrowUp", 1],
 			["Home", 0],
-			["ArrowUp", 4],
+			["ArrowUp", 5],
 			["ArrowDown", 0],
-			["End", 4],
-			["ArrowLeft", 4],
+			["End", 5],
+			["ArrowLeft", 5],
 		] as const) {
 			await page.keyboard.press(key);
 			await untilFocusOn(items.nth(at), `after ${key} in the menu`);
@@ -7858,6 +8004,15 @@ async function keyboardMenuJourney() {
 			page.getByLabel("Tablero").locator("[data-word]").first(),
 			"at the first arrow after the menu",
 		);
+
+		// The page about privacy opens as one from the top bar does: the focus stays there.
+		await button.focus();
+		for (const key of ["Enter", "End", "ArrowUp", "Space"])
+			await page.keyboard.press(key);
+		await page.getByRole("heading", { name: "Privacidad" }).waitFor();
+		await untilCount(menu(page), 0, "the menu, on the page about privacy,");
+		await untilFocusOn(button, "on the page about privacy");
+		await expectRing("on the page about privacy");
 		await context.close();
 	};
 	const safari = await openBrowser("webkit");
@@ -7948,6 +8103,12 @@ async function mainScreens(): Promise<Screen[]> {
 			name: "the question before the progress is erased",
 			...game(ordinary.pictures, ORDINARY_DAY),
 			first: openErase,
+		},
+		{
+			name: "the page about privacy",
+			path: "/privacidad",
+			day: ORDINARY_DAY,
+			first: (page) => countSwitch(page).waitFor(),
 		},
 		{ name: "a locked puzzle", ...game(ordinary.words, today) },
 		{ name: "an unknown puzzle", path: "/rompecabezas/99999", day: today },
@@ -8602,7 +8763,7 @@ async function lostCountsJourney(browser: Browser) {
 	await phone.close();
 }
 
-/** Who does not count: any other address, a browser that a script drives, and a device that was left out, in the rules or by GoatCounter's link. */
+/** Who does not count: any other address, a browser that a script drives, and a device that was left out, on the page about privacy or by GoatCounter's link. */
 async function notCountedJourney(browser: Browser) {
 	const local = await browser.newContext({
 		viewport: PHONE,
@@ -8631,22 +8792,21 @@ async function notCountedJourney(browser: Browser) {
 	const phone = await publishedPhone(browser);
 	const page = await phone.open("/");
 	await expectCounted(phone, ["/"], "a device that counts");
-	const box = tutorial(page).getByRole("checkbox", {
-		name: "Contar este dispositivo",
-	});
-	await openRules(page);
-	expect(await box.isChecked(), "a device should count until it is left out");
-	await box.uncheck();
-	await tutorialButton(page, "Cerrar").click();
+	/** Open all the while in another tab, which follows. */
+	const privacy = await phone.open("/privacidad");
+	await expectSwitch(privacy, true, "until the device is left out");
+	await expectCounted(phone, [], "the page about privacy");
+	await countSwitch(privacy).click();
+	await expectSwitch(privacy, false, "after a tap");
 	await page.goto(`${PUBLISHED}${BASE}/rompecabezas/${puzzle.id}`);
 	await solveAll(page, puzzle);
 	await page.getByRole("dialog").waitFor();
 	await expectCounted(phone, [], "a device that was left out");
+	await privacy.reload();
+	await expectSwitch(privacy, false, "after a reload");
+	await countSwitch(privacy).click();
+	await expectSwitch(privacy, true, "after another tap");
 	await page.goto(`${PUBLISHED}${BASE}/`);
-	await openRules(page);
-	expect(!(await box.isChecked()), "it should stay left out");
-	await box.check();
-	await page.reload();
 	await expectCounted(phone, ["/"], "the device, taken back in");
 
 	const said: string[] = [];
@@ -8664,6 +8824,7 @@ async function notCountedJourney(browser: Browser) {
 			new URL(page.url()).hash === "",
 		`the link should say what it did and go away, got [${said}] at ${page.url()}`,
 	);
+	await expectSwitch(privacy, false, "after the link, in another tab");
 	await page.reload();
 	await dailyHeading(page, todayId(lastDay)).waitFor();
 	await expectCounted(phone, [], "a reload after it");
@@ -8676,6 +8837,12 @@ async function notCountedJourney(browser: Browser) {
 		said.at(-1) === "Este dispositivo cuenta en las estadísticas.",
 		`the link should take the device back in, got [${said}]`,
 	);
+	await expectSwitch(privacy, true, "after the link once more");
+	privacy.on("dialog", (dialog) => void dialog.accept());
+	await privacy.evaluate(() => {
+		location.hash = "#toggle-goatcounter";
+	});
+	await expectSwitch(privacy, false, "after the link, on its own page");
 	console.log(
 		"✔ previews, scripts and devices that were left out do not count",
 	);

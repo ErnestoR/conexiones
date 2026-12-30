@@ -1,4 +1,4 @@
-import { useLocation } from "@tanstack/react-router";
+import { useLocation, useNavigate } from "@tanstack/react-router";
 import {
 	type KeyboardEvent,
 	type ReactNode,
@@ -13,6 +13,7 @@ import { appearance } from "./appearance";
 import { isAlone } from "./arrowKeys";
 import { ROUND_CLASS } from "./Controls";
 import { EraseProgress } from "./EraseProgress";
+import { Knob } from "./Knob";
 import { LineIcon } from "./LineIcon";
 import { setMenu, useMenu } from "./menuState";
 import { TOAST_MS } from "./motion";
@@ -39,6 +40,8 @@ const LOOKS: { is: Appearance; name: string; icon: string }[] = [
 		icon: "M5 4.5h14a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 15V6A1.5 1.5 0 0 1 5 4.5ZM12 16.5v3.5M8.5 20h7",
 	},
 ];
+const SHIELD =
+	"M12 3 5 5.6v5.6c0 4.4 2.8 7.8 7 9.8 4.2-2 7-5.4 7-9.8V5.6L12 3ZM12 10v4.5";
 const TRASH = "M4.5 7h15M9.5 7V4h5v3M6.5 7l.9 13h9.2l.9-13M10.3 11v5M13.7 11v5";
 const CHECK = "m5 12.5 4.5 4.5L19 7.5";
 
@@ -54,35 +57,22 @@ export const DANGER_CLASS =
 const item =
 	"flex min-h-11 w-full items-center gap-[min(--spacing(3),3.75vw)] rounded-lg px-[min(--spacing(3),3.75vw)] text-left font-medium text-sm focus-visible:shadow-none focus-visible:-outline-offset-3";
 
-/** The switch of an item that is on or off. Its knob says it by its place, not only by its color. */
-function Knob({ on }: { on: boolean }) {
-	return (
-		<span
-			aria-hidden="true"
-			className={`ml-auto flex h-5 w-9 items-center rounded-full border-2 border-current px-0.5 ${on ? "justify-end bg-current" : ""}`}
-		>
-			<span
-				className={`size-3 rounded-full ${on ? "bg-stone-50 dark:bg-stone-900" : "bg-current"}`}
-			/>
-		</span>
-	);
-}
-
 /** The items, over the page. Only the arrows go from one to another: for `Tab` the menu is a single stop, its button. */
 function Items({
 	id,
-	canErase,
+	kids,
 	onErase,
 	onClose,
 }: {
 	id: string;
-	canErase: boolean;
+	kids: boolean;
 	onErase: () => void;
 	onClose: () => void;
 }) {
 	const menu = useRef<HTMLDivElement>(null);
 	const soundOn = useSoundOn();
 	const chosen = appearance.use();
+	const navigate = useNavigate();
 	const items = () => [
 		...(menu.current?.querySelectorAll<HTMLElement>(ITEM) ?? []),
 	];
@@ -123,7 +113,7 @@ function Items({
 			/>
 			<div
 				aria-label="Menú"
-				className="absolute top-full right-1 z-40 -mt-1.5 w-56 max-w-[calc(100%-0.5rem)] rounded-xl border border-stone-300 bg-stone-50 p-1.5 shadow-xl dark:border-stone-700 dark:bg-stone-900"
+				className="absolute top-full right-1 z-40 -mt-1.5 max-h-[calc(100dvh-100%-env(safe-area-inset-top)-env(safe-area-inset-bottom)-0.25rem)] w-56 max-w-[calc(100%-0.5rem)] overflow-y-auto overscroll-contain rounded-xl border border-stone-300 bg-stone-50 p-1.5 shadow-xl dark:border-stone-700 dark:bg-stone-900"
 				id={id}
 				// Safari gives the focus of a click to the menu, not to the item.
 				onClick={({ target }) =>
@@ -173,8 +163,22 @@ function Items({
 						</button>
 					))}
 				</fieldset>
-				{canErase ? (
+				{kids ? null : (
 					<>
+						<Line />
+						<button
+							className={`${item} ${ITEM_CLASS}`}
+							onClick={() => {
+								onClose();
+								void navigate({ to: "/privacidad" });
+							}}
+							role="menuitem"
+							tabIndex={-1}
+							type="button"
+						>
+							<LineIcon path={SHIELD} />
+							Privacidad
+						</button>
 						<Line />
 						<button
 							aria-haspopup="dialog"
@@ -188,7 +192,7 @@ function Items({
 							Borrar progreso
 						</button>
 					</>
-				) : null}
+				)}
 			</div>
 		</>
 	);
@@ -199,17 +203,18 @@ function Line(): ReactNode {
 }
 
 /**
- * The settings, behind the last button of the top bar. `canErase`: not in the
- * kids section, where a child would delete the progress of the whole device.
- * It opens under the whole bar, not under its button, which large letters can
- * push past the edge of the screen.
+ * The settings, behind the last button of the top bar. The kids section has
+ * neither the reset, where a child would delete the progress of the whole
+ * device, nor the page about privacy: nothing is counted there. It opens under
+ * the whole bar, not under its button, which large letters can push past the
+ * edge of the screen. What does not fit under the bar scrolls.
  */
 export function Menu({
 	className,
-	canErase,
+	kids,
 }: {
 	className: string;
-	canErase: boolean;
+	kids: boolean;
 }) {
 	const button = useRef<HTMLButtonElement>(null);
 	const open = useMenu();
@@ -249,8 +254,8 @@ export function Menu({
 			</button>
 			{open === "menu" ? (
 				<Items
-					canErase={canErase}
 					id="menu"
+					kids={kids}
 					onClose={close}
 					onErase={() => setMenu("erase")}
 				/>
