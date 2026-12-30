@@ -1,0 +1,267 @@
+import { useLocation } from "@tanstack/react-router";
+import {
+	type KeyboardEvent,
+	type ReactNode,
+	useEffect,
+	useLayoutEffect,
+	useRef,
+	useState,
+} from "react";
+import { flushSync } from "react-dom";
+import type { Appearance } from "~/game/storage";
+import { appearance } from "./appearance";
+import { isAlone } from "./boardKeys";
+import { ROUND_CLASS } from "./Controls";
+import { EraseProgress } from "./EraseProgress";
+import { LineIcon } from "./LineIcon";
+import { TOAST_MS } from "./motion";
+import { pressOnce } from "./pressable";
+import { resetProgress } from "./reset";
+import { SOUND_NAME, SoundIcon } from "./SoundSwitch";
+import { toggleSound, useSoundOn } from "./sound";
+import { Toast } from "./Toast";
+
+const LOOKS: { is: Appearance; name: string; icon: string }[] = [
+	{
+		is: "light",
+		name: "Claro",
+		icon: "M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM12 2.5V4M12 20v1.5M2.5 12H4M20 12h1.5M5.3 5.3l1 1M17.7 17.7l1 1M5.3 18.7l1-1M17.7 6.3l1-1",
+	},
+	{
+		is: "dark",
+		name: "Oscuro",
+		icon: "M20 14.2A8.3 8.3 0 1 1 9.8 4a6.8 6.8 0 0 0 10.2 10.2Z",
+	},
+	{
+		is: "system",
+		name: "Sistema",
+		icon: "M5 4.5h14a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 15V6A1.5 1.5 0 0 1 5 4.5ZM12 16.5v3.5M8.5 20h7",
+	},
+];
+const TRASH = "M4.5 7h15M9.5 7V4h5v3M6.5 7l.9 13h9.2l.9-13M10.3 11v5M13.7 11v5";
+const CHECK = "m5 12.5 4.5 4.5L19 7.5";
+
+const ITEM = '[role^="menuitem"]';
+
+/** On the page's color, resting or hovered. */
+export const ITEM_CLASS =
+	"text-stone-900 hover:bg-stone-200 dark:text-stone-100 dark:hover:bg-stone-800";
+/** What cannot be undone. */
+export const DANGER_CLASS =
+	"text-red-700 hover:bg-stone-200 dark:text-red-300 dark:hover:bg-stone-800";
+const item =
+	"flex min-h-11 w-full items-center gap-3 rounded-lg px-3 text-left font-medium text-sm focus-visible:shadow-none focus-visible:-outline-offset-3";
+
+/** The switch of an item that is on or off. Its knob says it by its place, not only by its color. */
+function Knob({ on }: { on: boolean }) {
+	return (
+		<span
+			aria-hidden="true"
+			className={`ml-auto flex h-5 w-9 items-center rounded-full border-2 border-current px-0.5 ${on ? "justify-end bg-current" : ""}`}
+		>
+			<span
+				className={`size-3 rounded-full ${on ? "bg-stone-50 dark:bg-stone-900" : "bg-current"}`}
+			/>
+		</span>
+	);
+}
+
+/** The items, over the page. Only the arrows go from one to another: for `Tab` the menu is a single stop, its button. */
+function Items({
+	id,
+	canErase,
+	onErase,
+	onClose,
+}: {
+	id: string;
+	canErase: boolean;
+	onErase: () => void;
+	onClose: () => void;
+}) {
+	const menu = useRef<HTMLDivElement>(null);
+	const soundOn = useSoundOn();
+	const chosen = appearance.use();
+	const items = () => [
+		...(menu.current?.querySelectorAll<HTMLElement>(ITEM) ?? []),
+	];
+	// biome-ignore lint/correctness/useExhaustiveDependencies: only when it opens
+	useLayoutEffect(() => items()[0]?.focus({ preventScroll: true }), []);
+
+	const onKeyDown = (event: KeyboardEvent) => {
+		pressOnce(event);
+		const all = items();
+		const at = all.indexOf(document.activeElement as HTMLElement);
+		const to =
+			isAlone(event) &&
+			{
+				ArrowDown: at + 1,
+				ArrowUp: at === -1 ? -1 : at - 1,
+				Home: 0,
+				End: -1,
+			}[event.key];
+		if (typeof to === "number") {
+			event.preventDefault();
+			all.at(to % all.length)?.focus();
+		}
+		if (event.key === "Escape") event.preventDefault();
+		// `Tab` goes on from the button, which has the focus again.
+		if (event.key === "Escape" || event.key === "Tab") onClose();
+	};
+
+	return (
+		<>
+			{/* A tap outside closes the menu, and does nothing else. */}
+			<button
+				aria-hidden="true"
+				className="fixed inset-0 z-30 cursor-default"
+				data-menu-shade
+				onClick={onClose}
+				tabIndex={-1}
+				type="button"
+			/>
+			<div
+				aria-label="Menú"
+				className="absolute top-full right-0 z-40 w-56 rounded-xl border border-stone-300 bg-stone-50 p-1.5 shadow-xl dark:border-stone-700 dark:bg-stone-900"
+				id={id}
+				// Safari gives the focus of a click to the menu, not to the item.
+				onClick={({ target }) =>
+					(target as Element).closest<HTMLElement>(ITEM)?.focus()
+				}
+				onKeyDown={onKeyDown}
+				ref={menu}
+				role="menu"
+				tabIndex={-1}
+			>
+				<button
+					aria-checked={soundOn}
+					className={`${item} ${ITEM_CLASS}`}
+					onClick={toggleSound}
+					role="menuitemcheckbox"
+					tabIndex={-1}
+					type="button"
+				>
+					<SoundIcon on={soundOn} />
+					{SOUND_NAME}
+					<Knob on={soundOn} />
+				</button>
+				<Line />
+				<fieldset>
+					<legend className="px-3 pt-1.5 pb-1 text-xs text-stone-600 dark:text-stone-400">
+						Apariencia
+					</legend>
+					{LOOKS.map(({ is, name, icon }) => (
+						<button
+							aria-checked={is === chosen}
+							className={`${item} ${ITEM_CLASS} aria-checked:font-bold`}
+							key={is}
+							onClick={() => appearance.set(is)}
+							role="menuitemradio"
+							tabIndex={-1}
+							type="button"
+						>
+							<LineIcon path={icon} />
+							{name}
+							{is === chosen ? (
+								<LineIcon
+									className="ml-auto size-5 shrink-0"
+									path={CHECK}
+									width={3}
+								/>
+							) : null}
+						</button>
+					))}
+				</fieldset>
+				{canErase ? (
+					<>
+						<Line />
+						<button
+							aria-haspopup="dialog"
+							className={`${item} ${DANGER_CLASS}`}
+							onClick={onErase}
+							role="menuitem"
+							tabIndex={-1}
+							type="button"
+						>
+							<LineIcon path={TRASH} />
+							Borrar progreso
+						</button>
+					</>
+				) : null}
+			</div>
+		</>
+	);
+}
+
+function Line(): ReactNode {
+	return <hr className="my-1.5 border-stone-200 dark:border-stone-800" />;
+}
+
+/**
+ * The settings, behind the last button of the top bar. `canErase`: not in the
+ * kids section, where a child would delete the progress of the whole device.
+ */
+export function Menu({
+	className,
+	canErase,
+}: {
+	className: string;
+	canErase: boolean;
+}) {
+	const button = useRef<HTMLButtonElement>(null);
+	const [open, setOpen] = useState<"menu" | "erase" | null>(null);
+	const [erased, setErased] = useState(false);
+	const pathname = useLocation({ select: (location) => location.pathname });
+
+	// The browser's back button leaves the page with the menu open.
+	// biome-ignore lint/correctness/useExhaustiveDependencies: at every other page
+	useEffect(() => setOpen(null), [pathname]);
+	useEffect(() => {
+		if (!erased) return;
+		const timer = setTimeout(() => setErased(false), TOAST_MS);
+		return () => clearTimeout(timer);
+	}, [erased]);
+
+	/** First off the page: nothing behind an open dialog takes the focus. */
+	const close = () => {
+		flushSync(() => setOpen(null));
+		button.current?.focus({ preventScroll: true });
+	};
+
+	return (
+		<div className={`relative ${className}`}>
+			<button
+				aria-controls={open === "menu" ? "menu" : undefined}
+				aria-expanded={open === "menu"}
+				aria-haspopup="menu"
+				aria-label="Menú"
+				className={`${ROUND_CLASS} aria-expanded:bg-stone-200 dark:aria-expanded:bg-stone-800`}
+				onClick={() => setOpen("menu")}
+				onKeyDown={pressOnce}
+				ref={button}
+				title="Menú"
+				type="button"
+			>
+				<LineIcon path="M4 6.5h16M4 12h16M4 17.5h16" />
+			</button>
+			{open === "menu" ? (
+				<Items
+					canErase={canErase}
+					id="menu"
+					onClose={close}
+					onErase={() => setOpen("erase")}
+				/>
+			) : null}
+			{open === "erase" ? (
+				<EraseProgress
+					onClose={close}
+					onErase={() => {
+						resetProgress();
+						close();
+						setErased(true);
+					}}
+				/>
+			) : null}
+			<Toast live message={erased ? "Progreso borrado" : null} />
+		</div>
+	);
+}

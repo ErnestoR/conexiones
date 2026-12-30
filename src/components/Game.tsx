@@ -40,10 +40,9 @@ import { share, shareText } from "~/game/share";
 import {
 	loadGame,
 	loadStats,
+	openProgress,
 	recordResult,
 	type Stats,
-	saveGame,
-	saveStats,
 } from "~/game/storage";
 import { askTip, shownTips, tipsLeft } from "~/game/tips";
 import { holdReload, keepProgress } from "~/offline/page";
@@ -62,8 +61,10 @@ import {
 	LOSS_END_SCREEN_MS,
 	MOTION,
 	TIP_GUARD_MS,
+	TOAST_MS,
 } from "./motion";
 import { PlayIcon } from "./PlayIcon";
+import { useResets } from "./reset";
 import { isSoundOn, playWinSound, readyWinSound, stopWinSound } from "./sound";
 import { ThemeMark } from "./ThemeMark";
 import { TipList } from "./TipList";
@@ -82,8 +83,6 @@ interface GameProps {
 	/** The day the page says it is, which can be over: a win after midnight still belongs to it. */
 	today?: number;
 }
-
-const TOAST_MS = 1800;
 
 /**
  * A group on its way into a bar. `words` is the whole visible board with the
@@ -104,13 +103,12 @@ interface Opened {
 	byHand: boolean;
 }
 
-export function Game({
-	puzzle,
-	heading,
-	note,
-	home = false,
-	today,
-}: GameProps) {
+/** The puzzle as it was left. When the player erases their progress, here or in another tab, it starts again from nothing. */
+export function Game(props: GameProps) {
+	return <OpenGame key={useResets()} {...props} />;
+}
+
+function OpenGame({ puzzle, heading, note, home = false, today }: GameProps) {
 	const [state, setState] = useState<GameState>(() => createGame(puzzle));
 	const [loaded, setLoaded] = useState(false);
 	const [toast, setToast] = useState<string | null>(null);
@@ -135,6 +133,7 @@ export function Game({
 	const labels = pictogramLabels(puzzle);
 	const kids = isKids(puzzle);
 	const recorded = useRef(false);
+	const [progress] = useState(openProgress);
 	/** What the player can go on with: a kids puzzle leads to no other. */
 	const [day] = useState(() =>
 		kids ? [puzzle] : puzzlesOn(puzzles, puzzle.date),
@@ -218,14 +217,14 @@ export function Game({
 
 	const save = useCallback(
 		({ order, guesses, tips }: Pick<GameState, "order" | "guesses" | "tips">) =>
-			saveGame(puzzle.id, {
+			progress.saveGame(puzzle.id, {
 				v: 1,
 				order: [...order],
 				guesses: guesses.map((g) => [...g]),
 				tips: [...tips],
 				recorded: recorded.current,
 			}),
-		[puzzle.id],
+		[progress, puzzle.id],
 	);
 
 	const { order, guesses, tips } = state;
@@ -249,12 +248,12 @@ export function Game({
 					won: status(final) === "won",
 					daily: streak && { ...streak, over },
 				});
-				saveStats(next);
+				progress.saveStats(next);
 				setStats(next);
 				save(final);
 			}
 		},
-		[save, day, streak, kids, puzzle.id],
+		[save, progress, day, streak, kids, puzzle.id],
 	);
 
 	/** Opens the end screen and gives the board back (only `Ver resultado` is left to press). */

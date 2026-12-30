@@ -1,3 +1,5 @@
+import type { KeyboardEvent } from "react";
+
 /**
  * The props of a button that sometimes cannot be pressed. Not `disabled`: the
  * browser takes the focus away from a disabled button, also from the one that
@@ -10,4 +12,9 @@ export function pressable(disabled: boolean, onPress?: () => void) {
 		onClick: disabled ? undefined : onPress,
 		tabIndex: disabled ? -1 : undefined,
 	};
+}
+
+/** For `onKeyDown`: held down, `Enter` would press again and again. */
+export function pressOnce(event: KeyboardEvent): void {
+	if (event.key === "Enter" && event.repeat) event.preventDefault();
 }

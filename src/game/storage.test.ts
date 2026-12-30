@@ -1,14 +1,21 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { dayOf } from "./daily";
+import { fakeStorage } from "./fakeStorage";
 import {
 	EMPTY_STATS,
+	eraseProgress,
+	loadAppearance,
 	loadGame,
+	loadResets,
 	loadSoundOn,
 	loadStats,
+	loadTutorialSeen,
+	openProgress,
 	recordResult,
-	saveGame,
+	type SavedGame,
+	saveAppearance,
 	saveSoundOn,
-	saveStats,
+	saveTutorialSeen,
 } from "./storage";
 
 /** A game of a day whose day before has puzzles too; `over` when it was the day's last. */
@@ -156,7 +163,7 @@ describe("a saved game", () => {
 			guesses: [["a"], ["b"]],
 			tips: ["yellow" as const, "yellow" as const, "blue" as const],
 		};
-		saveGame(3, game);
+		openProgress().saveGame(3, game);
 		expect(loadGame(3)).toEqual(game);
 	});
 
@@ -200,7 +207,7 @@ describe("a save that is broken", () => {
 
 	it("counts nothing in the stats, whichever number it is", () => {
 		const stats = { ...EMPTY_STATS, played: 7, won: 5, lastWonDay: -3 };
-		saveStats(stats);
+		openProgress().saveStats(stats);
 		expect(loadStats()).toEqual(stats);
 		for (const broken of [
 			...["played", "won", "currentStreak", "maxStreak"].flatMap((key) =>
@@ -242,8 +249,8 @@ describe("the sound switch", () => {
 			recorded: true,
 		};
 		const stats = { ...EMPTY_STATS, played: 7, won: 5, maxStreak: 3 };
-		saveGame(3, { ...game, v: 1 });
-		saveStats(stats);
+		openProgress().saveGame(3, { ...game, v: 1 });
+		openProgress().saveStats(stats);
 		saveSoundOn(false);
 		saveSoundOn(true);
 		expect(loadGame(3)).toEqual(game);
@@ -258,5 +265,103 @@ describe("the sound switch", () => {
 		});
 		saveSoundOn(false);
 		expect(loadSoundOn()).toBe(true);
+	});
+});
+
+describe("light, dark or as the device", () => {
+	it("is as the device until the player chooses, also when the saved value is broken", () => {
+		expect(loadAppearance()).toBe("system");
+		saveAppearance("dark");
+		expect(loadAppearance()).toBe("dark");
+		for (const raw of ["", "dark", '"sepia"', "true"]) {
+			saved.set("conexiones:appearance", raw);
+			expect(loadAppearance(), raw).toBe("system");
+		}
+	});
+});
+
+describe("erasing the progress", () => {
+	const game: SavedGame = {
+		v: 1,
+		order: ["a"],
+		guesses: [["a"]],
+		tips: ["green"],
+		recorded: true,
+	};
+	const stats = { ...EMPTY_STATS, played: 7, won: 5, maxStreak: 3 };
+	let isFull: boolean;
+	let device: Storage;
+	beforeEach(() => {
+		isFull = false;
+		device = fakeStorage(() => isFull);
+		vi.stubGlobal("window", { localStorage: device });
+	});
+
+	it("deletes every game and the stats, and nothing else", () => {
+		const before = openProgress();
+		for (const id of [3, 40, 284]) before.saveGame(id, game);
+		before.saveStats(stats);
+		saveSoundOn(false);
+		saveAppearance("dark");
+		saveTutorialSeen("ordinary");
+		device.setItem("another-app:stats", "7");
+		eraseProgress(1);
+		expect(loadGame(3)).toBeNull();
+		expect(loadStats()).toEqual(EMPTY_STATS);
+		expect(loadSoundOn()).toBe(false);
+		expect(loadAppearance()).toBe("dark");
+		expect(loadTutorialSeen("ordinary")).toBe(true);
+		expect(loadTutorialSeen("kids")).toBe(false);
+		expect(Object.keys(device).sort()).toEqual([
+			"another-app:stats",
+			"conexiones:appearance",
+			"conexiones:resets",
+			"conexiones:sound",
+			"conexiones:tutorial",
+		]);
+	});
+
+	it("leaves a game that was open before it unable to save, and no other", () => {
+		const before = openProgress();
+		before.saveGame(3, game);
+		eraseProgress(1);
+		before.saveGame(3, game);
+		before.saveStats(stats);
+		expect(loadGame(3)).toBeNull();
+		expect(loadStats()).toEqual(EMPTY_STATS);
+
+		const after = openProgress();
+		after.saveGame(3, { ...game, guesses: [] });
+		before.saveGame(3, game);
+		expect(loadGame(3)?.guesses).toEqual([]);
+	});
+
+	it("does not bring back a game that another tab saved in the same moment, or with an earlier release", () => {
+		openProgress().saveGame(3, game);
+		const late = device.getItem("conexiones:puzzle:3") as string;
+		expect(loadGame(3)).toEqual(game);
+		eraseProgress(1);
+		for (const raw of [late, JSON.stringify(game)]) {
+			device.setItem("conexiones:puzzle:3", raw);
+			expect(loadGame(3)).toBeNull();
+		}
+		openProgress().saveGame(3, game);
+		expect(loadGame(3)).toEqual(game);
+	});
+
+	it("works on a device with no room left, where the games made way for it", () => {
+		const before = openProgress();
+		before.saveGame(3, game);
+		isFull = true;
+		vi.spyOn(Object.getPrototypeOf(device), "removeItem").mockImplementation(
+			function (this: Storage, key: unknown) {
+				delete this[key as string];
+				isFull = false;
+			},
+		);
+		eraseProgress(1);
+		expect(loadResets()).toBe(1);
+		before.saveGame(3, game);
+		expect(loadGame(3)).toBeNull();
 	});
 });

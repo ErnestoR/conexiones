@@ -1,5 +1,3 @@
-import { createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 /** What each win sound that was opened did, in order. */
@@ -107,20 +105,5 @@ describe("the win sound of the page", () => {
 		sound.readyWinSound();
 		sound.playWinSound();
 		expect(opened).toEqual([["play", "stop"], ["play"]]);
-	});
-});
-
-describe("the switch in the built page", () => {
-	it("has its name and role, and claims neither state in its drawing", async () => {
-		vi.resetModules();
-		const { SoundSwitch } = await import("./SoundSwitch");
-		saved.set("conexiones:sound", "false");
-		const html = renderToStaticMarkup(
-			createElement(SoundSwitch, { className: "" }),
-		);
-		expect(html).toMatch(/^<button[^>]* role="switch"/);
-		expect(html).toContain('aria-label="Sonido al ganar"');
-		// The speaker alone: no waves and no cross.
-		expect(html.match(/<path/g)).toHaveLength(1);
 	});
 });

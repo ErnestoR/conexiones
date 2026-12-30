@@ -7,6 +7,7 @@ import {
 	useRef,
 } from "react";
 import { GROUP_SIZE } from "~/game/engine";
+import { pressOnce } from "./pressable";
 
 /** A tile, by its place on the board, or a button under it, by its place in the row. */
 export interface Place {
@@ -60,13 +61,15 @@ export function arrowTarget(
 
 /**
  * Where the focus is while the player has not put it anywhere: on nothing, or
- * where the page left it, which is the heading or, once the rules are closed,
- * the button that opened them.
+ * where the page left it, which is the heading or, once the rules or the menu
+ * are closed, the button that opened them.
  */
-const NOWHERE = 'body, h1, [aria-haspopup="dialog"]';
+const NOWHERE = "body, h1, [aria-haspopup]";
+/** While one of these is open, the arrows are its own. */
+const OVER_THE_PAGE = 'dialog[open], [role="menu"]';
 
 /** With another key, an arrow is the browser's or the screen reader's. */
-const isAlone = (event: KeyboardEvent | globalThis.KeyboardEvent) =>
+export const isAlone = (event: KeyboardEvent | globalThis.KeyboardEvent) =>
 	!(event.altKey || event.ctrlKey || event.metaKey || event.shiftKey);
 
 function partsOf(area: HTMLElement | null) {
@@ -111,7 +114,7 @@ export function useBoardKeys(playing: boolean): {
 		const onFirstArrow = (event: globalThis.KeyboardEvent) => {
 			if (!event.key.startsWith("Arrow") || !isAlone(event)) return;
 			if (!(event.target as Element).matches(NOWHERE)) return;
-			if (document.querySelector("dialog[open]")) return;
+			if (document.querySelector(OVER_THE_PAGE)) return;
 			const [first] = partsOf(ref.current).tile;
 			if (!first) return;
 			event.preventDefault();
@@ -132,8 +135,7 @@ export function useBoardKeys(playing: boolean): {
 			focused.current = null;
 		},
 		onKeyDown: (event) => {
-			// Held down, `Enter` would press again and again, and use up the tips.
-			if (event.key === "Enter" && event.repeat) event.preventDefault();
+			pressOnce(event);
 			if (!isAlone(event)) return;
 			const parts = partsOf(ref.current);
 			const from = event.target as HTMLButtonElement;

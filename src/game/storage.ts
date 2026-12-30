@@ -6,6 +6,8 @@ import { TIP_KINDS } from "./tips";
 
 const PREFIX = "conexiones:";
 
+const count = z.int().check(z.nonnegative());
+
 const savedGameSchema = z.object({
 	v: z.literal(1),
 	order: z.array(z.string()),
@@ -17,10 +19,11 @@ const savedGameSchema = z.object({
 	),
 	/** Set once the finished game has been counted in the stats. */
 	recorded: z._default(z.boolean(), false),
+	/** How many times the player had erased their progress. */
+	resets: z._default(count, 0),
 });
-export type SavedGame = z.infer<typeof savedGameSchema>;
+export type SavedGame = Omit<z.infer<typeof savedGameSchema>, "resets">;
 
-const count = z.int().check(z.nonnegative());
 const statsSchema = z.object({
 	v: z.literal(1),
 	played: count,
@@ -68,20 +71,48 @@ function write(key: string, value: unknown): void {
 	}
 }
 
+/** Null also for a game from before the player erased their progress, which another tab can have saved in the same moment. */
 export function loadGame(puzzleId: number): SavedGame | null {
-	return read(`puzzle:${puzzleId}`, savedGameSchema);
-}
-
-export function saveGame(puzzleId: number, game: SavedGame): void {
-	write(`puzzle:${puzzleId}`, game);
+	const saved = read(`puzzle:${puzzleId}`, savedGameSchema);
+	if (!saved) return null;
+	const { resets, ...game } = saved;
+	return resets === loadResets() ? game : null;
 }
 
 export function loadStats(): Stats {
 	return read("stats", statsSchema) ?? EMPTY_STATS;
 }
 
-export function saveStats(stats: Stats): void {
-	write("stats", stats);
+/** How many times the player has erased their progress on this device. */
+export function loadResets(): number {
+	return read("resets", count) ?? 0;
+}
+
+/**
+ * The only way to save progress, for a game from the moment it opens until the
+ * player erases their progress. After that it saves nothing: the game can still
+ * be open in a tab that has not noticed, and would bring itself back.
+ */
+export function openProgress() {
+	const resets = loadResets();
+	const save = (key: string, value: unknown) => {
+		if (loadResets() === resets) write(key, value);
+	};
+	return {
+		saveGame: (puzzleId: number, game: SavedGame) =>
+			save(`puzzle:${puzzleId}`, { ...game, resets }),
+		saveStats: (stats: Stats) => save("stats", stats),
+	};
+}
+
+/** Deletes every game and the stats, of both sections, for the `resets`th time. The settings and the tutorials that were seen stay. */
+export function eraseProgress(resets: number): void {
+	const saved = storage();
+	for (const key of Object.keys(saved ?? {}))
+		if (key === `${PREFIX}stats` || key.startsWith(`${PREFIX}puzzle:`))
+			saved?.removeItem(key);
+	// Last: there is room for it now, and a tab that hears of it finds the rest gone.
+	write("resets", resets);
 }
 
 /** The sound switch: on until the player turns it off. */
@@ -91,6 +122,21 @@ export function loadSoundOn(): boolean {
 
 export function saveSoundOn(on: boolean): void {
 	write("sound", on);
+}
+
+/** What the player chose for the colors of the page: `system` is the device's own light or dark mode. */
+export const APPEARANCES = ["light", "dark", "system"] as const;
+export type Appearance = (typeof APPEARANCES)[number];
+
+/** The whole key: the top of every page reads it too, before any module is there. */
+export const APPEARANCE_KEY = `${PREFIX}appearance`;
+
+export function loadAppearance(): Appearance {
+	return read("appearance", z.enum(APPEARANCES)) ?? "system";
+}
+
+export function saveAppearance(appearance: Appearance): void {
+	write("appearance", appearance);
 }
 
 /** The two games that a phone can be shared by. Each has a tutorial of its own. */

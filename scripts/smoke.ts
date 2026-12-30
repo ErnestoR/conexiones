@@ -413,6 +413,29 @@ const APP_PATHS = [
 const KIDS_TODAY = "2026-12-06";
 /** When the invented ordinary puzzles of that site are open: later than any day the journeys visit. */
 const ORDINARY_DAY = lastDay + 500;
+/** What every menu holds, before anything is changed. */
+const SETTINGS = [
+	"menuitemcheckbox Sonido al ganar true",
+	"menuitemradio Claro false",
+	"menuitemradio Oscuro false",
+	"menuitemradio Sistema true",
+];
+/** How the page looks in each mode. */
+const LIGHT: Look = {
+	page: "250, 250, 249",
+	scheme: "light",
+	bar: "#fafaf9",
+};
+const DARK: Look = { page: "28, 25, 23", scheme: "dark", bar: "#1c1917" };
+/** A saved choice, on a light and on a dark device. */
+const CHOICES = [
+	{ chosen: "light", dark: false, look: LIGHT },
+	{ chosen: "light", dark: true, look: LIGHT },
+	{ chosen: "dark", dark: false, look: DARK },
+	{ chosen: "dark", dark: true, look: DARK },
+	{ chosen: "system", dark: false, look: LIGHT },
+	{ chosen: "system", dark: true, look: DARK },
+] as const;
 let kidsSite: Promise<KidsSite> | undefined;
 /** The later deploys that this run has built. */
 const deploys = new Map<string, Promise<Deploy>>();
@@ -450,9 +473,16 @@ const PARTS = {
 		instructionsJourney,
 		kidsOfflineJourney,
 	],
+	menu: [
+		menuJourney,
+		appearanceFirstPaintJourney,
+		appearanceJourney,
+		eraseJourney,
+		menuLayoutJourney,
+	],
 	sound: [
 		winSoundJourney,
-		soundInBarJourney,
+		soundInMenuJourney,
 		brokenAudioJourney,
 		soundSwitchLayoutJourney,
 		winSoundRender,
@@ -477,6 +507,7 @@ const PARTS = {
 		arrowsJourney,
 		keyboardLossJourney,
 		keyboardPagesJourney,
+		keyboardMenuJourney,
 		focusRingJourney,
 		scrollbarJourney,
 		axeJourney,
@@ -669,8 +700,57 @@ function untilPlayed(page: Page): Promise<void> {
 	);
 }
 
+/** The one of the end screen. */
 function soundSwitch(scope: Page | Locator): Locator {
 	return scope.getByRole("switch", { name: "Sonido al ganar", exact: true });
+}
+
+/** The last button of the top bar. */
+function menuButton(page: Page): Locator {
+	return page
+		.getByRole("banner")
+		.getByRole("button", { name: "Menú", exact: true });
+}
+
+function menu(page: Page): Locator {
+	return page.getByRole("menu", { name: "Menú", exact: true });
+}
+
+/** Opens the menu, once the page works: its button is there before that. */
+async function openMenu(page: Page): Promise<Locator> {
+	await until(
+		page,
+		() => {
+			const button = document.querySelector<HTMLElement>(
+				'[aria-haspopup="menu"]',
+			);
+			if (button?.ariaExpanded === "false") button.click();
+			return button?.ariaExpanded === "true";
+		},
+		"the menu to open",
+	);
+	return menu(page);
+}
+
+/** The win sound's item, in the open menu. */
+function soundItem(page: Page): Locator {
+	return menu(page).getByRole("menuitemcheckbox", {
+		name: "Sonido al ganar",
+		exact: true,
+	});
+}
+
+/** `Claro`, `Oscuro` or `Sistema`, in the open menu. */
+function lookItem(page: Page, name: string): Locator {
+	return menu(page).getByRole("menuitemradio", { name, exact: true });
+}
+
+/** One tap on the sound's item, from a closed menu to a closed menu. */
+async function tapSound(page: Page) {
+	await openMenu(page);
+	await soundItem(page).click();
+	await page.keyboard.press("Escape");
+	await untilCount(menu(page), 0, "the menu");
 }
 
 /** Submits every group of `p`, in order, as fast as the board allows. */
@@ -3647,11 +3727,15 @@ async function winSoundJourney(browser: Browser) {
 		await expectSounds(page, 0, "a win with the sound off");
 	}
 
-	// On again, from the top bar and with the keyboard: it plays as a sample, once.
+	// On again, from the menu and with the keyboard: it plays as a sample, once.
 	await dialog.getByRole("button", { name: "Ver tablero" }).click();
-	await soundSwitch(page).focus();
+	await openMenu(page);
+	await untilFocusOn(soundItem(page), "when the menu opens");
 	await page.keyboard.press("Space");
-	await expectSwitch(true, "after pressing Space on it");
+	await soundItem(page)
+		.and(page.getByRole("menuitemcheckbox", { checked: true }))
+		.waitFor();
+	await page.keyboard.press("Escape");
 	await untilPlayed(page);
 	await listen();
 	await expectSounds(page, 1, "turning the sound on");
@@ -3671,26 +3755,25 @@ async function winSoundJourney(browser: Browser) {
 	await context.close();
 }
 
-/** The switch is in the top bar of every page, and nowhere else. One tap turns it over, for both sections, and a reload keeps it. */
-async function soundInBarJourney(browser: Browser) {
+/** The menu of every page has the sound's switch. One tap turns it over, for both sections, and a reload keeps it. */
+async function soundInMenuJourney(browser: Browser) {
 	const context = await browser.newContext({
 		viewport: PHONE,
 		reducedMotion: "reduce",
 	});
 	await context.addInitScript(recordAudio);
 	const page = watched(await context.newPage());
-	const own = soundSwitch(page.getByRole("banner"));
-	/** Waits for that state, and returns what the icon shows next to the speaker. */
-	const drawing = async (on: boolean, where: string) => {
-		await page
-			.getByRole("banner")
-			.getByRole("switch", { checked: on })
-			.waitFor();
+	/** Waits for that state in the menu of a page, leaves it open, and returns what the icon shows next to the speaker. */
+	const drawing = async (on: boolean, where: string, tab = page) => {
+		await openMenu(tab);
+		await soundItem(tab)
+			.and(tab.getByRole("menuitemcheckbox", { checked: on }))
+			.waitFor({ timeout: 5000 });
 		expect(
-			(await soundSwitch(page).count()) === 1,
-			`the top bar should have the only switch ${where}`,
+			(await soundSwitch(tab).count()) === 0,
+			`the menu should have the only switch ${where}`,
 		);
-		return own.locator("path").nth(1).getAttribute("d");
+		return soundItem(tab).locator("path").nth(1).getAttribute("d");
 	};
 	const urls = [
 		"/",
@@ -3706,9 +3789,10 @@ async function soundInBarJourney(browser: Browser) {
 
 	// Off in the kids section: off in the ordinary game too, there and after a reload.
 	const waves = await drawing(true, "before a tap");
-	await own.click();
-	const cross = await drawing(false, "after a tap");
+	await soundItem(page).click();
+	const cross = await drawing(false, "after a tap, with the menu still open,");
 	expect(waves !== cross, "the icon should show whether the sound is on");
+	await page.keyboard.press("Escape");
 	await page
 		.getByRole("banner")
 		.getByRole("link", { name: "Conexiones" })
@@ -3724,16 +3808,17 @@ async function soundInBarJourney(browser: Browser) {
 	await expectSounds(page, 0, "turning the sound off");
 
 	// And on again from there, with its sample.
-	await own.click();
+	await soundItem(page).click();
 	await drawing(true, "after another tap");
 	await untilPlayed(page);
+	await page.keyboard.press("Escape");
 	await kidsIcon(page).click();
 	await page
 		.getByRole("banner")
 		.getByRole("link", { name: "Días", exact: true })
 		.waitFor();
 	await drawing(true, "back in the kids section");
-	await expectSounds(page, 1, "turning the sound on in the top bar");
+	await expectSounds(page, 1, "turning the sound on in the menu");
 	await page.reload();
 	await drawing(true, "after a reload with the sound on");
 	await expectSounds(page, 0, "a reload with the sound on");
@@ -3742,19 +3827,16 @@ async function soundInBarJourney(browser: Browser) {
 	const tab = watched(await context.newPage());
 	await tab.goto(`${ORIGIN}${BASE}/rompecabezas/${puzzle.id}`);
 	await tab.getByLabel("Tablero").waitFor();
-	await soundSwitch(tab)
-		.and(tab.getByRole("switch", { checked: true }))
-		.waitFor();
-	await own.click();
-	await soundSwitch(tab)
-		.and(tab.getByRole("switch", { checked: false }))
-		.waitFor({ timeout: 5000 });
+	await drawing(true, "in another tab", tab);
+	await soundItem(page).click();
+	await drawing(false, "in another tab that was open", tab);
+	await tab.keyboard.press("Escape");
 	await solveAll(tab, puzzle);
 	await tab.getByRole("dialog").waitFor();
 	await sleep(400);
 	await expectSounds(tab, 0, "a win after another tab turned the sound off");
 	console.log(
-		`✔ the sound switch is in the top bar of every page (${urls.length}), one for both sections`,
+		`✔ the sound switch is in the menu of every page (${urls.length}), one for both sections`,
 	);
 	await context.close();
 }
@@ -3803,10 +3885,9 @@ async function brokenAudioJourney(browser: Browser) {
 				errors.push(message.text());
 		});
 		await page.goto(`${ORIGIN}${BASE}/rompecabezas/${puzzle.id}`);
-		// The bar is there before the page works.
 		await page.getByLabel("Tablero").waitFor();
-		await soundSwitch(page).click();
-		await soundSwitch(page).click();
+		await tapSound(page);
+		await tapSound(page);
 		await solveAll(page, puzzle);
 		await page
 			.getByRole("dialog")
@@ -3824,7 +3905,7 @@ async function brokenAudioJourney(browser: Browser) {
 	);
 }
 
-/** At 320 px the end screen's switch is easy to tap, on the screen and clear of the longest title. The one in the top bar: `barProblems`. */
+/** At 320 px the end screen's switch is easy to tap, on the screen and clear of the longest title. */
 async function soundSwitchLayoutJourney(browser: Browser) {
 	const context = await browser.newContext({
 		viewport: { width: 320, height: 640 },
@@ -3863,10 +3944,7 @@ async function soundSwitchLayoutJourney(browser: Browser) {
 		),
 		"the switch should not make the page scroll sideways",
 	);
-	await dialog.getByRole("button", { name: "Ver tablero" }).click();
-	const path = join(EVIDENCE_DIR, "sound-switch-320.png");
-	await page.getByRole("banner").screenshot({ path });
-	console.log(`✔ the sound switch fits the end screen at 320px (${path})`);
+	console.log("✔ the sound switch fits the end screen at 320px");
 	await context.close();
 }
 
@@ -3889,6 +3967,7 @@ async function winSoundRender(browser: Browser) {
 	const page = await context.newPage();
 	await page.goto(`${ORIGIN}${BASE}/rompecabezas/${puzzle.id}`);
 	await page.getByLabel("Tablero").waitFor();
+	await openMenu(page);
 	const encoded = await page.evaluate(async () => {
 		const { offline } = window as unknown as { offline: OfflineAudioContext };
 		// Every source must be scheduled before rendering starts.
@@ -3899,7 +3978,9 @@ async function winSoundRender(browser: Browser) {
 				setTimeout(resolve, 50);
 			};
 		});
-		const button = document.querySelector<HTMLElement>('[role="switch"]');
+		const button = document.querySelector<HTMLElement>(
+			'[role="menuitemcheckbox"]',
+		);
 		while (button?.getAttribute("aria-checked") !== "false") {
 			button?.click();
 			await new Promise((resolve) => setTimeout(resolve, 50));
@@ -4189,13 +4270,6 @@ async function installJourney(browser: Browser) {
 			`${src} should be a PNG`,
 		);
 	}
-	const colors = await page
-		.locator('meta[name="theme-color"]')
-		.evaluateAll((tags) => tags.map((tag) => tag.getAttribute("media")));
-	expect(
-		colors.length === 2 && new Set(colors).size === 2,
-		`the browser's bars should have a color for light and one for dark, got ${colors}`,
-	);
 	console.log("✔ the site can be installed");
 
 	const help = page.getByRole("heading", {
@@ -4261,7 +4335,9 @@ async function safeAreaJourney(browser: Browser) {
 	};
 	const links = page.getByRole("navigation", { name: "Principal" });
 	await clear(links, "the links between pages");
-	await clear(soundSwitch(page), "the sound switch");
+	await clear(menuButton(page), "the menu's button");
+	await clear(await openMenu(page), "the open menu");
+	await page.keyboard.press("Escape");
 	await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
 	await clear(helpButton(page), "the end of the page");
 	await helpButton(page).click();
@@ -4417,7 +4493,7 @@ async function deployJourney(browser: Browser) {
 	const { pages, context, open } = await phoneOn(browser, ROOT);
 	const before = await open(`/rompecabezas/${puzzle.id}`);
 	await untilOffline(before);
-	await soundSwitch(before).click();
+	await tapSound(before);
 	await solveGroup(before, puzzle, yellow);
 	await before.goto(`${pages.origin}${BASE}/rompecabezas/${other.id}`);
 	await solveAll(before, other);
@@ -5195,7 +5271,7 @@ async function kidsLockedJourney(browser: Browser) {
 	);
 }
 
-/** Everything wrong with how the top bar fits the screen: a link or the sound switch missing, cut off, hard to tap, on top of another or, when it has to be `oneLine`, not on the same line. */
+/** Everything wrong with how the top bar fits the screen: a link or the menu's button missing, cut off, hard to tap, on top of another or, when it has to be `oneLine`, not on the same line. */
 function barProblems(oneLine: boolean): string[] {
 	const found: string[] = [];
 	// The archive opens scrolled to today.
@@ -5211,7 +5287,7 @@ function barProblems(oneLine: boolean): string[] {
 		return { element, name, box, middle: box.y + box.height / 2 };
 	});
 	const names = bar.map(({ name }) => name).join(", ");
-	if (!/^Conexiones, Niños, Hoy, (Archivo|Días), Sonido al ganar$/.test(names))
+	if (!/^Conexiones, Niños, Hoy, (Archivo|Días), Menú$/.test(names))
 		found.push(`the bar has ${names}`);
 	bar.forEach(({ element, name, box, middle }, i) => {
 		if (box.left < 0 || box.right > innerWidth)
@@ -6663,6 +6739,666 @@ async function keyboardPagesJourney(browser: Browser) {
 	);
 }
 
+/** The question before the progress is erased, from the menu. */
+async function openErase(page: Page): Promise<Locator> {
+	await openMenu(page);
+	await menu(page).getByRole("menuitem", { name: "Borrar progreso" }).click();
+	const question = page.getByRole("alertdialog", {
+		name: "¿Borrar tu progreso?",
+	});
+	await question.waitFor();
+	return question;
+}
+
+/** What the open menu holds, in order: each item with its role and state. */
+function menuItems(page: Page): Promise<string[]> {
+	return menu(page)
+		.locator('[role^="menuitem"]')
+		.evaluateAll((all) =>
+			all.map((el) => {
+				const checked = el.getAttribute("aria-checked");
+				return `${el.role} ${el.textContent}${checked ? ` ${checked}` : ""}`;
+			}),
+		);
+}
+
+/** The menu on every page of both sections: what it holds, that every item has an icon in one color, and what closes it. */
+async function menuJourney(browser: Browser) {
+	const { ordinary, themed } = await openKidsSite();
+	const { page, open } = await kidsPage(browser, ORDINARY_DAY);
+	const pages: [path: string, kids: boolean][] = [
+		["/", false],
+		[pathOf(ordinary.words), false],
+		["/archivo", false],
+		["/nada", false],
+		["/ninos", true],
+		[pathOf(themed), true],
+		["/ninos/dias", true],
+	];
+	for (const [path, kids] of pages) {
+		await open(path);
+		await openMenu(page);
+		const items = await menuItems(page);
+		const expected = [
+			...SETTINGS,
+			...(kids ? [] : ["menuitem Borrar progreso"]),
+		];
+		expect(
+			items.join() === expected.join(),
+			`the menu of ${path} should hold [${expected.join(", ")}], got [${items.join(", ")}]`,
+		);
+		const plain = await menu(page)
+			.locator('[role^="menuitem"]')
+			.evaluateAll((all) =>
+				all
+					.filter((el) => {
+						const { color } = getComputedStyle(el);
+						const icon = el.querySelector(":scope > svg:first-child");
+						return (
+							!icon ||
+							[icon, ...icon.querySelectorAll("*")].some((part) => {
+								const { stroke, fill } = getComputedStyle(part);
+								return stroke !== color || !["none", color].includes(fill);
+							})
+						);
+					})
+					.map((el) => el.textContent),
+			);
+		expect(
+			plain.length === 0,
+			`every item should have an icon in its own color, not so ${plain.join(", ")}`,
+		);
+	}
+
+	// A tap outside only closes it, on a tile too, and so does one on its button.
+	await open(pathOf(ordinary.words));
+	const tile = await boxOf(page.locator("main [data-word]").nth(8));
+	const { x, y, width, height } = await boxOf(menuButton(page));
+	for (const [what, at] of [
+		["a tile", [tile.x + 5, tile.y + 5]],
+		["its button", [x + width / 2, y + height / 2]],
+	] as const) {
+		await openMenu(page);
+		await page.mouse.click(...at);
+		await untilCount(menu(page), 0, `the menu, after a tap on ${what},`);
+		await untilFocusOn(menuButton(page), `after a tap on ${what}`);
+		expect(
+			(await ringNow(page)) === "none",
+			"a tap should not leave a ring on the menu's button",
+		);
+	}
+	await untilCount(
+		page.locator('main [aria-pressed="true"]'),
+		0,
+		"the selection",
+	);
+
+	// The browser's own way back takes the page away from under it.
+	const nav = page.getByRole("navigation", { name: "Principal" });
+	await kidsIcon(page).click();
+	await nav.getByRole("link", { name: "Días" }).waitFor();
+	await openMenu(page);
+	await page.goBack();
+	await nav.getByRole("link", { name: "Archivo" }).waitFor();
+	await untilCount(menu(page), 0, "the menu, back on the page before,");
+	await page.context().close();
+	console.log(
+		`✔ the menu is on every page (${pages.length}), with an icon for every item, and only the ordinary game's can erase the progress`,
+	);
+}
+
+/** The colors of the page and of the browser's own parts. */
+interface Look {
+	page: string;
+	/** Scrollbars and form controls. */
+	scheme: string;
+	bar: string | undefined;
+}
+/** Init script: checks how the page looks each time that the browser is about to draw it. `window.seen` gets every change, and `lookNow` has the last one. */
+function recordFrames() {
+	const seen: string[] = [];
+	let last = "";
+	Object.assign(window, { seen, lookNow: () => last });
+	// In numbers, because the styles have it in another color space.
+	const canvas = new OffscreenCanvas(1, 1).getContext("2d", {
+		willReadFrequently: true,
+	}) as OffscreenCanvasRenderingContext2D;
+	const rgb = (color: string) => {
+		canvas.fillStyle = color;
+		canvas.fillRect(0, 0, 1, 1);
+		return [...canvas.getImageData(0, 0, 1, 1).data.slice(0, 3)].join(", ");
+	};
+	const look = () => {
+		if (document.body) {
+			const now = JSON.stringify({
+				page: rgb(getComputedStyle(document.body).backgroundColor),
+				scheme: getComputedStyle(document.documentElement).colorScheme,
+				bar: document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')
+					?.content,
+			});
+			if (now !== last) seen.push(now);
+			last = now;
+		}
+		requestAnimationFrame(look);
+	};
+	requestAnimationFrame(look);
+}
+
+/** The page has this look now, and since it loaded or since the last time it has changed to no other. */
+async function expectLook(page: Page, look: Look, when: string) {
+	const { seen, now } = await page.evaluate(async () => {
+		await new Promise((resolve) =>
+			requestAnimationFrame(() => requestAnimationFrame(resolve)),
+		);
+		const { seen, lookNow } = window as unknown as {
+			seen: string[];
+			lookNow: () => string;
+		};
+		return { seen: seen.splice(0), now: lookNow() };
+	});
+	const wanted = JSON.stringify(look);
+	expect(
+		[...seen, now].every((each) => each === wanted),
+		`the page should be ${look.scheme} ${when}, and never anything else, got ${[...seen, now].join(" then ")}`,
+	);
+}
+
+/** No page ever shows the wrong colors: neither while its scripts are still on their way nor when they arrive. */
+async function appearanceFirstPaintJourney(browser: Browser) {
+	const { pages: shared, ordinary, themed } = await openKidsSite();
+	const paths = [
+		"/",
+		pathOf(ordinary.words),
+		"/archivo/",
+		"/nada",
+		"/ninos/",
+		pathOf(themed),
+	];
+	await Promise.all(
+		CHOICES.map(async ({ chosen, dark, look }) => {
+			const pages = await servePages(shared.site, 0);
+			pages.sticks = (file) => file.endsWith(".js");
+			const context = await browser.newContext({
+				viewport: PHONE,
+				colorScheme: dark ? "dark" : "light",
+			});
+			await context.addInitScript(recordFrames);
+			await context.addInitScript(
+				(chosen) =>
+					localStorage.setItem("conexiones:appearance", `"${chosen}"`),
+				chosen,
+			);
+			const page = watched(await context.newPage());
+			await page.clock.setSystemTime(noonOf(ORDINARY_DAY));
+			for (const path of paths) {
+				const where = `on ${path}, chosen ${chosen} on a ${dark ? "dark" : "light"} device`;
+				pages.network = "stuck";
+				await page.goto(`${pages.origin}${BASE}${path}`, {
+					waitUntil: "commit",
+				});
+				await page.getByRole("banner").waitFor();
+				await expectLook(page, look, `without any script ${where}`);
+				pages.network = "up";
+				await openMenu(page);
+				await expectLook(page, look, `when the scripts arrive ${where}`);
+				expect(
+					(await page.locator('meta[name="theme-color"]').count()) === 1,
+					`the browser's bar should have one color ${where}`,
+				);
+				await page.keyboard.press("Escape");
+			}
+			await context.close();
+			pages.close();
+		}),
+	);
+	console.log(
+		`✔ no page flashes the wrong colors (${paths.length} pages, each choice on a light and a dark device, before and after its scripts)`,
+	);
+}
+
+/** The player chooses, on a light device that turns dark and back: here, in the other section, in another tab, after a reload and without a network. */
+async function appearanceJourney(browser: Browser) {
+	const { pages: shared, ordinary } = await openKidsSite();
+	const { pages, context, open } = await phoneOn(browser, shared.site);
+	await context.addInitScript(recordFrames);
+	await context.clock.setSystemTime(noonOf(ORDINARY_DAY));
+	const page = watched(await open(pathOf(ordinary.words)));
+	const tab = watched(await open("/ninos"));
+	await tab.getByLabel("Tablero").waitFor();
+	await untilOffline(page);
+	const device = (colorScheme: "light" | "dark") =>
+		Promise.all([page, tab].map((p) => p.emulateMedia({ colorScheme })));
+	const expectBoth = async (look: Look, when: string) => {
+		await tab.bringToFront();
+		await expectLook(tab, look, `${when}, in the other tab`);
+		await page.bringToFront();
+		await expectLook(page, look, when);
+	};
+	const choose = async (name: string) => {
+		await openMenu(page);
+		await lookItem(page, name).click();
+		await lookItem(page, name)
+			.and(page.getByRole("menuitemradio", { checked: true }))
+			.waitFor();
+		expect(
+			(await menu(page)
+				.getByRole("menuitemradio", { checked: true })
+				.count()) === 1,
+			"only one of the three should be chosen",
+		);
+		await page.keyboard.press("Escape");
+	};
+
+	await expectBoth(LIGHT, "at first");
+	await device("dark");
+	await expectBoth(DARK, "when the device turns dark");
+	await choose("Claro");
+	await expectBoth(LIGHT, "after `Claro` on a dark device");
+	await device("light");
+	await choose("Oscuro");
+	await expectBoth(DARK, "after `Oscuro` on a light device");
+	await page.reload();
+	await page.getByLabel("Tablero").waitFor();
+	await expectLook(page, DARK, "after a reload");
+	pages.network = "down";
+	await page.goto(`${pages.origin}${BASE}/archivo`);
+	await page.getByRole("table").waitFor();
+	await expectLook(page, DARK, "without a network");
+	await kidsIcon(page).click();
+	await page.getByLabel("Tablero").waitFor();
+	await expectLook(page, DARK, "in the other section");
+	await choose("Sistema");
+	await expectBoth(LIGHT, "after `Sistema` on a light device");
+	await device("dark");
+	await expectBoth(DARK, "when the device turns dark once more");
+
+	// What a mode changes besides the page: the ring, and the text on it.
+	for (const [name, ring] of [
+		["Claro", "var(--color-sky-700)"],
+		["Oscuro", "var(--color-fuchsia-300)"],
+	] as const) {
+		await choose(name);
+		await untilFocusOn(menuButton(page), "after the menu closes");
+		const now = await ringNow(page, ring);
+		expect(now === "ours", `the ring in ${name} should be ${ring}, got ${now}`);
+	}
+	await context.close();
+	pages.close();
+	console.log(
+		"✔ `Claro`, `Oscuro` and `Sistema` change the page at once, in both sections and every tab, are kept, and `Sistema` follows the device",
+	);
+}
+
+/** Everything played goes, in both sections, and nothing brings it back: no other tab, not even one that has not heard of it, no reload and no launch without a network. */
+async function eraseJourney(browser: Browser) {
+	const {
+		pages: shared,
+		ordinary,
+		words: kids,
+		pictures,
+	} = await openKidsSite();
+	const { pages, context, open } = await phoneOn(browser, shared.site);
+	await context.clock.setSystemTime(noonOf(ORDINARY_DAY));
+	await context.addInitScript(recordHeard);
+	const p = ordinary.words;
+	const [yellow, green] = p.groups;
+	const tiles = (on: Page) => on.getByLabel("Tablero").locator("[data-word]");
+	const settings = {
+		"conexiones:appearance": '"dark"',
+		"conexiones:sound": "false",
+	};
+
+	const setUp = await open("/nada");
+	await setUp.evaluate(
+		(entries) => {
+			for (const [key, value] of entries) localStorage.setItem(key, value);
+		},
+		[
+			...Object.entries(settings),
+			...savedGame(ordinary.pictures, "lost"),
+			...savedGame(kids, "won"),
+			[
+				"conexiones:stats",
+				JSON.stringify({
+					v: 1,
+					played: 9,
+					won: 8,
+					currentStreak: 4,
+					maxStreak: 6,
+					lastWonDay: ORDINARY_DAY - 1,
+				}),
+			],
+		] as [string, string][],
+	);
+	await setUp.close();
+
+	const page = watched(await open(pathOf(p)));
+	await untilOffline(page);
+	await solveGroup(page, p, yellow);
+	await untilCount(tiles(page), 12, "the tiles left");
+	await tipButton(page).click();
+	await untilCount(tipItems(page), 1, "the tips");
+	const inKids = watched(await open(pathOf(pictures)));
+	await solveGroup(inKids, pictures, pictures.groups[0]);
+	await untilCount(tiles(inKids), 12, "the tiles left in the kids section");
+	const calendar = watched(await open("/ninos/dias"));
+	const kidsDay = (result: string) =>
+		calendarDay(calendar, kids.date).getByRole("link", {
+			name: new RegExp(result),
+		});
+	await kidsDay("Resuelto").waitFor();
+	/** As a tab that the phone has put to sleep: the browser tells it nothing. */
+	const asleep = await context.newPage();
+	await asleep.addInitScript(() => {
+		for (const type of ["storage", "visibilitychange", "pageshow"])
+			window.addEventListener(
+				type,
+				(event) => {
+					if (!("awake" in window)) event.stopImmediatePropagation();
+				},
+				true,
+			);
+	});
+	await asleep.goto(`${pages.origin}${BASE}${pathOf(p)}`);
+	await untilCount(tiles(asleep), 12, "the tiles left in the sleeping tab");
+
+	// Changing one's mind, in each of the ways, changes nothing.
+	await page.bringToFront();
+	const before = JSON.stringify(await saves(page));
+	for (const leave of [
+		(question: Locator) =>
+			question.getByRole("button", { name: "Cancelar" }).click(),
+		() => page.keyboard.press("Enter"),
+		() => page.keyboard.press("Escape"),
+	]) {
+		const question = await openErase(page);
+		await untilFocusOn(
+			question.getByRole("button", { name: "Cancelar" }),
+			"when the question opens",
+		);
+		await leave(question);
+		await untilCount(question, 0, "the question");
+		await untilFocusOn(menuButton(page), "after the question closes");
+	}
+	expect(
+		JSON.stringify(await saves(page)) === before &&
+			(await tiles(page).count()) === 12,
+		"cancelling should change nothing",
+	);
+
+	const question = await openErase(page);
+	for (const text of [
+		/partidas, terminadas o a medias/,
+		/pistas usadas/,
+		/resultados del calendario y del archivo/,
+		/estadísticas y la racha/,
+		/sección para niños/,
+		/No se puede deshacer/,
+	])
+		await question.getByText(text).waitFor();
+	await heardNow(page);
+	await question.getByRole("button", { name: "Borrar progreso" }).click();
+	await expectHeard(page, ["Progreso borrado"], "after the progress is erased");
+	await untilFocusOn(menuButton(page), "after the progress is erased");
+	await untilCount(tiles(page), 16, "the open board, new again,");
+	await untilCount(tipItems(page), 0, "the tips");
+	await mistakeDots(page, 4).waitFor();
+	expect(
+		(await tutorial(page).count()) === 0,
+		"the tutorial should not come back",
+	);
+	await untilCount(page.getByText("Progreso borrado"), 0, "the notice");
+
+	/** Only the settings, and games without a guess: opening a puzzle saves it. */
+	const expectErased = async (when: string) => {
+		const now = await saves(page);
+		const played = Object.entries(now).filter(
+			([key, value]) =>
+				key === "conexiones:stats" ||
+				(key.startsWith("conexiones:puzzle:") &&
+					(JSON.parse(value).guesses.length > 0 ||
+						JSON.parse(value).tips.length > 0)),
+		);
+		expect(
+			played.length === 0,
+			`nothing played should be saved ${when}, got ${played.map(([key]) => key).join(", ")}`,
+		);
+		for (const [key, value] of Object.entries({
+			...settings,
+			"conexiones:tutorial": "true",
+			"conexiones:tutorial:kids": "true",
+		}))
+			expect(now[key] === value, `${key} should stay ${when}`);
+	};
+	await expectErased("after it is erased");
+
+	// The tabs that were open start again too, and playing on in the one that sleeps saves nothing.
+	await untilCount(tiles(inKids), 16, "the kids board in another tab");
+	await kidsDay("Sin jugar").waitFor();
+	expect(
+		(await tiles(asleep).count()) === 12,
+		"the test needs a tab that has heard nothing",
+	);
+	await solveGroup(asleep, p, green);
+	await untilCount(tiles(asleep), 8, "the tiles left in the sleeping tab");
+	await expectErased("after a move in a tab that had not heard of it");
+	await asleep.evaluate(() => {
+		Object.assign(window, { awake: true });
+		document.dispatchEvent(new Event("visibilitychange", { bubbles: true }));
+	});
+	await untilCount(tiles(asleep), 16, "the board of the tab that wakes up");
+	await asleep.close();
+
+	// And it is a game like any other from there.
+	await solveGroup(inKids, pictures, pictures.groups[0]);
+	await untilCount(tiles(inKids), 12, "the tiles left after a new guess");
+	await inKids.reload();
+	await untilCount(tiles(inKids), 12, "the new game after a reload");
+
+	pages.network = "down";
+	await page.reload();
+	await untilCount(tiles(page), 16, "the board without a network");
+	await page.goto(`${pages.origin}${BASE}/archivo`);
+	await archiveList(page).getByRole("link").first().waitFor();
+	await untilCount(
+		archiveList(page).getByRole("link", { name: /Resuelto|Fallido|En curso/ }),
+		0,
+		"the archive's played puzzles",
+	);
+	await page.goto(`${pages.origin}${BASE}${pathOf(p)}`);
+	await solveAll(page, p);
+	const end = page.getByRole("dialog");
+	// The puzzle is of another day, so it starts no streak.
+	for (const [label, count] of [
+		["Jugados", "1"],
+		["Ganados", "1"],
+		["Racha", "0"],
+		["Mejor racha", "0"],
+	] as const)
+		await end
+			.locator("dl > div", { has: page.getByText(label, { exact: true }) })
+			.getByText(count, { exact: true })
+			.waitFor();
+	await context.close();
+	pages.close();
+	console.log(
+		"✔ `Borrar progreso` asks first, deletes both sections' games and the stats, keeps the settings and the tutorials, and no tab, reload or launch without a network brings anything back",
+	);
+}
+
+/** Everything wrong with how what is open over the page fits the screen: a part of it cut off, hard to tap, or a page that scrolls sideways. */
+function overlayProblems(overlay: Element): string[] {
+	const found: string[] = [];
+	if (document.documentElement.scrollWidth > innerWidth)
+		found.push("the page scrolls sideways");
+	const inside = (el: Element) => {
+		const { left, right } = el.getBoundingClientRect();
+		return left >= 0 && right <= innerWidth;
+	};
+	if (!inside(overlay)) found.push("it leaves the screen");
+	for (const el of overlay.querySelectorAll<HTMLElement>("button, p, li, h2")) {
+		const name = el.textContent;
+		if (el.scrollWidth > el.clientWidth) found.push(`${name} is cut off`);
+		el.scrollIntoView({ block: "nearest" });
+		const { top, bottom, height } = el.getBoundingClientRect();
+		if (top < 0 || bottom > innerHeight) found.push(`${name} is out of reach`);
+		if (el.matches("button") && height < 40)
+			found.push(`${name} is hard to tap`);
+	}
+	return found;
+}
+
+/** The menu and its question fit from 280 px up, with large letters and on a phone's side, in light and dark. */
+async function menuLayoutJourney(browser: Browser) {
+	const { pages, ordinary } = await openKidsSite();
+	const shots: string[] = [];
+	for (const [width, height, text] of [
+		[320, 568, 100],
+		[PHONE.width, PHONE.height, 100],
+		[280, 653, 100],
+		[320, 568, 130],
+		[568, 320, 100],
+	] as const)
+		for (const dark of [false, true]) {
+			const context = await browser.newContext({
+				viewport: { width, height },
+				deviceScaleFactor: 2,
+				reducedMotion: "reduce",
+				colorScheme: dark ? "dark" : "light",
+			});
+			const page = watched(await context.newPage());
+			await page.clock.setFixedTime(noonOf(ORDINARY_DAY));
+			await page.goto(`${pages.origin}${BASE}${pathOf(ordinary.words)}`);
+			await page.getByLabel("Tablero").waitFor();
+			await page.addStyleTag({ content: `html{font-size:${text}%}` });
+			for (const [name, overlay] of [
+				["menu", await openMenu(page)],
+				["erase", undefined],
+			] as const) {
+				const shown = overlay ?? (await openErase(page));
+				if (text === 100 && width < height && width !== 280) {
+					const shot = `${name}-${width}${dark ? "-dark" : ""}.png`;
+					await page.screenshot({ path: join(EVIDENCE_DIR, shot) });
+					shots.push(shot);
+				}
+				const problems = await shown.evaluate(overlayProblems);
+				expect(
+					problems.length === 0,
+					`the ${name} should fit ${width}x${height} with text at ${text}%, got ${problems.join("; ")}`,
+				);
+			}
+			await context.close();
+		}
+	console.log(
+		`✔ the menu and its question fit from 280px up (${shots.length} screenshots, ${EVIDENCE_DIR}/{menu,erase}-*.png)`,
+	);
+}
+
+/** The menu without a mouse, also in Safari's engine: the arrows are its own while it is open, the focus comes back to its button, and every item has the ring. */
+async function keyboardMenuJourney() {
+	const { pages, ordinary } = await openKidsSite();
+	const play = async (newVisitor: Browser["newContext"]) => {
+		const context = await newVisitor({
+			viewport: PHONE,
+			reducedMotion: "reduce",
+		});
+		await context.addInitScript(() => {
+			if (origin !== "null")
+				localStorage.setItem("conexiones:tutorial", "true");
+		});
+		const page = watched(await context.newPage());
+		await page.clock.setFixedTime(noonOf(ORDINARY_DAY - 1));
+		await page.goto(`${pages.origin}${BASE}${pathOf(ordinary.words)}`);
+		await page.getByLabel("Tablero").locator("[data-word]").first().waitFor();
+		await settle(page);
+		const items = menu(page).locator('[role^="menuitem"]');
+		const button = menuButton(page);
+		const expectRing = async (when: string) => {
+			const ring = await ringNow(page);
+			expect(ring === "ours", `the ring should be ours ${when}, got ${ring}`);
+		};
+
+		for (const key of ["Enter", "Space"]) {
+			await button.focus();
+			await page.keyboard.press(key);
+			await untilFocusOn(items.first(), `when ${key} opens the menu`);
+			expect(
+				(await button.getAttribute("aria-expanded")) === "true" &&
+					(await button.getAttribute("aria-haspopup")) === "menu",
+				"the button should say that its menu is open",
+			);
+			await page.keyboard.press("Escape");
+			await untilCount(menu(page), 0, "the menu");
+			await untilFocusOn(button, "after `Escape`");
+			await expectRing("on the menu's button");
+		}
+		await page.keyboard.press("Enter");
+		for (const [key, at] of [
+			["ArrowDown", 1],
+			["ArrowDown", 2],
+			["ArrowUp", 1],
+			["Home", 0],
+			["ArrowUp", 4],
+			["ArrowDown", 0],
+			["End", 4],
+			["ArrowLeft", 4],
+		] as const) {
+			await page.keyboard.press(key);
+			await untilFocusOn(items.nth(at), `after ${key} in the menu`);
+			await expectRing(`after ${key} in the menu`);
+		}
+		for (const key of ["Home", "ArrowDown", "ArrowDown", "Enter"])
+			await page.keyboard.press(key);
+		await lookItem(page, "Oscuro")
+			.and(page.getByRole("menuitemradio", { checked: true }))
+			.waitFor();
+		await untilFocusOn(lookItem(page, "Oscuro"), "after it is chosen");
+		await expectRing("in dark mode");
+		// A click leaves the arrows where it was.
+		await lookItem(page, "Claro").click();
+		await untilFocusOn(lookItem(page, "Claro"), "after a click");
+		await page.keyboard.press("End");
+		await page.keyboard.press("Enter");
+		const question = page.getByRole("alertdialog");
+		await untilFocusOn(
+			question.getByRole("button", { name: "Cancelar" }),
+			"when the question opens",
+		);
+		await expectRing("on `Cancelar`");
+		await page.keyboard.press("ArrowDown");
+		await untilFocusOn(
+			question.getByRole("button", { name: "Cancelar" }),
+			"after an arrow, which is not the board's here",
+		);
+		await page.keyboard.press("Escape");
+		await untilFocusOn(button, "after the question");
+
+		// `Tab` leaves the menu for what comes after its button.
+		await page.keyboard.press("Enter");
+		await untilFocusOn(items.first(), "when the menu opens again");
+		await page.keyboard.press("Shift+Tab");
+		await untilCount(menu(page), 0, "the menu, after `Tab`,");
+		// And the first arrow finds the board, as after the rules.
+		await button.click();
+		await untilFocusOn(items.first(), "when a click opens the menu");
+		await page.keyboard.press("Escape");
+		await untilFocusOn(button, "after the menu closes");
+		await page.keyboard.press("ArrowDown");
+		await untilFocusOn(
+			page.getByLabel("Tablero").locator("[data-word]").first(),
+			"at the first arrow after the menu",
+		);
+		await context.close();
+	};
+	const safari = await openBrowser("webkit");
+	await Promise.all([play(newVisitor), play(visitorsOf(safari))]);
+	const version = safari.version();
+	await safari.close();
+	console.log(
+		`✔ the menu works with the keyboard alone, and the board keeps still under it, also in Safari's engine (WebKit ${version})`,
+	);
+}
+
 interface Screen {
 	name: string;
 	path: string;
@@ -6733,6 +7469,16 @@ async function mainScreens(): Promise<Screen[]> {
 			saved: won(ordinary.words),
 			first: (page) => archiveList(page).getByRole("link").first().waitFor(),
 		},
+		{
+			name: "the menu",
+			...game(ordinary.words, ORDINARY_DAY),
+			first: openMenu,
+		},
+		{
+			name: "the question before the progress is erased",
+			...game(ordinary.pictures, ORDINARY_DAY),
+			first: openErase,
+		},
 		{ name: "a locked puzzle", ...game(ordinary.words, today) },
 		{ name: "an unknown puzzle", path: "/rompecabezas/99999", day: today },
 		{ name: "the kids section", ...game(themed, today), path: "/ninos" },
@@ -6750,6 +7496,11 @@ async function mainScreens(): Promise<Screen[]> {
 			first: (page) => page.getByRole("table").waitFor(),
 		},
 		{ name: "a locked kids puzzle", ...game(locked, today) },
+		{
+			name: "the menu of the kids section",
+			...game(pictures, today),
+			first: openMenu,
+		},
 	];
 }
 
@@ -6817,10 +7568,12 @@ async function focusRingJourney(browser: Browser) {
 				const name = el.getAttribute("aria-label") ?? el.textContent;
 				return {
 					id: `${[...document.querySelectorAll("*")].indexOf(el)} ${name}`,
-					// Not on a dialog and the sound switch, which have the ring inside, nor on the open link to the kids section, which has a line of its own.
+					// Not on a dialog and the round buttons, which have the ring inside, nor on the open link to the kids section, which has a line of its own.
 					bed:
 						boxShadow.includes("0px 0px 0px 6px") ||
-						el.matches('dialog, [role="switch"], .active[href$="/ninos"]'),
+						el.matches(
+							'dialog, [role="switch"], [aria-haspopup="menu"], .active[href$="/ninos"]',
+						),
 					whole:
 						left - out >= 0 &&
 						right + out <= innerWidth &&
