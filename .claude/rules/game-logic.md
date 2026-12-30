@@ -14,8 +14,9 @@ paths:
 
 ## Saves, stats and streaks
 
-- All of it is in the player's localStorage under `conexiones:`: `puzzle:<id>`, `stats`, `resets`, `tutorial`, `tutorial:kids`, `sound`, `appearance`. There is no copy anywhere, and offline an older version of the site can still be running next to a newer one. `/privacidad` tells players what is kept on the device: saving something new changes that page too.
-- A save from an older version loads whole: one without `tips` has used none. One whose 16 words are not the puzzle's, or that is broken, is ignored whole; broken `tips` cost only the tips ([record 2](../../docs/adr/0002-progress-stays-on-the-device.md)).
+- All of it is in the player's localStorage under `conexiones:`: `puzzle:<id>`, `stats`, `resets`, `tutorial`, `tutorial:kids`, `sound`, `appearance`, and copies of what could not be read under `puzzle:aside:`. It is nowhere else, and offline an older version of the site can still be running next to a newer one. `/privacidad` tells players what is kept on the device: saving something new changes that page too.
+- A save from an older version loads whole: one without `tips` has used none. One whose 16 words are not the puzzle's starts the puzzle again ([record 2](../../docs/adr/0002-progress-stays-on-the-device.md)). `liveSaves.ts` has what the published version saved: add to it, never edit it.
+- **Nothing is saved over what cannot be read** (`saves.ts`, the only way to a key): a newer version's save stays as it is, a damaged or odd one is copied first, and its good part goes on. A new field keeps `v` at 1; a new meaning needs a new `v` ([record 27](../../docs/adr/0027-what-cannot-be-read-is-never-saved-over.md)).
 - Only `openProgress` saves progress. Every saved game carries the number of resets, so that nothing from before `Borrar progreso` comes back, not from an open tab either ([record 21](../../docs/adr/0021-erased-progress-is-counted-so-nothing-brings-it-back.md)).
 - A puzzle counts once on a device, in the stats and for the site's counter: a reload, an old result or a second tab adds nothing, and a tab where nothing was guessed never writes over what another one saved.
 - The streak counts days. The first win among the puzzles that the home page shows that day adds one; a loss breaks it only when the day has nothing left to win; a day without puzzles never does. A win after midnight counts for the day that the page still shows. `FIRST_DAY` is day 0 of the saved streaks and never moves.
@@ -34,4 +35,4 @@ paths:
 
 Boards in `fixtures.ts` are shown in pull requests: they are like no real puzzle, also in their ideas. When a new puzzle breaks this, change the board.
 
-Browser tests: `pnpm smoke play`, `days` and `tips`.
+Browser tests: `pnpm smoke play`, `days`, `tips` and `errors`.

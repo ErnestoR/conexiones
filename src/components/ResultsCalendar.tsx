@@ -44,7 +44,8 @@ const PLACES: Record<PuzzleType, string> = {
 	hard: "col-start-2 row-start-2",
 };
 
-const CELL = "h-16 p-0.5";
+/** Its marks and margins do not grow with the letters beyond the room that a phone has for a day. */
+const CELL = "h-16 p-[2px]";
 
 const RESULTS: Result[] = ["won", "lost", "playing", "none", "locked"];
 
@@ -235,12 +236,14 @@ function Day({
 				{theme ? <ThemeMark small theme={theme} /> : null}
 			</span>
 			<span
-				className={`mx-auto grid gap-x-1.5 gap-y-1 ${kids ? "" : "grid-cols-2"}`}
+				className={`mx-auto grid gap-x-[min(--spacing(1.5),1.875vw)] gap-y-1 ${kids ? "" : "grid-cols-2"}`}
 			>
 				{day.map((puzzle) => (
 					<ProgressMark
 						className={
-							kids ? "size-7" : `size-3.5 ${PLACES[puzzleType(puzzle)]}`
+							kids
+								? "size-[min(--spacing(7),8.75vw)]"
+								: `size-[min(--spacing(3.5),4.375vw)] ${PLACES[puzzleType(puzzle)]}`
 						}
 						key={puzzle.id}
 						result={resultOf(puzzle)}
@@ -254,7 +257,8 @@ function Day({
 		"data-date": date,
 		tabIndex: isEntry ? 0 : -1,
 	};
-	const box = "block h-full rounded-lg border px-px py-0.5 min-[380px]:px-0.5";
+	const box =
+		"block h-full rounded-lg border px-px py-0.5 min-[380px]:px-[2px]";
 	// Nothing to open: the focus is on the square itself, not on something in it. The keys make another square of it at midnight, which gets the focus back.
 	if (!open || day.length === 0)
 		return (

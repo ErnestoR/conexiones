@@ -13,7 +13,7 @@ paths:
 
 What each part does, and how to drive it, is in its page in [`verify-conexiones/features/`](../skills/verify-conexiones/features/README.md).
 
-**Every change holds** from 320 px up, with letters at 200 %, in light and dark, with the keyboard alone, with a screen reader and under reduced motion. The page never scrolls sideways, and no word breaks. The top bar, the filters and the buttons under the board are 40 px tall.
+**Every change holds** from 320 px up, with letters at 200 %, in light and dark, with the keyboard alone, with a screen reader and under reduced motion. The page never scrolls sideways, and no word breaks. What takes the taps of a button is at least 40 px tall, also where its box is lower (`after:-inset-y-…`), and so in the top bar, but for the title.
 
 - **Text** is neutral Latin American Spanish with its accents. `pnpm smoke` looks for the fixed texts: search `scripts/smoke.ts` and the feature pages before you change one. The entries are `palabras`; on a pictogram puzzle `pictogramas` or `imágenes`, and in the kids section `dibujos`; a text about no puzzle in particular fits both.
 - **Dark mode** is `dark:`, never `prefers-color-scheme`, because the player can choose it.
@@ -32,6 +32,13 @@ Why: [record 19](../../docs/adr/0019-the-board-is-buttons-and-no-press-drops-the
 - A dialog is a `<dialog>` opened with `openModal`. `Escape` does what its close button does, and the focus goes back to what opened it.
 - What happens is read out once: a guess by the one region in `Game` (`guessHeard`), a tip by its list. Toasts over the page are silent. A live region is there before it has something to say, and inside the dialog when one is open.
 - Add a new screen to `mainScreens` in `scripts/smoke.ts`, for the axe scan and the ring, then try it with the keyboard and look at what is read out: a machine finds only some of the problems.
+
+## When something breaks
+
+What it does: [errors](../skills/verify-conexiones/features/errors.md). Why: [record 28](../../docs/adr/0028-an-error-takes-away-only-its-own-part.md).
+
+- What opens over the page goes in `OverPage`, what nobody would miss in `Part` or `quietly`, so that the board stays. `ErrorPage` uses nothing of the page, the router or the network.
+- Nothing loads again by itself, erases a save or sends an error.
 
 ## Pages
 

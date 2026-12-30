@@ -9,6 +9,7 @@ import { useArchiveKeys } from "~/components/archiveKeys";
 import { DifficultyIndicator } from "~/components/DifficultyIndicator";
 import { PICTOGRAM_CLASS, typeName } from "~/components/difficulty";
 import { ResultsFailed } from "~/components/LoadFailed";
+import { Part } from "~/components/Part";
 import { PictogramIcon } from "~/components/PictogramIcon";
 import { RESULT_NAMES, UNKNOWN_RESULT } from "~/components/ProgressMark";
 import { opens } from "~/components/pageChanges";
@@ -23,6 +24,7 @@ import {
 	TODAY_TINT,
 } from "~/components/theme";
 import { useArchiveScroll } from "~/components/useArchiveScroll";
+import { focusHeading } from "~/components/useHeadingFocus";
 import { type Results, useResults } from "~/components/useResults";
 import { useToday } from "~/components/useToday";
 import { puzzles } from "~/data/puzzles";
@@ -90,7 +92,7 @@ const chip =
 
 function Archive() {
 	return (
-		<main className="mx-auto max-w-lg px-4 py-4">
+		<main className="mx-auto max-w-lg px-[min(--spacing(4),5vw)] py-4">
 			<h1 className="mb-2 text-lg font-bold">Archivo</h1>
 			{/* All of it depends on the date and the games saved on this device. */}
 			<ClientOnly fallback={<SkeletonBlock />}>
@@ -127,28 +129,37 @@ function Months() {
 
 	return (
 		<div {...keys}>
-			<ResultsCalendar
-				month={month}
-				onMonth={(mes) =>
-					navigate({
-						search: (before) => ({ ...before, mes }),
-						replace: true,
-						resetScroll: false,
-						state: { inPlace: true },
-					})
+			<Part
+				instead={
+					<p className="mb-4" role="alert">
+						No pudimos mostrar el calendario. Lo demás sigue funcionando.
+					</p>
 				}
-				progressOf={results.progressOf}
-				puzzles={puzzles}
-				today={today}
-			/>
+				onError={focusHeading}
+			>
+				<ResultsCalendar
+					month={month}
+					onMonth={(mes) =>
+						navigate({
+							search: (before) => ({ ...before, mes }),
+							replace: true,
+							resetScroll: false,
+							state: { inPlace: true },
+						})
+					}
+					progressOf={results.progressOf}
+					puzzles={puzzles}
+					today={today}
+				/>
+			</Part>
 			{/* As tall as the screen, so that a month or a filter with few puzzles does not pull the page from under the player's finger. */}
 			<section aria-labelledby="open-puzzles" className="min-h-dvh" ref={list}>
-				<div className="mb-4 flex items-center justify-between gap-4">
-					<h2 className="font-bold" id="open-puzzles">
+				<div className="mb-4 flex flex-wrap items-center gap-4">
+					<h2 className="flex-1 font-bold" id="open-puzzles">
 						Rompecabezas abiertos
 					</h2>
 					<button
-						className="rounded-full bg-stone-900 px-4 py-2 text-sm font-semibold text-stone-50 hover:bg-stone-700 aria-disabled:cursor-not-allowed aria-disabled:bg-stone-900/40 dark:bg-stone-100 dark:text-stone-900 dark:hover:bg-stone-300 dark:aria-disabled:bg-stone-100/40"
+						className="min-h-10 rounded-full bg-stone-900 px-4 py-2 text-sm font-semibold text-stone-50 hover:bg-stone-700 aria-disabled:cursor-not-allowed aria-disabled:bg-stone-900/40 dark:bg-stone-100 dark:text-stone-900 dark:hover:bg-stone-300 dark:aria-disabled:bg-stone-100/40"
 						{...pressable(filtered.length === 0, random)}
 						type="button"
 					>
@@ -270,9 +281,7 @@ function ArchiveDay({
 								to="/rompecabezas/$id"
 							>
 								<span className="flex flex-wrap items-center gap-2 font-semibold">
-									<span className="whitespace-nowrap">
-										Rompecabezas #{puzzle.id}
-									</span>
+									<span>Rompecabezas #{puzzle.id}</span>
 									<DifficultyIndicator
 										tier={puzzle.difficulty}
 										tiles={puzzle.tiles}

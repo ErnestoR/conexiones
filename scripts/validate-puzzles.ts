@@ -43,5 +43,5 @@ if (issues.length > 0) {
 }
 
 console.log(
-	`✔ ${names.length} puzzle file(s) valid, one of each type a day at most: ${names.join(", ")}`,
+	`✔ ${names.length} puzzle file(s) valid, one of each type a day at most`,
 );

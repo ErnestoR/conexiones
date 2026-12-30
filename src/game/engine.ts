@@ -72,34 +72,58 @@ interface SavedProgress {
 	readonly guesses: readonly (readonly string[])[];
 	readonly tips: readonly Difficulty[];
 }
+type Played = Omit<SavedProgress, "tips">;
 
-/**
- * Whether saved data was played on these 16 words. A replaced puzzle keeps
- * its number, so the save found under that number can be another puzzle's.
- */
-export function savedGameFits(
-	puzzle: Puzzle,
-	saved: Omit<SavedProgress, "tips">,
+const isGuess = (words: readonly string[], guess: readonly string[]) =>
+	guess.length === GROUP_SIZE &&
+	new Set(guess).size === GROUP_SIZE &&
+	guess.every((w) => words.includes(w));
+
+const isWholeOrder = (words: readonly string[], order: readonly string[]) =>
+	order.length === words.length &&
+	new Set(order).size === words.length &&
+	order.every((w) => words.includes(w));
+
+/** Whether all of a save was played on these 16 words. */
+export function isPlayedOn(
+	words: readonly string[],
+	{ order, guesses }: Played,
 ): boolean {
-	const words = new Set(allWords(puzzle));
-	const orderValid =
-		saved.order.length === words.size &&
-		new Set(saved.order).size === words.size &&
-		saved.order.every((w) => words.has(w));
-	const guessesValid = saved.guesses.every(
-		(guess) =>
-			guess.length === GROUP_SIZE &&
-			new Set(guess).size === GROUP_SIZE &&
-			guess.every((w) => words.has(w)),
+	return (
+		isWholeOrder(words, order) &&
+		guesses.every((guess) => isGuess(words, guess))
 	);
-	return orderValid && guessesValid;
 }
 
-/** Rebuilds a game from persisted data, falling back to a fresh game when the data does not fit the puzzle. */
+/**
+ * Whether a save is of this puzzle, so that the game can go on from it. A
+ * replaced puzzle keeps its number, so the save found under that number can be
+ * another puzzle's. One that has lost its order is known by its first guess.
+ */
+export function savedGameFits(puzzle: Puzzle, saved: Played): boolean {
+	const words = allWords(puzzle);
+	const [first] = saved.guesses;
+	return (
+		isWholeOrder(words, saved.order) ||
+		(saved.order.every((w) => words.includes(w)) &&
+			first !== undefined &&
+			isGuess(words, first))
+	);
+}
+
+/** Rebuilds a game from persisted data, up to the first guess that is none on this puzzle, or a fresh one when the data is not this puzzle's. */
 export function restoreGame(puzzle: Puzzle, saved: SavedProgress): GameState {
-	if (!savedGameFits(puzzle, saved)) return createGame(puzzle);
+	const game = createGame(puzzle);
+	if (!savedGameFits(puzzle, saved)) return game;
 	const { order, guesses, tips } = saved;
-	return { puzzle, order, selected: [], guesses, tips };
+	const words = allWords(puzzle);
+	const odd = guesses.findIndex((guess) => !isGuess(words, guess));
+	return {
+		...game,
+		order: isWholeOrder(words, order) ? order : game.order,
+		guesses: odd === -1 ? guesses : guesses.slice(0, odd),
+		tips,
+	};
 }
 
 export function groupOf(puzzle: Puzzle, word: string): Group {
