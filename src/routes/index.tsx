@@ -53,11 +53,11 @@ function Daily() {
 	const ofDay = puzzlesOn(puzzles, date);
 	return (
 		<>
-			{newest !== undefined && newest > date ? (
-				<NewDayNotice onPlay={catchUp}>
-					¡Ya se abrieron los del {dayName(newest)}!
-				</NewDayNotice>
-			) : null}
+			<NewDayNotice onPlay={catchUp}>
+				{newest !== undefined && newest > date
+					? `¡Ya se abrieron los del ${dayName(newest)}!`
+					: null}
+			</NewDayNotice>
 			{/* A number of another day, left in the URL overnight, is ignored. */}
 			<DailyGame
 				asked={ofDay.find(({ id }) => id === numero)}

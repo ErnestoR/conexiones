@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import type { Ref } from "react";
+import { useLayoutEffect, useRef } from "react";
 import {
 	DIFFICULTY_NAMES,
 	type Difficulty,
@@ -14,13 +14,13 @@ import { tipsUsed } from "~/game/tips";
 import { DifficultyIndicator } from "./DifficultyIndicator";
 import { typeName } from "./difficulty";
 import { DIFFICULTY_CLASSES } from "./levels";
+import { openModal } from "./openModal";
 import { PuzzleLink } from "./PuzzleLink";
 import { SoundSwitch } from "./SoundSwitch";
 import { ThemeMark } from "./ThemeMark";
+import { Toast } from "./Toast";
 
 interface EndScreenProps {
-	/** Its heading, which can take the focus. */
-	ref?: Ref<HTMLHeadingElement>;
 	won: boolean;
 	mistakes: number;
 	/** Tips used in the game. */
@@ -39,7 +39,10 @@ interface EndScreenProps {
 	/** The first of the day's puzzles left to finish. */
 	next: Puzzle | undefined;
 	home: boolean;
+	/** What came of sharing. */
+	toast: string | null;
 	onShare: () => void;
+	/** `Ver tablero`, `Escape` or, on Android, the back button. Takes the dialog off the page. */
 	onClose: () => void;
 }
 
@@ -86,7 +89,6 @@ const outline =
 	"flex-1 rounded-full border border-stone-900 px-4 py-2.5 font-semibold text-sm hover:bg-stone-200 dark:border-stone-100 dark:hover:bg-stone-800";
 
 export function EndScreen({
-	ref,
 	won,
 	mistakes,
 	tips,
@@ -97,24 +99,34 @@ export function EndScreen({
 	stats,
 	next,
 	home,
+	toast,
 	onShare,
 	onClose,
 }: EndScreenProps) {
 	const kids = isKids(puzzle);
+	const dialog = useRef<HTMLDialogElement>(null);
+	const heading = useRef<HTMLHeadingElement>(null);
+	useLayoutEffect(() => {
+		if (dialog.current?.open) return;
+		openModal(dialog.current);
+		// Its title, so that it is read from the start and a short phone does not scroll down to a button.
+		heading.current?.focus({ preventScroll: true });
+	}, []);
 	return (
-		<div className="safe-p-4 fixed inset-0 z-50 flex items-end justify-center bg-black/50 sm:items-center">
-			<section
-				aria-labelledby="end-title"
-				aria-modal="true"
-				className="animate-pop relative max-h-[min(92dvh,100%)] w-full max-w-sm overflow-y-auto rounded-2xl bg-stone-50 p-6 text-center shadow-xl motion-reduce:animate-none dark:bg-stone-900"
-				role="dialog"
-			>
+		// The dialog is the shade over the whole page, so that the toast is in it too: what is outside a modal dialog is not read out.
+		<dialog
+			aria-labelledby="end-title"
+			className="safe-p-4 m-0 h-full max-h-none w-full max-w-none items-end justify-center bg-black/50 text-stone-900 backdrop:bg-transparent open:flex sm:items-center dark:text-stone-100"
+			onClose={onClose}
+			ref={dialog}
+		>
+			<div className="animate-pop relative max-h-[min(92dvh,100%)] w-full max-w-sm overflow-y-auto overscroll-contain rounded-2xl bg-stone-50 p-6 text-center shadow-xl motion-reduce:animate-none dark:bg-stone-900">
 				<SoundSwitch className="absolute top-2 right-2" />
 				{/* The padding keeps a long title clear of the switch. */}
 				<h2
 					className="px-6 text-2xl font-black text-balance"
 					id="end-title"
-					ref={ref}
+					ref={heading}
 					tabIndex={-1}
 				>
 					{title(won, mistakes)}
@@ -176,7 +188,12 @@ export function EndScreen({
 						</PuzzleLink>
 					) : null}
 					<div className="flex gap-2">
-						<button className={outline} onClick={onClose} type="button">
+						<button
+							className={outline}
+							// At once: the browser tells of a closed dialog a moment later, when the player can be on another button.
+							onClick={onClose}
+							type="button"
+						>
 							Ver tablero
 						</button>
 						{kids ? (
@@ -200,6 +217,9 @@ export function EndScreen({
 							className={`rounded-lg px-3 py-2 ${DIFFICULTY_CLASSES[group.difficulty]}`}
 							key={group.category}
 						>
+							<p className="sr-only">
+								Grupo {DIFFICULTY_NAMES[group.difficulty]}
+							</p>
 							<p className="text-sm font-bold uppercase">{group.category}</p>
 							{labels ? (
 								<ul className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-xs">
@@ -222,7 +242,8 @@ export function EndScreen({
 						</li>
 					))}
 				</ul>
-			</section>
-		</div>
+			</div>
+			<Toast live message={toast} />
+		</dialog>
 	);
 }

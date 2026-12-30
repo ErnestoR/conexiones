@@ -42,7 +42,6 @@ export const Route = createFileRoute("/rompecabezas/$id")({
 
 function PuzzlePage() {
 	const puzzle = puzzleOf(Route.useLoaderData().id);
-	useHeadingFocus(puzzle?.id);
 	return (
 		<main className="mx-auto max-w-lg px-4 py-4">
 			<ClientOnly fallback={<Skeleton />}>
@@ -54,7 +53,9 @@ function PuzzlePage() {
 
 /** Closed until the puzzle's date begins where the player is, also with the page open. */
 function PuzzleOfItsDay({ puzzle }: { puzzle: Puzzle }) {
-	if (!isOpen(puzzle, useToday())) return <LockedPuzzle puzzle={puzzle} />;
+	const open = isOpen(puzzle, useToday());
+	useHeadingFocus(open);
+	if (!open) return <LockedPuzzle puzzle={puzzle} />;
 	return (
 		<Game
 			heading={`Rompecabezas #${puzzle.id}`}

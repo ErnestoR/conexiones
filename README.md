@@ -33,6 +33,7 @@ La primera vez que entras, una demostración juega sola y lo explica en poco má
 - **Archivo:** un calendario con tus resultados, todos los rompecabezas que ya se abrieron, día por día, y un botón **Aleatorio**. Los de días que no han llegado están bloqueados.
 - **Racha:** cuenta días. Basta con ganar uno de los rompecabezas del día.
 - **Fechas especiales:** en Navidad, Año Nuevo y Día de Reyes los rompecabezas son temáticos y llevan su propio ícono.
+- **Teclado y lector de pantalla:** se juega completo solo con el teclado, y cada ficha, pista y resultado tiene su texto para el lector de pantalla.
 - **Modo oscuro:** sigue al de tu dispositivo, igual que las imágenes de esta página.
 
 <table align="center">
@@ -124,7 +125,7 @@ pnpm check      # tipos, estilo, pruebas y validación de los rompecabezas
 pnpm build      # sitio estático en dist/client; falla si el primer tablero necesita demasiado JavaScript
 pnpm preview    # sirve ese sitio
 
-pnpm exec playwright install chromium-headless-shell   # solo la primera vez
+pnpm exec playwright install chromium-headless-shell webkit   # solo la primera vez
 pnpm smoke      # juega en un navegador el sitio que dejó pnpm build
 ```
 

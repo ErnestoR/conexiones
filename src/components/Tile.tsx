@@ -25,7 +25,7 @@ export function tileClasses(selected: boolean, pictogram: boolean): string {
 		"flex h-16 select-none items-center justify-center rounded-lg px-1 font-bold leading-tight sm:h-20",
 		pictogram ? "" : "@container uppercase",
 		selected
-			? "bg-stone-700 text-stone-50 dark:bg-stone-200 dark:text-stone-900"
+			? "forced-color-adjust-none bg-stone-700 text-stone-50 dark:bg-stone-200 dark:text-stone-900"
 			: "bg-stone-200 text-stone-900 dark:bg-stone-700 dark:text-stone-50",
 	].join(" ");
 }
@@ -144,14 +144,21 @@ export function Tile({
 	return (
 		<button
 			aria-describedby={hinted ? PAIR_TIP_ID : undefined}
+			// Not `disabled`, which would drop the focus while a guess plays out.
+			aria-disabled={disabled || undefined}
 			aria-label={label ?? undefined}
 			aria-pressed={selected}
-			className={`${tileClasses(selected, pictogram)} transition-transform duration-150 active:scale-95 motion-reduce:transition-none motion-reduce:active:scale-100 ${
-				selected ? "" : "hover:bg-stone-300 dark:hover:bg-stone-600"
-			} ${hinted ? "relative z-10" : ""}`}
+			className={`${tileClasses(selected, pictogram)} relative transition-transform duration-150 focus-visible:z-20 motion-reduce:transition-none ${
+				disabled ? "" : "active:scale-95 motion-reduce:active:scale-100"
+			} ${selected ? "" : "hover:bg-stone-300 dark:hover:bg-stone-600"} ${
+				hinted ? "z-10" : ""
+			}`}
 			data-word={word}
-			disabled={disabled}
-			onClick={() => onToggle(word)}
+			onClick={(event) => {
+				// Safari does not focus a button that is clicked, and the arrows go on from there.
+				event.currentTarget.focus({ preventScroll: true });
+				if (!disabled) onToggle(word);
+			}}
 			ref={ref}
 			type="button"
 		>

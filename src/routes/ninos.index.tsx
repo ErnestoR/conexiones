@@ -45,11 +45,11 @@ function KidsDaily() {
 	const more = kidsPuzzles.some((p) => p.date > puzzle.date);
 	return (
 		<>
-			{newest !== undefined && newest > puzzle.date ? (
-				<NewDayNotice onPlay={catchUp}>
-					¡Ya se abrió el del {dayName(newest)}!
-				</NewDayNotice>
-			) : null}
+			<NewDayNotice onPlay={catchUp}>
+				{newest !== undefined && newest > puzzle.date
+					? `¡Ya se abrió el del ${dayName(newest)}!`
+					: null}
+			</NewDayNotice>
 			<Game
 				heading={
 					isToday

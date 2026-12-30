@@ -7,6 +7,7 @@ Select four tiles, press `Enviar`. The four tiles bounce one after another, then
 - Selection cap of four tiles; a tile pops slightly when it becomes selected. `Deseleccionar todo`.
 - `Mezclar` slides the tiles to their new places (FLIP with transforms); the selection and the solved bars stay where they are.
 - `Pista` helps a player who is stuck: see [tips.md](./tips.md).
+- With the keyboard: the arrows, `Space` or `Enter`, and down to `Enviar` ([accessibility.md](./accessibility.md)).
 - Tiles and the four controls are locked from `Enviar` until the result has played out: about 1 s for a wrong guess (bounce plus shake), 1.3 s for a solve, until the dialog opens for the winning solve, and for good after the losing guess (`MOTION` in `src/components/motion.ts`).
 - Loss: the remaining groups collapse one by one, easiest first, with the same slide and merge, and stay in sight for 20 s before the end screen opens by itself ([end-screen.md](./end-screen.md)). No confetti.
 - Every word fits its tile on one line from 320 px up; an entry of several words wraps at its spaces. Short words are 14 px (16 px from 640 px), a long one shrinks to fit (`--ems` on its span is its estimated width in em). Under 390 px a board of words takes 8 px more on each side and its gaps halve; a pictogram board does not.
@@ -29,5 +30,5 @@ The fit is proven by `wordFitJourney`, which opens every playable puzzle, unplay
 - Tiles render uppercase with CSS; accessible names and `allTextContents()` keep the stored case, `innerText` is uppercase.
 - Toasts disappear after 1.8 s; wait for them right after submitting.
 - A wrong guess keeps its tiles selected, so the next guess must start with `Deseleccionar todo` (or tap the tiles off): clicking a selected tile deselects it, and the cap of four silently ignores extra taps, which turns the next `Enviar` into a repeat.
-- Buttons are disabled once the game is over and while a guess plays out; Playwright's auto-wait covers the latter.
+- Buttons and tiles are `aria-disabled` once the game is over and while a guess plays out; Playwright's auto-wait covers the latter.
 - Each `page.clock.pauseAt` target must be later than the fake clock, which keeps the time earlier captures skipped: jump further ahead each time.
