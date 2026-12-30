@@ -12,13 +12,13 @@ Conexiones is a static site. There is no backend: the production build in `dist/
 
 ```sh
 pnpm install
-pnpm exec playwright install chromium-headless-shell   # once per machine
+pnpm exec playwright install chromium-headless-shell webkit   # once per machine; WebKit is for one journey of `a11y`
 pnpm build                                              # builds the pictogram font subset, then writes dist/client, ends with "✔ release <id>: N files to play offline"
 ```
 
 Ready means `dist/client/index.html`, `dist/client/404.html`, `dist/client/sw.js`, `dist/client/release.json`, `dist/client/archivo/index.html` and one `dist/client/rompecabezas/<id>/index.html` per playable puzzle (`dist/client/ninos/<id>/index.html` for a kids one) exist (placeholders 900-999 get no page once a real puzzle exists).
 
-`pnpm smoke` starts its own static server on port 4173 (override with `PORT=...`) that mimics GitHub Pages (`scripts/pages-server.ts`), runs the journeys below, and stops the server. Nothing stays running. `pnpm smoke play`, `loss`, `looks`, `days`, `sound`, `tips`, `kids`, `tutorial` or `offline` runs one part, so the parts can run side by side, each with its own `PORT`; `pnpm smoke --list` prints them as JSON. For manual poking, `pnpm preview` serves the build at http://localhost:4173/conexiones/. Set `VIDEO_DIR=<dir>` to also record a short WebM clip of a solve and a shuffle.
+`pnpm smoke` starts its own static server on port 4173 (override with `PORT=...`) that mimics GitHub Pages (`scripts/pages-server.ts`), runs the journeys below, and stops the server. Nothing stays running. `pnpm smoke play`, `loss`, `looks`, `days`, `sound`, `tips`, `kids`, `tutorial`, `a11y` or `offline` runs one part, so the parts can run side by side, each with its own `PORT`; `pnpm smoke --list` prints them as JSON. For manual poking, `pnpm preview` serves the build at http://localhost:4173/conexiones/. Set `VIDEO_DIR=<dir>` to also record a short WebM clip of a solve and a shuffle.
 
 ## Doctor
 
@@ -48,15 +48,17 @@ Handles that are stable:
 
 - Board: `getByLabel("Tablero")`, tiles are `getByRole("button", { name: "<Word>", exact: true })` inside it. Names are the stored word (`Bolígrafo`), not the uppercase rendering. The selection is `getByRole("button", { pressed: true })`; a wrong guess keeps it (the fourth mistake clears it), so clear it (`Deseleccionar todo`) before the next guess.
 - Controls: `getByRole("button", { name: "Enviar" | "Mezclar" | "Deseleccionar todo" })`.
+- A control or a tile that cannot be pressed has `aria-disabled`, not `disabled` (it would lose the focus). Playwright's auto-wait, `isEnabled()` and `getByRole(..., { disabled: true })` know it; the CSS `:disabled` does not.
+- Keyboard and screen readers: `pnpm smoke a11y`; see [features/accessibility.md](./features/accessibility.md) for the keys, where the focus goes, and how to read what is announced.
 - Tips: `getByRole("button", { name: /^Pista,/ })` (`Pista, quedan 3`, `Pista, queda 1`, `Pista, no quedan`; keep the comma, a word can start with "pista"); the tips in sight are `getByRole("list", { name: "Pistas" }).getByRole("listitem")`; a marked tile holds `[data-tip-mark]`. See [features/tips.md](./features/tips.md).
 - Tutorial: opens by itself over the first puzzle of somebody new, so it hides the board. `pnpm smoke` marks it as seen in every part but `tutorial`; in your own script set `conexiones:tutorial` and `conexiones:tutorial:kids` to `true` in localStorage before the page loads (see [features/tutorial.md](./features/tutorial.md)).
 - Mistakes: `getByLabel("<n> de 4")` on the dots.
-- Toasts: `getByText("¡Casi!")`, `getByText("Ya lo intentaste")`, `getByText("Resultado copiado")`.
+- Toasts: `getByText("¡Casi!", { exact: true })`, `getByText("Ya lo intentaste", { exact: true })`, `getByText("Resultado copiado")`. Exact, because a hidden `status` says the same with more in it (`¡Casi! Errores restantes: 3.`).
 - Solved bars show the group category (`getByText("Para escribir")`); the newest bar is `board.locator("> div").first()` only for the first solve, bars stack in solve order above the tiles.
 - Motion: moves are Web Animations with `id === "flip"`; `page.clock` (installed before navigating) pauses the game's timers while `document.getAnimations()` is paused at a chosen time for a screenshot. Durations come from `src/components/motion.ts`. A context with `reducedMotion: "reduce"` must create no `flip` animation and no `CSSAnimation`.
 - Win: `[data-confetti]` mounts before the dialog; a loss never mounts it.
 - Win sound: `getByRole("switch", { name: "Sonido al ganar" })` in the top bar of every page and, once the game is over, another in the dialog (scope the locator: `getByRole("banner")` or the dialog). The bar is in the built page, so wait for the board before you tap it. No test browser can be heard, so assert on the Web Audio calls (`recordAudio` in `scripts/smoke.ts`); see [features/win-sound.md](./features/win-sound.md).
-- End screen: `getByRole("dialog")`; after a loss it opens by itself only after `LOSS_END_SCREEN_MS`, so press `Ver resultado` or move a fake clock (see [features/end-screen.md](./features/end-screen.md)); the result grid is `getByRole("list", { name: "Intentos" })` with one `Intento n: ...` listitem per guess, the list below shows each group's explanation. The emoji grid exists only in the shared text (clipboard in headless Chromium; grant `clipboard-read` and `clipboard-write` on the context), whose second line is `Dificultad: <tier>`, followed by `Pistas usadas: <n>` when there were any.
+- End screen: `getByRole("dialog")`, a modal `<dialog>` as large as the screen, with the panel as its first child (`> div`), so nothing behind it can be clicked and `Escape` closes it; after a loss it opens by itself only after `LOSS_END_SCREEN_MS`, so press `Ver resultado` or move a fake clock (see [features/end-screen.md](./features/end-screen.md)); the result grid is `getByRole("list", { name: "Intentos" })` with one `Intento n: ...` listitem per guess, the list below shows each group's explanation. The emoji grid exists only in the shared text (clipboard in headless Chromium; grant `clipboard-read` and `clipboard-write` on the context), whose second line is `Dificultad: <tier>`, followed by `Pistas usadas: <n>` when there were any.
 - Tier meter: `getByRole("img", { name: "Dificultad: fácil|media|difícil", exact: true })` next to the puzzle heading, in the dialog, and in each archive row; `data-tier` names the tier, bars carry `data-lit`. On a pictogram puzzle the same `img` is named `Pictogramas` and holds an icon (an inline `svg`) instead of bars, `data-tier` still `medium`.
 - Pictogram puzzles (`tiles: "pictogram"`): tiles are `getByRole("button", { name: labels[glyph], exact: true })` and their text is the glyph; no label text is visible on the board; the solved bar holds the glyphs in an `aria-hidden` span and the names in a `sr-only` one; the header and the dialog print `Pictogramas` beside the icon, and the dialog lists `glyph NAME` pairs; the shared text starts `Conexiones #id · Pictogramas`; the archive row shows the icon alone. The font is proven with `document.fonts.check` and the `FontFace` statuses (see [features/pictograms.md](./features/pictograms.md)).
 - Themes: `getByRole("img", { name: "Tema: <nombre>", exact: true })` beside the meter on the page, in the dialog and in the archive row of a puzzle with a `theme`; `data-theme` holds the id (see [features/themes.md](./features/themes.md)).
@@ -77,6 +79,31 @@ Add a journey by extending `scripts/smoke.ts`; keep each step asserting on what 
 - Screenshots land in `EVIDENCE_DIR` (default `.context/tmp`): `solve-flight.png` (tiles halfway to the first row), `wrong-shake.png` (kept selection, shake, dot popping out), `smoke.png` (mid-game), `win-confetti.png`, `end-screen.png`, `archive-filter.png` (a filter chip active: `Pictogramas` when a pictogram puzzle exists), and `header-<tier>.png` plus `header-<tier>-dark.png` for each tier that has a puzzle, and `pictogram-board.png`, `pictogram-solved.png`, `pictogram-end.png` with `-dark` twins when a pictogram puzzle exists, `locked.png`, `archive-themes.png` and `theme-<id>.png` with `-dark` twins when a themed puzzle exists, `install-help.png` and `safe-area-end.png` (an invented puzzle, safe to share), `kids-<today|pictures|end|days>-<320|390>.png` with `-dark` twins (invented puzzles, safe to share), plus `tips-320-light.png` and `tips-320-dark.png` (three tips on the narrowest phone; they show a real group), `sound-switch-320.png` (only the top bar, safe to share) and `win-sound.wav`, the sound as the build renders it. With `VIDEO_DIR` set, a WebM clip of a solve and a shuffle is written to that directory under a Playwright-generated name; the script prints the path. For a report, copy what you need to `.context/` and embed it.
 - Persistence is proven by reloading and re-asserting, not by reading localStorage directly. The result grid is proven from the dialog's row labels and the shared text from the clipboard after `Compartir`.
 - Standards: exercise the real player path (click tiles, press Enviar); capture the action and the resulting state; never pass by weakening an assertion.
+
+## Screenshots in the pull request
+
+A pull request that changes what players see shows it in its description, under `## What changed`: before and after where that helps, light and dark if they differ.
+
+- **Only invented puzzles.** The repo is public and the owner plays the real ones. `pnpm smoke kids` leaves a site in `dist/kids-<PORT>/dist/client` whose last two ordinary puzzles, one of words and one of pictures, and all kids puzzles are invented; the others in it are real. For the "before", build `main` with the same invented files in its `puzzles/`.
+- **Look at each image before you upload it.** It is public from then on and cannot really be taken back. No folders of this Mac, names or email addresses in an image, its file name or its alt text.
+- Small files: a phone's 390 px, cut to what changed. The alt text says what is to be seen.
+
+`gh` uploads them (`--attach`, in 2.106 and later), so no image goes into the repo. Write the description in `body.md`, beside the images, with Markdown links, in a table if there is a before and an after:
+
+```md
+|       | Before                                            | After                                               |
+| ----- | ------------------------------------------------- | --------------------------------------------------- |
+| Light | ![A thin line around the tile](./ring-before.png) | ![A thicker ring around the tile](./ring-after.png) |
+```
+
+In that folder, the first command uploads the files and puts their addresses in the links; the second makes them 300 px wide:
+
+```sh
+gh pr edit <number> --body-file body.md --attach ./ring-before.png --attach ./ring-after.png
+gh pr view <number> --json body -q .body | perl -pe 's/!\[(.*?)\]\((\S+?)\)/<img width="300" alt="$1" src="$2">/g' | gh pr edit <number> --body-file -
+```
+
+`gh` does not see an `<img>` in `body.md`: it leaves that one broken and adds the image at the end. Then open the pull request's page and see that every image loads.
 
 ## In CI
 

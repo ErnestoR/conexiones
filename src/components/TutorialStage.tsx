@@ -68,7 +68,7 @@ function Fit({ children }: { children: ReactNode }) {
 }
 
 /** In a small room the tiles and the bars are lower, so that the words in them can be larger. */
-const LOW_TILES = "short:[&_.h-16]:h-11";
+const LOW_TILES = "short:[&_.h-16]:h-11 short:[&_.min-h-16]:min-h-11";
 
 /** The board that plays by itself, with the game's own pieces. */
 function DemoBoard({

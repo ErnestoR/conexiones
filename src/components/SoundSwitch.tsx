@@ -9,10 +9,11 @@ export const SOUND_CLASS =
 export function SoundSwitch({ className }: { className: string }) {
 	const on = useSoundOn();
 	return (
+		// The focus ring is inside its circle: on a phone there is no room around it.
 		<button
 			aria-checked={on ?? true}
 			aria-label={NAME}
-			className={`flex size-11 shrink-0 items-center justify-center rounded-full ${SOUND_CLASS} ${className}`}
+			className={`flex size-11 shrink-0 items-center justify-center rounded-full focus-visible:shadow-none focus-visible:-outline-offset-4 ${SOUND_CLASS} ${className}`}
 			onClick={toggleSound}
 			role="switch"
 			title={NAME}

@@ -1,4 +1,4 @@
-import type { Group } from "~/data/schema";
+import { DIFFICULTY_NAMES, type Group } from "~/data/schema";
 import { DIFFICULTY_CLASSES } from "./levels";
 
 interface SolvedGroupProps {
@@ -16,10 +16,12 @@ export function SolvedGroup({
 }: SolvedGroupProps) {
 	return (
 		<div
-			className={`flex h-16 flex-col items-center justify-center rounded-lg px-3 text-center sm:h-20 ${DIFFICULTY_CLASSES[group.difficulty]} ${
+			className={`flex min-h-16 flex-col items-center justify-center rounded-lg px-3 text-center sm:min-h-20 ${DIFFICULTY_CLASSES[group.difficulty]} ${
 				entering ? "animate-grow motion-reduce:animate-none" : ""
 			}`}
 		>
+			{/* The bar says it with its color. */}
+			<p className="sr-only">Grupo {DIFFICULTY_NAMES[group.difficulty]}</p>
 			<p className="text-sm leading-[1.2] font-bold uppercase sm:text-base">
 				{group.category}
 			</p>

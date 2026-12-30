@@ -49,10 +49,46 @@
 	}
 }
 
-/* While the tutorial is open, a finger or a wheel over it does not scroll the page behind. */
 @layer base {
+	/* Where the keyboard is; a mouse or a finger never sees it. The ring lies on a shadow in the page's color, 2px wider inside and 1px outside, so that is all it touches, whatever is next to it. */
+	:focus-visible {
+		z-index: 1;
+		outline: 3px solid var(--focus);
+		outline-offset: 2px;
+		box-shadow: 0 0 0 6px var(--color-stone-50);
+		@variant dark {
+			box-shadow: 0 0 0 6px var(--color-stone-900);
+		}
+		/* The system's own color, also where ours are kept. */
+		@media (forced-colors: active) {
+			outline-color: Highlight;
+			box-shadow: none;
+		}
+		scroll-margin-block: calc(0.75rem + env(safe-area-inset-top))
+			calc(0.75rem + env(safe-area-inset-bottom));
+	}
+	/* A heading is always on the page's color, and close to the line below. The page gives it the focus also after a tap: `useLastInput`. */
+	:is(h1, h2):focus-visible {
+		z-index: auto;
+		border-radius: 0.25rem;
+		outline-offset: 1px;
+		box-shadow: none;
+		html:not([data-by-key]) & {
+			outline: none;
+		}
+	}
+	/* The rules are a stop too, to scroll them. Inside the edge, because on a phone there is nothing outside it. */
+	dialog:focus-visible {
+		outline-offset: -5px;
+	}
+	/* In the colors of the ring, not the browser's blue. The purple is deeper, to show on a purple bar too. */
+	::selection {
+		@apply bg-sky-700 text-stone-50 dark:bg-fuchsia-700;
+	}
+	/* While a dialog is open, a finger or a wheel over it does not scroll the page behind. */
 	html:has(dialog:modal) {
 		overflow: hidden;
+		padding-right: var(--scrollbar);
 	}
 }
 
