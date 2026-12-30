@@ -27,6 +27,7 @@ Tap the three lines at the top right.
 - Mode of the device: `page.emulateMedia({ colorScheme })` while the page is open.
 - Another tab: a second page of the same context. Only the page in front draws, so `bringToFront()` before `expectLook`.
 - A tab that has not heard of the reset: `eraseJourney` stops its `storage`, `visibilitychange` and `pageshow` events, plays on in it, and expects that nothing is saved.
+- Results after a reset: `eraseResultsJourney` erases in the archive, with `Días` open in another tab, while the month's puzzles are there, on their way and lost. Whoever shows results reads them with `useResults`, which knows of the reset.
 
 ## Gotchas
 

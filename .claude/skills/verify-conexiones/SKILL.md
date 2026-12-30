@@ -12,13 +12,13 @@ Conexiones is a static site. There is no backend: the production build in `dist/
 
 ```sh
 pnpm install
-pnpm exec playwright install chromium-headless-shell webkit   # once per machine; WebKit is for two journeys of `a11y`
+pnpm exec playwright install chromium-headless-shell webkit   # once per machine; WebKit is for two journeys of `a11y` and one of `months`
 pnpm build                                              # builds the pictogram font subset, then writes dist/client, ends with "✔ release <id>: N files to play offline" and what the first board needs
 ```
 
 Ready means `dist/client/index.html`, `dist/client/404.html`, `dist/client/sw.js`, `dist/client/release.json`, `dist/client/archivo/index.html` and one `dist/client/rompecabezas/<id>/index.html` per playable puzzle (`dist/client/ninos/<id>/index.html` for a kids one) exist (placeholders 900-999 get no page once a real puzzle exists).
 
-`pnpm smoke` starts its own static server on port 4173 (override with `PORT=...`) that mimics GitHub Pages (`scripts/pages-server.ts`), runs the journeys below, and stops the server. Nothing stays running. `pnpm smoke play`, `loss`, `looks`, `days`, `kids`, `menu`, `sound`, `tips`, `tutorial`, `a11y`, `metrics` or `offline` runs one part, so the parts can run side by side, each with its own `PORT`; `pnpm smoke --list` prints them as JSON. For manual poking, `pnpm preview` serves the build at http://localhost:4173/conexiones/. Set `VIDEO_DIR=<dir>` to also record a short WebM clip of a solve and a shuffle.
+`pnpm smoke` starts its own static server on port 4173 (override with `PORT=...`) that mimics GitHub Pages (`scripts/pages-server.ts`), runs the journeys below, and stops the server. Nothing stays running. `pnpm smoke play`, `loss`, `looks`, `days`, `months`, `kids`, `menu`, `sound`, `tips`, `tutorial`, `a11y`, `metrics` or `offline` runs one part, so the parts can run side by side, each with its own `PORT`; `pnpm smoke --list` prints them as JSON. For manual poking, `pnpm preview` serves the build at http://localhost:4173/conexiones/. Set `VIDEO_DIR=<dir>` to also record a short WebM clip of a solve and a shuffle.
 
 ## Doctor
 
@@ -123,11 +123,11 @@ gh pr view <number> --json body -q .body | perl -pe 's/!\[(.*?)\]\((\S+?)\)/<img
 ## Helpers
 
 - `scripts/smoke.ts` (run with `pnpm smoke`): server + journeys + screenshots, plus an optional clip.
-- `scripts/silent-browser.ts`: `openBrowser` opens Chromium or WebKit so that nobody hears it, and the page notices nothing. Chromium does not find the site's counter either.
+- `scripts/silent-browser.ts`: `openBrowser` opens Chromium or WebKit so that nobody hears it, and the page notices nothing. Chromium does not find the site's counter either. With `profile: <folder>` it returns a context that keeps what it stores there, as a phone does.
 - `scripts/spoilers.ts`: replaces puzzle texts by their place in what the smoke test logs about a failure.
 - `scripts/pages-server.ts`: a local GitHub Pages that can go down, get stuck or deploy another build.
 - `scripts/validate-puzzles.ts` (run with `pnpm validate:puzzles`): data rules for `puzzles/*.json` (`src/data/puzzleFile.ts`, the same ones the generator holds its candidates to), and one puzzle of each type a day.
-- `scripts/first-board.ts` (last step of `pnpm build`, or `node scripts/first-board.ts` on the build that is there): how much JavaScript the home page needs before its board, against its limits.
+- `scripts/first-board.ts` (last step of `pnpm build`, or `node scripts/first-board.ts` on the build that is there): what a page needs before its first board, code, month and index, against its limits, and that no code comes after it.
 - `scripts/schedule-puzzles.ts` (run with `pnpm schedule:puzzles`): prints every day's puzzles and what is missing; writes dates only when asked to (`--write`, or `37=2026-12-26`).
 
 See [features/README.md](./features/README.md) for the feature map.

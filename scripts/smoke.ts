@@ -7,7 +7,15 @@
 // record a short clip of a solve and a shuffle as WebM.
 import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
-import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import {
+	cp,
+	mkdir,
+	readdir,
+	readFile,
+	rename,
+	rm,
+	writeFile,
+} from "node:fs/promises";
 import { delimiter, join } from "node:path";
 import axe from "axe-core";
 import type { Browser, BrowserContext, Locator, Page } from "playwright";
@@ -66,6 +74,10 @@ const EVIDENCE_DIR =
 	process.env.EVIDENCE_DIR ??
 	join(import.meta.dirname, "..", ".context", "tmp");
 const VIDEO_DIR = process.env.VIDEO_DIR;
+/** What a page says without its month's file. */
+const LOST_TITLE = "No pudimos cargar el rompecabezas";
+const LOST_ADVICE =
+	"Revisa tu conexión a internet e inténtalo de nuevo. Lo que ya jugaste sigue guardado.";
 const PHONE = { width: 390, height: 844 };
 /** Phones on which a lost board, its groups and `Ver resultado`, has to be in view whole: some with the browser's bars open. */
 const LOSS_SCREENS = [
@@ -178,6 +190,7 @@ const allPuzzles: Puzzle[] = await Promise.all(
 const everyPlayable = playablePuzzles(allPuzzles);
 /** The ordinary puzzles: the ones of the home page and the archive. */
 const playable = everyPlayable.filter((p) => !isKids(p));
+const kidsPuzzles = everyPlayable.filter(isKids);
 /** Where each puzzle opens. */
 const pathOf = (p: Puzzle) =>
 	`/${isKids(p) ? "ninos" : "rompecabezas"}/${p.id}`;
@@ -475,6 +488,13 @@ const PARTS = {
 		resumedAppJourney,
 		replacedPuzzleJourney,
 	],
+	months: [
+		ownMonthJourney,
+		monthLostJourney,
+		monthRemovedJourney,
+		monthEndJourney,
+		slowMonthJourney,
+	],
 	kids: [
 		kidsPlayJourney,
 		kidsEveryDayJourney,
@@ -489,6 +509,7 @@ const PARTS = {
 		appearanceFirstPaintJourney,
 		appearanceJourney,
 		eraseJourney,
+		eraseResultsJourney,
 		eraseTwiceJourney,
 		menuOverEndJourney,
 		menuLayoutJourney,
@@ -1771,8 +1792,11 @@ async function pictogramJourney(
 	);
 	expect(
 		glyph.drawn &&
-			glyph.faces.length > 0 &&
-			glyph.faces.every((status) => status === "loaded"),
+			glyph.faces.includes("loaded") &&
+			// The pictures of later months are in files that this page has no use for.
+			glyph.faces.every(
+				(status) => status === "loaded" || status === "unloaded",
+			),
 		`the pictogram font should be loaded, got ${JSON.stringify(glyph.faces)}`,
 	);
 	expect(glyph.size >= 28, `glyphs should be large, got ${glyph.size}px`);
@@ -2153,6 +2177,14 @@ async function dailyPuzzlesJourney(browser: Browser) {
 	);
 }
 
+/** A built page without its puzzle's number and the files of its month: what is in the puzzle, and the pictures so far. */
+function shapeOf(html: string): string {
+	return html
+		.replace(/<link rel="preload" as="font"[^>]*>/g, "")
+		.replace(/(puzzles|kids)-\d{4}-\d{2}-[\w-]+\.json/g, "month")
+		.replace(/\d+/g, "0");
+}
+
 /** A puzzle whose day has not come opens from nowhere, and its built page says nothing about it. */
 async function lockedJourney(browser: Browser) {
 	const context = await browser.newContext({ viewport: PHONE });
@@ -2175,19 +2207,19 @@ async function lockedJourney(browser: Browser) {
 	await page.goto(`${ORIGIN}${BASE}/?numero=${locked[0]?.id}`);
 	await dailyHeading(page, todayId(lastDay - 1)).waitFor();
 
-	// The number, and whether the tiles are pictograms, are all that a built page tells.
+	// The number, the month, and whether the tiles are pictograms, are all that a built page tells.
 	const shapes = new Map<string, number>();
 	for (const p of everyPlayable) {
 		const response = await context.request.get(`${ORIGIN}${BASE}${pathOf(p)}`);
 		expect(response.ok(), `#${p.id} should have a page of its own`);
-		const shape = (await response.text()).replace(/\d+/g, "0");
+		const shape = shapeOf(await response.text());
 		shapes.set(`${isKids(p)} ${p.tiles} ${shape}`, p.id);
 	}
 	const kinds = new Set(everyPlayable.map((p) => `${isKids(p)} ${p.tiles}`))
 		.size;
 	expect(
 		shapes.size === kinds,
-		`the built pages should differ in nothing but the number, got ${shapes.size} kinds: #${[...shapes.values()].join(", #")}`,
+		`the built pages should differ in nothing but the number and the month, got ${shapes.size} kinds: #${[...shapes.values()].join(", #")}`,
 	);
 	console.log(
 		`✔ a locked puzzle opens from no link, and no built page gives its puzzle away (${shot})`,
@@ -4408,6 +4440,7 @@ async function offlineJourney(browser: Browser) {
 	const page = await open("/");
 	await dailyHeading(page, todayId(nextDay)).waitFor();
 	const tiles = page.getByLabel("Tablero").getByRole("button");
+	const start = Date.now();
 	for (const p of everyPlayable) {
 		if (!isOpen(p, nextDay)) continue;
 		await page.goto(`${pages.origin}${BASE}${pathOf(p)}`);
@@ -4426,6 +4459,12 @@ async function offlineJourney(browser: Browser) {
 			`#${p.id} should have its drawings offline`,
 		);
 	}
+	// About 0.1 s each. A placeholder that is held for a moment, although the file is on the device, takes 0.8.
+	const seconds = (Date.now() - start) / 1000 / everyPlayable.length;
+	expect(
+		seconds < 0.6,
+		`a puzzle should open at once offline, took ${seconds.toFixed(2)} s`,
+	);
 	const linked = await page.evaluate(() =>
 		Promise.all(
 			[
@@ -4440,7 +4479,7 @@ async function offlineJourney(browser: Browser) {
 		"everything a page links to should be on the device: Safari waits for it",
 	);
 	console.log(
-		`✔ all ${everyPlayable.length} puzzles open offline after one visit`,
+		`✔ all ${everyPlayable.length} puzzles open offline after one visit, in ${seconds.toFixed(2)} s each`,
 	);
 
 	for (const p of [puzzle, ...(pictogram ? [pictogram] : [])]) {
@@ -4574,9 +4613,23 @@ async function deployJourney(browser: Browser) {
  * An update that stops halfway, because the network goes away with some of its
  * files on the device, changes nothing: the old release goes on being played,
  * whole. The next launch with a network fetches the rest, and only the rest.
+ * One more puzzle changes two files, the scripts' and its month's, so either
+ * can be the one that is missing.
  */
 async function halfUpdateJourney(browser: Browser) {
 	const next = await buildDeploy("next");
+	for (const missing of ["index", `puzzles-${monthOf(next.puzzle.date)}`])
+		await stopUpdate(browser, next, missing);
+	console.log(
+		"✔ an update that stops halfway changes nothing, and the next launch ends it",
+	);
+}
+
+async function stopUpdate(
+	browser: Browser,
+	next: Awaited<ReturnType<typeof buildDeploy>>,
+	missing: string,
+) {
 	const { pages, context, open } = await phoneOn(browser, ROOT);
 	const first = await open(`/rompecabezas/${puzzle.id}`);
 	await untilOffline(first);
@@ -4589,14 +4642,14 @@ async function halfUpdateJourney(browser: Browser) {
 		pages.log
 			.map(({ file }) => file)
 			.filter((file) => file.startsWith(HASHED_FOLDER));
-	pages.sticks = (file) =>
-		file.startsWith(HASHED_FOLDER) && arrived().length >= 4;
+	pages.sticks = (file) => file.startsWith(`${HASHED_FOLDER}${missing}-`);
 	pages.network = "stuck";
 	const old = await open(`/rompecabezas/${puzzle.id}`);
 	const tiles = old.getByLabel("Tablero").getByRole("button");
 	await untilCount(tiles, 12, "the saved game, on the old release");
+	for (let i = 0; i < 100 && arrived().length === 0; i++) await sleep(50);
 	const half = arrived();
-	expect(half.length >= 4, `some files should have arrived, got ${half}`);
+	expect(half.length > 0, `all but ${missing} should have arrived`);
 	await old.close();
 	pages.network = "down";
 	const played = new Set<string>();
@@ -4627,9 +4680,6 @@ async function halfUpdateJourney(browser: Browser) {
 	expect(
 		rest.length > 0 && !rest.some((file) => half.includes(file)),
 		`only the rest should be fetched, got ${half} and then ${rest}`,
-	);
-	console.log(
-		"✔ an update that stops halfway changes nothing, and the next launch ends it",
 	);
 	await context.close();
 	pages.close();
@@ -4830,6 +4880,584 @@ async function retireJourney(browser: Browser) {
 	console.log("✔ the service worker can be retired");
 	await context.close();
 	pages.close();
+}
+
+/** The puzzle files that a page has asked for, in order and as often as it did: `puzzles-2026-12`. */
+function askedMonths(pages: PagesServer): string[] {
+	return pages.log.flatMap(
+		({ file }) => file.match(/\/((?:puzzles|kids)-\d{4}-\d{2})-/)?.[1] ?? [],
+	);
+}
+
+function monthFileOf(p: Puzzle): string {
+	return `${isKids(p) ? "kids" : "puzzles"}-${monthOf(p.date)}`;
+}
+
+/** The last day of a month that has puzzles, and so has the day after it; for both sections. */
+function monthEnd(): number | undefined {
+	const date = dates.find((d) => {
+		const next = dateOf(dayOf(d) + 1);
+		return (
+			monthOf(next) !== monthOf(d) &&
+			dates.includes(next) &&
+			[d, next].every((date) => kidsPuzzles.some((p) => p.date === date))
+		);
+	});
+	return date ? dayOf(date) : undefined;
+}
+
+/** A phone without offline play, on a server of its own, at some time of some day. */
+async function visitorOn(
+	browser: Browser,
+	at: Date,
+	{
+		site = ROOT,
+		saved = [] as [string, string][],
+		dark = false,
+		runs = false,
+	} = {},
+) {
+	const pages = await servePages(site, 0);
+	const context = await browser.newContext({
+		viewport: PHONE,
+		deviceScaleFactor: 2,
+		reducedMotion: "reduce",
+		colorScheme: dark ? "dark" : "light",
+	});
+	await context.addInitScript(recordHeard);
+	await context.addInitScript((entries) => {
+		for (const [key, value] of entries)
+			if (!localStorage.getItem(key)) localStorage.setItem(key, value);
+	}, saved);
+	const page = watched(await context.newPage());
+	if (runs) await page.clock.install({ time: at });
+	else await page.clock.setFixedTime(at);
+	return {
+		pages,
+		page,
+		open: (path: string) => page.goto(`${pages.origin}${BASE}${path}`),
+		close: async () => {
+			await context.close();
+			pages.close();
+		},
+	};
+}
+
+/** A page asks for the puzzles of its own month, once and before its scripts are here, and for no other's. WebKit asks a second time for what a preload link has brought. */
+async function ownMonthJourney(browser: Browser) {
+	const [first, last] = [playable, kidsPuzzles].map((all) => {
+		const byDate = [...all].sort((a, b) => a.date.localeCompare(b.date));
+		return [byDate[0], byDate.at(-1)] as [Puzzle, Puzzle];
+	}) as [[Puzzle, Puzzle], [Puzzle, Puzzle]];
+	const today = dayOf(`${monthOf(last[1].date)}-15`);
+	const of = ([, p]: [Puzzle, Puzzle]) => monthFileOf(p);
+	const visits: { path: string; file: string; built?: boolean }[] = [
+		{ path: "/", file: of(first), built: true },
+		{ path: "/archivo", file: of(first), built: true },
+		{ path: "/ninos", file: of(last), built: true },
+		{ path: "/ninos/dias", file: of(last), built: true },
+		// An older one, one that is still locked, and one from the page built for no URL in particular.
+		...[...first, ...last].map((p) => ({
+			path: pathOf(p),
+			file: monthFileOf(p),
+			built: true,
+		})),
+		{ path: `${pathOf(first[0])}?spa`, file: monthFileOf(first[0]) },
+	];
+	const visit = async (
+		browser: Browser,
+		late: RegExp,
+		{ path, file, built }: (typeof visits)[number],
+	) => {
+		const { pages, page, open, close } = await visitorOn(
+			browser,
+			noonOf(today),
+		);
+		if (built) {
+			pages.sticks = (file) => late.test(file);
+			pages.network = "stuck";
+			await page.goto(`${pages.origin}${BASE}${path}`, {
+				waitUntil: "commit",
+			});
+			for (let i = 0; i < 100 && askedMonths(pages).length === 0; i++)
+				await sleep(50);
+			expect(
+				askedMonths(pages).join() === file,
+				`${path} should ask for ${file} before its scripts, got ${askedMonths(pages)}`,
+			);
+			pages.network = "up";
+		} else await open(path);
+		await page
+			.locator("main")
+			.getByRole("heading", { level: 1 })
+			.and(page.locator(":not(.sr-only)"))
+			.waitFor();
+		await sleep(500);
+		expect(
+			askedMonths(pages).join() === file,
+			`${path} should ask for ${file} and nothing else, got ${askedMonths(pages)}`,
+		);
+		await close();
+	};
+	/** `late` are the files that a page does not wait for before it asks. */
+	const visitAll = async (browser: Browser, late: RegExp) => {
+		const queue = [...visits];
+		await Promise.all(
+			Array.from({ length: 4 }, async () => {
+				for (let at = queue.shift(); at; at = queue.shift())
+					await visit(browser, late, at);
+			}),
+		);
+	};
+	await visitAll(browser, /\.(js|css)$/);
+	const safari = await openBrowser("webkit");
+	safari.newContext = visitorsOf(safari);
+	// There even an async script waits for the stylesheet. Without that the board was no sooner.
+	await visitAll(safari, /\.js$/);
+	const version = safari.version();
+	await safari.close();
+
+	// The page about privacy has no puzzles: it asks for none, and is whole when none can come.
+	const { page, open, close } = await visitorOn(browser, noonOf(today));
+	const asked: string[] = [];
+	await page.route(/\/(puzzles|kids)-[^/]*\.json$/, (route) => {
+		asked.push(route.request().url());
+		return route.abort();
+	});
+	await open("/privacidad");
+	await countSwitch(page).waitFor();
+	await expectSwitch(page, true, "without any puzzles");
+	await countSwitch(page).click();
+	await expectSwitch(page, false, "after a tap, without any puzzles");
+	await sleep(500);
+	expect(
+		asked.length === 0 && (await page.getByText(LOST_TITLE).count()) === 0,
+		`the page about privacy should ask for no puzzles, got ${asked}`,
+	);
+	// The same count sees the home page ask.
+	await open("/");
+	await page.getByText(LOST_TITLE).first().waitFor();
+	expect(asked.length > 0, "the test should see a page ask for its month");
+	await close();
+	console.log(
+		`✔ ${visits.length} pages ask for the puzzles of their own month, once, before their scripts are here, and for no others, also in Safari's engine (WebKit ${version}), and the page about privacy for none`,
+	);
+}
+
+/** Without its month's file a page says so, in words and aloud, and never shows an empty board. `Reintentar` brings the game back, with everything saved. */
+async function monthLostJourney(browser: Browser) {
+	const kids = kidsPuzzles[0] as Puzzle;
+	const visits: [path: string, p: Puzzle][] = [
+		["/", puzzlesFor(lastDay)[0] as Puzzle],
+		[pathOf(puzzle), puzzle],
+		[pathOf(kids), kids],
+	];
+	const shots: string[] = [];
+	const visit = async ([path, p]: [string, Puzzle], i: number) => {
+		const dark = i === 1;
+		const { page, open, close } = await visitorOn(browser, noonOf(lastDay), {
+			saved: savedGame(p, "playing"),
+			dark,
+		});
+		const months = /\/(puzzles|kids)-[^/]*\.json$/;
+		await page.route(months, (route) => route.abort());
+		const loads = countLoads(page);
+		await open(path);
+		const heading = page.getByRole("heading", { level: 1 });
+		await heading.getByText(LOST_TITLE).waitFor();
+		await expectHeard(page, [LOST_TITLE + LOST_ADVICE], `without ${path}`);
+		expect(
+			(await page.getByLabel("Tablero").count()) === 0 &&
+				(await page.locator("[data-word]").count()) === 0,
+			"there should be no board without its words",
+		);
+		const shot = join(EVIDENCE_DIR, `month-lost${dark ? "-dark" : ""}.png`);
+		if (i < 2) {
+			await page.screenshot({
+				path: shot,
+				clip: { x: 0, y: 0, width: PHONE.width, height: 420 },
+			});
+			shots.push(shot);
+		}
+
+		const again = page.getByRole("button", { name: "Reintentar" });
+		for (
+			let i = 0;
+			i < 12 && !(await again.evaluate((el) => el === document.activeElement));
+			i++
+		)
+			await page.keyboard.press("Tab");
+		await untilFocusOn(again, "after a few Tabs");
+		expect((await ringNow(page)) === "ours", "the button should have the ring");
+		await page.keyboard.press("Enter");
+		await expectHeard(
+			page,
+			[`${LOST_TITLE}Todavía no se puede. ${LOST_ADVICE}`],
+			"when it fails again",
+		);
+		await untilFocusOn(again, "when it fails again");
+		expect(loads.count === 1, `nothing newer, no reload, got ${loads.count}`);
+
+		await page.unroute(months);
+		await page.keyboard.press("Enter");
+		await untilCount(
+			page.getByLabel("Tablero").getByRole("button"),
+			16,
+			"the board, once its month is here",
+		);
+		await untilFocusOn(heading, "on the puzzle that arrived");
+		await mistakeDots(page, 3).waitFor();
+		await close();
+	};
+	await Promise.all(visits.map(visit));
+	console.log(
+		`✔ a page without its month says so, and Reintentar brings the saved game (${shots.sort().join(", ")})`,
+	);
+}
+
+/** The same site with other names for the scripts and for a month, as an earlier deploy had them. */
+async function earlierSite(month: string): Promise<string> {
+	const site = join(ROOT, "..", `earlier-${PORT}`);
+	await rm(site, { recursive: true, force: true });
+	await cp(ROOT, site, { recursive: true });
+	const assets = await readdir(join(site, HASHED_FOLDER));
+	const renamed = assets
+		.filter((name) => name.startsWith("index-") || name.startsWith(month))
+		.map((name): [string, string] => [
+			name,
+			name.replace(/-[\w-]{8}\.(\w+)$/, "-earlier0.$1"),
+		]);
+	expect(renamed.length === 2, `two files to rename, got ${renamed}`);
+	for (const [from, to] of renamed)
+		await rename(
+			join(site, HASHED_FOLDER, from),
+			join(site, HASHED_FOLDER, to),
+		);
+	for (const name of await readdir(site, { recursive: true })) {
+		if (!/\.(html|js|json)$/.test(name)) continue;
+		const text = await readFile(join(site, name), "utf8");
+		const other = renamed.reduce(
+			(t, [from, to]) => t.replaceAll(from, to),
+			text,
+		);
+		if (other !== text) await writeFile(join(site, name), other);
+	}
+	return site;
+}
+
+/** An open page whose month a later deploy has removed loads again, once, and shows the puzzle that was asked for. */
+async function monthRemovedJourney(browser: Browser) {
+	const old = playable.find(
+		(p) => monthOf(p.date) !== monthOf(dateOf(lastDay)),
+	);
+	if (!old) {
+		console.log("· every puzzle is in one month; not exercised");
+		return;
+	}
+	const site = await earlierSite(monthFileOf(old));
+	const { pages, page, open, close } = await visitorOn(
+		browser,
+		noonOf(lastDay),
+		{ site },
+	);
+	const loads = countLoads(page);
+	// The deploy comes after the page, and before its month.
+	pages.sticks = (file) => file.endsWith("-earlier0.json");
+	pages.network = "stuck";
+	await open(`/archivo?mes=${monthOf(old.date)}`);
+	pages.site = ROOT;
+	pages.network = "up";
+	const row = page.getByRole("link", {
+		name: new RegExp(`^Rompecabezas #${old.id}(?!\\d)`),
+	});
+	await row.click();
+	await untilCount(
+		page.getByLabel("Tablero").getByRole("button"),
+		16,
+		"the board from the new deploy",
+	);
+	await sleep(500);
+	expect(loads.count === 2, `one reload by itself, got ${loads.count - 1}`);
+	expect(
+		pages.log.some(
+			({ file, status }) => file.endsWith("-earlier0.json") && status === 404,
+		),
+		"the month of the old page should be gone from the site",
+	);
+	expect(
+		new URL(page.url()).pathname.replace(/\/$/, "") === BASE + pathOf(old),
+		`it should stay on the puzzle, got ${page.url()}`,
+	);
+	await close();
+
+	// When the reload brings the same page back, because the browser had kept it, another one would too.
+	const stale = await visitorOn(browser, noonOf(lastDay), { site });
+	await stale.page.route(/\/puzzles-[^/]*\.json$/, (route) => route.abort());
+	await stale.page.route("**/release.json", (route) =>
+		route.fulfill({ json: { files: {} } }),
+	);
+	const again = countLoads(stale.page);
+	await stale.open(pathOf(old));
+	await untilLoads(again, 2);
+	await stale.page.getByRole("button", { name: "Reintentar" }).click();
+	await stale.page.getByText("Todavía no se puede.").waitFor();
+	await sleep(300);
+	expect(again.count === 2, `one reload at most, got ${again.count - 1}`);
+	await stale.close();
+
+	// Servers that do not agree yet answer now with one version, now with the other, and neither has the month.
+	const torn = await visitorOn(browser, noonOf(lastDay), { site });
+	await torn.page.route(/\/puzzles-[^/]*\.json$/, (route) => route.abort());
+	await torn.page.route("**/release.json", (route) =>
+		route.fulfill({ json: { files: {} } }),
+	);
+	const turns = countLoads(torn.page);
+	torn.page.on("domcontentloaded", () => {
+		torn.pages.site = torn.pages.site === site ? ROOT : site;
+	});
+	// The shell, because the browser keeps the page of a puzzle for a while.
+	await torn.open(`${pathOf(old)}?spa`);
+	await torn.page.getByRole("button", { name: "Reintentar" }).waitFor();
+	await sleep(500);
+	expect(
+		turns.count === 3,
+		`one reload for each of two versions, got ${turns.count - 1}`,
+	);
+	await torn.close();
+	await rm(site, { recursive: true, force: true });
+	console.log(
+		"✔ a page whose month is gone from the site loads the new version, once",
+	);
+}
+
+/** On the last evening of a month, a page has the next one's puzzles before midnight: they open even without a network. */
+async function monthEndJourney(browser: Browser) {
+	const end = monthEnd();
+	if (end === undefined) {
+		console.log("· no month of puzzles follows another; not exercised");
+		return;
+	}
+	const [date, next] = [dateOf(end), dateOf(end + 1)];
+	const opening = puzzlesFor(end + 1)[0] as Puzzle;
+	const kids = kidsPuzzles.find((p) => p.date === next) as Puzzle;
+	const board = (page: Page) =>
+		untilCount(
+			page.getByLabel("Tablero").getByRole("button"),
+			16,
+			"a board of the new month",
+		);
+	const play = async (page: Page, heading: Locator) => {
+		await page.getByLabel("Tablero").getByRole("button").first().click();
+		await page.getByRole("button", { name: "Jugar" }).click();
+		await heading.waitFor();
+		await board(page);
+		await untilFocusOn(page.locator("main h1"), "on the new month's puzzle");
+	};
+	const visits: [string, Puzzle, (page: Page) => Promise<void>][] = [
+		["/", opening, (page) => play(page, dailyHeading(page, opening.id))],
+		["/ninos", kids, (page) => play(page, kidsHeading(page, kids, true))],
+		[pathOf(opening), opening, board],
+		[pathOf(kids), kids, board],
+	];
+	await Promise.all(
+		visits.map(async ([path, p, then]) => {
+			const { pages, page, open, close } = await visitorOn(
+				browser,
+				new Date(midnightOf(end + 1).getTime() - 5000),
+				{ runs: true },
+			);
+			await open(path);
+			const loads = countLoads(page);
+			const file = monthFileOf(p);
+			for (let i = 0; i < 60 && !askedMonths(pages).includes(file); i++)
+				await sleep(50);
+			expect(
+				askedMonths(pages).at(-1) === file,
+				`${path} should ask for ${file} the evening before, got ${askedMonths(pages)}`,
+			);
+			await sleep(200);
+			pages.network = "down";
+			await then(page);
+			expect(loads.count === 0, `${path} should not load again`);
+			await close();
+		}),
+	);
+	console.log(
+		`✔ on the last evening of a month (${date}) the next one's puzzles are here before midnight`,
+	);
+}
+
+/** While the results or the puzzle of another month are on their way, the calendar and the archive are there to use, and the focus stays or goes where it should. */
+async function slowMonthJourney(browser: Browser) {
+	const visit = async (section: "archive" | "kids") => {
+		const all = section === "kids" ? kidsPuzzles : playable;
+		const month = monthOf(dateOf(lastDay));
+		const early = all.filter((p) => monthOf(p.date) === nextMonth(month, -1));
+		const [won, untouched] = early;
+		const latest = all.find((p) => monthOf(p.date) === month);
+		if (!won || !untouched || !latest) return false;
+		const path = section === "kids" ? "/ninos/dias" : "/archivo";
+		const saved = [...savedGame(won, "won"), ...savedGame(latest, "lost")];
+		const day = (page: Page) => calendarDay(page, won.date).getByRole("link");
+		const nameHas = async (page: Page, text: string) => {
+			for (let i = 0; i < 100; i++) {
+				const name = await day(page).getAttribute("aria-label");
+				if (name?.toLowerCase().includes(text.toLowerCase())) return;
+				await sleep(50);
+			}
+			throw new Error(`✖ the day should say "${text}" in ${path}`);
+		};
+		const back = (page: Page) =>
+			page.getByRole("button", { name: "Mes anterior" });
+		const slow = await visitorOn(browser, noonOf(lastDay), { saved });
+		const { pages, page } = slow;
+		pages.sticks = (file) => file.includes(`/${monthFileOf(won)}-`);
+		pages.network = "stuck";
+		await slow.open(path);
+		// With the arrows, over the edge of the month, and with its buttons.
+		const edge = dayOf(`${month}-01`);
+		const square = (day: number) =>
+			page.locator(`[data-date="${dateOf(day)}"]`);
+		await square(edge).focus();
+		await page.keyboard.press("ArrowLeft");
+		await nameHas(page, "Por cargar");
+		await untilFocusOn(square(edge - 1), "in a month that is on its way");
+		await page.keyboard.press("ArrowRight");
+		await untilFocusOn(square(edge), "back in the month that is here");
+		await back(page).focus();
+		await page.keyboard.press("Enter");
+		await nameHas(page, "Por cargar");
+		if (section === "archive")
+			await page
+				.getByRole("link", { name: new RegExp(`#${won.id}(?!\\d)`) })
+				.getByText("Por cargar")
+				.waitFor();
+		await untilFocusOn(back(page), "while the month's results are coming");
+		await day(page).focus();
+		pages.network = "up";
+		await nameHas(page, "Resuelto");
+		await untilFocusOn(day(page), "when the results have come");
+		await slow.close();
+
+		if (section === "archive") {
+			// Nor does a reload cost the player's place, before the results are here or after.
+			const left = await visitorOn(browser, noonOf(lastDay), { saved });
+			await left.open(`${path}?spa&mes=${monthOf(won.date)}`);
+			await nameHas(left.page, "Resuelto");
+			const last = archiveList(left.page).getByRole("link").last();
+			await last.scrollIntoViewIfNeeded();
+			const { y } = await boxOf(last);
+			// The page hears of a scroll in the next frame.
+			await sleep(300);
+			left.pages.sticks = pages.sticks;
+			left.pages.network = "stuck";
+			await left.page.route(new RegExp(`/${monthFileOf(won)}-`), (route) =>
+				// Not from the browser's cache.
+				route.continue(),
+			);
+			await left.page.reload();
+			const expectPlace = async (when: string) => {
+				await sleep(200);
+				const after = (await boxOf(last)).y;
+				expect(
+					y < PHONE.height && Math.abs(after - y) <= 1,
+					`a reload should keep the place in the archive ${when}, went from ${y} to ${after}`,
+				);
+			};
+			await nameHas(left.page, "Por cargar");
+			await expectPlace("while the results are coming");
+			left.pages.network = "up";
+			await nameHas(left.page, "Resuelto");
+			await expectPlace("when the results have come");
+			await left.close();
+		}
+
+		// A connection that hangs keeps back the results and nothing else, for as long as it takes to give up.
+		const hung = await visitorOn(browser, noonOf(lastDay), {
+			saved,
+			runs: true,
+		});
+		hung.pages.sticks = (file) => file.includes(`/${monthFileOf(latest)}-`);
+		hung.pages.network = "lost";
+		await hung.open(path);
+		const its = calendarDay(hung.page, latest.date).getByRole("link");
+		await its.and(hung.page.getByLabel(/por cargar/i)).waitFor();
+		if (section === "archive") {
+			await archiveList(hung.page)
+				.getByRole("link", { name: new RegExp(`#${latest.id}(?!\\d)`) })
+				.getByText("Por cargar")
+				.waitFor();
+			await hung.page.getByRole("button", { name: "Todos" }).focus();
+		} else await its.focus();
+		const held = await hung.page.evaluateHandle(() => document.activeElement);
+		const sorry = hung.page.getByText(
+			"No pudimos cargar los resultados de este mes",
+		);
+		expect((await sorry.count()) === 0, "it should not give up at once");
+		await hung.page.clock.fastForward(31_000);
+		await sorry.waitFor();
+		expect(
+			await held.evaluate((el) => el === document.activeElement),
+			`the focus should stay in ${path} when a hung connection is given up`,
+		);
+		await hung.close();
+
+		// A link to a puzzle of that month opens after a second at most, and says what it waits for.
+		const late = await visitorOn(browser, noonOf(lastDay));
+		late.pages.sticks = pages.sticks;
+		late.pages.network = "stuck";
+		await late.open(`${path}?mes=${monthOf(untouched.date)}`);
+		await calendarDay(late.page, untouched.date).getByRole("link").focus();
+		await late.page.keyboard.press("Enter");
+		const heading = late.page.locator("main h1");
+		await heading.getByText("Cargando el rompecabezas").waitFor();
+		await untilFocusOn(heading, "while the puzzle is coming");
+		late.pages.network = "up";
+		await untilCount(
+			late.page.getByLabel("Tablero").getByRole("button"),
+			16,
+			"the board that took its time",
+		);
+		await untilFocusOn(heading, "on the puzzle that took its time");
+		await late.close();
+
+		const lost = await visitorOn(browser, noonOf(lastDay), { saved });
+		await lost.page.route(new RegExp(`/${monthFileOf(won)}-`), (route) =>
+			route.abort(),
+		);
+		await lost.open(path);
+		await heardNow(lost.page);
+		await back(lost.page).focus();
+		await lost.page.keyboard.press("Enter");
+		await lost.page
+			.getByText("No pudimos cargar los resultados de este mes")
+			.waitFor();
+		await untilFocusOn(back(lost.page), "when the results do not come");
+		await nameHas(lost.page, "Por cargar");
+		const again = lost.page.getByRole("button", { name: "Reintentar" });
+		await again.scrollIntoViewIfNeeded();
+		if (section === "archive")
+			await lost.page.screenshot({
+				path: join(EVIDENCE_DIR, "results-lost.png"),
+			});
+		await lost.page.unroute(new RegExp(`/${monthFileOf(won)}-`));
+		await again.focus();
+		await lost.page.keyboard.press("Enter");
+		await nameHas(lost.page, "Resuelto");
+		await again.waitFor({ state: "detached" });
+		await untilFocusOn(
+			lost.page.locator("main h1"),
+			"when the results came after all",
+		);
+		await lost.close();
+		return true;
+	};
+	const done = await Promise.all([visit("archive"), visit("kids")]);
+	console.log(
+		done.every(Boolean)
+			? "✔ the calendar and the archive can be used while a month is on its way, and keep the focus"
+			: "· no month before the last one has puzzles; not exercised",
+	);
 }
 
 interface KidsSite {
@@ -5253,11 +5881,11 @@ async function kidsLockedJourney(browser: Browser) {
 				...p.groups.flatMap(({ category, clue }) => [category, clue]),
 			])
 				expect(!html.includes(text), `${path} should hold no puzzle's text`);
-		if (/\d/.test(path)) shapes.add(html.replace(/\d+/g, "0"));
+		if (/\d/.test(path)) shapes.add(shapeOf(html));
 	}
 	expect(
 		shapes.size === 2,
-		`the built kids pages should differ in nothing but the number and the font, got ${shapes.size} kinds`,
+		`the built kids pages should differ in nothing but the number, the month and the font, got ${shapes.size} kinds`,
 	);
 	await page.context().close();
 
@@ -6201,12 +6829,21 @@ function recordHeard() {
 		const whole = new Set<Element>();
 		for (const { target, addedNodes, type } of changes) {
 			const from = target instanceof Element ? target : target.parentElement;
-			const region = from?.closest('[role="status"], [aria-live]');
+			// An alert is also read when it comes with its text.
+			for (const node of addedNodes)
+				if (node instanceof Element)
+					for (const alert of [node, ...node.querySelectorAll("*")])
+						if (alert.matches('[role="alert"]')) whole.add(alert);
+			const region = from?.closest(
+				'[role="status"], [role="alert"], [aria-live]',
+			);
 			if (!region || region.closest(hidden)) continue;
 			// What is outside a modal dialog is not there for a screen reader.
 			const modal = document.querySelector("dialog:modal");
 			if (modal && !modal.contains(region)) continue;
-			if (region.matches('[role="status"], [aria-atomic="true"]'))
+			if (
+				region.matches('[role="status"], [role="alert"], [aria-atomic="true"]')
+			)
 				whole.add(region);
 			else
 				for (const node of type === "characterData" ? [target] : addedNodes)
@@ -7675,6 +8312,128 @@ async function eraseJourney(browser: Browser) {
 	);
 }
 
+/** Erased from the archive, a month has no results left in its calendar and its list, nor in the kids calendar of another tab. Not even one whose puzzles are on their way, or did not come: without anything played there is nothing to wait for. */
+async function eraseResultsJourney(browser: Browser) {
+	const month = monthOf(dateOf(lastDay));
+	const [ordinary, child] = [playable, kidsPuzzles].map((all) =>
+		all.find((p) => monthOf(p.date) === month),
+	) as [Puzzle, Puzzle];
+	const sorry = "No pudimos cargar los resultados de este mes";
+	const visit = async (months: "here" | "coming" | "lost") => {
+		const { pages, page, open, close } = await visitorOn(
+			browser,
+			noonOf(lastDay),
+			{
+				saved: [...savedGame(ordinary, "won"), ...savedGame(child, "lost")],
+				runs: true,
+			},
+		);
+		const files = /\/(puzzles|kids)-[^/]*\.json$/;
+		const kids = watched(await page.context().newPage());
+		if (months === "lost")
+			for (const tab of [page, kids])
+				await tab.route(files, (route) => route.abort());
+		if (months === "coming") {
+			pages.sticks = (file) => files.test(file);
+			pages.network = "stuck";
+		}
+		await kids.goto(`${pages.origin}${BASE}/ninos/dias`);
+		await page.bringToFront();
+		await open("/archivo");
+		const row = archiveList(page).getByRole("link", {
+			name: new RegExp(`#${ordinary.id}(?!\\d)`),
+		});
+		const shown: [Locator, string, string][] = [
+			[
+				calendarDay(page, ordinary.date).getByRole("link"),
+				"Resuelto",
+				"Sin jugar",
+			],
+			[row, "Resuelto", "Sin jugar"],
+			[
+				calendarDay(kids, child.date).getByRole("link"),
+				"No salió",
+				"Sin jugar",
+			],
+		];
+		/** What is read out for each: its name or, in the list, its text. */
+		const expectAll = async (which: (names: string[]) => string) => {
+			for (const [link, played, none] of shown) {
+				const text = which([played, none]);
+				await link
+					.and(link.page().getByRole("link", { name: new RegExp(text, "i") }))
+					.waitFor();
+			}
+		};
+		await expectAll(([played]) =>
+			months === "here" ? (played as string) : "Por cargar",
+		);
+		if (months === "lost")
+			for (const tab of [page, kids]) await tab.getByText(sorry).waitFor();
+
+		const question = await openErase(page);
+		await sleep(TIP_GUARD_MS);
+		await question.getByRole("button", { name: "Borrar progreso" }).click();
+		await expectAll(([, none]) => none as string);
+		await untilFocusOn(menuButton(page), `after it is erased, ${months}`);
+		for (const tab of [page, kids]) {
+			await untilCount(tab.getByText(sorry), 0, "the message");
+			for (const old of [/por cargar/i, /resuelto/i, /no salió/i, /fallido/i])
+				await untilCount(
+					tab.locator("main").getByRole("link", { name: old }),
+					0,
+					`the links that say ${old}, with the month ${months},`,
+				);
+		}
+
+		// The puzzles that arrive late bring no result back, and open as new.
+		pages.network = "up";
+		for (const tab of [page, kids]) await tab.unroute(files);
+		await sleep(300);
+		await expectAll(([, none]) => none as string);
+		for (const [link] of shown.slice(1)) {
+			await link.click();
+			const tab = link.page();
+			await untilCount(
+				tab.getByLabel("Tablero").getByRole("button"),
+				16,
+				"the board, new again,",
+			);
+			await mistakeDots(tab, 4).waitFor();
+		}
+		await close();
+	};
+	await Promise.all((["here", "coming", "lost"] as const).map(visit));
+
+	// The same on the page of a puzzle that is not there: it says so until its month comes, and then it is a new game.
+	const { page, open, close } = await visitorOn(browser, noonOf(lastDay), {
+		saved: savedGame(ordinary, "playing"),
+		runs: true,
+	});
+	const files = /\/puzzles-[^/]*\.json$/;
+	await page.route(files, (route) => route.abort());
+	await open(pathOf(ordinary));
+	const lost = page.getByRole("heading", { name: LOST_TITLE });
+	await lost.waitFor();
+	const question = await openErase(page);
+	await sleep(TIP_GUARD_MS);
+	await question.getByRole("button", { name: "Borrar progreso" }).click();
+	await untilFocusOn(menuButton(page), "after it is erased without a board");
+	await lost.waitFor();
+	await page.unroute(files);
+	await page.getByRole("button", { name: "Reintentar" }).click();
+	await untilCount(
+		page.getByLabel("Tablero").getByRole("button"),
+		16,
+		"the board that came after the progress was erased",
+	);
+	await mistakeDots(page, 4).waitFor();
+	await close();
+	console.log(
+		"✔ erasing in the archive leaves no result in it nor in `Días`, also while the month's puzzles are coming or when they are lost",
+	);
+}
+
 /** Two quick taps on `Borrar progreso` only ask, also where the button of the question opens under the finger, and so do two quick keys. */
 async function eraseTwiceJourney(browser: Browser) {
 	const { pages, ordinary } = await openKidsSite();
@@ -8029,6 +8788,8 @@ interface Screen {
 	path: string;
 	day: number;
 	saved?: [string, string][];
+	/** The puzzles of its month do not arrive. */
+	lost?: boolean;
 	/** What to do on it first. */
 	first?: (page: Page) => Promise<unknown>;
 }
@@ -8128,6 +8889,21 @@ async function mainScreens(): Promise<Screen[]> {
 		},
 		{ name: "a locked kids puzzle", ...game(locked, today) },
 		{
+			name: "a puzzle that does not load",
+			...game(ordinary.words, ORDINARY_DAY),
+			lost: true,
+			first: (page) => page.getByText(LOST_TITLE).waitFor(),
+		},
+		{
+			name: "results that do not load",
+			path: "/archivo",
+			day: ORDINARY_DAY,
+			saved: won(ordinary.words),
+			lost: true,
+			first: (page) =>
+				page.getByRole("button", { name: "Reintentar" }).waitFor(),
+		},
+		{
 			name: "the menu of the kids section",
 			...game(pictures, today),
 			first: openMenu,
@@ -8160,6 +8936,8 @@ async function onMainScreens(
 			}, at.saved ?? []);
 			const page = watched(await context.newPage());
 			await page.clock.install({ time: noonOf(at.day) });
+			if (at.lost)
+				await page.route(/\/puzzles-[^/]*\.json$/, (route) => route.abort());
 			await page.goto(`${pages.origin}${BASE}${at.path}`);
 			await page.locator("main :is(h1, p)").first().waitFor();
 			await at.first?.(page);
@@ -8343,6 +9121,7 @@ async function metricsJourneys(browser: Browser) {
 			kidsNotCountedJourney,
 			lostCountsJourney,
 			notCountedJourney,
+			lateMonthCountsJourney,
 		].map((journey) => journey(browser)),
 	);
 }
@@ -8631,6 +9410,86 @@ async function gamesCountedJourney(browser: Browser) {
 	await phone.close();
 }
 
+/** A page that waits for its month counts as any other. Without it there is no game to count, `Reintentar` is the same visit, and so is, for GoatCounter, a page that loads itself again. */
+async function lateMonthCountsJourney(browser: Browser) {
+	const phone = await publishedPhone(browser);
+	const month = /\/(puzzles|kids)-[^/]*\.json$/;
+	const [won] = savedGame(puzzle, "won");
+	const page = await phone.context.newPage();
+	await page.addInitScript(([key, value]) => {
+		if (key && value && !localStorage.getItem(key))
+			localStorage.setItem(key, value);
+	}, won ?? []);
+	const lost = page.getByRole("heading", { name: LOST_TITLE });
+	const again = page.getByRole("button", { name: "Reintentar" });
+	for (const [p, visit] of [
+		[puzzle, ["/rompecabezas"]],
+		[other, ["/rompecabezas"]],
+		[kidsPuzzles[0] as Puzzle, []],
+	] as [Puzzle, string[]][]) {
+		await page.route(month, (route) => route.abort());
+		await page.goto(`${PUBLISHED}${BASE}${pathOf(p)}`);
+		await lost.waitFor();
+		await expectCounted(phone, visit, `#${p.id} without its month`);
+		await again.click();
+		await page.getByText("Todavía no se puede.").waitFor();
+		await page.unroute(month);
+		await again.click();
+		await (p === puzzle
+			? page.getByRole("dialog")
+			: page.getByLabel("Tablero")
+		).waitFor();
+		await expectCounted(phone, [], `#${p.id}, when its month came after all`);
+	}
+	await page.goto(`${PUBLISHED}${BASE}${pathOf(other)}`);
+	await expectCounted(phone, ["/rompecabezas"], `#${other.id}, whole`);
+	await solveGroup(page, other, other.groups[0]);
+	await expectCounted(
+		phone,
+		["play", `${puzzleType(other)}-started`],
+		"its first guess",
+	);
+
+	const old = playable.find(
+		(p) => monthOf(p.date) !== monthOf(dateOf(lastDay)),
+	);
+	if (old) {
+		const site = await earlierSite(monthFileOf(old));
+		phone.pages.site = site;
+		phone.pages.sticks = (file) => file.endsWith("-earlier0.json");
+		phone.pages.network = "stuck";
+		await page.goto(`${PUBLISHED}${BASE}/archivo?mes=${monthOf(old.date)}`);
+		await expectCounted(phone, ["/archivo"], "the archive of an old version");
+		const loads = countLoads(page);
+		phone.pages.site = ROOT;
+		phone.pages.network = "up";
+		await page
+			.getByRole("link", {
+				name: new RegExp(`^Rompecabezas #${old.id}(?!\\d)`),
+			})
+			.click();
+		await untilLoads(loads, 1);
+		await page
+			.locator("main [data-word]")
+			.or(page.getByRole("dialog"))
+			.first()
+			.waitFor();
+		await sleep(COUNTED_MS);
+		// Twice when the old page had the time to count: its address alone, which GoatCounter keeps once a visit.
+		const visits = phone.counted();
+		expect(
+			[1, 2].includes(visits.length) &&
+				visits.every((name) => name === "/rompecabezas"),
+			`a page that loads itself again should count as that page and nothing else, got [${visits}]`,
+		);
+		await rm(site, { recursive: true, force: true });
+	}
+	console.log(
+		"✔ a page without its month counts as one visit, and no game, whatever it takes to get it",
+	);
+	await phone.close();
+}
+
 /** Nothing of the kids section counts, nor going there or coming back from it. */
 async function kidsNotCountedJourney(browser: Browser) {
 	const kids = everyPlayable.filter(isKids);
@@ -8689,12 +9548,14 @@ async function kidsNotCountedJourney(browser: Browser) {
 	});
 	await kidsIcon(hasty).click();
 	await hasty.waitForURL("**/ninos");
-	await expectCounted(phone, [], "the way to the kids section");
 	expect(
 		held.length > 0 &&
 			(await dailyHeading(hasty, todayId(lastDay)).isVisible()),
 		"the home page should still be there while the kids section loads",
 	);
+	// Meanwhile the moment comes when the home page would count, and then the section opens without its puzzle.
+	await expectCounted(phone, [], "the way to the kids section");
+	await hasty.getByText("Cargando el rompecabezas").waitFor();
 	release();
 	await hasty
 		.getByRole("banner")

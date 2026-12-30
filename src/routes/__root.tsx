@@ -13,6 +13,7 @@ import { Header } from "~/components/Header";
 import { FOCUS_CLASS } from "~/components/levels";
 import { useLastInput } from "~/components/useLastInput";
 import { usePageFocus } from "~/components/usePageFocus";
+import { askForTheMonth } from "~/data/months";
 import { useVisits } from "~/metrics/page";
 import { startOffline } from "~/offline/page";
 import appCss from "../styles.css?url";
@@ -20,7 +21,6 @@ import appCss from "../styles.css?url";
 export const Route = createRootRoute({
 	head: () => ({
 		meta: [
-			{ charSet: "utf-8" },
 			{
 				name: "viewport",
 				// The page paints behind the notch and the home indicator; `styles.css` keeps its content clear of them.
@@ -114,6 +114,7 @@ function RootDocument({
 			<head>
 				{/* It also adds the `theme-color` of the browser's bars. */}
 				<ScriptOnce>{PAINT_FIRST}</ScriptOnce>
+				<script async src={askForTheMonth} />
 				<HeadContent />
 			</head>
 			<body className="safe-p-0 min-h-dvh bg-stone-50 text-stone-900 antialiased dark:bg-stone-900 dark:text-stone-100">

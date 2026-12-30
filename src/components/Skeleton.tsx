@@ -20,3 +20,15 @@ export function Skeleton() {
 		</div>
 	);
 }
+
+/** In the place of a calendar and what is under it. */
+export function SkeletonBlock() {
+	return (
+		<div
+			aria-busy="true"
+			aria-label="Cargando"
+			className="h-96 animate-pulse rounded-lg bg-stone-200 dark:bg-stone-700"
+			role="status"
+		/>
+	);
+}

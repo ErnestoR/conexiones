@@ -20,5 +20,6 @@ The published site counts visits and games with GoatCounter, through a small sen
 
 ## Gotchas
 
-- GoatCounter, not the page, drops repeated visits: a reload sends the page again.
+- GoatCounter, not the page, drops repeated visits: a reload sends the page again, also one that the page does by itself, for a new release or a [month that is gone](./months.md).
+- A page without its month counts as a visit and never as a game (`lateMonthCountsJourney`): `play`, `-started` and the results come from `Game`, which is not there without its puzzle.
 - The dashboard is the owner's. Whether a count shows there can only be seen after a deploy.

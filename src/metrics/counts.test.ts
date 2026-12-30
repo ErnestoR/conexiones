@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { puzzles } from "~/data/puzzles";
-import { type Puzzle, puzzleType } from "~/data/schema";
+import { isKids, type Puzzle, puzzleType } from "~/data/schema";
 import { createGame, type GameState } from "~/game/engine";
 import { pictogramPuzzle, testPuzzle } from "~/game/fixtures";
+import { readPuzzles } from "../../scripts/puzzle-plugin";
 import {
 	type Count,
 	countUrl,
@@ -114,7 +114,8 @@ describe("what is sent", () => {
 
 	it("is the same for every puzzle of a type", () => {
 		const sent = new Map<string, Set<string>>();
-		for (const puzzle of puzzles) {
+		for (const puzzle of readPuzzles()) {
+			if (isKids(puzzle)) continue;
 			const type = puzzleType(puzzle);
 			const urls = sent.get(type) ?? new Set();
 			sent.set(type, urls);

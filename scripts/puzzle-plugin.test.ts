@@ -1,30 +1,21 @@
-import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { build } from "vite";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { testPuzzle } from "~/game/fixtures";
-import { puzzleFiles } from "./puzzle-plugin";
+import { monthFile } from "~/data/schema";
+import { pictogramPuzzle, testPuzzle } from "~/game/fixtures";
+import { puzzleData, readPuzzles } from "./puzzle-plugin";
 
-let site = "";
+let folder = "";
 beforeEach(async () => {
-	site = await mkdtemp(join(tmpdir(), "conexiones-"));
-	await mkdir(join(site, "puzzles"));
+	folder = await mkdtemp(join(tmpdir(), "conexiones-"));
 });
-afterEach(() => rm(site, { recursive: true, force: true }));
+afterEach(() => rm(folder, { recursive: true, force: true }));
 
-/** Builds an app that is nothing but this puzzle, and returns what the app gets. */
-async function built(puzzle: object): Promise<unknown> {
-	const file = join(site, "puzzles", "001.json");
-	await writeFile(file, JSON.stringify(puzzle));
-	await build({
-		root: site,
-		configFile: false,
-		logLevel: "silent",
-		plugins: [puzzleFiles()],
-		build: { lib: { entry: file, formats: ["es"], fileName: () => "app.mjs" } },
-	});
-	return (await import(join(site, "dist", "app.mjs"))).default;
+/** What the app gets of a folder that has only this puzzle. */
+async function built(puzzle: object) {
+	await writeFile(join(folder, "001.json"), JSON.stringify(puzzle));
+	return readPuzzles(folder)[0];
 }
 
 describe("the build", () => {
@@ -55,5 +46,50 @@ describe("the build", () => {
 		await expect(built({ ...testPuzzle, ...broken })).rejects.toThrow(
 			new RegExp(`puzzles/001.json: .*${message}`),
 		);
+	});
+
+	it("stops at a file that is no JSON, and names it", async () => {
+		await writeFile(join(folder, "001.json"), "{");
+		expect(() => readPuzzles(folder)).toThrow(/puzzles\/001.json: SyntaxError/);
+	});
+});
+
+describe("what the app gets", () => {
+	const puzzles = [
+		{ ...testPuzzle, id: 1, date: "2026-12-31" },
+		{ ...pictogramPuzzle, id: 2, date: "2026-12-31" },
+		{ ...testPuzzle, id: 3, date: "2026-12-31", audience: "kids" as const },
+		{ ...testPuzzle, id: 4, date: "2027-01-01", theme: "navidad" as const },
+	];
+	const data = puzzleData(puzzles);
+
+	it("has a file for each month and section, where each puzzle is looked for", () => {
+		expect([...data.keys()]).toEqual([
+			"index",
+			"puzzles-2026-12",
+			"kids-2026-12",
+			"puzzles-2027-01",
+		]);
+		for (const puzzle of puzzles)
+			expect(data.get(monthFile(puzzle))).toContain(puzzle);
+	});
+
+	it("tells of a puzzle in the index its day and its kind, and nothing of what is in it", () => {
+		const { difficulty, tiles } = testPuzzle;
+		expect(data.get("index")).toHaveLength(4);
+		expect(data.get("index")?.[3]).toEqual({
+			id: 4,
+			date: "2027-01-01",
+			difficulty,
+			tiles,
+			theme: "navidad",
+		});
+		const text = JSON.stringify(data.get("index"));
+		for (const { words, groups } of puzzles)
+			for (const secret of [
+				...words,
+				...groups.flatMap(({ category, clue }) => [category, clue]),
+			])
+				expect(text).not.toContain(secret);
 	});
 });
