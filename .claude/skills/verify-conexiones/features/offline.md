@@ -7,7 +7,8 @@ The site installs as an app and plays without a network after one visit. A servi
 - **Install help** at the end of the rules in `¿Cómo se juega?` (`Reglas`, then `Juega desde tu pantalla de inicio`), hidden when the page runs as the installed app (`display-mode: standalone`).
 - **Offline:** the daily puzzle, the archive with its filters, every published puzzle, pictograms, tips and the win sound. Unknown URLs say so, as online.
 - **A new deploy** shows on the next launch. If it cannot be had in three seconds, the kept release opens and the page reloads itself when the download ends, unless the player has touched it or has tiles selected; then it waits until they come back to the app.
-- **When things fail:** a launch whose requests are lost does not hold up the next one; without room for a new release the page comes from the network; a copy that cannot be read is deleted and downloaded again.
+- **Only what changed** is downloaded: the libraries, each month of puzzles and each month's new pictures are files of their own ([record 20](../../../../docs/adr/0020-an-update-downloads-only-what-changed.md)). `deployJourney` prints the size of an update.
+- **When things fail:** an update that is cut off halfway changes nothing, and the next launch fetches the rest (`halfUpdateJourney`); a launch whose requests are lost does not hold up the next one; without room for a new release the page comes from the network; a copy that cannot be read is deleted and downloaded again.
 - **An app left open** asks for a new release, and reads the date again, whenever it comes back into view.
 - **Safe areas:** nothing under the notch or the home indicator.
 - **Retiring:** with `OFFLINE_PLAY` off, `sw.js` removes itself and its caches.
@@ -23,6 +24,7 @@ Open the site once with a network, switch to airplane mode, open it again. To in
 - Open a context with `serviceWorkers: "allow"`; the other parts block the worker, so each journey is a first visit. The worker is ready when `navigator.serviceWorker.controller` is not null: by then the whole release is on the device.
 - `servePages(site, 0)` in `scripts/pages-server.ts` is a local GitHub Pages: set `network = "down"`; `"stuck"`, which answers once it is over; or `"lost"`, which never does (`sticks` picks the files for these two). Assign `site` to deploy another build. `log` has every answer with its size.
 - A full phone: `Storage.overrideQuotaForOrigin` over CDP, a little above the current usage.
+- Which files a page runs: listen to `requestfinished` on the context and skip the requests with a `serviceWorker()`, which are the worker's downloads. `performance` lists nothing under `page.clock`.
 - Coming back to the app: set `document.visibilityState` and dispatch `visibilitychange` (`comeBack` in `scripts/smoke.ts`).
 - Chrome's own check of the manifest: `Page.getInstallabilityErrors` over CDP. A notch: `Emulation.setSafeAreaInsetsOverride`.
 - WebKit: `playwright install webkit`, then the same steps with `openBrowser("webkit")`. To measure downloads use `launchPersistentContext`, because an ordinary context has no HTTP cache there and fetches everything twice; `openBrowser` does not cover it, so call `context.addInitScript(muteSpeakers)` (`scripts/silent-browser.ts`) before you open a page.

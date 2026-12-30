@@ -23,8 +23,8 @@ const PAGE_SCRIPT = "/src/offline/page.ts";
 
 /**
  * Stops the build when `src/offline/page.ts` is not in the main file. That file
- * names all the others, so its own name changes with every release, and by it a
- * page finds out that it is old. In any other file it could miss an update.
+ * names all the others, so its own name changes when any of them does, and by it
+ * a page finds out that it is old. In any other file it could miss an update.
  */
 export function pageScriptInMainFile(): Plugin {
 	return {

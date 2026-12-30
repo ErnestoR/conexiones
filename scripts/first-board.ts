@@ -51,7 +51,7 @@ export function weigh(scripts: readonly Script[]): {
 			);
 	if (all > LIMITS.all * 1000)
 		issues.push(
-			`it is ${kb(all)} KB in all, over its ${LIMITS.all}, with ${months.length} months of puzzles in it. Do not raise this limit for one more month: make the game load only the months that it shows (docs/adr/0019).`,
+			`it is ${kb(all)} KB in all, over its ${LIMITS.all}, with ${months.length} months of puzzles in it. Do not raise this limit for one more month: make the game load only the months that it shows (docs/adr/0020).`,
 		);
 	return {
 		summary: `the first board needs ${kb(all)} KB of JavaScript, of at most ${LIMITS.all}: ${kb(code)} of code and ${kb(sum(months))} of puzzles. Full months that still fit: ${room}`,
