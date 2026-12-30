@@ -32,7 +32,7 @@ function Notice() {
 		<dialog
 			aria-describedby="trouble-what"
 			aria-labelledby="trouble-title"
-			className="animate-pop fixed inset-0 z-50 m-auto max-h-[92dvh] w-[min(24rem,100vw-min(2.375rem,12vw))] max-w-none overflow-y-auto overscroll-contain rounded-2xl bg-stone-50 p-[min(--spacing(5),6.25vw)] text-stone-900 shadow-xl backdrop:bg-black/50 motion-reduce:animate-none dark:bg-stone-900 dark:text-stone-100"
+			className="page-changes:[view-transition-name:trouble] page-changes:[view-transition-class:dialog] page-changes:backdrop:[view-transition-name:trouble-shade] page-changes:backdrop:[view-transition-class:dialog] animate-pop fixed inset-0 z-50 m-auto max-h-[92dvh] w-[min(24rem,100vw-min(2.375rem,12vw))] max-w-none overflow-y-auto overscroll-contain rounded-2xl bg-stone-50 p-[min(--spacing(5),6.25vw)] text-stone-900 shadow-xl backdrop:bg-black/50 motion-reduce:animate-none dark:bg-stone-900 dark:text-stone-100"
 			onClose={close}
 			ref={dialog}
 			role="alertdialog"

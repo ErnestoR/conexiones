@@ -14,6 +14,7 @@ One page for each thing that a player can do: what it is, how to get to it, how 
 - [metrics.md](./metrics.md): visits and games that are counted [`metrics`]
 - [months.md](./months.md): a month's puzzles, late or lost [`months`]
 - [offline.md](./offline.md): install, play without a network, updates [`offline`]
+- [page-changes.md](./page-changes.md): how one page turns into the next [`changes`]
 - [persistence-archive.md](./persistence-archive.md): what is saved, the archive's list [`play`, `days`, `looks`, `a11y`]
 - [pictograms.md](./pictograms.md): puzzles of pictures and their font [`looks`]
 - [play.md](./play.md): select, send, shuffle, lose, motion, long words [`play`]

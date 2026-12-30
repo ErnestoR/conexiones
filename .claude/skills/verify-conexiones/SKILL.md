@@ -12,7 +12,7 @@ The production build in `dist/client` is what players get: GitHub Pages serves i
 
 ```sh
 pnpm install
-pnpm exec playwright install chromium-headless-shell webkit   # once per machine; WebKit is for some journeys of a11y and months
+pnpm exec playwright install chromium-headless-shell webkit   # once per machine; WebKit is for changes and some journeys of a11y and months
 pnpm check
 pnpm build                                                    # ends with "✔ release <id>" and what the first board needs
 PORT=4180 pnpm smoke <part>                                   # pnpm smoke --list prints the parts; without one, all of them
@@ -39,6 +39,7 @@ What every script needs to know; the rest is in the [feature pages](./features/R
 - **What cannot be pressed** has `aria-disabled`, not `disabled`. Playwright's auto-wait and `isEnabled()` know it, the CSS `:disabled` does not.
 - **Toasts** need `exact: true`: a hidden `status` says the same with more in it.
 - **Dialogs** are modal `<dialog>`s, closed with `Escape`. After a loss the end screen waits 20 s: press `Ver resultado`.
+- **Changes of page** are animated. The new page works at once, but a screenshot right after a tap shows the middle of it, and in WebKit without the new page: ask for `reducedMotion: "reduce"` when the animation is not the point ([page-changes.md](./features/page-changes.md)).
 - **Routes:** `/conexiones/`, `/archivo` (`?mes=2026-12`, `?dificultad=facil`), `/rompecabezas/<id>`, `/ninos`, `/ninos/<id>`, `/ninos/dias`, `/privacidad`. `?spa` on the smoke server forces the `404.html` way in. They are prerendered without a board, so wait for it.
 - **The service worker** is blocked but in `offline` and a few journeys, so each one is a first visit.
 

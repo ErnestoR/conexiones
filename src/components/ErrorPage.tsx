@@ -38,7 +38,7 @@ export function ErrorPage({ error }: { error: unknown }) {
 	// What had the focus went away with the page. A screen reader says the title for it, and the rest as an alert: all of it once.
 	useEffect(() => heading.current?.focus(), []);
 	return (
-		<main className={PAGE_CLASS}>
+		<main className={`page-opens:[view-transition-name:puzzle] ${PAGE_CLASS}`}>
 			<div className={BOX_CLASS}>
 				<h1 className="text-lg font-bold" ref={heading} tabIndex={-1}>
 					{again ? "Volvió a fallar" : "Algo salió mal"}

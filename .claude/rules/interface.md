@@ -5,6 +5,7 @@ paths:
 - "src/components/**"
 - "src/routes/**"
 - "src/styles.css"
+- "src/pageChanges.css"
 
 ---
 
@@ -18,6 +19,7 @@ What each part does, and how to drive it, is in its page in [`verify-conexiones/
 - **Dark mode** is `dark:`, never `prefers-color-scheme`, because the player can choose it.
 - **Color** never says something alone. New marks and colors go into `contrast.test.ts` (3:1, text 4.5:1).
 - **Motion** uses only transforms and opacity, takes its times from `motion.ts`, and is skipped under `prefers-reduced-motion`.
+- **From page to page** (`pageChange.ts` decides, `pageChanges.ts` and its CSS animate; [record 26](../../docs/adr/0026-the-first-tap-ends-the-animation-between-pages.md)): 350 ms at most, and the game never waits. The first tap or key ends it and still counts. Two elements never share a `view-transition-name`; a new dialog needs one of its own and the class `dialog`. Film it in WebKit too: its screenshots are wrong here.
 - **A word's size** comes from CSS (`measureEntry`), never from measuring the page, which is prerendered.
 
 ## Keyboard and screen readers

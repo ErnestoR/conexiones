@@ -39,7 +39,7 @@ function TipText({ tip, puzzle }: { tip: Tip; puzzle: Puzzle }) {
 
 /**
  * The tips in sight, oldest first. The live region is always there, so a new
- * tip is read out; restored ones must mount with it (see `key` in Game).
+ * tip is read out, and restored ones, which mount with it, are not.
  */
 export function TipList({
 	tips,

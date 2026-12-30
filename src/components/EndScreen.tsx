@@ -1,4 +1,3 @@
-import { Link } from "@tanstack/react-router";
 import { useLayoutEffect, useRef } from "react";
 import {
 	DIFFICULTY_NAMES,
@@ -13,6 +12,7 @@ import type { Stats } from "~/game/storage";
 import { tipsUsed } from "~/game/tips";
 import { DifficultyIndicator } from "./DifficultyIndicator";
 import { typeName } from "./difficulty";
+import { ListLink } from "./ListLink";
 import { DIFFICULTY_CLASSES } from "./levels";
 import { openModal } from "./openModal";
 import { PuzzleLink } from "./PuzzleLink";
@@ -116,7 +116,7 @@ export function EndScreen({
 		// The dialog is the shade over the whole page, so that the toast is in it too: what is outside a modal dialog is not read out.
 		<dialog
 			aria-labelledby="end-title"
-			className="safe-p-4 m-0 h-full max-h-none w-full max-w-none items-end justify-center bg-black/50 text-stone-900 backdrop:bg-transparent open:flex sm:items-center dark:text-stone-100"
+			className="safe-p-4 page-changes:[view-transition-name:end-screen] page-changes:[view-transition-class:dialog] m-0 h-full max-h-none w-full max-w-none items-end justify-center bg-black/50 text-stone-900 backdrop:bg-transparent open:flex sm:items-center dark:text-stone-100"
 			onClose={onClose}
 			ref={dialog}
 		>
@@ -183,7 +183,7 @@ export function EndScreen({
 						Compartir
 					</button>
 					{next ? (
-						<PuzzleLink className={outline} home={home} id={next.id}>
+						<PuzzleLink className={outline} from={puzzle} home={home} to={next}>
 							Siguiente: {typeName(puzzleType(next))}
 						</PuzzleLink>
 					) : null}
@@ -196,15 +196,9 @@ export function EndScreen({
 						>
 							Ver tablero
 						</button>
-						{kids ? (
-							<Link className={outline} to="/ninos/dias">
-								Otros días
-							</Link>
-						) : (
-							<Link className={outline} to="/archivo">
-								Archivo
-							</Link>
-						)}
+						<ListLink className={outline} from={puzzle} kids={kids}>
+							{kids ? "Otros días" : "Archivo"}
+						</ListLink>
 					</div>
 				</div>
 

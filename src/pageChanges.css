@@ -1,0 +1,223 @@
+/*
+ * How a page turns into the next (`src/components/pageChanges.ts`). The browser
+ * takes a picture of the page before and shows the new one, and what has the
+ * same name in both turns from one into the other. Names are given only while a
+ * page changes, in the components, with these variants. What has no name of its
+ * own is in the picture of the whole page, `root`, which fades.
+ */
+
+/* Any change of page. */
+@custom-variant page-changes (:root:active-view-transition &);
+/* From a day of a calendar, or a row of the archive, into its puzzle and back. */
+@custom-variant page-opens (:root:active-view-transition-type(open, close) &);
+/* From one of the day's puzzles to another. */
+@custom-variant page-slides (
+	:root:active-view-transition-type(later, earlier) &
+);
+
+:root {
+	--page: var(--color-stone-50);
+	--frame: var(--color-stone-400);
+	--current: var(--color-stone-900);
+	--calm: cubic-bezier(0.3, 0, 0.1, 1);
+
+	&[data-mode="dark"] {
+		--page: var(--color-stone-900);
+		--frame: var(--color-stone-500);
+		--current: var(--color-stone-100);
+	}
+}
+
+/* A short fade, where the old page is gone before the new one is all there: two texts over each other are a blur. */
+::view-transition-group(*) {
+	animation-duration: 180ms;
+	animation-timing-function: ease-out;
+}
+/* It can come in over a list that was scrolled. */
+::view-transition-group(bar) {
+	background: var(--page);
+}
+::view-transition-old(root),
+::view-transition-old(puzzle) {
+	animation: page-out 80ms ease-out both;
+}
+::view-transition-new(root) {
+	animation: page-in 140ms 40ms ease-out both;
+}
+@keyframes page-out {
+	to {
+		opacity: 0;
+	}
+}
+@keyframes page-in {
+	from {
+		opacity: 0;
+	}
+}
+
+/* What lies over the page goes before anything moves under it, and comes when that is nearly in its place. */
+:root:active-view-transition {
+	&::view-transition-old(.dialog) {
+		animation: page-out 80ms ease-out both;
+	}
+	&::view-transition-new(.dialog) {
+		animation: page-in 140ms 40ms ease-out both;
+	}
+}
+:root:active-view-transition-type(open, later, earlier) {
+	&::view-transition-new(.dialog) {
+		animation: page-in 140ms 180ms ease-out both;
+	}
+}
+
+/* The day's box grows into the page: its border is the frame, what the day shows goes, and the puzzle comes up inside it. */
+:root:active-view-transition-type(open) {
+	&::view-transition-group(puzzle) {
+		animation-duration: 340ms;
+		animation-timing-function: var(--calm);
+	}
+	&::view-transition-image-pair(puzzle) {
+		animation: frame-out 340ms ease-in both;
+	}
+	&::view-transition-old(puzzle) {
+		animation: page-out 110ms ease-out both;
+	}
+	&::view-transition-new(puzzle) {
+		animation: page-in 200ms 60ms ease-out both;
+	}
+}
+:root:active-view-transition-type(close) {
+	&::view-transition-group(puzzle) {
+		animation-duration: 300ms;
+		animation-timing-function: var(--calm);
+	}
+	&::view-transition-image-pair(puzzle) {
+		animation: frame-in 300ms ease-out both;
+	}
+	&::view-transition-old(puzzle) {
+		animation: page-out 180ms 20ms ease-in both;
+	}
+	&::view-transition-new(puzzle) {
+		animation: page-in 140ms 160ms ease-out both;
+	}
+}
+:root:active-view-transition-type(open, close) {
+	&::view-transition-image-pair(puzzle) {
+		overflow: clip;
+		border-radius: 0.5rem;
+		background: var(--page);
+		outline: 1px solid var(--frame);
+		outline-offset: -1px;
+	}
+	&::view-transition-old(puzzle),
+	&::view-transition-new(puzzle) {
+		mix-blend-mode: normal;
+	}
+}
+/* The list stays behind for as long as it is seen around the box. The other page has nothing there. */
+:root:active-view-transition-type(open) {
+	&::view-transition-old(root) {
+		z-index: 1;
+		animation: page-out 220ms ease-out both;
+	}
+	&::view-transition-new(root) {
+		animation: none;
+	}
+}
+:root:active-view-transition-type(close) {
+	&::view-transition-old(root) {
+		animation: none;
+	}
+	&::view-transition-new(root) {
+		animation: page-in 220ms 40ms ease-out both;
+	}
+}
+@keyframes frame-out {
+	70% {
+		outline-color: var(--frame);
+	}
+	to {
+		outline-color: transparent;
+	}
+}
+@keyframes frame-in {
+	from {
+		outline-color: transparent;
+	}
+	30% {
+		outline-color: var(--frame);
+	}
+}
+
+/* The boards slide past, a page's width apart. */
+:root:active-view-transition-type(later, earlier) {
+	--side: 1;
+
+	&::view-transition-group(*) {
+		animation-duration: 320ms;
+		animation-timing-function: var(--calm);
+	}
+	&::view-transition-old(board) {
+		animation: slide-out 320ms var(--calm) both;
+	}
+	&::view-transition-new(board) {
+		animation: slide-in 320ms var(--calm) both;
+	}
+	&::view-transition-old(board),
+	&::view-transition-new(board) {
+		mix-blend-mode: normal;
+	}
+	/* The mark of the current type is drawn on what moves: its picture would be stretched on the way to a wider place. */
+	&::view-transition-group(current) {
+		border-radius: 11px;
+		box-shadow: 0 0 0 2px var(--current);
+	}
+	&::view-transition-image-pair(current) {
+		display: none;
+	}
+	/* What is the same in both, such as `#6` in `#66` and `#67`, does not change in between: the browser adds the two pictures up. */
+	&::view-transition-old(*),
+	&::view-transition-new(*) {
+		animation-duration: 200ms;
+	}
+	/* The two marks have nothing in common, so one goes before the other is there. */
+	&::view-transition-old(mark) {
+		animation: page-out 100ms ease-out both;
+	}
+	&::view-transition-new(mark) {
+		animation: page-in 140ms 70ms ease-out both;
+	}
+	/* A mark or a word can turn into a wider one: each keeps its own size. */
+	&::view-transition-old(mark),
+	&::view-transition-new(mark),
+	&::view-transition-old(entries),
+	&::view-transition-new(entries) {
+		width: auto;
+		height: 100%;
+	}
+}
+:root:active-view-transition-type(earlier) {
+	--side: -1;
+}
+/* On a wide screen they come and go in the middle of the page, so there they also fade. */
+@keyframes slide-out {
+	10% {
+		opacity: 1;
+	}
+	60%,
+	to {
+		opacity: 0;
+	}
+	to {
+		transform: translateX(calc(var(--side) * (-100% - 2rem)));
+	}
+}
+@keyframes slide-in {
+	from {
+		transform: translateX(calc(var(--side) * (100% + 2rem)));
+		opacity: 0.3;
+	}
+	40% {
+		opacity: 1;
+	}
+}
