@@ -10231,13 +10231,15 @@ async function lateMonthCountsJourney(browser: Browser) {
 		await page.goto(`${PUBLISHED}${BASE}/archivo?mes=${monthOf(old.date)}`);
 		await expectCounted(phone, ["/archivo"], "the archive of an old version");
 		const loads = countLoads(page);
-		phone.pages.site = ROOT;
-		phone.pages.network = "up";
+		// Before the month fails: a click while the archive loads itself again is lost.
 		await page
 			.getByRole("link", {
 				name: new RegExp(`^Rompecabezas #${old.id}(?!\\d)`),
 			})
 			.click();
+		await page.waitForURL(`**${pathOf(old)}`);
+		phone.pages.site = ROOT;
+		phone.pages.network = "up";
 		await untilLoads(loads, 1);
 		await page
 			.locator("main [data-word]")
