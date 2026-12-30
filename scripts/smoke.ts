@@ -6447,6 +6447,8 @@ async function arrowsJourney() {
 		await endButton(page).click();
 		await untilFocusOn(endHeading(page), "when a click opens the end screen");
 		await expectRing("none", "on the end screen that a click opened");
+		await page.keyboard.press("Control+c");
+		await expectRing("none", "on the end screen after a shortcut");
 		await page.keyboard.press("Escape");
 		await untilFocusOn(endButton(page), "after `Escape` once more");
 		expect(
