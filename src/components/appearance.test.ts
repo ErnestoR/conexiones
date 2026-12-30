@@ -1,3 +1,5 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { fakeStorage } from "~/game/fakeStorage";
 
@@ -117,4 +119,14 @@ describe("the colors of an open page", () => {
 		expectMode("dark");
 		expect(appearance.get()).toBe("dark");
 	});
+});
+
+it("only this module asks for the device's mode: a style that did would not know what the player chose", () => {
+	const src = join(import.meta.dirname, "..");
+	const asking = readdirSync(src, { recursive: true, encoding: "utf8" })
+		.filter((file) => /(?<!\.test)\.(css|tsx?)$/.test(file))
+		.filter((file) =>
+			readFileSync(join(src, file), "utf8").includes("prefers-color-scheme"),
+		);
+	expect(asking).toEqual([join("components", "appearance.ts")]);
 });
