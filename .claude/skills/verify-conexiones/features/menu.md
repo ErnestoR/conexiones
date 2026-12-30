@@ -1,0 +1,31 @@
+# Menu
+
+The last button of the top bar, `Menú`, on every page of both sections. It holds the settings: the sound at a win, the colors of the page (`Apariencia`) and, in the ordinary game only, `Borrar progreso`.
+
+## Sub-features
+
+- **The menu.** Every item has a flat icon in the color of its text. It opens under the button and stays open after a choice, to show what it does. `Escape`, `Tab`, a tap outside (which presses nothing) or on the button, and the browser's back button close it. With the keyboard: [accessibility.md](./accessibility.md).
+- **`Sonido al ganar`.** The same setting as the switch of the end screen: [win-sound.md](./win-sound.md).
+- **`Claro`, `Oscuro`, `Sistema`.** One of them is chosen, `Sistema` until the player says otherwise: it is the device's mode, also when that changes while the page is open. Saved as `conexiones:appearance`, for both sections, and every open tab follows. A script in the head of each page (`PAINT_FIRST` in `src/components/appearance.ts`) sets `data-mode` and `color-scheme` on `<html>`, and the one `<meta name="theme-color">`, before anything is drawn. `dark:` goes by `data-mode`.
+- **`Borrar progreso`.** Asks first, in an `alertdialog` that lists what goes, with the focus on `Cancelar`. It deletes every `conexiones:puzzle:*` and `conexiones:stats`, of both sections; the tutorials that were seen, the sound and the colors stay. Every open tab starts its puzzle again; the tab where it was done says `Progreso borrado`. Why nothing older comes back: [record 21](../../../../docs/adr/0021-erased-progress-is-counted-so-nothing-brings-it-back.md).
+
+## How to get to it (user POV)
+
+Tap the three lines at the top right.
+
+## Driving it with Playwright
+
+`pnpm smoke menu`, on the build with invented puzzles (`openKidsSite`), so its screenshots, `menu-*.png` and `erase-*.png`, spoil nothing.
+
+- `openMenu(page)`, `menu(page)`, `soundItem(page)`, `lookItem(page, "Oscuro")`; `openErase(page)` opens the question and returns it.
+- Flash: `recordFrames`, an init script, notes the page's color, `color-scheme` and `theme-color` before every frame, and `expectLook` fails if any of them was another one. `appearanceFirstPaintJourney` also holds back every script (`pages.sticks`), so it sees the page as the built HTML alone draws it.
+- Mode of the device: `page.emulateMedia({ colorScheme })` while the page is open.
+- Another tab: a second page of the same context. Only the page in front draws, so `bringToFront()` before `expectLook`.
+- A tab that has not heard of the reset: `eraseJourney` stops its `storage`, `visibilitychange` and `pageshow` events, plays on in it, and expects that nothing is saved.
+
+## Gotchas
+
+- An open menu covers the page with a shade, so a click on anything else only closes it.
+- After a reset the storage is not empty: `conexiones:resets` counts it, and each open puzzle saves its order again, without a guess.
+- A save that you write into localStorage yourself needs `resets` once `conexiones:resets` exists, or it is ignored.
+- The phone's address bar, and how a phone wakes up a page, need a real phone.

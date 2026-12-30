@@ -28,13 +28,14 @@ La primera vez que entras, una demostración juega sola y lo explica en poco má
 - **Cuatro rompecabezas al día:** uno fácil, uno de dificultad media, uno difícil y uno de pictogramas. Se abren a la medianoche de donde estés y ya no se cierran.
 - **Pictogramas:** 16 imágenes en lugar de palabras. Se agrupan por lo que muestran o por su nombre en español, que aparece al terminar.
 - **Tres pistas por partida:** una idea, dos fichas que van juntas y el nombre de un grupo. No cuentan como errores, pero al final se ve cuántas usaste.
-- **Confeti y melodía al ganar.** El altavoz de la barra de arriba apaga o enciende el sonido.
+- **Confeti y melodía al ganar.** El sonido se apaga o se enciende en el menú de arriba.
 - **Compartir:** manda tu partida en cuadritos de colores, sin revelar ninguna palabra.
 - **Archivo:** un calendario con tus resultados, todos los rompecabezas que ya se abrieron, día por día, y un botón **Aleatorio**. Los de días que no han llegado están bloqueados.
 - **Racha:** cuenta días. Basta con ganar uno de los rompecabezas del día.
 - **Fechas especiales:** en Navidad, Año Nuevo y Día de Reyes los rompecabezas son temáticos y llevan su propio ícono.
 - **Teclado y lector de pantalla:** se juega completo solo con el teclado, y cada ficha, pista y resultado tiene su texto para el lector de pantalla.
-- **Modo oscuro:** sigue al de tu dispositivo, igual que las imágenes de esta página.
+- **Claro u oscuro:** sigue a tu dispositivo, como las imágenes de esta página, o elige uno en el menú.
+- **Borrar progreso:** en el mismo menú, para empezar de cero. Antes pregunta, porque no se puede deshacer.
 
 <table align="center">
   <tr>
