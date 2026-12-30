@@ -88,6 +88,10 @@ export function SubmitButton(props: ButtonProps) {
 	);
 }
 
+/** With large letters a pair reaches into the page's margins, as far as the focus ring has room, and from there its buttons drop one under the other. */
+const PAIR_CLASS =
+	"flex max-w-[calc(100%+1.25rem)] shrink-0 flex-wrap justify-center gap-2";
+
 /** Two pairs that wrap whole: on a phone, `Pista` sits a row away from `Enviar`, so neither is tapped for the other. */
 export function Controls({
 	canSubmit,
@@ -101,14 +105,14 @@ export function Controls({
 }: ControlsProps) {
 	return (
 		<div className="flex flex-wrap justify-center gap-2">
-			<div className="flex gap-2">
+			<div className={PAIR_CLASS}>
 				<TipButton disabled={disabled} left={tipsLeft} onPress={onTip} />
 				<ShuffleButton disabled={disabled} onPress={onShuffle} />
 			</div>
-			<div className="flex gap-2">
+			<div className={PAIR_CLASS}>
 				<button
 					{...pressable(disabled || !canDeselect, onDeselect)}
-					className={`${SECONDARY_CLASS} whitespace-nowrap`}
+					className={SECONDARY_CLASS}
 					type="button"
 				>
 					Deseleccionar todo

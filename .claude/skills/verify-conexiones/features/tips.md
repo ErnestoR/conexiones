@@ -30,7 +30,7 @@ Any puzzle page, `Pista` under the board, first of the four controls. The [tutor
 - `frozenTipJourney`: a second tap or key that waited for a frozen page (`page.clock.fastForward`) costs no tip.
 - `tipsAcrossGroupsJourney`: one tip per group, on a pictogram puzzle in dark mode.
 - `oldSaveTipJourney`: a save without `tips` goes on with its mistakes, on a themed puzzle, without motion; one tip and a loss.
-- `tipLayoutJourney`: at 320, 360, 390 and 640 px in light and dark, buttons whole, 40 px tall and 8 px apart, marks on the right edge, no sideways scroll, the new tip scrolled into view at 320 × 568.
+- `tipLayoutJourney`: at 320, 360, 390 and 640 px in light and dark, and with text up to 200% on the two smallest, buttons whole, 40 px tall and 8 px apart, no sideways scroll; marks on the right edge, the new tip scrolled into view at 320 × 568.
 
 Wait `GUARD_OVER_MS` between two tips, a little longer than `TIP_GUARD_MS`. To open a board with tips given, seed `tips` in the save: `["yellow", "yellow"]` shows the clue and the pair of yellow.
 

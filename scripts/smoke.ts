@@ -542,6 +542,7 @@ const PARTS = {
 	a11y: [
 		keyboardGameJourney,
 		arrowsJourney,
+		largeLettersJourney,
 		calendarKeysJourney,
 		keyboardLossJourney,
 		keyboardPagesJourney,
@@ -3700,8 +3701,21 @@ async function tipLayoutJourney(browser: Browser) {
 			last.y >= 0 && last.y + last.height <= 568,
 			"a new tip should be scrolled into view",
 		);
-		for (const width of [320, 360, PHONE.width, 640]) {
+		for (const [width, text] of [
+			[320, 125],
+			[320, 150],
+			[320, 200],
+			[360, 200],
+			[320, 100],
+			[360, 100],
+			[PHONE.width, 100],
+			[640, 100],
+		] as const) {
 			await page.setViewportSize({ width, height: PHONE.height });
+			await page.evaluate((text) => {
+				document.documentElement.style.fontSize = `${text}%`;
+			}, text);
+			const where = `at ${width}px with text at ${text}%`;
 			const boxes = [
 				await boxOf(tipButton(page)),
 				...(await Promise.all(
@@ -3711,9 +3725,13 @@ async function tipLayoutJourney(browser: Browser) {
 				)),
 			];
 			for (const [i, a] of boxes.entries()) {
+				// The ring needs 5px beside it. Only at 200% does the longest text take two lines.
 				expect(
-					a.height >= 40 && a.height < 50 && a.x >= 0 && a.x + a.width <= width,
-					`button ${i + 1} should be whole and on one line at ${width}px, got ${JSON.stringify(a)}`,
+					a.height >= 40 &&
+						a.height < (text === 200 ? 130 : text / 2) &&
+						a.x >= 5 &&
+						a.x + a.width <= width - 5,
+					`button ${i + 1} should be whole ${where}, got ${JSON.stringify(a)}`,
 				);
 				for (const b of boxes.slice(i + 1))
 					expect(
@@ -3721,9 +3739,16 @@ async function tipLayoutJourney(browser: Browser) {
 							b.x + b.width + 8 <= a.x ||
 							a.y + a.height + 8 <= b.y ||
 							b.y + b.height + 8 <= a.y,
-						`buttons should be 8px apart at ${width}px`,
+						`buttons should be 8px apart ${where}`,
 					);
 			}
+			expect(
+				await page.evaluate(
+					() => document.documentElement.scrollWidth <= window.innerWidth,
+				),
+				`the page should not scroll sideways ${where}`,
+			);
+			if (text !== 100) continue;
 			const marks = await markedTiles(page).evaluateAll((tiles) =>
 				tiles.map((tile) => {
 					const box = tile.getBoundingClientRect();
@@ -3753,12 +3778,6 @@ async function tipLayoutJourney(browser: Browser) {
 				),
 				`the marks should be dashed, on the screen and in the corner the words keep free at ${width}px, got ${JSON.stringify(marks)}`,
 			);
-			expect(
-				await page.evaluate(
-					() => document.documentElement.scrollWidth <= window.innerWidth,
-				),
-				`tips should not make the page scroll sideways at ${width}px`,
-			);
 		}
 		await page.setViewportSize({ width: 320, height: 720 });
 		const path = join(EVIDENCE_DIR, `tips-320-${colorScheme}.png`);
@@ -3766,7 +3785,9 @@ async function tipLayoutJourney(browser: Browser) {
 		shots.push(path);
 		await context.close();
 	}
-	console.log(`✔ tips fit from 320px up (${shots.join(", ")})`);
+	console.log(
+		`✔ the tips and the buttons fit from 320px up, also with large letters (${shots.join(", ")})`,
+	);
 }
 
 /** One switch for the win sound: when it plays, when it does not, and that the choice is kept. Reduced motion does not mute it. */
@@ -7235,6 +7256,87 @@ async function keyboardGameJourney() {
 	);
 	console.log(
 		"✔ a whole game with the keyboard alone, every dialog closed with `Escape`, the focus never lost and every result read out once (words, pictures, kids)",
+	);
+}
+
+/** The buttons under the board, on several lines because the letters are large: the arrows lead to each of them and back, and nothing is cut off. */
+async function largeLettersJourney(browser: Browser) {
+	const { ordinary, words, pictures } = await openKidsSite();
+	const sizes = [
+		[320, 150],
+		[360, 200],
+	] as const;
+	const boards = [ordinary.words, ordinary.pictures, words, pictures];
+	const play = async (p: Puzzle, width: number, text: number) => {
+		const where = `on #${p.id} at ${width}px with text at ${text}%`;
+		const tips = { v: 1, order: p.words, guesses: [], tips: ["yellow"] };
+		const { page, open } = await kidsPage(browser, ORDINARY_DAY, {
+			width,
+			saved: [
+				[
+					`conexiones:puzzle:${p.id}`,
+					JSON.stringify({ ...tips, recorded: false }),
+				],
+			],
+		});
+		await open(pathOf(p));
+		await untilCount(tipItems(page), 1, "the tip in sight");
+		await page.evaluate((text) => {
+			document.documentElement.style.fontSize = `${text}%`;
+		}, text);
+		const tiles = page.getByLabel("Tablero").locator("[data-word]");
+		const button = (name: string) =>
+			page.locator("main").getByRole("button", { name, exact: true });
+		const press = async (key: string, to: Locator) => {
+			await page.keyboard.press(key);
+			await untilFocusOn(to, `after ${key} ${where}`);
+			await settle(page);
+			const [place, ring] = [
+				await page.evaluate(ringPlace),
+				await ringNow(page),
+			];
+			expect(
+				ring === "ours" && place?.bed === true && place.whole,
+				`the ring should be whole after ${key} ${where}, got ${ring} on ${JSON.stringify(place)}`,
+			);
+		};
+
+		await press("ArrowDown", tiles.first());
+		for (let i = 0; i < 4; i++) {
+			if (i > 0) await press("ArrowRight", tiles.nth(i));
+			await page.keyboard.press("Space");
+		}
+		for (const i of [7, 11, 15]) await press("ArrowDown", tiles.nth(i));
+		await press("ArrowDown", enviarButton(page));
+		const [deselect, submit] = [
+			await boxOf(button("Deseleccionar todo")),
+			await boxOf(enviarButton(page)),
+		];
+		expect(
+			submit.y >= deselect.y + deselect.height + 8,
+			`the test needs \`Enviar\` on a line of its own ${where}`,
+		);
+		await press("ArrowLeft", button("Deseleccionar todo"));
+		await press("ArrowLeft", button("Mezclar"));
+		await press("ArrowLeft", tipButton(page));
+		await press("ArrowUp", tiles.nth(12));
+		await press("ArrowDown", enviarButton(page));
+		await press("ArrowUp", tiles.nth(15));
+		expect(
+			await page.evaluate(
+				() => document.documentElement.scrollWidth <= window.innerWidth,
+			),
+			`the page should not scroll sideways ${where}`,
+		);
+		await page.context().close();
+	};
+	await Promise.all(
+		boards.map(async (p) => {
+			for (const [width, text] of sizes) await play(p, width, text);
+		}),
+	);
+	console.log(
+		`✔ with large letters the arrows reach every button under the board, with its ring whole (${boards.length} boards, ${sizes.map((size) => size.join("px at ")).join("% and ")}%)`,
 	);
 }
 
