@@ -6393,6 +6393,7 @@ async function arrowsJourney() {
 
 		await page.goto(`${pages.origin}${BASE}${pathOf(p)}`);
 		await tutorial(page).waitFor();
+		await expectRing("none", "in the first visit's tutorial, before any key");
 		await page.keyboard.press("ArrowDown");
 		expect(
 			await page.evaluate(
@@ -6400,6 +6401,7 @@ async function arrowsJourney() {
 			),
 			"an arrow should not leave the tutorial",
 		);
+		await expectRing("ours", "in the tutorial, at the first key");
 		await page.keyboard.press("Escape");
 		await untilTutorialCloses(page);
 		await expectRing("ours", "on the heading after `Escape`");
@@ -6422,6 +6424,11 @@ async function arrowsJourney() {
 		await untilFocusOn(tiles.nth(6), "at an arrow after a click");
 		await button("Deseleccionar todo").click();
 
+		await helpButton(page).click();
+		await tutorial(page).waitFor();
+		await expectRing("none", "in the tutorial that a click opened");
+		await page.keyboard.press("Escape");
+		await untilTutorialCloses(page);
 		await openRules(page);
 		await page.keyboard.press("Escape");
 		await untilTutorialCloses(page);

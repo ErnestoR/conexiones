@@ -1,9 +1,10 @@
 import { useEffect } from "react";
 
 /**
- * Marks the page while the last thing used was the keyboard, for the ring of a
- * heading (`styles.css`). The page itself gives a heading the focus, and Safari
- * then shows the ring also to a player who has only clicked.
+ * Marks the page while the last thing used was the keyboard, for the ring of
+ * what gets the focus from the page itself, a heading or a button in a dialog
+ * (`styles.css`). The browser alone shows it there also to a player who has only
+ * clicked: Safari often, and any browser when a dialog opens with the page.
  */
 export function useLastInput(): void {
 	useEffect(() => {
