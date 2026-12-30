@@ -307,4 +307,4 @@ The pstack principles apply to this repo's code: prefer deletion and the smalles
 
 ## Commits and pull requests
 
-Follow pstack's opening-a-pr playbook. Commit titles use `type(scope): subject`, small landable commits. PR bodies are a briefing under 40 lines with these `##` headings in order, dropping empty ones: `Why`, `What changed`, `Scope`, `Tradeoffs`, `Blast Radius`, `Verification`.
+Follow pstack's opening-a-pr playbook. Commit titles use `type(scope): subject`, small landable commits. PR bodies are a briefing under 40 lines with these `##` headings in order, dropping empty ones: `Why`, `What changed`, `Scope`, `Tradeoffs`, `Blast Radius`, `Verification`. A change that players see shows its screenshots under `What changed`, only with invented puzzles: "Screenshots in the pull request" in the `verify-conexiones` skill has the commands.
