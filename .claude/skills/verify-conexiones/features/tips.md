@@ -24,6 +24,8 @@ Any puzzle page, `Pista` under the board, first of the four controls. The [tutor
 
 ## Driving it with Playwright
 
+The button is `getByRole("button", { name: /^Pista,/ })`: `Pista, quedan 3`, `Pista, queda 1`, `Pista, no quedan`. Keep the comma, because a word can start with "pista". The tips in sight are the `listitem`s of `getByRole("list", { name: "Pistas" })`, and a marked tile holds `[data-tip-mark]`.
+
 `expectTips(page, left, texts)` in `scripts/smoke.ts` asserts the button's face, name and state, and the texts in sight; `expectPair` that exactly the pair is marked and described. The journeys are the part `pnpm smoke tips`:
 
 - `tipsJourney`: three tips on one group, by double tap, Enter and Space; no mistake, no button moves; reload; `En curso` in the archive; the group solved; `Pistas usadas: 3`.
