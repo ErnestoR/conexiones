@@ -90,7 +90,7 @@ const button = "flex items-center justify-center gap-1.5 whitespace-nowrap";
 /** The name of a button that shows only its icon where three do not fit in a row. */
 const iconOnly = "narrow:sr-only";
 const link =
-	"rounded-full px-2.5 py-2 text-sm font-semibold whitespace-nowrap underline underline-offset-4 hover:bg-stone-200 dark:hover:bg-stone-800";
+	"-my-0.5 min-h-10 rounded-full px-2.5 py-2 text-sm font-semibold whitespace-nowrap underline underline-offset-4 hover:bg-stone-200 dark:hover:bg-stone-800";
 
 /**
  * A demonstration of the game that plays itself, over the page: the puzzle
