@@ -37,28 +37,32 @@ describe("slideTo", () => {
 	});
 });
 
-const on = (day: string, page: Place): Place => ({ ...page, day });
+const on = (day: string, page: Place): Place => ({
+	...page,
+	day,
+	puzzle: "7",
+});
 
 describe("closesInto", () => {
 	const row = on("2026-12-03", place("/rompecabezas/7", 2, { opens: "7" }));
 
 	it("is what the player had tapped, on the way back", () => {
-		expect(closesInto(row, place("/archivo", 1))).toBe("7");
+		expect(closesInto(row, place("/archivo", 1))).toEqual(["7"]);
 	});
 
-	it("is the puzzle's day for a link", () => {
-		expect(closesInto(row, place("/archivo", 3))).toBe("2026-12-03");
-		expect(
-			closesInto(on("2026-12-30", place("/", 0)), place("/archivo", 1)),
-		).toBe("2026-12-30");
+	it("is the puzzle's day for a link, or else its row", () => {
+		const both = ["2026-12-03", "7"];
+		expect(closesInto(row, place("/archivo", 3))).toEqual(both);
+		const home = on("2026-12-03", place("/", 0));
+		expect(closesInto(home, place("/archivo", 1))).toEqual(both);
 	});
 
 	it("is nothing on any other page, nor in the other section's calendar", () => {
-		expect(closesInto(row, place("/privacidad", 3))).toBeUndefined();
-		expect(closesInto(row, place("/ninos/dias", 3))).toBeUndefined();
-		expect(
-			closesInto(on("2026-12-03", place("/ninos/57", 2)), place("/archivo", 1)),
-		).toBeUndefined();
+		const kids = on("2026-12-03", place("/ninos/57", 2));
+		expect(closesInto(row, place("/privacidad", 3))).toEqual([]);
+		expect(closesInto(row, place("/ninos/dias", 3))).toEqual([]);
+		expect(closesInto(kids, place("/archivo", 1))).toEqual([]);
+		expect(closesInto(place("/", 0), place("/archivo", 1))).toEqual([]);
 	});
 });
 

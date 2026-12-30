@@ -20,9 +20,11 @@ function grow(link: HTMLElement | null): void {
 	link?.style.setProperty("view-transition-name", "puzzle");
 }
 
-function isInSight(element: Element): boolean {
+function isInSight(element: Element, whole: boolean): boolean {
 	const { top, bottom } = element.getBoundingClientRect();
-	return bottom > 0 && top < innerHeight;
+	return whole
+		? top >= 0 && bottom <= innerHeight
+		: bottom > 0 && top < innerHeight;
 }
 
 /** The entry of the history that the player has just gone back or forward to, and whether the browser has shown it with an animation of its own, as Safari does after a swipe. */
@@ -59,6 +61,7 @@ export function animatePageChanges(router: AnyRouter): void {
 		const from = resolvedLocation && {
 			...resolvedLocation,
 			day: board?.dataset.day,
+			puzzle: board?.dataset.puzzle,
 		};
 		const cameBack = wentTo?.entry === to.state.__TSR_key;
 		const still =
@@ -73,10 +76,11 @@ export function animatePageChanges(router: AnyRouter): void {
 			update: async () => {
 				await commit();
 				if (change !== "close" || !from) return;
-				const target = linkOf(closesInto(from, to));
-				// A list that the player comes back to stays where they left it.
-				if (!cameBack) target?.scrollIntoView({ block: "nearest" });
-				if (target && isInSight(target)) return grow(target);
+				// The list is where it opens, or where the player left it, and does not move for this. What they tapped there can have been cut off.
+				const target = closesInto(from, to)
+					.map(linkOf)
+					.find((link) => link && isInSight(link, !cameBack));
+				if (target) return grow(target);
 				transition.types.delete("close");
 				transition.types.add("fade");
 			},

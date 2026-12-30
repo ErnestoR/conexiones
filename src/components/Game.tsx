@@ -506,8 +506,12 @@ function OpenGame({
 	const next = day.find((p) => !isFinished(progressNow(p)));
 
 	return (
-		// On the way to its list it shrinks into this day (`pageChanges.ts`).
-		<div className="flex flex-col gap-4" data-day={puzzle.date}>
+		// On the way to its list it shrinks into this day, or its row (`pageChanges.ts`).
+		<div
+			className="flex flex-col gap-4"
+			data-day={puzzle.date}
+			data-puzzle={puzzle.id}
+		>
 			{/* While the boards slide (`pageChanges.css`), what is named here stays, and what differs turns into its new value. */}
 			<div className="page-slides:[view-transition-name:about] text-center">
 				<div className="flex flex-wrap items-center justify-center gap-x-2">

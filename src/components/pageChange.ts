@@ -24,8 +24,9 @@ const pageOf = ({ pathname }: Place) => pathname.replace(/(.)\/$/, "$1");
 export interface Place {
 	pathname: string;
 	href: string;
-	/** The day of the puzzle on it. */
+	/** The day of the puzzle on it, and its number. */
 	day?: string | undefined;
+	puzzle?: string | undefined;
 	state: {
 		__TSR_index: number;
 		opens?: string | undefined;
@@ -48,11 +49,12 @@ export function slideTo(
 const stepsTo = (from: Place, to: Place) =>
 	to.state.__TSR_index - from.state.__TSR_index;
 
-/** On the way from a puzzle to the list of its section, what it shrinks into: going back, the day or the row that opened it; otherwise its own day. */
-export function closesInto(from: Place, to: Place): string | undefined {
+/** On the way from a puzzle to the list of its section, what it can shrink into, the first one that is in sight: going back, the day or the row that opened it; otherwise its own day, and then its row. */
+export function closesInto(from: Place, to: Place): string[] {
 	const list = from.pathname.startsWith("/ninos") ? "/ninos/dias" : "/archivo";
-	if (pageOf(to) !== list) return undefined;
-	return (stepsTo(from, to) < 0 && from.state.opens) || from.day;
+	if (pageOf(to) !== list) return [];
+	if (stepsTo(from, to) < 0 && from.state.opens) return [from.state.opens];
+	return [from.day, from.puzzle].filter((key) => key !== undefined);
 }
 
 /** Null when nothing should move: the first page, the same one again, or another month or filter of a list. */
@@ -66,6 +68,6 @@ export function pageChange(
 	const [old, next] = [pageOf(from), pageOf(to)];
 	if (old === next) return null;
 	if (steps > 0 && to.state.opens && LISTS.includes(old)) return "open";
-	if (closesInto(from, to)) return "close";
+	if (closesInto(from, to).length > 0) return "close";
 	return "fade";
 }

@@ -276,7 +276,7 @@ function Day({
 	const link = {
 		...square,
 		...opens(date),
-		className: `relative ${box} scroll-mt-[calc(0.5rem+env(safe-area-inset-top))] scroll-mb-[calc(0.5rem+env(safe-area-inset-bottom))] border-stone-300 dark:border-stone-700 ${className}`,
+		className: `relative ${box} border-stone-300 dark:border-stone-700 ${className}`,
 		style,
 	};
 	const start =
