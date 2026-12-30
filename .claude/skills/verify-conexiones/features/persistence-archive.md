@@ -4,7 +4,7 @@ Progress per puzzle (tile order, guesses, the tips used, and whether the finishe
 
 The archive opens with today's block in sight, scrolled only as far as that needs: not at all when it fits under the calendar. A tap on `Archivo` inside the archive opens it again. A change of month or filter scrolls nothing, and back, forward and a reload find it where the player left it. In another month, or with today's puzzles filtered out, it opens at the top.
 
-A row is one line: number, meter or icon, the theme's icon on a themed puzzle (tinted row, see [themes.md](./themes.md)), and the status at the right edge. No text in it ever breaks. When the row is too narrow (themed puzzles and some three-digit numbers at 320 px) the status drops, whole, to a second line, still at the right edge.
+A row is one line: number, meter or icon, the theme's icon on a themed puzzle (tinted row, see [themes.md](./themes.md)), and the status at the right edge. No text in it ever breaks. When the row is too narrow (themed puzzles and some three-digit numbers at 320 px) the status drops, whole, to a second line, still at the right edge. A puzzle that was played keeps room for the widest status, `✅ Resuelto`, also while it says `Por cargar`, so its row is as tall before the month's results are here as after.
 
 ## How to get to it (user POV)
 

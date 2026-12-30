@@ -66,6 +66,10 @@ const ICONS: Record<Progress, string> = {
 	lost: "❌",
 };
 
+/** Room for the widest result of a puzzle that has been played, from before it is known: when it arrives, no row grows by a line under the player's finger. */
+const WIDEST_RESULT =
+	"before:invisible before:block before:h-0 before:content-['✅_Resuelto']";
+
 const CHIPS = [null, ...ARCHIVE_FILTERS] as const;
 
 function emptyText(filter: ArchiveFilter | null, month: Month): string {
@@ -131,7 +135,6 @@ function Months() {
 				puzzles={puzzles}
 				today={today}
 			/>
-			<ResultsFailed results={results} />
 			{/* As tall as the screen, so that a month or a filter with few puzzles does not pull the page from under the player's finger. */}
 			<section aria-labelledby="open-puzzles" className="min-h-dvh">
 				<div className="mb-4 flex items-center justify-between gap-4">
@@ -199,6 +202,7 @@ function Months() {
 					</div>
 				)}
 			</section>
+			<ResultsFailed results={results} />
 		</>
 	);
 }
@@ -264,7 +268,9 @@ function ArchiveDay({
 									/>
 									{puzzle.theme ? <ThemeMark theme={puzzle.theme} /> : null}
 								</span>
-								<span className="ml-auto text-sm whitespace-nowrap text-stone-600 dark:text-stone-400">
+								<span
+									className={`ml-auto text-right text-sm whitespace-nowrap text-stone-600 dark:text-stone-400 ${progress === "none" ? "" : WIDEST_RESULT}`}
+								>
 									{progress ? (
 										<>
 											<span aria-hidden="true">{ICONS[progress]}</span>{" "}

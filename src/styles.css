@@ -107,6 +107,15 @@
 	[data-mode="dark"] ::selection {
 		@apply bg-fuchsia-700;
 	}
+	/* A message that stays at the end of the screen, where it moves nothing. Not on a low screen or with very large letters: it would cover half of it. What gets the focus is never under it. */
+	@media (height >= 30rem) {
+		[data-over-the-page] {
+			position: sticky;
+		}
+		html:has([data-over-the-page]) {
+			scroll-padding-bottom: 11rem;
+		}
+	}
 	/* While a dialog is open, a finger or a wheel over it does not scroll the page behind. */
 	html:has(dialog:modal) {
 		overflow: hidden;

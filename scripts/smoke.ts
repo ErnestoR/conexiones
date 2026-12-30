@@ -494,6 +494,7 @@ const PARTS = {
 		monthRemovedJourney,
 		monthEndJourney,
 		slowMonthJourney,
+		stillRowsJourney,
 	],
 	kids: [
 		kidsPlayJourney,
@@ -5457,6 +5458,75 @@ async function slowMonthJourney(browser: Browser) {
 		done.every(Boolean)
 			? "✔ the calendar and the archive can be used while a month is on its way, and keep the focus"
 			: "· no month before the last one has puzzles; not exercised",
+	);
+}
+
+/** On a narrow screen or with large letters, no row of the archive moves when the month's results arrive, nor when they do not: a finger may be on its way to one. */
+async function stillRowsJourney(browser: Browser) {
+	const month = monthOf(dateOf(lastDay));
+	const STATES = ["won", "lost", "playing", "none"] as const;
+	const saved = inMonth(playable, month).flatMap((p, i) =>
+		savedGame(p, STATES[i % STATES.length] as ArchiveState),
+	);
+	const visit = async (width: number, letters: number) => {
+		const { page, open, close } = await visitorOn(browser, noonOf(lastDay), {
+			saved,
+		});
+		await page.setViewportSize({ width, height: PHONE.height });
+		await page.addInitScript((letters) => {
+			addEventListener("DOMContentLoaded", () => {
+				document.documentElement.style.fontSize = `${letters}px`;
+			});
+		}, letters);
+		const files = /\/puzzles-[^/]*\.json$/;
+		let answer = () => {};
+		const answered = new Promise<void>((resolve) => {
+			answer = resolve;
+		});
+		await page.route(files, async (route) => {
+			await answered;
+			await route.abort();
+		});
+		await open("/archivo");
+		const rows = archiveList(page).getByRole("link");
+		const waiting = rows.getByText("Por cargar");
+		await waiting.first().waitFor();
+		await settle(page);
+		const tops = () =>
+			rows.evaluateAll((all) =>
+				all.map((el) => Math.round(el.getBoundingClientRect().top + scrollY)),
+			);
+		const before = await tops();
+		const expectStill = async (when: string) => {
+			await settle(page);
+			const after = await tops();
+			const most = Math.max(
+				...after.map((top, i) => Math.abs(top - (before[i] ?? 0))),
+			);
+			expect(
+				after.length === before.length && most <= 1,
+				`at ${width}px with letters of ${letters}px no row should move ${when}, one moved by ${most}`,
+			);
+		};
+		answer();
+		const again = page.getByRole("button", { name: "Reintentar" });
+		await again.waitFor();
+		await expectStill("when the results do not arrive");
+		await page.unroute(files);
+		await again.click();
+		await untilCount(waiting, 0, "the results on their way");
+		await again.waitFor({ state: "detached" });
+		await expectStill("when they do");
+		await close();
+	};
+	const letters = [16, 20, 24];
+	await Promise.all(
+		[300, 320, 340, 360, 390, 430].map(async (width) => {
+			for (const size of letters) await visit(width, size);
+		}),
+	);
+	console.log(
+		"✔ no row of the archive moves when a month's results arrive or fail, from 300 to 430 px and with letters up to 150 %",
 	);
 }
 
