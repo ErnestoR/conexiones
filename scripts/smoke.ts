@@ -5195,11 +5195,21 @@ async function kidsLockedJourney(browser: Browser) {
 				(await day.getByRole("link").count()) === 0,
 				"a kids day should not open before midnight",
 			);
+			await days.setViewportSize({ width: 390, height: 240 });
 			await day.focus();
+			const place = await days.evaluate(() => {
+				scrollTo(0, document.body.scrollHeight);
+				return scrollY;
+			});
 			await day.getByRole("link").waitFor();
 			await untilFocusOn(
 				day.getByRole("link"),
 				"on the day that had it when it opened",
+			);
+			const now = await days.evaluate(() => scrollY);
+			expect(
+				place > 200 && now === place,
+				`midnight should not scroll the page, which was at ${place} and is at ${now}`,
 			);
 		})(),
 	]);
@@ -6693,7 +6703,7 @@ async function calendarKeysJourney() {
 			"the focus to be on the first day of the same column",
 			topIn(before, column),
 		);
-		// Up goes to the nearer one, which on the last month passes the focus on.
+		// Up goes to the nearer one, which on the last month keeps the focus, does nothing more and says so.
 		await press("Home");
 		for (let i = 0; i < 2; i++) await press("ArrowRight");
 		while (
@@ -6710,13 +6720,23 @@ async function calendarKeysJourney() {
 		await untilFocusOn(step("Mes siguiente"), "over a Saturday");
 		await press("Space");
 		await page.getByRole("grid", { name: monthName(month) }).waitFor();
-		await untilFocusOn(
-			step("Mes anterior"),
-			"on the last month, whose button leads nowhere",
-		);
+		for (const key of ["Space", "Enter"]) {
+			await untilFocusOn(
+				page.getByRole("button", { name: "Mes siguiente", disabled: true }),
+				`on the last month, before \`${key}\``,
+			);
+			const ring = await ringNow(page);
+			expect(ring === "ours", `a button that is off should have it: ${ring}`);
+			await press(key);
+			await settle(page);
+		}
+		await page.getByRole("grid", { name: monthName(month) }).waitFor();
+		await press("ArrowLeft");
+		await untilFocusOn(step("Mes anterior"), "from a button that is off");
+		await press("ArrowUp", "ArrowDown");
+		await expectDay(topIn(month, 6), "down from the month changer");
 
 		// A day opens, and the way back leads to it.
-		await press("ArrowDown");
 		await visit("/archivo", today);
 		const played = ordinary.words.date;
 		await press("ArrowLeft", "ArrowLeft");
@@ -6891,10 +6911,7 @@ async function keyboardPagesJourney(browser: Browser) {
 		await page.keyboard.press("Enter");
 		await settle(page);
 	}
-	await untilFocusOn(
-		page.getByRole("button", { name: "Mes siguiente" }),
-		"on the first month, whose button leads nowhere",
-	);
+	await untilFocusOn(earlier, "on the first month");
 	await press(nav.getByRole("link", { name: "Hoy" }));
 	await page.getByLabel("Tablero").waitFor();
 	await untilFocusOn(

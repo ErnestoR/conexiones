@@ -100,14 +100,12 @@ export function useCalendarKeys({
 	const [last, setLast] = useState<string | null>(null);
 	const entry = entryDay(month, last, today, open);
 
-	// After every commit: another month takes away the day that had the focus, and may be the last one that a button leads to.
+	// After every commit: another month takes away the day that had the focus, and so does midnight, which makes another square of it. Then the player pressed nothing, so the page stays where it is.
 	useLayoutEffect(() => {
-		const { buttons, dayAt } = partsOf(ref.current);
-		const active = document.activeElement;
-		if (focused.current && active === document.body)
-			dayAt(focused.current)?.focus();
-		else if (buttons.some((el) => el === active && !isUsable(el)))
-			buttons.find(isUsable)?.focus();
+		if (!focused.current || document.activeElement !== document.body) return;
+		partsOf(ref.current)
+			.dayAt(focused.current)
+			?.focus({ preventScroll: focused.current === last });
 	});
 
 	useFirstArrow(ref, '[data-date][tabindex="0"]', SIDEWAYS);
@@ -125,7 +123,7 @@ export function useCalendarKeys({
 			focused.current = null;
 		},
 		onKeyDown: (event) => {
-			// Held down, `Enter` would go through the months, and back from the last.
+			// Held down, `Enter` would run through the months.
 			if (event.key === "Enter" && event.repeat) event.preventDefault();
 			if (!isAlone(event)) return;
 			const { buttons, dayAt } = partsOf(ref.current);
