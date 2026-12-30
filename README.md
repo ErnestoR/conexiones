@@ -33,7 +33,7 @@ La primera vez que entras, una demostración juega sola y lo explica en poco má
 - **Archivo:** un calendario con tus resultados, todos los rompecabezas que ya se abrieron, día por día, y un botón **Aleatorio**. Los de días que no han llegado están bloqueados.
 - **Racha:** cuenta días. Basta con ganar uno de los rompecabezas del día.
 - **Fechas especiales:** en Navidad, Año Nuevo y Día de Reyes los rompecabezas son temáticos y llevan su propio ícono.
-- **Teclado y lector de pantalla:** se juega completo solo con el teclado, el calendario se recorre con las flechas, y cada ficha, pista, día y resultado tiene su texto para el lector de pantalla.
+- **Teclado y lector de pantalla:** se juega completo solo con el teclado, el calendario y la lista del archivo se recorren con las flechas, y cada ficha, pista, día y resultado tiene su texto para el lector de pantalla.
 - **Claro u oscuro:** sigue a tu dispositivo, como las imágenes de esta página, o elige uno en el menú.
 - **Borrar progreso:** en el mismo menú, para empezar de cero. Antes pregunta, porque no se puede deshacer.
 

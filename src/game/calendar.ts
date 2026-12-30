@@ -73,6 +73,12 @@ export function topDay(month: Month, column: number): string {
 	return dateOf(dayOf(first) + ((column - columnOf(first) + 7) % 7));
 }
 
+/** The last day of its month in the column of a date. */
+export function bottomDay(date: string): string {
+	const below = dayTarget("ArrowDown", date);
+	return below ? bottomDay(below) : date;
+}
+
 /**
  * The day that a key leads to from another, as in any calendar, or null when it
  * leads to none. Left and right go on into the next month or the one before, and

@@ -5,11 +5,13 @@ import {
 	useNavigate,
 } from "@tanstack/react-router";
 import { type Ref, useRef } from "react";
+import { useArchiveKeys } from "~/components/archiveKeys";
 import { DifficultyIndicator } from "~/components/DifficultyIndicator";
 import { PICTOGRAM_CLASS, typeName } from "~/components/difficulty";
 import { ResultsFailed } from "~/components/LoadFailed";
 import { PictogramIcon } from "~/components/PictogramIcon";
 import { RESULT_NAMES, UNKNOWN_RESULT } from "~/components/ProgressMark";
+import { pressable } from "~/components/pressable";
 import { ResultsCalendar } from "~/components/ResultsCalendar";
 import { SkeletonBlock } from "~/components/Skeleton";
 import { ThemeMark } from "~/components/ThemeMark";
@@ -66,6 +68,10 @@ const ICONS: Record<Progress, string> = {
 	lost: "❌",
 };
 
+/** Room for the widest result of a puzzle that has been played, from before it is known: when it arrives, no row grows by a line under the player's finger. */
+const WIDEST_RESULT =
+	"before:invisible before:block before:h-0 before:content-['✅_Resuelto']";
+
 const CHIPS = [null, ...ARCHIVE_FILTERS] as const;
 
 function emptyText(filter: ArchiveFilter | null, month: Month): string {
@@ -107,6 +113,9 @@ function Months() {
 	);
 	const todaysBlock = useRef<HTMLDivElement>(null);
 	useArchiveScroll(todaysBlock);
+	const { list, entry, keys } = useArchiveKeys(
+		days.flatMap(({ day }) => day.map(({ id }) => id)),
+	);
 
 	// From every month, not only the one in sight.
 	const random = () => {
@@ -116,7 +125,7 @@ function Months() {
 	};
 
 	return (
-		<>
+		<div {...keys}>
 			<ResultsCalendar
 				month={month}
 				onMonth={(mes) =>
@@ -131,17 +140,15 @@ function Months() {
 				puzzles={puzzles}
 				today={today}
 			/>
-			<ResultsFailed results={results} />
 			{/* As tall as the screen, so that a month or a filter with few puzzles does not pull the page from under the player's finger. */}
-			<section aria-labelledby="open-puzzles" className="min-h-dvh">
+			<section aria-labelledby="open-puzzles" className="min-h-dvh" ref={list}>
 				<div className="mb-4 flex items-center justify-between gap-4">
 					<h2 className="font-bold" id="open-puzzles">
 						Rompecabezas abiertos
 					</h2>
 					<button
-						className="rounded-full bg-stone-900 px-4 py-2 text-sm font-semibold text-stone-50 hover:bg-stone-700 disabled:cursor-not-allowed disabled:opacity-40 dark:bg-stone-100 dark:text-stone-900 dark:hover:bg-stone-300"
-						disabled={filtered.length === 0}
-						onClick={random}
+						className="rounded-full bg-stone-900 px-4 py-2 text-sm font-semibold text-stone-50 hover:bg-stone-700 aria-disabled:cursor-not-allowed aria-disabled:bg-stone-900/40 dark:bg-stone-100 dark:text-stone-900 dark:hover:bg-stone-300 dark:aria-disabled:bg-stone-100/40"
+						{...pressable(filtered.length === 0, random)}
 						type="button"
 					>
 						Aleatorio
@@ -189,6 +196,7 @@ function Months() {
 								<ArchiveDay
 									date={date}
 									day={day}
+									entry={entry}
 									isToday={isToday}
 									key={date}
 									progressOf={results.progressOf}
@@ -199,7 +207,8 @@ function Months() {
 					</div>
 				)}
 			</section>
-		</>
+			<ResultsFailed results={results} />
+		</div>
 	);
 }
 
@@ -207,12 +216,15 @@ function Months() {
 function ArchiveDay({
 	date,
 	day,
+	entry,
 	isToday,
 	progressOf,
 	ref,
 }: {
 	date: string;
 	day: readonly PuzzleCard[];
+	/** The number of the puzzle that is the one stop of `Tab` in the list. */
+	entry: number | undefined;
 	isToday: boolean;
 	progressOf: Results["progressOf"];
 	ref: Ref<HTMLDivElement> | undefined;
@@ -249,9 +261,10 @@ function ArchiveDay({
 						<li className="group" key={puzzle.id}>
 							{/* The status never breaks: when a row runs out of width it drops, whole, to a second line. */}
 							<Link
-								className={`flex flex-wrap items-center justify-between gap-x-2 gap-y-1 px-3 py-3 group-first:rounded-t-[7px] group-last:rounded-b-[7px] sm:px-4 ${look.className}`}
+								className={`flex flex-wrap items-center justify-between gap-x-2 gap-y-1 px-3 py-3 group-first:scroll-mt-[calc(2.75rem+env(safe-area-inset-top))] group-first:rounded-t-[7px] group-last:rounded-b-[7px] sm:px-4 ${look.className}`}
 								params={{ id: String(puzzle.id) }}
 								style={look.style}
+								tabIndex={puzzle.id === entry ? 0 : -1}
 								to="/rompecabezas/$id"
 							>
 								<span className="flex flex-wrap items-center gap-2 font-semibold">
@@ -264,7 +277,9 @@ function ArchiveDay({
 									/>
 									{puzzle.theme ? <ThemeMark theme={puzzle.theme} /> : null}
 								</span>
-								<span className="ml-auto text-sm whitespace-nowrap text-stone-600 dark:text-stone-400">
+								<span
+									className={`ml-auto text-right text-sm whitespace-nowrap text-stone-600 dark:text-stone-400 ${progress === "none" ? "" : WIDEST_RESULT}`}
+								>
 									{progress ? (
 										<>
 											<span aria-hidden="true">{ICONS[progress]}</span>{" "}
