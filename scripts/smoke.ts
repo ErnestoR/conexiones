@@ -5535,6 +5535,8 @@ async function stillRowsJourney(browser: Browser) {
 		await untilCount(waiting, 0, "the results on their way");
 		await again.waitFor({ state: "detached" });
 		await expectStill("when they do");
+		// After a tap the arrows scroll the page from where it is: no row has the focus.
+		await untilFocusOn(page.locator("main h1"), "after a tap on `Reintentar`");
 		expect((await ringNow(page)) === "none", "a tap should show no ring");
 		await close();
 	};
