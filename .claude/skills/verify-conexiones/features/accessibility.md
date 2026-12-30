@@ -10,7 +10,7 @@ The same page for everybody, playable without a mouse and without seeing it. The
 - **Where the focus stays.** On the button that was pressed, after a guess, a group, a tip or a shuffle; on `Enviar` through a loss until the end screen opens. A tile that goes away with the focus on it, which happens with a screen reader, passes it to the tile that takes its place.
 - **From page to page.** To the heading of what opened, and on the way back to the link that led there. A link of the top bar keeps it, and the title of the new page is read out.
 - **What is read out.** One hidden `status` in the game says each result once: `¡Casi! Errores restantes: 3.`, `No es un grupo. Errores restantes: 2.`, `Grupo resuelto: <categoría>. <las cuatro>.`, `Ya lo intentaste.`, `Tablero mezclado.`, `Solo puedes elegir cuatro.`, `Fin de la partida: …`. The tips are read by their own list. Toasts over the page are `aria-hidden`.
-- **The ring.** 3 px, 2 px away from what it marks, blue in light and sky blue in dark mode. Only for the keyboard; a heading that takes the focus has none.
+- **The ring.** 3 px, 2 px away from what it marks: a deep shade of the groups' blue in light mode, their purple in dark mode (`FOCUS_CLASS` in `levels.ts`). It lies on a shadow in the page's color, which is all it touches, also beside a selected tile or a solved bar. A heading has it closer; a dialog and the sound switch have it inside, because on a phone there is no room around them. Only for the keyboard, on a heading too. In forced colors it has the system's color. Selected text has the same two hues.
 - **The rule in the help.** `Con el teclado: …` is the last of the written rules, only on a device with a mouse or a trackpad (`any-pointer: fine`).
 
 ## How to get to it (user POV)
@@ -23,6 +23,7 @@ Press `Tab` on any page.
 
 - `arrowTo(page, name)` and `arrowToButton(page, /^Enviar$/)` press only arrows; `pickByKeyboard` selects four and goes down to `Enviar`. `untilFocusOn(locator, when)` waits for the focus.
 - `recordHeard`, an init script, collects what appears in the live regions that a screen reader can reach: not hidden, not inert, not behind a modal dialog. `expectHeard(page, texts, when)` wants exactly those texts, each once.
+- `ringNow(page)` says whether what has the focus has our ring, `none`, or what is wrong with it. WebKit shows no ring on what a script focuses after a click: press a key first, or `focus({ focusVisible: true })`.
 - `mainScreens` is the list of screens that `focusRingJourney` and `axeJourney` go through, at 320 px in light and 1280 px in dark mode. Add a new screen there.
 - `arrowsJourney` plays with the arrows and no `Tab`, in Chromium and in WebKit, because Safari's `Tab` skips buttons and links by default and a click there focuses no button. It needs `playwright install webkit`; in CI only the `a11y` job installs it.
 - For a second opinion, run the other journeys in WebKit from a throwaway copy: `Alt+Tab` instead of `Tab`, and no clipboard permissions.

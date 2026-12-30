@@ -6080,6 +6080,23 @@ async function untilFocusOn(locator: Locator, when: string) {
 	throw new Error(`✖ the focus should be on ${locator} ${when}, got ${now}`);
 }
 
+/** The ring on what has the focus: `ours`, `none`, or what is wrong with it. `color` is a CSS color, by default the one of `levels.ts`. */
+function ringNow(page: Page, color = "var(--focus)"): Promise<string> {
+	return page.evaluate((color) => {
+		const { outlineStyle, outlineWidth, outlineColor } = getComputedStyle(
+			document.activeElement as Element,
+		);
+		if (outlineStyle === "none") return "none";
+		const probe = document.createElement("i");
+		probe.style.cssText = `forced-color-adjust: none; color: ${color}`;
+		document.body.append(probe);
+		const wanted = `solid 3px ${getComputedStyle(probe).color}`;
+		probe.remove();
+		const ring = `${outlineStyle} ${outlineWidth} ${outlineColor}`;
+		return ring === wanted ? "ours" : `${ring}, not ${wanted}`;
+	}, color);
+}
+
 /** With the arrows alone, from wherever the focus is on the board or its buttons, to a tile. */
 async function arrowTo(page: Page, name: string) {
 	for (let i = 0; i < 12; i++) {
@@ -6361,16 +6378,17 @@ async function arrowsJourney() {
 		const tiles = page.getByLabel("Tablero").first().locator("[data-word]");
 		const button = (name: string) =>
 			page.locator("main").getByRole("button", { name, exact: true });
-		const ring = () =>
-			page.evaluate(
-				() =>
-					getComputedStyle(document.activeElement as Element).outlineStyle !==
-					"none",
+		const expectRing = async (wanted: "ours" | "none", when: string) => {
+			const ring = await ringNow(page);
+			expect(
+				ring === wanted,
+				`the ring should be ${wanted} ${when}, got ${ring}`,
 			);
+		};
 		const expectFirstTile = async (key: string, when: string) => {
 			await page.keyboard.press(key);
 			await untilFocusOn(tiles.first(), `at the first arrow ${when}`);
-			expect(await ring(), `the first tile should have the ring ${when}`);
+			await expectRing("ours", `on the first tile ${when}`);
 		};
 
 		await page.goto(`${pages.origin}${BASE}${pathOf(p)}`);
@@ -6384,6 +6402,7 @@ async function arrowsJourney() {
 		);
 		await page.keyboard.press("Escape");
 		await untilTutorialCloses(page);
+		await expectRing("ours", "on the heading after `Escape`");
 		await expectFirstTile("ArrowDown", "after the first visit's tutorial");
 
 		await page.reload();
@@ -6398,7 +6417,7 @@ async function arrowsJourney() {
 
 		await tiles.nth(5).click();
 		await untilFocusOn(tiles.nth(5), "after a click");
-		expect(!(await ring()), "a click should not show the ring");
+		await expectRing("none", "after a click");
 		await page.keyboard.press("ArrowRight");
 		await untilFocusOn(tiles.nth(6), "at an arrow after a click");
 		await button("Deseleccionar todo").click();
@@ -6418,6 +6437,11 @@ async function arrowsJourney() {
 		await untilFocusOn(endHeading(page), "when the end screen opens");
 		await page.keyboard.press("Escape");
 		await untilFocusOn(endButton(page), "after `Escape` on the end screen");
+		await endButton(page).click();
+		await untilFocusOn(endHeading(page), "when a click opens the end screen");
+		await expectRing("none", "on the end screen that a click opened");
+		await page.keyboard.press("Escape");
+		await untilFocusOn(endButton(page), "after `Escape` once more");
 		expect(
 			await page.evaluate(() => {
 				(document.activeElement as HTMLElement).blur();
@@ -6715,9 +6739,10 @@ async function focusRingJourney(browser: Browser) {
 			const stop = await page.evaluate(() => {
 				const el = document.activeElement as HTMLElement;
 				if (el === document.body) return null;
-				const { outlineStyle, outlineWidth, outlineOffset } =
-					getComputedStyle(el);
+				const { boxShadow, outlineOffset, outlineWidth } = getComputedStyle(el);
 				const { left, right, top, bottom } = el.getBoundingClientRect();
+				const out =
+					Number.parseFloat(outlineOffset) + Number.parseFloat(outlineWidth);
 				const over = document.elementFromPoint(
 					(left + right) / 2,
 					(top + bottom) / 2,
@@ -6725,22 +6750,25 @@ async function focusRingJourney(browser: Browser) {
 				const name = el.getAttribute("aria-label") ?? el.textContent;
 				return {
 					id: `${[...document.querySelectorAll("*")].indexOf(el)} ${name}`,
-					ring:
-						el.matches(":focus-visible") &&
-						`${outlineStyle} ${outlineWidth} ${outlineOffset}` ===
-							"solid 3px 2px",
+					// Not on a dialog and the sound switch, which have the ring inside, nor on the open link to the kids section, which has a line of its own.
+					bed:
+						boxShadow.includes("0px 0px 0px 6px") ||
+						el.matches('dialog, [role="switch"], .active[href$="/ninos"]'),
 					whole:
-						left >= 0 &&
-						right <= innerWidth &&
-						top >= 0 &&
-						bottom <= innerHeight &&
+						left - out >= 0 &&
+						right + out <= innerWidth &&
+						top - out >= 0 &&
+						bottom + out <= innerHeight &&
 						(el.contains(over) || over?.contains(el)),
 				};
 			});
 			if (!stop) continue;
 			if (seen.has(stop.id)) break;
 			seen.add(stop.id);
-			if (!stop.ring) problems.push(`${where}: no ring on ${stop.id}`);
+			const ring = await ringNow(page);
+			if (ring !== "ours") problems.push(`${where}: ${stop.id} has ${ring}`);
+			if (!stop.bed)
+				problems.push(`${where}: the ring of ${stop.id} has no bed`);
 			if (!stop.whole) problems.push(`${where}: ${stop.id} is out of sight`);
 		}
 		stops += seen.size;
@@ -6755,11 +6783,7 @@ async function focusRingJourney(browser: Browser) {
 	const { page, open } = await kidsPage(browser, ORDINARY_DAY);
 	const expectNoRing = async (when: string) =>
 		expect(
-			await page.evaluate(
-				() =>
-					getComputedStyle(document.activeElement as Element).outlineStyle ===
-					"none",
-			),
+			(await ringNow(page)) === "none",
 			`a player with a mouse should see no ring ${when}`,
 		);
 	await open(pathOf(ordinary.words));
@@ -6772,6 +6796,16 @@ async function focusRingJourney(browser: Browser) {
 	await page.getByRole("button", { name: "Ver tablero" }).click();
 	await untilFocusOn(endButton(page), "after `Ver tablero`");
 	await expectNoRing("after the end screen");
+	// With the system's own colors, also the tiles that keep ours.
+	await page.emulateMedia({ forcedColors: "active" });
+	await open(pathOf(ordinary.pictures));
+	await page.locator("main [data-word]").first().focus();
+	await page.keyboard.press("Space");
+	const forced = await ringNow(page, "Highlight");
+	expect(
+		forced === "ours",
+		`in forced colors the ring should be the system's, got ${forced}`,
+	);
 	await page.context().close();
 	console.log(
 		`✔ every stop of the keyboard has its ring, whole and in sight (${stops} on ${total} screens), and a mouse never shows it`,

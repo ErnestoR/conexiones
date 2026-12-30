@@ -1,10 +1,11 @@
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { describe, expect, it } from "vitest";
-import { DIFFICULTY_TIERS } from "~/data/schema";
+import { DIFFICULTIES, DIFFICULTY_TIERS } from "~/data/schema";
 import { THEME_IDS, THEMES } from "~/data/themes";
 import { SECONDARY_CLASS } from "./Controls";
 import { PICTOGRAM_CLASS, TIER_CLASSES, UNLIT_CLASS } from "./difficulty";
+import { DIFFICULTY_CLASSES, FOCUS_CLASS } from "./levels";
 import { RESULT_CLASSES } from "./ProgressMark";
 import { SOUND_CLASS } from "./SoundSwitch";
 import { TIP_DISC_CLASS, tileClasses } from "./Tile";
@@ -25,10 +26,11 @@ const TEXT_MINIMUM = 4.5;
 /** The page's background, in `__root.tsx`. */
 const PAGE = "bg-stone-50 dark:bg-stone-900";
 
-/** The ring around whatever has the keyboard's focus. */
-const RING = /:focus-visible \{\s*@apply ([^;]+);/.exec(
-	readFileSync(new URL("../styles.css", import.meta.url), "utf8"),
-)?.[1] as string;
+const styles = readFileSync(new URL("../styles.css", import.meta.url), "utf8");
+/** What the focus ring lies on, inside and outside: `box-shadow` in `styles.css`, in light and dark mode. */
+const RING_BED = [
+	...styles.matchAll(/box-shadow: 0 0 0 6px var\(--color-([a-z]+-\d+)\)/g),
+].map(([, name]) => name as string);
 
 /** Linear red, green and blue, 0 to 1. */
 type Color = [number, number, number];
@@ -206,10 +208,48 @@ describe.each(MODES)("in %s mode, at least 3:1", (mode) => {
 	});
 
 	it("the ring of the keyboard's focus", () => {
-		expectReadable("the ring", classColor(RING, mode, "", "outline"), [
+		const name = FOCUS_CLASS.split(" ")
+			.at(mode === "dark" ? 1 : 0)
+			?.match(/--color-([a-z]+-\d+)/)?.[1] as string;
+		const ring = tailwind(name);
+		const bed = tailwind(RING_BED.at(mode === "dark" ? 1 : 0) as string);
+		expect(bed, "it lies on the page's color").toEqual(classColor(PAGE, mode));
+		const tile = tileClasses(false, false);
+		expectReadable("the ring", ring, [
+			["what it lies on", bed],
 			...rows,
 			["today's tint", classColor(TODAY_TINT, mode)],
+			["a tile", classColor(tile, mode, "", "bg")],
+			["a button", classColor(SECONDARY_CLASS, mode, "hover:", "bg")],
+			// In dark mode nothing is 3:1 on the page, a tile and a bar: there, as on a selected tile, it takes the bed.
+			...(mode === "light"
+				? DIFFICULTIES.map((group): [string, Color] => [
+						`the ${group} bar`,
+						classColor(DIFFICULTY_CLASSES[group], mode),
+					])
+				: []),
 		]);
+	});
+
+	it("selected text, at least 4.5:1, on the page and on every bar", () => {
+		const selection = /::selection \{\s*@apply ([^;]+);/.exec(
+			styles,
+		)?.[1] as string;
+		const back = classColor(selection, mode, "", "bg");
+		expectReadable(
+			"the text",
+			classColor(selection, mode, "", "text"),
+			[["its selection", back]],
+			TEXT_MINIMUM,
+		);
+		expectReadable(
+			"the selection",
+			back,
+			DIFFICULTIES.map((group) => [
+				`the ${group} bar`,
+				classColor(DIFFICULTY_CLASSES[group], mode),
+			]),
+		);
 	});
 
 	it("the outlined buttons, `Pista` among them", () => {
