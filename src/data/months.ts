@@ -113,7 +113,7 @@ function monthsOf(section: "puzzles" | "kids"): [string, string][] {
  * this month's puzzles or, while it has none, the ones before. A calendar with a
  * month in its URL waits for its script.
  */
-export const askForTheMonth = `(function(m,d,u,l){
+export const askForTheMonth = `data:text/javascript,${encodeURIComponent(`(function(m,d,u,l){
 m={"":0,archivo:0,ninos:1,"ninos/dias":1}[location.pathname.slice(${import.meta.env.BASE_URL.length}).replace(/\\/$/,"")];
 if(m==null||/[?&]mes=/.test(location.search))return;
 m=${JSON.stringify([monthsOf("puzzles"), monthsOf("kids")])}[m];
@@ -121,4 +121,4 @@ d=new Date;d=d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2);
 m.forEach(function(f){if(f[0]<=d)u=f[1]});
 if(!u)return;
 l=document.createElement("link");l.rel="preload";l.as="fetch";l.crossOrigin="anonymous";l.href=u;document.head.append(l)
-})()`;
+})()`)}`;

@@ -102,9 +102,8 @@ function RootDocument({
 		<html className={FOCUS_CLASS} data-shell={shell ? "" : undefined} lang="es">
 			<head>
 				<meta charSet="utf-8" />
-				{/* Before the stylesheet, which it would wait for. */}
-				{/* biome-ignore lint/security/noDangerouslySetInnerHtml: written by the build, from the names of its files */}
-				<script dangerouslySetInnerHTML={{ __html: askForTheMonth }} />
+				{/* Inline, it would wait for the stylesheet, which React puts before it. */}
+				<script async src={askForTheMonth} />
 				<HeadContent />
 				{/* Not in `head()`, which keeps only one tag per name. */}
 				<meta

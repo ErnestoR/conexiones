@@ -4335,6 +4335,7 @@ async function offlineJourney(browser: Browser) {
 	const page = await open("/");
 	await dailyHeading(page, todayId(nextDay)).waitFor();
 	const tiles = page.getByLabel("Tablero").getByRole("button");
+	const start = Date.now();
 	for (const p of everyPlayable) {
 		if (!isOpen(p, nextDay)) continue;
 		await page.goto(`${pages.origin}${BASE}${pathOf(p)}`);
@@ -4353,6 +4354,12 @@ async function offlineJourney(browser: Browser) {
 			`#${p.id} should have its drawings offline`,
 		);
 	}
+	// About 0.1 s each. A placeholder that is held for a moment, although the file is on the device, takes 0.8.
+	const seconds = (Date.now() - start) / 1000 / everyPlayable.length;
+	expect(
+		seconds < 0.6,
+		`a puzzle should open at once offline, took ${seconds.toFixed(2)} s`,
+	);
 	const linked = await page.evaluate(() =>
 		Promise.all(
 			[
@@ -4367,7 +4374,7 @@ async function offlineJourney(browser: Browser) {
 		"everything a page links to should be on the device: Safari waits for it",
 	);
 	console.log(
-		`✔ all ${everyPlayable.length} puzzles open offline after one visit`,
+		`✔ all ${everyPlayable.length} puzzles open offline after one visit, in ${seconds.toFixed(2)} s each`,
 	);
 
 	for (const p of [puzzle, ...(pictogram ? [pictogram] : [])]) {
@@ -4856,7 +4863,8 @@ async function ownMonthJourney(browser: Browser) {
 			noonOf(today),
 		);
 		if (built) {
-			pages.sticks = (file) => file.endsWith(".js");
+			// Nor for the stylesheet, which holds up the scripts after it.
+			pages.sticks = (file) => /\.(js|css)$/.test(file);
 			pages.network = "stuck";
 			await page.goto(`${pages.origin}${BASE}${path}`, {
 				waitUntil: "commit",
@@ -5157,6 +5165,35 @@ async function slowMonthJourney(browser: Browser) {
 		await nameHas(page, "Resuelto");
 		await untilFocusOn(day(page), "when the results have come");
 		await slow.close();
+
+		if (section === "archive") {
+			// The results that a reload waits for do not cost the player's place.
+			const left = await visitorOn(browser, noonOf(lastDay), { saved });
+			await left.open(`${path}?spa&mes=${monthOf(won.date)}`);
+			await nameHas(left.page, "Resuelto");
+			const last = archiveList(left.page).getByRole("link").last();
+			await last.scrollIntoViewIfNeeded();
+			const { y } = await boxOf(last);
+			// The page hears of a scroll in the next frame.
+			await sleep(300);
+			await left.page.route(
+				new RegExp(`/${monthFileOf(won)}-`),
+				async (route) => {
+					await sleep(400);
+					await route.continue();
+				},
+			);
+			await left.page.reload();
+			await left.page.getByRole("status", { name: "Cargando" }).waitFor();
+			await nameHas(left.page, "Resuelto");
+			await sleep(200);
+			const after = (await boxOf(last)).y;
+			expect(
+				y < PHONE.height && Math.abs(after - y) <= 1,
+				`a reload should keep the place in the archive, went from ${y} to ${after}`,
+			);
+			await left.close();
+		}
 
 		// A link to a puzzle of that month opens after a second at most, and says what it waits for.
 		const late = await visitorOn(browser, noonOf(lastDay));
