@@ -8,7 +8,7 @@ An error takes away only its own part of the page, and what is saved is never lo
 - **The same error after `Volver a cargar`:** `Volvió a fallar`, with a link to the archive too (`Otros días` for kids). Nothing loads by itself.
 - **The tutorial, the menu, the question before erasing or the end screen broke, or something failed after a tap:** it closes, and a dialog over the board says `Algo salió mal`, with `Seguir` and `Volver a cargar`. The game goes on.
 - **The confetti, the sound or the counts:** nothing. **The top bar:** only `Conexiones` is left. **The archive's calendar:** a sentence in its place; the list works.
-- **The game's code did not arrive:** `No pudimos cargar el juego`, with `Volver a cargar`.
+- **The game's code did not arrive:** `No pudimos cargar el juego`, with `Volver a cargar`. A script of an extension or of another project that does not arrive changes nothing.
 - **An unknown address or puzzle:** says so, with the link to today.
 
 ## Odd saves

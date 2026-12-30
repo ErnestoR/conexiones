@@ -77,11 +77,12 @@ export function ErrorPage({ error }: { error: unknown }) {
  * For the top of every built page, as text: when the game's code does not
  * arrive, nothing else here can run, and the page would wait for ever. It says
  * the same as `LoadFailed`, the first time that it fails. The code itself does
- * not carry it.
+ * not carry it. Only for our own script: extensions add theirs to a page whose
+ * game is running, and other projects share the origin.
  */
 export const WITHOUT_CODE = !import.meta.env.SSR
 	? ""
-	: `addEventListener("error",({target})=>{if(target.type!=="module")return;const main=document.querySelector("main")??document.body.appendChild(document.createElement("main"));main.className="${PAGE_CLASS}";main.innerHTML='<div class="${BOX_CLASS}"><div role="alert"><h1 class="text-lg font-bold">No pudimos cargar el juego</h1><p class="mt-3">Revisa tu conexión a internet e inténtalo de nuevo. Lo que ya jugaste sigue guardado.</p></div><button class="${PRIMARY_CLASS} mt-2" onclick="location.reload()" type="button">Volver a cargar</button></div>'},true)`;
+	: `addEventListener("error",({target})=>{if(target.type!=="module"||!target.src?.startsWith(location.origin+"${BASE}"))return;const main=document.querySelector("main")??document.body.appendChild(document.createElement("main"));main.className="${PAGE_CLASS}";main.innerHTML='<div class="${BOX_CLASS}"><div role="alert"><h1 class="text-lg font-bold">No pudimos cargar el juego</h1><p class="mt-3">Revisa tu conexión a internet e inténtalo de nuevo. Lo que ya jugaste sigue guardado.</p></div><button class="${PRIMARY_CLASS} mt-2" onclick="location.reload()" type="button">Volver a cargar</button></div>'},true)`;
 
 /** For an address that leads nowhere. */
 export function NotFound({

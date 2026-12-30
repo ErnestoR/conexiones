@@ -10137,6 +10137,28 @@ async function brokenPartsJourney() {
 			},
 		],
 		["the top bar", { texts: ["Principal"] }],
+		[
+			"a script that is not ours",
+			{
+				init: () => {
+					const add = () => {
+						for (const src of [
+							"chrome-extension://abcdefghijklmnopabcdefghijklmnop/x.js",
+							"/another-project/x.js",
+						])
+							document.head.append(
+								Object.assign(document.createElement("script"), {
+									type: "module",
+									src,
+								}),
+							);
+					};
+					// While React takes the page over, and all through the game.
+					addEventListener("load", add);
+					addEventListener("click", add);
+				},
+			},
+		],
 	];
 	await alsoInSafari((newContext) =>
 		Promise.all([

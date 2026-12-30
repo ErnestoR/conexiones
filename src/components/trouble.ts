@@ -17,8 +17,8 @@ export const useTrouble = () =>
 
 /** Where this site's own scripts are. */
 const HERE = new URL(".", import.meta.url).href;
-/** The built page was not as React expected it, and React has drawn it again: browser extensions do that. */
-const REDRAWN = /React error #4\d\d;/;
+/** React has drawn it again, and all is well: the built page was not as it expected, which browser extensions do, or a render failed once (520). */
+const REDRAWN = /React error #(4\d\d|520);/;
 
 /**
  * Tells the player of an error that React does not see: after a tap, in a timer

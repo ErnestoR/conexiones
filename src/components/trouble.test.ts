@@ -66,6 +66,7 @@ describe("an error that React does not see", () => {
 	it("is not told when React has only drawn the page again", () => {
 		watchErrors();
 		onPage(failed("Minified React error #418; visit https://react.dev"));
+		onPage(failed("Minified React error #520; visit https://react.dev"));
 		expect(tell).not.toHaveBeenCalled();
 		onPage(failed("Minified React error #185; visit https://react.dev"));
 		expect(tell).toHaveBeenCalledTimes(1);
