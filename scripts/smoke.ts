@@ -414,6 +414,8 @@ const APP_PATHS = [
 const KIDS_TODAY = "2026-12-06";
 /** When the invented ordinary puzzles of that site are open: later than any day the journeys visit. */
 const ORDINARY_DAY = lastDay + 500;
+/** After this long a second tap surely counts: the page's ticks can come a little late. */
+const GUARD_OVER_MS = TIP_GUARD_MS + 200;
 /** What every menu holds, before anything is changed. */
 const SETTINGS = [
 	"menuitemcheckbox Sonido al ganar true",
@@ -502,6 +504,7 @@ const PARTS = {
 	],
 	tips: [
 		tipsJourney,
+		frozenTipJourney,
 		tipsAcrossGroupsJourney,
 		oldSaveTipJourney,
 		tipLayoutJourney,
@@ -3418,7 +3421,7 @@ async function tipsJourney(browser: Browser) {
 	);
 
 	// The pair, with the keyboard. The marks are not a selection, and a selected tile keeps its mark.
-	await sleep(TIP_GUARD_MS);
+	await sleep(GUARD_OVER_MS);
 	await tipButton(page).focus();
 	await page.keyboard.press("Enter");
 	await expectTips(page, 1, [clueText(yellow), pairText(puzzle, yellow)]);
@@ -3434,7 +3437,7 @@ async function tipsJourney(browser: Browser) {
 		"a selected tile should keep its mark",
 	);
 
-	await sleep(TIP_GUARD_MS);
+	await sleep(GUARD_OVER_MS);
 	await tipButton(page).focus();
 	await page.keyboard.press("Space");
 	const all = [
@@ -3481,6 +3484,38 @@ async function tipsJourney(browser: Browser) {
 		"✔ three tips, in order, by tap and keyboard, kept over a reload, counted at the end",
 	);
 	await context.close();
+}
+
+/** A page that stops for a moment does not turn a double tap into two tips. */
+async function frozenTipJourney(browser: Browser) {
+	const context = await browser.newContext({
+		viewport: PHONE,
+		hasTouch: true,
+		reducedMotion: "reduce",
+	});
+	const page = watched(await context.newPage());
+	const start = noonOf(lastDay).getTime();
+	await page.clock.install({ time: start });
+	await page.goto(`${ORIGIN}${BASE}/rompecabezas/${puzzle.id}`);
+	await expectTips(page, 3, []);
+	await page.clock.pauseAt(start + 3_600_000);
+	const tips = [clueText(yellow), pairText(puzzle, yellow)];
+	for (const [i, press] of [
+		() => tipButton(page).tap(),
+		() => tipButton(page).press("Enter"),
+	].entries()) {
+		await press();
+		// The page did nothing meanwhile: its clock says that the second one is late, and it is not.
+		await page.clock.fastForward(2 * TIP_GUARD_MS);
+		await press();
+		await settle(page);
+		await expectTips(page, 2 - i, tips.slice(0, i + 1));
+		await page.clock.runFor(TIP_GUARD_MS);
+	}
+	await context.close();
+	console.log(
+		"✔ a second tap or key on `Pista` that waited for a frozen page costs no tip",
+	);
 }
 
 /** Each tip is about the easiest group left, on a pictogram puzzle when there is one, in dark mode. */
@@ -5488,7 +5523,7 @@ async function instructionsJourney(browser: Browser) {
 		for (const left of [2, 1, 0]) {
 			await tipButton(page).click();
 			await untilCount(tipItems(page), 3 - left, "the tips in sight");
-			await sleep(TIP_GUARD_MS);
+			await sleep(GUARD_OVER_MS);
 		}
 		await tipItems(page)
 			.getByText(new RegExp(`${entries} marcad[ao]s van junt[ao]s`))
@@ -6488,7 +6523,7 @@ async function keyboardGameJourney() {
 				await page.keyboard.press("Enter");
 				await expectHeard(page, [text], "after a tip");
 				await untilFocusOn(button(/^Pista,/), "after a tip");
-				await sleep(TIP_GUARD_MS);
+				await sleep(GUARD_OVER_MS);
 			}
 
 			for (const [i, group] of p.groups.entries()) {
@@ -7586,7 +7621,7 @@ async function eraseJourney(browser: Browser) {
 	])
 		await question.getByText(text).waitFor();
 	await heardNow(page);
-	await sleep(TIP_GUARD_MS);
+	await sleep(GUARD_OVER_MS);
 	await question.getByRole("button", { name: "Borrar progreso" }).click();
 	await expectHeard(page, ["Progreso borrado"], "after the progress is erased");
 	await untilFocusOn(menuButton(page), "after the progress is erased");
@@ -8565,7 +8600,7 @@ async function gamesCountedJourney(browser: Browser) {
 	phone.counted();
 
 	await tipButton(page).click();
-	await sleep(TIP_GUARD_MS);
+	await sleep(GUARD_OVER_MS);
 	await tipButton(page).click();
 	await page.getByRole("button", { name: "Mezclar" }).click();
 	await expectCounted(phone, [], "asking for tips and shuffling");

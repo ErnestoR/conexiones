@@ -54,6 +54,7 @@ import { Confetti } from "./Confetti";
 import { Controls } from "./Controls";
 import { DaySwitch } from "./DaySwitch";
 import { DifficultyIndicator } from "./DifficultyIndicator";
+import { afterDoubleTap } from "./doubleTap";
 import { EndScreen } from "./EndScreen";
 import { entryName } from "./entryName";
 import { Mistakes } from "./Mistakes";
@@ -62,7 +63,6 @@ import {
 	BOUNCE_TOTAL_MS,
 	LOSS_END_SCREEN_MS,
 	MOTION,
-	TIP_GUARD_MS,
 	TOAST_MS,
 } from "./motion";
 import { PlayIcon } from "./PlayIcon";
@@ -158,7 +158,8 @@ function OpenGame({ puzzle, heading, note, home = false, today }: GameProps) {
 	/** How the tutorial was opened, while it is open. */
 	const [tutorial, setTutorial] = useState<Opened | null>(null);
 	const tutorialOpen = useRef(false);
-	const lastTipAt = useRef(Number.NEGATIVE_INFINITY);
+	/** Whether another tap on `Pista` would be the second one of a double tap. */
+	const tipJustGiven = useRef(false);
 
 	/** Runs `fn` after `ms`, or right away when there is nothing to wait for. */
 	const later = useCallback((fn: () => void, ms: number) => {
@@ -446,9 +447,11 @@ function OpenGame({ puzzle, heading, note, home = false, today }: GameProps) {
 
 	/** Gives the next tip and brings it into view: on a short phone it opens under the fold. */
 	const onTip = () => {
-		const now = performance.now();
-		if (now - lastTipAt.current < TIP_GUARD_MS) return;
-		lastTipAt.current = now;
+		if (tipJustGiven.current) return;
+		tipJustGiven.current = true;
+		afterDoubleTap(() => {
+			tipJustGiven.current = false;
+		});
 		flushSync(() => setState(askTip));
 		tipPanel.current?.scrollIntoView({
 			block: "nearest",
