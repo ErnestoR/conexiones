@@ -8,7 +8,7 @@ Paste `https://ernestor.github.io/conexiones/rompecabezas/<id>` into a phone bro
 
 ## Driving it with Playwright
 
-`goto("/conexiones/rompecabezas/<id>")` must return 200 and show the heading, and the board or, before the puzzle's date, when it opens (see [daily-puzzle.md](./daily-puzzle.md)). An id that is not a playable puzzle (above the highest one, non-numeric, or a placeholder once real puzzles exist) returns 404 and shows `Ese rompecabezas no existe`; any other unknown path shows `Página no encontrada`. `goto("/conexiones/rompecabezas/<id>?spa")` forces the smoke server to serve `404.html`; the page must still show 16 tiles.
+`goto("/conexiones/rompecabezas/<id>")` must return 200 and show the heading, and the board or, before the puzzle's date, when it opens (see [daily-puzzle.md](./daily-puzzle.md)). An id that is not a playable puzzle (above the highest one, non-numeric, or a placeholder once real puzzles exist) returns 404 and shows `Ese rompecabezas no existe`; any other unknown path shows `Página no encontrada`. Both have a link to the puzzles of today, in the kids section to its own. `goto("/conexiones/rompecabezas/<id>?spa")` forces the smoke server to serve `404.html`; the page must still show 16 tiles.
 
 ## Gotchas
 

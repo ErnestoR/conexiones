@@ -19,6 +19,11 @@ function Privacy() {
 					Tus partidas, tus resultados, tu racha y tus ajustes se guardan solo
 					en este dispositivo.
 				</p>
+				<p>
+					Si el juego no puede leer algo de eso, aparta una copia aquí mismo,
+					que «Borrar progreso» también borra. Si una página falla, la falla se
+					anota en la pestaña hasta que la cierres, y no se envía.
+				</p>
 			</Part>
 			<Part title="Lo que se cuenta">
 				<p>

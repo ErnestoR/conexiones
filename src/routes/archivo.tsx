@@ -9,6 +9,7 @@ import { useArchiveKeys } from "~/components/archiveKeys";
 import { DifficultyIndicator } from "~/components/DifficultyIndicator";
 import { PICTOGRAM_CLASS, typeName } from "~/components/difficulty";
 import { ResultsFailed } from "~/components/LoadFailed";
+import { Part } from "~/components/Part";
 import { PictogramIcon } from "~/components/PictogramIcon";
 import { RESULT_NAMES, UNKNOWN_RESULT } from "~/components/ProgressMark";
 import { pressable } from "~/components/pressable";
@@ -22,6 +23,7 @@ import {
 	TODAY_TINT,
 } from "~/components/theme";
 import { useArchiveScroll } from "~/components/useArchiveScroll";
+import { focusHeading } from "~/components/useHeadingFocus";
 import { type Results, useResults } from "~/components/useResults";
 import { useToday } from "~/components/useToday";
 import { puzzles } from "~/data/puzzles";
@@ -126,20 +128,29 @@ function Months() {
 
 	return (
 		<div {...keys}>
-			<ResultsCalendar
-				month={month}
-				onMonth={(mes) =>
-					navigate({
-						search: (before) => ({ ...before, mes }),
-						replace: true,
-						resetScroll: false,
-						state: { inPlace: true },
-					})
+			<Part
+				instead={
+					<p className="mb-4" role="alert">
+						No pudimos mostrar el calendario. Lo demás sigue funcionando.
+					</p>
 				}
-				progressOf={results.progressOf}
-				puzzles={puzzles}
-				today={today}
-			/>
+				onError={focusHeading}
+			>
+				<ResultsCalendar
+					month={month}
+					onMonth={(mes) =>
+						navigate({
+							search: (before) => ({ ...before, mes }),
+							replace: true,
+							resetScroll: false,
+							state: { inPlace: true },
+						})
+					}
+					progressOf={results.progressOf}
+					puzzles={puzzles}
+					today={today}
+				/>
+			</Part>
 			{/* As tall as the screen, so that a month or a filter with few puzzles does not pull the page from under the player's finger. */}
 			<section aria-labelledby="open-puzzles" className="min-h-dvh" ref={list}>
 				<div className="mb-4 flex flex-wrap items-center gap-4">

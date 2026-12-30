@@ -1,9 +1,11 @@
 import { useRouter } from "@tanstack/react-router";
 import { useEffect } from "react";
+import { quietly } from "~/components/quietly";
 import { setting } from "~/components/setting";
 import type { Puzzle } from "~/data/schema";
 import type { GameState } from "~/game/engine";
 import { SITE_URL } from "~/game/share";
+import { isFromNewer } from "~/game/storage";
 import {
 	type Count,
 	countUrl,
@@ -78,14 +80,15 @@ function sendAll(counts: readonly Count[]): void {
 		for (const count of counts) void send(count);
 }
 
-/** Call it at the first guess on a puzzle. */
+/** Call it at the first guess on a puzzle. One that a newer version of the game saved was counted there. */
 export function countStart(puzzle: Puzzle): void {
-	sendAll(startCounts(puzzle));
+	if (isFromNewer(puzzle.id)) return;
+	quietly(() => sendAll(startCounts(puzzle)));
 }
 
 /** Call it when a game ends, once. */
 export function countFinish(game: GameState): void {
-	sendAll(finishCounts(game));
+	quietly(() => sendAll(finishCounts(game)));
 }
 
 /** Opening the site at `#toggle-goatcounter` leaves this browser out, or takes it back in, and says which. */
@@ -108,7 +111,7 @@ export function useVisits(): void {
 		/** When each page was last counted. */
 		const counted = new Map<Count, number>();
 		let ready = false;
-		const visit = () => {
+		const look = () => {
 			if (!ready || document.visibilityState !== "visible") return;
 			// The address is the next page's and the matches are still the last one's. `onResolved` comes after it.
 			if (router.state.isLoading) return;
@@ -121,6 +124,8 @@ export function useVisits(): void {
 			counted.set(page, Date.now());
 			sendAll([page]);
 		};
+		/** The router waits for it too, and nothing may stop the router. */
+		const visit = () => quietly(look);
 		let timer: ReturnType<typeof setTimeout>;
 		const loaded = () => {
 			timer = setTimeout(() => {

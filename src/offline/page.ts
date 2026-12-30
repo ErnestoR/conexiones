@@ -52,10 +52,14 @@ export const holdReload = gate.hold;
 
 /** Asks the service worker, once it is running, whether this page is out of date. */
 async function askIfOld(): Promise<void> {
-	const { active } = await navigator.serviceWorker.ready;
-	const { port1, port2 } = new MessageChannel();
-	port1.onmessage = gate.old;
-	active?.postMessage({ script: SCRIPT }, [port2]);
+	try {
+		const { active } = await navigator.serviceWorker.ready;
+		const { port1, port2 } = new MessageChannel();
+		port1.onmessage = gate.old;
+		active?.postMessage({ script: SCRIPT }, [port2]);
+	} catch {
+		// It refuses: the page stays as it is, as without a worker.
+	}
 }
 
 /** Installs the service worker and keeps the page on the newest release. Call it once, in the browser. */

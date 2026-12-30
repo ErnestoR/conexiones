@@ -7,10 +7,18 @@ import {
 	useHydrated,
 	useRouter,
 } from "@tanstack/react-router";
-import { type ReactNode, useEffect, useState } from "react";
-import { keepPainted, PAINT_FIRST } from "~/components/appearance";
+import { type ReactNode, useEffect, useLayoutEffect, useState } from "react";
+import { keepPainted, PAINT_FIRST, repaint } from "~/components/appearance";
+import {
+	BareBar,
+	ErrorPage,
+	NotFound,
+	WITHOUT_CODE,
+} from "~/components/ErrorPage";
 import { Header } from "~/components/Header";
 import { FOCUS_CLASS } from "~/components/levels";
+import { Part } from "~/components/Part";
+import { TroubleNotice } from "~/components/TroubleNotice";
 import { useLastInput } from "~/components/useLastInput";
 import { usePageFocus } from "~/components/usePageFocus";
 import { askForTheMonth } from "~/data/months";
@@ -53,12 +61,8 @@ export const Route = createRootRoute({
 		],
 	}),
 	component: RootComponent,
-	notFoundComponent: () => (
-		<main className="mx-auto max-w-lg p-6 text-center">
-			<h1 className="text-2xl font-bold">Página no encontrada</h1>
-			<p className="mt-2">Esta ruta no existe.</p>
-		</main>
-	),
+	errorComponent: RootError,
+	notFoundComponent: () => <NotFound />,
 });
 
 /**
@@ -77,22 +81,74 @@ function useShell(): boolean {
 	return shell && !hydrated;
 }
 
+/** Goes on behind every page and shows nothing. */
+function Behind({ run }: { run: () => void }) {
+	run();
+	return null;
+}
+const BEHIND = [
+	useLastInput,
+	useVisits,
+	() => useEffect(startOffline, []),
+	() => useLayoutEffect(keepPainted, []),
+];
+
+/** The name of a page that a link in the top bar has opened, for a screen reader. */
+function Opened() {
+	return (
+		<p className="sr-only" role="status">
+			{usePageFocus()}
+		</p>
+	);
+}
+
+/** Each part is on its own, so that an error in one leaves the others. The pages have the router's boundary, with `ErrorPage`. */
 function RootComponent() {
 	const shell = useShell();
-	const opened = usePageFocus();
-	useLastInput();
-	useVisits();
-	useEffect(startOffline, []);
-	useEffect(keepPainted, []);
 	return (
 		<RootDocument shell={shell}>
-			{/* The shell's header marks `Hoy`. A new key draws it again, because hydration does not correct attributes. */}
-			<Header key={shell ? "shell" : "page"} shell={shell} />
+			<Part instead={<BareBar />}>
+				{/* The shell's header marks `Hoy`. A new key draws it again, because hydration does not correct attributes. */}
+				<Header key={shell ? "shell" : "page"} shell={shell} />
+			</Part>
 			{shell ? null : <Outlet />}
-			<p className="sr-only" role="status">
-				{opened}
-			</p>
+			<Part>
+				<Opened />
+			</Part>
+			{BEHIND.map((run, i) => (
+				// biome-ignore lint/suspicious/noArrayIndexKey: always the same ones
+				<Part key={i}>
+					<Behind run={run} />
+				</Part>
+			))}
+			<Part>
+				<TroubleNotice />
+			</Part>
 		</RootDocument>
+	);
+}
+
+const BODY_CLASS =
+	"safe-p-0 min-h-dvh bg-stone-50 text-stone-900 antialiased dark:bg-stone-900 dark:text-stone-100";
+
+/** When the document itself broke: another one, with nothing of the first but its styles. */
+function RootError({ error }: { error: unknown }) {
+	useLayoutEffect(repaint, []);
+	return (
+		<html className={FOCUS_CLASS} lang="es" suppressHydrationWarning>
+			<head>
+				<meta
+					content="width=device-width, initial-scale=1, viewport-fit=cover"
+					name="viewport"
+				/>
+				<title>Conexiones</title>
+				<link href={appCss} rel="stylesheet" />
+			</head>
+			<body className={BODY_CLASS}>
+				<BareBar />
+				<ErrorPage error={error} />
+			</body>
+		</html>
 	);
 }
 
@@ -113,11 +169,11 @@ function RootDocument({
 		>
 			<head>
 				{/* It also adds the `theme-color` of the browser's bars. */}
-				<ScriptOnce>{PAINT_FIRST}</ScriptOnce>
+				<ScriptOnce>{`${PAINT_FIRST};${WITHOUT_CODE}`}</ScriptOnce>
 				<script async src={askForTheMonth} />
 				<HeadContent />
 			</head>
-			<body className="safe-p-0 min-h-dvh bg-stone-50 text-stone-900 antialiased dark:bg-stone-900 dark:text-stone-100">
+			<body className={BODY_CLASS}>
 				{children}
 				<Scripts />
 			</body>
