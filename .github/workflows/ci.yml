@@ -1,9 +1,10 @@
 name: CI
 
+# Once for each push to a pull request. Not on push too: that ran everything twice on the same commit.
+# A branch without a pull request runs nothing by itself: gh workflow run ci.yml --ref <branch>
 on:
   pull_request:
-  push:
-    branches-ignore: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
