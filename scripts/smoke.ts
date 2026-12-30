@@ -2388,25 +2388,42 @@ async function daySwitchJourney(browser: Browser) {
 		(await current.textContent()) === `${typeName(first)}, Sin jugar`,
 		"the switch should mark the puzzle on the board",
 	);
-	for (const width of [320, 360, PHONE.width]) {
+	for (const [width, text] of [
+		[320, 100],
+		[360, 100],
+		[PHONE.width, 100],
+		[320, 125],
+		[320, 150],
+	] as const) {
 		await page.setViewportSize({ width, height: PHONE.height });
+		await page.evaluate((text) => {
+			document.documentElement.style.fontSize = `${text}%`;
+		}, text);
 		const boxes = await links.evaluateAll((els) =>
-			els.map((el) => ({
-				top: el.getBoundingClientRect().top,
-				height: el.getBoundingClientRect().height,
-				cut: el.scrollWidth > el.clientWidth,
-			})),
+			els.map((el) => {
+				const { top, height, right } = el.getBoundingClientRect();
+				const cut = el.scrollWidth > el.clientWidth || right > innerWidth;
+				return { top, height, cut };
+			}),
 		);
+		const where = `at ${width}px with text at ${text}%, got ${JSON.stringify(boxes)}`;
 		expect(
-			boxes.every(
-				({ top, height, cut }) => top === boxes[0]?.top && height >= 44 && !cut,
-			) &&
+			boxes.every(({ height, cut }) => height >= 44 && !cut),
+			`the day's ${day.length} puzzles should be whole ${where}`,
+		);
+		// With larger letters they can take a second row, and the board's own buttons can be wider than the phone.
+		if (text > 125) continue;
+		expect(
+			boxes.every(({ top }) => top === boxes[0]?.top) &&
 				(await page.evaluate(
 					() => document.documentElement.scrollWidth <= window.innerWidth,
 				)),
-			`the day's ${day.length} puzzles should fit in one row at ${width}px, got ${JSON.stringify(boxes)}`,
+			`the day's ${day.length} puzzles should fit in one row ${where}`,
 		);
 	}
+	await page.evaluate(() =>
+		document.documentElement.style.removeProperty("font-size"),
+	);
 
 	// By keyboard, to the second one and back.
 	await links.nth(1).focus();
