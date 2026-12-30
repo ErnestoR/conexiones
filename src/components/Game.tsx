@@ -56,6 +56,7 @@ import { DifficultyIndicator } from "./DifficultyIndicator";
 import { EndScreen } from "./EndScreen";
 import { entryName } from "./entryName";
 import { Mistakes } from "./Mistakes";
+import { useMenu } from "./menuState";
 import {
 	BOUNCE_TOTAL_MS,
 	LOSS_END_SCREEN_MS,
@@ -128,6 +129,8 @@ function OpenGame({ puzzle, heading, note, home = false, today }: GameProps) {
 	const [showEnd, setShowEnd] = useState(false);
 	/** After a loss, with every group in its bar: the end screen opens by itself unless the player does something else first. */
 	const [endPending, setEndPending] = useState(false);
+	/** The end screen waits for the menu and its question: it would cover them and take the keyboard from them. */
+	const menuOpen = useMenu() !== null;
 	const [stats, setStats] = useState<Stats | null>(null);
 	const reduced = useReducedMotion();
 	const labels = pictogramLabels(puzzle);
@@ -291,7 +294,8 @@ function OpenGame({ puzzle, heading, note, home = false, today }: GameProps) {
 	);
 
 	useEffect(() => {
-		if (!endPending) return;
+		// Behind the menu the groups are not in sight: once it closes, the player has the whole time again.
+		if (!endPending || menuOpen) return;
 		const timer = setTimeout(() => {
 			setEndPending(false);
 			// Not under the tutorial, if the player is watching it.
@@ -306,7 +310,7 @@ function OpenGame({ puzzle, heading, note, home = false, today }: GameProps) {
 			clearTimeout(timer);
 			document.removeEventListener("visibilitychange", cancelIfAway);
 		};
-	}, [endPending]);
+	}, [endPending, menuOpen]);
 
 	/** Total time of a collapse; zero under reduced motion, where the bar just appears. */
 	const collapseMs = reduced ? 0 : MOTION.move + MOTION.merge;
@@ -569,8 +573,8 @@ function OpenGame({ puzzle, heading, note, home = false, today }: GameProps) {
 				<Tutorial {...tutorial} onClose={closeTutorial} puzzle={puzzle} />
 			) : null}
 			<Toast message={showEnd ? null : toast} />
-			{/* Not over the tutorial, which can be open since the confetti. */}
-			{showEnd && !tutorial ? (
+			{/* Not over the tutorial or the menu, which can be open since the confetti. */}
+			{showEnd && !tutorial && !menuOpen ? (
 				<EndScreen
 					groups={puzzle.groups}
 					home={home}

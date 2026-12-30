@@ -37,7 +37,7 @@ export function Header({ shell }: { shell: boolean }) {
 				Saltar al contenido
 			</button>
 			{/* Under 360px everything is a little closer, to stay on one line down to 320px. On a narrower or enlarged screen the links and the menu drop, whole, under the title. */}
-			<div className="mx-auto flex max-w-lg flex-wrap items-center justify-between gap-y-2 px-4 py-3">
+			<div className="relative mx-auto flex max-w-lg flex-wrap items-center justify-between gap-y-2 px-4 py-3">
 				<div className="flex items-center gap-1.5 max-[359px]:gap-1">
 					<Link
 						className="text-xl font-black tracking-tight max-[359px]:text-lg"

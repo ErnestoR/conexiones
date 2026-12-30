@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from "react";
 import { PRIMARY_CLASS, SECONDARY_CLASS } from "./Controls";
+import { TIP_GUARD_MS } from "./motion";
 import { openModal } from "./openModal";
 import { pressOnce } from "./pressable";
 
@@ -14,22 +15,31 @@ export function EraseProgress({
 }) {
 	const dialog = useRef<HTMLDialogElement>(null);
 	const cancel = useRef<HTMLButtonElement>(null);
+	const openedAt = useRef(0);
 	useLayoutEffect(() => {
-		if (dialog.current?.open) return;
-		openModal(dialog.current);
-		cancel.current?.focus({ preventScroll: true });
+		if (!dialog.current?.open) openModal(dialog.current);
+		openedAt.current = performance.now();
+		// The title has the focus first. Safari scrolls to it from a timer, but to whatever has the focus by then: with large letters the button is far below. So this one comes after.
+		const timer = setTimeout(() =>
+			cancel.current?.focus({ preventScroll: true }),
+		);
+		return () => clearTimeout(timer);
 	}, []);
 	return (
 		<dialog
 			aria-describedby="erase-what"
 			aria-labelledby="erase-title"
-			className="animate-pop m-auto max-h-[92dvh] w-[min(24rem,calc(100vw-2rem))] overflow-y-auto overscroll-contain rounded-2xl bg-stone-50 p-5 text-stone-900 shadow-xl backdrop:bg-black/50 motion-reduce:animate-none dark:bg-stone-900 dark:text-stone-100"
+			className="animate-pop m-auto max-h-[92dvh] w-[min(24rem,100vw-min(2rem,10vw))] overflow-y-auto overscroll-contain rounded-2xl bg-stone-50 p-[min(--spacing(5),6.25vw)] text-stone-900 shadow-xl backdrop:bg-black/50 motion-reduce:animate-none dark:bg-stone-900 dark:text-stone-100"
 			onClose={onClose}
 			onKeyDown={pressOnce}
 			ref={dialog}
 			role="alertdialog"
 		>
-			<h2 className="text-xl font-black text-balance" id="erase-title">
+			<h2
+				className="text-xl font-black text-balance"
+				id="erase-title"
+				tabIndex={-1}
+			>
 				¿Borrar tu progreso?
 			</h2>
 			<div className="mt-2 space-y-2 text-sm" id="erase-what">
@@ -54,7 +64,10 @@ export function EraseProgress({
 				</button>
 				<button
 					className={`${SECONDARY_CLASS} flex-auto border-red-700! text-red-700 dark:border-red-300! dark:text-red-300`}
-					onClick={onErase}
+					// On a phone held sideways it is where the menu's item was, so a double tap on that one lands here.
+					onClick={() => {
+						if (performance.now() - openedAt.current >= TIP_GUARD_MS) onErase();
+					}}
 					type="button"
 				>
 					Borrar progreso

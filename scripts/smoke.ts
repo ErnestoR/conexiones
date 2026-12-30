@@ -478,6 +478,8 @@ const PARTS = {
 		appearanceFirstPaintJourney,
 		appearanceJourney,
 		eraseJourney,
+		eraseTwiceJourney,
+		menuOverEndJourney,
 		menuLayoutJourney,
 	],
 	sound: [
@@ -5887,8 +5889,8 @@ async function tutorialMidGameJourney(browser: Browser) {
 	);
 }
 
-/** Opened between the confetti and the end screen, it leaves the focus on the end screen, which opened meanwhile. */
-async function tutorialOverEndJourney(browser: Browser) {
+/** Wins and stops the clock at the confetti, before the end screen. */
+async function winUntilConfetti(browser: Browser): Promise<Page> {
 	const context = await browser.newContext({ viewport: PHONE });
 	const page = watched(await context.newPage());
 	await page.clock.install({ time: noonOf(lastDay) });
@@ -5907,6 +5909,12 @@ async function tutorialOverEndJourney(browser: Browser) {
 		await page.clock.runFor(50);
 		await settle(page);
 	}
+	return page;
+}
+
+/** Opened between the confetti and the end screen, it leaves the focus on the end screen, which opened meanwhile. */
+async function tutorialOverEndJourney(browser: Browser) {
+	const page = await winUntilConfetti(browser);
 	await helpButton(page).click();
 	await tutorial(page).waitFor();
 	const end = page.locator("#end-title");
@@ -5932,7 +5940,7 @@ async function tutorialOverEndJourney(browser: Browser) {
 		),
 		"the next button should be one of the end screen",
 	);
-	await context.close();
+	await page.context().close();
 	console.log("✔ closed over the end screen, the tutorial gives it the focus");
 }
 
@@ -7137,6 +7145,7 @@ async function eraseJourney(browser: Browser) {
 	])
 		await question.getByText(text).waitFor();
 	await heardNow(page);
+	await sleep(TIP_GUARD_MS);
 	await question.getByRole("button", { name: "Borrar progreso" }).click();
 	await expectHeard(page, ["Progreso borrado"], "after the progress is erased");
 	await untilFocusOn(menuButton(page), "after the progress is erased");
@@ -7226,6 +7235,132 @@ async function eraseJourney(browser: Browser) {
 	);
 }
 
+/** Two quick taps on `Borrar progreso` only ask, also where the button of the question opens under the finger, and so do two quick keys. */
+async function eraseTwiceJourney(browser: Browser) {
+	const { pages, ordinary } = await openKidsSite();
+	const p = ordinary.words;
+	for (const [width, height, text] of [
+		[740, 360, 100],
+		[844, 390, 100],
+		[780, 345, 100],
+		[667, 375, 100],
+		[PHONE.width, PHONE.height, 200],
+	] as const) {
+		const context = await browser.newContext({
+			viewport: { width, height },
+			hasTouch: true,
+			reducedMotion: "reduce",
+		});
+		const page = watched(await context.newPage());
+		await page.clock.install({ time: noonOf(ORDINARY_DAY) });
+		await page.goto(`${pages.origin}${BASE}${pathOf(p)}`);
+		await solveGroup(page, p, p.groups[0]);
+		await page.addStyleTag({ content: `html{font-size:${text}%}` });
+		const tiles = page.getByLabel("Tablero").locator("[data-word]");
+		await untilCount(tiles, 12, "the tiles left");
+		await page.clock.pauseAt(noonOf(ORDINARY_DAY).getTime() + 3_600_000);
+		const question = page.getByRole("alertdialog");
+		const confirm = question.getByRole("button", { name: "Borrar progreso" });
+		const cancel = question.getByRole("button", { name: "Cancelar" });
+		const expectKept = async (when: string) => {
+			await settle(page);
+			expect(
+				!("conexiones:resets" in (await saves(page))) &&
+					(await tiles.count()) === 12,
+				`nothing should be erased by ${when} at ${width}x${height} with text at ${text}%`,
+			);
+		};
+
+		// Where a player taps the menu.
+		await page.evaluate(() => scrollTo(0, 0));
+		for (const gap of [90, 300, TIP_GUARD_MS - 1]) {
+			const item = (await openMenu(page)).getByRole("menuitem", {
+				name: "Borrar progreso",
+			});
+			await item.scrollIntoViewIfNeeded();
+			const box = await boxOf(item);
+			const at = [box.x + box.width / 2, box.y + box.height / 2] as const;
+			await page.touchscreen.tap(...at);
+			await question.waitFor();
+			await page.clock.runFor(gap);
+			await page.touchscreen.tap(...at);
+			await expectKept(`two taps ${gap} ms apart`);
+			// Where the button is depends on the font: this one hits it for sure.
+			if ((await question.count()) === 1) {
+				await confirm.tap();
+				await expectKept(`a tap on it after ${gap} ms`);
+				await page.keyboard.press("Escape");
+			}
+			await untilCount(question, 0, "the question");
+		}
+
+		await openMenu(page);
+		await page.keyboard.press("End");
+		await page.keyboard.press("Enter");
+		await question.waitFor();
+		await page.clock.runFor(100);
+		await untilFocusOn(cancel, "when the question opens");
+		await confirm.focus();
+		await page.keyboard.press("Enter");
+		await page.keyboard.press("Space");
+		await expectKept("the keyboard at once");
+		await untilFocusOn(confirm, "after a key that came too soon");
+		await page.clock.runFor(TIP_GUARD_MS - 100);
+		await page.keyboard.press("Enter");
+		await untilCount(question, 0, "the question");
+		await untilCount(tiles, 16, "the board, new again,");
+		await context.close();
+	}
+	console.log(
+		"✔ a double tap or a second key on `Borrar progreso` erases nothing, also on a phone held sideways",
+	);
+}
+
+/** The end screen does not open over the menu or its question: a loss gives the player the whole wait again, a win shows it when they close. */
+async function menuOverEndJourney(browser: Browser) {
+	const end = (page: Page) => page.locator("#end-title");
+	for (const [name, open, shown] of [
+		["menu", openMenu, menu],
+		["question", openErase, (page: Page) => page.getByRole("alertdialog")],
+	] as const) {
+		const expectWaits = async (page: Page, ms: number, when: string) => {
+			await settle(page);
+			await page.clock.runFor(ms);
+			await settle(page);
+			expect(
+				(await end(page).count()) === 0,
+				`the end screen should not open ${when} (${name})`,
+			);
+		};
+		const { page, reveal, close } = await lose(browser, puzzle);
+		await reveal();
+		await page.clock.runFor(LOSS_END_SCREEN_MS / 2);
+		await open(page);
+		await expectWaits(page, FOR_EVER, "over what is open after a loss");
+		expect((await shown(page).count()) === 1, `the ${name} should stay open`);
+		await page.keyboard.press("Escape");
+		await untilCount(shown(page), 0, `the ${name}, after \`Escape\`,`);
+		await untilFocusOn(menuButton(page), "after `Escape`");
+		await expectWaits(page, LOSS_END_SCREEN_MS - 1, "before the wait is over");
+		await page.clock.runFor(1);
+		await untilFocusOn(end(page), "when the wait is over");
+		await close();
+
+		const won = await winUntilConfetti(browser);
+		await open(won);
+		await expectWaits(won, 5000, "over what is open after a win");
+		await won.keyboard.press("Escape");
+		await untilCount(shown(won), 0, `the ${name}, after \`Escape\`,`);
+		await untilFocusOn(end(won), "after a win, once it closes");
+		await won.keyboard.press("Escape");
+		await untilFocusOn(endButton(won), "after the end screen closes");
+		await won.context().close();
+	}
+	console.log(
+		"✔ the end screen waits for the menu and its question to close, after a loss and after a win",
+	);
+}
+
 /** Everything wrong with how what is open over the page fits the screen: a part of it cut off, hard to tap, or a page that it makes wider than `pageWidth`. */
 function overlayProblems(overlay: Element, pageWidth: number): string[] {
 	const found: string[] = [];
@@ -7248,6 +7383,22 @@ function overlayProblems(overlay: Element, pageWidth: number): string[] {
 	return found;
 }
 
+/** The question has the focus on `Cancelar`, wherever that is, and starts with its title. */
+async function expectAtTop(page: Page, when: string) {
+	const question = page.getByRole("alertdialog");
+	await untilFocusOn(
+		question.getByRole("button", { name: "Cancelar" }),
+		"when the question opens",
+	);
+	// Safari scrolls to what has the focus a moment later.
+	await sleep(100);
+	const scrolled = await question.evaluate((el) => el.scrollTop);
+	expect(
+		scrolled === 0,
+		`the question should open at its top ${when}, got ${scrolled}px further down`,
+	);
+}
+
 /** The menu and its question fit from 280 px up, with large letters and on a phone's side, in light and dark. */
 async function menuLayoutJourney(browser: Browser) {
 	const { pages, ordinary } = await openKidsSite();
@@ -7257,6 +7408,8 @@ async function menuLayoutJourney(browser: Browser) {
 		[PHONE.width, PHONE.height, 100],
 		[280, 653, 100],
 		[320, 568, 130],
+		[320, 568, 200],
+		[PHONE.width, PHONE.height, 200],
 		[568, 320, 100],
 	] as const)
 		for (const dark of [false, true]) {
@@ -7280,6 +7433,7 @@ async function menuLayoutJourney(browser: Browser) {
 				["erase", undefined],
 			] as const) {
 				const shown = overlay ?? (await openErase(page));
+				if (!overlay) await expectAtTop(page, `at ${width}x${height}`);
 				if (text === 100 && width < height && width !== 280) {
 					const shot = `${name}-${width}${dark ? "-dark" : ""}.png`;
 					await page.screenshot({ path: join(EVIDENCE_DIR, shot) });
@@ -7376,6 +7530,20 @@ async function keyboardMenuJourney() {
 		);
 		await page.keyboard.press("Escape");
 		await untilFocusOn(button, "after the question");
+		const large = await page.addStyleTag({ content: "html{font-size:200%}" });
+		await page.keyboard.press("Enter");
+		await untilFocusOn(items.first(), "when the menu opens in large letters");
+		await page.keyboard.press("End");
+		await page.keyboard.press("Enter");
+		await question.waitFor();
+		expect(
+			await question.evaluate((el) => el.scrollHeight > el.clientHeight),
+			"the test needs a question that does not fit",
+		);
+		await expectAtTop(page, "in large letters");
+		await page.keyboard.press("Escape");
+		await untilFocusOn(button, "after the question in large letters");
+		await large.evaluate((el) => (el as HTMLElement).remove());
 
 		// `Tab` leaves the menu for what comes after its button.
 		await page.keyboard.press("Enter");

@@ -23,7 +23,7 @@ export const BOUNCE_TOTAL_MS = MOTION.bounceStep * 3 + MOTION.bounce;
 /** How long a toast stays. */
 export const TOAST_MS = 1800;
 
-/** A second tap this soon after a tip is a double tap, not a wish for the next one. */
+/** A second tap this soon after a tip, or after the question before the progress is erased has opened, is a double tap: nobody wants the next tip yet, nor has read the question. */
 export const TIP_GUARD_MS = 600;
 
 /** Id given to every FLIP move so an interrupted move can be continued. */

@@ -14,6 +14,7 @@ import { isAlone } from "./boardKeys";
 import { ROUND_CLASS } from "./Controls";
 import { EraseProgress } from "./EraseProgress";
 import { LineIcon } from "./LineIcon";
+import { setMenu, useMenu } from "./menuState";
 import { TOAST_MS } from "./motion";
 import { pressOnce } from "./pressable";
 import { resetProgress } from "./reset";
@@ -49,8 +50,9 @@ export const ITEM_CLASS =
 /** What cannot be undone. */
 export const DANGER_CLASS =
 	"text-red-700 hover:bg-stone-200 dark:text-red-300 dark:hover:bg-stone-800";
+/** Closer together when large letters leave little room. */
 const item =
-	"flex min-h-11 w-full items-center gap-3 rounded-lg px-3 text-left font-medium text-sm focus-visible:shadow-none focus-visible:-outline-offset-3";
+	"flex min-h-11 w-full items-center gap-[min(--spacing(3),3.75vw)] rounded-lg px-[min(--spacing(3),3.75vw)] text-left font-medium text-sm focus-visible:shadow-none focus-visible:-outline-offset-3";
 
 /** The switch of an item that is on or off. Its knob says it by its place, not only by its color. */
 function Knob({ on }: { on: boolean }) {
@@ -121,7 +123,7 @@ function Items({
 			/>
 			<div
 				aria-label="Menú"
-				className="absolute top-full right-0 z-40 w-56 rounded-xl border border-stone-300 bg-stone-50 p-1.5 shadow-xl dark:border-stone-700 dark:bg-stone-900"
+				className="absolute top-full right-1 z-40 -mt-1.5 w-56 max-w-[calc(100%-0.5rem)] rounded-xl border border-stone-300 bg-stone-50 p-1.5 shadow-xl dark:border-stone-700 dark:bg-stone-900"
 				id={id}
 				// Safari gives the focus of a click to the menu, not to the item.
 				onClick={({ target }) =>
@@ -199,6 +201,8 @@ function Line(): ReactNode {
 /**
  * The settings, behind the last button of the top bar. `canErase`: not in the
  * kids section, where a child would delete the progress of the whole device.
+ * It opens under the whole bar, not under its button, which large letters can
+ * push past the edge of the screen.
  */
 export function Menu({
 	className,
@@ -208,13 +212,13 @@ export function Menu({
 	canErase: boolean;
 }) {
 	const button = useRef<HTMLButtonElement>(null);
-	const [open, setOpen] = useState<"menu" | "erase" | null>(null);
+	const open = useMenu();
 	const [erased, setErased] = useState(false);
 	const pathname = useLocation({ select: (location) => location.pathname });
 
 	// The browser's back button leaves the page with the menu open.
 	// biome-ignore lint/correctness/useExhaustiveDependencies: at every other page
-	useEffect(() => setOpen(null), [pathname]);
+	useEffect(() => setMenu(null), [pathname]);
 	useEffect(() => {
 		if (!erased) return;
 		const timer = setTimeout(() => setErased(false), TOAST_MS);
@@ -223,19 +227,19 @@ export function Menu({
 
 	/** First off the page: nothing behind an open dialog takes the focus. */
 	const close = () => {
-		flushSync(() => setOpen(null));
+		flushSync(() => setMenu(null));
 		button.current?.focus({ preventScroll: true });
 	};
 
 	return (
-		<div className={`relative ${className}`}>
+		<div className={className}>
 			<button
 				aria-controls={open === "menu" ? "menu" : undefined}
 				aria-expanded={open === "menu"}
 				aria-haspopup="menu"
 				aria-label="Menú"
 				className={`${ROUND_CLASS} aria-expanded:bg-stone-200 dark:aria-expanded:bg-stone-800`}
-				onClick={() => setOpen("menu")}
+				onClick={() => setMenu("menu")}
 				onKeyDown={pressOnce}
 				ref={button}
 				title="Menú"
@@ -248,7 +252,7 @@ export function Menu({
 					canErase={canErase}
 					id="menu"
 					onClose={close}
-					onErase={() => setOpen("erase")}
+					onErase={() => setMenu("erase")}
 				/>
 			) : null}
 			{open === "erase" ? (
