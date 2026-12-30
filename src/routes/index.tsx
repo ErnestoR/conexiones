@@ -33,7 +33,7 @@ export const Route = createFileRoute("/")({
 
 function Home() {
 	return (
-		<main className="mx-auto max-w-lg px-4 py-4">
+		<main className="page-opens:[view-transition-name:puzzle] mx-auto max-w-lg px-4 py-4">
 			<ClientOnly fallback={<Skeleton />}>
 				<Daily />
 			</ClientOnly>
@@ -98,11 +98,7 @@ function DailyGame({
 	return (
 		<Game
 			day={ofDay}
-			heading={
-				isToday
-					? `Rompecabezas de hoy · #${puzzle.id}`
-					: `Rompecabezas #${puzzle.id}`
-			}
+			heading={isToday ? "Rompecabezas de hoy ·" : "Rompecabezas"}
 			home
 			note={
 				isToday ? null : (

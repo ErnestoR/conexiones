@@ -26,7 +26,7 @@ export function Header({ shell }: { shell: boolean }) {
 	const matchRoute = useMatchRoute();
 	const kids = !shell && matchRoute({ to: "/ninos", fuzzy: true }) !== false;
 	return (
-		<header className="border-b border-stone-200 dark:border-stone-800">
+		<header className="page-changes:[view-transition-name:bar] border-b border-stone-200 dark:border-stone-800">
 			{/* The first stop of the keyboard, out of sight until it gets there. */}
 			<button
 				className={`${PRIMARY_CLASS} absolute top-[calc(0.5rem+env(safe-area-inset-top))] left-[calc(0.5rem+env(safe-area-inset-left))] z-10 not-focus:sr-only`}

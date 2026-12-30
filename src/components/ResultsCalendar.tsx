@@ -21,6 +21,7 @@ import {
 	type Result,
 	UNKNOWN_RESULT,
 } from "./ProgressMark";
+import { opens } from "./pageChanges";
 import { pressable } from "./pressable";
 import { ThemeMark } from "./ThemeMark";
 import { themeLabel, themeTint } from "./theme";
@@ -274,6 +275,7 @@ function Day({
 	const { className, style } = themeTint(theme);
 	const link = {
 		...square,
+		...opens(date),
 		className: `relative ${box} border-stone-300 dark:border-stone-700 ${className}`,
 		style,
 	};

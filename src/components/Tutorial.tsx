@@ -141,7 +141,7 @@ export function Tutorial({
 	return (
 		<dialog
 			aria-labelledby={titleId}
-			className="safe-p-4 animate-pop sideways:h-dvh sideways:max-w-none sideways:rounded-none m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto overscroll-contain bg-stone-50 text-stone-900 [container:tutorial/size] backdrop:bg-black/50 motion-reduce:animate-none sm:m-auto sm:h-[min(46rem,92dvh)] sm:max-w-lg sm:rounded-2xl sm:shadow-xl dark:bg-stone-900 dark:text-stone-100"
+			className="safe-p-4 page-changes:[view-transition-name:tutorial] page-changes:[view-transition-class:dialog] page-changes:backdrop:[view-transition-name:shade] page-changes:backdrop:[view-transition-class:dialog] animate-pop sideways:h-dvh sideways:max-w-none sideways:rounded-none m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto overscroll-contain bg-stone-50 text-stone-900 [container:tutorial/size] backdrop:bg-black/50 motion-reduce:animate-none sm:m-auto sm:h-[min(46rem,92dvh)] sm:max-w-lg sm:rounded-2xl sm:shadow-xl dark:bg-stone-900 dark:text-stone-100"
 			onClose={onClose}
 			onKeyDown={(event) => {
 				if (event.key === "Tab") player.waitForTaps();

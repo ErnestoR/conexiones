@@ -20,19 +20,21 @@ export function DaySwitch({ day, current, progressOf, home }: DaySwitchProps) {
 	return (
 		<nav
 			aria-label={`Rompecabezas del ${dayName(current.date)}`}
-			className="mx-auto flex w-full max-w-sm flex-wrap gap-1.5"
+			className="page-slides:[view-transition-name:day] mx-auto flex w-full max-w-sm flex-wrap gap-1.5"
 		>
 			{day.map((puzzle) => {
 				const progress = progressOf(puzzle);
-				const active = puzzle.id === current.id;
 				return (
 					<PuzzleLink
-						className="flex min-h-12 flex-auto flex-col items-center justify-center gap-1 rounded-xl border border-stone-300 px-[3px] text-xs hover:bg-stone-100 aria-[current]:border-stone-900 aria-[current]:font-bold aria-[current]:ring-1 aria-[current]:ring-stone-900 dark:border-stone-700 dark:hover:bg-stone-800 dark:aria-[current]:border-stone-100 dark:aria-[current]:ring-stone-100"
-						current={active}
+						className="relative flex min-h-12 flex-auto flex-col items-center justify-center gap-1 rounded-xl border border-stone-300 px-[3px] text-xs hover:bg-stone-100 aria-[current]:font-bold dark:border-stone-700 dark:hover:bg-stone-800"
+						from={current}
 						home={home}
-						id={puzzle.id}
 						key={puzzle.id}
+						to={puzzle}
 					>
+						{puzzle.id === current.id ? (
+							<span className="page-slides:[view-transition-name:current] absolute inset-0 rounded-[11px] ring-2 ring-stone-900 dark:ring-stone-100" />
+						) : null}
 						<span aria-hidden="true" className="flex h-4 items-center gap-1.5">
 							<DifficultyIndicator
 								tier={puzzle.difficulty}
@@ -40,7 +42,11 @@ export function DaySwitch({ day, current, progressOf, home }: DaySwitchProps) {
 							/>
 							<ProgressMark result={progress} />
 						</span>
-						<span className="whitespace-nowrap">
+						{/* As wide as in bold, so that the row stays as it is when another one is current. */}
+						<span
+							className="whitespace-nowrap before:invisible before:block before:h-0 before:font-bold before:content-[attr(data-name)]"
+							data-name={typeName(puzzleType(puzzle))}
+						>
 							{typeName(puzzleType(puzzle))}
 							<span className="sr-only">, {RESULT_NAMES[progress]}</span>
 						</span>

@@ -116,7 +116,7 @@ export function EndScreen({
 		// The dialog is the shade over the whole page, so that the toast is in it too: what is outside a modal dialog is not read out.
 		<dialog
 			aria-labelledby="end-title"
-			className="safe-p-4 m-0 h-full max-h-none w-full max-w-none items-end justify-center bg-black/50 text-stone-900 backdrop:bg-transparent open:flex sm:items-center dark:text-stone-100"
+			className="safe-p-4 page-changes:[view-transition-name:end-screen] page-changes:[view-transition-class:dialog] m-0 h-full max-h-none w-full max-w-none items-end justify-center bg-black/50 text-stone-900 backdrop:bg-transparent open:flex sm:items-center dark:text-stone-100"
 			onClose={onClose}
 			ref={dialog}
 		>
@@ -183,7 +183,7 @@ export function EndScreen({
 						Compartir
 					</button>
 					{next ? (
-						<PuzzleLink className={outline} home={home} id={next.id}>
+						<PuzzleLink className={outline} from={puzzle} home={home} to={next}>
 							Siguiente: {typeName(puzzleType(next))}
 						</PuzzleLink>
 					) : null}

@@ -11,6 +11,7 @@ import { PICTOGRAM_CLASS, typeName } from "~/components/difficulty";
 import { ResultsFailed } from "~/components/LoadFailed";
 import { PictogramIcon } from "~/components/PictogramIcon";
 import { RESULT_NAMES, UNKNOWN_RESULT } from "~/components/ProgressMark";
+import { opens } from "~/components/pageChanges";
 import { pressable } from "~/components/pressable";
 import { ResultsCalendar } from "~/components/ResultsCalendar";
 import { SkeletonBlock } from "~/components/Skeleton";
@@ -261,6 +262,7 @@ function ArchiveDay({
 						<li className="group" key={puzzle.id}>
 							{/* The status never breaks: when a row runs out of width it drops, whole, to a second line. */}
 							<Link
+								{...opens(String(puzzle.id))}
 								className={`flex flex-wrap items-center justify-between gap-x-2 gap-y-1 px-3 py-3 group-first:scroll-mt-[calc(2.75rem+env(safe-area-inset-top))] group-first:rounded-t-[7px] group-last:rounded-b-[7px] sm:px-4 ${look.className}`}
 								params={{ id: String(puzzle.id) }}
 								style={look.style}

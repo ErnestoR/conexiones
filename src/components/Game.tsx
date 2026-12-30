@@ -42,6 +42,7 @@ import {
 	loadStats,
 	openProgress,
 	recordResult,
+	type SavedGame,
 	type Stats,
 } from "~/game/storage";
 import { askTip, shownTips, tipsLeft } from "~/game/tips";
@@ -79,6 +80,7 @@ interface GameProps {
 	puzzle: Puzzle;
 	/** All the puzzles of its day, in order: what the player can go on with. A kids puzzle leads to no other. */
 	day: readonly Puzzle[];
+	/** Its number follows, but for a kids puzzle, which goes by its day. */
 	heading: string;
 	/** Under the heading, when there is something to say about the day. */
 	note?: ReactNode;
@@ -107,6 +109,12 @@ interface Opened {
 	byHand: boolean;
 }
 
+/** What is saved of a puzzle now: another tab can have played it since this page opened it. Another puzzle's save is ignored whole, `recorded` included: this game still has to count. */
+function savedNow(puzzle: Puzzle): SavedGame | null {
+	const saved = loadGame(puzzle.id);
+	return saved && savedGameFits(puzzle, saved) ? saved : null;
+}
+
 /** The puzzle as it was left. When the player erases their progress, here or in another tab, it starts again from nothing. */
 export function Game(props: GameProps) {
 	return <OpenGame key={useResets()} {...props} />;
@@ -120,8 +128,14 @@ function OpenGame({
 	home = false,
 	today,
 }: GameProps) {
-	const [state, setState] = useState<GameState>(() => createGame(puzzle));
-	const [loaded, setLoaded] = useState(false);
+	// Only the browser draws a game, so what is saved is there from the first frame: no tile moves to its place while the page opens.
+	const [start] = useState(() => {
+		const saved = savedNow(puzzle);
+		const state = saved ? restoreGame(puzzle, saved) : createGame(puzzle);
+		const over = status(state) !== "playing";
+		return { state, over, recorded: saved?.recorded ?? false };
+	});
+	const [state, setState] = useState<GameState>(start.state);
 	const [toast, setToast] = useState<string | null>(null);
 	/** What a screen reader has heard last. The number makes it hear the same words twice. */
 	const [said, setSaid] = useState({ times: 0, text: "" });
@@ -130,22 +144,26 @@ function OpenGame({
 	const [collapse, setCollapse] = useState<Collapse | null>(null);
 	/** Input is locked from `Enviar` until the result has played out. */
 	const [busy, setBusy] = useState(false);
-	const [revealed, setRevealed] = useState<Group[]>([]);
+	const [revealed, setRevealed] = useState<Group[]>(() =>
+		start.over ? unsolvedGroups(start.state) : [],
+	);
 	/** Display order of the tiles left after a loss, once the reveal reorders them. */
 	const [revealOrder, setRevealOrder] = useState<readonly string[] | null>(
 		null,
 	);
 	const [celebrating, setCelebrating] = useState(false);
-	const [showEnd, setShowEnd] = useState(false);
+	const [showEnd, setShowEnd] = useState(start.over);
 	/** After a loss, with every group in its bar: the end screen opens by itself unless the player does something else first. */
 	const [endPending, setEndPending] = useState(false);
 	/** The end screen waits for the menu and its question: it would cover them and take the keyboard from them. */
 	const menuOpen = useMenu() !== null;
-	const [stats, setStats] = useState<Stats | null>(null);
 	const reduced = useReducedMotion();
 	const labels = pictogramLabels(puzzle);
 	const kids = isKids(puzzle);
-	const recorded = useRef(false);
+	const [stats, setStats] = useState<Stats | null>(() =>
+		kids ? null : loadStats(),
+	);
+	const recorded = useRef(start.recorded);
 	const [progress] = useState(openProgress);
 	/** The day's other puzzles as they were left: none changes while this one is open. */
 	const [saved] = useState(
@@ -204,31 +222,13 @@ function OpenGame({
 		back.current?.focus({ preventScroll: true });
 	};
 
-	/** What is saved now: another tab can have played this puzzle since this one opened it. Another puzzle's save is ignored whole, `recorded` included: this game still has to count. */
-	const savedNow = useCallback(() => {
-		const saved = loadGame(puzzle.id);
-		return saved && savedGameFits(puzzle, saved) ? saved : null;
-	}, [puzzle]);
-
-	// Reading what is saved happens after hydration: progress and stats.
-	useEffect(() => {
-		const saved = savedNow();
-		if (saved) {
-			const restored = restoreGame(puzzle, saved);
-			recorded.current = saved.recorded;
-			setState(restored);
-			if (status(restored) !== "playing") {
-				setRevealed(unsolvedGroups(restored));
-				setShowEnd(true);
-			}
-		}
-		if (!kids) setStats(loadStats());
-		setLoaded(true);
-		return () => {
+	useEffect(
+		() => () => {
 			for (const t of timers.current) clearTimeout(t);
 			stopWinSound();
-		};
-	}, [puzzle, kids, savedNow]);
+		},
+		[],
+	);
 
 	const save = useCallback(
 		({
@@ -236,7 +236,7 @@ function OpenGame({
 			guesses,
 			tips,
 		}: Pick<GameState, "order" | "guesses" | "tips">) => {
-			const saved = savedNow();
+			const saved = savedNow(puzzle);
 			// A tab where nothing was guessed does not undo what another one did.
 			if (saved && saved.guesses.length > 0 && guesses.length === 0) return;
 			// Counted in any tab is counted: once per device.
@@ -249,13 +249,13 @@ function OpenGame({
 				recorded: recorded.current,
 			});
 		},
-		[progress, puzzle.id, savedNow],
+		[progress, puzzle],
 	);
 
 	const { order, guesses, tips } = state;
 	useEffect(() => {
-		if (loaded) save({ order, guesses, tips });
-	}, [loaded, save, order, guesses, tips]);
+		save({ order, guesses, tips });
+	}, [save, order, guesses, tips]);
 
 	// The one thing on the board that is not saved: a new release waits for it.
 	const selecting = state.selected.length > 0;
@@ -265,7 +265,7 @@ function OpenGame({
 		(final: GameState) => {
 			// The stats and the streak are those of the ordinary puzzles.
 			if (kids) return;
-			if (recorded.current || savedNow()?.recorded) {
+			if (recorded.current || savedNow(puzzle)?.recorded) {
 				// Another tab counted it, after this one read the stats.
 				setStats(loadStats());
 				return;
@@ -283,7 +283,7 @@ function OpenGame({
 			setStats(next);
 			save(final);
 		},
-		[save, savedNow, progress, day, streak, kids, puzzle.id],
+		[save, progress, day, streak, kids, puzzle],
 	);
 
 	/** Opens the end screen and gives the board back (only `Ver resultado` is left to press). */
@@ -393,7 +393,7 @@ function OpenGame({
 		}
 		if (playsWinSound(outcome, isSoundOn())) readyWinSound();
 		void keepProgress();
-		if (state.guesses.length === 0 && !savedNow()?.guesses.length)
+		if (state.guesses.length === 0 && !savedNow(puzzle)?.guesses.length)
 			countStart(puzzle);
 		const guess = state.selected;
 		setBusy(true);
@@ -507,27 +507,50 @@ function OpenGame({
 
 	return (
 		<div className="flex flex-col gap-4">
-			<div className="text-center">
+			{/* While the boards slide (`pageChanges.css`), what is named here stays, and what differs turns into its new value. */}
+			<div className="page-slides:[view-transition-name:about] text-center">
 				<div className="flex flex-wrap items-center justify-center gap-x-2">
 					<h1
 						className="text-lg font-bold text-balance"
 						ref={title}
 						tabIndex={-1}
 					>
-						{heading}
+						{kids ? (
+							heading
+						) : (
+							<>
+								<span className="page-slides:[view-transition-name:title] inline-block">
+									{heading}
+								</span>{" "}
+								<span className="page-slides:[view-transition-name:number] inline-block">
+									#{puzzle.id}
+								</span>
+							</>
+						)}
 					</h1>
 					{kids ? null : (
-						<DifficultyIndicator
-							showLabel
-							tier={puzzle.difficulty}
-							tiles={puzzle.tiles}
-						/>
+						<span className="page-slides:[view-transition-name:mark] flex">
+							<DifficultyIndicator
+								showLabel
+								tier={puzzle.difficulty}
+								tiles={puzzle.tiles}
+							/>
+						</span>
 					)}
-					{puzzle.theme ? <ThemeMark showLabel theme={puzzle.theme} /> : null}
+					{puzzle.theme ? (
+						<span className="page-slides:[view-transition-name:theme] flex">
+							<ThemeMark showLabel theme={puzzle.theme} />
+						</span>
+					) : null}
 				</div>
 				{note}
 				<p className="text-sm text-stone-600 dark:text-stone-400">
-					Forma cuatro grupos de cuatro {entryName(puzzle)}.
+					<span className="page-slides:[view-transition-name:task] inline-block">
+						Forma cuatro grupos de cuatro
+					</span>{" "}
+					<span className="page-slides:[view-transition-name:entries] inline-block">
+						{entryName(puzzle)}.
+					</span>
 				</p>
 			</div>
 			<DaySwitch
@@ -536,7 +559,10 @@ function OpenGame({
 				home={home}
 				progressOf={progressNow}
 			/>
-			<div className="contents" {...boardKeys}>
+			<div
+				className="page-slides:[view-transition-name:board] flex flex-col gap-4"
+				{...boardKeys}
+			>
 				<Board
 					bouncing={bouncing}
 					disabled={!playing || busy}
@@ -551,11 +577,7 @@ function OpenGame({
 					solved={bars}
 					words={words}
 				/>
-				{/* Remounted once saved progress is in, so restored mistakes do not pop out on load. */}
-				<Mistakes
-					key={loaded ? "loaded" : "loading"}
-					left={mistakesLeft(state)}
-				/>
+				<Mistakes left={mistakesLeft(state)} />
 				{/* Tips open below the controls, so no button moves under the player's finger. */}
 				<div
 					className="scroll-mb-[max(1rem,env(safe-area-inset-bottom))]"
@@ -573,12 +595,7 @@ function OpenGame({
 						onTip={unlessTipJustGiven(onTip)}
 						tipsLeft={tipsLeft(state)}
 					/>
-					{/* Remounted once saved progress is in, so restored tips are not read out as new. */}
-					<TipList
-						key={loaded ? "loaded" : "loading"}
-						puzzle={puzzle}
-						tips={visibleTips}
-					/>
+					<TipList puzzle={puzzle} tips={visibleTips} />
 				</div>
 			</div>
 			<p className="sr-only" role="status">
@@ -596,7 +613,7 @@ function OpenGame({
 			) : null}
 			<button
 				aria-haspopup="dialog"
-				className="flex items-center gap-1.5 rounded-lg border border-stone-200 px-4 py-3 text-sm font-semibold hover:bg-stone-200 dark:border-stone-800 dark:hover:bg-stone-800"
+				className="page-slides:[view-transition-name:help] flex items-center gap-1.5 rounded-lg border border-stone-200 px-4 py-3 text-sm font-semibold hover:bg-stone-200 dark:border-stone-800 dark:hover:bg-stone-800"
 				onClick={({ detail }) =>
 					setTutorial({ first: false, byHand: detail === 0 })
 				}

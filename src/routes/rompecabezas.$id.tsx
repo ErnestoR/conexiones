@@ -47,7 +47,7 @@ export const Route = createFileRoute("/rompecabezas/$id")({
 function PuzzlePage() {
 	const card = puzzleOf(Route.useLoaderData().id);
 	return (
-		<main className="mx-auto max-w-lg px-4 py-4">
+		<main className="page-opens:[view-transition-name:puzzle] mx-auto max-w-lg px-4 py-4">
 			<ClientOnly fallback={<Skeleton />}>
 				{card ? <PuzzleOfItsDay card={card} key={card.id} /> : null}
 			</ClientOnly>
@@ -70,7 +70,7 @@ function PuzzleOfItsDay({ card }: { card: PuzzleCard }) {
 				return puzzle ? (
 					<Game
 						day={day}
-						heading={`Rompecabezas #${puzzle.id}`}
+						heading="Rompecabezas"
 						note={
 							<p className="text-sm font-semibold first-letter:uppercase">
 								{longDayName(puzzle.date)}

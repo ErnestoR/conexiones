@@ -2,8 +2,8 @@ import { MAX_MISTAKES } from "~/game/engine";
 
 /**
  * Four dots; a spent one pops and vanishes. The transition only plays on a
- * change, so a restored game must mount this fresh (see `key` in Game). A
- * screen reader hears the count with the result of the guess (`guessHeard`).
+ * change, not for the ones that a restored game starts with. A screen reader
+ * hears the count with the result of the guess (`guessHeard`).
  */
 export function Mistakes({ left }: { left: number }) {
 	return (

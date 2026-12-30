@@ -126,7 +126,7 @@ export function Confetti({ onDone }: ConfettiProps) {
 	return (
 		<div
 			aria-hidden="true"
-			className="pointer-events-none fixed inset-0 z-[60] h-full w-full overflow-hidden bg-transparent"
+			className="page-changes:[view-transition-name:confetti] pointer-events-none fixed inset-0 z-[60] h-full w-full overflow-hidden bg-transparent"
 			data-confetti
 			popover="manual"
 			ref={layer}

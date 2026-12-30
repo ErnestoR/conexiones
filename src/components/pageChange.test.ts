@@ -1,0 +1,113 @@
+import { describe, expect, it } from "vitest";
+import { type Place, pageChange, slideTo } from "./pageChange";
+
+const text = { tiles: "text" } as const;
+const easy = { ...text, difficulty: "easy" } as const;
+const medium = { ...text, difficulty: "medium" } as const;
+const hard = { ...text, difficulty: "hard" } as const;
+/** A medium one by its tier, but with a place of its own in the row. */
+const pictures = { difficulty: "medium", tiles: "pictogram" } as const;
+
+const place = (
+	href: string,
+	index: number,
+	state: Omit<Place["state"], "__TSR_index"> = {},
+): Place => ({
+	href,
+	pathname: href.replace(/\?.*/, ""),
+	state: { __TSR_index: index, ...state },
+});
+
+describe("slideTo", () => {
+	it("goes by the order of the day's row", () => {
+		expect(slideTo(easy, medium)).toBe("later");
+		expect(slideTo(medium, easy)).toBe("earlier");
+		expect(slideTo(easy, pictures)).toBe("later");
+		expect(slideTo(pictures, easy)).toBe("earlier");
+	});
+
+	it("tells pictograms from a medium one, on the side where the row has them", () => {
+		expect(slideTo(medium, pictures)).toBe("later");
+		expect(slideTo(pictures, medium)).toBe("earlier");
+		expect(slideTo(hard, pictures)).not.toBe(slideTo(pictures, hard));
+	});
+
+	it("goes nowhere from a puzzle to itself", () => {
+		expect(slideTo(medium, medium)).toBeUndefined();
+	});
+});
+
+describe("pageChange", () => {
+	const archive = place("/archivo", 1);
+	const opened = place("/rompecabezas/7", 2, { opens: "2026-12-03" });
+
+	it("does nothing on the first page, nor on the same one again", () => {
+		expect(pageChange(undefined, archive)).toBeNull();
+		expect(pageChange(archive, place("/archivo", 2))).toBeNull();
+	});
+
+	it("does nothing for another month or filter of the same list", () => {
+		expect(pageChange(archive, place("/archivo?mes=2027-01", 1))).toBeNull();
+		expect(
+			pageChange(archive, place("/archivo?dificultad=media", 2)),
+		).toBeNull();
+	});
+
+	it("does nothing between a page as it was loaded, with a slash, and as a link has it", () => {
+		const loaded = place("/archivo/", 1);
+		expect(pageChange(loaded, place("/archivo?mes=2027-01", 1))).toBeNull();
+		expect(pageChange(loaded, place("/archivo", 2))).toBeNull();
+		expect(pageChange(place("/", 0), place("/?numero=8", 1))).toBeNull();
+	});
+
+	it("opens a day or a row, and closes it on the way back", () => {
+		expect(pageChange(archive, opened)).toBe("open");
+		expect(pageChange(opened, archive)).toBe("close");
+		// Forward again: the entry still says what opened it.
+		expect(pageChange(archive, opened)).toBe("open");
+	});
+
+	it("does the same in the kids section, and with the slash that a built page has", () => {
+		const days = place("/ninos/dias", 1);
+		const kids = place("/ninos/57", 2, { opens: "2026-12-03" });
+		expect(pageChange(days, kids)).toBe("open");
+		expect(pageChange(kids, days)).toBe("close");
+		expect(pageChange(place("/archivo/", 1), opened)).toBe("open");
+	});
+
+	it("closes into the day also after a look at its other puzzles", () => {
+		const other = place("/rompecabezas/8", 2, {
+			opens: "2026-12-03",
+			slide: "later",
+		});
+		expect(pageChange(opened, other)).toBe("later");
+		expect(pageChange(other, archive)).toBe("close");
+		expect(pageChange(archive, other)).toBe("open");
+	});
+
+	it("only fades when the archive comes from its link and not from going back", () => {
+		expect(pageChange(opened, place("/archivo", 3))).toBe("fade");
+	});
+
+	it("slides between a day's puzzles, on the home page too", () => {
+		const home = place("/", 0);
+		const second = place("/?numero=8", 0, { slide: "later" });
+		expect(pageChange(home, second)).toBe("later");
+		expect(
+			pageChange(second, place("/?numero=7", 0, { slide: "earlier" })),
+		).toBe("earlier");
+	});
+
+	it("does not slide when a page is only come back to, whatever its entry says", () => {
+		const second = place("/?numero=8", 0, { slide: "later" });
+		expect(pageChange(archive, second)).toBe("fade");
+		expect(pageChange(place("/privacidad", 1), second)).toBe("fade");
+	});
+
+	it("fades for everything else", () => {
+		expect(pageChange(place("/", 0), archive)).toBe("fade");
+		expect(pageChange(archive, place("/ninos", 2))).toBe("fade");
+		// `Aleatorio` has no day or row to grow from.
+		expect(pageChange(archive, place("/rompecabezas/3", 2))).toBe("fade");
+	});
+});
