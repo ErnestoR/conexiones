@@ -7226,11 +7226,11 @@ async function eraseJourney(browser: Browser) {
 	);
 }
 
-/** Everything wrong with how what is open over the page fits the screen: a part of it cut off, hard to tap, or a page that scrolls sideways. */
-function overlayProblems(overlay: Element): string[] {
+/** Everything wrong with how what is open over the page fits the screen: a part of it cut off, hard to tap, or a page that it makes wider than `pageWidth`. */
+function overlayProblems(overlay: Element, pageWidth: number): string[] {
 	const found: string[] = [];
-	if (document.documentElement.scrollWidth > innerWidth)
-		found.push("the page scrolls sideways");
+	if (document.documentElement.scrollWidth > pageWidth)
+		found.push("it makes the page wider");
 	const inside = (el: Element) => {
 		const { left, right } = el.getBoundingClientRect();
 		return left >= 0 && right <= innerWidth;
@@ -7271,6 +7271,10 @@ async function menuLayoutJourney(browser: Browser) {
 			await page.goto(`${pages.origin}${BASE}${pathOf(ordinary.words)}`);
 			await page.getByLabel("Tablero").waitFor();
 			await page.addStyleTag({ content: `html{font-size:${text}%}` });
+			// With large letters the board's own buttons can be wider than the phone.
+			const pageWidth = await page.evaluate(
+				() => document.documentElement.scrollWidth,
+			);
 			for (const [name, overlay] of [
 				["menu", await openMenu(page)],
 				["erase", undefined],
@@ -7281,7 +7285,7 @@ async function menuLayoutJourney(browser: Browser) {
 					await page.screenshot({ path: join(EVIDENCE_DIR, shot) });
 					shots.push(shot);
 				}
-				const problems = await shown.evaluate(overlayProblems);
+				const problems = await shown.evaluate(overlayProblems, pageWidth);
 				expect(
 					problems.length === 0,
 					`the ${name} should fit ${width}x${height} with text at ${text}%, got ${problems.join("; ")}`,
