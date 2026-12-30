@@ -4014,34 +4014,12 @@ function wav(samples: Float32Array, rate: number): Buffer {
 
 /** A puzzle nobody will ever play, for a deploy that changes what today shows and for screenshots that spoil nothing. */
 function inventedPuzzle(date: string): PuzzleFile {
-	const groups = [
-		["yellow", "Frutas", ["Mango", "Piña", "Papaya", "Melón"]],
-		["green", "Instrumentos", ["Flauta", "Arpa", "Tambor", "Violín"]],
-		["blue", "Herramientas", ["Pala", "Pinza", "Lima", "Taladro"]],
-		["purple", "Prendas", ["Falda", "Gorra", "Bufanda", "Camisa"]],
-	].map(([difficulty, category, words]) => ({
-		difficulty,
-		category,
-		words,
-		clue: "Una idea de prueba.",
-		mechanic: "de prueba",
-		explanation: "Un grupo de prueba.",
-	}));
 	return puzzleSchema.parse({
+		...testPuzzle,
 		id: Math.max(...everyPlayable.map(({ id }) => id)) + 1,
-		language: "es-MX",
 		difficulty: "medium",
 		theme: "navidad",
 		date,
-		words: [0, 1, 2, 3].flatMap((i) => groups.map(({ words }) => words?.[i])),
-		groups,
-		misdirections: [],
-		validation: {
-			uniqueWords: 16,
-			alternativeCompleteSolutionsFound: 0,
-			confidence: 1,
-			editorialNotes: "de prueba",
-		},
 	});
 }
 
@@ -6473,6 +6451,7 @@ async function arrowsJourney() {
 
 		await page.goto(`${pages.origin}${BASE}${pathOf(p)}`);
 		await tutorial(page).waitFor();
+		await expectRing("none", "in the first visit's tutorial, before any key");
 		await page.keyboard.press("ArrowDown");
 		expect(
 			await page.evaluate(
@@ -6480,6 +6459,7 @@ async function arrowsJourney() {
 			),
 			"an arrow should not leave the tutorial",
 		);
+		await expectRing("ours", "in the tutorial, at the first key");
 		await page.keyboard.press("Escape");
 		await untilTutorialCloses(page);
 		await expectRing("ours", "on the heading after `Escape`");
@@ -6502,6 +6482,11 @@ async function arrowsJourney() {
 		await untilFocusOn(tiles.nth(6), "at an arrow after a click");
 		await button("Deseleccionar todo").click();
 
+		await helpButton(page).click();
+		await tutorial(page).waitFor();
+		await expectRing("none", "in the tutorial that a click opened");
+		await page.keyboard.press("Escape");
+		await untilTutorialCloses(page);
 		await openRules(page);
 		await page.keyboard.press("Escape");
 		await untilTutorialCloses(page);
@@ -6520,6 +6505,8 @@ async function arrowsJourney() {
 		await endButton(page).click();
 		await untilFocusOn(endHeading(page), "when a click opens the end screen");
 		await expectRing("none", "on the end screen that a click opened");
+		await page.keyboard.press("Control+c");
+		await expectRing("none", "on the end screen after a shortcut");
 		await page.keyboard.press("Escape");
 		await untilFocusOn(endButton(page), "after `Escape` once more");
 		expect(

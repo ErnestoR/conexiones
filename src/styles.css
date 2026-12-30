@@ -67,15 +67,17 @@
 		scroll-margin-block: calc(0.75rem + env(safe-area-inset-top))
 			calc(0.75rem + env(safe-area-inset-bottom));
 	}
-	/* A heading is always on the page's color, and close to the line below. The page gives it the focus also after a tap: `useLastInput`. */
+	/* A heading is always on the page's color, and close to the line below. */
 	:is(h1, h2):focus-visible {
 		z-index: auto;
 		border-radius: 0.25rem;
 		outline-offset: 1px;
 		box-shadow: none;
-		html:not([data-by-key]) & {
-			outline: none;
-		}
+	}
+	/* The page gives these the focus by itself, and the browser then shows the ring also to a player who has pressed no key: `useLastInput`. */
+	html:not([data-by-key]) :is(h1, h2, dialog *):focus-visible {
+		outline: none;
+		box-shadow: none;
 	}
 	/* The rules are a stop too, to scroll them. Inside the edge, because on a phone there is nothing outside it. */
 	dialog:focus-visible {

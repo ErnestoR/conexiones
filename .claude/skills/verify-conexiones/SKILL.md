@@ -84,7 +84,7 @@ Add a journey by extending `scripts/smoke.ts`; keep each step asserting on what 
 
 A pull request that changes what players see shows it in its description, under `## What changed`: before and after where that helps, light and dark if they differ.
 
-- **Only invented puzzles.** The repo is public and the owner plays the real ones. `pnpm smoke kids` leaves a site in `dist/kids-<PORT>/dist/client` whose last two ordinary puzzles, one of words and one of pictures, and all kids puzzles are invented; the others in it are real. For the "before", build `main` with the same invented files in its `puzzles/`.
+- **Only invented puzzles.** The repo is public and the owner plays the real ones. `pnpm smoke kids` leaves a site in `dist/kids-<PORT>/dist/client` whose last two ordinary puzzles, one of words and one of pictures, and all kids puzzles are invented; the others in it are real. Their boards are the two in `src/game/fixtures.ts`, and `src/data/demos.test.ts` fails when a group of theirs has the category or three entries of a real one. A board of your own needs the same check, and that no group shares its idea with a real one, which no test sees. For the "before", build `main` with the same invented files in its `puzzles/`.
 - **Look at each image before you upload it.** It is public from then on and cannot really be taken back. No folders of this Mac, names or email addresses in an image, its file name or its alt text.
 - Small files: a phone's 390 px, cut to what changed. The alt text says what is to be seen.
 

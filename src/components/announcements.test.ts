@@ -23,24 +23,24 @@ function heard(puzzle: Puzzle, guesses: readonly (readonly string[])[]) {
 }
 
 describe("what a screen reader hears after a guess", () => {
-	const [{ words: fruits }, { words: colors }, ...others] = testPuzzle.groups;
+	const [{ words: fossils }, { words: fencing }, ...others] = testPuzzle.groups;
 
 	it("the result and the mistakes left, in one go", () => {
-		const almost = [...fruits.slice(0, 3), colors[0] as string];
-		const two = [...fruits.slice(0, 2), ...colors.slice(0, 2)];
-		expect(heard(testPuzzle, [almost, almost, two, colors])).toEqual([
+		const almost = [...fossils.slice(0, 3), fencing[0] as string];
+		const two = [...fossils.slice(0, 2), ...fencing.slice(0, 2)];
+		expect(heard(testPuzzle, [almost, almost, two, fencing])).toEqual([
 			"¡Casi! Errores restantes: 3.",
 			"Ya lo intentaste.",
 			"No es un grupo. Errores restantes: 2.",
-			"Grupo resuelto: Colores. Rojo, Verde, Azul, Negro.",
+			"Grupo resuelto: Esgrima. Florete, Sable, Careta, Estocada.",
 		]);
 	});
 
 	it("the end after the last mistake, also when three were right", () => {
 		const guesses = [
-			...colors.slice(0, 2),
+			...fencing.slice(0, 2),
 			...others.map((g) => g.words[0]),
-		].map((outsider) => [...fruits.slice(0, 3), outsider]);
+		].map((outsider) => [...fossils.slice(0, 3), outsider]);
 		expect(heard(testPuzzle, guesses).at(-1)).toBe(
 			"Fin de la partida: ya no te quedan errores. Estos son los grupos.",
 		);
