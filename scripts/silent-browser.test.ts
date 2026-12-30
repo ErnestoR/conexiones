@@ -3,8 +3,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { muteSpeakers, openBrowser } from "./silent-browser.ts";
 
 vi.mock("playwright", () => ({
-	chromium: { launch: vi.fn() },
-	webkit: { launch: vi.fn() },
+	chromium: { launch: vi.fn(), launchPersistentContext: vi.fn() },
+	webkit: { launch: vi.fn(), launchPersistentContext: vi.fn() },
 }));
 
 afterEach(() => {
@@ -30,6 +30,22 @@ describe("openBrowser", () => {
 		await browser.newContext();
 		expect(newContext.mock.calls).toEqual([[{ locale: "es-MX" }], [undefined]]);
 		expect(addInitScript.mock.calls).toEqual([[muteSpeakers], [muteSpeakers]]);
+	});
+
+	it("mutes a browser with a profile on the disk too", async () => {
+		await openBrowser("chromium", { profile: "a-folder" });
+		expect(vi.mocked(chromium.launchPersistentContext).mock.calls).toEqual([
+			["a-folder", { args: ["--mute-audio"] }],
+		]);
+		const addInitScript = vi.fn();
+		vi.mocked(webkit.launchPersistentContext).mockResolvedValue({
+			addInitScript,
+		} as never);
+		await openBrowser("webkit", { profile: "a-folder", locale: "es-MX" });
+		expect(vi.mocked(webkit.launchPersistentContext).mock.calls).toEqual([
+			["a-folder", { locale: "es-MX" }],
+		]);
+		expect(addInitScript.mock.calls).toEqual([[muteSpeakers]]);
 	});
 });
 
