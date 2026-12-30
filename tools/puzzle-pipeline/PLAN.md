@@ -1,6 +1,6 @@
 # Puzzle pipeline — implementation plan
 
-Two-pass AI generation for Conexiones puzzles: architect → deterministic validation → blind solver →
+AI generation for Conexiones puzzles in four separate roles (architect, blind solver, judge, clue writer): architect → deterministic validation → blind solver →
 reconciliation → editorial scoring → feedback retry. Its own package in `tools/puzzle-pipeline/` (pnpm, strict TS, vitest), which imports the puzzle rules of the web app.
 
 ## Repo footprint

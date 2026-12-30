@@ -107,7 +107,7 @@ gh pr view <number> --json body -q .body | perl -pe 's/!\[(.*?)\]\((\S+?)\)/<img
 
 ## In CI
 
-- `.github/workflows/ci.yml` runs `pnpm check` and `pnpm build` on every pull request and on every push to a branch other than `main`; there the deploy runs both.
+- `.github/workflows/ci.yml` runs `pnpm check` and `pnpm build` once for each push to a pull request. On `main` the deploy runs both. A pushed branch without a pull request runs nothing by itself; start this workflow with `gh workflow run ci.yml --ref <branch>`.
 - `.github/workflows/full-tests.yml` runs on every pull request that changes more than Markdown (the generator's prompts count as code): one build, then a job for each part of `pnpm smoke --list` against it, and `pnpm -C tools/puzzle-pipeline check` in a job of its own. A part added to `PARTS` in `scripts/smoke.ts` gets its job without touching the workflow. It informs and does not block the merge.
 - `.github/workflows/deploy.yml` calls that same workflow after a merge and publishes the build it tested only if everything passes ([why, and how to publish anyway](../../../docs/adr/0010-full-tests-block-the-deploy-not-the-merge.md)). A newer push to `main` cancels a deploy that is still building or testing, so a cancelled one with a newer deploy after it is not a failure. A deploy waits for the one before it, and fails with an error that says what to do if that takes 25 minutes ([when, and why](../../../docs/adr/0013-a-newer-push-replaces-a-deploy-until-it-publishes.md)).
 - The runner draws text in Liberation Sans, as wide as Arial: over Android's Roboto, under San Francisco, which iPhones and a local run on a Mac use. A word can therefore pass in CI and fail locally; the local result is the stricter one.
