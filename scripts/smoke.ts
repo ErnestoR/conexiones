@@ -509,6 +509,7 @@ const PARTS = {
 		appearanceFirstPaintJourney,
 		appearanceJourney,
 		eraseJourney,
+		eraseResultsJourney,
 		eraseTwiceJourney,
 		menuOverEndJourney,
 		menuLayoutJourney,
@@ -5015,8 +5016,31 @@ async function ownMonthJourney(browser: Browser) {
 	await visitAll(safari, /\.js$/);
 	const version = safari.version();
 	await safari.close();
+
+	// The page about privacy has no puzzles: it asks for none, and is whole when none can come.
+	const { page, open, close } = await visitorOn(browser, noonOf(today));
+	const asked: string[] = [];
+	await page.route(/\/(puzzles|kids)-[^/]*\.json$/, (route) => {
+		asked.push(route.request().url());
+		return route.abort();
+	});
+	await open("/privacidad");
+	await countSwitch(page).waitFor();
+	await expectSwitch(page, true, "without any puzzles");
+	await countSwitch(page).click();
+	await expectSwitch(page, false, "after a tap, without any puzzles");
+	await sleep(500);
+	expect(
+		asked.length === 0 && (await page.getByText(LOST_TITLE).count()) === 0,
+		`the page about privacy should ask for no puzzles, got ${asked}`,
+	);
+	// The same count sees the home page ask.
+	await open("/");
+	await page.getByText(LOST_TITLE).first().waitFor();
+	expect(asked.length > 0, "the test should see a page ask for its month");
+	await close();
 	console.log(
-		`✔ ${visits.length} pages ask for the puzzles of their own month, once, before their scripts are here, and for no others, also in Safari's engine (WebKit ${version})`,
+		`✔ ${visits.length} pages ask for the puzzles of their own month, once, before their scripts are here, and for no others, also in Safari's engine (WebKit ${version}), and the page about privacy for none`,
 	);
 }
 
@@ -8285,6 +8309,128 @@ async function eraseJourney(browser: Browser) {
 	pages.close();
 	console.log(
 		"✔ `Borrar progreso` asks first, deletes both sections' games and the stats, keeps the settings and the tutorials, and no tab, reload or launch without a network brings anything back",
+	);
+}
+
+/** Erased from the archive, a month has no results left in its calendar and its list, nor in the kids calendar of another tab. Not even one whose puzzles are on their way, or did not come: without anything played there is nothing to wait for. */
+async function eraseResultsJourney(browser: Browser) {
+	const month = monthOf(dateOf(lastDay));
+	const [ordinary, child] = [playable, kidsPuzzles].map((all) =>
+		all.find((p) => monthOf(p.date) === month),
+	) as [Puzzle, Puzzle];
+	const sorry = "No pudimos cargar los resultados de este mes";
+	const visit = async (months: "here" | "coming" | "lost") => {
+		const { pages, page, open, close } = await visitorOn(
+			browser,
+			noonOf(lastDay),
+			{
+				saved: [...savedGame(ordinary, "won"), ...savedGame(child, "lost")],
+				runs: true,
+			},
+		);
+		const files = /\/(puzzles|kids)-[^/]*\.json$/;
+		const kids = watched(await page.context().newPage());
+		if (months === "lost")
+			for (const tab of [page, kids])
+				await tab.route(files, (route) => route.abort());
+		if (months === "coming") {
+			pages.sticks = (file) => files.test(file);
+			pages.network = "stuck";
+		}
+		await kids.goto(`${pages.origin}${BASE}/ninos/dias`);
+		await page.bringToFront();
+		await open("/archivo");
+		const row = archiveList(page).getByRole("link", {
+			name: new RegExp(`#${ordinary.id}(?!\\d)`),
+		});
+		const shown: [Locator, string, string][] = [
+			[
+				calendarDay(page, ordinary.date).getByRole("link"),
+				"Resuelto",
+				"Sin jugar",
+			],
+			[row, "Resuelto", "Sin jugar"],
+			[
+				calendarDay(kids, child.date).getByRole("link"),
+				"No salió",
+				"Sin jugar",
+			],
+		];
+		/** What is read out for each: its name or, in the list, its text. */
+		const expectAll = async (which: (names: string[]) => string) => {
+			for (const [link, played, none] of shown) {
+				const text = which([played, none]);
+				await link
+					.and(link.page().getByRole("link", { name: new RegExp(text, "i") }))
+					.waitFor();
+			}
+		};
+		await expectAll(([played]) =>
+			months === "here" ? (played as string) : "Por cargar",
+		);
+		if (months === "lost")
+			for (const tab of [page, kids]) await tab.getByText(sorry).waitFor();
+
+		const question = await openErase(page);
+		await sleep(TIP_GUARD_MS);
+		await question.getByRole("button", { name: "Borrar progreso" }).click();
+		await expectAll(([, none]) => none as string);
+		await untilFocusOn(menuButton(page), `after it is erased, ${months}`);
+		for (const tab of [page, kids]) {
+			await untilCount(tab.getByText(sorry), 0, "the message");
+			for (const old of [/por cargar/i, /resuelto/i, /no salió/i, /fallido/i])
+				await untilCount(
+					tab.locator("main").getByRole("link", { name: old }),
+					0,
+					`the links that say ${old}, with the month ${months},`,
+				);
+		}
+
+		// The puzzles that arrive late bring no result back, and open as new.
+		pages.network = "up";
+		for (const tab of [page, kids]) await tab.unroute(files);
+		await sleep(300);
+		await expectAll(([, none]) => none as string);
+		for (const [link] of shown.slice(1)) {
+			await link.click();
+			const tab = link.page();
+			await untilCount(
+				tab.getByLabel("Tablero").getByRole("button"),
+				16,
+				"the board, new again,",
+			);
+			await mistakeDots(tab, 4).waitFor();
+		}
+		await close();
+	};
+	await Promise.all((["here", "coming", "lost"] as const).map(visit));
+
+	// The same on the page of a puzzle that is not there: it says so until its month comes, and then it is a new game.
+	const { page, open, close } = await visitorOn(browser, noonOf(lastDay), {
+		saved: savedGame(ordinary, "playing"),
+		runs: true,
+	});
+	const files = /\/puzzles-[^/]*\.json$/;
+	await page.route(files, (route) => route.abort());
+	await open(pathOf(ordinary));
+	const lost = page.getByRole("heading", { name: LOST_TITLE });
+	await lost.waitFor();
+	const question = await openErase(page);
+	await sleep(TIP_GUARD_MS);
+	await question.getByRole("button", { name: "Borrar progreso" }).click();
+	await untilFocusOn(menuButton(page), "after it is erased without a board");
+	await lost.waitFor();
+	await page.unroute(files);
+	await page.getByRole("button", { name: "Reintentar" }).click();
+	await untilCount(
+		page.getByLabel("Tablero").getByRole("button"),
+		16,
+		"the board that came after the progress was erased",
+	);
+	await mistakeDots(page, 4).waitFor();
+	await close();
+	console.log(
+		"✔ erasing in the archive leaves no result in it nor in `Días`, also while the month's puzzles are coming or when they are lost",
 	);
 }
 
