@@ -8154,6 +8154,8 @@ async function eraseJourney(browser: Browser) {
 			],
 		] as [string, string][],
 	);
+	// In WebKit, a tab opened after one that closed before the worker was there may never know of it, and a page that it opens again offline has no scripts.
+	await untilOffline(setUp);
 	await setUp.close();
 
 	const page = watched(await open(pathOf(p)));
