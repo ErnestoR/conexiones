@@ -72,7 +72,7 @@ La primera vez que entras, una demostración juega sola y lo explica en poco má
 
 ## Para niños
 
-La carita junto al título abre [una sección aparte](https://ernestor.github.io/conexiones/ninos) con un rompecabezas sencillo al día para niños de primaria, un día con dibujos y otro con palabras. En **Días** hay un calendario para jugar los de días anteriores; los que no han llegado están cerrados. Por ahora todos son de diciembre de 2026.
+La carita junto al título abre [una sección aparte](https://ernestor.github.io/conexiones/ninos) con un rompecabezas sencillo al día para niños de primaria, un día con dibujos y otro con palabras. En **Días** hay un calendario para jugar los de días anteriores; los que no han llegado están cerrados. Por ahora hay uno para cada día de diciembre de 2026 y de enero de 2027.
 
 Nada de lo que se juega ahí cuenta para las estadísticas ni para la racha, ni aparece en el archivo. Para volver al juego de siempre, toca el título.
 

@@ -1,0 +1,499 @@
+{
+	"id": 284,
+	"createdAt": "2026-12-29T23:07:36.341Z",
+	"runId": "2026-12-29T23-06-50Z-d6kb",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v1",
+			"clues": "v1"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "ca167a75da7ecf6bf804396307cc99f3069f469b3b903c00112f6ad4613b96a5"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": {
+			"text": "New Year's Eve and New Year's Day as they are lived in Mexico: the countdown, midnight rituals and superstitions, resolutions, the dinner and the toast, parties, the calendar and the passing of time, and the songs and sayings that see the old year out.\nWithin it, this puzzle is specifically about: New Year's Day at home in Mexico, as a child lives it. Good places to start: words for counting time (minute, hour, day, week), what you give with love when you congratulate somebody (a hug, a kiss, a smile, a card), good things that you want to do this year (to help, to share), what you do on a lazy first morning of the year at home (to wake up late, to stretch). Four different ideas with only everyday words. No party and no party decorations (a party was three days earlier), no presents, no food, no games, no vehicles, no music, no family members, no months, no numbers.",
+			"theme": "ano-nuevo",
+			"promptVersion": "v1",
+			"promptSha256": "0c80d954b3d735524e3157d54d19e7745425169d39176cd6a6812f4d347618a8"
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 15,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 15,
+				"categoryOriginality": 5,
+				"difficultyProgression": 5,
+				"vocabularyAccessibility": 40
+			},
+			"misdirection": {
+				"nearMiss": 0,
+				"falseGroup": 0,
+				"ambiguous": 0,
+				"reinterpretation": 0,
+				"crossGroup": 0
+			},
+			"acceptance": {
+				"minTotal": 80,
+				"minPerDimension": {
+					"linguisticValidity": 70,
+					"solutionUniqueness": 70,
+					"misdirectionQuality": 60,
+					"vocabularyAccessibility": 85
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"expectedMiss": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"audience": "kids"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 94.6,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 5158,
+			"cacheReadInputTokens": 9526,
+			"cacheCreationInputTokens": 11140
+		},
+		"costUsd": 0.194217,
+		"latencyMs": 45874
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-29T23:06:50.398Z",
+			"finishedAt": "2026-12-29T23:07:27.362Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "79d02be3c92426322744e8df109b2a6ae80f59fcdea3341a14060ab72167b3b1",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2419,
+					"cacheReadInputTokens": 3445,
+					"cacheCreationInputTokens": 4765
+				},
+				"costUsd": 0.087197,
+				"latencyMs": 20431,
+				"requestId": "c7b21d87-9281-4f51-a043-f22a6f5bd717",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Beso",
+					"Minuto",
+					"Ayudar",
+					"Peinarse",
+					"Semana",
+					"Tarjeta",
+					"Estirarse",
+					"Compartir",
+					"Hora",
+					"Vestirse",
+					"Escuchar",
+					"Abrazo",
+					"Despertarse",
+					"Cuidar",
+					"Día",
+					"Sonrisa"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Para contar el tiempo",
+						"mechanic": "Simple category: units of time",
+						"words": [
+							"Minuto",
+							"Hora",
+							"Día",
+							"Semana"
+						],
+						"explanation": "Con estas palabras dices cuánto tiempo pasa o cuánto falta."
+					},
+					{
+						"difficulty": "green",
+						"category": "Para empezar la mañana",
+						"mechanic": "Simple actions: morning routine at home",
+						"words": [
+							"Despertarse",
+							"Estirarse",
+							"Vestirse",
+							"Peinarse"
+						],
+						"explanation": "Abres los ojos, te estiras, te vistes y te peinas: ¡buenos días!"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Lo que das con cariño",
+						"mechanic": "Concrete things given to show affection",
+						"words": [
+							"Abrazo",
+							"Beso",
+							"Sonrisa",
+							"Tarjeta"
+						],
+						"explanation": "Se los das a alguien que quieres para decirle «¡feliz año!»."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Para ser buen amigo",
+						"mechanic": "Simple actions: kind things to do for a friend",
+						"words": [
+							"Ayudar",
+							"Compartir",
+							"Escuchar",
+							"Cuidar"
+						],
+						"explanation": "Si haces esto con tus amigos este año, van a estar muy contentos."
+					}
+				],
+				"misdirections": [],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "Cuatro momentos del primer día del año en casa: el tiempo que pasa, la mañana tranquila, el cariño al felicitar y los buenos deseos para el año. Las dos categorías de acciones no se mezclan: las de la mañana las hace uno mismo con su cuerpo o su ropa, y las del buen amigo se hacen por otra persona. Las cosas que se dan con cariño son sustantivos y no se confunden con las acciones. No se repite ninguna palabra de la lista de usadas y no hay señuelos a propósito."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:291:1",
+			"board": [
+				"Minuto",
+				"Escuchar",
+				"Sonrisa",
+				"Compartir",
+				"Hora",
+				"Cuidar",
+				"Vestirse",
+				"Estirarse",
+				"Abrazo",
+				"Despertarse",
+				"Beso",
+				"Día",
+				"Ayudar",
+				"Semana",
+				"Peinarse",
+				"Tarjeta"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1232,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 806
+				},
+				"costUsd": 0.031507,
+				"latencyMs": 9305,
+				"requestId": "636bbb40-717b-4315-8682-ea5ad24aba46",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"MINUTO",
+							"HORA",
+							"DÍA",
+							"SEMANA"
+						],
+						"category": "Unidades de tiempo",
+						"explanation": "Las cuatro son unidades con las que se mide el tiempo.",
+						"confidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"VESTIRSE",
+							"ESTIRARSE",
+							"DESPERTARSE",
+							"PEINARSE"
+						],
+						"category": "Rutina de la mañana",
+						"explanation": "Acciones reflexivas que se hacen al empezar el día.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"ESCUCHAR",
+							"COMPARTIR",
+							"CUIDAR",
+							"AYUDAR"
+						],
+						"category": "Formas de ser buena persona o apoyar a los demás",
+						"explanation": "Verbos que expresan atención, generosidad o apoyo hacia otros; posibles propósitos de Año Nuevo.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"SONRISA",
+							"ABRAZO",
+							"BESO",
+							"TARJETA"
+						],
+						"category": "Muestras de cariño que se dan a alguien",
+						"explanation": "Cosas que se dan o se envían para expresar afecto o felicitar, por ejemplo en Año Nuevo.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.97,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"ABRAZO",
+							"BESO",
+							"SONRISA",
+							"COMPARTIR"
+						],
+						"apparentCategory": "Muestras de afecto",
+						"whyRejected": "COMPARTIR es un verbo y encaja con ESCUCHAR, CUIDAR y AYUDAR; TARJETA quedaría sin grupo."
+					},
+					{
+						"words": [
+							"DÍA",
+							"SEMANA",
+							"HORA",
+							"TARJETA"
+						],
+						"apparentCategory": "Palabras asociadas con el trabajo o la checada de entrada",
+						"whyRejected": "Es una asociación vaga y dejaría a MINUTO sin grupo."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Tablero muy directo: la forma gramatical (infinitivos en -SE, infinitivos simples, sustantivos) separa casi por completo los grupos. TARJETA es la entrada menos homogénea, pues es un objeto y no un gesto, pero funciona como muestra de cariño. No encontré particiones alternativas defendibles. El vínculo con el Año Nuevo es tenue."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Para contar el tiempo",
+						"solverCategory": "Unidades de tiempo",
+						"solverConfidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Para empezar la mañana",
+						"solverCategory": "Rutina de la mañana",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Para ser buen amigo",
+						"solverCategory": "Formas de ser buena persona o apoyar a los demás",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Lo que das con cariño",
+						"solverCategory": "Muestras de cariño que se dan a alguien",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.97,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "264d721de948f1fe5748e91660129df85db68ea5033023bb76cf7d86fc5b336d",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 633,
+					"cacheReadInputTokens": 2311,
+					"cacheCreationInputTokens": 4506
+				},
+				"costUsd": 0.049178,
+				"latencyMs": 7161,
+				"requestId": "ff93f19b-63d4-4cd1-8fb1-016d108244c3",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"unfamiliarEntries": [],
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 96,
+					"misdirectionQuality": 93,
+					"categoryOriginality": 76,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 96
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups. I checked the 16 entries one by one and found none that most of the class would not say themselves. The rules are clear and the groups stay apart: time words, morning actions, things you give, and kind actions. The blind solver found all four.\n\nOptional polish only:\n- \"Tarjeta\" is the least uniform entry, an object among gestures, and it could also suggest a bank card. Beside \"Abrazo\", \"Beso\" and \"Sonrisa\" it is still clear, and children make cards at school, so it can stay.\n- \"Compartir\" and \"Ayudar\" are also shows of affection, but as actions they do not fit «Lo que das con cariño».\n- The link to the New Year is light, especially in \"Para empezar la mañana\" and \"Para ser buen amigo\". The explanations could mention the first morning of the year and the good wishes for the year a little more. Do not add harder words to do it."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 93,
+					"categoryOriginality": 76,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 96
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 94.6,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 4284,
+				"cacheReadInputTokens": 7810,
+				"cacheCreationInputTokens": 10077
+			},
+			"costUsd": 0.167882,
+			"latencyMs": 36897
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v1",
+					"promptSha256": "cde04c303c648b51fc04860e10970274e6e4e215e3e822cd5d5def89176e20f5",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 874,
+						"cacheReadInputTokens": 1716,
+						"cacheCreationInputTokens": 1063
+					},
+					"costUsd": 0.026335,
+					"latencyMs": 8977,
+					"requestId": "e665bbab-cfac-4cd8-a0b9-bf6e2f6c0fec",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "¿Cuánto falta para tu cumpleaños?"
+					},
+					{
+						"difficulty": "green",
+						"clue": "Todo esto lo haces antes de irte a la escuela."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "A tu abuelita le encanta recibirlos cuando la visitas."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Si lo haces en el recreo, todos van a querer jugar contigo."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 874,
+			"cacheReadInputTokens": 1716,
+			"cacheCreationInputTokens": 1063
+		},
+		"costUsd": 0.026335,
+		"latencyMs": 8977
+	}
+}

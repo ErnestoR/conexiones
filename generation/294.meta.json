@@ -1,0 +1,485 @@
+{
+	"id": 294,
+	"createdAt": "2026-12-29T23:14:48.060Z",
+	"runId": "2026-12-29T23-14-00Z-i8qk",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v1",
+			"clues": "v1"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "ca167a75da7ecf6bf804396307cc99f3069f469b3b903c00112f6ad4613b96a5"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 15,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 15,
+				"categoryOriginality": 5,
+				"difficultyProgression": 5,
+				"vocabularyAccessibility": 40
+			},
+			"misdirection": {
+				"nearMiss": 0,
+				"falseGroup": 0,
+				"ambiguous": 0,
+				"reinterpretation": 0,
+				"crossGroup": 0
+			},
+			"acceptance": {
+				"minTotal": 80,
+				"minPerDimension": {
+					"linguisticValidity": 70,
+					"solutionUniqueness": 70,
+					"misdirectionQuality": 60,
+					"vocabularyAccessibility": 85
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"expectedMiss": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"audience": "kids"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 94.6,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 5485,
+			"cacheReadInputTokens": 9145,
+			"cacheCreationInputTokens": 11680
+		},
+		"costUsd": 0.205001,
+		"latencyMs": 46864
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-29T23:14:01.128Z",
+			"finishedAt": "2026-12-29T23:14:39.465Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "79d02be3c92426322744e8df109b2a6ae80f59fcdea3341a14060ab72167b3b1",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2961,
+					"cacheReadInputTokens": 3064,
+					"cacheCreationInputTokens": 6314
+				},
+				"costUsd": 0.110353,
+				"latencyMs": 24085,
+				"requestId": "10e02b82-21b7-4281-8de2-91defb9c770e",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Estufa",
+					"Roncar",
+					"Dulce",
+					"Llamar",
+					"Toser",
+					"Olla",
+					"Ver videos",
+					"Picoso",
+					"Tomar fotos",
+					"Salado",
+					"Refri",
+					"Estornudar",
+					"Licuadora",
+					"Eructar",
+					"Ácido",
+					"Mandar mensajes"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Lo que hay en la cocina",
+						"mechanic": "Concrete things found in a kitchen",
+						"words": [
+							"Estufa",
+							"Refri",
+							"Licuadora",
+							"Olla"
+						],
+						"explanation": "Entra a la cocina y ahí los vas a ver."
+					},
+					{
+						"difficulty": "green",
+						"category": "Lo que haces con el celular",
+						"mechanic": "Simple actions done with a cell phone",
+						"words": [
+							"Llamar",
+							"Tomar fotos",
+							"Ver videos",
+							"Mandar mensajes"
+						],
+						"explanation": "Todo esto se puede hacer con un celular."
+					},
+					{
+						"difficulty": "blue",
+						"category": "A qué sabe la comida",
+						"mechanic": "Everyday words for how food tastes",
+						"words": [
+							"Dulce",
+							"Salado",
+							"Picoso",
+							"Ácido"
+						],
+						"explanation": "Pruebas la comida y tu lengua te dice a qué sabe."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Ruidos con la nariz o la boca",
+						"mechanic": "Body noises made with the nose, mouth or throat",
+						"words": [
+							"Roncar",
+							"Eructar",
+							"Estornudar",
+							"Toser"
+						],
+						"explanation": "Son ruidos que a veces te salen solitos, ¡como achú!"
+					}
+				],
+				"misdirections": [],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.95,
+					"editorialNotes": "Los cuatro mundos no se mezclan: cosas de la cocina, acciones con el celular, sabores y ruidos del cuerpo. Hay dos grupos de acciones, pero unas necesitan un celular y las otras salen de la nariz o la boca. No se repite ninguna palabra de la lista de palabras ya usadas. «Picoso» y «ácido» son las palabras que los niños usan en México para la comida y los dulces."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:311:1",
+			"board": [
+				"Licuadora",
+				"Toser",
+				"Tomar fotos",
+				"Estufa",
+				"Eructar",
+				"Refri",
+				"Salado",
+				"Ácido",
+				"Roncar",
+				"Picoso",
+				"Mandar mensajes",
+				"Dulce",
+				"Ver videos",
+				"Olla",
+				"Estornudar",
+				"Llamar"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 962,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 790
+				},
+				"costUsd": 0.025979,
+				"latencyMs": 7368,
+				"requestId": "ff09a3ff-c129-4f95-bf54-02d001787fc3",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"LICUADORA",
+							"ESTUFA",
+							"REFRI",
+							"OLLA"
+						],
+						"category": "Cosas que hay en la cocina",
+						"explanation": "Aparatos y utensilios que se encuentran en una cocina.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"SALADO",
+							"ÁCIDO",
+							"PICOSO",
+							"DULCE"
+						],
+						"category": "Sabores",
+						"explanation": "Adjetivos que describen el sabor de la comida.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"TOMAR FOTOS",
+							"MANDAR MENSAJES",
+							"VER VIDEOS",
+							"LLAMAR"
+						],
+						"category": "Cosas que haces con el celular",
+						"explanation": "Funciones o usos cotidianos de un teléfono celular.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"TOSER",
+							"ERUCTAR",
+							"RONCAR",
+							"ESTORNUDAR"
+						],
+						"category": "Ruidos que hace el cuerpo",
+						"explanation": "Verbos de acciones corporales, generalmente involuntarias, que producen sonido.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "green"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.98,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"TOSER",
+							"ERUCTAR",
+							"RONCAR",
+							"ESTORNUDAR",
+							"LLAMAR"
+						],
+						"apparentCategory": "Verbos en infinitivo de una sola palabra",
+						"whyRejected": "Son cinco entradas; LLAMAR no es un ruido corporal y se necesita para completar los usos del celular."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Tablero muy directo: cuatro categorías semánticas sin cruces reales ni juego de palabras. PICOSO y REFRI son de registro mexicano/latinoamericano, pero ampliamente comprensibles. En sentido estricto, lo picoso es una sensación y no un sabor básico, aunque en el uso cotidiano funciona como sabor. OLLA es utensilio y no electrodoméstico, por lo que la categoría debe ser \"cocina\" y no \"electrodomésticos\"."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Lo que hay en la cocina",
+						"solverCategory": "Cosas que hay en la cocina",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "A qué sabe la comida",
+						"solverCategory": "Sabores",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Lo que haces con el celular",
+						"solverCategory": "Cosas que haces con el celular",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Ruidos con la nariz o la boca",
+						"solverCategory": "Ruidos que hace el cuerpo",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "green"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.98,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "264d721de948f1fe5748e91660129df85db68ea5033023bb76cf7d86fc5b336d",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 736,
+					"cacheReadInputTokens": 2311,
+					"cacheCreationInputTokens": 3553
+				},
+				"costUsd": 0.043614,
+				"latencyMs": 6817,
+				"requestId": "e1a0397c-9d86-48e3-84fd-58bd951b94ba",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"unfamiliarEntries": [],
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 95,
+					"solutionUniqueness": 98,
+					"misdirectionQuality": 96,
+					"categoryOriginality": 84,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 93
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups. The worlds stay apart, the titles are plain, and the words are ones children in Mexico say at home and at school. The purple group is fun and will make them laugh. «Ácido» is the least frequent word, but children use it for candy and fruit, so it can stay. «Picoso» is the natural Mexican word and works as a taste in everyday speech. «Llamar» is the only one-word action outside the purple group, but it clearly belongs with the cell phone. No replacements needed."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 95,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 96,
+					"categoryOriginality": 84,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 93
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 94.6,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 4659,
+				"cacheReadInputTokens": 7429,
+				"cacheCreationInputTokens": 10657
+			},
+			"costUsd": 0.179946,
+			"latencyMs": 38270
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v1",
+					"promptSha256": "cde04c303c648b51fc04860e10970274e6e4e215e3e822cd5d5def89176e20f5",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 826,
+						"cacheReadInputTokens": 1716,
+						"cacheCreationInputTokens": 1023
+					},
+					"costUsd": 0.025055,
+					"latencyMs": 8594,
+					"requestId": "e5642397-e555-4d36-918e-6ae204707fee",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "¿Qué ves en casa cuando alguien prepara el desayuno?"
+					},
+					{
+						"difficulty": "green",
+						"clue": "Si se te acaba la pila, ya no puedes."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Tu lengua lo descubre en la primera mordida."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "A veces se te escapa sin querer y todos te oyen."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 826,
+			"cacheReadInputTokens": 1716,
+			"cacheCreationInputTokens": 1023
+		},
+		"costUsd": 0.025055,
+		"latencyMs": 8594
+	}
+}

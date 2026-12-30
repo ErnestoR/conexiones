@@ -1,0 +1,114 @@
+{
+	"runId": "2026-12-29T23-06-50Z-un7a",
+	"pipelineVersion": "1.0.0",
+	"startedAt": "2026-12-29T23:06:50.161Z",
+	"finishedAt": "2026-12-29T23:11:04.043Z",
+	"dryRun": false,
+	"mock": false,
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v1",
+			"clues": "v1"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "ca167a75da7ecf6bf804396307cc99f3069f469b3b903c00112f6ad4613b96a5"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "cb1cce09dc88145ec47722aab6134f77ee72b6decb534c9f9a7295e80472ee98"
+		},
+		"subject": {
+			"text": "Día de Reyes (January 6) as it is lived in Mexico: the three kings and their journey, the letter and the presents, toys, the rosca and what it commits you to on Candelaria, the star, royalty, and the sayings of the day.\nWithin it, this puzzle is specifically about: Día de Reyes as a child in Mexico lives it. Use these ideas: writing the letter to the kings (pencil, sheet of paper, scissors, envelope), the desert that they cross on their camel (camel, cactus, palm tree, sun), and the stuffed animals that a child asks for as a present, soft ones that you hug. For the fourth group choose one idea that is different from those. Only pictures that a child names at once in one color at a small size. No other toys, no balls, no bicycles or anything with wheels, no castle, no fairy tale, no treasure, no farm or nativity animals, no Christmas decorations, no sweets, no clocks, no space, no dinner food.",
+			"theme": "dia-de-reyes",
+			"promptVersion": "v1",
+			"promptSha256": "0c80d954b3d735524e3157d54d19e7745425169d39176cd6a6812f4d347618a8"
+		},
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 15,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 15,
+				"categoryOriginality": 5,
+				"difficultyProgression": 5,
+				"vocabularyAccessibility": 40
+			},
+			"misdirection": {
+				"nearMiss": 0,
+				"falseGroup": 0,
+				"ambiguous": 0,
+				"reinterpretation": 0,
+				"crossGroup": 0
+			},
+			"acceptance": {
+				"minTotal": 80,
+				"minPerDimension": {
+					"linguisticValidity": 70,
+					"solutionUniqueness": 70,
+					"misdirectionQuality": 60,
+					"vocabularyAccessibility": 85
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"expectedMiss": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"audience": "kids",
+		"batchSize": 1
+	},
+	"context": {
+		"existingPuzzleCount": 283,
+		"startingId": 289
+	},
+	"results": [
+		{
+			"id": 289,
+			"ok": true,
+			"date": "2027-01-06",
+			"attempts": 3,
+			"score": 91.6,
+			"status": "linguistically-invalid",
+			"costUsd": 0.939917,
+			"puzzlePath": "puzzles/289.json",
+			"metaPath": "generation/289.meta.json",
+			"rejectionReasons": []
+		}
+	],
+	"failures": [],
+	"totals": {
+		"accepted": 1,
+		"failed": 0,
+		"usage": {
+			"inputTokens": 20,
+			"outputTokens": 29296,
+			"cacheReadInputTokens": 27540,
+			"cacheCreationInputTokens": 43551
+		},
+		"costUsd": 0.939917,
+		"latencyMs": 253270
+	}
+}

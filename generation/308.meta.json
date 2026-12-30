@@ -1,0 +1,513 @@
+{
+	"id": 308,
+	"createdAt": "2026-12-29T23:17:27.893Z",
+	"runId": "2026-12-29T23-16-29Z-c3p4",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v1",
+			"clues": "v1"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "ca167a75da7ecf6bf804396307cc99f3069f469b3b903c00112f6ad4613b96a5"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 15,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 15,
+				"categoryOriginality": 5,
+				"difficultyProgression": 5,
+				"vocabularyAccessibility": 40
+			},
+			"misdirection": {
+				"nearMiss": 0,
+				"falseGroup": 0,
+				"ambiguous": 0,
+				"reinterpretation": 0,
+				"crossGroup": 0
+			},
+			"acceptance": {
+				"minTotal": 80,
+				"minPerDimension": {
+					"linguisticValidity": 70,
+					"solutionUniqueness": 70,
+					"misdirectionQuality": 60,
+					"vocabularyAccessibility": 85
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"expectedMiss": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"audience": "kids"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 92.7,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 6667,
+			"cacheReadInputTokens": 9145,
+			"cacheCreationInputTokens": 12121
+		},
+		"costUsd": 0.232169,
+		"latencyMs": 58237
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-29T23:16:29.595Z",
+			"finishedAt": "2026-12-29T23:17:18.639Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "79d02be3c92426322744e8df109b2a6ae80f59fcdea3341a14060ab72167b3b1",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 3587,
+					"cacheReadInputTokens": 3064,
+					"cacheCreationInputTokens": 6401
+				},
+				"costUsd": 0.123569,
+				"latencyMs": 29523,
+				"requestId": "f77941b4-e177-4892-938f-dd4cbf932403",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Canica",
+					"Pelar",
+					"Termo",
+					"Zorrillo",
+					"Basura",
+					"Plumón",
+					"Carrito",
+					"Mezclar",
+					"Cortar",
+					"Estampa",
+					"Popó",
+					"Pasta de dientes",
+					"Olla",
+					"Calcetín sucio",
+					"Calentar",
+					"Concha de mar"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Huelen feo",
+						"mechanic": "Shared trait: things that smell bad",
+						"words": [
+							"Zorrillo",
+							"Basura",
+							"Popó",
+							"Calcetín sucio"
+						],
+						"explanation": "¡Guácala! Si te acercas, te tapas la nariz."
+					},
+					{
+						"difficulty": "green",
+						"category": "Lo que haces al cocinar",
+						"mechanic": "Simple actions done when cooking",
+						"words": [
+							"Mezclar",
+							"Pelar",
+							"Cortar",
+							"Calentar"
+						],
+						"explanation": "Todo esto lo haces con la comida cuando cocinas."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Cositas para coleccionar",
+						"mechanic": "Small things children collect",
+						"words": [
+							"Estampa",
+							"Canica",
+							"Carrito",
+							"Concha de mar"
+						],
+						"explanation": "Son chiquitas y puedes juntar muchas."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Tienen tapa",
+						"mechanic": "Shared visible part: things with a lid or cap",
+						"words": [
+							"Olla",
+							"Termo",
+							"Plumón",
+							"Pasta de dientes"
+						],
+						"explanation": "A todos les quitas la tapa y se la vuelves a poner."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Lo que haces al cocinar",
+						"words": [
+							"Olla"
+						],
+						"type": "ambiguous",
+						"explanation": "La olla se usa para cocinar, pero no es algo que haces: es una cosa y tiene tapa."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "Solo «Olla» puede parecer de otro grupo, pero el grupo de cocinar tiene cuatro acciones y «Olla» es un objeto con tapa. Se usa «Basura» y no «Bote de basura» para que no entre en el grupo de la tapa. Se usa «Concha de mar» para no confundirla con el pan. De la lista de palabras ya usadas se repiten «Olla» y «Canica»; «Calcetín sucio» es una variante de «Calcetines»."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:315:1",
+			"board": [
+				"Mezclar",
+				"Pelar",
+				"Plumón",
+				"Zorrillo",
+				"Cortar",
+				"Estampa",
+				"Pasta de dientes",
+				"Concha de mar",
+				"Canica",
+				"Termo",
+				"Olla",
+				"Basura",
+				"Calentar",
+				"Popó",
+				"Carrito",
+				"Calcetín sucio"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1322,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 792
+				},
+				"costUsd": 0.033195,
+				"latencyMs": 11181,
+				"requestId": "e45d4bdc-7e58-430b-aed5-60d673445759",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"MEZCLAR",
+							"PELAR",
+							"CORTAR",
+							"CALENTAR"
+						],
+						"category": "Acciones al cocinar",
+						"explanation": "Verbos de preparación de alimentos en la cocina.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"ZORRILLO",
+							"BASURA",
+							"POPÓ",
+							"CALCETÍN SUCIO"
+						],
+						"category": "Cosas que huelen mal",
+						"explanation": "Todas son conocidas por su mal olor.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"ESTAMPA",
+							"CONCHA DE MAR",
+							"CANICA",
+							"CARRITO"
+						],
+						"category": "Cosas que coleccionan los niños",
+						"explanation": "Objetos pequeños que suelen juntarse o coleccionarse, sobre todo en la infancia.",
+						"confidence": 0.94,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"PLUMÓN",
+							"PASTA DE DIENTES",
+							"TERMO",
+							"OLLA"
+						],
+						"category": "Cosas que tienen tapa",
+						"explanation": "Objetos que normalmente se cierran o cubren con una tapa.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.95,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"OLLA",
+							"TERMO",
+							"CALENTAR",
+							"MEZCLAR"
+						],
+						"apparentCategory": "Cocina",
+						"whyRejected": "Mezcla utensilios con verbos; los cuatro verbos ya forman un grupo exacto y OLLA y TERMO se necesitan en el grupo de la tapa."
+					},
+					{
+						"words": [
+							"CANICA",
+							"CARRITO",
+							"ESTAMPA",
+							"PLUMÓN"
+						],
+						"apparentCategory": "Cosas de niños o útiles escolares",
+						"whyRejected": "PLUMÓN no es un juguete ni un coleccionable típico, y sin él el grupo de la tapa queda con tres; CONCHA DE MAR quedaría sin grupo."
+					},
+					{
+						"words": [
+							"BASURA",
+							"OLLA",
+							"TERMO",
+							"PLUMÓN"
+						],
+						"apparentCategory": "Cosas con tapa",
+						"whyRejected": "Quien tiene tapa es el bote de basura, no la basura; además, PASTA DE DIENTES no cabría en otro grupo."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Tablero de categorías semánticas directas y vocabulario natural en México. PLUMÓN (marcador), ESTAMPA (calcomanía o cromo) y CARRITO (de juguete) son usos regionales: en otros países PLUMÓN puede entenderse como relleno de plumas o edredón. En PASTA DE DIENTES, la tapa es del tubo, una imprecisión menor y aceptable."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "green",
+						"category": "Lo que haces al cocinar",
+						"solverCategory": "Acciones al cocinar",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Huelen feo",
+						"solverCategory": "Cosas que huelen mal",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Cositas para coleccionar",
+						"solverCategory": "Cosas que coleccionan los niños",
+						"solverConfidence": 0.94,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Tienen tapa",
+						"solverCategory": "Cosas que tienen tapa",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.95,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "264d721de948f1fe5748e91660129df85db68ea5033023bb76cf7d86fc5b336d",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 829,
+					"cacheReadInputTokens": 2311,
+					"cacheCreationInputTokens": 3909
+				},
+				"costUsd": 0.048322,
+				"latencyMs": 8280,
+				"requestId": "a5f3ceea-4fb9-41ac-8034-d0a4d111e21b",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"unfamiliarEntries": [],
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 95,
+					"misdirectionQuality": 84,
+					"categoryOriginality": 88,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 93
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups. The words are everyday ones for children in Mexico, and each group has one clear rule. \"Huelen feo\" is funny and immediate, and the four cooking actions stand apart because they are the only verbs. \"OLLA\" is the one small surprise: it belongs to the kitchen, but it is a thing with a lid, not an action. Using \"BASURA\" instead of \"Bote de basura\" was the right choice, because it keeps the lid group clean. Optional polish: the title \"Cositas para coleccionar\" could be the plainer \"Cositas que juntas\", since children say \"juntar\" more than \"coleccionar\". \"CONCHA DE MAR\" is clear and avoids confusion with the bread. No entry needs replacing."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 84,
+					"categoryOriginality": 88,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 93
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 92.7,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 5738,
+				"cacheReadInputTokens": 7429,
+				"cacheCreationInputTokens": 11102
+			},
+			"costUsd": 0.205086,
+			"latencyMs": 48984
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v1",
+					"promptSha256": "cde04c303c648b51fc04860e10970274e6e4e215e3e822cd5d5def89176e20f5",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 929,
+						"cacheReadInputTokens": 1716,
+						"cacheCreationInputTokens": 1019
+					},
+					"costUsd": 0.027083,
+					"latencyMs": 9253,
+					"requestId": "983f4bf0-30c0-4600-9990-8fbbae361320",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "¡Guácala, tu nariz no los quiere cerca!"
+					},
+					{
+						"difficulty": "green",
+						"clue": "¿Qué pasos sigues para preparar una sopa?"
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Son tesoros chiquitos que guardas en una cajita."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Los abres para usarlos y luego los vuelves a cerrar."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 929,
+			"cacheReadInputTokens": 1716,
+			"cacheCreationInputTokens": 1019
+		},
+		"costUsd": 0.027083,
+		"latencyMs": 9253
+	}
+}

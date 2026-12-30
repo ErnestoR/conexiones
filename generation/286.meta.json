@@ -1,0 +1,492 @@
+{
+	"id": 286,
+	"createdAt": "2026-12-29T23:08:18.395Z",
+	"runId": "2026-12-29T23-07-25Z-7ltc",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v1",
+			"clues": "v1"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "ca167a75da7ecf6bf804396307cc99f3069f469b3b903c00112f6ad4613b96a5"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 15,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 15,
+				"categoryOriginality": 5,
+				"difficultyProgression": 5,
+				"vocabularyAccessibility": 40
+			},
+			"misdirection": {
+				"nearMiss": 0,
+				"falseGroup": 0,
+				"ambiguous": 0,
+				"reinterpretation": 0,
+				"crossGroup": 0
+			},
+			"acceptance": {
+				"minTotal": 80,
+				"minPerDimension": {
+					"linguisticValidity": 70,
+					"solutionUniqueness": 70,
+					"misdirectionQuality": 60,
+					"vocabularyAccessibility": 85
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"expectedMiss": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"audience": "kids"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 95,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 5951,
+			"cacheReadInputTokens": 9145,
+			"cacheCreationInputTokens": 10027
+		},
+		"costUsd": 0.201097,
+		"latencyMs": 52773
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-29T23:07:25.563Z",
+			"finishedAt": "2026-12-29T23:08:06.770Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "79d02be3c92426322744e8df109b2a6ae80f59fcdea3341a14060ab72167b3b1",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2693,
+					"cacheReadInputTokens": 3064,
+					"cacheCreationInputTokens": 4596
+				},
+				"costUsd": 0.091249,
+				"latencyMs": 22603,
+				"requestId": "661b4160-3e5b-4d88-ab87-3ca7e319aaf1",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Rama",
+					"Taco",
+					"Gracias",
+					"Botar",
+					"Chilaquiles",
+					"Raíz",
+					"Cachar",
+					"Perdón",
+					"Rodar",
+					"Por favor",
+					"Quesadilla",
+					"Hoja",
+					"Buenos días",
+					"Aventar",
+					"Tronco",
+					"Enchiladas"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Se hacen con tortilla",
+						"mechanic": "Concrete category: Mexican dishes made with tortillas",
+						"words": [
+							"Taco",
+							"Quesadilla",
+							"Enchiladas",
+							"Chilaquiles"
+						],
+						"explanation": "Para preparar estas comidas necesitas tortillas."
+					},
+					{
+						"difficulty": "green",
+						"category": "Partes de un árbol",
+						"mechanic": "Parts of a whole: a tree",
+						"words": [
+							"Hoja",
+							"Rama",
+							"Tronco",
+							"Raíz"
+						],
+						"explanation": "Todas son partes de un árbol, desde abajo hasta arriba."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Palabras amables",
+						"mechanic": "Polite words that children say to other people",
+						"words": [
+							"Gracias",
+							"Por favor",
+							"Perdón",
+							"Buenos días"
+						],
+						"explanation": "Las dices para ser amable con los demás."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Lo que haces con una pelota",
+						"mechanic": "Actions: ways to play with a ball using your hands",
+						"words": [
+							"Aventar",
+							"Cachar",
+							"Botar",
+							"Rodar"
+						],
+						"explanation": "Todo esto lo puedes hacer con una pelota y tus manos."
+					}
+				],
+				"misdirections": [],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.95,
+					"editorialNotes": "Los cuatro grupos vienen de mundos separados: comida, naturaleza, palabras amables y juego. Ninguna entrada parece caber en otro grupo, así que no hay pistas falsas. Los verbos son los que usan los niños en México al jugar con una pelota. «Rodar» se entiende como hacer rodar la pelota por el piso. Solo se repite una palabra de puzzles anteriores: «Aventar»."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:292:1",
+			"board": [
+				"Rama",
+				"Tronco",
+				"Rodar",
+				"Por favor",
+				"Botar",
+				"Buenos días",
+				"Chilaquiles",
+				"Perdón",
+				"Hoja",
+				"Aventar",
+				"Gracias",
+				"Enchiladas",
+				"Cachar",
+				"Quesadilla",
+				"Raíz",
+				"Taco"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1291,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 784
+				},
+				"costUsd": 0.032511,
+				"latencyMs": 10124,
+				"requestId": "65212cbb-7a81-4236-908f-f429519cfa89",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"RAMA",
+							"TRONCO",
+							"HOJA",
+							"RAÍZ"
+						],
+						"category": "Partes de un árbol",
+						"explanation": "Las cuatro entradas nombran partes de un árbol.",
+						"confidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"CHILAQUILES",
+							"ENCHILADAS",
+							"QUESADILLA",
+							"TACO"
+						],
+						"category": "Platillos mexicanos con tortilla",
+						"explanation": "Antojitos o platillos mexicanos cuya base es la tortilla.",
+						"confidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"POR FAVOR",
+							"BUENOS DÍAS",
+							"PERDÓN",
+							"GRACIAS"
+						],
+						"category": "Expresiones de cortesía",
+						"explanation": "Fórmulas de buena educación usadas en el trato cotidiano.",
+						"confidence": 0.99,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"RODAR",
+							"BOTAR",
+							"AVENTAR",
+							"CACHAR"
+						],
+						"category": "Acciones que se hacen con una pelota",
+						"explanation": "Una pelota se puede rodar, botar, aventar y cachar.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.98,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"BOTAR",
+							"AVENTAR",
+							"RODAR"
+						],
+						"apparentCategory": "Sinónimos de tirar o lanzar",
+						"whyRejected": "RODAR no significa tirar y CACHAR es lo contrario de aventar; la regla que cubre los cuatro verbos es la de acciones con una pelota."
+					},
+					{
+						"words": [
+							"CHILAQUILES",
+							"ENCHILADAS",
+							"HOJA"
+						],
+						"apparentCategory": "Comida mexicana (la hoja de maíz o de plátano del tamal)",
+						"whyRejected": "HOJA es solo envoltura, no un platillo, y se necesita como parte del árbol."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Tablero muy directo, con categorías semánticas transparentes y casi sin cruces entre grupos; le falta un grupo de dificultad púrpura. AVENTAR y CACHAR (atrapar) son usos marcadamente mexicanos; en otros países CACHAR puede tener otros sentidos. QUESADILLA y TACO están en singular, mientras que CHILAQUILES y ENCHILADAS están en plural, una inconsistencia menor."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "green",
+						"category": "Partes de un árbol",
+						"solverCategory": "Partes de un árbol",
+						"solverConfidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Se hacen con tortilla",
+						"solverCategory": "Platillos mexicanos con tortilla",
+						"solverConfidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Palabras amables",
+						"solverCategory": "Expresiones de cortesía",
+						"solverConfidence": 0.99,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Lo que haces con una pelota",
+						"solverCategory": "Acciones que se hacen con una pelota",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.98,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "264d721de948f1fe5748e91660129df85db68ea5033023bb76cf7d86fc5b336d",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 869,
+					"cacheReadInputTokens": 2311,
+					"cacheCreationInputTokens": 3637
+				},
+				"costUsd": 0.046946,
+				"latencyMs": 8422,
+				"requestId": "2908927d-83aa-4a4c-8f38-a619ba977492",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"unfamiliarEntries": [],
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 99,
+					"misdirectionQuality": 98,
+					"categoryOriginality": 85,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 94
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups. Food, trees, polite words and ball play are separate worlds, no entry fits a second group, and the blind solver found all four. \"Aventar\" and \"Cachar\" are exactly what children in Mexico say on the playground. \"Raíz\" is the most school-like word, but children know it from plants and early lessons. \"Botar\" and \"Rodar\" are slightly less common than the other two verbs, but both are clear with a ball. Optional polish: the purple explanation could be simply «Puedes hacer todo esto con una pelota.» In the green explanation, drop «desde abajo hasta arriba», because the entries are not listed in that order. No replacements needed."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 98,
+					"categoryOriginality": 85,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 94
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 95,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 4853,
+				"cacheReadInputTokens": 7429,
+				"cacheCreationInputTokens": 9017
+			},
+			"costUsd": 0.170706,
+			"latencyMs": 41149
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v1",
+					"promptSha256": "cde04c303c648b51fc04860e10970274e6e4e215e3e822cd5d5def89176e20f5",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1098,
+						"cacheReadInputTokens": 1716,
+						"cacheCreationInputTokens": 1010
+					},
+					"costUsd": 0.030391,
+					"latencyMs": 11624,
+					"requestId": "5039a870-a466-489e-8271-9a2e6c587ecd",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "¿Qué se te antoja comer con salsa?"
+					},
+					{
+						"difficulty": "green",
+						"clue": "Si vas al bosque, mira desde el suelo hasta muy arriba."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "A tu maestra le da gusto cuando le dices esto."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "¡En el recreo, tus manos juegan así!"
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1098,
+			"cacheReadInputTokens": 1716,
+			"cacheCreationInputTokens": 1010
+		},
+		"costUsd": 0.030391,
+		"latencyMs": 11624
+	}
+}

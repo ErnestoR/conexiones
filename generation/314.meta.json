@@ -1,0 +1,530 @@
+{
+	"id": 314,
+	"createdAt": "2026-12-29T23:06:30.083Z",
+	"runId": "2026-12-29T23-05-28Z-49bl",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v1",
+			"clues": "v1"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "ca167a75da7ecf6bf804396307cc99f3069f469b3b903c00112f6ad4613b96a5"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 15,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 15,
+				"categoryOriginality": 5,
+				"difficultyProgression": 5,
+				"vocabularyAccessibility": 40
+			},
+			"misdirection": {
+				"nearMiss": 0,
+				"falseGroup": 0,
+				"ambiguous": 0,
+				"reinterpretation": 0,
+				"crossGroup": 0
+			},
+			"acceptance": {
+				"minTotal": 80,
+				"minPerDimension": {
+					"linguisticValidity": 70,
+					"solutionUniqueness": 70,
+					"misdirectionQuality": 60,
+					"vocabularyAccessibility": 85
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"expectedMiss": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"audience": "kids"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 92.4,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 6748,
+			"cacheReadInputTokens": 9145,
+			"cacheCreationInputTokens": 10050
+		},
+		"costUsd": 0.217221,
+		"latencyMs": 61667
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-29T23:05:28.241Z",
+			"finishedAt": "2026-12-29T23:06:15.836Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "79d02be3c92426322744e8df109b2a6ae80f59fcdea3341a14060ab72167b3b1",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 3244,
+					"cacheReadInputTokens": 3064,
+					"cacheCreationInputTokens": 4393
+				},
+				"costUsd": 0.100645,
+				"latencyMs": 28400,
+				"requestId": "61877616-6b2b-4f08-80f5-904a99bd2955",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Globo",
+					"Queso",
+					"Lápiz",
+					"Pelo",
+					"Flan",
+					"Llanta",
+					"Bebé",
+					"Aguja",
+					"Balón",
+					"Uñas",
+					"Tenedor",
+					"Yogur",
+					"Planta",
+					"Crema",
+					"Flotador",
+					"Clavo"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Se inflan con aire",
+						"mechanic": "things you fill with air",
+						"words": [
+							"Globo",
+							"Balón",
+							"Flotador",
+							"Llanta"
+						],
+						"explanation": "Les echas aire y se inflan."
+					},
+					{
+						"difficulty": "green",
+						"category": "Comida hecha con leche",
+						"mechanic": "foods made with milk",
+						"words": [
+							"Queso",
+							"Yogur",
+							"Crema",
+							"Flan"
+						],
+						"explanation": "Para hacer estas comidas se usa leche."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Cosas con punta",
+						"mechanic": "objects that share a visible trait: a sharp point",
+						"words": [
+							"Lápiz",
+							"Aguja",
+							"Tenedor",
+							"Clavo"
+						],
+						"explanation": "Todos tienen punta, ¡cuidado, que pican!"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Crecen poco a poco",
+						"mechanic": "things that grow little by little",
+						"words": [
+							"Pelo",
+							"Uñas",
+							"Planta",
+							"Bebé"
+						],
+						"explanation": "Cada día crecen un poquito, aunque no lo notes."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Cosas con punta",
+						"words": [
+							"Uñas"
+						],
+						"type": "ambiguous",
+						"explanation": "Unas uñas pueden tener punta, pero lápiz, aguja, tenedor y clavo no crecen, así que las uñas van con lo que crece."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "Cuatro mundos separados: cosas que se inflan, comida, objetos con punta y cosas que crecen. Solo «Uñas» puede parecer de otro grupo (cosas con punta), pero la solución es única porque ningún objeto con punta crece. Se repiten dos palabras de puzzles anteriores: «Queso» y «Llanta»."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:286:1",
+			"board": [
+				"Tenedor",
+				"Flotador",
+				"Pelo",
+				"Llanta",
+				"Globo",
+				"Crema",
+				"Aguja",
+				"Queso",
+				"Planta",
+				"Clavo",
+				"Flan",
+				"Uñas",
+				"Yogur",
+				"Lápiz",
+				"Balón",
+				"Bebé"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1473,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 771
+				},
+				"costUsd": 0.036047,
+				"latencyMs": 11820,
+				"requestId": "6d96448c-cf81-43b5-bb01-4b31070c918b",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"CREMA",
+							"QUESO",
+							"FLAN",
+							"YOGUR"
+						],
+						"category": "Alimentos hechos con leche",
+						"explanation": "Los cuatro son alimentos elaborados a partir de leche; el flan es un postre cuya base es la leche.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"FLOTADOR",
+							"LLANTA",
+							"GLOBO",
+							"BALÓN"
+						],
+						"category": "Cosas que se inflan",
+						"explanation": "Los cuatro objetos se llenan de aire para poder usarse.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"TENEDOR",
+							"AGUJA",
+							"CLAVO",
+							"LÁPIZ"
+						],
+						"category": "Cosas con punta",
+						"explanation": "Los cuatro objetos terminan en una o varias puntas.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"PELO",
+							"PLANTA",
+							"UÑAS",
+							"BEBÉ"
+						],
+						"category": "Cosas que crecen",
+						"explanation": "Los cuatro aumentan de tamaño de forma natural con el tiempo.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.95,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"UÑAS",
+							"AGUJA",
+							"CLAVO",
+							"TENEDOR",
+							"LÁPIZ"
+						],
+						"apparentCategory": "Cosas puntiagudas o que pinchan",
+						"whyRejected": "Las uñas pueden ser puntiagudas, pero se necesitan en 'cosas que crecen', que sin ellas solo tiene tres miembros claros."
+					},
+					{
+						"words": [
+							"GLOBO",
+							"PELO",
+							"PLANTA",
+							"BEBÉ"
+						],
+						"apparentCategory": "Cosas que crecen",
+						"whyRejected": "El globo aumenta de tamaño solo al inflarse; además, los inflables se quedarían con tres miembros."
+					},
+					{
+						"words": [
+							"PELO",
+							"UÑAS",
+							"PLANTA"
+						],
+						"apparentCategory": "Partes del cuerpo (planta del pie)",
+						"whyRejected": "Falta un cuarto miembro claro."
+					},
+					{
+						"words": [
+							"CREMA",
+							"PELO",
+							"UÑAS"
+						],
+						"apparentCategory": "Belleza y cuidado personal",
+						"whyRejected": "Solo hay tres entradas y la crema se necesita entre los alimentos hechos con leche."
+					},
+					{
+						"words": [
+							"LLANTA",
+							"PLANTA"
+						],
+						"apparentCategory": "Palabras que difieren en una letra",
+						"whyRejected": "Es solo una pareja y no se extiende a un grupo de cuatro."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Tablero claro y con vocabulario natural en México y Latinoamérica. Matices menores: FLAN es un postre con leche, no un lácteo en sentido estricto, por lo que conviene la regla 'hechos con leche'. UÑAS es la única entrada en plural."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "green",
+						"category": "Comida hecha con leche",
+						"solverCategory": "Alimentos hechos con leche",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Se inflan con aire",
+						"solverCategory": "Cosas que se inflan",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Cosas con punta",
+						"solverCategory": "Cosas con punta",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Crecen poco a poco",
+						"solverCategory": "Cosas que crecen",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.95,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "264d721de948f1fe5748e91660129df85db68ea5033023bb76cf7d86fc5b336d",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 715,
+					"cacheReadInputTokens": 2311,
+					"cacheCreationInputTokens": 3907
+				},
+				"costUsd": 0.046026,
+				"latencyMs": 7202,
+				"requestId": "23b60ba5-0728-460e-99b6-1124f2f022cc",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"unfamiliarEntries": [],
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 95,
+					"misdirectionQuality": 86,
+					"categoryOriginality": 85,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 92
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups. The words are everyday ones for children in Mexico, each rule is concrete, and the four worlds stay apart. «Uñas» is the only entry that seems to fit a second group («Cosas con punta»), and it is clearly needed in «Crecen poco a poco». «Clavo» and «Aguja» are the least childlike words, but children know both from home, so they can stay. Optional polish: the blue explanation could be simply «Todos terminan en punta.», because a pencil or a fork does not really «pica»."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 86,
+					"categoryOriginality": 85,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 92
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 92.4,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 5432,
+				"cacheReadInputTokens": 7429,
+				"cacheCreationInputTokens": 9071
+			},
+			"costUsd": 0.182718,
+			"latencyMs": 47422
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v1",
+					"promptSha256": "cde04c303c648b51fc04860e10970274e6e4e215e3e822cd5d5def89176e20f5",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1316,
+						"cacheReadInputTokens": 1716,
+						"cacheCreationInputTokens": 979
+					},
+					"costUsd": 0.034503,
+					"latencyMs": 14245,
+					"requestId": "0d9b242a-3128-4227-a7eb-a8940965ab06",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Si les haces un hoyito, se ponchan."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Se guardan en el refri para que estén fresquitos."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "¡Agárralos con cuidado para no picarte!"
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Cada mes miden más, ¡y nadie los estira!"
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1316,
+			"cacheReadInputTokens": 1716,
+			"cacheCreationInputTokens": 979
+		},
+		"costUsd": 0.034503,
+		"latencyMs": 14245
+	}
+}

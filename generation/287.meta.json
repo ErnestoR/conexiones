@@ -1,0 +1,804 @@
+{
+	"id": 287,
+	"createdAt": "2026-12-29T23:10:52.033Z",
+	"runId": "2026-12-29T23-09-09Z-k6n4",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v1",
+			"clues": "v1"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "ca167a75da7ecf6bf804396307cc99f3069f469b3b903c00112f6ad4613b96a5"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "cb1cce09dc88145ec47722aab6134f77ee72b6decb534c9f9a7295e80472ee98"
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 15,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 15,
+				"categoryOriginality": 5,
+				"difficultyProgression": 5,
+				"vocabularyAccessibility": 40
+			},
+			"misdirection": {
+				"nearMiss": 0,
+				"falseGroup": 0,
+				"ambiguous": 0,
+				"reinterpretation": 0,
+				"crossGroup": 0
+			},
+			"acceptance": {
+				"minTotal": 80,
+				"minPerDimension": {
+					"linguisticValidity": 70,
+					"solutionUniqueness": 70,
+					"misdirectionQuality": 60,
+					"vocabularyAccessibility": 85
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"expectedMiss": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"audience": "kids"
+	},
+	"summary": {
+		"attemptsUsed": 2,
+		"acceptedAttempt": 2,
+		"finalScore": 91.1,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 10,
+			"outputTokens": 11698,
+			"cacheReadInputTokens": 13805,
+			"cacheCreationInputTokens": 16798
+		},
+		"costUsd": 0.371144,
+		"latencyMs": 101952
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-29T23:09:09.912Z",
+			"finishedAt": "2026-12-29T23:09:46.024Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "79d02be3c92426322744e8df109b2a6ae80f59fcdea3341a14060ab72167b3b1",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 4128,
+					"cacheReadInputTokens": 3862,
+					"cacheCreationInputTokens": 3816
+				},
+				"costUsd": 0.113868,
+				"latencyMs": 36039,
+				"requestId": "40c1a1c1-a0cd-4c61-9f51-0593bb2e6d7d",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"🥕",
+					"⚽",
+					"🔍",
+					"🐱",
+					"🥅",
+					"🍍",
+					"🦭",
+					"🔦",
+					"🦁",
+					"📷",
+					"🏆",
+					"🍎",
+					"✏",
+					"🐰",
+					"🍇",
+					"👕"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Para hacer jugo",
+						"mechanic": "fruit and vegetables used for juice",
+						"words": [
+							"🥕",
+							"🍍",
+							"🍎",
+							"🍇"
+						],
+						"explanation": "Con zanahoria, piña, manzana y uvas se hacen jugos."
+					},
+					{
+						"difficulty": "green",
+						"category": "En un partido de futbol",
+						"mechanic": "things seen at a soccer match",
+						"words": [
+							"⚽",
+							"🥅",
+							"👕",
+							"🏆"
+						],
+						"explanation": "En el futbol hay un balón, una portería, la playera del equipo y un trofeo para el que gana."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Animales con bigotes",
+						"mechanic": "animals that share a visible trait: whiskers",
+						"words": [
+							"🐱",
+							"🦁",
+							"🐰",
+							"🦭"
+						],
+						"explanation": "El gato, el león, el conejo y la foca tienen bigotes junto a la nariz."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Lo que usa un detective",
+						"mechanic": "tools a detective uses to find and record clues",
+						"words": [
+							"🔍",
+							"🔦",
+							"📷",
+							"✏"
+						],
+						"explanation": "El detective busca pistas con la lupa y la linterna, toma fotos con la cámara y apunta todo con el lápiz."
+					}
+				],
+				"misdirections": [],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "Cuatro mundos separados: jugos, futbol, animales y detectives. El tema de cosas que cuelgan en la pared se cambió por el futbol, porque no daba cuatro dibujos claros en blanco y negro. Solo se repiten dos pictogramas del mes: conejo y uvas. El lápiz es la entrada más general, pero no cabe en ningún otro grupo."
+				},
+				"labels": [
+					{
+						"glyph": "🥕",
+						"label": "zanahoria"
+					},
+					{
+						"glyph": "⚽",
+						"label": "balón"
+					},
+					{
+						"glyph": "🔍",
+						"label": "lupa"
+					},
+					{
+						"glyph": "🐱",
+						"label": "gato"
+					},
+					{
+						"glyph": "🥅",
+						"label": "portería"
+					},
+					{
+						"glyph": "🍍",
+						"label": "piña"
+					},
+					{
+						"glyph": "🦭",
+						"label": "foca"
+					},
+					{
+						"glyph": "🔦",
+						"label": "linterna"
+					},
+					{
+						"glyph": "🦁",
+						"label": "león"
+					},
+					{
+						"glyph": "📷",
+						"label": "cámara"
+					},
+					{
+						"glyph": "🏆",
+						"label": "trofeo"
+					},
+					{
+						"glyph": "🍎",
+						"label": "manzana"
+					},
+					{
+						"glyph": "✏",
+						"label": "lápiz"
+					},
+					{
+						"glyph": "🐰",
+						"label": "conejo"
+					},
+					{
+						"glyph": "🍇",
+						"label": "uvas"
+					},
+					{
+						"glyph": "👕",
+						"label": "playera"
+					}
+				]
+			},
+			"validation": {
+				"ok": false,
+				"issues": [
+					{
+						"code": "words-reused",
+						"words": [
+							"🍇",
+							"⚽",
+							"🥅",
+							"👕",
+							"🐰"
+						],
+						"message": "5 entries were already used in earlier puzzles, and at most 4 may be: \"🍇 uvas\" (#305), \"⚽ balón\" (#295, #301), \"🥅 portería\" (#301), \"👕 playera\" (#301), \"🐰 conejo\" (#309, #305). Replace at least 1 of them."
+					}
+				]
+			},
+			"boardSeed": null,
+			"board": null,
+			"solver": null,
+			"solverOutput": null,
+			"reconciliation": null,
+			"judge": null,
+			"judgeOutput": null,
+			"score": null,
+			"decision": "rejected-structural",
+			"rejectionReasons": [
+				"[words-reused] 5 entries were already used in earlier puzzles, and at most 4 may be: \"🍇 uvas\" (#305), \"⚽ balón\" (#295, #301), \"🥅 portería\" (#301), \"👕 playera\" (#301), \"🐰 conejo\" (#309, #305). Replace at least 1 of them."
+			],
+			"feedback": "Your previous puzzle failed deterministic validation and was rejected before any editorial review. Fix every problem below.\n\n- [words-reused] 5 entries were already used in earlier puzzles, and at most 4 may be: \"🍇 uvas\" (#305), \"⚽ balón\" (#295, #301), \"🥅 portería\" (#301), \"👕 playera\" (#301), \"🐰 conejo\" (#309, #305). Replace at least 1 of them.\n\nReturn the complete revised puzzle (all 16 entries, four groups, misdirections and validation), not a diff.",
+			"usage": {
+				"inputTokens": 2,
+				"outputTokens": 4128,
+				"cacheReadInputTokens": 3862,
+				"cacheCreationInputTokens": 3816
+			},
+			"costUsd": 0.113868,
+			"latencyMs": 36039
+		},
+		{
+			"attempt": 2,
+			"startedAt": "2026-12-29T23:09:46.061Z",
+			"finishedAt": "2026-12-29T23:10:41.869Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "79d02be3c92426322744e8df109b2a6ae80f59fcdea3341a14060ab72167b3b1",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 3,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 3372,
+					"cacheReadInputTokens": 3862,
+					"cacheCreationInputTokens": 5740
+				},
+				"costUsd": 0.11414,
+				"latencyMs": 26904,
+				"requestId": "f12d3a6d-2401-475d-95ff-1efe3fe08f8e",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"🍍",
+					"🐱",
+					"🔍",
+					"🪞",
+					"🔦",
+					"🍇",
+					"🕒",
+					"🦭",
+					"🖼",
+					"🐰",
+					"📷",
+					"🥕",
+					"✏",
+					"🍎",
+					"🦁",
+					"🗺"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Para hacer jugo",
+						"mechanic": "fruit and vegetables used for juice",
+						"words": [
+							"🥕",
+							"🍍",
+							"🍎",
+							"🍇"
+						],
+						"explanation": "Con zanahoria, piña, manzana y uvas se hacen jugos."
+					},
+					{
+						"difficulty": "green",
+						"category": "Animales con bigotes",
+						"mechanic": "animals that share a visible trait: whiskers",
+						"words": [
+							"🐱",
+							"🦁",
+							"🐰",
+							"🦭"
+						],
+						"explanation": "El gato, el león, el conejo y la foca tienen bigotes junto a la nariz."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Se cuelgan en la pared",
+						"mechanic": "things that hang on a wall at home or at school",
+						"words": [
+							"🖼",
+							"🕒",
+							"🪞",
+							"🗺"
+						],
+						"explanation": "El cuadro, el reloj, el espejo y el mapa se cuelgan en la pared de la casa o del salón."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Lo que usa un detective",
+						"mechanic": "tools a detective uses to find and record clues",
+						"words": [
+							"🔍",
+							"🔦",
+							"📷",
+							"✏"
+						],
+						"explanation": "El detective busca pistas con la lupa y la linterna, toma fotos con la cámara y apunta todo con el lápiz."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Lo que usa un detective",
+						"words": [
+							"🗺"
+						],
+						"type": "ambiguous",
+						"explanation": "Un detective también puede usar un mapa, pero la lupa, la linterna, la cámara y el lápiz no se cuelgan en la pared, y el mapa sí."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "Se quitó todo el grupo de futbol: repetía tres pictogramas del mes y se parecía a «Para jugar futbol», que ya se usó. En su lugar entra el tema de cosas que cuelgan en la pared. Ahora solo se repiten tres pictogramas del mes: uvas, conejo y mapa. El mapa es la única entrada que puede parecer de otro grupo (detective), pero la solución es única, porque sin el mapa el grupo de la pared se queda con tres. Conviene revisar que el espejo se distinga bien en tamaño pequeño."
+				},
+				"labels": [
+					{
+						"glyph": "🍍",
+						"label": "piña"
+					},
+					{
+						"glyph": "🐱",
+						"label": "gato"
+					},
+					{
+						"glyph": "🔍",
+						"label": "lupa"
+					},
+					{
+						"glyph": "🪞",
+						"label": "espejo"
+					},
+					{
+						"glyph": "🔦",
+						"label": "linterna"
+					},
+					{
+						"glyph": "🍇",
+						"label": "uvas"
+					},
+					{
+						"glyph": "🕒",
+						"label": "reloj"
+					},
+					{
+						"glyph": "🦭",
+						"label": "foca"
+					},
+					{
+						"glyph": "🖼",
+						"label": "cuadro"
+					},
+					{
+						"glyph": "🐰",
+						"label": "conejo"
+					},
+					{
+						"glyph": "📷",
+						"label": "cámara"
+					},
+					{
+						"glyph": "🥕",
+						"label": "zanahoria"
+					},
+					{
+						"glyph": "✏",
+						"label": "lápiz"
+					},
+					{
+						"glyph": "🍎",
+						"label": "manzana"
+					},
+					{
+						"glyph": "🦁",
+						"label": "león"
+					},
+					{
+						"glyph": "🗺",
+						"label": "mapa"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:298:2",
+			"board": [
+				"🕒",
+				"📷",
+				"🖼",
+				"🍎",
+				"🍇",
+				"🐱",
+				"🗺",
+				"✏",
+				"🪞",
+				"🥕",
+				"🐰",
+				"🍍",
+				"🔍",
+				"🦁",
+				"🦭",
+				"🔦"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2004,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 799
+				},
+				"costUsd": 0.046891,
+				"latencyMs": 17293,
+				"requestId": "266f29f6-8afb-4a1c-b70c-553ee3d1c9f4",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🍎",
+							"🍇",
+							"🥕",
+							"🍍"
+						],
+						"category": "Frutas y verduras",
+						"explanation": "Manzana, uvas, zanahoria y piña: alimentos de origen vegetal que se venden en la frutería o verdulería.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🐱",
+							"🐰",
+							"🦁",
+							"🦭"
+						],
+						"category": "Animales (mamíferos)",
+						"explanation": "Gato, conejo, león y foca son mamíferos.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🕒",
+							"🖼",
+							"🗺",
+							"🪞"
+						],
+						"category": "Cosas que se cuelgan en la pared",
+						"explanation": "Reloj, cuadro, mapa y espejo suelen colgarse en la pared.",
+						"confidence": 0.9,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"📷",
+							"✏",
+							"🔍",
+							"🔦"
+						],
+						"category": "Equipo de un detective",
+						"explanation": "Cámara, lápiz, lupa y linterna: herramientas para investigar, registrar y buscar pistas.",
+						"confidence": 0.85,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.88,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"🕒",
+							"📷",
+							"🗺",
+							"🔍",
+							"🔦"
+						],
+						"apparentCategory": "Aplicaciones o funciones del celular",
+						"whyRejected": "Son cinco candidatos y, al usar cuatro, el lápiz, el cuadro, el espejo y el sobrante no forman un grupo con una regla precisa."
+					},
+					{
+						"words": [
+							"🐰",
+							"🕒",
+							"🐱",
+							"🪞"
+						],
+						"apparentCategory": "Alicia en el país de las maravillas / a través del espejo",
+						"whyRejected": "Deja solo dos animales, león y foca, y rompe el grupo de cosas de pared."
+					},
+					{
+						"words": [
+							"🐰",
+							"🥕"
+						],
+						"apparentCategory": "El conejo y su zanahoria",
+						"whyRejected": "Es solo una pareja asociada; la zanahoria hace falta para completar frutas y verduras."
+					},
+					{
+						"words": [
+							"🍎",
+							"🍇",
+							"🍍"
+						],
+						"apparentCategory": "Frutas",
+						"whyRejected": "Solo hay tres frutas; la categoría debe ampliarse para incluir la zanahoria."
+					},
+					{
+						"words": [
+							"📷",
+							"🔍",
+							"🪞"
+						],
+						"apparentCategory": "Objetos ópticos con lentes o espejos",
+						"whyRejected": "Falta un cuarto elemento claro: la linterna emite luz y no encaja con la misma precisión."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "El lápiz es el elemento menos específico del equipo de detective (sirve para tomar notas), pero la partición lo exige. 🖼 puede leerse como cuadro, marco o pintura, y 🦭 como foca o lobo marino; ninguna lectura cambia la solución."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Para hacer jugo",
+						"solverCategory": "Frutas y verduras",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Animales con bigotes",
+						"solverCategory": "Animales (mamíferos)",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Se cuelgan en la pared",
+						"solverCategory": "Cosas que se cuelgan en la pared",
+						"solverConfidence": 0.9,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Lo que usa un detective",
+						"solverCategory": "Equipo de un detective",
+						"solverConfidence": 0.85,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.88,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "264d721de948f1fe5748e91660129df85db68ea5033023bb76cf7d86fc5b336d",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1211,
+					"cacheReadInputTokens": 2311,
+					"cacheCreationInputTokens": 5244
+				},
+				"costUsd": 0.066642,
+				"latencyMs": 11554,
+				"requestId": "1e870bc2-73d3-4442-a395-552b41e979c7",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"unfamiliarEntries": [],
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 94,
+					"solutionUniqueness": 95,
+					"misdirectionQuality": 85,
+					"categoryOriginality": 84,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 89
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups. They come from separate worlds, the rules are true and concrete, and the blind solver found every group. Children can also reach yellow as fruit and vegetables and green simply as animals, so nobody gets stuck.\n\nOnly 🗺 (mapa) seems to fit a second group, the detective one. That is within the limit of one, and the wall group needs it.\n\nSmall points, none of them blocking:\n- 🪞 (espejo) is the least certain drawing at 36 pixels in one color. Check the rendered tile. If the oval frame does not read as a mirror, replace it with something else that clearly hangs on a wall.\n- 🖼 (cuadro) may be called «pintura» or «foto», and 🔦 (linterna) may be called «lámpara». Children recognize both objects and the groups do not change.\n- ✏ (lápiz) is the loosest detective tool, but the explanation «apunta todo con el lápiz» makes it clear."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 94,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 85,
+					"categoryOriginality": 84,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 89
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 91.1,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 6587,
+				"cacheReadInputTokens": 8227,
+				"cacheCreationInputTokens": 11783
+			},
+			"costUsd": 0.227673,
+			"latencyMs": 55751
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v1",
+					"promptSha256": "cde04c303c648b51fc04860e10970274e6e4e215e3e822cd5d5def89176e20f5",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 983,
+						"cacheReadInputTokens": 1716,
+						"cacheCreationInputTokens": 1199
+					},
+					"costUsd": 0.029603,
+					"latencyMs": 10162,
+					"requestId": "0da69a22-668f-4b74-a632-edbd01d526df",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Ponlas en la licuadora y sírvete un vaso."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Mira bien su cara: ¿qué tienen junto a la nariz?"
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Con un clavo se quedan en su lugar y no se caen."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "¿Qué llevas si quieres resolver un misterio?"
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 983,
+			"cacheReadInputTokens": 1716,
+			"cacheCreationInputTokens": 1199
+		},
+		"costUsd": 0.029603,
+		"latencyMs": 10162
+	}
+}

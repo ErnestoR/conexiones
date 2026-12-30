@@ -1,0 +1,1296 @@
+{
+	"id": 311,
+	"createdAt": "2026-12-29T23:21:37.787Z",
+	"runId": "2026-12-29T23-18-26Z-xkbg",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v1",
+			"clues": "v1"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "ca167a75da7ecf6bf804396307cc99f3069f469b3b903c00112f6ad4613b96a5"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "cb1cce09dc88145ec47722aab6134f77ee72b6decb534c9f9a7295e80472ee98"
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 15,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 15,
+				"categoryOriginality": 5,
+				"difficultyProgression": 5,
+				"vocabularyAccessibility": 40
+			},
+			"misdirection": {
+				"nearMiss": 0,
+				"falseGroup": 0,
+				"ambiguous": 0,
+				"reinterpretation": 0,
+				"crossGroup": 0
+			},
+			"acceptance": {
+				"minTotal": 80,
+				"minPerDimension": {
+					"linguisticValidity": 70,
+					"solutionUniqueness": 70,
+					"misdirectionQuality": 60,
+					"vocabularyAccessibility": 85
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"expectedMiss": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"audience": "kids"
+	},
+	"summary": {
+		"attemptsUsed": 3,
+		"acceptedAttempt": 3,
+		"finalScore": 91.5,
+		"reconciliationStatus": "linguistically-invalid",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 16,
+			"outputTokens": 21934,
+			"cacheReadInputTokens": 22032,
+			"cacheCreationInputTokens": 36882
+		},
+		"costUsd": 0.738205,
+		"latencyMs": 191105
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-29T23:18:26.098Z",
+			"finishedAt": "2026-12-29T23:19:36.289Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "79d02be3c92426322744e8df109b2a6ae80f59fcdea3341a14060ab72167b3b1",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 5293,
+					"cacheReadInputTokens": 3862,
+					"cacheCreationInputTokens": 5418
+				},
+				"costUsd": 0.149984,
+				"latencyMs": 45437,
+				"requestId": "e7a0be13-ffd4-476c-a6b0-b106ffc0377d",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"🦋",
+					"🚒",
+					"🎲",
+					"🍭",
+					"📦",
+					"🧹",
+					"✈",
+					"🚑",
+					"🐦",
+					"🚁",
+					"🚩",
+					"🧊",
+					"⛱",
+					"🎁",
+					"🚓",
+					"🦇"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Tienen alas",
+						"mechanic": "shared visible trait: wings",
+						"words": [
+							"🦋",
+							"🐦",
+							"🦇",
+							"✈"
+						],
+						"explanation": "La mariposa, el pájaro, el murciélago y el avión tienen alas."
+					},
+					{
+						"difficulty": "green",
+						"category": "Llegan rápido a ayudar",
+						"mechanic": "vehicles that come to help in an emergency",
+						"words": [
+							"🚑",
+							"🚒",
+							"🚓",
+							"🚁"
+						],
+						"explanation": "La ambulancia, el camión de bomberos, la patrulla y el helicóptero llegan cuando alguien necesita ayuda."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Tienen forma de cubo",
+						"mechanic": "shared visible shape: cube",
+						"words": [
+							"🎲",
+							"📦",
+							"🧊",
+							"🎁"
+						],
+						"explanation": "El dado, la caja, el hielo y el regalo de estos dibujos parecen cubos."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Tienen un palo",
+						"mechanic": "shared visible part: a stick or pole",
+						"words": [
+							"🍭",
+							"🧹",
+							"🚩",
+							"⛱"
+						],
+						"explanation": "La paleta, la escoba, la bandera y la sombrilla tienen un palo."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Tienen alas",
+						"words": [
+							"🚁"
+						],
+						"type": "ambiguous",
+						"explanation": "El helicóptero vuela como el avión, pero no tiene alas: tiene hélices. Va con los que llegan a ayudar."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "El tema de cosas que cortan se cambió por cosas con palo, porque pedía cuchillos, hachas o herramientas poco conocidas. El helicóptero es la única ficha con doble lectura: vuela, pero no tiene alas, y sin él el grupo de ayuda se queda con tres. De los pictogramas del mes solo se repiten el regalo y el nombre «bandera», con otro dibujo."
+				},
+				"labels": [
+					{
+						"glyph": "🦋",
+						"label": "mariposa"
+					},
+					{
+						"glyph": "🚒",
+						"label": "camión de bomberos"
+					},
+					{
+						"glyph": "🎲",
+						"label": "dado"
+					},
+					{
+						"glyph": "🍭",
+						"label": "paleta"
+					},
+					{
+						"glyph": "📦",
+						"label": "caja"
+					},
+					{
+						"glyph": "🧹",
+						"label": "escoba"
+					},
+					{
+						"glyph": "✈",
+						"label": "avión"
+					},
+					{
+						"glyph": "🚑",
+						"label": "ambulancia"
+					},
+					{
+						"glyph": "🐦",
+						"label": "pájaro"
+					},
+					{
+						"glyph": "🚁",
+						"label": "helicóptero"
+					},
+					{
+						"glyph": "🚩",
+						"label": "bandera"
+					},
+					{
+						"glyph": "🧊",
+						"label": "hielo"
+					},
+					{
+						"glyph": "⛱",
+						"label": "sombrilla"
+					},
+					{
+						"glyph": "🎁",
+						"label": "regalo"
+					},
+					{
+						"glyph": "🚓",
+						"label": "patrulla"
+					},
+					{
+						"glyph": "🦇",
+						"label": "murciélago"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:316:1",
+			"board": [
+				"🚩",
+				"📦",
+				"🚓",
+				"🎁",
+				"🚑",
+				"🍭",
+				"🦋",
+				"🧹",
+				"🎲",
+				"🚁",
+				"⛱",
+				"🐦",
+				"✈",
+				"🚒",
+				"🧊",
+				"🦇"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1552,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 799
+				},
+				"costUsd": 0.037851,
+				"latencyMs": 11597,
+				"requestId": "0f65c97d-1f51-441d-8945-36363906cd36",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"📦",
+							"🎁",
+							"🎲",
+							"🧊"
+						],
+						"category": "Tienen forma de cubo",
+						"explanation": "Caja, regalo, dado y hielo se dibujan como cubos.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🚩",
+							"🍭",
+							"🧹",
+							"⛱"
+						],
+						"category": "Tienen palo o mango",
+						"explanation": "Bandera, paleta, escoba y sombrilla constan de algo sujeto a un palo.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"🦋",
+							"🐦",
+							"✈",
+							"🦇"
+						],
+						"category": "Tienen alas",
+						"explanation": "Mariposa, pájaro, avión y murciélago tienen alas; el helicóptero vuela, pero con rotor.",
+						"confidence": 0.93,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🚓",
+							"🚑",
+							"🚒",
+							"🚁"
+						],
+						"category": "Vehículos de emergencia",
+						"explanation": "Patrulla, ambulancia, camión de bomberos y helicóptero (de rescate o policía) se usan en emergencias.",
+						"confidence": 0.92,
+						"estimatedDifficulty": "yellow"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.94,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"🦋",
+							"🐦",
+							"🦇",
+							"🚁",
+							"✈"
+						],
+						"apparentCategory": "Cosas que vuelan",
+						"whyRejected": "Son cinco candidatos; el helicóptero no tiene alas y es necesario para completar los vehículos de emergencia."
+					},
+					{
+						"words": [
+							"🚓",
+							"🚑",
+							"🚒",
+							"✈"
+						],
+						"apparentCategory": "Vehículos",
+						"whyRejected": "El avión no es un vehículo típico de emergencia y sí tiene alas; el helicóptero encaja mejor aquí."
+					},
+					{
+						"words": [
+							"🦋",
+							"🐦",
+							"🦇"
+						],
+						"apparentCategory": "Animales",
+						"whyRejected": "Solo hay tres animales en el tablero; el cuarto con alas es el avión."
+					},
+					{
+						"words": [
+							"🧹",
+							"🦇",
+							"🍭"
+						],
+						"apparentCategory": "Halloween o brujas",
+						"whyRejected": "Solo hay tres candidatos y no hay un cuarto claro."
+					},
+					{
+						"words": [
+							"🎁",
+							"🍭",
+							"📦"
+						],
+						"apparentCategory": "Fiesta o cumpleaños",
+						"whyRejected": "La conexión es vaga y no hay un cuarto elemento preciso."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "El helicóptero es el punto de cruce: si la categoría se formula como «vuelan», también cumple la regla, por lo que conviene usar «tienen alas». Es el miembro menos exclusivo de los vehículos de emergencia, ya que el pictograma no muestra un uso de rescate. Los nombres de 🍭 (paleta) y ⛱ (sombrilla) varían por región, pero la solución depende de la imagen."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "blue",
+						"category": "Tienen forma de cubo",
+						"solverCategory": "Tienen forma de cubo",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Tienen un palo",
+						"solverCategory": "Tienen palo o mango",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Tienen alas",
+						"solverCategory": "Tienen alas",
+						"solverConfidence": 0.93,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Llegan rápido a ayudar",
+						"solverCategory": "Vehículos de emergencia",
+						"solverConfidence": 0.92,
+						"estimatedDifficulty": "yellow"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.94,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "264d721de948f1fe5748e91660129df85db68ea5033023bb76cf7d86fc5b336d",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1346,
+					"cacheReadInputTokens": 2311,
+					"cacheCreationInputTokens": 5173
+				},
+				"costUsd": 0.068774,
+				"latencyMs": 13087,
+				"requestId": "cfe124f9-baab-4b1f-b7ac-2d46aa01287f",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"unfamiliarEntries": [
+					{
+						"entry": "🧊",
+						"reason": "The word «hielo» is easy, but the picture needs its blue color. In one color at 36 pixels it is a plain cube, and many children would say «cubo» or «caja»."
+					}
+				],
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 92,
+					"solutionUniqueness": 93,
+					"misdirectionQuality": 82,
+					"categoryOriginality": 86,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 80
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"purple"
+				],
+				"feedback": "Keep yellow «Tienen alas», green «Llegan rápido a ayudar» and purple «Tienen un palo»: they are clear, visible and fun, and every name is an everyday word. 🚁 is the only entry that seems to fit a second group (it flies like ✈), which is allowed; do not add another flying thing.\n\nReplace 🧊 in blue. Children know «hielo», but without its blue color the picture is just a cube, so many would say «cubo» or «caja», and it sits next to 📦. There is hardly another cube-shaped emoji that children name at once, so it is safer to change the whole blue group. One option is «Te lo pones», with 👕 playera, 👖 pantalón, 🧦 calcetines and 👟 tenis. These have clear outlines, are plain words, and have no wings, no stick and nothing to do with emergencies."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 92,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 82,
+					"categoryOriginality": 86,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 80
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 86.8,
+				"hardRejects": [
+					{
+						"code": "unfamiliar-entry",
+						"detail": "players may not know \"🧊\": The word «hielo» is easy, but the picture needs its blue color. In one color at 36 pixels it is a plain cube, and many children would say «cubo» or «caja»."
+					}
+				],
+				"belowThreshold": [
+					"vocabularyAccessibility 80 < 85"
+				],
+				"accepted": false
+			},
+			"decision": "rejected-hard",
+			"rejectionReasons": [
+				"[unfamiliar-entry] players may not know \"🧊\": The word «hielo» is easy, but the picture needs its blue color. In one color at 36 pixels it is a plain cube, and many children would say «cubo» or «caja».",
+				"vocabularyAccessibility 80 < 85"
+			],
+			"feedback": "Your previous puzzle was rejected by the editorial pipeline. Revise it according to the findings below.\n\n## Blind solver (saw only the 16 words, nothing else)\nOutcome: exact; solver confidence 0.94.\nMatched intended groups: blue, purple, yellow, green.\n\n## Entries that the players may not know\n- 🧊: The word «hielo» is easy, but the picture needs its blue color. In one color at 36 pixels it is a plain cube, and many children would say «cubo» or «caja».\nReplace every one with something these children say or see every day. When a group has no such entry left, replace the whole group: a plain group is better than a hard word.\n\n## Editorial judge\nKeep yellow «Tienen alas», green «Llegan rápido a ayudar» and purple «Tienen un palo»: they are clear, visible and fun, and every name is an everyday word. 🚁 is the only entry that seems to fit a second group (it flies like ✈), which is allowed; do not add another flying thing.\n\nReplace 🧊 in blue. Children know «hielo», but without its blue color the picture is just a cube, so many would say «cubo» or «caja», and it sits next to 📦. There is hardly another cube-shaped emoji that children name at once, so it is safer to change the whole blue group. One option is «Te lo pones», with 👕 playera, 👖 pantalón, 🧦 calcetines and 👟 tenis. These have clear outlines, are plain words, and have no wings, no stick and nothing to do with emergencies.\n\n## Editorial scores (0-100)\n- linguisticValidity: 92\n- solutionUniqueness: 100\n- misdirectionQuality: 82\n- categoryOriginality: 86\n- difficultyProgression: 88\n- vocabularyAccessibility: 80\nTotal: 86.8 (minimum 80).\n- HARD REJECT [unfamiliar-entry]: players may not know \"🧊\": The word «hielo» is easy, but the picture needs its blue color. In one color at 36 pixels it is a plain cube, and many children would say «cubo» or «caja».\n- Below threshold: vocabularyAccessibility 80 < 85\n\n## Instructions\nKeep these groups (they worked): \"Tienen alas\" (yellow), \"Llegan rápido a ayudar\" (green), \"Tienen un palo\" (purple).\nRework or replace: \"Tienen forma de cubo\" (blue).\nKeep the decoy minimums for this tier (none; at most one entry may seem to fit a second group) and re-run your adversarial self-check for alternative complete solutions.\nReturn the complete revised puzzle (all 16 entries, four groups, misdirections and validation), not a diff.",
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 8191,
+				"cacheReadInputTokens": 8227,
+				"cacheCreationInputTokens": 11390
+			},
+			"costUsd": 0.256609,
+			"latencyMs": 70121
+		},
+		{
+			"attempt": 2,
+			"startedAt": "2026-12-29T23:19:36.646Z",
+			"finishedAt": "2026-12-29T23:20:38.584Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "79d02be3c92426322744e8df109b2a6ae80f59fcdea3341a14060ab72167b3b1",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 3,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 6956,
+					"cacheReadInputTokens": 3862,
+					"cacheCreationInputTokens": 8011
+				},
+				"costUsd": 0.203988,
+				"latencyMs": 61879,
+				"requestId": "23fae0c7-0f10-43b0-957a-77d82f53f0c3",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"🧃",
+					"🚒",
+					"🦋",
+					"🧹",
+					"🚑",
+					"🎁",
+					"⛱",
+					"🐦",
+					"🎲",
+					"✈",
+					"🚓",
+					"🍭",
+					"🦇",
+					"🚩",
+					"📦",
+					"🚁"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Tienen alas",
+						"mechanic": "shared visible trait: wings",
+						"words": [
+							"🦋",
+							"🐦",
+							"🦇",
+							"✈"
+						],
+						"explanation": "La mariposa, el pájaro, el murciélago y el avión tienen alas."
+					},
+					{
+						"difficulty": "green",
+						"category": "Llegan rápido a ayudar",
+						"mechanic": "vehicles that come to help in an emergency",
+						"words": [
+							"🚑",
+							"🚒",
+							"🚓",
+							"🚁"
+						],
+						"explanation": "La ambulancia, el camión de bomberos, la patrulla y el helicóptero llegan cuando alguien necesita ayuda."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Tienen forma de caja",
+						"mechanic": "shared visible shape: box",
+						"words": [
+							"📦",
+							"🎁",
+							"🎲",
+							"🧃"
+						],
+						"explanation": "La caja, el regalo, el dado y el jugo tienen forma de caja, grande o chiquita."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Tienen un palo",
+						"mechanic": "shared visible part: a stick or pole",
+						"words": [
+							"🍭",
+							"🧹",
+							"🚩",
+							"⛱"
+						],
+						"explanation": "La paleta, la escoba, la bandera y la sombrilla tienen un palo."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Tienen alas",
+						"words": [
+							"🚁"
+						],
+						"type": "ambiguous",
+						"explanation": "El helicóptero vuela como el avión, pero no tiene alas: tiene hélices. Va con los que llegan a ayudar."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.86,
+					"editorialNotes": "Se quitó el hielo porque sin color parece un cubo cualquiera. El grupo azul pasa de «cubo» a «caja», y así entra el jugo de cajita, que se reconoce por su popote. No se usó la ropa sugerida: «Ropa que te pones» ya salió en otro puzzle, y playera, pantalón, calcetines y tenis, junto con la bandera, sumarían cinco pictogramas repetidos del mes, más del máximo de cuatro. Corrección a la nota anterior: el dado y la bandera 🚩 también están en la lista del mes, con el mismo dibujo. Ahora se repiten exactamente cuatro: regalo, dado, jugo y bandera. El helicóptero es la única ficha con doble lectura. El popote del jugo no es un palo, y el jugo hace falta para completar las cajas."
+				},
+				"labels": [
+					{
+						"glyph": "🧃",
+						"label": "jugo"
+					},
+					{
+						"glyph": "🚒",
+						"label": "camión de bomberos"
+					},
+					{
+						"glyph": "🦋",
+						"label": "mariposa"
+					},
+					{
+						"glyph": "🧹",
+						"label": "escoba"
+					},
+					{
+						"glyph": "🚑",
+						"label": "ambulancia"
+					},
+					{
+						"glyph": "🎁",
+						"label": "regalo"
+					},
+					{
+						"glyph": "⛱",
+						"label": "sombrilla"
+					},
+					{
+						"glyph": "🐦",
+						"label": "pájaro"
+					},
+					{
+						"glyph": "🎲",
+						"label": "dado"
+					},
+					{
+						"glyph": "✈",
+						"label": "avión"
+					},
+					{
+						"glyph": "🚓",
+						"label": "patrulla"
+					},
+					{
+						"glyph": "🍭",
+						"label": "paleta"
+					},
+					{
+						"glyph": "🦇",
+						"label": "murciélago"
+					},
+					{
+						"glyph": "🚩",
+						"label": "bandera"
+					},
+					{
+						"glyph": "📦",
+						"label": "caja"
+					},
+					{
+						"glyph": "🚁",
+						"label": "helicóptero"
+					}
+				]
+			},
+			"validation": {
+				"ok": false,
+				"issues": [
+					{
+						"code": "words-reused",
+						"words": [
+							"🦇",
+							"🎁",
+							"🧃",
+							"🚩",
+							"⛱"
+						],
+						"message": "5 entries were already used in earlier puzzles, and at most 4 may be: \"🦇 murciélago\" (#297), \"🎁 regalo\" (#307), \"🧃 jugo\" (#309), \"🚩 bandera\" (#307), \"⛱ sombrilla\" (#297). Replace at least 1 of them."
+					}
+				]
+			},
+			"boardSeed": null,
+			"board": null,
+			"solver": null,
+			"solverOutput": null,
+			"reconciliation": null,
+			"judge": null,
+			"judgeOutput": null,
+			"score": null,
+			"decision": "rejected-structural",
+			"rejectionReasons": [
+				"[words-reused] 5 entries were already used in earlier puzzles, and at most 4 may be: \"🦇 murciélago\" (#297), \"🎁 regalo\" (#307), \"🧃 jugo\" (#309), \"🚩 bandera\" (#307), \"⛱ sombrilla\" (#297). Replace at least 1 of them."
+			],
+			"feedback": "Your previous puzzle failed deterministic validation and was rejected before any editorial review. Fix every problem below.\n\n- [words-reused] 5 entries were already used in earlier puzzles, and at most 4 may be: \"🦇 murciélago\" (#297), \"🎁 regalo\" (#307), \"🧃 jugo\" (#309), \"🚩 bandera\" (#307), \"⛱ sombrilla\" (#297). Replace at least 1 of them.\n\nReturn the complete revised puzzle (all 16 entries, four groups, misdirections and validation), not a diff.",
+			"usage": {
+				"inputTokens": 2,
+				"outputTokens": 6956,
+				"cacheReadInputTokens": 3862,
+				"cacheCreationInputTokens": 8011
+			},
+			"costUsd": 0.203988,
+			"latencyMs": 61879
+		},
+		{
+			"attempt": 3,
+			"startedAt": "2026-12-29T23:20:38.625Z",
+			"finishedAt": "2026-12-29T23:21:25.441Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "79d02be3c92426322744e8df109b2a6ae80f59fcdea3341a14060ab72167b3b1",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 5,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2624,
+					"cacheReadInputTokens": 3862,
+					"cacheCreationInputTokens": 10005
+				},
+				"costUsd": 0.1333,
+				"latencyMs": 21771,
+				"requestId": "c4e39f63-3aaa-4f89-83f1-f9ec2f5f5c26",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"🧃",
+					"🚒",
+					"🦋",
+					"🧹",
+					"🚑",
+					"🎁",
+					"⛱",
+					"🐦",
+					"🎲",
+					"✈",
+					"🚓",
+					"🍭",
+					"🦉",
+					"🚩",
+					"📦",
+					"🚁"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Tienen alas",
+						"mechanic": "shared visible trait: wings",
+						"words": [
+							"🦋",
+							"🐦",
+							"🦉",
+							"✈"
+						],
+						"explanation": "La mariposa, el pájaro, el búho y el avión tienen alas."
+					},
+					{
+						"difficulty": "green",
+						"category": "Llegan rápido a ayudar",
+						"mechanic": "vehicles that come to help in an emergency",
+						"words": [
+							"🚑",
+							"🚒",
+							"🚓",
+							"🚁"
+						],
+						"explanation": "La ambulancia, el camión de bomberos, la patrulla y el helicóptero llegan cuando alguien necesita ayuda."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Tienen forma de caja",
+						"mechanic": "shared visible shape: box",
+						"words": [
+							"📦",
+							"🎁",
+							"🎲",
+							"🧃"
+						],
+						"explanation": "La caja, el regalo, el dado y el jugo tienen forma de caja, grande o chiquita."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Tienen un palo",
+						"mechanic": "shared visible part: a stick or pole",
+						"words": [
+							"🍭",
+							"🧹",
+							"🚩",
+							"⛱"
+						],
+						"explanation": "La paleta, la escoba, la bandera y la sombrilla tienen un palo."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Tienen alas",
+						"words": [
+							"🚁"
+						],
+						"type": "ambiguous",
+						"explanation": "El helicóptero vuela como el avión, pero no tiene alas: tiene hélices. Va con los que llegan a ayudar."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.88,
+					"editorialNotes": "Se cambió el murciélago por el búho, que no ha salido este mes, tiene una silueta clara y también tiene alas. Quedan cuatro repetidos, el máximo permitido: regalo, jugo, bandera (por el nombre) y sombrilla. Corrección a la nota anterior: el dado no está en la lista del mes, y faltó contar el murciélago y la sombrilla. Los otros tres grupos no cambian. El helicóptero es la única ficha con doble lectura: vuela, pero no tiene alas, y sin él el grupo de ayuda se queda con tres."
+				},
+				"labels": [
+					{
+						"glyph": "🧃",
+						"label": "jugo"
+					},
+					{
+						"glyph": "🚒",
+						"label": "camión de bomberos"
+					},
+					{
+						"glyph": "🦋",
+						"label": "mariposa"
+					},
+					{
+						"glyph": "🧹",
+						"label": "escoba"
+					},
+					{
+						"glyph": "🚑",
+						"label": "ambulancia"
+					},
+					{
+						"glyph": "🎁",
+						"label": "regalo"
+					},
+					{
+						"glyph": "⛱",
+						"label": "sombrilla"
+					},
+					{
+						"glyph": "🐦",
+						"label": "pájaro"
+					},
+					{
+						"glyph": "🎲",
+						"label": "dado"
+					},
+					{
+						"glyph": "✈",
+						"label": "avión"
+					},
+					{
+						"glyph": "🚓",
+						"label": "patrulla"
+					},
+					{
+						"glyph": "🍭",
+						"label": "paleta"
+					},
+					{
+						"glyph": "🦉",
+						"label": "búho"
+					},
+					{
+						"glyph": "🚩",
+						"label": "bandera"
+					},
+					{
+						"glyph": "📦",
+						"label": "caja"
+					},
+					{
+						"glyph": "🚁",
+						"label": "helicóptero"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:316:3",
+			"board": [
+				"🚓",
+				"🚁",
+				"🍭",
+				"⛱",
+				"🦋",
+				"🚒",
+				"🎲",
+				"🧃",
+				"🚑",
+				"🚩",
+				"📦",
+				"🐦",
+				"🎁",
+				"🦉",
+				"✈",
+				"🧹"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1797,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 799
+				},
+				"costUsd": 0.042751,
+				"latencyMs": 14214,
+				"requestId": "9aabdd8e-50da-4e67-9ab1-8879f9ddd03b",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🦋",
+							"🐦",
+							"🦉",
+							"✈"
+						],
+						"category": "Tienen alas",
+						"explanation": "Mariposa, pájaro, búho y avión tienen alas. El helicóptero vuela, pero con rotor y no con alas.",
+						"confidence": 0.93,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🚓",
+							"🚒",
+							"🚑",
+							"🚁"
+						],
+						"category": "Vehículos de emergencia",
+						"explanation": "Patrulla, camión de bomberos, ambulancia y helicóptero (de rescate o policial) atienden emergencias.",
+						"confidence": 0.92,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🎲",
+							"🧃",
+							"📦",
+							"🎁"
+						],
+						"category": "Tienen forma de caja o cubo",
+						"explanation": "Dado, jugo en cajita, caja y regalo son cuerpos con forma de caja (prismas rectangulares).",
+						"confidence": 0.92,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"🍭",
+							"⛱",
+							"🚩",
+							"🧹"
+						],
+						"category": "Tienen palo o mango",
+						"explanation": "Paleta, sombrilla, bandera y escoba constan de una parte principal sostenida por un palo, asta o mango.",
+						"confidence": 0.94,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.93,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"🚁",
+							"✈",
+							"🦋",
+							"🐦",
+							"🦉",
+							"🧹"
+						],
+						"apparentCategory": "Cosas que vuelan",
+						"whyRejected": "Hay seis candidatos si se cuenta la escoba de bruja. El helicóptero hace falta en emergencias y la escoba en los objetos con palo; la regla más precisa para los otros cuatro es tener alas."
+					},
+					{
+						"words": [
+							"🚓",
+							"🚒",
+							"🚑",
+							"✈",
+							"🚁"
+						],
+						"apparentCategory": "Medios de transporte",
+						"whyRejected": "Son cinco entradas; el avión se separa por tener alas y no ser típicamente un vehículo de emergencia."
+					},
+					{
+						"words": [
+							"🍭",
+							"🧃",
+							"🎁",
+							"📦"
+						],
+						"apparentCategory": "Fiesta infantil",
+						"whyRejected": "La caja encaja mal y, sin la paleta, el grupo de objetos con palo queda incompleto."
+					},
+					{
+						"words": [
+							"🦉",
+							"🧹",
+							"📦"
+						],
+						"apparentCategory": "Brujas y magia",
+						"whyRejected": "Solo búho y escoba encajan bien; no hay cuatro entradas claras."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [
+					{
+						"words": [
+							"🦋",
+							"🐦",
+							"🦉",
+							"✈"
+						],
+						"category": "Cosas que vuelan (si esa fuera la regla prevista)",
+						"reason": "Formulada así, también admitiría el helicóptero. Conviene usar «Tienen alas», que lo excluye."
+					}
+				],
+				"notes": "El helicóptero es el punto más débil: el pictograma no muestra por sí mismo un uso de emergencia, pero la partición lo exige. Los nombres varían por región (paleta/chupetín, patrulla/patrullero, jugo/juguito), sin afectar la solución, que se basa en lo que muestran las imágenes."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Tienen alas",
+						"solverCategory": "Tienen alas",
+						"solverConfidence": 0.93,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "green",
+						"category": "Llegan rápido a ayudar",
+						"solverCategory": "Vehículos de emergencia",
+						"solverConfidence": 0.92,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Tienen forma de caja",
+						"solverCategory": "Tienen forma de caja o cubo",
+						"solverConfidence": 0.92,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Tienen un palo",
+						"solverCategory": "Tienen palo o mango",
+						"solverConfidence": 0.94,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "invalid-category",
+						"difficulty": "yellow",
+						"words": [
+							"🦋",
+							"🐦",
+							"🦉",
+							"✈"
+						],
+						"reason": "Cosas que vuelan (si esa fuera la regla prevista): Formulada así, también admitiría el helicóptero. Conviene usar «Tienen alas», que lo excluye."
+					}
+				],
+				"solverConfidence": 0.93,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "264d721de948f1fe5748e91660129df85db68ea5033023bb76cf7d86fc5b336d",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1154,
+					"cacheReadInputTokens": 2311,
+					"cacheCreationInputTokens": 5465
+				},
+				"costUsd": 0.06727,
+				"latencyMs": 10775,
+				"requestId": "f6de2f5e-888a-442b-9ab6-9df85ae1072c",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"unfamiliarEntries": [],
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 92,
+					"solutionUniqueness": 93,
+					"misdirectionQuality": 82,
+					"categoryOriginality": 84,
+					"difficultyProgression": 87,
+					"vocabularyAccessibility": 92
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups. The 16 pictures show things that children in Mexico know and name themselves, and each title is a short rule that they can check by looking. The solver's flag on yellow does not apply: it was about a title such as «Cosas que vuelan», and the real title, «Tienen alas», leaves 🚁 out. Do not change that title.\n\nSmall points, none of which rejects the puzzle:\n- 🚁 (helicóptero) is the only entry that pulls toward a second group. It flies like ✈, and the picture does not show that it helps. The other three rescue vehicles make its place clear, so it is the one small surprise that the brief allows.\n- 🐦 (pájaro) and 🦉 (búho) are close, since an owl is also a bird. They look different and have different names, so they can stay. In a future version, a more different winged thing would be better.\n- 🎲 (dado) and 🧃 (jugo) fit «Tienen forma de caja» by their outline, and «grande o chiquita» in the explanation helps.\n- «Tienen un palo» is plain, visible in all four pictures, and a good last group."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 92,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 82,
+					"categoryOriginality": 84,
+					"difficultyProgression": 87,
+					"vocabularyAccessibility": 92
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 91.5,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 5575,
+				"cacheReadInputTokens": 8227,
+				"cacheCreationInputTokens": 16269
+			},
+			"costUsd": 0.243321,
+			"latencyMs": 46760
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v1",
+					"promptSha256": "cde04c303c648b51fc04860e10970274e6e4e215e3e822cd5d5def89176e20f5",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1212,
+						"cacheReadInputTokens": 1716,
+						"cacheCreationInputTokens": 1212
+					},
+					"costUsd": 0.034287,
+					"latencyMs": 12345,
+					"requestId": "ff1b8cc7-e2d1-49fb-8206-d7bafd36573f",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Abre los brazos a los lados y juega a ser uno de ellos."
+					},
+					{
+						"difficulty": "green",
+						"clue": "¿Qué puede venir si alguien llama al 911?"
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Si los pones uno sobre otro, puedes hacer una torre."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Las agarras de su parte larga y delgadita."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1212,
+			"cacheReadInputTokens": 1716,
+			"cacheCreationInputTokens": 1212
+		},
+		"costUsd": 0.034287,
+		"latencyMs": 12345
+	}
+}

@@ -1,0 +1,595 @@
+{
+	"id": 305,
+	"createdAt": "2026-12-29T23:08:07.748Z",
+	"runId": "2026-12-29T23-06-49Z-3ise",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v1",
+			"clues": "v1"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "ca167a75da7ecf6bf804396307cc99f3069f469b3b903c00112f6ad4613b96a5"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "cb1cce09dc88145ec47722aab6134f77ee72b6decb534c9f9a7295e80472ee98"
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 15,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 15,
+				"categoryOriginality": 5,
+				"difficultyProgression": 5,
+				"vocabularyAccessibility": 40
+			},
+			"misdirection": {
+				"nearMiss": 0,
+				"falseGroup": 0,
+				"ambiguous": 0,
+				"reinterpretation": 0,
+				"crossGroup": 0
+			},
+			"acceptance": {
+				"minTotal": 80,
+				"minPerDimension": {
+					"linguisticValidity": 70,
+					"solutionUniqueness": 70,
+					"misdirectionQuality": 60,
+					"vocabularyAccessibility": 85
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"expectedMiss": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"audience": "kids"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 92.5,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 8852,
+			"cacheReadInputTokens": 9943,
+			"cacheCreationInputTokens": 10574
+		},
+		"costUsd": 0.263652,
+		"latencyMs": 77898
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-29T23:06:49.772Z",
+			"finishedAt": "2026-12-29T23:07:55.136Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "79d02be3c92426322744e8df109b2a6ae80f59fcdea3341a14060ab72167b3b1",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 5046,
+					"cacheReadInputTokens": 3862,
+					"cacheCreationInputTokens": 3360
+				},
+				"costUsd": 0.12858,
+				"latencyMs": 42906,
+				"requestId": "5784a174-4567-4036-a978-76edc17571fc",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"🐘",
+					"🎺",
+					"🥪",
+					"🎒",
+					"🍇",
+					"🦘",
+					"⛺",
+					"🎈",
+					"🕯",
+					"🍪",
+					"🐰",
+					"🧳",
+					"👖",
+					"🫧",
+					"🍉",
+					"🐨"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Animales con orejas grandes",
+						"mechanic": "Animals that share a visible trait: big ears",
+						"words": [
+							"🐘",
+							"🐰",
+							"🐨",
+							"🦘"
+						],
+						"explanation": "El elefante, el conejo, el koala y el canguro tienen orejas grandes."
+					},
+					{
+						"difficulty": "green",
+						"category": "Comida para un día de campo",
+						"mechanic": "Easy foods to take on a picnic",
+						"words": [
+							"🥪",
+							"🍉",
+							"🍇",
+							"🍪"
+						],
+						"explanation": "El sándwich, la sandía, las uvas y la galleta son ricos para comer en el pasto."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Cosas que soplas",
+						"mechanic": "Things a child blows on or into",
+						"words": [
+							"🎈",
+							"🕯",
+							"🎺",
+							"🫧"
+						],
+						"explanation": "Soplas para inflar el globo, apagar la vela, tocar la trompeta y hacer burbujas."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Tienen un cierre",
+						"mechanic": "Things that open and close with a zipper",
+						"words": [
+							"👖",
+							"🎒",
+							"🧳",
+							"⛺"
+						],
+						"explanation": "El pantalón, la mochila, la maleta y la casa de campaña se cierran con un cierre."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Comida para un día de campo",
+						"words": [
+							"⛺"
+						],
+						"type": "ambiguous",
+						"explanation": "La casa de campaña hace pensar en el campo, pero no se come. Tiene un cierre en la puerta."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.93,
+					"editorialNotes": "Los cuatro grupos vienen de mundos separados: animales, comida, cosas que se soplan y cosas con cierre. Solo hay cuatro animales y cuatro comidas, así que la solución es única. La casa de campaña es la única pequeña sorpresa: recuerda al campo, pero no es comida. Del mes solo se repite el globo. El dibujo de las burbujas es de Unicode 14; conviene confirmar que se vea bien a 36 píxeles."
+				},
+				"labels": [
+					{
+						"glyph": "🐘",
+						"label": "elefante"
+					},
+					{
+						"glyph": "🐰",
+						"label": "conejo"
+					},
+					{
+						"glyph": "🐨",
+						"label": "koala"
+					},
+					{
+						"glyph": "🦘",
+						"label": "canguro"
+					},
+					{
+						"glyph": "🥪",
+						"label": "sándwich"
+					},
+					{
+						"glyph": "🍉",
+						"label": "sandía"
+					},
+					{
+						"glyph": "🍇",
+						"label": "uvas"
+					},
+					{
+						"glyph": "🍪",
+						"label": "galleta"
+					},
+					{
+						"glyph": "🎈",
+						"label": "globo"
+					},
+					{
+						"glyph": "🕯",
+						"label": "vela"
+					},
+					{
+						"glyph": "🎺",
+						"label": "trompeta"
+					},
+					{
+						"glyph": "🫧",
+						"label": "burbujas"
+					},
+					{
+						"glyph": "👖",
+						"label": "pantalón"
+					},
+					{
+						"glyph": "🎒",
+						"label": "mochila"
+					},
+					{
+						"glyph": "🧳",
+						"label": "maleta"
+					},
+					{
+						"glyph": "⛺",
+						"label": "casa de campaña"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:291:1",
+			"board": [
+				"🐘",
+				"🧳",
+				"🎺",
+				"🎒",
+				"🐰",
+				"⛺",
+				"🍇",
+				"🍉",
+				"🎈",
+				"🥪",
+				"🕯",
+				"🐨",
+				"👖",
+				"🦘",
+				"🍪",
+				"🫧"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1658,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 800
+				},
+				"costUsd": 0.039979,
+				"latencyMs": 13660,
+				"requestId": "58590f07-feec-4cfa-9ffa-4a751e118cce",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🐘",
+							"🐰",
+							"🐨",
+							"🦘"
+						],
+						"category": "Animales (mamíferos herbívoros)",
+						"explanation": "Elefante, conejo, koala y canguro: los únicos cuatro animales del tablero, todos mamíferos herbívoros.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🍇",
+							"🍉",
+							"🥪",
+							"🍪"
+						],
+						"category": "Comida para un picnic",
+						"explanation": "Uvas, sandía, sándwich y galleta: los únicos cuatro alimentos del tablero, típicos de un día de campo.",
+						"confidence": 0.94,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🎺",
+							"🎈",
+							"🕯",
+							"🫧"
+						],
+						"category": "Cosas que se soplan",
+						"explanation": "Se sopla una trompeta para tocarla, un globo para inflarlo, una vela para apagarla y burbujas para formarlas.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"🧳",
+							"🎒",
+							"⛺",
+							"👖"
+						],
+						"category": "Cosas que tienen cierre (cremallera)",
+						"explanation": "Maleta, mochila, tienda de campaña y pantalón se abren y cierran con un cierre.",
+						"confidence": 0.94,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.95,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"🦘",
+							"🎒",
+							"👖",
+							"🧳"
+						],
+						"apparentCategory": "Cosas con bolsa o bolsillos",
+						"whyRejected": "Dejaría la tienda de campaña sin grupo y a los animales con solo tres integrantes."
+					},
+					{
+						"words": [
+							"⛺",
+							"🎒",
+							"🥪",
+							"🧳"
+						],
+						"apparentCategory": "Campamento, excursión o viaje",
+						"whyRejected": "Es una asociación temática vaga; al sacar el sándwich, la comida queda con tres y el pantalón queda suelto."
+					},
+					{
+						"words": [
+							"🎈",
+							"🕯",
+							"🍪",
+							"🥪"
+						],
+						"apparentCategory": "Fiesta de cumpleaños",
+						"whyRejected": "La galleta y el sándwich no son específicos de un cumpleaños, y trompeta y burbujas quedarían sin grupo."
+					},
+					{
+						"words": [
+							"🐘",
+							"🎺"
+						],
+						"apparentCategory": "Trompa / trompeta",
+						"whyRejected": "Solo hay dos elementos con ese vínculo."
+					},
+					{
+						"words": [
+							"🐨",
+							"🦘"
+						],
+						"apparentCategory": "Marsupiales australianos",
+						"whyRejected": "Solo hay dos en el tablero."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Partición limpia. El grupo de animales es muy amplio y podría precisarse como herbívoros. Algunos nombres varían por región (tienda de campaña/carpa, maleta/valija, cierre/cremallera), pero ningún grupo depende de la forma del nombre. El pictograma 👖 puede leerse como pantalón o jeans; ambos tienen cierre."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Animales con orejas grandes",
+						"solverCategory": "Animales (mamíferos herbívoros)",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Comida para un día de campo",
+						"solverCategory": "Comida para un picnic",
+						"solverConfidence": 0.94,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Cosas que soplas",
+						"solverCategory": "Cosas que se soplan",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Tienen un cierre",
+						"solverCategory": "Cosas que tienen cierre (cremallera)",
+						"solverConfidence": 0.94,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.95,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "264d721de948f1fe5748e91660129df85db68ea5033023bb76cf7d86fc5b336d",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 985,
+					"cacheReadInputTokens": 2311,
+					"cacheCreationInputTokens": 5211
+				},
+				"costUsd": 0.061858,
+				"latencyMs": 8721,
+				"requestId": "0cabf87c-8292-4eee-a176-d5331daf72b0",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"unfamiliarEntries": [],
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 94,
+					"solutionUniqueness": 96,
+					"misdirectionQuality": 88,
+					"categoryOriginality": 86,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 91
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups. The words are everyday ones for children in Mexico, the four worlds stay apart, and the blind solver found every group. «Cosas que soplas» and «Tienen un cierre» are concrete and fun, and a child can check them at home. The only small surprise is ⛺ «casa de campaña», which recalls «Comida para un día de campo» but is clearly not food. Two minor notes, neither blocking: check that 🫧 «burbujas» reads as soap bubbles and not plain circles at 36 pixels; and in the green explanation, «son ricos para comer en el pasto» is a matter of taste, so «son fáciles de llevar a un día de campo» would be plainer."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 94,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 88,
+					"categoryOriginality": 86,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 91
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 92.5,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 7689,
+				"cacheReadInputTokens": 8227,
+				"cacheCreationInputTokens": 9371
+			},
+			"costUsd": 0.230417,
+			"latencyMs": 65287
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v1",
+					"promptSha256": "cde04c303c648b51fc04860e10970274e6e4e215e3e822cd5d5def89176e20f5",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 1163,
+						"cacheReadInputTokens": 1716,
+						"cacheCreationInputTokens": 1203
+					},
+					"costUsd": 0.033235,
+					"latencyMs": 12611,
+					"requestId": "5f2ea612-4861-4e76-b031-cbc8595a67f6",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "¡Habla bajito, porque te oyen desde lejos!"
+					},
+					{
+						"difficulty": "green",
+						"clue": "¿Qué llevas al parque para cuando te da hambre?"
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Llena tus cachetes de aire y mira qué pasa con ellos."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Jalas para abrirlos, y a veces se atoran."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 1163,
+			"cacheReadInputTokens": 1716,
+			"cacheCreationInputTokens": 1203
+		},
+		"costUsd": 0.033235,
+		"latencyMs": 12611
+	}
+}

@@ -1,0 +1,491 @@
+{
+	"id": 292,
+	"createdAt": "2026-12-29T23:10:01.563Z",
+	"runId": "2026-12-29T23-09-11Z-xip2",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v1",
+			"clues": "v1"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "ca167a75da7ecf6bf804396307cc99f3069f469b3b903c00112f6ad4613b96a5"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 15,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 15,
+				"categoryOriginality": 5,
+				"difficultyProgression": 5,
+				"vocabularyAccessibility": 40
+			},
+			"misdirection": {
+				"nearMiss": 0,
+				"falseGroup": 0,
+				"ambiguous": 0,
+				"reinterpretation": 0,
+				"crossGroup": 0
+			},
+			"acceptance": {
+				"minTotal": 80,
+				"minPerDimension": {
+					"linguisticValidity": 70,
+					"solutionUniqueness": 70,
+					"misdirectionQuality": 60,
+					"vocabularyAccessibility": 85
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"expectedMiss": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"audience": "kids"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 95.6,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 5791,
+			"cacheReadInputTokens": 9145,
+			"cacheCreationInputTokens": 10840
+		},
+		"costUsd": 0.204401,
+		"latencyMs": 49790
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-29T23:09:11.628Z",
+			"finishedAt": "2026-12-29T23:09:52.348Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "79d02be3c92426322744e8df109b2a6ae80f59fcdea3341a14060ab72167b3b1",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2972,
+					"cacheReadInputTokens": 3064,
+					"cacheCreationInputTokens": 5308
+				},
+				"costUsd": 0.102525,
+				"latencyMs": 24160,
+				"requestId": "8e9c921f-88b8-4654-bf77-05295b53fd0a",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Chicle",
+					"Zapatería",
+					"Círculo",
+					"Pasearlo",
+					"Estrella",
+					"Bañarlo",
+					"Gomitas",
+					"Panadería",
+					"Darle agua",
+					"Cuadrado",
+					"Tortillería",
+					"Paleta",
+					"Juguetería",
+					"Mazapán",
+					"Cepillarlo",
+					"Triángulo"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Figuras que dibujas",
+						"mechanic": "Simple category: shapes children draw",
+						"words": [
+							"Círculo",
+							"Cuadrado",
+							"Triángulo",
+							"Estrella"
+						],
+						"explanation": "Son figuras que puedes dibujar en una hoja."
+					},
+					{
+						"difficulty": "green",
+						"category": "Dulces que compras",
+						"mechanic": "Simple category: sweets children buy",
+						"words": [
+							"Chicle",
+							"Paleta",
+							"Gomitas",
+							"Mazapán"
+						],
+						"explanation": "Son dulces que puedes comprar en la tiendita."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Así cuidas a tu perro",
+						"mechanic": "Simple actions: looking after a dog",
+						"words": [
+							"Pasearlo",
+							"Bañarlo",
+							"Cepillarlo",
+							"Darle agua"
+						],
+						"explanation": "Si haces todo esto, tu perro está limpio, sano y contento."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Tiendas que dicen qué venden",
+						"mechanic": "Places: shops named after what they sell",
+						"words": [
+							"Zapatería",
+							"Panadería",
+							"Juguetería",
+							"Tortillería"
+						],
+						"explanation": "Su nombre te dice qué venden: zapatos, pan, juguetes o tortillas."
+					}
+				],
+				"misdirections": [],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.96,
+					"editorialNotes": "Cuatro mundos separados: figuras, dulces, cuidado del perro y tiendas. Ninguna entrada cabe en otro grupo. Se evitó «dulcería» para no mezclar tiendas con dulces, y «rectángulo» porque se parece mucho al cuadrado. Ninguna de las 16 entradas aparece en la lista de palabras ya usadas."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:299:1",
+			"board": [
+				"Estrella",
+				"Juguetería",
+				"Bañarlo",
+				"Cepillarlo",
+				"Paleta",
+				"Triángulo",
+				"Tortillería",
+				"Círculo",
+				"Zapatería",
+				"Panadería",
+				"Pasearlo",
+				"Mazapán",
+				"Gomitas",
+				"Darle agua",
+				"Chicle",
+				"Cuadrado"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1270,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 805
+				},
+				"costUsd": 0.032259,
+				"latencyMs": 9866,
+				"requestId": "b5c8a77c-261b-4a91-a631-576d4a70aaad",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"PALETA",
+							"MAZAPÁN",
+							"GOMITAS",
+							"CHICLE"
+						],
+						"category": "Dulces y golosinas",
+						"explanation": "Los cuatro son dulces comunes en una dulcería o tiendita mexicana.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"ESTRELLA",
+							"TRIÁNGULO",
+							"CÍRCULO",
+							"CUADRADO"
+						],
+						"category": "Figuras o formas",
+						"explanation": "Las cuatro son figuras básicas que se dibujan o se enseñan a los niños.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"JUGUETERÍA",
+							"TORTILLERÍA",
+							"ZAPATERÍA",
+							"PANADERÍA"
+						],
+						"category": "Tiendas o negocios terminados en -ERÍA",
+						"explanation": "Los cuatro son comercios nombrados por el producto que venden.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"BAÑARLO",
+							"CEPILLARLO",
+							"PASEARLO",
+							"DARLE AGUA"
+						],
+						"category": "Cuidados de un perro",
+						"explanation": "Las cuatro son tareas que se hacen para cuidar a un perro o mascota; el pronombre se refiere al animal.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.98,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"PANADERÍA",
+							"TORTILLERÍA",
+							"MAZAPÁN"
+						],
+						"apparentCategory": "Comida / relacionado con pan y tortilla",
+						"whyRejected": "Solo hay tres entradas y mezcla comercios con un dulce; PANADERÍA y TORTILLERÍA se necesitan en el grupo de negocios."
+					},
+					{
+						"words": [
+							"PANADERÍA",
+							"MAZAPÁN"
+						],
+						"apparentCategory": "Contienen la palabra PAN",
+						"whyRejected": "Solo dos entradas del tablero contienen PAN."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Tablero muy directo, casi sin cruces entre grupos. Detalles menores: ESTRELLA es menos estrictamente una figura geométrica básica, por lo que conviene \"figuras\" o \"formas\"; DARLE AGUA rompe el paralelismo formal (verbo + LO) pero cumple la misma regla semántica. Las terminaciones -ERÍA y -ARLO delatan dos grupos a simple vista."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "green",
+						"category": "Dulces que compras",
+						"solverCategory": "Dulces y golosinas",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Figuras que dibujas",
+						"solverCategory": "Figuras o formas",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Tiendas que dicen qué venden",
+						"solverCategory": "Tiendas o negocios terminados en -ERÍA",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Así cuidas a tu perro",
+						"solverCategory": "Cuidados de un perro",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "blue"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.98,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "264d721de948f1fe5748e91660129df85db68ea5033023bb76cf7d86fc5b336d",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 669,
+					"cacheReadInputTokens": 2311,
+					"cacheCreationInputTokens": 3678
+				},
+				"costUsd": 0.043274,
+				"latencyMs": 6550,
+				"requestId": "fcb2df03-7bc0-4b4e-bfc2-66c6360629a4",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"unfamiliarEntries": [],
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 94,
+					"solutionUniqueness": 99,
+					"misdirectionQuality": 97,
+					"categoryOriginality": 80,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 96
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups. I checked all 16 entries, and children in Mexico say every one of them at home, at school or in the tiendita. «Mazapán» and «Tortillería» are everyday words there. The four worlds stay apart, no entry fits a second group, and the solver found everything. Optional polish, not a reason to reject: the purple title «Tiendas que dicen qué venden» is a little abstract, and plain «Tiendas» would be quicker to understand. «Darle agua» breaks the pattern of the other «-lo» actions, but it is natural and clear, so keep it."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 94,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 97,
+					"categoryOriginality": 80,
+					"difficultyProgression": 90,
+					"vocabularyAccessibility": 96
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 95.6,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 4911,
+				"cacheReadInputTokens": 7429,
+				"cacheCreationInputTokens": 9791
+			},
+			"costUsd": 0.178058,
+			"latencyMs": 40576
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v1",
+					"promptSha256": "cde04c303c648b51fc04860e10970274e6e4e215e3e822cd5d5def89176e20f5",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 880,
+						"cacheReadInputTokens": 1716,
+						"cacheCreationInputTokens": 1049
+					},
+					"costUsd": 0.026343,
+					"latencyMs": 9214,
+					"requestId": "170a786d-8e43-47b2-a89b-3e79850074bc",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Con tu lápiz las puedes hacer en el cuaderno."
+					},
+					{
+						"difficulty": "green",
+						"clue": "¡Se rompió la piñata! ¿Qué recoges del suelo?"
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Tu amigo que ladra necesita tu ayuda."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Lee el letrero de la entrada y ya sabes qué hay adentro."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 880,
+			"cacheReadInputTokens": 1716,
+			"cacheCreationInputTokens": 1049
+		},
+		"costUsd": 0.026343,
+		"latencyMs": 9214
+	}
+}

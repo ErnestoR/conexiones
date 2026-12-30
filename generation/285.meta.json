@@ -1,0 +1,1763 @@
+{
+	"id": 285,
+	"createdAt": "2026-12-29T23:24:23.825Z",
+	"runId": "2026-12-29T23-19-59Z-ul0e",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v1",
+			"clues": "v1"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "ca167a75da7ecf6bf804396307cc99f3069f469b3b903c00112f6ad4613b96a5"
+		},
+		"tiles": {
+			"kind": "pictogram",
+			"promptVersion": "v1",
+			"promptSha256": "cb1cce09dc88145ec47722aab6134f77ee72b6decb534c9f9a7295e80472ee98"
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 15,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 15,
+				"categoryOriginality": 5,
+				"difficultyProgression": 5,
+				"vocabularyAccessibility": 40
+			},
+			"misdirection": {
+				"nearMiss": 0,
+				"falseGroup": 0,
+				"ambiguous": 0,
+				"reinterpretation": 0,
+				"crossGroup": 0
+			},
+			"acceptance": {
+				"minTotal": 80,
+				"minPerDimension": {
+					"linguisticValidity": 70,
+					"solutionUniqueness": 70,
+					"misdirectionQuality": 60,
+					"vocabularyAccessibility": 85
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"expectedMiss": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"audience": "kids"
+	},
+	"summary": {
+		"attemptsUsed": 4,
+		"acceptedAttempt": 4,
+		"finalScore": 92.2,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 24,
+			"outputTokens": 30090,
+			"cacheReadInputTokens": 31975,
+			"cacheCreationInputTokens": 55470
+		},
+		"costUsd": 1.052049,
+		"latencyMs": 263737
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-29T23:19:59.617Z",
+			"finishedAt": "2026-12-29T23:21:06.824Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "79d02be3c92426322744e8df109b2a6ae80f59fcdea3341a14060ab72167b3b1",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 7565,
+					"cacheReadInputTokens": 3862,
+					"cacheCreationInputTokens": 5595
+				},
+				"costUsd": 0.19684,
+				"latencyMs": 67130,
+				"requestId": "80ad1f2f-c41a-414c-ab53-bfdd83cac192",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"🐼",
+					"🎂",
+					"👗",
+					"🎲",
+					"🧣",
+					"🪙",
+					"🦓",
+					"🍕",
+					"🔑",
+					"🐧",
+					"🥐",
+					"🧦",
+					"🦨",
+					"🍪",
+					"🩳",
+					"📎"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Animales blancos y negros",
+						"mechanic": "Animals sharing a visible trait: black and white",
+						"words": [
+							"🐼",
+							"🦓",
+							"🐧",
+							"🦨"
+						],
+						"explanation": "El panda, la cebra, el pingüino y el zorrillo son de color blanco y negro."
+					},
+					{
+						"difficulty": "green",
+						"category": "Se hacen en el horno",
+						"mechanic": "Foods that are baked in an oven",
+						"words": [
+							"🎂",
+							"🍕",
+							"🥐",
+							"🍪"
+						],
+						"explanation": "El pastel, la pizza, el cuernito y la galleta se meten al horno y salen calientitos."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Están hechos de tela",
+						"mechanic": "Things that share a material: cloth",
+						"words": [
+							"👗",
+							"🧣",
+							"🧦",
+							"🩳"
+						],
+						"explanation": "El vestido, la bufanda, los calcetines y el short están hechos de tela."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Caben en tu mano cerrada",
+						"mechanic": "Things that share a size: small enough for a closed hand",
+						"words": [
+							"🎲",
+							"🪙",
+							"🔑",
+							"📎"
+						],
+						"explanation": "El dado, la moneda, la llave y el clip son tan chiquitos que los escondes en tu mano."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Caben en tu mano cerrada",
+						"words": [
+							"🍪"
+						],
+						"type": "ambiguous",
+						"explanation": "Una galleta muy chiquita podría caber en la mano, pero se hace en el horno y ese grupo la necesita para tener cuatro."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.88,
+					"editorialNotes": "Se cambió el mundo de hablar con alguien que está lejos: teléfono y celular son casi lo mismo, y los aparatos ya salieron en otro tablero. En su lugar hay comida que se hace en el horno. Se repiten cuatro dibujos del mes: pingüino, pizza, galleta y llave. La única duda posible es la galleta, que podría parecer del grupo de la mano, pero la solución es única. Conviene revisar que la moneda se reconozca bien en un solo color."
+				},
+				"labels": [
+					{
+						"glyph": "🐼",
+						"label": "panda"
+					},
+					{
+						"glyph": "🎂",
+						"label": "pastel"
+					},
+					{
+						"glyph": "👗",
+						"label": "vestido"
+					},
+					{
+						"glyph": "🎲",
+						"label": "dado"
+					},
+					{
+						"glyph": "🧣",
+						"label": "bufanda"
+					},
+					{
+						"glyph": "🪙",
+						"label": "moneda"
+					},
+					{
+						"glyph": "🦓",
+						"label": "cebra"
+					},
+					{
+						"glyph": "🍕",
+						"label": "pizza"
+					},
+					{
+						"glyph": "🔑",
+						"label": "llave"
+					},
+					{
+						"glyph": "🐧",
+						"label": "pingüino"
+					},
+					{
+						"glyph": "🥐",
+						"label": "cuernito"
+					},
+					{
+						"glyph": "🧦",
+						"label": "calcetines"
+					},
+					{
+						"glyph": "🦨",
+						"label": "zorrillo"
+					},
+					{
+						"glyph": "🍪",
+						"label": "galleta"
+					},
+					{
+						"glyph": "🩳",
+						"label": "short"
+					},
+					{
+						"glyph": "📎",
+						"label": "clip"
+					}
+				]
+			},
+			"validation": {
+				"ok": false,
+				"issues": [
+					{
+						"code": "words-reused",
+						"words": [
+							"🦓",
+							"🐧",
+							"🍕",
+							"🍪",
+							"🔑"
+						],
+						"message": "5 entries were already used in earlier puzzles, and at most 4 may be: \"🦓 cebra\" (#293), \"🐧 pingüino\" (#301, #289, #291), \"🍕 pizza\" (#301), \"🍪 galleta\" (#305, #291), \"🔑 llave\" (#299). Replace at least 1 of them."
+					}
+				]
+			},
+			"boardSeed": null,
+			"board": null,
+			"solver": null,
+			"solverOutput": null,
+			"reconciliation": null,
+			"judge": null,
+			"judgeOutput": null,
+			"score": null,
+			"decision": "rejected-structural",
+			"rejectionReasons": [
+				"[words-reused] 5 entries were already used in earlier puzzles, and at most 4 may be: \"🦓 cebra\" (#293), \"🐧 pingüino\" (#301, #289, #291), \"🍕 pizza\" (#301), \"🍪 galleta\" (#305, #291), \"🔑 llave\" (#299). Replace at least 1 of them."
+			],
+			"feedback": "Your previous puzzle failed deterministic validation and was rejected before any editorial review. Fix every problem below.\n\n- [words-reused] 5 entries were already used in earlier puzzles, and at most 4 may be: \"🦓 cebra\" (#293), \"🐧 pingüino\" (#301, #289, #291), \"🍕 pizza\" (#301), \"🍪 galleta\" (#305, #291), \"🔑 llave\" (#299). Replace at least 1 of them.\n\nReturn the complete revised puzzle (all 16 entries, four groups, misdirections and validation), not a diff.",
+			"usage": {
+				"inputTokens": 2,
+				"outputTokens": 7565,
+				"cacheReadInputTokens": 3862,
+				"cacheCreationInputTokens": 5595
+			},
+			"costUsd": 0.19684,
+			"latencyMs": 67130
+		},
+		{
+			"attempt": 2,
+			"startedAt": "2026-12-29T23:21:06.889Z",
+			"finishedAt": "2026-12-29T23:22:05.041Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "79d02be3c92426322744e8df109b2a6ae80f59fcdea3341a14060ab72167b3b1",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 3,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2632,
+					"cacheReadInputTokens": 3862,
+					"cacheCreationInputTokens": 7509
+				},
+				"costUsd": 0.113492,
+				"latencyMs": 21451,
+				"requestId": "592ee918-216b-412e-bc93-a2b74cdef769",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"🐼",
+					"🎂",
+					"👗",
+					"🎲",
+					"🧣",
+					"🪙",
+					"🦓",
+					"🍕",
+					"💎",
+					"🐧",
+					"🥐",
+					"🧦",
+					"🦨",
+					"🍪",
+					"🩳",
+					"📎"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Animales blancos y negros",
+						"mechanic": "Animals sharing a visible trait: black and white",
+						"words": [
+							"🐼",
+							"🦓",
+							"🐧",
+							"🦨"
+						],
+						"explanation": "El panda, la cebra, el pingüino y el zorrillo son de color blanco y negro."
+					},
+					{
+						"difficulty": "green",
+						"category": "Se hacen en el horno",
+						"mechanic": "Foods that are baked in an oven",
+						"words": [
+							"🎂",
+							"🍕",
+							"🥐",
+							"🍪"
+						],
+						"explanation": "El pastel, la pizza, el cuernito y la galleta se meten al horno y salen calientitos."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Están hechos de tela",
+						"mechanic": "Things that share a material: cloth",
+						"words": [
+							"👗",
+							"🧣",
+							"🧦",
+							"🩳"
+						],
+						"explanation": "El vestido, la bufanda, los calcetines y el short están hechos de tela."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Caben en tu mano cerrada",
+						"mechanic": "Things that share a size: small enough for a closed hand",
+						"words": [
+							"🎲",
+							"🪙",
+							"💎",
+							"📎"
+						],
+						"explanation": "El dado, la moneda, el diamante y el clip son tan chiquitos que los escondes en tu mano."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Caben en tu mano cerrada",
+						"words": [
+							"🍪"
+						],
+						"type": "ambiguous",
+						"explanation": "Una galleta muy chiquita podría caber en la mano, pero se hace en el horno y ese grupo la necesita para tener cuatro."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.88,
+					"editorialNotes": "Se cambió la llave por el diamante, que no ha salido en otros tableros del mes. Ahora se repiten solo cuatro dibujos: cebra, pingüino, pizza y galleta. No se usó el mundo de hablar con alguien que está lejos, porque teléfono y celular son casi lo mismo; en su lugar hay comida que se hace en el horno. La única duda posible es la galleta, que podría parecer del grupo de la mano, pero la solución es única. Conviene revisar que la moneda se reconozca bien en un solo color."
+				},
+				"labels": [
+					{
+						"glyph": "🐼",
+						"label": "panda"
+					},
+					{
+						"glyph": "🎂",
+						"label": "pastel"
+					},
+					{
+						"glyph": "👗",
+						"label": "vestido"
+					},
+					{
+						"glyph": "🎲",
+						"label": "dado"
+					},
+					{
+						"glyph": "🧣",
+						"label": "bufanda"
+					},
+					{
+						"glyph": "🪙",
+						"label": "moneda"
+					},
+					{
+						"glyph": "🦓",
+						"label": "cebra"
+					},
+					{
+						"glyph": "🍕",
+						"label": "pizza"
+					},
+					{
+						"glyph": "💎",
+						"label": "diamante"
+					},
+					{
+						"glyph": "🐧",
+						"label": "pingüino"
+					},
+					{
+						"glyph": "🥐",
+						"label": "cuernito"
+					},
+					{
+						"glyph": "🧦",
+						"label": "calcetines"
+					},
+					{
+						"glyph": "🦨",
+						"label": "zorrillo"
+					},
+					{
+						"glyph": "🍪",
+						"label": "galleta"
+					},
+					{
+						"glyph": "🩳",
+						"label": "short"
+					},
+					{
+						"glyph": "📎",
+						"label": "clip"
+					}
+				]
+			},
+			"validation": {
+				"ok": false,
+				"issues": [
+					{
+						"code": "words-reused",
+						"words": [
+							"🦓",
+							"🐧",
+							"🍕",
+							"🍪",
+							"🎲"
+						],
+						"message": "5 entries were already used in earlier puzzles, and at most 4 may be: \"🦓 cebra\" (#293), \"🐧 pingüino\" (#301, #289, #291), \"🍕 pizza\" (#301), \"🍪 galleta\" (#305, #291), \"🎲 dado\" (#311). Replace at least 1 of them."
+					}
+				]
+			},
+			"boardSeed": "conexiones:317:2",
+			"board": [
+				"👗",
+				"🎲",
+				"🥐",
+				"🧣",
+				"🪙",
+				"🐼",
+				"🎂",
+				"🧦",
+				"🦨",
+				"🩳",
+				"🐧",
+				"📎",
+				"🦓",
+				"🍕",
+				"💎",
+				"🍪"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1786,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 798
+				},
+				"costUsd": 0.042523,
+				"latencyMs": 15022,
+				"requestId": "9decad07-3ab9-4e72-a957-0dfabcebbc6c",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"👗",
+							"🧣",
+							"🧦",
+							"🩳"
+						],
+						"category": "Prendas de vestir",
+						"explanation": "Vestido, bufanda, calcetines y shorts son prendas que se llevan puestas.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🥐",
+							"🎂",
+							"🍕",
+							"🍪"
+						],
+						"category": "Se hornean (productos de masa)",
+						"explanation": "Cuernito, pastel, pizza y galleta se preparan con masa y se cocinan en el horno.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🐼",
+							"🦨",
+							"🐧",
+							"🦓"
+						],
+						"category": "Animales en blanco y negro",
+						"explanation": "Panda, zorrillo, pingüino y cebra tienen pelaje o plumaje blanco y negro.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"🎲",
+							"🪙",
+							"📎",
+							"💎"
+						],
+						"category": "Objetos pequeños (caben en la palma de la mano)",
+						"explanation": "Dado, moneda, clip y diamante son objetos inanimados muy pequeños, fáciles de guardar o perder.",
+						"confidence": 0.7,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.93,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"🎲",
+							"🪙",
+							"💎"
+						],
+						"apparentCategory": "Casino, apuestas o azar",
+						"whyRejected": "El clip no encaja y no hay un cuarto elemento claro; el diamante solo entra como palo de la baraja."
+					},
+					{
+						"words": [
+							"🧦",
+							"🪙",
+							"📎",
+							"🎲"
+						],
+						"apparentCategory": "Cosas que se pierden fácilmente",
+						"whyRejected": "Dejaría al diamante fuera, sin lugar entre las prendas, los horneados ni los animales."
+					},
+					{
+						"words": [
+							"🐼",
+							"🧣",
+							"🪙"
+						],
+						"apparentCategory": "Nombres que terminan en -da (panda, bufanda, moneda)",
+						"whyRejected": "Solo hay tres y se romperían los grupos de animales y prendas."
+					},
+					{
+						"words": [
+							"👗",
+							"🎲"
+						],
+						"apparentCategory": "Nombres que también son participios (vestido, dado)",
+						"whyRejected": "Solo hay dos casos claros."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [
+					{
+						"words": [
+							"🎲",
+							"🪙",
+							"📎",
+							"💎"
+						],
+						"category": "Objetos pequeños",
+						"reason": "No es inválida, pero sí imprecisa: el tamaño es relativo y una galleta o un calcetín también podrían considerarse pequeños. El grupo sale sobre todo por eliminación."
+					}
+				],
+				"notes": "La partición parece única. La regla exacta del grupo de dado, moneda, clip y diamante es lo menos seguro. Algunos nombres varían por región (cuernito/croissant/medialuna, zorrillo/mofeta, pastel/torta, shorts/pantalón corto), pero eso no afecta la solución."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "blue",
+						"category": "Están hechos de tela",
+						"solverCategory": "Prendas de vestir",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Se hacen en el horno",
+						"solverCategory": "Se hornean (productos de masa)",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "yellow",
+						"category": "Animales blancos y negros",
+						"solverCategory": "Animales en blanco y negro",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Caben en tu mano cerrada",
+						"solverCategory": "Objetos pequeños (caben en la palma de la mano)",
+						"solverConfidence": 0.7,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "invalid-category",
+						"difficulty": "purple",
+						"words": [
+							"🎲",
+							"🪙",
+							"📎",
+							"💎"
+						],
+						"reason": "Objetos pequeños: No es inválida, pero sí imprecisa: el tamaño es relativo y una galleta o un calcetín también podrían considerarse pequeños. El grupo sale sobre todo por eliminación."
+					}
+				],
+				"solverConfidence": 0.93,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "264d721de948f1fe5748e91660129df85db68ea5033023bb76cf7d86fc5b336d",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1055,
+					"cacheReadInputTokens": 2311,
+					"cacheCreationInputTokens": 5393
+				},
+				"costUsd": 0.064714,
+				"latencyMs": 10274,
+				"requestId": "27f18d95-e501-4265-b836-171fff2a7112",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"unfamiliarEntries": [],
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 95,
+					"misdirectionQuality": 82,
+					"categoryOriginality": 82,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 90
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups. The animals, baked food and cloth groups are clear at a glance, and the names are ones children in Mexico say: «zorrillo», «cuernito», «pastel», «calcetines», «short». «Caben en tu mano cerrada» is a concrete rule that a child can test with their own hand, so the solver's remark that size is relative does not make it false. The only entry that may seem to fit a second group is 🍪 (a small cookie in the hand), which the brief allows, and the oven group needs it. The blind solver found all four groups and no other complete solution. One optional check: look at 🪙 at 36 pixels in one color, since it is a round shape like 🍪. If it does not read as «moneda», replace it with another small object that has a clear outline, such as 🔑 «llave»."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 82,
+					"categoryOriginality": 82,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 90
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 90.8,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "rejected-structural",
+			"rejectionReasons": [
+				"[words-reused] 5 entries were already used in earlier puzzles, and at most 4 may be: \"🦓 cebra\" (#293), \"🐧 pingüino\" (#301, #289, #291), \"🍕 pizza\" (#301), \"🍪 galleta\" (#305, #291), \"🎲 dado\" (#311). Replace at least 1 of them."
+			],
+			"feedback": "Your previous puzzle failed deterministic validation and was rejected before any editorial review. Fix every problem below.\n\n- [words-reused] 5 entries were already used in earlier puzzles, and at most 4 may be: \"🦓 cebra\" (#293), \"🐧 pingüino\" (#301, #289, #291), \"🍕 pizza\" (#301), \"🍪 galleta\" (#305, #291), \"🎲 dado\" (#311). Replace at least 1 of them.\n\nReturn the complete revised puzzle (all 16 entries, four groups, misdirections and validation), not a diff.",
+			"usage": {
+				"inputTokens": 8,
+				"outputTokens": 6630,
+				"cacheReadInputTokens": 9943,
+				"cacheCreationInputTokens": 14894
+			},
+			"costUsd": 0.253772,
+			"latencyMs": 58046
+		},
+		{
+			"attempt": 3,
+			"startedAt": "2026-12-29T23:22:05.071Z",
+			"finishedAt": "2026-12-29T23:22:56.783Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "79d02be3c92426322744e8df109b2a6ae80f59fcdea3341a14060ab72167b3b1",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 5,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2383,
+					"cacheReadInputTokens": 3862,
+					"cacheCreationInputTokens": 9415
+				},
+				"costUsd": 0.12376,
+				"latencyMs": 19253,
+				"requestId": "68512b11-b4ba-42a6-9575-c94b08f7dfd4",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"🐼",
+					"🎂",
+					"👗",
+					"🦷",
+					"🧣",
+					"🪙",
+					"🦓",
+					"🍕",
+					"💎",
+					"🐧",
+					"🥐",
+					"🧦",
+					"🦨",
+					"🍪",
+					"🩳",
+					"📎"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Animales blancos y negros",
+						"mechanic": "Animals sharing a visible trait: black and white",
+						"words": [
+							"🐼",
+							"🦓",
+							"🐧",
+							"🦨"
+						],
+						"explanation": "El panda, la cebra, el pingüino y el zorrillo son de color blanco y negro."
+					},
+					{
+						"difficulty": "green",
+						"category": "Se hacen en el horno",
+						"mechanic": "Foods that are baked in an oven",
+						"words": [
+							"🎂",
+							"🍕",
+							"🥐",
+							"🍪"
+						],
+						"explanation": "El pastel, la pizza, el cuernito y la galleta se meten al horno y salen calientitos."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Están hechos de tela",
+						"mechanic": "Things that share a material: cloth",
+						"words": [
+							"👗",
+							"🧣",
+							"🧦",
+							"🩳"
+						],
+						"explanation": "El vestido, la bufanda, los calcetines y el short están hechos de tela."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Caben en tu mano cerrada",
+						"mechanic": "Things that share a size: small enough for a closed hand",
+						"words": [
+							"🦷",
+							"🪙",
+							"💎",
+							"📎"
+						],
+						"explanation": "El diente, la moneda, el diamante y el clip son tan chiquitos que los escondes en tu mano."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Caben en tu mano cerrada",
+						"words": [
+							"🍪"
+						],
+						"type": "ambiguous",
+						"explanation": "Una galleta muy chiquita podría caber en la mano, pero se hace en el horno y ese grupo la necesita para tener cuatro."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.88,
+					"editorialNotes": "Se cambió el dado por el diente, que no aparece en la lista de dibujos ya usados. Ahora se repiten solo cuatro dibujos: cebra, pingüino, pizza y galleta. No se usó el mundo de hablar con alguien que está lejos, porque teléfono y celular son casi lo mismo; en su lugar hay comida que se hace en el horno. La única duda posible es la galleta, que podría parecer del grupo de la mano, pero la solución es única. Conviene revisar que la moneda se reconozca bien en un solo color."
+				},
+				"labels": [
+					{
+						"glyph": "🐼",
+						"label": "panda"
+					},
+					{
+						"glyph": "🎂",
+						"label": "pastel"
+					},
+					{
+						"glyph": "👗",
+						"label": "vestido"
+					},
+					{
+						"glyph": "🦷",
+						"label": "diente"
+					},
+					{
+						"glyph": "🧣",
+						"label": "bufanda"
+					},
+					{
+						"glyph": "🪙",
+						"label": "moneda"
+					},
+					{
+						"glyph": "🦓",
+						"label": "cebra"
+					},
+					{
+						"glyph": "🍕",
+						"label": "pizza"
+					},
+					{
+						"glyph": "💎",
+						"label": "diamante"
+					},
+					{
+						"glyph": "🐧",
+						"label": "pingüino"
+					},
+					{
+						"glyph": "🥐",
+						"label": "cuernito"
+					},
+					{
+						"glyph": "🧦",
+						"label": "calcetines"
+					},
+					{
+						"glyph": "🦨",
+						"label": "zorrillo"
+					},
+					{
+						"glyph": "🍪",
+						"label": "galleta"
+					},
+					{
+						"glyph": "🩳",
+						"label": "short"
+					},
+					{
+						"glyph": "📎",
+						"label": "clip"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:317:3",
+			"board": [
+				"🍪",
+				"🐼",
+				"🦷",
+				"🥐",
+				"🐧",
+				"💎",
+				"🦨",
+				"🧦",
+				"👗",
+				"🍕",
+				"🧣",
+				"🪙",
+				"🎂",
+				"🩳",
+				"🦓",
+				"📎"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2012,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 798
+				},
+				"costUsd": 0.047043,
+				"latencyMs": 18404,
+				"requestId": "01771a38-f0c3-4284-a8b6-af54a952bd72",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🐼",
+							"🐧",
+							"🦨",
+							"🦓"
+						],
+						"category": "Animales de color blanco y negro",
+						"explanation": "Panda, pingüino, zorrillo y cebra se caracterizan por su pelaje o plumaje blanco y negro.",
+						"confidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🧦",
+							"👗",
+							"🧣",
+							"🩳"
+						],
+						"category": "Prendas de vestir",
+						"explanation": "Calcetines, vestido, bufanda y shorts son prendas de ropa.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🍪",
+							"🥐",
+							"🍕",
+							"🎂"
+						],
+						"category": "Alimentos de masa horneada",
+						"explanation": "Galleta, cuernito (croissant), pizza y pastel se preparan con masa y se hornean.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🦷",
+							"💎",
+							"🪙",
+							"📎"
+						],
+						"category": "Objetos pequeños y duros (fáciles de perder)",
+						"explanation": "Diente, diamante, moneda y clip son cosas pequeñas y duras que caben en la palma de la mano. El grupo sale por eliminación; la regla exacta es incierta.",
+						"confidence": 0.5,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.88,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"🧦",
+							"🦷",
+							"🪙",
+							"📎"
+						],
+						"apparentCategory": "Cosas que se pierden con facilidad",
+						"whyRejected": "El calcetín hace falta en las prendas, que solo tienen cuatro candidatos, y el diamante quedaría sin grupo."
+					},
+					{
+						"words": [
+							"🦷",
+							"🪙",
+							"💎"
+						],
+						"apparentCategory": "Cosas de valor o que pueden ser de oro / ratón de los dientes",
+						"whyRejected": "El clip no encaja y no hay una cuarta entrada clara."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [
+					{
+						"words": [
+							"🥐",
+							"🦨",
+							"🎂",
+							"🩳"
+						],
+						"reason": "Sus nombres varían por región (cuernito/croissant/medialuna, zorrillo/mofeta, pastel/torta, short/pantalón corto). No afecta a los grupos si se basan en la imagen."
+					}
+				],
+				"invalidCategories": [
+					{
+						"words": [
+							"🦷",
+							"💎",
+							"🪙",
+							"📎"
+						],
+						"category": "Objetos pequeños y duros",
+						"reason": "No encontré una regla precisa que una estas cuatro entradas; el vínculo por tamaño es vago y parece un grupo residual."
+					}
+				],
+				"notes": "Tres grupos son muy claros y tienen exactamente cuatro candidatos cada uno. La partición es casi segura, pero la categoría del cuarto grupo es una conjetura."
+			},
+			"reconciliation": {
+				"status": "linguistically-invalid",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Animales blancos y negros",
+						"solverCategory": "Animales de color blanco y negro",
+						"solverConfidence": 0.97,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Están hechos de tela",
+						"solverCategory": "Prendas de vestir",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Se hacen en el horno",
+						"solverCategory": "Alimentos de masa horneada",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Caben en tu mano cerrada",
+						"solverCategory": "Objetos pequeños y duros (fáciles de perder)",
+						"solverConfidence": 0.5,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [
+					{
+						"kind": "invalid-category",
+						"difficulty": "purple",
+						"words": [
+							"🦷",
+							"💎",
+							"🪙",
+							"📎"
+						],
+						"reason": "Objetos pequeños y duros: No encontré una regla precisa que una estas cuatro entradas; el vínculo por tamaño es vago y parece un grupo residual."
+					},
+					{
+						"kind": "unnatural-expression",
+						"difficulty": "green",
+						"words": [
+							"🥐",
+							"🦨",
+							"🎂",
+							"🩳"
+						],
+						"reason": "Sus nombres varían por región (cuernito/croissant/medialuna, zorrillo/mofeta, pastel/torta, short/pantalón corto). No afecta a los grupos si se basan en la imagen."
+					}
+				],
+				"solverConfidence": 0.88,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "264d721de948f1fe5748e91660129df85db68ea5033023bb76cf7d86fc5b336d",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1476,
+					"cacheReadInputTokens": 2311,
+					"cacheCreationInputTokens": 5429
+				},
+				"costUsd": 0.073422,
+				"latencyMs": 13966,
+				"requestId": "3d7f6277-4f2b-4708-b72e-3dde2016f47f",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"unfamiliarEntries": [],
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [
+					{
+						"difficulty": "purple",
+						"reason": "The rule is true of the four things, but it breaks the brief: a child who finds the other three groups could not name this one. All pictures are drawn the same size, so smallness cannot be seen, and 🦷, 🪙, 💎, 📎 look like leftovers. The rule also fits 🍪 and a child's 🧦, which can be hidden in a hand. The blind solver only reached it by elimination, with 0.5 confidence."
+					}
+				],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 88,
+					"solutionUniqueness": 92,
+					"misdirectionQuality": 74,
+					"categoryOriginality": 78,
+					"difficultyProgression": 66,
+					"vocabularyAccessibility": 90
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue"
+				],
+				"feedback": "Keep yellow, green and blue: the pictures are familiar, and each group has exactly four clear candidates. In blue, a plainer title such as «Ropa» or «Cosas que te pones» would match what children see first; «Están hechos de tela» is acceptable.\n\nReplace purple, «Caben en tu mano cerrada». Children know all four words, but size does not show in pictures that are all drawn equally big, so 🦷, 🪙, 💎 and 📎 look like leftovers. 🍪 and 🧦 can also be hidden in a hand. The solver placed the four only by elimination and called the rule uncertain.\n\nChoose a group a child can name just by looking, from a world far from animals, baked food and clothes. Examples: «Cosas que vuelan» without animals (avión, helicóptero, cohete, globo), «Cosas del cielo» (sol, luna, estrella, nube) or «Tienen ruedas» (bicicleta, tren, camión, patineta). Check the new pictures against the list of those already used.\n\nIf you use 🪙 again, check it at 36 pixels in one color: it may look like a plain circle, a button or a medal."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 88,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 74,
+					"categoryOriginality": 78,
+					"difficultyProgression": 66,
+					"vocabularyAccessibility": 90
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 87.5,
+				"hardRejects": [
+					{
+						"code": "invalid-category",
+						"detail": "purple: The rule is true of the four things, but it breaks the brief: a child who finds the other three groups could not name this one. All pictures are drawn the same size, so smallness cannot be seen, and 🦷, 🪙, 💎, 📎 look like leftovers. The rule also fits 🍪 and a child's 🧦, which can be hidden in a hand. The blind solver only reached it by elimination, with 0.5 confidence."
+					}
+				],
+				"belowThreshold": [],
+				"accepted": false
+			},
+			"decision": "rejected-hard",
+			"rejectionReasons": [
+				"[invalid-category] purple: The rule is true of the four things, but it breaks the brief: a child who finds the other three groups could not name this one. All pictures are drawn the same size, so smallness cannot be seen, and 🦷, 🪙, 💎, 📎 look like leftovers. The rule also fits 🍪 and a child's 🧦, which can be hidden in a hand. The blind solver only reached it by elimination, with 0.5 confidence."
+			],
+			"feedback": "Your previous puzzle was rejected by the editorial pipeline. Revise it according to the findings below.\n\n## Blind solver (saw only the 16 words, nothing else)\nOutcome: linguistically-invalid; solver confidence 0.88.\nMatched intended groups: yellow, blue, green, purple.\n\n## Linguistic flags from the solver\n- invalid-category in \"Caben en tu mano cerrada\" (purple): 🦷, 💎, 🪙, 📎 — Objetos pequeños y duros: No encontré una regla precisa que una estas cuatro entradas; el vínculo por tamaño es vago y parece un grupo residual.\n- unnatural-expression in \"Se hacen en el horno\" (green): 🥐, 🦨, 🎂, 🩳 — Sus nombres varían por región (cuernito/croissant/medialuna, zorrillo/mofeta, pastel/torta, short/pantalón corto). No afecta a los grupos si se basan en la imagen.\n\n## Editorial judge\n- Invalid category \"Caben en tu mano cerrada\" (purple): The rule is true of the four things, but it breaks the brief: a child who finds the other three groups could not name this one. All pictures are drawn the same size, so smallness cannot be seen, and 🦷, 🪙, 💎, 📎 look like leftovers. The rule also fits 🍪 and a child's 🧦, which can be hidden in a hand. The blind solver only reached it by elimination, with 0.5 confidence.\nKeep yellow, green and blue: the pictures are familiar, and each group has exactly four clear candidates. In blue, a plainer title such as «Ropa» or «Cosas que te pones» would match what children see first; «Están hechos de tela» is acceptable.\n\nReplace purple, «Caben en tu mano cerrada». Children know all four words, but size does not show in pictures that are all drawn equally big, so 🦷, 🪙, 💎 and 📎 look like leftovers. 🍪 and 🧦 can also be hidden in a hand. The solver placed the four only by elimination and called the rule uncertain.\n\nChoose a group a child can name just by looking, from a world far from animals, baked food and clothes. Examples: «Cosas que vuelan» without animals (avión, helicóptero, cohete, globo), «Cosas del cielo» (sol, luna, estrella, nube) or «Tienen ruedas» (bicicleta, tren, camión, patineta). Check the new pictures against the list of those already used.\n\nIf you use 🪙 again, check it at 36 pixels in one color: it may look like a plain circle, a button or a medal.\n\n## Editorial scores (0-100)\n- linguisticValidity: 88\n- solutionUniqueness: 100\n- misdirectionQuality: 74\n- categoryOriginality: 78\n- difficultyProgression: 66\n- vocabularyAccessibility: 90\nTotal: 87.5 (minimum 80).\n- HARD REJECT [invalid-category]: purple: The rule is true of the four things, but it breaks the brief: a child who finds the other three groups could not name this one. All pictures are drawn the same size, so smallness cannot be seen, and 🦷, 🪙, 💎, 📎 look like leftovers. The rule also fits 🍪 and a child's 🧦, which can be hidden in a hand. The blind solver only reached it by elimination, with 0.5 confidence.\n\n## Instructions\nKeep these groups (they worked): \"Animales blancos y negros\" (yellow), \"Se hacen en el horno\" (green), \"Están hechos de tela\" (blue).\nRework or replace: \"Caben en tu mano cerrada\" (purple).\nKeep the decoy minimums for this tier (none; at most one entry may seem to fit a second group) and re-run your adversarial self-check for alternative complete solutions.\nReturn the complete revised puzzle (all 16 entries, four groups, misdirections and validation), not a diff.",
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 5871,
+				"cacheReadInputTokens": 8227,
+				"cacheCreationInputTokens": 15642
+			},
+			"costUsd": 0.244225,
+			"latencyMs": 51623
+		},
+		{
+			"attempt": 4,
+			"startedAt": "2026-12-29T23:22:56.834Z",
+			"finishedAt": "2026-12-29T23:24:12.824Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "79d02be3c92426322744e8df109b2a6ae80f59fcdea3341a14060ab72167b3b1",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 7,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 6611,
+					"cacheReadInputTokens": 3862,
+					"cacheCreationInputTokens": 12089
+				},
+				"costUsd": 0.229712,
+				"latencyMs": 55518,
+				"requestId": "c1ef420e-2727-4a97-85ab-f3ec721701f3",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"🐼",
+					"🎂",
+					"👗",
+					"🚂",
+					"🧣",
+					"🌋",
+					"🦓",
+					"🍕",
+					"🚀",
+					"🐧",
+					"🥐",
+					"🧦",
+					"🦨",
+					"🍪",
+					"🩳",
+					"🔥"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Animales blancos y negros",
+						"mechanic": "Animals sharing a visible trait: black and white",
+						"words": [
+							"🐼",
+							"🦓",
+							"🐧",
+							"🦨"
+						],
+						"explanation": "El panda, la cebra, el pingüino y el zorrillo son de color blanco y negro."
+					},
+					{
+						"difficulty": "green",
+						"category": "Se hacen en el horno",
+						"mechanic": "Foods that are baked in an oven",
+						"words": [
+							"🎂",
+							"🍕",
+							"🥐",
+							"🍪"
+						],
+						"explanation": "El pastel, la pizza, el cuernito y la galleta se hacen en el horno."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Están hechos de tela",
+						"mechanic": "Things that share a material: cloth",
+						"words": [
+							"👗",
+							"🧣",
+							"🧦",
+							"🩳"
+						],
+						"explanation": "El vestido, la bufanda, los calcetines y el short están hechos de tela."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Sacan humo",
+						"mechanic": "Things that share a visible action: they give off smoke",
+						"words": [
+							"🚂",
+							"🌋",
+							"🚀",
+							"🔥"
+						],
+						"explanation": "El tren, el volcán, el cohete y el fuego sacan mucho humo."
+					}
+				],
+				"misdirections": [
+					{
+						"apparentCategory": "Sacan humo",
+						"words": [
+							"🎂"
+						],
+						"type": "ambiguous",
+						"explanation": "Las velas del pastel sacan un poquito de humo cuando las soplas, pero el pastel se hace en el horno y ese grupo lo necesita para tener cuatro."
+					}
+				],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.9,
+					"editorialNotes": "Se conservan los grupos amarillo, verde y azul. El grupo morado «Caben en tu mano cerrada» se reemplazó por «Sacan humo»: tren, volcán, cohete y fuego, cuatro cosas muy distintas que se reconocen por su contorno. No se usaron los ejemplos del cielo, de cosas que vuelan ni de ruedas porque repiten categorías o ideas ya rechazadas. Los cuatro dibujos nuevos no están en la lista de usados; se repiten solo cuatro en el tablero: cebra, pingüino, pizza y galleta. La única duda posible es el pastel, por el humo de sus velas, pero el grupo del horno lo necesita y la solución es única. Se quitó «calientitos» de la explicación del horno para no sugerir humo o vapor."
+				},
+				"labels": [
+					{
+						"glyph": "🐼",
+						"label": "panda"
+					},
+					{
+						"glyph": "🎂",
+						"label": "pastel"
+					},
+					{
+						"glyph": "👗",
+						"label": "vestido"
+					},
+					{
+						"glyph": "🚂",
+						"label": "tren"
+					},
+					{
+						"glyph": "🧣",
+						"label": "bufanda"
+					},
+					{
+						"glyph": "🌋",
+						"label": "volcán"
+					},
+					{
+						"glyph": "🦓",
+						"label": "cebra"
+					},
+					{
+						"glyph": "🍕",
+						"label": "pizza"
+					},
+					{
+						"glyph": "🚀",
+						"label": "cohete"
+					},
+					{
+						"glyph": "🐧",
+						"label": "pingüino"
+					},
+					{
+						"glyph": "🥐",
+						"label": "cuernito"
+					},
+					{
+						"glyph": "🧦",
+						"label": "calcetines"
+					},
+					{
+						"glyph": "🦨",
+						"label": "zorrillo"
+					},
+					{
+						"glyph": "🍪",
+						"label": "galleta"
+					},
+					{
+						"glyph": "🩳",
+						"label": "short"
+					},
+					{
+						"glyph": "🔥",
+						"label": "fuego"
+					}
+				]
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:317:4",
+			"board": [
+				"🐼",
+				"🩳",
+				"🧣",
+				"🦨",
+				"🐧",
+				"🚂",
+				"🚀",
+				"🎂",
+				"🧦",
+				"🍕",
+				"👗",
+				"🌋",
+				"🍪",
+				"🦓",
+				"🥐",
+				"🔥"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1476,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 800
+				},
+				"costUsd": 0.036339,
+				"latencyMs": 11260,
+				"requestId": "53d768e7-e746-48c2-b6e2-b8ee51303501",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"🐼",
+							"🦨",
+							"🐧",
+							"🦓"
+						],
+						"category": "Animales en blanco y negro",
+						"explanation": "Panda, zorrillo, pingüino y cebra tienen pelaje o plumaje blanco y negro.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"🩳",
+							"🧣",
+							"🧦",
+							"👗"
+						],
+						"category": "Prendas de vestir",
+						"explanation": "Shorts, bufanda, calcetines y vestido son ropa.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"🎂",
+							"🍕",
+							"🍪",
+							"🥐"
+						],
+						"category": "Cosas que se hornean",
+						"explanation": "Pastel, pizza, galleta y cuernito (croissant) se preparan en el horno.",
+						"confidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"🚂",
+							"🚀",
+							"🌋",
+							"🔥"
+						],
+						"category": "Cosas que echan humo",
+						"explanation": "La locomotora, el cohete, el volcán y el fuego despiden humo.",
+						"confidence": 0.95,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.96,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"🎂",
+							"🔥",
+							"🌋",
+							"🚀"
+						],
+						"apparentCategory": "Cosas con fuego o llamas",
+						"whyRejected": "El pastel tiene velas encendidas, pero se necesita para completar los horneados, y la locomotora quedaría sin grupo."
+					},
+					{
+						"words": [
+							"🐧",
+							"🎂",
+							"🍪"
+						],
+						"apparentCategory": "Pastelitos y postres (Pingüinos de Marinela)",
+						"whyRejected": "Solo reúne tres entradas claras, y el pingüino es necesario entre los animales en blanco y negro."
+					},
+					{
+						"words": [
+							"🐧",
+							"🧣",
+							"🧦"
+						],
+						"apparentCategory": "Frío o invierno",
+						"whyRejected": "No hay una cuarta entrada clara; la bufanda y los calcetines son ropa."
+					},
+					{
+						"words": [
+							"🐼",
+							"🧣"
+						],
+						"apparentCategory": "Nombres que terminan en «-anda» (panda, bufanda)",
+						"whyRejected": "Solo dos entradas cumplen la regla."
+					},
+					{
+						"words": [
+							"🚂",
+							"🚀"
+						],
+						"apparentCategory": "Medios de transporte",
+						"whyRejected": "Solo hay dos vehículos en el tablero."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Partición limpia y aparentemente única. Algunos nombres varían según la región (zorrillo/mofeta, pastel/torta, cuernito/croissant/medialuna, calcetines/medias), pero ningún grupo depende del nombre exacto. El grupo de horneados también podría titularse simplemente «Comida», y el del humo, «Fuego o calor», sin cambiar las entradas."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Animales blancos y negros",
+						"solverCategory": "Animales en blanco y negro",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Están hechos de tela",
+						"solverCategory": "Prendas de vestir",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Se hacen en el horno",
+						"solverCategory": "Cosas que se hornean",
+						"solverConfidence": 0.96,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Sacan humo",
+						"solverCategory": "Cosas que echan humo",
+						"solverConfidence": 0.95,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.96,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "264d721de948f1fe5748e91660129df85db68ea5033023bb76cf7d86fc5b336d",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 962,
+					"cacheReadInputTokens": 2311,
+					"cacheCreationInputTokens": 5270
+				},
+				"costUsd": 0.06187,
+				"latencyMs": 9159,
+				"requestId": "ac975b2f-552f-4d53-89b0-f9645471a510",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"unfamiliarEntries": [],
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 96,
+					"misdirectionQuality": 88,
+					"categoryOriginality": 84,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 91
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups. The worlds stay apart, the rules are simple and children in Mexico say all 16 names. The only small overlap is 🎂 (candle smoke), which is within the limit of one, and the oven group clearly needs it. «Sacan humo» is a good purple: four different things, one visible action. Two optional improvements, neither blocking: (1) «Están hechos de tela» would be plainer as «Ropa» or «Te los pones», since a child may say that a «bufanda» is made of «estambre». (2) 🦨 «zorrillo» is the picture that most needs a check at 36 pixels, because its big tail could suggest a squirrel; the stripe and the black and white group should make it clear."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 93,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 88,
+					"categoryOriginality": 84,
+					"difficultyProgression": 88,
+					"vocabularyAccessibility": 91
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 92.2,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 9049,
+				"cacheReadInputTokens": 8227,
+				"cacheCreationInputTokens": 18159
+			},
+			"costUsd": 0.327921,
+			"latencyMs": 75937
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v1",
+					"promptSha256": "cde04c303c648b51fc04860e10970274e6e4e215e3e822cd5d5def89176e20f5",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 975,
+						"cacheReadInputTokens": 1716,
+						"cacheCreationInputTokens": 1180
+					},
+					"costUsd": 0.029291,
+					"latencyMs": 11001,
+					"requestId": "6e525ed2-f9da-424d-a203-c1bb9b7191fa",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "¿A quiénes podrías saludar en el zoológico?"
+					},
+					{
+						"difficulty": "green",
+						"clue": "¡Qué rico huelen cuando están recién hechos!"
+					},
+					{
+						"difficulty": "blue",
+						"clue": "Cuando se ensucian, van a la lavadora."
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Desde lejos, parece que hacen nubes."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 975,
+			"cacheReadInputTokens": 1716,
+			"cacheCreationInputTokens": 1180
+		},
+		"costUsd": 0.029291,
+		"latencyMs": 11001
+	}
+}

@@ -1,0 +1,492 @@
+{
+	"id": 296,
+	"createdAt": "2026-12-29T23:08:23.641Z",
+	"runId": "2026-12-29T23-07-44Z-jup2",
+	"pipelineVersion": "1.0.0",
+	"config": {
+		"provider": "claude-code",
+		"models": {
+			"architect": "claude-opus-5-6",
+			"solver": "claude-opus-5-6",
+			"judge": "claude-opus-5-6",
+			"clues": "claude-opus-5-6"
+		},
+		"promptVersions": {
+			"architect": "v1",
+			"solver": "v1",
+			"judge": "v1",
+			"clues": "v1"
+		},
+		"effort": {
+			"architect": "high",
+			"solver": "high",
+			"judge": "medium",
+			"clues": "high"
+		},
+		"judgeMode": "always",
+		"maxAttempts": 3,
+		"difficulty": {
+			"tier": "easy",
+			"promptVersion": "v1",
+			"promptSha256": "ca167a75da7ecf6bf804396307cc99f3069f469b3b903c00112f6ad4613b96a5"
+		},
+		"tiles": {
+			"kind": "text",
+			"promptVersion": null,
+			"promptSha256": null
+		},
+		"subject": null,
+		"scoring": {
+			"weights": {
+				"linguisticValidity": 15,
+				"solutionUniqueness": 20,
+				"misdirectionQuality": 15,
+				"categoryOriginality": 5,
+				"difficultyProgression": 5,
+				"vocabularyAccessibility": 40
+			},
+			"misdirection": {
+				"nearMiss": 0,
+				"falseGroup": 0,
+				"ambiguous": 0,
+				"reinterpretation": 0,
+				"crossGroup": 0
+			},
+			"acceptance": {
+				"minTotal": 80,
+				"minPerDimension": {
+					"linguisticValidity": 70,
+					"solutionUniqueness": 70,
+					"misdirectionQuality": 60,
+					"vocabularyAccessibility": 85
+				}
+			},
+			"hardReject": {
+				"alternativeCompleteSolution": true,
+				"invalidCategory": true,
+				"inconsistentTransformation": true,
+				"expectedMiss": true,
+				"trustSolverFlagsWithoutJudge": true
+			}
+		},
+		"shuffleSeedSalt": "conexiones",
+		"audience": "kids"
+	},
+	"summary": {
+		"attemptsUsed": 1,
+		"acceptedAttempt": 1,
+		"finalScore": 94.9,
+		"reconciliationStatus": "exact",
+		"judgeInvoked": true,
+		"usage": {
+			"inputTokens": 8,
+			"outputTokens": 4544,
+			"cacheReadInputTokens": 9145,
+			"cacheCreationInputTokens": 10226
+		},
+		"costUsd": 0.174549,
+		"latencyMs": 38625
+	},
+	"attempts": [
+		{
+			"attempt": 1,
+			"startedAt": "2026-12-29T23:07:44.954Z",
+			"finishedAt": "2026-12-29T23:08:17.877Z",
+			"architect": {
+				"role": "architect",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "79d02be3c92426322744e8df109b2a6ae80f59fcdea3341a14060ab72167b3b1",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 2060,
+					"cacheReadInputTokens": 3064,
+					"cacheCreationInputTokens": 4864
+				},
+				"costUsd": 0.080733,
+				"latencyMs": 16433,
+				"requestId": "2067ca15-b068-442e-8246-76385a079140",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"candidate": {
+				"language": "es-MX",
+				"difficulty": "easy",
+				"words": [
+					"Búho",
+					"Enero",
+					"Limón",
+					"Techo",
+					"Jamaica",
+					"Piso",
+					"Mapache",
+					"Abril",
+					"Pared",
+					"Horchata",
+					"Diciembre",
+					"Grillo",
+					"Mayo",
+					"Murciélago",
+					"Puerta",
+					"Tamarindo"
+				],
+				"groups": [
+					{
+						"difficulty": "yellow",
+						"category": "Meses del año",
+						"mechanic": "Members of a familiar set: months",
+						"words": [
+							"Enero",
+							"Abril",
+							"Mayo",
+							"Diciembre"
+						],
+						"explanation": "Son meses del año, ¡y en uno de ellos puede estar tu cumpleaños!"
+					},
+					{
+						"difficulty": "green",
+						"category": "Partes de una casa",
+						"mechanic": "Parts of a whole: a house",
+						"words": [
+							"Techo",
+							"Pared",
+							"Piso",
+							"Puerta"
+						],
+						"explanation": "Con estas partes se arma una casa, desde abajo hasta arriba."
+					},
+					{
+						"difficulty": "blue",
+						"category": "Sabores de agua fresca",
+						"mechanic": "Flavors of one familiar drink",
+						"words": [
+							"Jamaica",
+							"Horchata",
+							"Limón",
+							"Tamarindo"
+						],
+						"explanation": "De todos estos sabores hay agua fresca."
+					},
+					{
+						"difficulty": "purple",
+						"category": "Animales que salen de noche",
+						"mechanic": "Animals sharing a habit: active at night",
+						"words": [
+							"Búho",
+							"Murciélago",
+							"Mapache",
+							"Grillo"
+						],
+						"explanation": "Estos animales salen cuando ya está oscuro y tú te vas a dormir."
+					}
+				],
+				"misdirections": [],
+				"validation": {
+					"uniqueWords": 16,
+					"alternativeCompleteSolutionsFound": 0,
+					"confidence": 0.95,
+					"editorialNotes": "Cuatro mundos bien separados: meses, casa, aguas frescas y animales de la noche. Ninguna palabra cabe en otro grupo y no hay pistas falsas. Solo se repite una palabra de juegos anteriores: Puerta. En las aguas frescas se eligieron Jamaica, Horchata y Tamarindo para que el grupo no parezca una lista de frutas."
+				}
+			},
+			"validation": {
+				"ok": true,
+				"issues": []
+			},
+			"boardSeed": "conexiones:294:1",
+			"board": [
+				"Grillo",
+				"Limón",
+				"Abril",
+				"Tamarindo",
+				"Puerta",
+				"Murciélago",
+				"Jamaica",
+				"Mayo",
+				"Mapache",
+				"Horchata",
+				"Pared",
+				"Techo",
+				"Enero",
+				"Piso",
+				"Diciembre",
+				"Búho"
+			],
+			"solver": {
+				"role": "solver",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "dddf7dbcbfba2b5c044f39888602740d2e52752c2cd7e72bf94c614f2449aba4",
+				"effort": "high",
+				"maxTokens": 16000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 1230,
+					"cacheReadInputTokens": 2054,
+					"cacheCreationInputTokens": 777
+				},
+				"costUsd": 0.031235,
+				"latencyMs": 10146,
+				"requestId": "17d1b045-a2a2-4fc1-aa09-5eeca2b07d45",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"solverOutput": {
+				"solution": [
+					{
+						"words": [
+							"ABRIL",
+							"MAYO",
+							"ENERO",
+							"DICIEMBRE"
+						],
+						"category": "Meses del año",
+						"explanation": "Los cuatro son meses del calendario y no hay ningún otro mes en el tablero.",
+						"confidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"words": [
+							"PUERTA",
+							"PARED",
+							"TECHO",
+							"PISO"
+						],
+						"category": "Partes de una habitación o casa",
+						"explanation": "Los cuatro son elementos arquitectónicos básicos de un cuarto o una casa.",
+						"confidence": 0.99,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"words": [
+							"LIMÓN",
+							"TAMARINDO",
+							"JAMAICA",
+							"HORCHATA"
+						],
+						"category": "Sabores de aguas frescas",
+						"explanation": "Los cuatro son sabores clásicos de aguas frescas en México.",
+						"confidence": 0.99,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"words": [
+							"GRILLO",
+							"MURCIÉLAGO",
+							"MAPACHE",
+							"BÚHO"
+						],
+						"category": "Animales nocturnos",
+						"explanation": "Los cuatro son animales conocidos por estar activos de noche.",
+						"confidence": 0.98,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"complete": true,
+				"overallConfidence": 0.98,
+				"alternativeCompleteSolutions": [],
+				"redHerrings": [
+					{
+						"words": [
+							"JAMAICA",
+							"LIMÓN",
+							"MAYO"
+						],
+						"apparentCategory": "Lugares geográficos (Jamaica, Puerto Limón en Costa Rica, río Mayo en Sonora)",
+						"whyRejected": "No hay un cuarto elemento claro, y Jamaica y Limón hacen falta en aguas frescas, igual que Mayo en los meses."
+					},
+					{
+						"words": [
+							"LIMÓN",
+							"TAMARINDO",
+							"JAMAICA"
+						],
+						"apparentCategory": "Frutas o plantas",
+						"whyRejected": "La jamaica es una flor y la horchata no es una planta; la regla que cubre a las cuatro entradas es la de aguas frescas."
+					}
+				],
+				"obscureWords": [],
+				"unnaturalExpressions": [],
+				"invalidCategories": [],
+				"notes": "Tablero muy directo: cuatro categorías semánticas sin cruces reales entre grupos. La asignación de dificultad es poco segura porque todos los grupos son accesibles. Aguas frescas es la categoría más mexicana, pero resulta comprensible en gran parte de Latinoamérica."
+			},
+			"reconciliation": {
+				"status": "exact",
+				"matchedGroups": [
+					{
+						"difficulty": "yellow",
+						"category": "Meses del año",
+						"solverCategory": "Meses del año",
+						"solverConfidence": 0.99,
+						"estimatedDifficulty": "yellow"
+					},
+					{
+						"difficulty": "green",
+						"category": "Partes de una casa",
+						"solverCategory": "Partes de una habitación o casa",
+						"solverConfidence": 0.99,
+						"estimatedDifficulty": "green"
+					},
+					{
+						"difficulty": "blue",
+						"category": "Sabores de agua fresca",
+						"solverCategory": "Sabores de aguas frescas",
+						"solverConfidence": 0.99,
+						"estimatedDifficulty": "blue"
+					},
+					{
+						"difficulty": "purple",
+						"category": "Animales que salen de noche",
+						"solverCategory": "Animales nocturnos",
+						"solverConfidence": 0.98,
+						"estimatedDifficulty": "purple"
+					}
+				],
+				"missedGroups": [],
+				"solverSolutionComplete": true,
+				"solverSolutionIsIntended": true,
+				"alternativeSolutions": [],
+				"discardedAlternatives": 0,
+				"linguisticFlags": [],
+				"solverConfidence": 0.98,
+				"expectedMisses": [],
+				"warnings": []
+			},
+			"judge": {
+				"role": "judge",
+				"requestedModel": "claude-opus-5-6",
+				"promptVersion": "v1",
+				"promptSha256": "264d721de948f1fe5748e91660129df85db68ea5033023bb76cf7d86fc5b336d",
+				"effort": "medium",
+				"maxTokens": 8000,
+				"messageCount": 1,
+				"servedModel": "claude-opus-5-6",
+				"usage": {
+					"inputTokens": 2,
+					"outputTokens": 694,
+					"cacheReadInputTokens": 2311,
+					"cacheCreationInputTokens": 3574
+				},
+				"costUsd": 0.042942,
+				"latencyMs": 6284,
+				"requestId": "0cce423e-2b3f-4ef7-9c0b-f2f432f8fcea",
+				"stopReason": "tool_use",
+				"error": null
+			},
+			"judgeOutput": {
+				"unfamiliarEntries": [],
+				"alternativeSolutionConfirmed": false,
+				"confirmedAlternativeSolutions": [],
+				"invalidCategories": [],
+				"inconsistentTransformations": [],
+				"scores": {
+					"linguisticValidity": 96,
+					"solutionUniqueness": 99,
+					"misdirectionQuality": 97,
+					"categoryOriginality": 84,
+					"difficultyProgression": 91,
+					"vocabularyAccessibility": 93
+				},
+				"keepGroups": [
+					"yellow",
+					"green",
+					"blue",
+					"purple"
+				],
+				"feedback": "Keep all four groups. The worlds stay apart, each title gives one plain rule, and no entry fits a second group. \"Sabores de agua fresca\" is the best group: \"Jamaica\", \"Horchata\", \"Limón\" and \"Tamarindo\" are everyday words at Mexican family tables. \"Meses del año\" and \"Partes de una casa\" are plain and immediate. In \"Animales que salen de noche\", \"Mapache\" is the least everyday animal, but children in Mexico know it by name, and \"Búho\", \"Murciélago\" and \"Grillo\" make the rule clear. No replacements needed."
+			},
+			"score": {
+				"dimensions": {
+					"linguisticValidity": 96,
+					"solutionUniqueness": 100,
+					"misdirectionQuality": 97,
+					"categoryOriginality": 84,
+					"difficultyProgression": 91,
+					"vocabularyAccessibility": 93
+				},
+				"sources": {
+					"linguisticValidity": "judge",
+					"solutionUniqueness": "heuristic",
+					"misdirectionQuality": "judge",
+					"categoryOriginality": "judge",
+					"difficultyProgression": "judge",
+					"vocabularyAccessibility": "judge"
+				},
+				"total": 94.9,
+				"hardRejects": [],
+				"belowThreshold": [],
+				"accepted": true
+			},
+			"decision": "accepted",
+			"rejectionReasons": [],
+			"feedback": null,
+			"usage": {
+				"inputTokens": 6,
+				"outputTokens": 3984,
+				"cacheReadInputTokens": 7429,
+				"cacheCreationInputTokens": 9215
+			},
+			"costUsd": 0.15491,
+			"latencyMs": 32863
+		}
+	],
+	"clues": {
+		"rounds": [
+			{
+				"call": {
+					"role": "clues",
+					"requestedModel": "claude-opus-5-6",
+					"promptVersion": "v1",
+					"promptSha256": "cde04c303c648b51fc04860e10970274e6e4e215e3e822cd5d5def89176e20f5",
+					"effort": "high",
+					"maxTokens": 8000,
+					"messageCount": 1,
+					"servedModel": "claude-opus-5-6",
+					"usage": {
+						"inputTokens": 2,
+						"outputTokens": 560,
+						"cacheReadInputTokens": 1716,
+						"cacheCreationInputTokens": 1011
+					},
+					"costUsd": 0.019639,
+					"latencyMs": 5762,
+					"requestId": "1fc42e63-6be2-409b-a594-c406ba564f4c",
+					"stopReason": "tool_use",
+					"error": null
+				},
+				"clues": [
+					{
+						"difficulty": "yellow",
+						"clue": "Los encuentras en el calendario."
+					},
+					{
+						"difficulty": "green",
+						"clue": "Mira arriba, abajo y a los lados de tu cuarto."
+					},
+					{
+						"difficulty": "blue",
+						"clue": "¿Qué pides de tomar cuando hace mucho calor?"
+					},
+					{
+						"difficulty": "purple",
+						"clue": "Cuando tú te duermes, ellos se despiertan."
+					}
+				],
+				"rejected": []
+			}
+		],
+		"usage": {
+			"inputTokens": 2,
+			"outputTokens": 560,
+			"cacheReadInputTokens": 1716,
+			"cacheCreationInputTokens": 1011
+		},
+		"costUsd": 0.019639,
+		"latencyMs": 5762
+	}
+}
