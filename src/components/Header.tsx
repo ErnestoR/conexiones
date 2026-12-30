@@ -5,7 +5,7 @@ import { Menu } from "./Menu";
 
 const pill = "rounded-full hover:bg-stone-200 dark:hover:bg-stone-800";
 /** The box behind the text is 32px tall; a tap counts 4px above and below it too. */
-const navLink = `${pill} relative px-3 py-1.5 font-medium text-sm [&.active]:bg-stone-900 [&.active]:text-stone-50 [&.active]:forced-color-adjust-none dark:[&.active]:bg-stone-100 dark:[&.active]:text-stone-900 after:absolute after:inset-x-0 after:-inset-y-1 max-[359px]:px-2`;
+const navLink = `${pill} relative px-3 py-1.5 font-medium text-sm [&.active]:bg-stone-900 [&.active]:text-stone-50 [&.active]:forced-color-adjust-none dark:[&.active]:bg-stone-100 dark:[&.active]:text-stone-900 after:absolute after:inset-x-0 after:-inset-y-1 max-[359px]:px-[min(--spacing(2),2.5vw)]`;
 /** While in the section, dark on an amber disc in both modes: light on dark, its hair would turn white. */
 const kidsLink = `${pill} -my-1 flex size-10 items-center justify-center [&.active]:bg-amber-300 [&.active]:text-stone-900 [&.active]:ring-1 [&.active]:ring-stone-900 [&.active]:forced-color-adjust-none`;
 
@@ -36,9 +36,9 @@ export function Header({ shell }: { shell: boolean }) {
 			>
 				Saltar al contenido
 			</button>
-			{/* Under 360px everything is a little closer, to stay on one line down to 320px. On a narrower or enlarged screen the links and the menu drop, whole, under the title, and with very large letters the margins shrink. */}
+			{/* Under 360px everything is a little closer, to stay on one line down to 320px. On a narrower or enlarged screen the links and the menu drop, whole, under the title, and with very large letters the margins shrink and `Niños` can drop too. */}
 			<div className="relative mx-auto flex max-w-lg flex-wrap items-center justify-between gap-y-2 px-[min(--spacing(4),5vw)] py-3">
-				<div className="flex items-center gap-1.5 max-[359px]:gap-1">
+				<div className="flex flex-wrap items-center gap-1.5 max-[359px]:gap-1">
 					<Link
 						className="text-xl font-black tracking-tight max-[359px]:text-lg"
 						to="/"

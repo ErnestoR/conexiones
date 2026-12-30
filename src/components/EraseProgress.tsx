@@ -43,7 +43,7 @@ export function EraseProgress({
 		<dialog
 			aria-describedby="erase-what"
 			aria-labelledby="erase-title"
-			className="animate-pop m-auto max-h-[92dvh] w-[min(24rem,100vw-min(2rem,10vw))] overflow-y-auto overscroll-contain rounded-2xl bg-stone-50 p-[min(--spacing(5),6.25vw)] text-stone-900 shadow-xl backdrop:bg-black/50 motion-reduce:animate-none dark:bg-stone-900 dark:text-stone-100"
+			className="animate-pop m-auto max-h-[92dvh] w-[min(24rem,100vw-min(2.375rem,12vw))] max-w-none overflow-y-auto overscroll-contain rounded-2xl bg-stone-50 p-[min(--spacing(5),6.25vw)] text-stone-900 shadow-xl backdrop:bg-black/50 motion-reduce:animate-none dark:bg-stone-900 dark:text-stone-100"
 			onClose={onClose}
 			onKeyDown={pressOnce}
 			ref={dialog}

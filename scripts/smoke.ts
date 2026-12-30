@@ -7303,6 +7303,7 @@ async function privacyJourney(browser: Browser) {
 		[PHONE.width, PHONE.height, 100],
 		[280, 653, 100],
 		[667, 375, 100],
+		[280, 653, 200],
 		[320, 568, 200],
 		[PHONE.width, PHONE.height, 200],
 	] as const)
@@ -7858,6 +7859,7 @@ async function menuLayoutJourney(browser: Browser) {
 		[320, 568, 100],
 		[PHONE.width, PHONE.height, 100],
 		[280, 653, 100],
+		[280, 653, 200],
 		[320, 568, 130],
 		[320, 568, 200],
 		[PHONE.width, PHONE.height, 200],
