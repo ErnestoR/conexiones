@@ -2,13 +2,9 @@ import { describe, expect, it } from "vitest";
 import { createGame, submitGuess, toggleWord } from "~/game/engine";
 import { clueIssues } from "./clues";
 import { DEMOS } from "./demos";
+import { contentIssues, normalizeWord } from "./puzzleFile";
 import { kidsPuzzles, puzzles } from "./puzzles";
-import {
-	contentIssues,
-	normalizeWord,
-	type Puzzle,
-	pictogramLabels,
-} from "./schema";
+import { type Puzzle, pictogramLabels } from "./schema";
 
 const demos = [
 	["words", DEMOS.ordinary.text],

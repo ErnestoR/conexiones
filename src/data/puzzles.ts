@@ -1,18 +1,18 @@
-import { isKids, type Puzzle, playablePuzzles, puzzleSchema } from "./schema";
+import { isKids, type Puzzle, playablePuzzles } from "./schema";
 
 /**
- * Every puzzle file in `puzzles/`, sorted by name, so by number.
- * `pnpm validate:puzzles` (part of `pnpm check`) guarantees the files parse.
+ * Every puzzle file in `puzzles/`, sorted by name, so by number. The build has
+ * checked each one (`scripts/puzzle-plugin.ts`), so the game does not.
  */
-const files = import.meta.glob("../../puzzles/*.json", {
+const files = import.meta.glob<Puzzle>("../../puzzles/*.json", {
 	eager: true,
 	import: "default",
 });
 
-const playable: readonly Puzzle[] = playablePuzzles(
-	Object.keys(files)
-		.sort((a, b) => a.localeCompare(b))
-		.map((path) => puzzleSchema.parse(files[path])),
+const playable = playablePuzzles(
+	Object.entries(files)
+		.sort(([a], [b]) => a.localeCompare(b))
+		.map(([, puzzle]) => puzzle),
 );
 
 /** The ordinary puzzles: the ones of the home page, the archive and the streak. */

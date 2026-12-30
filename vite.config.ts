@@ -5,6 +5,7 @@ import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import viteReact from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 import { PUZZLES_DIR, puzzleFileNames } from "./scripts/puzzle-files.ts";
+import { puzzleFiles } from "./scripts/puzzle-plugin.ts";
 import { type Audience, isKids, playablePuzzles } from "./src/data/schema.ts";
 
 /** What decides a puzzle's page; `pnpm validate:puzzles` checks the rest. */
@@ -37,6 +38,7 @@ export default defineConfig({
 	},
 	resolve: { tsconfigPaths: true },
 	plugins: [
+		puzzleFiles(),
 		tailwindcss(),
 		tanstackStart({
 			pages: puzzlePages,

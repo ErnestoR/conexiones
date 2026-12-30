@@ -3,7 +3,7 @@
 // `pnpm validate:puzzles`; `pnpm schedule:puzzles` prints the calendar.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { validatePuzzleFiles } from "../src/data/schema.ts";
+import { validatePuzzleFiles } from "../src/data/puzzleFile.ts";
 import { PUZZLES_DIR, puzzleFileNames } from "./puzzle-files.ts";
 
 const names = puzzleFileNames();

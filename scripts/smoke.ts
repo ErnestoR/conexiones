@@ -17,6 +17,7 @@ import {
 	TIP_GUARD_MS,
 } from "../src/components/motion.ts";
 import { DEMOS } from "../src/data/demos.ts";
+import { puzzleSchema } from "../src/data/puzzleFile.ts";
 import {
 	ARCHIVE_FILTERS,
 	type ArchiveFilter,
@@ -30,7 +31,6 @@ import {
 	type Puzzle,
 	pictogramLabels,
 	playablePuzzles,
-	puzzleSchema,
 	puzzleType,
 	TIER_NAMES,
 } from "../src/data/schema.ts";

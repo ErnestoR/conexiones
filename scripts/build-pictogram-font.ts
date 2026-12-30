@@ -17,7 +17,7 @@ import { create as createFont } from "fontkit";
 import subsetFont from "subset-font";
 import { DEMOS } from "../src/data/demos.ts";
 import { stripVariationSelectors } from "../src/data/pictograms.ts";
-import { puzzleSchema } from "../src/data/schema.ts";
+import { puzzleSchema } from "../src/data/puzzleFile.ts";
 import { PUZZLES_DIR, puzzleFileNames } from "./puzzle-files.ts";
 
 /** Family name the app's `font-emoji` utility asks for (see src/styles.css). */

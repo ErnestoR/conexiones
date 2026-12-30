@@ -1,19 +1,21 @@
 import { describe, expect, it } from "vitest";
 import { pictogramPuzzle, testPuzzle } from "~/game/fixtures";
 import {
+	normalizeEntry,
+	normalizeWord,
+	puzzleSchema,
+	validatePuzzleFile,
+	validatePuzzleFiles,
+} from "./puzzleFile";
+import {
 	DAILY_TYPES,
 	DAY_TYPES,
 	dayType,
 	filenameForId,
 	idFromFilename,
 	isKids,
-	normalizeEntry,
-	normalizeWord,
 	type PictogramPuzzle,
 	PUZZLE_TYPES,
-	puzzleSchema,
-	validatePuzzleFile,
-	validatePuzzleFiles,
 } from "./schema";
 
 type Patch = Partial<(typeof testPuzzle)["groups"][number]>;
