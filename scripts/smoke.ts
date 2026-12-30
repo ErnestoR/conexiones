@@ -7711,7 +7711,12 @@ async function archiveKeysJourney() {
 			await untilFocusOn(row(p), when);
 			await settle(page);
 			const ring = await ringNow(page);
-			const place = await page.evaluate(ringPlace);
+			// WebKit on Linux scrolls a moment later when the window has just changed its size.
+			let place = await page.evaluate(ringPlace);
+			for (let i = 0; i < 20 && !place?.whole; i++) {
+				await sleep(50);
+				place = await page.evaluate(ringPlace);
+			}
 			expect(
 				ring === "ours" && place?.bed && place.whole,
 				`#${p.id} should have the ring, all of it in sight, ${when}: ${ring}, ${JSON.stringify(place)}`,
@@ -7893,17 +7898,22 @@ async function archiveKeysJourney() {
 				if (i > 0) await press("ArrowDown");
 				const when = `over the message at ${width}x${height}`;
 				await untilFocusOn(row(p), when);
-				await settle(page);
-				const { bar, room } = await page.evaluate(() => {
-					const boxOf = (el: Element | null) =>
-						el?.getBoundingClientRect() ?? new DOMRect();
-					const bar = boxOf(document.querySelector("[data-over-the-page]"));
-					const row = boxOf(document.activeElement);
-					return {
-						bar: bar.bottom <= innerHeight ? bar.height / innerHeight : 1,
-						room: Math.min(bar.top - row.bottom, row.top),
-					};
-				});
+				const look = () =>
+					page.evaluate(() => {
+						const boxOf = (el: Element | null) =>
+							el?.getBoundingClientRect() ?? new DOMRect();
+						const bar = boxOf(document.querySelector("[data-over-the-page]"));
+						const row = boxOf(document.activeElement);
+						return {
+							bar: bar.bottom <= innerHeight ? bar.height / innerHeight : 1,
+							room: Math.min(bar.top - row.bottom, row.top),
+						};
+					});
+				let { bar, room } = await look();
+				for (let i = 0; i < 20 && (bar === 1 || room < 5); i++) {
+					await sleep(50);
+					({ bar, room } = await look());
+				}
 				expect(
 					bar > 0 && bar < 0.4 && room >= 5,
 					`#${p.id} should be ${when}, which has ${Math.round(bar * 100)} % of the screen, with ${room}px for its ring`,
@@ -7912,6 +7922,7 @@ async function archiveKeysJourney() {
 		}
 		await page.setViewportSize(upright);
 		await press("End");
+		await expectRow(last, "upright again");
 
 		// The message goes when another tab erases the progress. The focus was on its button, and goes back to the row that had it.
 		const y = () => page.evaluate(() => scrollY);
