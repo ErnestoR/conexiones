@@ -1,6 +1,6 @@
 # Puzzle pipeline
 
-Generates Conexiones puzzles with Claude in two independent passes and publishes only what survives review: architect → deterministic validation → blind solver → reconciliation → (editorial judge) → weighted scoring → feedback retries → clues for the accepted puzzle. Design notes and trade-offs: [PLAN.md](./PLAN.md).
+Generates Conexiones puzzles with Claude in four separate roles (architect, blind solver, judge and clue writer) and publishes only what survives review: architect → deterministic validation → blind solver → reconciliation → editorial judge → weighted scoring → feedback retries → clues for the accepted puzzle. The judge reads every kids puzzle, and an ordinary one only when the solver leaves doubt: it did not find exactly the intended groups, proposed another solution, or objected to a category or a word. `--judge-mode` changes that for ordinary puzzles. Design notes and trade-offs: [PLAN.md](./PLAN.md).
 
 ## Setup
 
