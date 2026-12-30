@@ -1,6 +1,6 @@
 # 21. The calendar is a grid with one stop of `Tab`
 
-2026-12-29 · [PR #NN](https://github.com/ErnestoR/conexiones/pull/NN)
+2026-12-29 · [PR #56](https://github.com/ErnestoR/conexiones/pull/56)
 
 ## Decision
 
