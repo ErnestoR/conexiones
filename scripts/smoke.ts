@@ -64,8 +64,9 @@ import { tipPair } from "../src/game/tips.ts";
 import { HASHED_FOLDER } from "../src/offline/releases.ts";
 import { BASE, HOST, type PagesServer, servePages } from "./pages-server.ts";
 import { PUZZLES_DIR, puzzleFileNames } from "./puzzle-files.ts";
-import { openBrowser } from "./silent-browser.ts";
+import { closeBrowsers, openBrowser, openContexts } from "./silent-browser.ts";
 import { spoilerFilter } from "./spoilers.ts";
+import { inTime, TimeLimitError, withTimeLimit } from "./time-limit.ts";
 
 const ROOT = join(import.meta.dirname, "..", "dist", "client");
 const PORT = Number(process.env.PORT ?? 4173);
@@ -87,6 +88,8 @@ const LOSS_SCREENS = [
 	PHONE,
 	{ width: 430, height: 740 },
 ];
+/** For one journey. On GitHub the slowest take about a minute, and those that try every puzzle grow with them; the job ends after 10. */
+const JOURNEY_LIMIT_MS = 4 * 60_000;
 /** Much longer than any wait: an end screen that has not opened by then never will. */
 const FOR_EVER = 5 * LOSS_END_SCREEN_MS;
 
@@ -592,7 +595,7 @@ console.log(
 	).join(", ")})`,
 );
 
-const server = await servePages(ROOT, PORT);
+await servePages(ROOT, PORT);
 const browser = await openBrowser("chromium", {
 	// As strict as a phone: no audio until the player taps.
 	args: ["--autoplay-policy=user-gesture-required"],
@@ -624,7 +627,7 @@ try {
 	for (const part of parts)
 		for (const journey of PARTS[part]) {
 			running = `${part}: ${journey.name}`;
-			await journey(browser);
+			await withTimeLimit(JOURNEY_LIMIT_MS, journey(browser));
 		}
 	if (VIDEO_DIR) await recordClip(browser);
 	console.log(
@@ -636,11 +639,10 @@ try {
 	await reportFailure(error);
 	process.exitCode = 1;
 } finally {
-	await browser.close();
-	server.close();
-	(await kidsSite?.catch(() => undefined))?.pages.close();
-	// A journey that failed left its own server running, and that would keep Node alive.
-	if (process.exitCode) process.exit();
+	// Not longer: a browser that hangs does not close either.
+	await inTime(closeBrowsers(), 10_000);
+	// Takes the servers along, also the one of a journey that failed.
+	process.exit();
 }
 
 function visitorsOf(browser: Browser): Browser["newContext"] {
@@ -661,7 +663,7 @@ function visitorsOf(browser: Browser): Browser["newContext"] {
 /** Logs what every open page showed, as its accessibility tree, and then what failed, with the puzzles' texts replaced by their place in the file. */
 async function reportFailure(error: unknown) {
 	const MAX_LINES = 80;
-	const pages = browser.contexts().flatMap((context) => context.pages());
+	const pages = openContexts().flatMap((context) => context.pages());
 	// A word that several puzzles share is named after the one on the screen.
 	const open = pages.map((page) => Number(page.url().match(/\d+$/)?.[0]));
 	const redact = spoilerFilter([
@@ -685,6 +687,10 @@ async function reportFailure(error: unknown) {
 	}
 	const what = error instanceof Error ? error.stack : String(error);
 	console.error(redact(`\n✖ ${running} failed\n${what}`));
+	if (error instanceof TimeLimitError)
+		console.error(
+			redact(`It was waiting here:\n${await error.place(closeBrowsers)}`),
+		);
 }
 
 /** What the page has done with audio since it loaded. Nobody hears a test browser (`openBrowser`), so the journeys assert on this. */
@@ -4404,11 +4410,13 @@ async function buildSite(
 		cwd: copy,
 		shell: true,
 		encoding: "utf8",
+		// Nothing else can stop it: this waits without letting a timer run.
+		timeout: JOURNEY_LIMIT_MS / 2,
 		env: { ...process.env, PATH: `${bin}${delimiter}${process.env.PATH}` },
 	});
 	expect(
 		result.status === 0,
-		`the ${name} site should build: ${result.stderr}`,
+		`the ${name} site should build: ${result.error ?? result.stderr}`,
 	);
 	return join(copy, "dist", "client");
 }
