@@ -20,6 +20,8 @@ Finish any puzzle.
 
 ## Driving it with Playwright
 
+The dialog is as large as the screen, and its first child (`> div`) is the panel.
+
 Solve all four groups of the first playable puzzle. The confetti mounts a `[data-confetti]` element before the dialog exists. To photograph it, install `page.clock` before navigating, pause it before the winning `Enviar`, `runFor(BOUNCE_TOTAL_MS + MOTION.move + MOTION.merge + 10)` so the bar lands, wait for `[data-confetti]`, then `runFor(450)` to draw a few frames; the dialog's 1.1 s timer has not fired yet. Then `getByRole("dialog")`; read `getByRole("list", { name: "Intentos" }).getByRole("listitem").allTextContents()` and compare with the expected rows (one per guess, in guess order); `dialog.innerText()` must contain no emoji. Explanations are plain text in the dialog (`getByRole("dialog").getByText(group.explanation, { exact: true })`). For the shared text, create the context with `permissions: ["clipboard-read", "clipboard-write"]`, click `Compartir`, wait for `Resultado copiado` and read `navigator.clipboard.readText()`.
 
 For a loss, `lose()` in `scripts/smoke.ts` saves three wrong guesses, plays the fourth and leaves the clock paused at that moment; `reveal()` runs to the last bar. Move the clock with `page.clock.runFor`, after `settle(page)`: the 20 s start in a React effect, and a paused clock that moves on before it runs starts them late.

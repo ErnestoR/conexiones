@@ -144,7 +144,7 @@ pnpm smoke      # juega en un navegador el sitio que dejó pnpm build
 | `scripts/`                       | validación, calendario, construcción y prueba de extremo a extremo          |
 | `docs/`                          | [decisiones](./docs/adr/README.md) y [guía de despliegue](./docs/deploy.md) |
 
-El formato de los rompecabezas y todas las reglas del proyecto están en [CLAUDE.md](./CLAUDE.md).
+Las reglas del proyecto empiezan en [CLAUDE.md](./CLAUDE.md). Las de cada parte están en [`.claude/rules/`](./.claude/rules/); ahí está también [el formato de los rompecabezas](./.claude/rules/puzzle-files.md).
 
 ### GitHub Actions
 
@@ -183,7 +183,7 @@ pnpm -C tools/puzzle-pipeline publish-puzzles    # commit y push de la rama; lue
 
 **El código** está preparado para trabajar con agentes como Claude Code:
 
-- [CLAUDE.md](./CLAUDE.md) reúne los comandos, las reglas y el vocabulario. Cada regla dice qué la hace cumplir: una prueba, un script o el criterio de quien revisa.
+- [CLAUDE.md](./CLAUDE.md) es un mapa corto: lo que vale siempre, los comandos, el vocabulario y dónde está cada cosa. Las reglas de cada parte del código están en [`.claude/rules/`](./.claude/rules/), y el agente las carga solo cuando trabaja en ella. `pnpm check` cuida que nada de esto vuelva a crecer.
 - El skill [`verify-conexiones`](./.claude/skills/verify-conexiones/SKILL.md) enseña a un agente a abrir el sitio construido, jugarlo como una persona y mostrar pruebas. El plugin [pstack](https://github.com/cursor/plugins/tree/main/pstack) añade formas de trabajo para planear, revisar y abrir pull requests.
 - Los _hooks_ de [`.claude/settings.json`](./.claude/settings.json) dan formato al código que se edita y, si cambió, corren `pnpm check` antes de que el agente termine.
 - Los [registros de decisiones](./docs/adr/README.md) guardan el porqué de lo que sorprende o es difícil de deshacer.

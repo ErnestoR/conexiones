@@ -21,6 +21,8 @@ Tap the three lines at the top right.
 
 `pnpm smoke menu`, on the build with invented puzzles (`openKidsSite`), so its screenshots, `menu-*.png`, `erase-*.png` and `privacy-*.png`, spoil nothing.
 
+- The button is `getByRole("button", { name: "Menú", exact: true })`, the open menu `getByRole("menu", { name: "Menú" })`. In it are the `menuitemcheckbox` `Sonido al ganar`, the `menuitemradio`s `Claro`, `Oscuro` and `Sistema`, and the `menuitem`s `Privacidad` and `Borrar progreso`.
+- `colorScheme` of the context decides the colors as long as `conexiones:appearance` is not saved. What the page shows is `data-mode` on `<html>`.
 - `openMenu(page)`, `menu(page)`, `soundItem(page)`, `lookItem(page, "Oscuro")`; `openErase(page)` opens the question and returns it.
 - `countSwitch(page)` is the switch of the page about privacy; `expectSwitch(page, on, when)` also looks at what is kept. The built page does not have it: it comes with the scripts.
 - Flash: `recordFrames`, an init script, notes the page's color, `color-scheme` and `theme-color` before every frame, and `expectLook` fails if any of them was another one. `appearanceFirstPaintJourney` also holds back every script (`pages.sticks`), so it sees the page as the built HTML alone draws it.

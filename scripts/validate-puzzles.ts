@@ -1,5 +1,5 @@
-// Validates every puzzles/NNN.json against the rules in CLAUDE.md, their dates
-// included, and exits non-zero with every issue listed. Run with
+// Validates every puzzles/NNN.json against the rules in src/data/puzzleFile.ts,
+// their dates included, and exits non-zero with every issue listed. Run with
 // `pnpm validate:puzzles`; `pnpm schedule:puzzles` prints the calendar.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
