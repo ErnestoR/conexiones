@@ -3,15 +3,17 @@ import { createGame } from "~/game/engine";
 import { testPuzzle } from "~/game/fixtures";
 import { countFinish, countStart, isCounted, setCounted } from "./page";
 
-const SITE = "https://ernestor.github.io";
+const SITE = "https://ernestor.github.io/conexiones/";
 const fetch = vi.fn();
 const sent = () =>
 	fetch.mock.calls.map(([url]) => new URL(url).searchParams.get("p"));
 
-/** A browser at a site; `driven` when a script holds the wheel. */
-function browser({ origin = SITE, driven = false } = {}) {
+/** A browser at an address; `driven` when a script holds the wheel, `framed` when the page is inside another one. */
+function browser({ at = SITE, driven = false, framed = false } = {}) {
 	const kept = new Map<string, string>();
-	vi.stubGlobal("location", { origin });
+	vi.stubGlobal("location", new URL(at));
+	const self = {};
+	vi.stubGlobal("window", { self, top: framed ? {} : self });
 	vi.stubGlobal("navigator", { webdriver: driven });
 	vi.stubGlobal("localStorage", {
 		getItem: (key: string) => kept.get(key) ?? null,
@@ -40,13 +42,31 @@ describe("a count", () => {
 		});
 	});
 
+	it.each([SITE.slice(0, -1), `${SITE}?numero=12`, `${SITE}rompecabezas/12`])(
+		"goes out from %s",
+		(at) => {
+			browser({ at });
+			countStart(testPuzzle);
+			expect(sent()).toHaveLength(2);
+		},
+	);
+
 	it.each([
-		"http://localhost:3000",
-		"http://127.0.0.1:4173",
-		"http://ernestor.github.io",
-		"https://somebody.github.io",
-	])("never goes out from %s", (origin) => {
-		browser({ origin });
+		"http://localhost:3000/conexiones/",
+		"http://127.0.0.1:4173/conexiones/",
+		"http://ernestor.github.io/conexiones/",
+		"https://somebody.github.io/conexiones/",
+		"https://ernestor.github.io/",
+		"https://ernestor.github.io/conexiones-2/",
+		"https://ernestor.github.io/otro/conexiones/",
+	])("never goes out from %s", (at) => {
+		browser({ at });
+		countStart(testPuzzle);
+		expect(sent()).toEqual([]);
+	});
+
+	it("never goes out from inside somebody else's page", () => {
+		browser({ framed: true });
 		countStart(testPuzzle);
 		expect(sent()).toEqual([]);
 	});

@@ -15,7 +15,11 @@ The kids section is not counted at all. A device is left out in the rules of `¿
 - Nothing is kept on the device to count, no cookie either, so there is nothing to ask consent for: the saved game says whether a puzzle was counted. GoatCounter tells visits apart by network address and browser, which [it says](https://www.goatcounter.com/help/privacy) it holds for 8 hours at most.
 - The box in the rules is there because an installed app on an iPhone has no address bar, and shares nothing with Safari.
 
-The price: ad blockers and games without a network are missing from the numbers, and a puzzle counts again once its save is gone.
+The price:
+
+- Ad blockers and games without a network are missing from the numbers, and a puzzle counts again once its save is gone.
+- Two people with the same model of phone on one Wi-Fi have the same network address and browser, so they can count as one visit, in the pages and in `play`.
+- If `ns` stops working, nothing says so: a second start or result of the same type within about 8 hours is no longer counted.
 
 ## What would change our mind
 

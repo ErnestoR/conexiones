@@ -256,20 +256,24 @@ export function Game({
 	const finish = useCallback(
 		(final: GameState) => {
 			// The stats and the streak are those of the ordinary puzzles.
-			if (!kids && !recorded.current && !savedNow()?.recorded) {
-				recorded.current = true;
-				countFinish(final);
-				const over = day.every(
-					(p) => p.id === puzzle.id || isFinished(progressOf(p)),
-				);
-				const next = recordResult(loadStats(), {
-					won: status(final) === "won",
-					daily: streak && { ...streak, over },
-				});
-				saveStats(next);
-				setStats(next);
-				save(final);
+			if (kids) return;
+			if (recorded.current || savedNow()?.recorded) {
+				// Another tab counted it, after this one read the stats.
+				setStats(loadStats());
+				return;
 			}
+			recorded.current = true;
+			countFinish(final);
+			const over = day.every(
+				(p) => p.id === puzzle.id || isFinished(progressOf(p)),
+			);
+			const next = recordResult(loadStats(), {
+				won: status(final) === "won",
+				daily: streak && { ...streak, over },
+			});
+			saveStats(next);
+			setStats(next);
+			save(final);
 		},
 		[save, savedNow, day, streak, kids, puzzle.id],
 	);

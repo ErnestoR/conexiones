@@ -7173,11 +7173,12 @@ async function gamesCountedJourney(browser: Browser) {
 	const phone = await publishedPhone(browser);
 	const type = puzzleType(puzzle);
 	const path = `/rompecabezas/${puzzle.id}`;
-	// Two tabs that were open before the puzzle was played in a third.
+	// Three tabs that were open before the puzzle was played in a fourth.
 	const played = await phone.open(path);
 	const shuffled = await phone.open(path);
+	const second = await phone.open(path);
 	const page = await phone.open(path);
-	for (const tab of [played, shuffled, page])
+	for (const tab of [played, shuffled, second, page])
 		await tab.getByLabel("Tablero").getByRole("button").first().waitFor();
 	await sleep(COUNTED_MS);
 	phone.counted();
@@ -7210,6 +7211,19 @@ async function gamesCountedJourney(browser: Browser) {
 		phone,
 		["/rompecabezas"],
 		"shuffling in a tab from before, which keeps the result",
+	);
+	await solveAll(second, puzzle);
+	await second.getByRole("dialog").waitFor();
+	await expectCounted(phone, [], "winning it in a tab from before");
+	const shown = await second
+		.getByRole("dialog")
+		.locator("dl > div")
+		.allInnerTexts();
+	expect(
+		["Jugados 1", "Ganados 1"].every((stat) =>
+			shown.some((text) => text.replace(/\s+/g, " ") === stat),
+		),
+		`that tab should show the stats with the win in them, got ${JSON.stringify(shown)}`,
 	);
 	await solveGroup(played, puzzle, yellow);
 	await played.reload();
@@ -7289,6 +7303,33 @@ async function kidsNotCountedJourney(browser: Browser) {
 	await page.goBack();
 	await dailyHeading(page, todayId(lastDay)).waitFor();
 	await expectCounted(phone, [], "coming back from it");
+
+	// Off to the kids section before the home page counts, on a slow network: the address is the section's while the page is still the home page.
+	const hasty = await phone.open("/");
+	const held: string[] = [];
+	let release = () => {};
+	const network = new Promise<void>((resolve) => {
+		release = resolve;
+	});
+	await phone.context.route(`${PUBLISHED}${BASE}/assets/**`, async (route) => {
+		held.push(route.request().url());
+		await network;
+		await route.fallback();
+	});
+	await kidsIcon(hasty).click();
+	await hasty.waitForURL("**/ninos");
+	await expectCounted(phone, [], "the way to the kids section");
+	expect(
+		held.length > 0 &&
+			(await dailyHeading(hasty, todayId(lastDay)).isVisible()),
+		"the home page should still be there while the kids section loads",
+	);
+	release();
+	await hasty
+		.getByRole("banner")
+		.getByRole("link", { name: "Días", exact: true })
+		.waitFor();
+	await expectCounted(phone, [], "the kids section, there at last");
 	console.log("✔ nothing of the kids section counts");
 	await phone.close();
 }

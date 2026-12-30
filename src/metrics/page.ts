@@ -40,9 +40,15 @@ export function setCounted(counted: boolean): void {
 	}
 }
 
-/** Only the published site counts: not a development server, a preview, a test or a copy of the repo. Nor a browser that a script drives, wherever it goes. */
+/** Only the published site counts: not a development server, a preview, a test, a copy of the repo, another site at the same origin or somebody's page with this one in a frame. Nor a browser that a script drives, wherever it goes. */
 function isPublished(): boolean {
-	return location.origin === new URL(SITE_URL).origin && !navigator.webdriver;
+	// The home page can also be at the address without the last slash.
+	const address = `${location.origin}${location.pathname}/`;
+	return (
+		address.startsWith(SITE_URL) &&
+		window.top === window.self &&
+		!navigator.webdriver
+	);
 }
 
 /** Sends a count, without cookies, and forgets it. Without a network, or with an ad blocker, it is lost: the game never knows, and nobody tries again. */
@@ -97,6 +103,8 @@ export function useVisits(): void {
 		let ready = false;
 		const visit = () => {
 			if (!ready || document.visibilityState !== "visible") return;
+			// The address is the next page's and the matches are still the last one's. `onResolved` comes after it.
+			if (router.state.isLoading) return;
 			const match = router.state.matches.at(-1);
 			const page = match?.status === "success" && pageCount(match.routeId);
 			// One that is left out can be taken back in while the page is open, and then this visit counts.
