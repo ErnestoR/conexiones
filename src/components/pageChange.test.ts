@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { type Place, pageChange, slideTo } from "./pageChange";
+import { closesInto, type Place, pageChange, slideTo } from "./pageChange";
 
 const text = { tiles: "text" } as const;
 const easy = { ...text, difficulty: "easy" } as const;
@@ -34,6 +34,31 @@ describe("slideTo", () => {
 
 	it("goes nowhere from a puzzle to itself", () => {
 		expect(slideTo(medium, medium)).toBeUndefined();
+	});
+});
+
+const on = (day: string, page: Place): Place => ({ ...page, day });
+
+describe("closesInto", () => {
+	const row = on("2026-12-03", place("/rompecabezas/7", 2, { opens: "7" }));
+
+	it("is what the player had tapped, on the way back", () => {
+		expect(closesInto(row, place("/archivo", 1))).toBe("7");
+	});
+
+	it("is the puzzle's day for a link", () => {
+		expect(closesInto(row, place("/archivo", 3))).toBe("2026-12-03");
+		expect(
+			closesInto(on("2026-12-30", place("/", 0)), place("/archivo", 1)),
+		).toBe("2026-12-30");
+	});
+
+	it("is nothing on any other page, nor in the other section's calendar", () => {
+		expect(closesInto(row, place("/privacidad", 3))).toBeUndefined();
+		expect(closesInto(row, place("/ninos/dias", 3))).toBeUndefined();
+		expect(
+			closesInto(on("2026-12-03", place("/ninos/57", 2)), place("/archivo", 1)),
+		).toBeUndefined();
 	});
 });
 
@@ -85,8 +110,25 @@ describe("pageChange", () => {
 		expect(pageChange(archive, other)).toBe("open");
 	});
 
-	it("only fades when the archive comes from its link and not from going back", () => {
-		expect(pageChange(opened, place("/archivo", 3))).toBe("fade");
+	it("closes a puzzle on the way to its list, however it was opened", () => {
+		const link = place("/archivo?mes=2026-12", 3);
+		expect(pageChange(on("2026-12-03", opened), link)).toBe("close");
+		expect(pageChange(on("2026-12-30", place("/", 0)), archive)).toBe("close");
+		expect(
+			pageChange(on("2026-12-30", place("/ninos", 0)), place("/ninos/dias", 1)),
+		).toBe("close");
+		// Back from `Aleatorio`, which no day opened.
+		expect(
+			pageChange(on("2026-12-09", place("/rompecabezas/9", 2)), archive),
+		).toBe("close");
+	});
+
+	it("only fades without a puzzle on the page, or on the way to the other section's list", () => {
+		expect(pageChange(place("/privacidad", 2), archive)).toBe("fade");
+		expect(pageChange(place("/rompecabezas/900", 0), archive)).toBe("fade");
+		expect(pageChange(on("2026-12-30", place("/ninos", 2)), archive)).toBe(
+			"fade",
+		);
 	});
 
 	it("slides between a day's puzzles, on the home page too", () => {

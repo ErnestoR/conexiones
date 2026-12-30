@@ -1,5 +1,5 @@
 import type { AnyRouter } from "@tanstack/react-router";
-import { pageChange } from "./pageChange";
+import { closesInto, pageChange } from "./pageChange";
 
 /** For the link of a day or a row: it grows into the puzzle that it opens, and on the way back the puzzle shrinks into it. */
 export const opens = (key: string) => ({
@@ -20,14 +20,19 @@ function grow(link: HTMLElement | null): void {
 	link?.style.setProperty("view-transition-name", "puzzle");
 }
 
-/** The entry that the browser has just shown with an animation of its own, as Safari does when the player swipes back. */
-let swipedTo: string | undefined;
+function isInSight(element: Element): boolean {
+	const { top, bottom } = element.getBoundingClientRect();
+	return bottom > 0 && top < innerHeight;
+}
+
+/** The entry of the history that the player has just gone back or forward to, and whether the browser has shown it with an animation of its own, as Safari does after a swipe. */
+let wentTo: { entry: string | undefined; swiped: boolean } | undefined;
 
 /** To be called before there is a router: its own listener can get to the new page right away, and Chromium calls them in the order in which they came. */
 export function noticeSwipes(): void {
 	if (typeof window === "undefined") return;
 	window.addEventListener("popstate", ({ hasUAVisualTransition, state }) => {
-		swipedTo = hasUAVisualTransition ? state?.__TSR_key : undefined;
+		wentTo = { entry: state?.__TSR_key, swiped: hasUAVisualTransition };
 	});
 }
 
@@ -49,9 +54,15 @@ export function animatePageChanges(router: AnyRouter): void {
 
 	router.startViewTransition = async (commit) => {
 		const to = router.latestLocation;
-		const from = router.state.resolvedLocation;
+		const { resolvedLocation } = router.state;
+		const board = document.querySelector<HTMLElement>("main [data-day]");
+		const from = resolvedLocation && {
+			...resolvedLocation,
+			day: board?.dataset.day,
+		};
+		const cameBack = wentTo?.entry === to.state.__TSR_key;
 		const still =
-			(swipedTo && swipedTo === to.state.__TSR_key) ||
+			(cameBack && wentTo?.swiped) ||
 			matchMedia("(prefers-reduced-motion: reduce)").matches;
 		const change = still ? null : pageChange(from, to);
 		if (!change) return commit();
@@ -61,7 +72,13 @@ export function animatePageChanges(router: AnyRouter): void {
 			types: [change === "open" && !link ? "fade" : change],
 			update: async () => {
 				await commit();
-				if (change === "close") grow(linkOf(from?.state.opens));
+				if (change !== "close" || !from) return;
+				const target = linkOf(closesInto(from, to));
+				// A list that the player comes back to stays where they left it.
+				if (!cameBack) target?.scrollIntoView({ block: "nearest" });
+				if (target && isInSight(target)) return grow(target);
+				transition.types.delete("close");
+				transition.types.add("fade");
 			},
 		});
 		running = transition;

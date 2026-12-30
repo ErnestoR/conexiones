@@ -1,6 +1,8 @@
-import { Link, useMatchRoute } from "@tanstack/react-router";
+import { Link, useMatchRoute, useParams } from "@tanstack/react-router";
+import { puzzleOf } from "~/data/puzzles";
 import { PRIMARY_CLASS } from "./Controls";
 import { KidsIcon } from "./KidsIcon";
+import { ListLink } from "./ListLink";
 import { Menu } from "./Menu";
 
 const pill = "rounded-full hover:bg-stone-200 dark:hover:bg-stone-800";
@@ -24,6 +26,7 @@ function skip() {
  */
 export function Header({ shell }: { shell: boolean }) {
 	const matchRoute = useMatchRoute();
+	const { id } = useParams({ strict: false });
 	const kids = !shell && matchRoute({ to: "/ninos", fuzzy: true }) !== false;
 	return (
 		<header className="page-changes:[view-transition-name:bar] border-b border-stone-200 dark:border-stone-800">
@@ -63,15 +66,13 @@ export function Header({ shell }: { shell: boolean }) {
 						>
 							Hoy
 						</Link>
-						{kids ? (
-							<Link className={navLink} to="/ninos/dias">
-								Días
-							</Link>
-						) : (
-							<Link className={navLink} to="/archivo">
-								Archivo
-							</Link>
-						)}
+						<ListLink
+							className={navLink}
+							from={puzzleOf(Number(id))}
+							kids={kids}
+						>
+							{kids ? "Días" : "Archivo"}
+						</ListLink>
 					</nav>
 					{/* Its margin reaches into the page's, so that the icon, not the box around it, ends where the page does. */}
 					<Menu

@@ -1,4 +1,3 @@
-import { Link } from "@tanstack/react-router";
 import { useLayoutEffect, useRef } from "react";
 import {
 	DIFFICULTY_NAMES,
@@ -13,6 +12,7 @@ import type { Stats } from "~/game/storage";
 import { tipsUsed } from "~/game/tips";
 import { DifficultyIndicator } from "./DifficultyIndicator";
 import { typeName } from "./difficulty";
+import { ListLink } from "./ListLink";
 import { DIFFICULTY_CLASSES } from "./levels";
 import { openModal } from "./openModal";
 import { PuzzleLink } from "./PuzzleLink";
@@ -196,15 +196,9 @@ export function EndScreen({
 						>
 							Ver tablero
 						</button>
-						{kids ? (
-							<Link className={outline} to="/ninos/dias">
-								Otros días
-							</Link>
-						) : (
-							<Link className={outline} to="/archivo">
-								Archivo
-							</Link>
-						)}
+						<ListLink className={outline} from={puzzle} kids={kids}>
+							{kids ? "Otros días" : "Archivo"}
+						</ListLink>
 					</div>
 				</div>
 

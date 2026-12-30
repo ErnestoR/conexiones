@@ -4,9 +4,9 @@ A page turns into the next with the browser's view transitions, in a third of a 
 
 ## Sub-features
 
-- **Open and close:** a day of either calendar, or a row of the archive, grows into its puzzle. The back button shrinks it into the same one, also after a look at the day's other puzzles.
+- **Open and close:** a day of either calendar, or a row of the archive, grows into its puzzle. The back button shrinks it into the same one, also after a look at the day's other puzzles. `Archivo` and `Días`, in the top bar and on the end screen, shrink it into its day in the calendar, which opens on its month and keeps that day in sight.
 - **Slide:** between a day's puzzles the board leaves to one side and the new one comes from the other, by the order of the row. The title, the date, the row and the top bar stay; the number, the mark next to it and the last word of the instruction turn into the new ones, and the frame of the current type moves over.
-- **Fade:** every other change of page. Another month or filter is no change of page.
+- **Fade:** every other change of page, and the way back to a list where the day is out of sight. Another month or filter is no change of page.
 - **None:** under reduced motion, after a swipe back that the browser has animated, and in browsers without `:active-view-transition-type`.
 - **The player goes on:** the first tap or key ends the animation and is not lost.
 
@@ -19,7 +19,7 @@ Tap a day in `Archivo` and go back; tap the types above the board; tap `Hoy`, `A
 `pnpm smoke changes`, each journey in Chromium and WebKit at once:
 
 - `recordChanges` runs in the page and writes down every animation: its type, where each named part is at its start and its end, and for how long the page stood still. With `window.hold` it stops at the start until something ends it, so that a tap in the middle is not a race.
-- `openAndCloseJourney` compares the box with the day, the row and the page, and the scroll and the focus after going back. `slideJourney` wants the side of the boards and a title that stays. `goOnJourney` taps and types in a held animation, with a mouse and with a finger, and taps through the types without waiting. `otherChangesJourney` has the fades, the cases without any, and a month that is on its way.
+- `openAndCloseJourney` compares the box with the day, the row and the page, and the scroll and the focus after going back. `closeByLinkJourney` does so for every link to a list, at the height that Safari leaves on an iPhone. `slideJourney` wants the side of the boards and a title that stays. `goOnJourney` taps and types in a held animation, with a mouse and with a finger, and taps through the types without waiting. `otherChangesJourney` has the fades, the cases without any, and a month that is on its way.
 - Every other part runs with these animations too, unless its context asks for `reducedMotion: "reduce"`.
 
 ## Gotchas

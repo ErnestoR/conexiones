@@ -184,8 +184,8 @@ function MarkedHeader({ mark }: { mark: string }) {
 
 const MARK = {
 	archive:
-		"[&_a[href$='/archivo']]:outline-3 [&_a[href$='/archivo']]:outline-amber-500",
-	days: "[&_a[href$='/ninos/dias']]:outline-3 [&_a[href$='/ninos/dias']]:outline-amber-500",
+		"[&_a[href*='/archivo']]:outline-3 [&_a[href*='/archivo']]:outline-amber-500",
+	days: "[&_a[href*='/ninos/dias']]:outline-3 [&_a[href*='/ninos/dias']]:outline-amber-500",
 	kids: "[&_a[href$='/ninos']]:outline-3 [&_a[href$='/ninos']]:outline-amber-500",
 };
 

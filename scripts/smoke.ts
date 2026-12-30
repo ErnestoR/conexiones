@@ -500,6 +500,7 @@ const PARTS = {
 	],
 	changes: [
 		openAndCloseJourney,
+		closeByLinkJourney,
 		slideJourney,
 		goOnJourney,
 		otherChangesJourney,
@@ -2671,14 +2672,30 @@ async function archiveOpeningJourney(browser: Browser) {
 			`the archive should stay at ${expected} ${when}, went through ${places.join(", ")} to ${y}`,
 		);
 	};
-	const expectOnToday = async (visit: Visit, how: string, from?: number) => {
+	const expectOnToday = async (
+		visit: Visit,
+		how: string,
+		from?: number,
+		/** The puzzle has shrunk into its day, which stays in sight. */
+		closes = false,
+	) => {
 		const { y, places, ...focus } = await visit.settled(from);
 		const { top, bottom, height } = await visit.block.evaluate((el) => {
 			const { top, bottom } = el.getBoundingClientRect();
 			return { top, bottom, height: innerHeight };
 		});
+		const [, day = 0] = await placeOf(
+			calendarDay(visit.page, date).getByRole("link"),
+		);
 		const MARGIN = 16;
-		const needed = Math.max(0, y + bottom + MARGIN - height);
+		const ABOVE = 8;
+		const needed = Math.max(
+			0,
+			Math.min(
+				y + bottom + MARGIN - height,
+				closes ? y + day - ABOVE : Number.POSITIVE_INFINITY,
+			),
+		);
 		expect(
 			top >= 0 && Math.abs(y - needed) <= 1,
 			`today's block should be in sight, ${how}, after scrolling ${needed}, got ${y} with the block from ${top} to ${bottom} of ${height}`,
@@ -2706,12 +2723,19 @@ async function archiveOpeningJourney(browser: Browser) {
 		await page.goto(`${ORIGIN}${BASE}/`);
 		await dailyHeading(page, todayId(lastDay)).waitFor();
 		await page.getByRole("link", { name: "Archivo", exact: true }).click();
-		const { y, focus } = await expectOnToday(visit, `from a link ${size}`);
+		const { focus } = await expectOnToday(
+			visit,
+			`from a link ${size}`,
+			undefined,
+			viewport !== PHONE,
+		);
 		expect(focus === "Archivo", `the focus should stay on the link ${size}`);
+		let y = 0;
 		for (const query of ["", "?spa"]) {
 			await page.goto(`${ORIGIN}${BASE}/archivo${query}`);
-			const { isBody } = await expectOnToday(visit, `at its address ${size}`);
-			expect(isBody, `opening the archive should focus nothing ${size}`);
+			const opened = await expectOnToday(visit, `at its address ${size}`);
+			expect(opened.isBody, `opening the archive should focus nothing ${size}`);
+			y = opened.y;
 		}
 
 		// Open, it only goes where the player takes it.
@@ -10543,6 +10567,8 @@ function recordChanges() {
 		});
 		transition.ready.then(
 			() => {
+				// It can become another one when the new page is there.
+				change.type = [...transition.types].join(" ");
 				const all = document.getAnimations();
 				const pseudo = (animation: Animation) =>
 					(animation.effect as KeyframeEffect).pseudoElement ?? "";
@@ -10826,6 +10852,106 @@ async function openAndCloseJourney() {
 	});
 	console.log(
 		`✔ days and rows grow into their puzzle and it shrinks back into them, also in Safari's engine (${version})`,
+	);
+}
+
+/** Every link from a puzzle to the list of its section shrinks it into its day, which is in sight there, and touches neither the focus nor a list that the player comes back to. */
+async function closeByLinkJourney() {
+	const today = dateOf(lastDay);
+	const finished = puzzlesFor(lastDay)[0] ?? puzzle;
+	const isAway = (p: Puzzle) => monthOf(p.date) !== monthOf(today);
+	const away = playable.find(isAway);
+	const kidsToday = kidsPuzzles.findLast((p) => dayOf(p.date) <= lastDay);
+	const kidsAway = kidsPuzzles.find((p) => p.date < today && isAway(p));
+	/** In the first weeks today's rows are so far down that the archive opens without the calendar's top. */
+	const early = dates.find((date) => Number(date.slice(8)) < 8) ?? today;
+	const inSafari = { width: 390, height: 664 };
+	const bar = (page: Page) =>
+		page.getByRole("banner").getByRole("link", { name: /^(Archivo|Días)$/ });
+	const inEnd = (page: Page) =>
+		page.getByRole("dialog").getByRole("link", { name: "Archivo" });
+	const cases = [
+		{ path: "/", date: today },
+		{ path: "/", date: early, at: early },
+		{ path: `/rompecabezas/${finished.id}`, date: today, link: inEnd },
+		...(away ? [{ path: pathOf(away), date: away.date }] : []),
+		...(kidsToday ? [{ path: "/ninos", date: kidsToday.date }] : []),
+		...(kidsAway ? [{ path: pathOf(kidsAway), date: kidsAway.date }] : []),
+	];
+	const version = await inBothEngines(async (newContext, engine) => {
+		const close = async ({
+			path,
+			date,
+			at = today,
+			link = bar,
+		}: {
+			path: string;
+			date: string;
+			at?: string;
+			link?: (page: Page) => Locator;
+		}) => {
+			const what = `from ${path} on ${at} in ${engine}`;
+			const visitor = await traveller(newContext, {
+				at: noonOf(dayOf(at)),
+				options: { viewport: inSafari },
+				saved: savedGame(finished, link === inEnd ? "won" : "playing"),
+			});
+			const { page, open, change } = visitor;
+			await open(path);
+			await page.locator("main [data-day]").waitFor();
+			await link(page).waitFor();
+			const from = await placeOf(page.locator("main"));
+			await link(page).click();
+			const { type, parts } = await change(what);
+			const day = calendarDay(page, date).getByRole("link");
+			const box = await placeOf(day);
+			const [, top = 0, , height = 0] = box;
+			expect(
+				type === "close" &&
+					near(parts.puzzle?.from, from) &&
+					near(parts.puzzle?.to, box),
+				`the puzzle should shrink into its day at ${box} ${what}, got ${type} ${JSON.stringify(parts.puzzle)}`,
+			);
+			expect(
+				top >= 0 && top + height <= inSafari.height,
+				`the day should be whole in sight ${what}, got ${top}`,
+			);
+			if (link === inEnd) {
+				await untilFocusOn(page.locator("main h1"), what);
+				await page.keyboard.press("ArrowRight");
+				await untilFocusOn(
+					page.locator(
+						'[data-date][tabindex="0"], [data-date] a[tabindex="0"]',
+					),
+					`at the first arrow ${what}`,
+				);
+			} else
+				await untilFocusOn(
+					// Safari does not focus a link that is clicked.
+					engine === "WebKit" ? page.locator("main h1") : link(page),
+					what,
+				);
+
+			// Out of sight on the way back to the list, which stays where it was: then it only fades.
+			if (at !== early) return visitor.close();
+			await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
+			await sleep(200);
+			const left = await page.evaluate(() => scrollY);
+			await page.goBack();
+			await change(`back to the puzzle ${what}`);
+			await page.goForward();
+			const again = await change(`forward to the list ${what}`);
+			const y = await page.evaluate(() => scrollY);
+			expect(
+				again.type === "fade" && Math.abs(y - left) <= 1,
+				`the list should come back at ${left} with a fade ${what}, got ${again.type} at ${y}`,
+			);
+			await visitor.close();
+		};
+		await Promise.all(cases.map(close));
+	});
+	console.log(
+		`✔ every link to the archive or the days shrinks the puzzle into its day, in sight, also in Safari's engine (${version})`,
 	);
 }
 
