@@ -29,7 +29,9 @@ const PAGE = "bg-stone-50 dark:bg-stone-900";
 const styles = readFileSync(new URL("../styles.css", import.meta.url), "utf8");
 /** What the focus ring lies on, inside and outside: `box-shadow` in `styles.css`, in light and dark mode. */
 const RING_BED = [
-	...styles.matchAll(/box-shadow: 0 0 0 6px var\(--color-([a-z]+-\d+)\)/g),
+	...styles.matchAll(
+		/box-shadow: 0 0 0 var\(--bed, 6px\) var\(--color-([a-z]+-\d+)\)/g,
+	),
 ].map(([, name]) => name as string);
 
 /** Linear red, green and blue, 0 to 1. */
