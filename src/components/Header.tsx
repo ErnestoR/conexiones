@@ -5,7 +5,7 @@ import { Menu } from "./Menu";
 
 const pill = "rounded-full hover:bg-stone-200 dark:hover:bg-stone-800";
 /** The box behind the text is 32px tall; a tap counts 4px above and below it too. */
-const navLink = `${pill} relative px-3 py-1.5 font-medium text-sm [&.active]:bg-stone-900 [&.active]:text-stone-50 [&.active]:forced-color-adjust-none dark:[&.active]:bg-stone-100 dark:[&.active]:text-stone-900 after:absolute after:inset-x-0 after:-inset-y-1 max-[359px]:px-[min(--spacing(2),2.5vw)]`;
+const navLink = `${pill} relative min-w-[40px] px-3 py-1.5 text-center font-medium text-sm [&.active]:bg-stone-900 [&.active]:text-stone-50 [&.active]:forced-color-adjust-none dark:[&.active]:bg-stone-100 dark:[&.active]:text-stone-900 after:absolute after:inset-x-0 after:-inset-y-1 max-[359px]:px-[min(--spacing(2),2.5vw)]`;
 /** While in the section, dark on an amber disc in both modes: light on dark, its hair would turn white. */
 const kidsLink = `${pill} -my-1 flex size-10 items-center justify-center [&.active]:bg-amber-300 [&.active]:text-stone-900 [&.active]:ring-1 [&.active]:ring-stone-900 [&.active]:forced-color-adjust-none`;
 
