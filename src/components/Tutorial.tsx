@@ -19,6 +19,7 @@ import {
 import { holdReload } from "~/offline/page";
 import { PRIMARY_CLASS, SECONDARY_CLASS } from "./Controls";
 import { HelpPanel } from "./HelpPanel";
+import { openModal } from "./openModal";
 import { PlayIcon } from "./PlayIcon";
 import { TutorialStage } from "./TutorialStage";
 import { type Scene, tutorialScenes } from "./tutorialScenes";
@@ -139,7 +140,7 @@ export function Tutorial({
 
 	useLayoutEffect(() => {
 		if (dialog.current?.open) return;
-		dialog.current?.showModal();
+		openModal(dialog.current);
 		// First, the button that stops it: nobody has to look for it.
 		(pauseButton.current ?? mainButton.current)?.focus({ preventScroll: true });
 	}, []);

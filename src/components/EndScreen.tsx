@@ -14,6 +14,7 @@ import { tipsUsed } from "~/game/tips";
 import { DifficultyIndicator } from "./DifficultyIndicator";
 import { typeName } from "./difficulty";
 import { DIFFICULTY_CLASSES } from "./levels";
+import { openModal } from "./openModal";
 import { PuzzleLink } from "./PuzzleLink";
 import { SoundSwitch } from "./SoundSwitch";
 import { ThemeMark } from "./ThemeMark";
@@ -107,7 +108,7 @@ export function EndScreen({
 	const heading = useRef<HTMLHeadingElement>(null);
 	useLayoutEffect(() => {
 		if (dialog.current?.open) return;
-		dialog.current?.showModal();
+		openModal(dialog.current);
 		// Its title, so that it is read from the start and a short phone does not scroll down to a button.
 		heading.current?.focus({ preventScroll: true });
 	}, []);
