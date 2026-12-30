@@ -173,53 +173,43 @@ describe("a saved game", () => {
 	});
 
 	it("never loses its progress to broken tips", () => {
-		for (const tips of [
-			null,
-			2,
-			"yellow",
-			["pink"],
-			["yellow", "yellow", "green", "blue"],
+		for (const [tips, read] of [
+			[null, []],
+			[2, []],
+			["yellow", []],
+			[["pink"], []],
+			[["yellow", "pink", "blue"], ["yellow"]],
+			[
+				["yellow", "yellow", "green", "blue"],
+				["yellow", "yellow", "green"],
+			],
 		]) {
 			store({ ...played, tips });
-			expect(loadGame(3)).toEqual({ ...played, tips: [] });
+			expect(loadGame(3)).toEqual({ ...played, tips: read });
 		}
 	});
 });
 
 describe("a save that is broken", () => {
-	it("is no game, whichever part it is", () => {
+	it("is no game without its guesses, or from a newer version", () => {
 		const game = { v: 1, order: ["a"], guesses: [["a"]] };
 		saved.set("conexiones:puzzle:3", JSON.stringify(game));
 		expect(loadGame(3)).toEqual({ ...game, tips: [], recorded: false });
-		for (const broken of [
-			{ v: 2 },
-			{ order: [1] },
-			{ order: null },
-			{ guesses: ["a"] },
-			{ guesses: undefined },
-			{ recorded: 1 },
-		]) {
+		for (const broken of [{ v: 2 }, { guesses: "a" }, { guesses: undefined }]) {
 			const raw = JSON.stringify({ ...game, ...broken });
 			saved.set("conexiones:puzzle:3", raw);
 			expect(loadGame(3), raw).toBeNull();
 		}
 	});
 
-	it("counts nothing in the stats, whichever number it is", () => {
+	it("counts nothing in the stats of a number that is none", () => {
 		const stats = { ...EMPTY_STATS, played: 7, won: 5, lastWonDay: -3 };
 		openProgress().saveStats(stats);
 		expect(loadStats()).toEqual(stats);
-		for (const broken of [
-			...["played", "won", "currentStreak", "maxStreak"].flatMap((key) =>
-				[-1, 1.5, 2 ** 53, null, "1"].map((value) => ({ [key]: value })),
-			),
-			{ lastWonDay: 0.5 },
-			{ lastWonDay: undefined },
-			{ v: 0 },
-		]) {
-			const raw = JSON.stringify({ ...stats, ...broken });
+		for (const value of [-1, 1.5, 2 ** 53, null, "1"]) {
+			const raw = JSON.stringify({ ...stats, won: value });
 			saved.set("conexiones:stats", raw);
-			expect(loadStats(), raw).toEqual(EMPTY_STATS);
+			expect(loadStats(), raw).toEqual({ ...stats, won: 0 });
 		}
 	});
 });

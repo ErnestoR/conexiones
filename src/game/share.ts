@@ -45,7 +45,8 @@ export function shareText(
 	].join("\n");
 }
 
-export type ShareResult = "shared" | "copied" | "failed";
+/** `closed`: the player closed the share window without choosing anything. */
+export type ShareResult = "shared" | "closed" | "copied" | "failed";
 
 /** Web Share API when available, clipboard otherwise. */
 export async function share(text: string): Promise<ShareResult> {
@@ -56,7 +57,7 @@ export async function share(text: string): Promise<ShareResult> {
 			return "shared";
 		} catch (error) {
 			if (error instanceof DOMException && error.name === "AbortError")
-				return "failed";
+				return "closed";
 		}
 	}
 	try {

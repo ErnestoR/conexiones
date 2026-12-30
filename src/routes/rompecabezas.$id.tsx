@@ -4,6 +4,7 @@ import {
 	notFound,
 	redirect,
 } from "@tanstack/react-router";
+import { NotFound } from "~/components/ErrorPage";
 import { Game } from "~/components/Game";
 import { LockedPuzzle } from "~/components/LockedPuzzle";
 import { Skeleton } from "~/components/Skeleton";
@@ -36,10 +37,9 @@ export const Route = createFileRoute("/rompecabezas/$id")({
 		...headDownloads(puzzleOf(Number(loaderData?.id))),
 	}),
 	notFoundComponent: () => (
-		<main className="mx-auto max-w-lg p-6 text-center">
-			<h1 className="text-2xl font-bold">Ese rompecabezas no existe</h1>
-			<p className="mt-2">En «Archivo» están todos los que ya se abrieron.</p>
-		</main>
+		<NotFound title="Ese rompecabezas no existe">
+			En «Archivo» están todos los que ya se abrieron.
+		</NotFound>
 	),
 	component: PuzzlePage,
 });

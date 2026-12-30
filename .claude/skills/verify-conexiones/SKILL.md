@@ -46,6 +46,6 @@ What every script needs to know; the rest is in the [feature pages](./features/R
 ## Evidence
 
 - `pnpm smoke` prints one `✔` for each journey. A failure exits with 1 and logs what the pages showed, with puzzle texts replaced by their place (`‹#12 blue word 3›`): look the word up in `puzzles/` and do not quote it.
-- Screenshots go to `EVIDENCE_DIR` (`.context/tmp` by default); `VIDEO_DIR=<dir>` records a clip. **Only these are safe to share,** because their puzzles are invented or not shown: `kids-*`, `help-*`, `tutorial-*`, `menu-*`, `erase-*`, `privacy-*`, `month-lost*`, `calendar-focus-*`, `archive-focus-*`, `install-help`, `safe-area-end`. Any other can show a real puzzle.
+- Screenshots go to `EVIDENCE_DIR` (`.context/tmp` by default); `VIDEO_DIR=<dir>` records a clip. **Only these are safe to share,** because their puzzles are invented or not shown: `kids-*`, `help-*`, `tutorial-*`, `menu-*`, `erase-*`, `privacy-*`, `month-lost*`, `calendar-focus-*`, `archive-focus-*`, `error-*`, `install-help`, `safe-area-end`. Any other can show a real puzzle.
 - For a report, copy what you need to `.context/`. For a pull request: [pull-request-screenshots.md](./pull-request-screenshots.md).
 - Go the player's way (tap, `Enviar`), capture the action and the state after it, and prove what is saved by reloading. Never pass by weakening an assertion.

@@ -10,6 +10,15 @@ import {
 /** The owner's statistics (`src/metrics/`), where no test may ever arrive. */
 const NO_COUNTER = "--host-resolver-rules=MAP *.goatcounter.com ~NOTFOUND";
 
+/** All that this program has opened. */
+const opened: (Browser | BrowserContext)[] = [];
+
+/** The contexts that are open now, of every browser. */
+export const openContexts = (): BrowserContext[] =>
+	opened.flatMap((it) => ("contexts" in it ? it.contexts() : it));
+
+export const closeBrowsers = () => Promise.all(opened.map((it) => it.close()));
+
 /**
  * Opens a test browser that nobody can hear, headless or with a window. Every
  * script that needs a browser gets it here, because the win sound would play
@@ -41,11 +50,15 @@ export async function openBrowser(
 	if (profile !== undefined) {
 		const type = engine === "chromium" ? chromium : webkit;
 		const context = await type.launchPersistentContext(profile, options);
+		opened.push(context);
 		if (engine === "webkit") await context.addInitScript(muteSpeakers);
 		return context;
 	}
-	if (engine === "chromium") return chromium.launch(options);
-	const browser = await webkit.launch(options);
+	const browser = await (engine === "chromium" ? chromium : webkit).launch(
+		options,
+	);
+	opened.push(browser);
+	if (engine === "chromium") return browser;
 	const newContext = browser.newContext.bind(browser);
 	// `browser.newPage` opens its context with this one too.
 	browser.newContext = async (contextOptions) => {

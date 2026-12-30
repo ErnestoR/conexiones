@@ -124,11 +124,11 @@ jobs:
       - uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
-          key: ${{ runner.os }} ${{ needs.build.outputs.playwright }}${{ contains(fromJSON('["a11y","changes","months"]'), matrix.part) && ' webkit' || '' }}
+          key: ${{ runner.os }} ${{ needs.build.outputs.playwright }}${{ contains(fromJSON('["a11y","changes","errors","months"]'), matrix.part) && ' webkit' || '' }}
       - run: pnpm exec playwright install chromium-headless-shell
       # Some journeys of these parts also run in Safari's engine, which needs packages of the system.
       - run: pnpm exec playwright install --with-deps webkit
-        if: contains(fromJSON('["a11y","changes","months"]'), matrix.part)
+        if: contains(fromJSON('["a11y","changes","errors","months"]'), matrix.part)
       # The site is drawn in the system's font. The runner's is DejaVu, far wider than any
       # phone's, so words that fit on every phone would fail. Liberation Sans comes with the
       # runner too, and is about as wide as phones' fonts: over Android's, under the iPhone's.

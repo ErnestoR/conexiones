@@ -8,6 +8,7 @@ One page for each thing that a player can do: what it is, how to get to it, how 
 - [deep-links.md](./deep-links.md): built pages, `404.html`, unknown addresses [`play`]
 - [difficulty.md](./difficulty.md): the meter and the archive's filters [`play`, `looks`]
 - [end-screen.md](./end-screen.md): confetti, results, sharing, the wait after a loss [`play`, `loss`]
+- [errors.md](./errors.md): when something breaks, saves that cannot be read [`errors`]
 - [kids.md](./kids.md): the kids section [`kids`]
 - [menu.md](./menu.md): settings, light and dark, `Borrar progreso`, `Privacidad` [`menu`]
 - [metrics.md](./metrics.md): visits and games that are counted [`metrics`]

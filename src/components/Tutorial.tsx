@@ -89,8 +89,9 @@ const ICON = { className: "size-4 shrink-0", width: 3 };
 const button = "flex items-center justify-center gap-1.5 whitespace-nowrap";
 /** The name of a button that shows only its icon where three do not fit in a row. */
 const iconOnly = "narrow:sr-only";
+/** 36px tall, right under the notch and with no room to grow; a tap counts 2px above and below it too. */
 const link =
-	"rounded-full px-2.5 py-2 text-sm font-semibold whitespace-nowrap underline underline-offset-4 hover:bg-stone-200 dark:hover:bg-stone-800";
+	"relative after:absolute after:inset-x-0 after:-inset-y-0.5 rounded-full px-2.5 py-2 text-sm font-semibold whitespace-nowrap underline underline-offset-4 hover:bg-stone-200 dark:hover:bg-stone-800";
 
 /**
  * A demonstration of the game that plays itself, over the page: the puzzle
