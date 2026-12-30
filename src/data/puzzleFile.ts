@@ -337,7 +337,7 @@ export function contentIssues(puzzle: PuzzleContent): ContentIssue[] {
 }
 
 /**
- * Checks one puzzle file against the data rules in CLAUDE.md: schema shape,
+ * Checks one puzzle file against the data rules: schema shape,
  * id matching the file name, 16 unique words that the grid permutes exactly,
  * the four difficulties in order, NFC text without stray whitespace, clues that
  * do not give their group away, and the pictogram rules when the tiles are

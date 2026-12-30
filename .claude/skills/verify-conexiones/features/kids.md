@@ -18,6 +18,7 @@ Tap the face next to `Conexiones`.
 
 ## Driving it with Playwright
 
+- The icon is `getByRole("banner").getByRole("link", { name: "Niños", exact: true })`, with `aria-current="page"` inside the section.
 - `pnpm smoke kids` builds a second site in `dist/kids-<port>`, from a copy of the repo with four invented kids puzzles in the place of the real ones and two ordinary ones that open much later (`openKidsSite`), so its screenshots spoil nothing. The real ones are opened by `wordFitJourney`, `lockedJourney` and `offlineJourney`.
 - `expectInKids(page, when)` asserts that every link but the title stays in the section, that the icon is marked and that no difficulty shows; `expectOutsideKids`, that only the icon leads there. Call one of them on every page that a change touches.
 - `kidsPage(browser, day, { width, dark, saved })` opens the site at noon of a day with saves of your choice.

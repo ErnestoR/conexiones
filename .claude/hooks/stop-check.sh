@@ -8,7 +8,7 @@ cd "${CLAUDE_PROJECT_DIR:-.}" || exit 0
 input=$(cat)
 case "$input" in *'"stop_hook_active":true'*) exit 0 ;; esac
 
-changed=$(git status --porcelain -- src scripts puzzles package.json tsconfig.json vite.config.ts biome.json biome.jsonc 2>/dev/null)
+changed=$(git status --porcelain -- src scripts puzzles CLAUDE.md .claude/rules package.json tsconfig.json vite.config.ts biome.json biome.jsonc 2>/dev/null)
 [ -n "$changed" ] || exit 0
 
 out=$(pnpm check 2>&1) && exit 0
