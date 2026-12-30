@@ -5,11 +5,14 @@ import { LockedPuzzle } from "~/components/LockedPuzzle";
 import { NewDayNotice } from "~/components/NewDayNotice";
 import { Skeleton } from "~/components/Skeleton";
 import { useHeadingFocus } from "~/components/useHeadingFocus";
+import { useTomorrow } from "~/components/useMonth";
 import { useDayInPlay, useToday } from "~/components/useToday";
+import { WithPuzzles } from "~/components/WithPuzzles";
+import { untilMonth } from "~/data/months";
 import { puzzles } from "~/data/puzzles";
-import type { Puzzle } from "~/data/schema";
+import { monthFile, type Puzzle } from "~/data/schema";
 import { dayName } from "~/game/calendar";
-import { currentDate, dayOf, puzzlesOn } from "~/game/daily";
+import { currentDate, dayNumber, dayOf, puzzlesOn } from "~/game/daily";
 import { firstUnfinished } from "~/game/progress";
 
 /** `?numero=33`: which of the day's puzzles is on the board. */
@@ -20,6 +23,10 @@ interface HomeSearch {
 export const Route = createFileRoute("/")({
 	validateSearch: ({ numero }): HomeSearch =>
 		Number.isInteger(numero) ? { numero: numero as number } : {},
+	loader: () => {
+		const date = currentDate(puzzles, dayNumber());
+		return untilMonth(date ? monthFile({ date }) : undefined);
+	},
 	head: () => ({ meta: [{ title: "Conexiones · Rompecabezas de hoy" }] }),
 	component: Home,
 });
@@ -39,9 +46,11 @@ function Daily() {
 	const { numero } = Route.useSearch();
 	const { day, catchUp } = useDayInPlay();
 	const date = currentDate(puzzles, day);
-	const newest = currentDate(puzzles, useToday());
+	const today = useToday();
+	const newest = currentDate(puzzles, today);
 	const shown = `${date} ${numero}`;
 	useHeadingFocus(shown);
+	useTomorrow(puzzles, today);
 	if (date === undefined) {
 		const [next] = [...puzzles].sort((a, b) => a.date.localeCompare(b.date));
 		return next ? (
@@ -50,7 +59,6 @@ function Daily() {
 			<p className="text-center">No hay rompecabezas disponibles.</p>
 		);
 	}
-	const ofDay = puzzlesOn(puzzles, date);
 	return (
 		<>
 			<NewDayNotice onPlay={catchUp}>
@@ -59,12 +67,16 @@ function Daily() {
 					: null}
 			</NewDayNotice>
 			{/* A number of another day, left in the URL overnight, is ignored. */}
-			<DailyGame
-				asked={ofDay.find(({ id }) => id === numero)}
-				key={shown}
-				ofDay={ofDay}
-				today={day}
-			/>
+			<WithPuzzles cards={puzzlesOn(puzzles, date)} file={monthFile({ date })}>
+				{(ofDay) => (
+					<DailyGame
+						asked={ofDay.find(({ id }) => id === numero)}
+						key={shown}
+						ofDay={ofDay}
+						today={day}
+					/>
+				)}
+			</WithPuzzles>
 		</>
 	);
 }
@@ -85,6 +97,7 @@ function DailyGame({
 	const isToday = dayOf(puzzle.date) === today;
 	return (
 		<Game
+			day={ofDay}
 			heading={
 				isToday
 					? `Rompecabezas de hoy · #${puzzle.id}`

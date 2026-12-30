@@ -1,3 +1,4 @@
+import { RELEASE_FILE, type Release } from "./releases";
 import { reloadGate } from "./reloadGate";
 import { OFFLINE_PLAY } from "./switch";
 
@@ -8,16 +9,43 @@ import { OFFLINE_PLAY } from "./switch";
 const SCRIPT = new URL(import.meta.url).pathname;
 const RELOADED_KEY = "conexiones:reloaded";
 
-const gate = reloadGate(() => {
-	// Only once per script: if the reload brings the same one back, another would too.
+/** Whether it does: only once per script, because if the reload brings the same one back, another would too. */
+function reload(): boolean {
 	try {
-		if (sessionStorage.getItem(RELOADED_KEY) === SCRIPT) return;
+		if (sessionStorage.getItem(RELOADED_KEY) === SCRIPT) return false;
 		sessionStorage.setItem(RELOADED_KEY, SCRIPT);
 	} catch {
-		return;
+		return false;
 	}
 	window.location.reload();
-});
+	return true;
+}
+
+const gate = reloadGate(reload);
+
+/** `release.json` is tiny. */
+const ASK_MS = 5000;
+
+/**
+ * For a page that lacks a file of its own release, and so has nothing to show
+ * that a reload would take away: loads it again if there is a newer one. Asks
+ * the site itself, because a first visit has no service worker yet. True when
+ * the page is about to go.
+ */
+export async function reloadIfOld(): Promise<boolean> {
+	const base = import.meta.env.BASE_URL;
+	try {
+		const response = await fetch(base + RELEASE_FILE, {
+			cache: "no-store",
+			signal: AbortSignal.timeout(ASK_MS),
+		});
+		const { files } = (await response.json()) as Release;
+		return !(SCRIPT.slice(base.length) in files) && reload();
+	} catch {
+		// No network, or the dev server, which has no releases.
+		return false;
+	}
+}
 
 /** Keeps this page as it is, even when there is a newer release, until the returned function is called. */
 export const holdReload = gate.hold;

@@ -11,7 +11,14 @@ export function useHeadingFocus(shown: string | boolean | undefined): void {
 	useEffect(() => {
 		if (before.current === shown) return;
 		before.current = shown;
-		if (document.activeElement === document.body)
-			document.querySelector<HTMLElement>("main h1")?.focus();
+		focusHeading();
 	}, [shown]);
+}
+
+/** Unless the focus is somewhere already. */
+export function focusHeading(options?: FocusOptions): void {
+	const heading = document.querySelector<HTMLElement>("main h1");
+	if (!heading || document.activeElement !== document.body) return;
+	heading.tabIndex = -1;
+	heading.focus(options);
 }

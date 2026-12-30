@@ -108,6 +108,33 @@ export type Puzzle = z.infer<typeof playerSchema>;
 export type Group = Puzzle["groups"][number];
 export type PictogramPuzzle = Extract<Puzzle, { tiles: "pictogram" }>;
 
+/** What the index has of a puzzle: its number, its day and its kind, and nothing of what is in it. The app has the cards of all the puzzles, the later ones too. */
+export type PuzzleCard = Pick<
+	Puzzle,
+	"id" | "audience" | "date" | "difficulty" | "tiles" | "theme"
+>;
+
+export function cardOf({
+	id,
+	audience,
+	date,
+	difficulty,
+	tiles,
+	theme,
+}: Puzzle): PuzzleCard {
+	return { id, audience, date, difficulty, tiles, theme };
+}
+
+/** The name of the file with what is in a puzzle: each month has one, and another for its kids puzzles. */
+export type MonthFile = `${"puzzles" | "kids"}-${string}`;
+
+export function monthFile({
+	audience,
+	date,
+}: Pick<PuzzleCard, "audience" | "date">): MonthFile {
+	return `${isKids({ audience }) ? "kids" : "puzzles"}-${date.slice(0, 7)}`;
+}
+
 /** The glyph names of a pictogram puzzle; null for a text puzzle, whose tiles show the words themselves. */
 export function pictogramLabels(
 	puzzle: Puzzle,

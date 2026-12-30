@@ -8,20 +8,24 @@ import { Game } from "~/components/Game";
 import { LockedPuzzle } from "~/components/LockedPuzzle";
 import { Skeleton } from "~/components/Skeleton";
 import { useHeadingFocus } from "~/components/useHeadingFocus";
+import { useMonth } from "~/components/useMonth";
 import { useToday } from "~/components/useToday";
-import { puzzleOf } from "~/data/puzzles";
-import { isKids, type Puzzle } from "~/data/schema";
+import { WithPuzzles } from "~/components/WithPuzzles";
+import { untilMonth } from "~/data/months";
+import { puzzleOf, puzzles } from "~/data/puzzles";
+import { isKids, monthFile, type PuzzleCard } from "~/data/schema";
 import { longDayName } from "~/game/calendar";
-import { isOpen } from "~/game/daily";
-import { puzzleLinks } from "~/pictogramFont";
+import { isOpen, puzzlesOn } from "~/game/daily";
+import { headLinks } from "~/headLinks";
 
 export const Route = createFileRoute("/rompecabezas/$id")({
-	loader: ({ params }) => {
+	loader: async ({ params }) => {
 		const id = /^\d+$/.test(params.id) ? Number(params.id) : Number.NaN;
 		const puzzle = puzzleOf(id);
 		if (!puzzle) throw notFound();
 		if (isKids(puzzle))
 			throw redirect({ to: "/ninos/$id", params, replace: true });
+		await untilMonth(monthFile(puzzle));
 		// Only these: what a loader returns is written into the built page, and no puzzle may be read there before its day.
 		return { id, tiles: puzzle.tiles };
 	},
@@ -29,7 +33,7 @@ export const Route = createFileRoute("/rompecabezas/$id")({
 		meta: [
 			{ title: loaderData ? `Conexiones #${loaderData.id}` : "Conexiones" },
 		],
-		links: puzzleLinks(loaderData?.tiles),
+		links: headLinks(puzzleOf(Number(loaderData?.id))),
 	}),
 	notFoundComponent: () => (
 		<main className="mx-auto max-w-lg p-6 text-center">
@@ -41,30 +45,41 @@ export const Route = createFileRoute("/rompecabezas/$id")({
 });
 
 function PuzzlePage() {
-	const puzzle = puzzleOf(Route.useLoaderData().id);
+	const card = puzzleOf(Route.useLoaderData().id);
 	return (
 		<main className="mx-auto max-w-lg px-4 py-4">
 			<ClientOnly fallback={<Skeleton />}>
-				{puzzle ? <PuzzleOfItsDay key={puzzle.id} puzzle={puzzle} /> : null}
+				{card ? <PuzzleOfItsDay card={card} key={card.id} /> : null}
 			</ClientOnly>
 		</main>
 	);
 }
 
 /** Closed until the puzzle's date begins where the player is, also with the page open. */
-function PuzzleOfItsDay({ puzzle }: { puzzle: Puzzle }) {
-	const open = isOpen(puzzle, useToday());
+function PuzzleOfItsDay({ card }: { card: PuzzleCard }) {
+	const open = isOpen(card, useToday());
+	const file = monthFile(card);
+	// Also while it is closed, so that midnight finds its words here.
+	useMonth(file, false);
 	useHeadingFocus(open);
-	if (!open) return <LockedPuzzle puzzle={puzzle} />;
+	if (!open) return <LockedPuzzle puzzle={card} />;
 	return (
-		<Game
-			heading={`Rompecabezas #${puzzle.id}`}
-			note={
-				<p className="text-sm font-semibold first-letter:uppercase">
-					{longDayName(puzzle.date)}
-				</p>
-			}
-			puzzle={puzzle}
-		/>
+		<WithPuzzles cards={puzzlesOn(puzzles, card.date)} file={file}>
+			{(day) => {
+				const puzzle = day.find(({ id }) => id === card.id);
+				return puzzle ? (
+					<Game
+						day={day}
+						heading={`Rompecabezas #${puzzle.id}`}
+						note={
+							<p className="text-sm font-semibold first-letter:uppercase">
+								{longDayName(puzzle.date)}
+							</p>
+						}
+						puzzle={puzzle}
+					/>
+				) : null;
+			}}
+		</WithPuzzles>
 	);
 }

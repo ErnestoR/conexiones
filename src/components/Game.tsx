@@ -14,7 +14,7 @@ import {
 	type Puzzle,
 	pictogramLabels,
 } from "~/data/schema";
-import { dayNumber, puzzlesOn, streakDay } from "~/game/daily";
+import { dayNumber, streakDay } from "~/game/daily";
 import {
 	board,
 	clearSelection,
@@ -74,6 +74,8 @@ import { playsWinSound } from "./winSound";
 
 interface GameProps {
 	puzzle: Puzzle;
+	/** All the puzzles of its day, in order: what the player can go on with. A kids puzzle leads to no other. */
+	day: readonly Puzzle[];
 	heading: string;
 	/** Under the heading, when there is something to say about the day. */
 	note?: ReactNode;
@@ -106,6 +108,7 @@ interface Opened {
 
 export function Game({
 	puzzle,
+	day,
 	heading,
 	note,
 	home = false,
@@ -135,10 +138,6 @@ export function Game({
 	const labels = pictogramLabels(puzzle);
 	const kids = isKids(puzzle);
 	const recorded = useRef(false);
-	/** What the player can go on with: a kids puzzle leads to no other. */
-	const [day] = useState(() =>
-		kids ? [puzzle] : puzzlesOn(puzzles, puzzle.date),
-	);
 	/** The day's other puzzles as they were left: none changes while this one is open. */
 	const [saved] = useState(
 		() => new Map(day.map((p) => [p.id, progressOf(p)] as const)),

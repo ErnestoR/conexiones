@@ -20,6 +20,9 @@ export const KIDS_RESULT_NAMES: Record<Result, string> = {
 	locked: "Cerrado",
 };
 
+/** In the place of a result that is not known, because its puzzle has not arrived. */
+export const UNKNOWN_RESULT = "Por cargar";
+
 /** Each result has a shape of its own, so none is told by color alone. */
 export const RESULT_CLASSES: Record<Result, string> = {
 	won: "text-emerald-700 dark:text-emerald-400",
@@ -73,14 +76,15 @@ const SHAPES: Record<Result, React.ReactNode> = {
 	),
 };
 
-/** A puzzle's result as a small drawing. Decorative: what is around it says the result in words. */
+/** A puzzle's result as a small drawing, or the room for it while it is not known. Decorative: what is around it says the result in words. */
 export function ProgressMark({
 	result,
 	className = "size-3.5",
 }: {
-	result: Result;
+	result: Result | undefined;
 	className?: string;
 }) {
+	if (!result) return <span className={`shrink-0 ${className}`} />;
 	return (
 		<svg
 			aria-hidden="true"

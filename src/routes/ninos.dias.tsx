@@ -1,9 +1,11 @@
 import { ClientOnly, createFileRoute } from "@tanstack/react-router";
+import { ResultsFailed } from "~/components/LoadFailed";
 import { ResultsCalendar } from "~/components/ResultsCalendar";
+import { SkeletonBlock } from "~/components/Skeleton";
+import { useOpening, useResults } from "~/components/useResults";
 import { useToday } from "~/components/useToday";
 import { kidsPuzzles } from "~/data/puzzles";
 import { hasMonth, isMonth, type Month, shownMonth } from "~/game/calendar";
-import { progressOf } from "~/game/progress";
 
 export const Route = createFileRoute("/ninos/dias")({
 	// As in the archive: a wrong month is undefined, which shows the one of the latest puzzle.
@@ -22,16 +24,7 @@ function KidsDays() {
 				Toca un día para jugar.
 			</p>
 			{/* The date and the results are this device's. */}
-			<ClientOnly
-				fallback={
-					<div
-						aria-busy="true"
-						aria-label="Cargando"
-						className="h-96 animate-pulse rounded-lg bg-stone-200 dark:bg-stone-700"
-						role="status"
-					/>
-				}
-			>
+			<ClientOnly fallback={<SkeletonBlock />}>
 				<Results />
 			</ClientOnly>
 		</main>
@@ -44,16 +37,27 @@ function Results() {
 	const { mes } = Route.useSearch();
 	const dates = kidsPuzzles.map(({ date }) => date);
 	const asked = mes !== undefined && hasMonth(dates, mes) ? mes : undefined;
+	const month = shownMonth(kidsPuzzles, asked, today);
+	const results = useResults(kidsPuzzles, month, true);
+	const opening = useOpening(results);
+	if (opening) return <SkeletonBlock />;
 	return (
-		<ResultsCalendar
-			kids
-			month={shownMonth(kidsPuzzles, asked, today)}
-			onMonth={(month) =>
-				navigate({ search: { mes: month }, replace: true, resetScroll: false })
-			}
-			progressOf={progressOf}
-			puzzles={kidsPuzzles}
-			today={today}
-		/>
+		<>
+			<ResultsCalendar
+				kids
+				month={month}
+				onMonth={(month) =>
+					navigate({
+						search: { mes: month },
+						replace: true,
+						resetScroll: false,
+					})
+				}
+				progressOf={results.progressOf}
+				puzzles={kidsPuzzles}
+				today={today}
+			/>
+			<ResultsFailed results={results} />
+		</>
 	);
 }

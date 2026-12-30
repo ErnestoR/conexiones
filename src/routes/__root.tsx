@@ -11,13 +11,13 @@ import { Header } from "~/components/Header";
 import { FOCUS_CLASS } from "~/components/levels";
 import { useLastInput } from "~/components/useLastInput";
 import { usePageFocus } from "~/components/usePageFocus";
+import { askForTheMonth } from "~/data/months";
 import { startOffline } from "~/offline/page";
 import appCss from "../styles.css?url";
 
 export const Route = createRootRoute({
 	head: () => ({
 		meta: [
-			{ charSet: "utf-8" },
 			{
 				name: "viewport",
 				// The page paints behind the notch and the home indicator; `styles.css` keeps its content clear of them.
@@ -101,6 +101,10 @@ function RootDocument({
 	return (
 		<html className={FOCUS_CLASS} data-shell={shell ? "" : undefined} lang="es">
 			<head>
+				<meta charSet="utf-8" />
+				{/* Before the stylesheet, which it would wait for. */}
+				{/* biome-ignore lint/security/noDangerouslySetInnerHtml: written by the build, from the names of its files */}
+				<script dangerouslySetInnerHTML={{ __html: askForTheMonth }} />
 				<HeadContent />
 				{/* Not in `head()`, which keeps only one tag per name. */}
 				<meta

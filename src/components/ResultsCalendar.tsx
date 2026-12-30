@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { type Puzzle, type PuzzleType, puzzleType } from "~/data/schema";
+import { type PuzzleCard, type PuzzleType, puzzleType } from "~/data/schema";
 import { themeOfDay } from "~/data/themes";
 import {
 	dayName,
@@ -18,6 +18,7 @@ import {
 	ProgressMark,
 	RESULT_NAMES,
 	type Result,
+	UNKNOWN_RESULT,
 } from "./ProgressMark";
 import { pressable } from "./pressable";
 import { ThemeMark } from "./ThemeMark";
@@ -44,8 +45,9 @@ const PLACES: Record<PuzzleType, string> = {
 const RESULTS: Result[] = ["won", "lost", "playing", "none", "locked"];
 
 interface ResultsCalendarProps {
-	puzzles: readonly Puzzle[];
-	progressOf: (puzzle: Puzzle) => Progress;
+	puzzles: readonly PuzzleCard[];
+	/** Undefined while it is not known. */
+	progressOf: (puzzle: PuzzleCard) => Progress | undefined;
 	/** Number of the player's local day. */
 	today: number;
 	/** The month it shows (`shownMonth`). */
@@ -174,25 +176,30 @@ function Day({
 	today,
 }: {
 	date: string;
-	day: readonly Puzzle[];
+	day: readonly PuzzleCard[];
 	/** Its puzzles are the ones on the home page. */
 	isDaily: boolean;
 	isToday: boolean;
 	kids: boolean;
-	progressOf: (puzzle: Puzzle) => Progress;
+	progressOf: (puzzle: PuzzleCard) => Progress | undefined;
 	today: number;
 }) {
 	const theme = day.find((puzzle) => puzzle.theme)?.theme ?? themeOfDay(date);
 	const open = isOpen({ date }, today);
-	const resultOf = (puzzle: Puzzle): Result =>
+	const resultOf = (puzzle: PuzzleCard): Result | undefined =>
 		open ? progressOf(puzzle) : "locked";
+	const nameOf = (puzzle: PuzzleCard) => {
+		const result = resultOf(puzzle);
+		if (!result) return UNKNOWN_RESULT;
+		return (kids ? KIDS_RESULT_NAMES : RESULT_NAMES)[result];
+	};
 	const label = [
 		isToday ? `${dayName(date)}, hoy` : dayName(date),
 		...(theme ? [themeLabel(theme)] : []),
 		...day.map((puzzle) =>
 			kids
-				? KIDS_RESULT_NAMES[resultOf(puzzle)]
-				: `${typeName(puzzleType(puzzle))}: ${RESULT_NAMES[resultOf(puzzle)].toLowerCase()}`,
+				? nameOf(puzzle)
+				: `${typeName(puzzleType(puzzle))}: ${nameOf(puzzle).toLowerCase()}`,
 		),
 		...(day.length === 0 ? ["Sin rompecabezas"] : []),
 	].join(". ");
@@ -239,7 +246,8 @@ function Day({
 		className: `${box} border-stone-300 dark:border-stone-700 ${className}`,
 		style,
 	};
-	const start = day.find((puzzle) => !isFinished(progressOf(puzzle))) ?? day[0];
+	const start =
+		day.find((puzzle) => !isFinished(progressOf(puzzle) ?? "none")) ?? day[0];
 	return isDaily ? (
 		<Link {...link} to={kids ? "/ninos" : "/"}>
 			{face}
@@ -247,7 +255,7 @@ function Day({
 	) : (
 		<Link
 			{...link}
-			params={{ id: String((start as Puzzle).id) }}
+			params={{ id: String((start as PuzzleCard).id) }}
 			to={kids ? "/ninos/$id" : "/rompecabezas/$id"}
 		>
 			{face}
