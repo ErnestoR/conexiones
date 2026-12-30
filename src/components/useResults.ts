@@ -3,6 +3,7 @@ import { fetchEarly } from "~/data/months";
 import { monthFile, type PuzzleCard } from "~/data/schema";
 import { type Month, monthOf, nextMonth } from "~/game/calendar";
 import { isStarted, type Progress, progressOf } from "~/game/progress";
+import { useResets } from "./reset";
 import { type MonthWait, useMonth } from "./useMonth";
 
 export interface Results {
@@ -22,6 +23,8 @@ export function useResults(
 	month: Month,
 	kids = false,
 ): Results {
+	// When the player erases their progress, all of this is read again.
+	useResets();
 	const fileOf = (month: Month) =>
 		monthFile({ audience: kids ? "kids" : undefined, date: month });
 	const playedIn = (month: Month) =>

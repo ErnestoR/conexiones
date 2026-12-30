@@ -26,10 +26,12 @@ export function alongButtons(
 
 /**
  * Where the focus is while the player has not put it anywhere: on nothing, or
- * where the page left it, which is the heading or, once the rules are closed,
- * the button that opened them.
+ * where the page left it, which is the heading or, once the rules or the menu
+ * are closed, the button that opened them.
  */
-const NOWHERE = 'body, h1, [aria-haspopup="dialog"]';
+const NOWHERE = "body, h1, [aria-haspopup]";
+/** While one of these is open, the arrows are its own. */
+const OVER_THE_PAGE = 'dialog[open], [role="menu"]';
 
 /**
  * The first of these arrows leads into `area`, to the first element of
@@ -47,7 +49,7 @@ export function useFirstArrow(
 		const onKey = (event: globalThis.KeyboardEvent) => {
 			if (!arrows.test(event.key) || !isAlone(event)) return;
 			if (!(event.target as Element).matches(NOWHERE)) return;
-			if (document.querySelector("dialog[open]")) return;
+			if (document.querySelector(OVER_THE_PAGE)) return;
 			const first = area.current?.querySelector<HTMLElement>(target);
 			if (!first) return;
 			event.preventDefault();

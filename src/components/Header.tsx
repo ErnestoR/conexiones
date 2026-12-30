@@ -1,7 +1,7 @@
 import { Link, useMatchRoute } from "@tanstack/react-router";
 import { PRIMARY_CLASS } from "./Controls";
 import { KidsIcon } from "./KidsIcon";
-import { SoundSwitch } from "./SoundSwitch";
+import { Menu } from "./Menu";
 
 const pill = "rounded-full hover:bg-stone-200 dark:hover:bg-stone-800";
 /** The box behind the text is 32px tall; a tap counts 4px above and below it too. */
@@ -18,7 +18,7 @@ function skip() {
 }
 
 /**
- * The title, the links between pages and the sound switch. The kids section has
+ * The title, the links between pages and the menu. The kids section has
  * links of its own, which stay in it; the title leads back to the ordinary game.
  * `shell`: the page built for no URL in particular, which has the ordinary links.
  */
@@ -36,8 +36,8 @@ export function Header({ shell }: { shell: boolean }) {
 			>
 				Saltar al contenido
 			</button>
-			{/* Under 360px everything is a little closer, to stay on one line down to 320px. On a narrower or enlarged screen the links and the switch drop, whole, under the title. */}
-			<div className="mx-auto flex max-w-lg flex-wrap items-center justify-between gap-y-2 px-4 py-3">
+			{/* Under 360px everything is a little closer, to stay on one line down to 320px. On a narrower or enlarged screen the links and the menu drop, whole, under the title, and with very large letters the margins shrink. */}
+			<div className="relative mx-auto flex max-w-lg flex-wrap items-center justify-between gap-y-2 px-[min(--spacing(4),5vw)] py-3">
 				<div className="flex items-center gap-1.5 max-[359px]:gap-1">
 					<Link
 						className="text-xl font-black tracking-tight max-[359px]:text-lg"
@@ -73,8 +73,11 @@ export function Header({ shell }: { shell: boolean }) {
 							</Link>
 						)}
 					</nav>
-					{/* Its margin reaches into the page's, so that the speaker, not the box around it, ends where the page does. */}
-					<SoundSwitch className="-my-1.5 -mr-3" />
+					{/* Its margin reaches into the page's, so that the icon, not the box around it, ends where the page does. */}
+					<Menu
+						className="-my-1.5 -mr-[min(--spacing(3),3.75vw)]"
+						kids={kids}
+					/>
 				</div>
 			</div>
 		</header>

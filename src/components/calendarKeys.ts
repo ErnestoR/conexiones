@@ -15,6 +15,7 @@ import {
 	topDay,
 } from "~/game/calendar";
 import { alongButtons, isAlone, isUsable, useFirstArrow } from "./arrowKeys";
+import { pressOnce } from "./pressable";
 
 /** A day, or a button of the month changer: 0 is the month before, 1 the next one. */
 export type Spot = { day: string } | { button: number };
@@ -123,8 +124,7 @@ export function useCalendarKeys({
 			focused.current = null;
 		},
 		onKeyDown: (event) => {
-			// Held down, `Enter` would run through the months.
-			if (event.key === "Enter" && event.repeat) event.preventDefault();
+			pressOnce(event);
 			if (!isAlone(event)) return;
 			const { buttons, dayAt } = partsOf(ref.current);
 			const at = buttons.indexOf(event.target as HTMLButtonElement);

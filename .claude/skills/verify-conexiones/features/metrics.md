@@ -6,7 +6,7 @@ The published site counts visits and games with GoatCounter, through a small sen
 
 - **Visits:** `/`, `/archivo` and `/rompecabezas`, a second after the page has loaded and then at once from page to page, never while the router is loading the next one. The same page counts again after 8 hours, for an app that stays open.
 - **Games:** `play` and `<type>-started` at the first guess; `<type>-won` or `<type>-lost`, with `tips-0` to `tips-3`, and `<type>-tips` at the end. Once per device: a reload, an old result and other tabs add nothing.
-- **Left out:** the kids section, any address but the published one, path included, the site inside a frame, a browser that a script drives (`navigator.webdriver`), and a device with `Contar este dispositivo` off, at the end of the rules in `¿Cómo se juega?`. `#toggle-goatcounter` in the address does the same and says so.
+- **Left out:** the kids section, any address but the published one, path included, the site inside a frame, a browser that a script drives (`navigator.webdriver`), the page about privacy, and a device with `Contar este dispositivo` off on that page ([menu.md](./menu.md)). `#toggle-goatcounter` in the address does the same and says so; the switch follows it, also in another tab.
 - **Lost for good:** a count without a network or with an ad blocker. The service worker does not touch it.
 
 ## Driving it with Playwright

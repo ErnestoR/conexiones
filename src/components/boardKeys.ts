@@ -7,6 +7,7 @@ import {
 } from "react";
 import { GROUP_SIZE } from "~/game/engine";
 import { alongButtons, isAlone, isUsable, useFirstArrow } from "./arrowKeys";
+import { pressOnce } from "./pressable";
 
 /** A tile, by its place on the board, or a button under it, by its place in the row. */
 export interface Place {
@@ -102,8 +103,7 @@ export function useBoardKeys(playing: boolean): {
 			focused.current = null;
 		},
 		onKeyDown: (event) => {
-			// Held down, `Enter` would press again and again, and use up the tips.
-			if (event.key === "Enter" && event.repeat) event.preventDefault();
+			pressOnce(event);
 			if (!isAlone(event)) return;
 			const parts = partsOf(ref.current);
 			const from = event.target as HTMLButtonElement;

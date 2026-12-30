@@ -20,6 +20,10 @@ export const SECONDARY_CLASS = `${base} border-stone-900 bg-transparent hover:bg
 /** The filled button, for what comes next. */
 export const PRIMARY_CLASS = `${base} border-stone-900 bg-stone-900 text-stone-50 hover:bg-stone-700 dark:border-stone-100 dark:bg-stone-100 dark:text-stone-900 dark:hover:bg-stone-300 aria-disabled:bg-transparent dark:aria-disabled:bg-transparent`;
 
+/** A round button with only an icon. The focus ring is inside its circle: on a phone there is no room around it. */
+export const ROUND_CLASS =
+	"flex size-11 shrink-0 items-center justify-center rounded-full text-stone-600 hover:bg-stone-200 focus-visible:shadow-none focus-visible:-outline-offset-4 dark:text-stone-400 dark:hover:bg-stone-800";
+
 /** How the tutorial shows that it presses a button. */
 const PRESSED_CLASS = "scale-90 outline-3 outline-offset-2 outline-amber-500";
 

@@ -3,11 +3,11 @@ import { createRequire } from "node:module";
 import { describe, expect, it } from "vitest";
 import { DIFFICULTIES, DIFFICULTY_TIERS } from "~/data/schema";
 import { THEME_IDS, THEMES } from "~/data/themes";
-import { SECONDARY_CLASS } from "./Controls";
+import { ROUND_CLASS, SECONDARY_CLASS } from "./Controls";
 import { PICTOGRAM_CLASS, TIER_CLASSES, UNLIT_CLASS } from "./difficulty";
 import { DIFFICULTY_CLASSES, FOCUS_CLASS } from "./levels";
+import { DANGER_CLASS, ITEM_CLASS } from "./Menu";
 import { RESULT_CLASSES } from "./ProgressMark";
-import { SOUND_CLASS } from "./SoundSwitch";
 import { TIP_DISC_CLASS, tileClasses } from "./Tile";
 import {
 	DAY_ROWS,
@@ -202,11 +202,24 @@ describe.each(MODES)("in %s mode, at least 3:1", (mode) => {
 		]);
 	});
 
-	it("the sound switch, resting or hovered", () => {
-		expectReadable("the speaker", classColor(SOUND_CLASS, mode, "", "text"), [
+	it("the round buttons, resting or hovered: the menu's and the sound switch", () => {
+		expectReadable("the icon", classColor(ROUND_CLASS, mode, "", "text"), [
 			["the page", classColor(PAGE, mode)],
-			["its hovered box", classColor(SOUND_CLASS, mode, "hover:", "bg")],
+			["its hovered box", classColor(ROUND_CLASS, mode, "hover:", "bg")],
 		]);
+	});
+
+	it("the menu's items, at least 4.5:1, resting or hovered", () => {
+		for (const classes of [ITEM_CLASS, DANGER_CLASS])
+			expectReadable(
+				"an item",
+				classColor(classes, mode, "", "text"),
+				[
+					["the menu", classColor(PAGE, mode)],
+					["its hovered box", classColor(classes, mode, "hover:", "bg")],
+				],
+				TEXT_MINIMUM,
+			);
 	});
 
 	it("the ring of the keyboard's focus", () => {
@@ -234,9 +247,10 @@ describe.each(MODES)("in %s mode, at least 3:1", (mode) => {
 	});
 
 	it("selected text, at least 4.5:1, on the page and on every bar", () => {
-		const selection = /::selection \{\s*@apply ([^;]+);/.exec(
-			styles,
-		)?.[1] as string;
+		// The page's, and then what dark mode changes.
+		const selection = [...styles.matchAll(/::selection \{\s*@apply ([^;]+);/g)]
+			.map(([, classes], i) => (i ? `dark:${classes}` : classes))
+			.join(" ");
 		const back = classColor(selection, mode, "", "bg");
 		expectReadable(
 			"the text",

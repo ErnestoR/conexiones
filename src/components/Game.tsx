@@ -40,10 +40,9 @@ import { share, shareText } from "~/game/share";
 import {
 	loadGame,
 	loadStats,
+	openProgress,
 	recordResult,
 	type Stats,
-	saveGame,
-	saveStats,
 } from "~/game/storage";
 import { askTip, shownTips, tipsLeft } from "~/game/tips";
 import { countFinish, countStart } from "~/metrics/page";
@@ -58,13 +57,16 @@ import { DifficultyIndicator } from "./DifficultyIndicator";
 import { EndScreen } from "./EndScreen";
 import { entryName } from "./entryName";
 import { Mistakes } from "./Mistakes";
+import { useMenu } from "./menuState";
 import {
 	BOUNCE_TOTAL_MS,
 	LOSS_END_SCREEN_MS,
 	MOTION,
 	TIP_GUARD_MS,
+	TOAST_MS,
 } from "./motion";
 import { PlayIcon } from "./PlayIcon";
+import { useResets } from "./reset";
 import { isSoundOn, playWinSound, readyWinSound, stopWinSound } from "./sound";
 import { ThemeMark } from "./ThemeMark";
 import { TipList } from "./TipList";
@@ -86,8 +88,6 @@ interface GameProps {
 	today?: number;
 }
 
-const TOAST_MS = 1800;
-
 /**
  * A group on its way into a bar. `words` is the whole visible board with the
  * group's four words first: while moving, all of them are tiles; while merging,
@@ -107,7 +107,12 @@ interface Opened {
 	byHand: boolean;
 }
 
-export function Game({
+/** The puzzle as it was left. When the player erases their progress, here or in another tab, it starts again from nothing. */
+export function Game(props: GameProps) {
+	return <OpenGame key={useResets()} {...props} />;
+}
+
+function OpenGame({
 	puzzle,
 	day,
 	heading,
@@ -134,11 +139,14 @@ export function Game({
 	const [showEnd, setShowEnd] = useState(false);
 	/** After a loss, with every group in its bar: the end screen opens by itself unless the player does something else first. */
 	const [endPending, setEndPending] = useState(false);
+	/** The end screen waits for the menu and its question: it would cover them and take the keyboard from them. */
+	const menuOpen = useMenu() !== null;
 	const [stats, setStats] = useState<Stats | null>(null);
 	const reduced = useReducedMotion();
 	const labels = pictogramLabels(puzzle);
 	const kids = isKids(puzzle);
 	const recorded = useRef(false);
+	const [progress] = useState(openProgress);
 	/** The day's other puzzles as they were left: none changes while this one is open. */
 	const [saved] = useState(
 		() => new Map(day.map((p) => [p.id, progressOf(p)] as const)),
@@ -232,7 +240,7 @@ export function Game({
 			if (saved && saved.guesses.length > 0 && guesses.length === 0) return;
 			// Counted in any tab is counted: once per device.
 			recorded.current ||= saved?.recorded ?? false;
-			saveGame(puzzle.id, {
+			progress.saveGame(puzzle.id, {
 				v: 1,
 				order: [...order],
 				guesses: guesses.map((g) => [...g]),
@@ -240,7 +248,7 @@ export function Game({
 				recorded: recorded.current,
 			});
 		},
-		[puzzle.id, savedNow],
+		[progress, puzzle.id, savedNow],
 	);
 
 	const { order, guesses, tips } = state;
@@ -270,11 +278,11 @@ export function Game({
 				won: status(final) === "won",
 				daily: streak && { ...streak, over },
 			});
-			saveStats(next);
+			progress.saveStats(next);
 			setStats(next);
 			save(final);
 		},
-		[save, savedNow, day, streak, kids, puzzle.id],
+		[save, savedNow, progress, day, streak, kids, puzzle.id],
 	);
 
 	/** Opens the end screen and gives the board back (only `Ver resultado` is left to press). */
@@ -312,7 +320,8 @@ export function Game({
 	);
 
 	useEffect(() => {
-		if (!endPending) return;
+		// Behind the menu the groups are not in sight: once it closes, the player has the whole time again.
+		if (!endPending || menuOpen) return;
 		const timer = setTimeout(() => {
 			setEndPending(false);
 			// Not under the tutorial, if the player is watching it.
@@ -327,7 +336,7 @@ export function Game({
 			clearTimeout(timer);
 			document.removeEventListener("visibilitychange", cancelIfAway);
 		};
-	}, [endPending]);
+	}, [endPending, menuOpen]);
 
 	/** Total time of a collapse; zero under reduced motion, where the bar just appears. */
 	const collapseMs = reduced ? 0 : MOTION.move + MOTION.merge;
@@ -592,8 +601,8 @@ export function Game({
 				<Tutorial {...tutorial} onClose={closeTutorial} puzzle={puzzle} />
 			) : null}
 			<Toast message={showEnd ? null : toast} />
-			{/* Not over the tutorial, which can be open since the confetti. */}
-			{showEnd && !tutorial ? (
+			{/* Not over the tutorial or the menu, which can be open since the confetti. */}
+			{showEnd && !tutorial && !menuOpen ? (
 				<EndScreen
 					groups={puzzle.groups}
 					home={home}

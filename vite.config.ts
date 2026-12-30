@@ -54,7 +54,8 @@ export default defineConfig({
 		tanstackStart({
 			// The routes stay in the main file. Files of their own save a page nothing, and an update neither: a change in any of them changes them all.
 			router: { codeSplittingOptions: { defaultBehavior: [] } },
-			pages: puzzlePages,
+			// No built page links to the one about privacy either: the menu is closed.
+			pages: [...puzzlePages, { path: "/privacidad" }],
 			prerender: {
 				enabled: true,
 				crawlLinks: true,

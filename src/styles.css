@@ -4,6 +4,9 @@
 @import "./assets/pictograms/font.css";
 @source "./**/*.{ts,tsx}";
 
+/* `dark:` goes by what the page has decided from the player's choice and the device (`src/components/appearance.ts`), never by the device alone. */
+@custom-variant dark (&:where([data-mode="dark"], [data-mode="dark"] *));
+
 @theme {
 	--font-sans:
 		"Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
@@ -81,7 +84,14 @@
 		outline-offset: 0;
 	}
 	/* The page gives these the focus by itself, and the browser then shows the ring also to a player who has pressed no key: `useLastInput`. */
-	html:not([data-by-key]) :is(h1, h2, dialog *):focus-visible {
+	html:not([data-by-key])
+		:is(
+			h1,
+			h2,
+			dialog *,
+			[role="menu"] *,
+			[aria-haspopup="menu"]
+		):focus-visible {
 		outline: none;
 		box-shadow: none;
 	}
@@ -91,7 +101,11 @@
 	}
 	/* In the colors of the ring, not the browser's blue. The purple is deeper, to show on a purple bar too. */
 	::selection {
-		@apply bg-sky-700 text-stone-50 dark:bg-fuchsia-700;
+		@apply bg-sky-700 text-stone-50;
+	}
+	/* Not with `dark:`, which would have to come after the pseudo-element. */
+	[data-mode="dark"] ::selection {
+		@apply bg-fuchsia-700;
 	}
 	/* While a dialog is open, a finger or a wheel over it does not scroll the page behind. */
 	html:has(dialog:modal) {
