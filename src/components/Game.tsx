@@ -163,7 +163,7 @@ function OpenGame({
 	/** How the tutorial was opened, while it is open. */
 	const [tutorial, setTutorial] = useState<Opened | null>(null);
 	const tutorialOpen = useRef(false);
-	/** Whether another tap on `Pista` would be the second one of a double tap. */
+	/** Whether another tap would be the second one of a double tap on `Pista`. */
 	const tipJustGiven = useRef(false);
 
 	/** Runs `fn` after `ms`, or right away when there is nothing to wait for. */
@@ -450,9 +450,13 @@ function OpenGame({
 		say("Tablero mezclado.");
 	};
 
+	/** What the buttons under the board do. Right after a tip, nothing: the page scrolls to it, and with large letters another button can stop under the finger, where a double tap would send the guess. */
+	const unlessTipJustGiven = (press: () => void) => () => {
+		if (!tipJustGiven.current) press();
+	};
+
 	/** Gives the next tip and brings it into view: on a short phone it opens under the fold. */
 	const onTip = () => {
-		if (tipJustGiven.current) return;
 		tipJustGiven.current = true;
 		afterDoubleTap(() => {
 			tipJustGiven.current = false;
@@ -561,10 +565,12 @@ function OpenGame({
 						canDeselect={state.selected.length > 0}
 						canSubmit={state.selected.length === GROUP_SIZE}
 						disabled={!playing || busy}
-						onDeselect={() => setState((s) => clearSelection(s))}
-						onShuffle={onShuffle}
-						onSubmit={onSubmit}
-						onTip={onTip}
+						onDeselect={unlessTipJustGiven(() =>
+							setState((s) => clearSelection(s)),
+						)}
+						onShuffle={unlessTipJustGiven(onShuffle)}
+						onSubmit={unlessTipJustGiven(onSubmit)}
+						onTip={unlessTipJustGiven(onTip)}
 						tipsLeft={tipsLeft(state)}
 					/>
 					{/* Remounted once saved progress is in, so restored tips are not read out as new. */}
