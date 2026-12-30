@@ -1,5 +1,6 @@
 import { ClientOnly, createFileRoute } from "@tanstack/react-router";
 import { ResultsCalendar } from "~/components/ResultsCalendar";
+import { useResets } from "~/components/reset";
 import { useToday } from "~/components/useToday";
 import { kidsPuzzles } from "~/data/puzzles";
 import { hasMonth, isMonth, type Month, shownMonth } from "~/game/calendar";
@@ -41,6 +42,8 @@ function KidsDays() {
 function Results() {
 	const navigate = Route.useNavigate();
 	const today = useToday();
+	// What is saved is read again below.
+	useResets();
 	const { mes } = Route.useSearch();
 	const dates = kidsPuzzles.map(({ date }) => date);
 	const asked = mes !== undefined && hasMonth(dates, mes) ? mes : undefined;

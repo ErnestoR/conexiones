@@ -1,5 +1,6 @@
 import { useRouter } from "@tanstack/react-router";
 import { useEffect } from "react";
+import { setting } from "~/components/setting";
 import type { Puzzle } from "~/data/schema";
 import type { GameState } from "~/game/engine";
 import { SITE_URL } from "~/game/share";
@@ -31,13 +32,19 @@ export function isCounted(): boolean {
 	}
 }
 
+/** What the switch shows. It follows `#toggle-goatcounter` and the other tabs. */
+const shown = setting(isCounted, () => {});
+/** Only in what the browser draws, not in the built page. */
+export const useCounted = shown.use;
+
 export function setCounted(counted: boolean): void {
 	try {
 		if (counted) localStorage.removeItem(LEFT_OUT_KEY);
 		else localStorage.setItem(LEFT_OUT_KEY, LEFT_OUT);
 	} catch {
-		// Nothing can be kept here: it goes on counting, and whoever asks sees it.
+		// Nothing can be kept here: it goes on counting, and the switch says so.
 	}
+	shown.set(isCounted());
 }
 
 /** Only the published site counts: not a development server, a preview, a test, a copy of the repo, another site at the same origin or somebody's page with this one in a frame. Nor a browser that a script drives, wherever it goes. */

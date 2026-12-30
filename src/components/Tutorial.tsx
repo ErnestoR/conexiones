@@ -19,6 +19,7 @@ import {
 import { holdReload } from "~/offline/page";
 import { PRIMARY_CLASS, SECONDARY_CLASS } from "./Controls";
 import { HelpPanel } from "./HelpPanel";
+import { LineIcon } from "./LineIcon";
 import { openModal } from "./openModal";
 import { PlayIcon } from "./PlayIcon";
 import { TutorialStage } from "./TutorialStage";
@@ -83,23 +84,7 @@ function usePlayer(scenes: readonly Scene[], byHand: boolean, shown: boolean) {
 	};
 }
 
-/** Two bars to pause, or an arrow to go back. */
-function LineIcon({ path }: { path: string }) {
-	return (
-		<svg
-			aria-hidden="true"
-			className="size-4 shrink-0"
-			fill="none"
-			stroke="currentColor"
-			strokeLinecap="round"
-			strokeLinejoin="round"
-			strokeWidth={3}
-			viewBox="0 0 24 24"
-		>
-			<path d={path} />
-		</svg>
-	);
-}
+const ICON = { className: "size-4 shrink-0", width: 3 };
 
 const button = "flex items-center justify-center gap-1.5 whitespace-nowrap";
 /** The name of a button that shows only its icon where three do not fit in a row. */
@@ -226,7 +211,7 @@ export function Tutorial({
 								onClick={goByTap(-1)}
 								type="button"
 							>
-								<LineIcon path="m15 5-7 7 7 7" />
+								<LineIcon {...ICON} path="m15 5-7 7 7 7" />
 							</button>
 							{isLast || !reduced ? (
 								<button
@@ -239,7 +224,7 @@ export function Tutorial({
 										"Ver otra vez"
 									) : auto ? (
 										<>
-											<LineIcon path="M8 5v14M16 5v14" />
+											<LineIcon {...ICON} path="M8 5v14M16 5v14" />
 											<span className={iconOnly}>Pausar</span>
 										</>
 									) : (

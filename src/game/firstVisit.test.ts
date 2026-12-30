@@ -1,11 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { takeFirstVisit } from "./firstVisit";
-import { saveGame } from "./storage";
+import { openProgress } from "./storage";
 
 const puzzles = [{ id: 1 }, { id: 2 }];
 const kids = [{ id: 3 }];
 const save = (id: number, played: { guesses?: string[][]; tips?: "blue"[] }) =>
-	saveGame(id, {
+	openProgress().saveGame(id, {
 		v: 1,
 		order: [],
 		guesses: [],

@@ -10,6 +10,7 @@ import { PICTOGRAM_CLASS, typeName } from "~/components/difficulty";
 import { PictogramIcon } from "~/components/PictogramIcon";
 import { RESULT_NAMES } from "~/components/ProgressMark";
 import { ResultsCalendar } from "~/components/ResultsCalendar";
+import { useResets } from "~/components/reset";
 import { ThemeMark } from "~/components/ThemeMark";
 import {
 	archiveRow,
@@ -103,6 +104,8 @@ function Results() {
 	const navigate = useNavigate({ from: Route.fullPath });
 	const search = Route.useSearch();
 	const today = useToday();
+	// What is saved is read again below.
+	useResets();
 	const open = puzzles.filter((puzzle) => isOpen(puzzle, today));
 	const progress = new Map(open.map((p) => [p.id, progressOf(p)] as const));
 	const saved = (puzzle: Puzzle) => progress.get(puzzle.id) ?? "none";

@@ -2,11 +2,13 @@ import {
 	createRootRoute,
 	HeadContent,
 	Outlet,
+	ScriptOnce,
 	Scripts,
 	useHydrated,
 	useRouter,
 } from "@tanstack/react-router";
 import { type ReactNode, useEffect, useState } from "react";
+import { keepPainted, PAINT_FIRST } from "~/components/appearance";
 import { Header } from "~/components/Header";
 import { FOCUS_CLASS } from "~/components/levels";
 import { useLastInput } from "~/components/useLastInput";
@@ -81,6 +83,7 @@ function RootComponent() {
 	useLastInput();
 	useVisits();
 	useEffect(startOffline, []);
+	useEffect(keepPainted, []);
 	return (
 		<RootDocument shell={shell}>
 			{/* The shell's header marks `Hoy`. A new key draws it again, because hydration does not correct attributes. */}
@@ -101,20 +104,17 @@ function RootDocument({
 	shell: boolean;
 }) {
 	return (
-		<html className={FOCUS_CLASS} data-shell={shell ? "" : undefined} lang="es">
+		// The script in its head marks it before React takes the page over.
+		<html
+			className={FOCUS_CLASS}
+			data-shell={shell ? "" : undefined}
+			lang="es"
+			suppressHydrationWarning
+		>
 			<head>
+				{/* It also adds the `theme-color` of the browser's bars. */}
+				<ScriptOnce>{PAINT_FIRST}</ScriptOnce>
 				<HeadContent />
-				{/* Not in `head()`, which keeps only one tag per name. */}
-				<meta
-					content="#fafaf9"
-					media="(prefers-color-scheme: light)"
-					name="theme-color"
-				/>
-				<meta
-					content="#1c1917"
-					media="(prefers-color-scheme: dark)"
-					name="theme-color"
-				/>
 			</head>
 			<body className="safe-p-0 min-h-dvh bg-stone-50 text-stone-900 antialiased dark:bg-stone-900 dark:text-stone-100">
 				{children}
