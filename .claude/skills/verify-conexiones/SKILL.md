@@ -91,8 +91,8 @@ A pull request that changes what players see shows it in its description, under 
 `gh` uploads them (`--attach`, in 2.106 and later), so no image goes into the repo. Write the description in `body.md`, beside the images, with Markdown links, in a table if there is a before and an after:
 
 ```md
-| | Before | After |
-| --- | --- | --- |
+|       | Before                                            | After                                               |
+| ----- | ------------------------------------------------- | --------------------------------------------------- |
 | Light | ![A thin line around the tile](./ring-before.png) | ![A thicker ring around the tile](./ring-after.png) |
 ```
 
