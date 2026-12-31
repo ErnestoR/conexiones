@@ -22,7 +22,7 @@ PORT=4180 pnpm smoke <part>                                   # pnpm smoke --lis
 
 ## Drive
 
-`scripts/smoke.ts` is the harness. To add a journey, extend it; for a look of your own, write a throwaway script in `.context/tmp`:
+`scripts/smoke/<part>.ts` has the journeys of each part: open only the one you need. Where a new one goes: [browser-tests.md](../../rules/browser-tests.md). For a look of your own, write a throwaway script in `.context/tmp`:
 
 ```ts
 import { openBrowser } from "../../scripts/silent-browser.ts";
@@ -34,7 +34,7 @@ const browser = await openBrowser("webkit"); // or "chromium", and Playwright's 
 What every script needs to know; the rest is in the [feature pages](./features/README.md):
 
 - **The tutorial** covers the board of somebody new. Set `conexiones:tutorial` and `conexiones:tutorial:kids` to `true` in localStorage before the page loads.
-- **The day** decides what is open: `page.clock.setFixedTime` for a day, `page.clock.install({ time })` to watch midnight pass. Contexts from `scripts/smoke.ts` start at noon of the last date with a puzzle. To see a state without playing it, seed `conexiones:puzzle:<id>` (`savedGame`).
+- **The day** decides what is open: `page.clock.setFixedTime` for a day, `page.clock.install({ time })` to watch midnight pass. Contexts of `pnpm smoke` start at noon of the last date with a puzzle. To see a state without playing it, seed `conexiones:puzzle:<id>` (`savedGame`).
 - **Board:** `getByLabel("Tablero")`; in it, a tile is `getByRole("button", { name: "<Word>", exact: true })`, by the stored word, not in capitals. Then `Enviar`, `Mezclar`, `Deseleccionar todo`. A wrong guess stays selected: clear it before the next one.
 - **What cannot be pressed** has `aria-disabled`, not `disabled`. Playwright's auto-wait and `isEnabled()` know it, the CSS `:disabled` does not.
 - **Toasts** need `exact: true`: a hidden `status` says the same with more in it.

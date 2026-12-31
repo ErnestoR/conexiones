@@ -14,7 +14,7 @@ The published site counts visits and games with GoatCounter, through a small sen
 `pnpm smoke metrics` runs it all. By hand:
 
 - **Never let a request reach the counter.** `openBrowser` keeps Chromium from finding it; in WebKit, route `*.goatcounter.com` yourself.
-- The game counts only under `https://ernestor.github.io/conexiones/`. `publishedPhone` in `scripts/smoke.ts` opens that address and answers it from the build under test with `context.route`, also for the service worker, and makes `navigator.webdriver` false.
+- The game counts only under `https://ernestor.github.io/conexiones/`. `publishedPhone` in `scripts/smoke/metrics.ts` opens that address and answers it from the build under test with `context.route`, also for the service worker, and makes `navigator.webdriver` false.
 - A count is a `POST` to `https://ernestor.goatcounter.com/count`: `p` name, `t` title, `e` an event, `ns` counted every time, `r` how many tips.
 - In every other part, a context that tries to count fails its journey (`visitorsOf`).
 
