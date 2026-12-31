@@ -25,5 +25,5 @@ Tap the face next to `Conexiones`.
 
 ## Gotchas
 
-- `playable` in `scripts/smoke.ts` has only the ordinary puzzles; `everyPlayable` has both, and `pathOf(p)` says where one opens.
+- `playable` in `scripts/smoke/shared/puzzles.ts` has only the ordinary puzzles; `everyPlayable` has both, and `pathOf(p)` says where one opens.
 - The shell (`404.html`) is built with the ordinary links. `Header` draws the kids ones once React has taken over.

@@ -41,7 +41,7 @@ The names in brackets are files in `.claude/rules/`. Claude Code loads one by it
   - kids section [`kids.md`]
 - `src/offline/`, `src/data/months.ts`, the build scripts: what a page downloads, offline play, updates [`loading-and-offline.md`]
 - `src/metrics/`: what the site counts [`metrics.md`]
-- `scripts/smoke.ts`, `scripts/silent-browser.ts`: browser tests [`browser-tests.md`]
+- `scripts/smoke.ts`, `scripts/smoke/`, `scripts/silent-browser.ts`: browser tests [`browser-tests.md`]
 - `.github/workflows/`, `docs/deploy.md`: CI and the deploy [`workflows.md`]
 - `.claude/skills/verify-conexiones/`: how to drive the site, and a page for each feature with what it does and how to test it. Read the feature's page before you change it, and update it in the same pull request.
 - `docs/adr/`: why things are as they are; the file names say what was decided. Read the matching record before you change how something works, and add one when a choice is surprising or hard to undo.

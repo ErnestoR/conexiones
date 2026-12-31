@@ -27,7 +27,7 @@ Open the archive, pick the row with the tongue-out icon, or go to `/conexiones/r
 - Share: the clipboard text starts with `Conexiones #<id> · Pictogramas\nDificultad: media`.
 - Icon: `getByRole("img", { name: "Pictogramas", exact: true })` in the page, the dialog or a row link; it holds an `svg` and no `[data-lit]` bars, and its `innerText()` is `Pictogramas` in the header and dialog, empty in a row. Count the icons in the list against the number of pictogram puzzles.
 
-`scripts/smoke.ts` runs this on the first pictogram puzzle in light and dark mode, writes `pictogram-board.png`, `pictogram-solved.png`, `pictogram-end.png` and their `-dark` twins, checks the archive icon once, and prints a `·` line instead when `puzzles/` has no pictogram puzzle.
+`pnpm smoke looks` runs this on the first pictogram puzzle in light and dark mode, writes `pictogram-board.png`, `pictogram-solved.png`, `pictogram-end.png` and their `-dark` twins, checks the archive icon once, and prints a `·` line instead when `puzzles/` has no pictogram puzzle.
 
 ## Gotchas
 

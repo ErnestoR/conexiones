@@ -18,7 +18,7 @@ Open any puzzle and look next to the title. Open `Archivo`, tap `Fácil`, reload
 - Filter: `getByRole("group", { name: "Filtrar rompecabezas" }).getByRole("button", { name: /^fácil$/i })`, then `page.waitForURL(url => url.searchParams.get("dificultad") === "facil")`; the pressed chip is `getByRole("button", { name: "Todos", pressed: true })`. Rows are the `listitem`s of `archiveList(page)`; poll them, as `expectArchiveDays` does: the list re-renders right after the URL changes. The built page has only a placeholder, so wait for the list after a reload too.
 - Share text: the clipboard string's second line is `Dificultad: <tier name>`.
 
-`scripts/smoke.ts` groups the playable puzzles by tier from `puzzles/` and, for each filter that has puzzles (the tiers and `Pictogramas`), asserts the list, its marks (bars or icon) and the one pressed chip after a tap and after a reload, and that `Aleatorio` opens one of its puzzles. It also asserts the empty copy of each filter without puzzles, the `?dificultad=brutal` fallback to `Todos`, and takes one header screenshot per tier that has a text puzzle, in light and dark mode (`header-<tier>.png`, `header-<tier>-dark.png`).
+`pnpm smoke play looks` groups the playable puzzles by tier from `puzzles/` and, for each filter that has puzzles (the tiers and `Pictogramas`), asserts the list, its marks (bars or icon) and the one pressed chip after a tap and after a reload, and that `Aleatorio` opens one of its puzzles. It also asserts the empty copy of each filter without puzzles, the `?dificultad=brutal` fallback to `Todos`, and takes one header screenshot per tier that has a text puzzle, in light and dark mode (`header-<tier>.png`, `header-<tier>-dark.png`).
 
 ## Gotchas
 

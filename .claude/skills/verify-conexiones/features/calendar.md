@@ -18,7 +18,7 @@ Open `Archivo` in the header.
 
 ## Driving it with Playwright
 
-- A day: `calendarDay(page, "2026-12-24")` in `scripts/smoke.ts`; the `aria-label` of its `[data-date]`, the link of an open day or else the cell, reads `jueves 24 de diciembre, hoy. Tema: Navidad. Fácil: resuelto. …`. The month is `getByRole("grid", { name: "diciembre de 2026" })`, not a `table`.
+- A day: `calendarDay(page, "2026-12-24")` in `scripts/smoke/shared/calendar-and-archive.ts`; the `aria-label` of its `[data-date]`, the link of an open day or else the cell, reads `jueves 24 de diciembre, hoy. Tema: Navidad. Fácil: resuelto. …`. The month is `getByRole("grid", { name: "diciembre de 2026" })`, not a `table`.
 - `calendarKeysJourney` (`pnpm smoke a11y`) goes through both calendars with the keys, in Chromium and in WebKit, and saves `calendar-focus-light.png` and `calendar-focus-dark.png`.
 - `calendarJourney` (`pnpm smoke days`) seeds the four results, reads every day of every month from a day halfway through, and taps into a past day and today. `oldSavesJourney` starts from saves and stats made before puzzles had dates, one of them of a puzzle that is locked again, and wins today's: the streak goes on.
 - `archiveLayoutJourney` (`pnpm smoke looks`) fails if a number, icon or mark leaves its day or touches another, from 320 to 1280 px, in light and dark.

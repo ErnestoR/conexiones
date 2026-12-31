@@ -16,7 +16,7 @@ Open `Archivo` and look for the tinted row, or for the icon in the calendar.
 
 ## Driving it with Playwright
 
-- Mark: `getByRole("img", { name: "Tema: Navidad", exact: true })`, scoped to the page, the dialog or a row; `data-theme` holds the id. Its `innerText()` is the name in the header and the dialog, empty in a row. `expectTheme` in `scripts/smoke.ts` asserts all of it, and that a puzzle without a theme has no mark.
+- Mark: `getByRole("img", { name: "Tema: Navidad", exact: true })`, scoped to the page, the dialog or a row; `data-theme` holds the id. Its `innerText()` is the name in the header and the dialog, empty in a row. `expectTheme` in `scripts/smoke/shared/calendar-and-archive.ts` asserts all of it, and that a puzzle without a theme has no mark.
 - Contrast: `src/components/contrast.test.ts` holds every theme's icon, and every mark on its tinted row, to 3:1 in both modes, themed puzzle or not.
 - Look: `themeJourneys` writes `archive-themes.png` and `theme-<id>.png` (the header alone, no words), each with a `-dark` twin. Read them: how quiet the tint is cannot be asserted.
 - Layout: `archiveLayoutJourney` includes one row per theme and kind of mark, in every status, on a day with and without `Hoy`, in light and dark mode: the disc makes a dark row wider.
