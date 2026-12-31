@@ -10,7 +10,7 @@
 @custom-variant page-changes (:root:active-view-transition &);
 /* From a day of a calendar, or a row of the archive, into its puzzle and back. */
 @custom-variant page-opens (:root:active-view-transition-type(open, close) &);
-/* From one of the day's puzzles to another. */
+/* From one of the day's puzzles, or one month of a calendar, to another. */
 @custom-variant page-slides (
 	:root:active-view-transition-type(later, earlier) &
 );
@@ -149,10 +149,17 @@
 	}
 }
 
-/* The boards slide past, a page's width apart. */
+/* The boards, or the days of the months, slide past, a page's width apart. */
 :root:active-view-transition-type(later, earlier) {
 	--side: 1;
 
+	/* What has no name is the same on both sides and stays, such as the buttons of a calendar and its weekdays. */
+	&::view-transition-old(root) {
+		display: none;
+	}
+	&::view-transition-new(root) {
+		animation: none;
+	}
 	&::view-transition-group(*) {
 		animation-duration: 320ms;
 		animation-timing-function: var(--calm);
@@ -186,6 +193,17 @@
 	}
 	&::view-transition-new(mark) {
 		animation: page-in 140ms 70ms ease-out both;
+	}
+	/* Nor have the rows of two months. */
+	&::view-transition-old(list) {
+		animation: page-out 80ms ease-out both;
+	}
+	&::view-transition-new(list) {
+		animation: page-in 140ms 40ms ease-out both;
+	}
+	/* The list would lie over the message that a month's results did not arrive, so that comes when the animation is over. */
+	& [data-over-the-page] {
+		opacity: 0;
 	}
 	/* A mark or a word can turn into a wider one: each keeps its own size. */
 	&::view-transition-old(mark),

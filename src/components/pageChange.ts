@@ -1,15 +1,15 @@
 import { PUZZLE_TYPES, type PuzzleCard, puzzleType } from "~/data/schema";
 
-/** Between two puzzles of a day: the new board comes from the side where its type is in the row. */
+/** Between two puzzles of a day the new board comes from the side where its type is in the row, and between two months the days come from where they are in the year. */
 export type Slide = "later" | "earlier";
-/** How a page turns into the next: a day or a row grows into its puzzle, or the puzzle shrinks back into it, the boards slide, or the pages fade. `pageChanges.css` draws each. */
+/** How a page turns into the next: a day or a row grows into its puzzle, or the puzzle shrinks back into it, the boards or the months slide, or the pages fade. `pageChanges.css` draws each. */
 export type PageChange = "open" | "close" | Slide | "fade";
 
 declare module "@tanstack/react-router" {
 	interface HistoryState {
 		/** In a puzzle's entry: the day or the row that opened it (`opens`). The day's other puzzles take it over. */
 		opens?: string | undefined;
-		/** The entry has just gone from one of the day's puzzles to another. */
+		/** The entry has just gone from one of the day's puzzles, or from one month, to another. */
 		slide?: Slide | undefined;
 	}
 }
@@ -45,7 +45,7 @@ export function slideTo(
 	return by === 0 ? undefined : by > 0 ? "later" : "earlier";
 }
 
-/** Entries of the history between two pages. None for a link that takes the place of its page, as the ones between a day's puzzles do. */
+/** Entries of the history between two pages. None for a link that takes the place of its page, as the ones between a day's puzzles and between months do. */
 const stepsTo = (from: Place, to: Place) =>
 	to.state.__TSR_index - from.state.__TSR_index;
 
@@ -57,7 +57,7 @@ export function closesInto(from: Place, to: Place): string[] {
 	return [from.day, from.puzzle].filter((key) => key !== undefined);
 }
 
-/** Null when nothing should move: the first page, the same one again, or another month or filter of a list. */
+/** Null when nothing should move: the first page, the same one again, or another filter of a list. */
 export function pageChange(
 	from: Place | undefined,
 	to: Place,

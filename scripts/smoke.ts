@@ -512,6 +512,7 @@ const PARTS = {
 		openAndCloseJourney,
 		closeByLinkJourney,
 		slideJourney,
+		monthsJourney,
 		goOnJourney,
 		otherChangesJourney,
 	],
@@ -11513,10 +11514,8 @@ async function openAndCloseJourney() {
 				`the day's other puzzles should shrink into it too in ${engine}, got ${type}`,
 			);
 		}
-		// Another month is the same page.
-		await page.getByRole("button", { name: "Mes anterior" }).click();
 		await page.getByRole("button", { name: "Fácil", exact: true }).click();
-		await expectNone(`for another month or filter in ${engine}`);
+		await expectNone(`for another filter in ${engine}`);
 		await visitor.close();
 
 		// The end screen of a finished puzzle opens over what grows.
@@ -11566,12 +11565,15 @@ async function closeByLinkJourney() {
 		at: string;
 		into: "day" | "row" | "nothing";
 		link?: typeof bar;
+		/** On a screen just so high that the archive opens on today's rows with today cut in half in the calendar. */
+		cut?: boolean;
 	}
 	const day = (p: Puzzle | undefined, path = p && pathOf(p)): Case[] =>
 		path ? [{ path, at: today, into: "day" }] : [];
 	const cases: Case[] = [
 		{ path: "/", at: late, into: "day" },
 		{ path: "/", at: early, into: "row" },
+		{ path: "/", at: early, into: "row", cut: true },
 		{ path: pathOf(first), at: late, into: "nothing" },
 		{ path: pathOf(finished), at: late, into: "day", link: inEnd },
 		...day(away),
@@ -11579,11 +11581,28 @@ async function closeByLinkJourney() {
 		...day(kidsAway),
 	];
 	const version = await inBothEngines(async (newContext, engine) => {
-		const close = async ({ path, at, into, link = bar }: Case) => {
-			const what = `from ${path} on ${at} in ${engine}`;
+		const heightThatCuts = async (at: string) => {
+			const { page, open, close } = await traveller(newContext, {
+				at: noonOf(dayOf(at)),
+			});
+			await open("/archivo");
+			const rows = page.locator(`div:has(> #day-${at})`);
+			await rows.waitFor();
+			const [, top = 0, , height = 0] = await placeOf(rows);
+			const [, day = 0, , half = 0] = await placeOf(calendarDay(page, at));
+			await close();
+			// The archive leaves 16 px under today's rows.
+			return Math.round(top + height + 16 - (day + half / 2));
+		};
+		const close = async ({ path, at, into, link = bar, cut }: Case) => {
+			const what = `from ${path} on ${at}${cut ? ", cut in half," : ""} in ${engine}`;
+			const viewport = {
+				...SAFARI,
+				...(cut ? { height: await heightThatCuts(at) } : {}),
+			};
 			const visitor = await traveller(newContext, {
 				at: noonOf(dayOf(at)),
-				options: { viewport: SAFARI },
+				options: { viewport },
 				saved: savedGame(finished, link === inEnd ? "won" : "playing"),
 			});
 			const { page, open, change } = visitor;
@@ -11610,7 +11629,7 @@ async function closeByLinkJourney() {
 						near(parts.puzzle?.from, from) &&
 						near(parts.puzzle?.to, box) &&
 						top >= 0 &&
-						top + height <= SAFARI.height,
+						top + height <= viewport.height,
 					`the puzzle should shrink into its ${into} at ${box} ${what}, got ${type} ${JSON.stringify(parts.puzzle)}`,
 				);
 			}
@@ -11618,8 +11637,15 @@ async function closeByLinkJourney() {
 			if ((await todays.count()) > 0) {
 				const [, top = 0, , height = 0] = await placeOf(todays);
 				expect(
-					top >= 0 && top + height <= SAFARI.height,
+					top >= 0 && top + height <= viewport.height,
 					`today's rows should all be in sight ${what}, got ${top} to ${top + height}`,
+				);
+			}
+			if (cut) {
+				const [, top = 0, , height = 0] = await placeOf(calendarDay(page, at));
+				expect(
+					top < 0 && top + height > 0,
+					`the day should be cut by the top of the screen ${what}, got ${top} to ${top + height}`,
 				);
 			}
 			if (link === inEnd) {
@@ -11741,6 +11767,159 @@ async function slideJourney() {
 	);
 }
 
+/** Another month of either calendar comes from its side, under a name and between buttons that stay. What is below goes to its new place, and the page does not scroll. No tap is lost on the way. */
+async function monthsJourney() {
+	const newest = monthOf(dateOf(lastDay));
+	/** The archive goes on to the current month: these are there, without puzzles. */
+	const next = nextMonth(newest);
+	const last = nextMonth(nextMonth(next));
+	const kidsNewest = monthOf(
+		kidsPuzzles
+			.map(({ date }) => date)
+			.sort()
+			.at(-1) ?? "",
+	);
+	const at = noonOf(dayOf(`${last}-15`));
+	const version = await inBothEngines(async (newContext, engine) => {
+		const nameOf = (page: Page) => page.locator("#calendar-month");
+		const step = (page: Page, by: 1 | -1) =>
+			page.getByRole("button", {
+				name: by === 1 ? "Mes siguiente" : "Mes anterior",
+			});
+		const expectMonth = (page: Page, month: Month, what: string) =>
+			until(
+				page,
+				(arg) => {
+					const [name, month] = JSON.parse(arg);
+					return (
+						document.querySelector("#calendar-month")?.textContent === name &&
+						new URL(location.href).searchParams.get("mes") === month
+					);
+				},
+				`${month} ${what}`,
+				JSON.stringify([monthName(month), month]),
+			);
+
+		/** There and back between two months, with the buttons and with the keys. */
+		const look = async (path: string, earlier: Month, below: string[]) => {
+			const later = nextMonth(earlier);
+			const { page, open, change, close } = await traveller(newContext, { at });
+			const parts: Record<string, Locator> = {
+				mark: nameOf(page),
+				back: step(page, -1),
+				on: step(page, 1),
+				legend: page
+					.getByRole("list", { name: "Lo que dice cada marca" })
+					.locator(".."),
+				about: page.locator("#open-puzzles").locator(".."),
+				filters: page.locator("main fieldset"),
+				list: page.locator("main section[aria-labelledby=open-puzzles]"),
+			};
+			const places = async () => {
+				const all: Record<string, number[]> = {
+					page: [await page.evaluate(() => scrollY)],
+				};
+				for (const name of ["mark", "back", "on", ...below])
+					all[name] = await placeOf(parts[name] as Locator);
+				return all;
+			};
+			const go = async (
+				by: 1 | -1,
+				how: string,
+				press: () => Promise<unknown>,
+				focus?: string,
+			) => {
+				const what = `with ${how} on ${path} in ${engine}`;
+				const before = await places();
+				await press();
+				const { type, parts: ways, boards } = await change(what);
+				expect(
+					type === (by === 1 ? "later" : "earlier") &&
+						Math.sign(boards.new) === by &&
+						Math.sign(boards.old) === -by,
+					`the days should come from their side ${what}, got ${type} ${JSON.stringify(boards)}`,
+				);
+				await expectMonth(page, by === 1 ? later : earlier, what);
+				const after = await places();
+				for (const name of ["mark", "back", "on", "page"])
+					expect(
+						near(before[name], after[name], 0.5),
+						`${name} should stay where it was ${what}, got ${before[name]} and ${after[name]}`,
+					);
+				for (const name of ["mark", ...below])
+					expect(
+						near(ways[name]?.from, before[name]) &&
+							near(ways[name]?.to, after[name]),
+						`${name} should go from ${before[name]} to ${after[name]} ${what}, got ${JSON.stringify(ways[name])}`,
+					);
+				if (focus)
+					await untilFocusOn(page.locator(`[data-date="${focus}"]`), what);
+			};
+			await open(`${path}?mes=${earlier}`);
+			await nameOf(page).waitFor();
+			await page.evaluate(() => scrollTo(0, 40));
+			await go(1, "the button", () => step(page, 1).click());
+			await go(-1, "the button", () => step(page, -1).click());
+			const lastDate = dateOf(dayOf(`${later}-01`) - 1);
+			await page
+				.locator(`[data-date="${lastDate}"]`)
+				.evaluate((day) => (day as HTMLElement).focus({ preventScroll: true }));
+			const key = (name: string) => () => page.keyboard.press(name);
+			await go(1, "→", key("ArrowRight"), `${later}-01`);
+			await go(-1, "←", key("ArrowLeft"), lastDate);
+			await go(1, "→", key("ArrowRight"), `${later}-01`);
+			await go(-1, "RePág", key("PageUp"), `${earlier}-01`);
+			await go(1, "AvPág", key("PageDown"), `${later}-01`);
+			await close();
+		};
+
+		const quick = async () => {
+			const { page, open, change, hold, all, close } = await traveller(
+				newContext,
+				{ at },
+			);
+			const what = `after quick taps in ${engine}`;
+			await open(`/archivo?mes=${newest}`);
+			const [on, back] = await Promise.all(
+				([1, -1] as const).map(async (by) => {
+					const { x, y, width, height } = await boxOf(step(page, by));
+					return () => page.mouse.click(x + width / 2, y + height / 2);
+				}),
+			);
+			if (!on || !back) return;
+			for (const tap of [on, on, on]) await tap();
+			await expectMonth(page, last, what);
+			const errors = (await all()).flatMap(({ error }) => error || []);
+			expect(
+				errors.every((error) => error === "AbortError"),
+				`quick taps should only cut animations short ${what}, got ${errors}`,
+			);
+			// In the middle of an animation, a tap and then a key.
+			await hold(true);
+			await back();
+			await change(`that is held in ${engine}`, true);
+			await back();
+			await expectMonth(page, next, `after a tap in ${engine}`);
+			await page.locator(`[data-date="${next}-01"]`).focus();
+			await page.keyboard.press("ArrowLeft");
+			await expectMonth(page, newest, `after a key in ${engine}`);
+			await untilFocusOn(
+				page.locator(`[data-date="${dateOf(lastDay)}"]`),
+				`after a key in an animation in ${engine}`,
+			);
+			await close();
+		};
+		await Promise.all([
+			look("/archivo", newest, ["legend", "about", "filters", "list"]),
+			look("/ninos/dias", nextMonth(kidsNewest, -1), ["legend"]),
+			quick(),
+		]);
+	});
+	console.log(
+		`✔ the months of both calendars slide past under a name that stays, and no tap is lost, also in Safari's engine (${version})`,
+	);
+}
+
 /** The first tap or key ends an animation and does what it always does; whoever taps through a day's puzzles ends on the last one. */
 async function goOnJourney() {
 	const day = fullestDay();
@@ -11839,6 +12018,8 @@ async function otherChangesJourney() {
 			});
 			await page.addInitScript(prepare);
 			await open("/archivo");
+			for (const name of ["Mes anterior", "Mes siguiente"])
+				await page.getByRole("button", { name }).click();
 			await calendarDay(page, dateOf(lastDay)).getByRole("link").click();
 			await dailyHeading(page, todayId(lastDay)).waitFor();
 			await daySwitch(page).getByRole("link").last().click();
@@ -11904,7 +12085,14 @@ async function otherChangesJourney() {
 			);
 			const back = page.getByRole("button", { name: "Mes anterior" });
 			const day = calendarDay(page, away.date).getByRole("link");
-			while ((await day.count()) === 0) await back.click();
+			while ((await day.count()) === 0) {
+				await back.click();
+				const { type, frozen } = await change(`to a late month in ${engine}`);
+				expect(
+					type === "earlier" && frozen < 500,
+					`the calendar should not stand still for a month in ${engine}, got ${type} after ${frozen} ms`,
+				);
+			}
 			await day.click();
 			await expectNone(`while the month is on its way in ${engine}`);
 			const { type, frozen } = await change(`without the month in ${engine}`);

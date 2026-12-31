@@ -75,11 +75,21 @@ describe("pageChange", () => {
 		expect(pageChange(archive, place("/archivo", 2))).toBeNull();
 	});
 
-	it("does nothing for another month or filter of the same list", () => {
-		expect(pageChange(archive, place("/archivo?mes=2027-01", 1))).toBeNull();
-		expect(
-			pageChange(archive, place("/archivo?dificultad=media", 2)),
-		).toBeNull();
+	it("does nothing for another filter of the same list, nor on the way back from it", () => {
+		const month = place("/archivo?mes=2027-01", 1, { slide: "later" });
+		const filtered = place("/archivo?dificultad=media&mes=2027-01", 2);
+		expect(pageChange(archive, filtered)).toBeNull();
+		expect(pageChange(month, filtered)).toBeNull();
+		expect(pageChange(filtered, month)).toBeNull();
+	});
+
+	it("slides to another month, in both calendars", () => {
+		const later = place("/archivo?mes=2027-01", 1, { slide: "later" });
+		const earlier = place("/archivo?mes=2026-12", 1, { slide: "earlier" });
+		expect(pageChange(archive, later)).toBe("later");
+		expect(pageChange(later, earlier)).toBe("earlier");
+		const kids = place("/ninos/dias?mes=2027-01", 4, { slide: "later" });
+		expect(pageChange(place("/ninos/dias/", 4), kids)).toBe("later");
 	});
 
 	it("does nothing between a page as it was loaded, with a slash, and as a link has it", () => {
